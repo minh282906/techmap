@@ -377,7 +377,12 @@ const STAGES = [
           ["Thấy kết quả ngay dưới từng đoạn code", "Gộp code, biểu đồ và ghi chú trong một file", "Chạy được trên máy hoặc server từ xa"],
           ["Chạy ô sai thứ tự dễ ra kết quả khó lặp lại", "File .ipynb khó xem diff trong Git"],
           "Phân tích dữ liệu, thử model, làm báo cáo, dạy học.", "Viết app hoặc thư viện nhiều file: VS Code, PyCharm.", "https://jupyter.org",
-          "Google Colab: dịch vụ của Google chạy notebook Jupyter trên máy của họ.")
+          "Jupyter Notebook là giao diện gọn, mỗi lần một file. JupyterLab là giao diện đầy đủ hơn của cùng dự án. Cả hai mở chung file .ipynb."),
+        T("colab", "Google Colab", "Notebook Jupyter chạy trên máy của Google", "Mở trình duyệt là viết Python được ngay, không cài gì. Code chạy trên máy ảo của Google, có lượt dùng GPU, TPU miễn phí. Notebook lưu trong Google Drive và chia sẻ như Google Docs.",
+          ["Không phải cài đặt", "Có GPU miễn phí để học AI", "Chia sẻ bằng một đường link"],
+          ["Máy ảo bị xóa khi để không hoặc hết giờ", "GPU miễn phí không phải lúc nào cũng có", "Cần Internet và tài khoản Google"],
+          "Học Python, học AI, thử model khi máy yếu, gửi bài cho người khác chạy.", "Dữ liệu nhạy cảm, việc chạy nhiều ngày: Jupyter trên máy hoặc server của mình.", "https://colab.research.google.com",
+          "File lưu trong máy ảo sẽ mất khi phiên kết thúc. Muốn giữ thì chép vào Google Drive hoặc tải về.")
       ]]
     ]
   },

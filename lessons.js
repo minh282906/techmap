@@ -527,6 +527,13 @@ Shift+F7   step into`, "", "text"]]],
       ["Nháy đèn trên Raspberry Pi Pico","Blinking a Raspberry Pi Pico","Cắm mạch vào máy, chọn MicroPython (Raspberry Pi Pico) ở góc dưới bên phải; lần đầu Thonny cho cài MicroPython vào mạch. Bấm F5 là đèn nháy. Lưu file vào mạch với tên `main.py` thì cắm điện là tự chạy.","Plug in the board and choose MicroPython (Raspberry Pi Pico) at the bottom right; the first time, Thonny offers to install MicroPython on it. Press F5 and the light blinks. Save the file on the board as `main.py` and it runs whenever it has power.",[["from machine import Pin\nfrom time import sleep\n\nled = Pin(\"LED\", Pin.OUT)\nwhile True:\n    led.toggle()\n    sleep(0.5)",""]]]
     ]]
   ],
+  colab: [
+    ["Dùng Google Colab", "Using Google Colab", [
+      ["Mở notebook và cài thư viện","Opening a notebook and installing libraries","Vào colab.research.google.com, đăng nhập Google rồi tạo notebook mới. `Shift+Enter` chạy ô như Jupyter. `%pip` cài thư viện còn thiếu, dấu `!` chạy lệnh Linux.","Go to colab.research.google.com, sign in with Google and create a notebook. `Shift+Enter` runs a cell as in Jupyter. `%pip` installs missing libraries and `!` runs a Linux command.",[["%pip install -q polars\n!python --version\n\nimport polars as pl\npl.DataFrame({\"day\": [1, 2], \"sales\": [120, 150]})",""]]],
+      ["Bật GPU","Turning on the GPU","Vào Runtime, Change runtime type, chọn một loại GPU. Máy ảo sẽ khởi động lại nên phải chạy lại các ô. Đoạn này cho biết GPU đã sẵn sàng chưa.","Go to Runtime, Change runtime type and choose a GPU. The machine restarts, so run your cells again. This snippet tells you whether the GPU is ready.",[["import torch\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nprint(device)",""]]],
+      ["Giữ file và giấu API key","Keeping files and hiding API keys","Nối Google Drive để file không mất khi hết phiên. API key thì lưu ở mục Secrets, biểu tượng chìa khóa bên trái, rồi đọc bằng `userdata`.","Connect Google Drive so files survive the session. Store API keys in Secrets, the key icon on the left, and read them with `userdata`.",[["from google.colab import drive, userdata\n\ndrive.mount(\"/content/drive\")\nwith open(\"/content/drive/MyDrive/result.txt\", \"w\") as file:\n    file.write(\"saved\")\n\napi_key = userdata.get(\"GEMINI_API_KEY\")",""]]]
+    ]]
+  ],
   "jupyter": [
     ["Dùng Jupyter", "Using Jupyter", [
       ["Cài và mở", "Install and open",

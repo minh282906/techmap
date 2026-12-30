@@ -19,6 +19,7 @@ const PLAIN = {
   rstudio: ["Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.", "Where you write R code for statistics and plots, with results shown right beside it."],
   spyder: ["Nơi viết Python để tính toán, thấy ngay biến và biểu đồ bên cạnh code.", "Where you write Python for calculations, with variables and plots right beside the code."],
   thonny: ["Chỗ gõ Python cho người mới, cho xem từng bước máy đang tính gì.", "A place for beginners to write Python and watch the computer work step by step."],
+  colab: ["Mượn máy tính của Google để chạy Python ngay trong trình duyệt, có cả GPU miễn phí.", "Borrow Google's computers to run Python in your browser, free GPUs included."],
   jupyter: ["Trang ghi chép chạy được code: viết một đoạn, bấm chạy, thấy ngay bảng hoặc biểu đồ bên dưới.","A notebook that runs code: write a bit, run it, and see the table or chart right below."],
   figma: ["Vẽ màn hình app và web ngay trên trình duyệt, cả nhóm cùng sửa một lúc.", "Draw app and web screens in the browser, with the whole team editing at once."],
   penpot: ["Giống Figma nhưng miễn phí và tự cài lên máy của mình được.", "Like Figma, but free, and you can run it on your own server."],
