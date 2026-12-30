@@ -26,6 +26,7 @@ python -m http.server 8765
 | `terms.js`, `deep.js`, `history.js` | Từ khóa kỹ thuật, cách hoạt động, lịch sử |
 | `lessons.js` | Bài học và code mẫu |
 | `compare.js` | So sánh từng cặp ga |
+| `plain.js` | Mỗi ga một câu bằng lời thường |
 | `glossary.js` | Giải nghĩa thuật ngữ, hiện khi bấm |
 | `routes.js` | Lộ trình từng ga |
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |

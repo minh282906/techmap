@@ -169,6 +169,7 @@ function stationView(s, t) {
   const side = (o, label) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${o.name}<small>${s.letter}-${o.no}</small></a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
     `<nav class="sides">${side(s.techs[i - 1], ui.prev)}${side(s.techs[i + 1], ui.next)}</nav>`) + `
+    <p class="plain">${say(...PLAIN[t.id])}</p>
     <p class="famous"><span>${ui.famous}</span>${t.pros[0]}</p>
     <p>${t.what}</p>
     <p><a class="read-more" href="#doc-${t.id}">${ui.read} ${t.name}</a></p>
@@ -270,7 +271,8 @@ function readerView(s, t, n) {
     <div class="text">${n ? chapterView(t, n) : `
       <div class="name"><h1>${t.name}</h1>${logo(t)}</div>
       <p class="kana" lang="ja">${t.kana}</p>
-      <p class="lead">${t.what}</p>
+      <p class="lead">${say(...PLAIN[t.id])}</p>
+      <p class="what">${t.what}</p>
       ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
       ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : ""}
       ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(name, escape(say(v, e)))).join("")}</dl>`)).join("")}
