@@ -1208,9 +1208,9 @@ const STAGES = [
   {
     id: "he-dieu-hanh", name: "Hệ điều hành (OS)", ask: "Phần mềm chạy trên nền nào?",
     analogy: "Người quản lý tòa nhà: chia điện, nước, phòng cho từng bên.",
-    what: "Lớp nằm giữa phần cứng (CPU, RAM, ổ cứng) và phần mềm. Mọi app, trình duyệt hay Nginx đều chạy trên một hệ điều hành.",
+    what: "Lớp nằm giữa phần cứng (CPU, RAM, ổ cứng) và phần mềm. Mọi app, trình duyệt hay Nginx đều chạy trên một hệ điều hành. Trang web thì chạy thêm một lớp nữa: nhân trình duyệt.",
     need: "Luôn có. Bạn chỉ thật sự phải chọn khi thuê máy chủ hoặc quyết định app chạy trên máy nào.",
-    pick: "Máy chủ thì dùng Ubuntu Server bản LTS. Máy cá nhân thì dùng thứ bạn đang có.",
+    pick: "Máy chủ thì dùng Ubuntu Server bản LTS. Máy cá nhân thì dùng thứ bạn đang có. Làm web thì thử trên cả Chromium và WebKit.",
     groups: [
       ["Linux", [
         T("linux", "Linux (Ubuntu)", "Kernel monolithic mã nguồn mở, distro Ubuntu", "Kernel monolithic có module, cung cấp namespace, cgroup, epoll, eBPF làm nền cho container và cloud. Ubuntu LTS dùng systemd, APT, hỗ trợ bảo mật 5 năm tiêu chuẩn.",
@@ -1258,6 +1258,20 @@ const STAGES = [
           ["Ít phân mảnh phiên bản và thiết bị", "Bảo mật phần cứng: Keychain, Secure Enclave", "Doanh thu trên người dùng cao"],
           ["Cần macOS, Xcode và tài khoản developer trả phí năm", "App Review và chính sách chặt"],
           "App tiêu dùng, subscription, thị trường thu nhập cao.", "Prototype nội bộ cần phân phối tự do: cân nhắc PWA.", "https://www.apple.com/ios")
+      ]],
+      ["Nhân trình duyệt (Browser engine)", [
+        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
+          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
+          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
+          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
+        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
+          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
+          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
+          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
+        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
+          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
+          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
+          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
       ]]
     ]
   },
@@ -1308,8 +1322,8 @@ const STAGES = [
     id: "phat-hanh", name: "Phát hành (Distribution)", ask: "Người dùng tìm và mở sản phẩm ở đâu?",
     analogy: "Kệ trưng bày và quầy giao hàng.",
     what: "Web chỉ cần một đường link và trình duyệt. App điện thoại và game thường phải qua chợ ứng dụng, có phí và có kiểm duyệt.",
-    need: "Web cần trình duyệt, mà gần như trình duyệt nào cũng chạy trên một trong ba nhân. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
-    pick: "Có web thì thử trên cả Chrome và Safari. Làm app lần đầu thì phát hành Android trước vì phí thấp hơn.",
+    need: "Web chỉ cần một địa chỉ để mở. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
+    pick: "Web thì không phải nộp ở đâu. Làm app lần đầu thì phát hành Android trước vì phí thấp hơn.",
     groups: [
       ["Kho ứng dụng, kho game", [
         T("google-play", "Google Play Console", "Kênh phân phối app Android", "Phân phối AAB, Play App Signing giữ app signing key, sinh split APK theo thiết bị. Có track internal, closed, open, production và staged rollout. Theo dõi qua Android vitals.",
@@ -1332,20 +1346,6 @@ const STAGES = [
           ["Publish ngay, không qua quy trình duyệt dài", "butler CLI đẩy delta từ CI", "Tỷ lệ chia doanh thu tự chọn"],
           ["Traffic tự nhiên thấp hơn Steam nhiều", "Không có SDK matchmaking, achievement"],
           "Bản thử nghiệm, game jam, nhờ người chơi thử, game HTML5.", "Kênh doanh thu chính cho game thương mại lớn.", "https://itch.io")
-      ]],
-      ["Nhân trình duyệt (Browser engine)", [
-        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
-          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
-          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
-          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
-        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
-          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
-          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
-          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
-        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
-          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
-          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
-          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
       ]]
     ]
   },
