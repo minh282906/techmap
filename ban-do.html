@@ -50,6 +50,8 @@ svg a { cursor: pointer; }
 .st a text { fill: #111; stroke: none; font-size: 17px; font-weight: 800; }
 .st a:hover .cell, .st a:focus-visible .cell { fill: #ffe9a8; }
 .st a:focus { outline: none; }
+.walk path { fill: none; stroke: #5a5e66; stroke-width: 22; }
+.walk text { fill: #c9ccd1; font-size: 19px; font-weight: 700; }
 .old { fill: none; stroke: #5d626a; stroke-width: 13; stroke-dasharray: 16 10; transition: opacity 0.15s; }
 .shut .plate { fill: #2b2e33; }
 .shut .cell { fill: #0a0a0b; stroke: #6b7078; stroke-dasharray: 7 4; }
@@ -76,7 +78,7 @@ svg a { cursor: pointer; }
 #stops a { color: inherit; font-size: 1.0625rem; font-weight: 800; text-underline-offset: 4px; }
 #stops p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.55; }
 #stops p a { font-size: inherit; font-weight: 500; }
-.going .lbl, .going .sub { display: none; }
+.going .lbl, .going .sub, .going .walk text { display: none; }
 .st text.mark { font-weight: 800; }
 .mark tspan { fill: #ffd84a; }
 @media (max-width: 700px) {
@@ -118,30 +120,30 @@ svg a { cursor: pointer; }
 const U = 84;
 const POS = {
   kali: [-6.3, 5, "a"], nixos: [-4.3, 5, "a"], arch: [-2.3, 5, "a"], redhat: [-0.2, 5, "a"], debian: [1.9, 5, "a"], linux: [4, 5, "al"], homebrew: [4, 3, "l"],
-  windows: [9, 0, "a"], macos: [12, 0, "a"], android: [17, 0, "a"], ios: [21, 0, "a"], steam: [24.5, 0, "a"], epic: [26.8, 0, "a"], itch: [29, 0, "a"], chrome: [31, 0, "a"], safari: [33, 0, "a"], firefox: [35, 0, "a"],
+  windows: [8, 0, "a"], macos: [11.5, 0, "a"], android: [15, 0, "a"], ios: [18.5, 0, "a"], steam: [21.5, 0, "a"], epic: [24, 0, "a"], itch: [26.4, 0, "a"], chrome: [28.6, 0, "a"], safari: [30.8, 0, "a"], firefox: [33, 0, "a"],
   webflow: [23.1, 3.6, "a"], wordpress: [24.5, 3.6, "a"], d3: [25.9, 3.6, "a"], threejs: [27.6, 3.6, "a"], jquery: [29.4, 3.6, "a"], htmx: [31.2, 3.6, "a"], alpinejs: [33, 3.6, "a"],
   css: [10, 7.6, "r"], tailwind: [10, 6.65, "r"], sass: [11.5, 5.4, "a"], bootstrap: [12.9, 5.4, "a"], mui: [14.4, 5.4, "a"], react: [17.6, 5.4, "ar"], redux: [19.6, 5.4, "a"], vue: [20.9, 5.4, "a"], angular: [22.5, 5.4, "a"], svelte: [24.2, 5.4, "a"], solidjs: [26, 5.4, "a"], nextjs: [27.8, 5.4, "a"], nuxt: [29.4, 5.4, "a"], remix: [31.2, 5.4, "a"], astro: [33, 5.4, "a"],
-  electron: [21.2, 7, "a"], tauri: [23, 7, "a"], qt: [25, 7, "a"], swift: [44, 7, "r"], kotlin: [44, 4.8, "r"], dart: [44, 2, "r"], markdown: [46, -0.2, "b"], latex: [48, -0.2, "b"],
+  electron: [24.2, 2, "a"], tauri: [26.6, 2, "a"], qt: [28.8, 2, "a"], swift: [38.2, 2, "a"], kotlin: [34.9, 2, "a"], dart: [31.6, 2, "a"], markdown: [41.9, 7, "r"], latex: [41.9, 4.4, "r"],
   uv: [7, 8.5, "b"], pnpm: [7.8, 7, "a"], yarn: [6.1, 7, "a"],
-  postman: [12.5, 8.3, "a"], selenium: [14.3, 8.3, "a"], cypress: [16, 8.3, "a"], playwright: [17.8, 8.3, "a"], vitest: [19.6, 8.3, "a"], jest: [21.1, 8.3, "a"], rollup: [22.6, 8.3, "a"], webpack: [24.3, 8.3, "a"], vite: [26, 8.3, "a"], maven: [28, 8.3, "a"], gradle: [29.8, 8.3, "a"], cmake: [31.7, 8.3, "a"],
-  solidity: [-3.9, 10, "a"], julia: [-1.9, 10, "a"], r: [-0.3, 10, "a"], python: [4, 10, "al"], javascript: [10, 10, "ar"], typescript: [17, 10, "a"], php: [19, 10, "a"], ruby: [20.4, 10, "a"], lua: [21.7, 10, "a"], go: [23, 10, "a"], rust: [24.3, 10, "a"], c: [25.6, 10, "a"], zig: [26.9, 10, "a"], java: [29.2, 10, "a"], scala: [31.2, 10, "a"], elixir: [32.7, 10, "a"], haskell: [34.4, 10, "a"], csharp: [37, 10, "a"], cpp: [40.4, 10, "a"],
+  postman: [12.5, 7.7, "a"], selenium: [14.3, 7.7, "a"], cypress: [16, 7.7, "a"], playwright: [17.8, 7.7, "a"], vitest: [19.6, 7.7, "a"], jest: [21.1, 7.7, "a"], rollup: [22.6, 7.7, "a"], webpack: [24.3, 7.7, "a"], vite: [26, 7.7, "a"], maven: [28, 7.7, "a"], gradle: [29.8, 7.7, "a"], cmake: [31.7, 7.7, "a"],
+  solidity: [-3.6, 10, "a"], julia: [-1.5, 10, "a"], r: [0.5, 10, "a"], python: [4, 10, "al"], javascript: [10, 10, "ar"], typescript: [17, 10, "a"], php: [19, 10, "a"], ruby: [20.4, 10, "a"], lua: [21.7, 10, "a"], go: [23, 10, "a"], rust: [24.3, 10, "a"], c: [25.6, 10, "a"], zig: [26.9, 10, "a"], java: [29.2, 10, "a"], scala: [31.2, 10, "a"], elixir: [32.7, 10, "a"], haskell: [34.4, 10, "a"], csharp: [37, 10, "a"], cpp: [40.4, 10, "a"],
   numpy: [1.2, 11.5, "b"], pandas: [-0.7, 11.5, "b"], sklearn: [-2.7, 11.5, "b"], opencv: [-4.8, 11.5, "b"],
   pytorch: [-5, 13.4, "b"], tensorflow: [-3.1, 13.4, "b"], keras: [-1.4, 13.4, "b"], jax: [-0.1, 13.4, "b"], huggingface: [1.6, 13.4, "b"], cuda: [1.2, 15.3, "b"], cudnn: [-0.6, 15.3, "b"], tensorrt: [-2.5, 15.3, "b"],
   "muse-glimmer": [3.9, 18.9, "b"], "gpt-oss": [2.3, 18.9, "b"], minimax: [-2.6, 18.9, "b"], hy: [-4.2, 18.9, "b"], ollama: [-5.6, 17.3, "b"], lmstudio: [-4.2, 17.3, "b"], llamacpp: [-2.7, 17.3, "b"], vllm: [-1.4, 17.3, "b"], deepseek: [0.9, 18.9, "b"], qwen: [-0.2, 17.3, "b"], gemma: [0.9, 17.3, "b"],
   fastapi: [6.1, 11.5, "b"], flask: [7.8, 11.5, "b"], nodejs: [12.2, 11.5, "b"], deno: [13.7, 11.5, "b"], bun: [15, 11.5, "b"], graphql: [20, 11.5, "b"], prisma: [21.8, 11.5, "b"], gin: [23.4, 11.5, "b"], actix: [25.1, 11.5, "b"], ktor: [31.4, 11.5, "b"], hibernate: [33.2, 11.5, "b"],
   laravel: [38.5, 12.3, "r"], symfony: [38.5, 13.3, "r"], rails: [38.5, 14.3, "r"], kafka: [38.5, 15.3, "r"], rabbitmq: [38.5, 16.3, "r"],
   godot: [43, 12.3, "l"], gamemaker: [43, 13.3, "l"], roblox: [43, 14.3, "l"], phaser: [43, 15.3, "l"], bevy: [43, 16.3, "l"], blender: [45.5, 12.3, "r"], penpot: [45.5, 13.5, "r"], figma: [45.5, 14.7, "r"],
-  mariadb: [20.9, 13.7, "a"], neo4j: [7.3, 13.7, "a"], clickhouse: [5.6, 13.7, "a"], shadcn: [16.1, 5.4, "a"], expo: [19.5, 7, "a"], kimi: [-0.3, 18.9, "b"], glm: [-1.4, 18.9, "b"], mistral: [2.1, 17.3, "b"], llama: [3.3, 17.3, "b"], "claude-api": [-5.4, 20.5, "b"], "openai-api": [-3.8, 20.5, "b"], "gemini-api": [-2.2, 20.5, "b"], "grok-api": [-0.7, 20.5, "b"], langchain: [0.9, 20.5, "b"], aistudio: [2.9, 20.5, "b"], onnx: [-4.4, 15.3, "b"], pytest: [33.4, 8.3, "a"], eslint: [35, 8.3, "a"], prettier: [36.6, 8.3, "a"], helm: [28, 19.8, "b"], opentelemetry: [39.2, 21.7, "b"],
+  mariadb: [20.9, 13.7, "a"], neo4j: [7.3, 13.7, "a"], clickhouse: [5.6, 13.7, "a"], shadcn: [16.1, 5.4, "a"], expo: [21.8, 2, "a"], kimi: [-0.3, 18.9, "b"], glm: [-1.4, 18.9, "b"], mistral: [2.1, 17.3, "b"], llama: [3.3, 17.3, "b"], "claude-api": [-5.4, 20.5, "b"], "openai-api": [-3.8, 20.5, "b"], "gemini-api": [-2.2, 20.5, "b"], "grok-api": [-0.7, 20.5, "b"], langchain: [0.9, 20.5, "b"], aistudio: [2.9, 20.5, "b"], onnx: [-4.4, 15.3, "b"], pytest: [33.4, 7.7, "a"], eslint: [35, 7.7, "a"], prettier: [36.6, 7.7, "a"], helm: [28, 19.8, "b"], opentelemetry: [39.2, 21.7, "b"],
   elasticsearch: [9.0, 13.7, "a"], dynamodb: [10.7, 13.7, "a"], cassandra: [12.4, 13.7, "a"], redis: [14.1, 13.7, "a"], mongodb: [15.8, 13.7, "a"], sqlite: [17.5, 13.7, "a"], "sql-server": [19.2, 13.7, "a"], mysql: [22.6, 13.7, "a"], postgresql: [25, 17.5, "b"],
-  bash: [31, 15.7, "a"], zsh: [29, 15.7, "a"], pwsh: [27, 15.7, "a"], curl: [21, 15.7, "a"], jq: [18.8, 15.7, "a"], vps: [13, 15.7, "a"], ripgrep: [8, 15.7, "a"], tmux: [4, 13.2, "l"],
-  github: [36, 17.5, "a"], vercel: [34, 17.5, "a"], netlify: [32.2, 17.5, "a"], cloudflare: [30.2, 17.5, "a"], heroku: [28.2, 17.5, "a"], firebase: [21.6, 17.5, "a"], appwrite: [19.4, 17.5, "a"], aws: [9.6, 17.5, "b"], gcp: [7.9, 17.5, "b"], azure: [6, 17.5, "b"],
+  bash: [31, 15.7, "a"], zsh: [27.4, 15.7, "a"], pwsh: [23.6, 15.7, "a"], curl: [20.2, 15.7, "a"], jq: [16.7, 15.7, "a"], vps: [13, 15.7, "a"], ripgrep: [8.6, 15.7, "a"], tmux: [4, 13.2, "l"],
+  github: [36, 17.5, "a"], vercel: [34, 17.5, "a"], netlify: [32.2, 17.5, "a"], cloudflare: [30.2, 17.5, "a"], heroku: [28.2, 17.5, "a"], firebase: [21.8, 17.5, "a"], appwrite: [18.4, 17.5, "a"], aws: [9.6, 17.5, "b"], gcp: [7.9, 17.5, "b"], azure: [6, 17.5, "b"],
   gitbucket: [47.7, 18.5, "a"], bitbucket: [45.7, 18.5, "a"], gitlab: [43.9, 18.5, "a"], git: [42.3, 18.5, "a"], docker: [34, 19.8, "b"], podman: [32.3, 19.8, "b"], kiri: [30.8, 19.8, "b"], orbstack: [29.5, 19.8, "b"], kubernetes: [26.8, 19.8, "a"],
   caddy: [13, 18.6, "l"], apache: [16, 19.8, "b"], traefik: [18.5, 19.8, "b"], haproxy: [21, 19.8, "b"], pingora: [23.3, 19.8, "b"],
   "github-actions": [23.6, 22, "a"], jenkins: [21, 22, "a"], terraform: [18.8, 22, "a"], ansible: [16.8, 22, "a"],
   "google-analytics": [36.6, 21.7, "b"], sentry: [34, 21.7, "b"], "uptime-kuma": [31.7, 21.7, "b"], grafana: [29.4, 21.7, "b"],
   "vscode": [-4.3, 22.2, "b"], "vscodium": [-2.3, 22.2, "b"], "rscode": [-0.3, 22.2, "b"], "zed": [1.4, 22.2, "b"], "sublime": [3.3, 22.2, "b"], "notepadpp": [5.3, 22.2, "b"], "vim": [7, 22.2, "b"], "neovim": [8.5, 22.2, "b"], "lazyvim": [10.1, 22.2, "b"], "emacs": [11.7, 22.2, "b"], "nano": [13.1, 22.2, "b"],
   "jetbrains": [13, 24.2, "b"], "visual-studio": [10.7, 24.2, "b"], "xcode": [8.7, 24.2, "b"], "android-studio": [6.5, 24.2, "b"], "eclipse": [4.3, 24.2, "b"], "devcpp": [2.5, 24.2, "b"], "codeblocks": [0.5, 24.2, "b"], "jupyter": [-1.5, 24.2, "b"],
-  "claude-code": [24.2, 24.2, "b"], codex: [26, 24.2, "b"], opencode: [27.7, 24.2, "b"], agy: [29.8, 24.2, "b"], grok: [32, 24.2, "b"], muse: [33.9, 24.2, "b"], cursor: [35.8, 24.2, "b"], antigravity: [37.6, 24.2, "b"], devin: [39.7, 24.2, "b"], "claude-desktop": [41.9, 24.2, "b"], chatgpt: [43.9, 24.2, "b"], "antigravity-app": [46.5, 22.3, "r"], gemini: [46.5, 21.1, "r"]
+  "claude-code": [24.2, 24.2, "b"], codex: [26, 24.2, "b"], opencode: [27.7, 24.2, "b"], agy: [29.8, 24.2, "b"], grok: [32, 24.2, "b"], muse: [33.9, 24.2, "b"], cursor: [35.8, 24.2, "b"], antigravity: [37.6, 24.2, "b"], devin: [39.7, 24.2, "b"], "claude-desktop": [41.9, 24.2, "b"], chatgpt: [43.9, 24.2, "b"], "antigravity-app": [46.5, 22, "r"], gemini: [41.6, 19.9, "b"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
@@ -153,10 +155,10 @@ for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o
 // Đường đi: mã ga, [x, y] là điểm rẽ, [mã ga, dx, dy] là đi lệch một chút vì chạy song song tuyến khác.
 const s = 0.09;
 const ROUTES = {
-  "ngon-ngu": ["solidity", "julia", "r", "python", "javascript", "typescript", "php", "ruby", "lua", "go", "rust", "c", "zig", "java", "scala", "elixir", "haskell", [36.1, 10], [36.2, 10 - s], ["csharp", 0, -s], ["cpp", 0, -s], [42, 10 - s], [44 - s, 8], ["swift", -s, 0], ["kotlin", -s, 0], ["dart", -s, 0], [44 - s, -0.2], "markdown", "latex"],
+  "ngon-ngu": ["solidity", "julia", "r", "python", "javascript", "typescript", "php", "ruby", "lua", "go", "rust", "c", "zig", "java", "scala", "elixir", "haskell", [36.1, 10], [36.2, 10 - s], ["csharp", 0, -s], ["cpp", 0, -s], [41.2, 10 - s], [41.9, 9.2], "markdown", "latex", [41.9, 2 - s], ["swift", 0, -s], ["kotlin", 0, -s], ["dart", 0, -s]],
   "terminal": ["bash", "zsh", "pwsh", "curl", "jq", "ssh", "ripgrep", [5.5, 15.7], [4, 14.2], "tmux", "pip", [5.5, 8.5], "uv", [8.5, 8.5], "npm", [10 - s, 8.75], [8.3, 7], "pnpm", "yarn", [5.5, 7], [4, 5.7], "apt", "homebrew", [4, 1.2], [5.2, 0], "winget"],
   "giao-dien-web": [["html", s, 0], ["css", s, 0], ["tailwind", s, 0], [10 + s, 6.2], [10.9, 5.4], "sass", "bootstrap", "mui", "shadcn", "react", "redux", "vue", "angular", "svelte", "solidjs", "nextjs", "nuxt", "remix", "astro", [35, 5.4], [35, 3.6], "alpinejs", "htmx", "jquery", "threejs", "d3", "wordpress", "webflow"],
-  "app": ["flutter", [20, 2], [17.6, 4.4], "react-native", [17.6, 5.8], [18.8, 7], "expo", "electron", "tauri", "qt", "swiftui", [44 + s, 6.6], ["jetpack-compose", s, 0]],
+  "app": ["react-native", [17.6, 4.4], [20, 2], "expo", "electron", "tauri", "qt", [30.4, 2], [30.5, 2 + s], ["flutter", 0, s], ["jetpack-compose", 0, s], ["swiftui", 0, s]],
   "game": [["unity", 0, s], ["unreal", 0, s], [41.2, 10 + s], [43, 11.6], "godot", "gamemaker", "roblox", "phaser", "bevy"],
   "backend": ["django", [5.5, 11.5], "fastapi", "flask", [8.5, 11.5], "express", [11.5, 11.5], "nodejs", "deno", "bun", [15.5, 11.5], "nestjs", [18.5, 11.5], "graphql", "prisma", "gin", "actix", [27.7, 11.5], "spring-boot", [30.7, 11.5], "ktor", "hibernate", [35.5, 11.5], "aspnet", [38.5, 11.5], "laravel", "symfony", "rails", "kafka", "rabbitmq"],
   "thiet-ke": ["figma", "penpot", "blender"],
@@ -165,18 +167,18 @@ const ROUTES = {
   "kiem-thu": ["postman", "selenium", "cypress", "playwright", "vitest", "jest", "rollup", "webpack", "vite", "maven", "gradle", "cmake", "pytest", "eslint", "prettier"],
   "dong-goi": ["gitbucket", "bitbucket", "gitlab", "git", [41, 18.5], [40, 17.5], "github", [36, 18.8], [35, 19.8], "docker", "podman", "kiri", "orbstack", "helm", "kubernetes", [26.8, 20.6], [25.4, 22], "github-actions", "jenkins", "terraform", "ansible"],
   "ha-tang": ["github-pages", "vercel", "netlify", "cloudflare", "heroku", "supabase", "firebase", "appwrite", [14.8, 17.5], "vps", [11.2, 17.5], "aws", "gcp", "azure"],
-  "he-dieu-hanh": ["kali", "nixos", "arch", "redhat", "debian", "linux", [5.4, 5], [9, 1.4], "windows", "macos", [16.1, 0], [16.2, -s], ["android", 0, -s], ["ios", 0, -s]],
+  "he-dieu-hanh": ["kali", "nixos", "arch", "redhat", "debian", "linux", [5.4, 5], [8, 2.4], "windows", "macos", [13.4, 0], [13.5, -s], ["android", 0, -s], ["ios", 0, -s]],
   "cong-vao": ["nginx", "caddy", [13, 18.8], [14, 19.8], "apache", "traefik", "haproxy", "pingora", "envoy"],
-  "phat-hanh": [["google-play", 0, s], ["app-store", 0, s], [21.8, s], [21.9, 0], "steam", "epic", "itch", "chrome", "safari", "firefox"],
+  "phat-hanh": [["google-play", 0, s], ["app-store", 0, s], [19.9, s], [20, 0], "steam", "epic", "itch", "chrome", "safari", "firefox"],
   "editor": ["vscode", "vscodium", "rscode", "zed", "sublime", "notepadpp", "vim", "neovim", "lazyvim", "emacs", "nano", [14.7, 22.2], [14.7, 24.2], "jetbrains", "visual-studio", "xcode", "android-studio", "eclipse", "devcpp", "codeblocks", "jupyter"],
-  "ai-code": ["claude-code", "codex", "opencode", "agy", "grok", "muse", "cursor", "antigravity", "devin", "claude-desktop", "chatgpt", [45.2, 24.2], [46.5, 22.9], "antigravity-app", "gemini", [46.5, 20.9], [45.5, 19.9], [38.4, 19.9], "copilot"],
+  "ai-code": ["claude-code", "codex", "opencode", "agy", "grok", "muse", "cursor", "antigravity", "devin", "claude-desktop", "chatgpt", [45.2, 24.2], [46.5, 22.9], "antigravity-app", [46.5, 20.9], [45.5, 19.9], "gemini", [38.4, 19.9], "copilot"],
   "theo-doi": ["opentelemetry", "google-analytics", "sentry", "uptime-kuma", "grafana", [28.7, 21.7], "prometheus"]
 };
 // Ga đã đóng: tọa độ và đoạn ray bỏ hoang nối từ ga đang chạy tới nó.
 const SHUT = { flash: [21.6, 3.6, "a"], angularjs: [20, 3.6, "a"], atom: [-3.3, 24.2, "b"], centos: [-0.2, 6.6, "r"] };
 const OLD = [["webflow", SHUT.angularjs], ["jupyter", SHUT.atom], ["redhat", SHUT.centos]];
 // Hai ga khác tên nối với nhau bằng lối đi bộ.
-const WALKS = [["godot", "blender"]];
+const WALKS = [["godot", "blender", "Dựng model trong Blender rồi đưa vào Godot", "Make models in Blender, then bring them into Godot"]];
 
 const byId = {}, short = (n) => n.replace(/ \(.*/, "").replace("Microsoft Azure", "Azure");
 STAGES.forEach((st) => { let n = 0; st.groups.forEach(([, ts]) => ts.forEach((t) => { byId[t.id] = { ...t, stage: st.id, letter: LINES[st.id][0], color: LINES[st.id][1], no: String(++n).padStart(2, "0") }; })); });
@@ -209,7 +211,7 @@ function shutStation([id, [cx, cy, side]]) {
 }
 const others = new Set(Object.values(HUBS).flat()), HOME = [-7.4 * U, -1.3 * U, 56.4 * U, 26.8 * U], box = [...HOME], view = document.getElementById("view");
 view.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="group">
-  ${WALKS.map(([a, b]) => `<path data-s="${byId[a].stage} ${byId[b].stage}" d="${path([a, b])}" stroke="#5a5e66" stroke-width="22" fill="none"/>`).join("")}
+  ${WALKS.map(([a, b]) => `<g class="walk" data-s="${byId[a].stage} ${byId[b].stage}"><title></title><path d="${path([a, b])}"/><text text-anchor="middle" x="${(POS[a][0] + POS[b][0]) / 2 * U}" y="${POS[a][1] * U - 20}"></text></g>`).join("")}
   ${OLD.map(([a, b]) => `<path class="old" data-s="${byId[a].stage}" d="${path([a, b])}"/>`).join("")}
   ${Object.entries(ROUTES).map(([k, r]) => `<g data-s="${k}"><path class="halo" d="${path(r)}"/><path class="rail" d="${path(r)}" stroke="${LINES[k][1]}"/></g>`).join("")}
   ${Object.keys(POS).filter((i) => !others.has(i)).map(station).join("")}
@@ -303,9 +305,9 @@ let picked = null;
 document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
 
 const TEXT = {
-  vi: { go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
+  vi: { walk: "Lối đi bộ", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
     title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung, hộp 廃 là ga đã đóng. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
-  en: { go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
+  en: { walk: "Walkway", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
     title: "Network map", back: "Home", hint: "A box with several codes is an interchange; 廃 marks a closed station. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
@@ -382,6 +384,7 @@ function setLang(next) {
   const t = TEXT[lang], $ = (id) => document.getElementById(id);
   document.documentElement.lang = lang;
   document.title = t.title;
+  svg.querySelectorAll(".walk").forEach((g, i) => { g.querySelector("text").textContent = t.walk; g.querySelector("title").textContent = `${t.walk}: ${say(WALKS[i][2], WALKS[i][3])}`; });
   for (const k of ["title", "back", "hint", "fit"]) $(k).textContent = t[k];
   for (const k of ["in", "out"]) $(k).setAttribute("aria-label", t[k]);
   $("lines").setAttribute("aria-label", t.legend);
