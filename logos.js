@@ -8,7 +8,7 @@ const LOGO_NAMES = {
   penpot: "si:penpot", gin: "si:gin", caddy: "si:caddy", traefik: "si:traefikproxy", "google-play": "si:googleplay", "app-store": "si:appstore",
   steam: "si:steam", itch: "si:itchdotio", "uptime-kuma": "si:uptimekuma", "google-analytics": "si:googleanalytics",
   bash: "bash", pwsh: "powershell", curl: "si:curl",
-  "visual-studio": "visualstudio", "android-studio": "androidstudio", "claude-code": "claudecode", copilot: "githubcopilot",
+  "visual-studio": "visualstudio", "android-studio": "androidstudio", "claude-code": "claudecode", copilot: "si:githubcopilot",
   sublime: "si:sublimetext", lazyvim: "si:lazyvim", opencode: "si:opencode", agy: "antigravity", muse: "si:meta", lmstudio: "si:lmstudio", vllm: "si:vllm", deepseek: "si:deepseek", qwen: "si:qwen",
   shadcn: "si:shadcnui",
   expo: "si:expo",
