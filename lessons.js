@@ -2,6 +2,116 @@
 // Trong nội dung, chữ nằm giữa hai dấu ` hiện thành code. Kết quả để trống nếu ví dụ chưa được chạy thử.
 // Loại: "sh" là lệnh terminal, "err" là ví dụ mà compiler báo lỗi.
 const LESSONS = {
+  "muse-glimmer": [
+    ["Dùng Muse Glimmer", "Using Muse Glimmer", [
+      ["Máy tôi chạy được không?", "Can my machine run it?",
+        "Bản nén cần card khoảng 24 GB VRAM. Bản đầy đủ là việc của server.",
+        "The quantized version wants a card with about 24 GB of VRAM. The full one is a server job.",
+        [[`quantized, 4-bit      19 GB   one 24 GB card
+full precision        65 GB   server GPU`, "", "text"]]],
+      ["Chạy trên máy", "Running it locally",
+        "Ollama tải bản nén sẵn. Lần đầu phải chờ tải khoảng 19 GB.",
+        "Ollama downloads the quantized version. The first run waits for about 19 GB.",
+        [[`ollama run muse-glimmer-1.5:30b`, "", "sh"]]],
+      ["Engine riêng của Meta", "Meta's own engine",
+        "`muse-inference` mở một server trên máy để các app AI khác gọi tới.",
+        "`muse-inference` opens a server on your machine for other AI apps to call.",
+        [[`uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve`, "", "sh"]]]
+    ]]
+  ],
+  "gpt-oss": [
+    ["Dùng gpt-oss", "Using gpt-oss", [
+      ["Chọn cỡ", "Choosing a size",
+        "Máy cá nhân thì chọn 20b. Bản 120b dành cho server.",
+        "Pick the 20b for a personal machine. The 120b is for servers.",
+        [[`gpt-oss:20b    14 GB   16 GB of memory
+gpt-oss:120b   65 GB   one 80 GB GPU`, "", "text"]]],
+      ["Chạy trên máy", "Running it locally",
+        "Tải một lần khoảng 14 GB, sau đó dùng không cần mạng.",
+        "A single 14 GB download, then it works offline.",
+        [[`ollama run gpt-oss:20b`, "", "sh"]]],
+      ["Chỉnh mức suy nghĩ", "Setting the effort",
+        "Mức `low` trả lời nhanh, `high` nghĩ kỹ hơn nhưng chậm.",
+        "`low` answers quickly; `high` thinks harder but slower.",
+        [[`# pip install ollama
+import ollama
+
+reply = ollama.chat(
+    model="gpt-oss:20b",
+    think="low",
+    messages=[{"role": "user", "content": "Which is larger, 9.11 or 9.9?"}],
+)
+print(reply["message"]["content"])`, "", "python"]]]
+    ]]
+  ],
+  "minimax": [
+    ["Dùng MiniMax", "Using MiniMax", [
+      ["Các dòng model", "The model lines",
+        "Danh sách lấy tháng 12/2026. Hãng giới thiệu M4 là open-weight, nhưng lúc viết bài chưa thấy trọng số trên Hugging Face.",
+        "This list is from December 2026. MiniMax presents M4 as open-weight, but its weights were not on Hugging Face when this was written.",
+        [[`M4            Dec 2026   text, strongest
+M3.1 Flash    Oct 2026   text, images and video in
+M3            Jun 2026   older
+H3            Jul 2026   makes video with sound
+H3 Image      Nov 2026   makes images
+Music3        Aug 2026   makes music`, "", "text"]]],
+      ["Gọi API", "Calling the API",
+        "Dùng lại thư viện OpenAI, chỉ đổi địa chỉ và khóa.",
+        "Reuse the OpenAI library with a different address and key.",
+        [[`# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["MINIMAX_API_KEY"],
+    base_url="https://api.minimax.io/v1",
+)
+reply = client.chat.completions.create(
+    model="MiniMax-M4",
+    reasoning_effort="low",
+    messages=[{"role": "user", "content": "Explain a database index in one sentence."}],
+)
+print(reply.choices[0].message.content)`, "", "python"]]],
+      ["Thử qua Ollama", "Trying it through Ollama",
+        "Đuôi `:cloud` nghĩa là model chạy trên server của Ollama, dữ liệu vẫn đi ra ngoài.",
+        "The `:cloud` suffix means it runs on Ollama's servers, so data still leaves your machine.",
+        [[`ollama run minimax-m3:cloud`, "", "sh"]]]
+    ]]
+  ],
+  "hy": [
+    ["Dùng Tencent Hy", "Using Tencent Hy", [
+      ["Các bản hiện có", "Available versions",
+        "Danh sách lấy tháng 12/2026.",
+        "This list is from December 2026.",
+        [[`Hy4.1-flash        220B total, 12B active, images
+Hy4.1-flash-INT4   same model, 4-bit
+Hy4-flash          Nov 2026, older
+Hy-MT3-1.8B, 7B    translation, small, Apache-2.0`, "", "text"]]],
+      ["Chạy trên server", "Running on a server",
+        "Lệnh rút gọn từ tài liệu của Tencent, dùng image vLLM dựng sẵn và 8 GPU.",
+        "A shortened command from Tencent's docs, using a prebuilt vLLM image and 8 GPUs.",
+        [[`docker run --gpus all -p 8000:8000 --ipc=host \\
+  -v ~/.cache/huggingface:/root/.cache/huggingface \\
+  vllm/vllm-openai:hy41-flash tencent/Hy4.1-flash-INT4 \\
+  --tensor-parallel-size 8 \\
+  --served-model-name hy4.1-flash`, "", "sh"]]],
+      ["Gọi từ code", "Calling it from code",
+        "Server ở trên nhận kiểu gọi của OpenAI, nên dùng lại thư viện đó.",
+        "The server above accepts OpenAI-style calls, so reuse that library.",
+        [[`# pip install openai
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8000/v1", api_key="EMPTY")
+reply = client.chat.completions.create(
+    model="hy4.1-flash",
+    messages=[{"role": "user", "content": "Translate to English: Xin chào"}],
+    extra_body={"chat_template_kwargs": {"reasoning_effort": "no_think"}},
+)
+print(reply.choices[0].message.content)`, "", "python"]]]
+    ]]
+  ],
   "kimi": [
     ["Dùng Kimi", "Using Kimi", [
       ["Các đời Kimi", "Kimi versions",

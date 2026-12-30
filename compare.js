@@ -8,6 +8,16 @@ const TOGETHER = new Set([
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
 ]);
 const VERSUS = {
+  "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
+  "muse-glimmer/qwen": ["Agent viết code, cần đọc cả video","Cần nhiều cỡ, mạnh tiếng Việt, Nhật, Trung","Coding agents that also read video","You want many sizes and strong Vietnamese, Japanese and Chinese"],
+  "muse-glimmer/muse": ["Tải model về tự chạy","Cần agent có sẵn trong terminal","You want a model to download and run","You want a ready-made agent in the terminal"],
+  "gpt-oss/gemma": ["Suy luận nhiều bước, chỉ cần chữ","Cần đọc ảnh, hoặc máy yếu hơn 16 GB","Multi-step reasoning with text only","You need image input, or have under 16 GB"],
+  "gpt-oss/qwen": ["Muốn model của OpenAI, mức suy nghĩ dễ chỉnh","Cần bản mới hơn, nhiều cỡ hơn","You want an OpenAI model with simple effort levels","You want newer versions and more sizes"],
+  "gpt-oss/openai-api": ["Dữ liệu phải ở lại máy, không trả theo token","Cần model GPT mới và mạnh nhất","Data must stay local with no per-token bill","You need the newest and strongest GPT models"],
+  "minimax/kimi": ["Cần đọc video, model nhẹ hơn để tự host","Cần model mạnh nhất cho agent chạy dài","You need video input, or a lighter model to host","You want the strongest model for long-running agents"],
+  "minimax/deepseek": ["Cần đọc ảnh và video dài","Cần giấy phép MIT, giá thấp","You need long image and video input","You want an MIT licence and low prices"],
+  "hy/deepseek": ["Tự host bản nhẹ hơn, cần dịch thuật","Cần giấy phép MIT đơn giản, cộng đồng lớn","You host a lighter model, or need translation","You want a simple MIT licence and a large community"],
+  "hy/glm": ["Cần chạy nhẹ, gọi số lượng lớn","Ưu tiên agent viết code","You need light, high-volume use","Coding agents come first"],
   "kimi/deepseek": ["Agent chạy dài, tài liệu tới 1 triệu token","Cần giá thấp, giấy phép MIT đơn giản","Long-running agents and inputs up to 1 million tokens","You want low prices and a simple MIT licence"],
   "kimi/glm": ["Cần model mạnh nhất qua API, có đọc ảnh","Công ty muốn tự host bản nhẹ hơn, giấy phép MIT","You want the strongest model over an API, with images","You want to host a lighter, MIT-licensed version"],
   "glm/deepseek": ["Ưu tiên agent viết code","Ưu tiên giá rẻ khi gọi nhiều","Coding agents come first","Low cost at high volume comes first"],

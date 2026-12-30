@@ -1,6 +1,7 @@
 // Logo lấy qua CDN từ hai bộ icon mở: Devicon (có màu) và Simple Icons (đen trắng, tiền tố "si:").
 // Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. null = không có logo.
 const LOGO_NAMES = {
+  "muse-glimmer": "si:meta", "gpt-oss": "si13:openai", "minimax": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/minimax-color.svg", "hy": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/hunyuan-color.svg",
   "kimi": "si:moonshotai", "glm": "si:zdotai", "mistral": "si:mistralai", "llama": "si:meta", "grok-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "grok": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "gemma": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg",
   "claude-api": "claude", "openai-api": "si13:openai", "gemini-api": "si:googlegemini",
   notepadpp: "si:notepadplusplus", nano: "si:nano", codeblocks: "si:codeblocks", devcpp: "https://cdn.jsdelivr.net/gh/Embarcadero/Dev-Cpp@v6.3/Help/logo.png",

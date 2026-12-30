@@ -3,6 +3,22 @@
 const D = (howVi, noteVi, howEn, noteEn, code) => ({ vi: [howVi, noteVi], en: [howEn, noteEn], code });
 
 const DEEP = {
+  "muse-glimmer": D("Bản nén được train bằng cách học theo bản gốc ngay trong lúc nén, nên mất ít chất lượng: Meta đo được khoảng 1 đến 2%. Một model nháp nhỏ đi kèm đoán trước vài token để chạy nhanh hơn.",
+    "`reasoning_effort` mặc định là `xhigh`, hạ xuống `low` cho câu hỏi đơn giản để đỡ chờ. Context càng dài càng tốn VRAM, nên đừng mở hết 1 triệu token trên máy cá nhân.",
+    "The quantized versions were trained to imitate the original while being compressed, so little quality is lost: Meta measured about 1 to 2%. A small draft model guesses a few tokens ahead to speed things up.",
+    "`reasoning_effort` defaults to `xhigh`; use `low` for simple questions to wait less. Longer context takes more VRAM, so don't open the full 1 million tokens on a personal machine."),
+  "gpt-oss": D("Cả hai là MoE: bản 20b có 21 tỉ tham số nhưng mỗi token chỉ dùng 3,6 tỉ, nên chạy nhanh so với cỡ của nó. Trọng số được nén sẵn ở 4 bit ngay từ hãng.",
+    "Model được train theo định dạng hội thoại harmony. Ollama, vLLM tự lo phần này, còn nếu gọi `model.generate` trực tiếp thì phải áp chat template. Phần suy nghĩ hiện ra đầy đủ, dùng để debug, đừng cho khách xem.",
+    "Both are MoE: the 20b has 21 billion parameters but uses 3.6 billion per token, so it's fast for its size. The weights ship already compressed to about 4 bits.",
+    "The models were trained on the harmony chat format. Ollama and vLLM handle it, but if you call `model.generate` directly you must apply the chat template. The full reasoning is visible for debugging; don't show it to users."),
+  "minimax": D("Attention thường tốn kém dần khi văn bản dài ra. MiniMax dùng attention thưa, mỗi token chỉ nhìn một phần văn bản, nên đọc 1 triệu token nhẹ hơn hẳn đời M2.",
+    "Đọc giấy phép trước khi tự host: bản M3 đòi ghi Built with MiniMax M3, gửi thông báo cho hãng khi dùng thương mại, và xin phép nếu doanh thu trên 20 triệu USD mỗi năm.",
+    "Normal attention gets costly as text grows. MiniMax uses sparse attention, where each token looks at only part of the text, so 1 million tokens cost far less than with M2.",
+    "Read the licence before hosting: M3 asks you to show Built with MiniMax M3, notify the company of commercial use, and get permission above 20 million USD in yearly revenue."),
+  "hy": D("Trong 220 tỉ tham số có khoảng 64 tỉ là bảng tra Engram: các cụm hai, ba từ hay gặp được lưu sẵn để tra, thay vì tính lại. Phần còn lại là MoE, mỗi token chỉ bật 16 trong 512 chuyên gia.",
+    "Bản INT4 đỡ tốn bộ nhớ hơn, và lệnh mẫu của hãng dùng 8 GPU. Câu hỏi đơn giản thì đặt mức suy nghĩ `no_think` để trả lời ngay.",
+    "About 64 of its 220 billion parameters are an Engram lookup table: common two- and three-token phrases are stored and looked up instead of recomputed. The rest is MoE, with 16 of 512 experts active per token.",
+    "The INT4 version takes less memory, and Tencent's sample command uses 8 GPUs. For simple questions, set the effort to `no_think` for an immediate answer."),
   "kimi": D("Kimi là MoE cỡ 3 nghìn tỉ tham số: mỗi token chỉ kích hoạt một phần nhỏ các chuyên gia, nhưng toàn bộ trọng số vẫn phải nằm trong bộ nhớ của cụm máy. Khi trả lời, model suy nghĩ trước, mức suy nghĩ chỉnh bằng `reasoning_effort`.",
     "`reasoning_effort` mặc định là `max`, hạ xuống `low` cho việc đơn giản để nhanh và rẻ hơn. Bán lại model dưới dạng API mà doanh thu cả năm trên 20 triệu USD thì phải ký thỏa thuận riêng với Moonshot, dùng nội bộ thì không cần.",
     "Kimi is a 3-trillion-class MoE: each token activates only a few experts, yet all the weights must sit in the cluster's memory. It thinks before answering, and `reasoning_effort` sets how much.",

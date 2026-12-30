@@ -1,5 +1,9 @@
 // Mỗi ga một câu bằng lời thường, đọc trước khi vào phần kỹ thuật: [tiếng Việt, tiếng Anh].
 const PLAIN = {
+  "muse-glimmer": ["Model AI mới của Meta, chạy được trên máy tính có card đồ họa mạnh.","Meta's newer AI model, which runs on a computer with a strong graphics card."],
+  "gpt-oss": ["Model của OpenAI cho tải miễn phí về máy, khác với ChatGPT.","OpenAI's free model to download, separate from ChatGPT."],
+  "minimax": ["Các model AI của hãng MiniMax: viết code, tạo video, làm nhạc.","MiniMax's AI models for coding, making video and music."],
+  "hy": ["Model AI của Tencent, hãng làm WeChat, nhẹ và rẻ so với sức của nó.","AI models from Tencent, the maker of WeChat, light and cheap for their strength."],
   "kimi": ["Model AI của hãng Moonshot, giỏi code và việc dài hơi, thường dùng qua mạng.","Moonshot's AI model, good at code and long tasks, usually used online."],
   "glm": ["Các model AI của hãng Z.ai, nổi vì viết code tốt và cho tải miễn phí.","Z.ai's AI models, known for good coding and free downloads."],
   "mistral": ["Các model AI của một hãng Pháp, có cả bản nhỏ chạy trên laptop.","AI models from a French company, including small ones for laptops."],

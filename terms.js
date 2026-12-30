@@ -1,5 +1,9 @@
 // mã công nghệ: [phân loại tiếng Anh, license, từ khóa kỹ thuật]
 const TERMS = {
+  "muse-glimmer": ["Open-weight LLM", "Apache-2.0", "30B dense, 1M context, quantization-aware distillation, multimodal, agentic, reasoning effort, muse-inference"],
+  "gpt-oss": ["Open-weight LLM", "Apache-2.0", "gpt-oss-20b, gpt-oss-120b, MoE, harmony format, reasoning effort, tool calling, quantization"],
+  "minimax": ["Model family, mostly open-weight", "MiniMax community licence", "MiniMax M4, M3.1 Flash, MoE, 1M context, sparse attention, Hailuo, video, music"],
+  "hy": ["Open-weight LLM family", "Tencent Hy licence (modified Apache-2.0)", "Hunyuan, Hy4.1 flash, MoE, Engram, INT4, 1M context, computer use, Hy-MT translation"],
   "kimi": ["Open-weight LLM family", "Kimi licence (modified MIT)", "MoE, Kimi K3.1 Pro, 1M context, multimodal, agentic, reasoning effort, OpenAI-compatible API"],
   "glm": ["Open-weight LLM family", "MIT or GLM licence, by model", "MoE, GLM-5.4, GLM-5.3-Flash, Z.ai, Loop Transformer, agentic coding, reasoning effort"],
   "mistral": ["LLM family, mostly open-weight", "Apache-2.0 or Mistral licence, by model", "Mistral Large 4, Ministral 3, Mistral 5 Nano, Codestral, Mixtral, MoE, multilingual"],
