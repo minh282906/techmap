@@ -1,5 +1,5 @@
 // Logo lấy qua CDN từ hai bộ icon mở: Devicon (có màu) và Simple Icons (đen trắng, tiền tố "si:").
-// Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. null = không có logo.
+// Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. "icons/..." là file trong repo.
 const LOGO_NAMES = {
   "muse-glimmer": "si:meta", "gpt-oss": "si13:openai", "minimax": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/minimax-color.svg", "hy": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/hunyuan-color.svg",
   "kimi": "si:moonshotai", "glm": "si:zdotai", "mistral": "si:mistralai", "llama": "si:meta", "grok-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "grok": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "gemma": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg",
@@ -22,14 +22,17 @@ const LOGO_NAMES = {
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
-  // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
-  flash: null, phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, llamacpp: null
+  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash lấy từ Wikimedia Commons.
+  flash: "icons/flash.svg", phaser: "icons/phaser.png", jax: "icons/jax.svg", pingora: "icons/pingora.png", jq: "icons/jq.svg", rscode: "icons/rscode.png", kiri: "icons/kiri.png", orbstack: "icons/orbstack.png", llamacpp: "icons/llamacpp.svg",
+  pip: "pypi",
+  // Không có logo riêng: tự vẽ.
+  vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };
 
 function logoUrl(id) {
   const name = id in LOGO_NAMES ? LOGO_NAMES[id] : id;
   if (!name) return "";
-  if (name.startsWith("https:")) return name;
+  if (/^(https:|icons\/)/.test(name)) return name;
   // Bản 16 đã bỏ icon OpenAI nên lấy từ bản 13.
   if (name.startsWith("si13:")) return `https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${name.slice(5)}.svg`;
   if (name.startsWith("si:")) return `https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/${name.slice(3)}.svg`;
