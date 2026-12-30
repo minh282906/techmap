@@ -180,9 +180,10 @@ const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
 
 function stationView(s, t) {
   const i = s.techs.indexOf(t), versus = versusTable(s, t, ""), pairs = versusTable(s, t, "", true);
-  const side = (o, label) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${o.name}<small>${s.letter}-${o.no}</small></a>` : "<span></span>";
+  const arrow = (d) => `<svg viewBox="0 0 10 16" aria-hidden="true"><path d="${d}"/></svg>`;
+  const side = (o, label, before, after) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${before}<span>${o.name}<small>${s.letter}-${o.no}</small></span>${after}</a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
-    `<nav class="sides">${side(s.techs[i - 1], ui.prev)}${side(s.techs[i + 1], ui.next)}</nav>`) + `
+    `<nav class="sides">${side(s.techs[i - 1], ui.prev, arrow("M8 2 2 8l6 6"), "")}${side(s.techs[i + 1], ui.next, "", arrow("m2 2 6 6-6 6"))}</nav>`) + `
     <p class="plain">${say(...PLAIN[t.id])}</p>
     <p class="famous"><span>${ui.famous}</span>${t.pros[0]}</p>
     <p>${t.what}</p>
@@ -192,7 +193,7 @@ function stationView(s, t) {
     <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
     ${pairs ? `<section class="against"><h3>${ui.together}</h3>${pairs}</section>` : ""}
     ${versus ? `<section class="against"><h3>${ui.compare}</h3>${versus}</section>` : ""}
-    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official}</a></p>`;
+    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official} <span aria-hidden="true">↗</span></a></p>`;
 }
 
 // Biển của ga đã đóng: xám, không có ga trước ga sau, thay bằng năm mở và ngày đóng.
@@ -203,7 +204,7 @@ function closedView(s, t) {
     <p class="plain">${t.what}</p>
     <dl>${row(ui.why, t.why)}${row(ui.legacy, t.legacy)}</dl>
     <section class="trip"><h3>${ui.instead}</h3><ol>${next}</ol></section>
-    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.source}</a></p>`;
+    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.source} <span aria-hidden="true">↗</span></a></p>`;
 }
 
 // Bảng của cả tuyến: điểm mạnh và cái giá của từng ga.
