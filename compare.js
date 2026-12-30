@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn"
 ]);
 const VERSUS = {
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
@@ -303,6 +303,8 @@ const VERSUS = {
   "redis/dynamodb": ["Dữ liệu tạm trong RAM, cấu trúc như sorted set, stream","Cần lưu bền, tự mở rộng trên AWS","You keep temporary in-memory data and use sorted sets or streams","You need durable storage that scales itself on AWS"],
   "numpy/scipy": ["Tạo mảng và tính toán cơ bản trên mảng","Thuật toán làm sẵn: tối ưu, tích phân, kiểm định","Creating arrays and doing basic maths on them","Ready-made algorithms: optimisation, integration, tests"],
   "pandas/matplotlib": ["Đọc, lọc, tính bảng số liệu","Vẽ kết quả thành hình","Loading, filtering and computing tables","Turning the results into charts"],
+  "matplotlib/seaborn": ["Cần kiểm soát từng chi tiết trên hình","Muốn biểu đồ thống kê đẹp nhanh từ bảng pandas","You need control over every detail of the figure","You want good statistical charts quickly from a pandas table"],
+  "pandas/seaborn": ["Đọc, lọc, sắp bảng số liệu","Vẽ thẳng từ bảng đó","Loading, filtering and shaping the table","Drawing straight from that table"],
   "matplotlib/d3": ["Vẽ bằng Python, xuất ra file ảnh cho báo cáo","Biểu đồ tương tác, chạy động trên trang web","You draw in Python and export images for reports","You want interactive, animated charts on a web page"],
   "scipy/sklearn": ["Giải phương trình, tối ưu, kiểm định thống kê","Train model dự đoán từ dữ liệu","You solve equations, optimise or run statistical tests","You train models that predict from data"],
   "numpy/pandas": ["Tính trên mảng số: đại số tuyến tính, ảnh, tín hiệu","Xử lý bảng có tên cột, nhiều kiểu dữ liệu, thời gian","Compute on number arrays: linear algebra, images, signals","Work on tables with named columns, mixed types and dates"],
