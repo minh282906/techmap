@@ -6905,6 +6905,96 @@ plot(x, sin.(x), label = "sin", xlabel = "x")
 savefig("sin.png")`, ""]]]
     ]]
   ],
+  markdown: [
+    ["Viết tài liệu", "Writing documents", [
+      ["Cú pháp cơ bản", "Basic syntax",
+        "Dấu `#` là tiêu đề, `**` là chữ đậm, `-` là danh sách. Nhớ để một dòng trống giữa các khối. Muốn xuống dòng trong cùng một đoạn thì kết thúc dòng bằng dấu `\\`.",
+        "`#` makes a heading, `**` makes bold and `-` makes a list. Leave a blank line between blocks. To break a line inside a paragraph, end it with `\\`.",
+        [[`# Shop
+
+A small online shop built with **Django**.
+
+## Run it locally
+
+1. Install the dependencies
+2. Start the server
+
+- Docs: [setup guide](docs/setup.md)
+- Screenshot: ![Home page](docs/home.png)
+
+> Needs Python 3.12 or newer.`, "", "text"]]],
+      ["Bảng, checklist, code", "Tables, checklists, code",
+        "Phần này thuộc bản mở rộng của GitHub (GFM), nhiều nơi khác cũng hỗ trợ. Ghi tên ngôn ngữ sau ba dấu backtick để code được tô màu.",
+        "These come from GitHub's extended version (GFM), which many other tools support too. Put the language name after the three backticks to get highlighting.",
+        [[`| Command | What it does |
+| --- | --- |
+| \`uv sync\` | Install packages |
+| \`uv run pytest\` | Run the tests |
+
+- [x] Cart
+- [ ] Payment
+
+\`\`\`python
+print("Hello")
+\`\`\``, "", "text"]]],
+      ["Sơ đồ, công thức", "Diagrams, formulas",
+        "GitHub vẽ được sơ đồ Mermaid và công thức viết theo cú pháp LaTeX ngay trong Markdown. Nơi khác có thể chỉ hiện chữ thô, nên thử trước ở chỗ bạn sẽ đăng.",
+        "GitHub draws Mermaid diagrams and LaTeX-style formulas inside Markdown. Other tools may show only the raw text, so test where you plan to publish.",
+        [[`\`\`\`mermaid
+flowchart LR
+  Browser --> Caddy --> Django --> PostgreSQL
+\`\`\`
+
+Total: $\\sum_{i=1}^{n} p_i q_i$`, "", "text"]]]
+    ]]
+  ],
+  latex: [
+    ["Cơ bản", "Basics", [
+      ["Tài liệu đầu tiên", "A first document",
+        "Phần trước `\\begin{document}` khai báo loại tài liệu và gói cần dùng, phần sau là nội dung. Có tiếng Việt thì compile bằng LuaLaTeX hoặc XeLaTeX với gói `fontspec` là gọn nhất.",
+        "Everything before `\\begin{document}` sets the document type and packages; the content comes after. For Vietnamese text, the simplest route is LuaLaTeX or XeLaTeX with the `fontspec` package.",
+        [[`\\documentclass[12pt]{article}
+\\usepackage{fontspec}   % Unicode fonts, needs LuaLaTeX or XeLaTeX
+
+\\title{Báo cáo thực tập}
+\\author{Nguyễn An}
+
+\\begin{document}
+\\maketitle
+\\tableofcontents
+
+\\section{Giới thiệu}
+Chữ \\textbf{đậm} và \\emph{nghiêng}.
+\\end{document}`, "", "text"],
+        [`latexmk -lualatex report.tex   # runs as many passes as needed
+latexmk -c                     # remove temporary files`, "", "sh"]]],
+      ["Công thức toán", "Maths",
+        "Công thức trong dòng đặt giữa hai dấu `$`. Công thức đứng riêng dùng môi trường `equation` để có số thứ tự. Cú pháp này cũng dùng được ở KaTeX, MathJax trên web và công thức trong Markdown của GitHub.",
+        "Inline maths goes between `$` signs. For a numbered formula on its own line, use the `equation` environment. The same syntax works in KaTeX and MathJax on the web, and in GitHub Markdown.",
+        [[`The mean is $\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i$.
+
+\\begin{equation}
+  \\sigma = \\sqrt{\\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\bar{x})^2}
+  \\label{eq:std}
+\\end{equation}
+
+Equation~\\ref{eq:std} gives the standard deviation.`, "", "text"]]],
+      ["Hình, bảng, trích dẫn", "Figures, tables, citations",
+        "Đặt `\\label` ngay sau `\\caption` rồi gọi bằng `\\ref`, số sẽ tự đúng khi bạn thêm bớt hình. Dấu `??` trong PDF nghĩa là cần compile thêm lần nữa hoặc sai tên nhãn. `\\includegraphics` cần gói `graphicx`.",
+        "Put `\\label` right after `\\caption` and refer to it with `\\ref`, and numbers stay right as you add or remove figures. `??` in the PDF means you need another pass or the label is misspelt. `\\includegraphics` needs the `graphicx` package.",
+        [[`\\begin{figure}[ht]
+  \\centering
+  \\includegraphics[width=0.8\\linewidth]{loss.pdf}
+  \\caption{Training loss}
+  \\label{fig:loss}
+\\end{figure}
+
+Figure~\\ref{fig:loss} follows the method of~\\cite{vaswani2017}.
+
+\\bibliographystyle{plain}
+\\bibliography{refs}   % reads refs.bib`, "", "text"]]]
+    ]]
+  ],
   solidity: [
     ["Cơ bản", "Basics", [
       ["Hợp đồng đầu tiên", "A first contract",

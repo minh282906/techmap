@@ -139,6 +139,16 @@ const STAGES = [
           ["Chuẩn của hệ EVM", "Tooling tốt: Foundry, Hardhat", "Thư viện audit sẵn OpenZeppelin"],
           ["Lỗi sau deploy khó sửa, mất tiền thật", "Gas giới hạn cách thiết kế"],
           "Token, DeFi, logic on-chain cần minh bạch.", "Ứng dụng không cần đồng thuận phi tập trung.", "https://soliditylang.org")
+      ]],
+      ["Ngôn ngữ đánh dấu, tài liệu", [
+        T("markdown", "Markdown", "Ngôn ngữ đánh dấu cho tài liệu", "Văn bản thuần với ký hiệu nhẹ, đọc được cả khi chưa render, chuyển thành HTML. CommonMark là spec chuẩn, GitHub Flavored Markdown thêm bảng, checklist và khối code có tô màu.",
+          ["Học trong vài phút, đọc được ngay ở dạng thô", "GitHub, GitLab và nhiều công cụ hiển thị sẵn", "Diff rõ ràng trong Git"],
+          ["Mỗi nơi hỗ trợ một phần cú pháp mở rộng khác nhau", "Gần như không chỉnh được dàn trang"],
+          "README, tài liệu dự án, changelog, issue, file hướng dẫn cho AI agent.", "Bài báo nhiều công thức hoặc bản in cần dàn trang chính xác: dùng LaTeX.", "https://commonmark.org"),
+        T("latex", "LaTeX", "Hệ thống soạn thảo, dàn trang tài liệu", "Bộ macro trên engine TeX. Bạn viết nội dung kèm lệnh, compiler dàn trang rồi xuất PDF. Tự đánh số chương, hình, công thức, tham chiếu chéo và tài liệu tham khảo.",
+          ["Công thức toán đẹp và chuẩn", "Tự đánh số, mục lục, trích dẫn", "Nhiều tạp chí, hội nghị có sẵn template"],
+          ["Thông báo lỗi khó đọc", "Bộ cài đầy đủ nặng vài GB", "Chỉnh vị trí hình và bảng mất công"],
+          "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org")
       ]]
     ]
   },

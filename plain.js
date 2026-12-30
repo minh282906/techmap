@@ -27,6 +27,9 @@ const PLAIN = {
   julia: ["Ngôn ngữ cho tính toán khoa học, viết dễ như Python mà chạy gần nhanh như C.", "A language for scientific computing, easy like Python but nearly as fast as C."],
   solidity: ["Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.", "The language for programs that run on the Ethereum blockchain."],
 
+  markdown: ["Viết tài liệu bằng vài ký hiệu đơn giản như # và *, GitHub tự hiện thành trang đẹp.", "Write documents with a few simple symbols like # and *, and GitHub shows them as a neat page."],
+  latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
+
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
   zsh: ["Giống Bash nhưng gợi ý lệnh tốt hơn, là mặc định trên máy Mac.", "Like Bash with better suggestions, and the default on Macs."],
   pwsh: ["Nơi gõ lệnh để điều khiển và tự động hóa máy Windows.", "Where you type commands to control and automate Windows."],

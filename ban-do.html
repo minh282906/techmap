@@ -115,7 +115,7 @@ const POS = {
   windows: [9, 0, "a"], macos: [12, 0, "a"], android: [17, 0, "a"], ios: [21, 0, "a"], steam: [24.5, 0, "a"], epic: [26.8, 0, "a"], itch: [29, 0, "a"], chrome: [31, 0, "a"], safari: [33, 0, "a"], firefox: [35, 0, "a"],
   webflow: [22, 3.6, "a"], wordpress: [24, 3.6, "a"], d3: [25.9, 3.6, "a"], threejs: [27.6, 3.6, "a"], jquery: [29.4, 3.6, "a"], htmx: [31.2, 3.6, "a"], alpinejs: [33, 3.6, "a"],
   tailwind: [10, 7, "r"], sass: [12, 5.4, "a"], bootstrap: [13.7, 5.4, "a"], mui: [15.6, 5.4, "a"], react: [17.6, 5.4, "ar"], redux: [19.6, 5.4, "a"], vue: [20.9, 5.4, "a"], angular: [22.5, 5.4, "a"], svelte: [24.2, 5.4, "a"], solidjs: [26, 5.4, "a"], nextjs: [27.8, 5.4, "a"], nuxt: [29.4, 5.4, "a"], remix: [31.2, 5.4, "a"], astro: [33, 5.4, "a"],
-  electron: [21, 7, "a"], tauri: [23, 7, "a"], qt: [25, 7, "a"], swift: [44, 7, "r"], kotlin: [44, 4.8, "r"], dart: [44, 2, "r"],
+  electron: [21, 7, "a"], tauri: [23, 7, "a"], qt: [25, 7, "a"], swift: [44, 7, "r"], kotlin: [44, 4.8, "r"], dart: [44, 2, "r"], markdown: [46, -0.2, "b"], latex: [48, -0.2, "b"],
   uv: [7, 8.5, "b"], pnpm: [7.8, 7, "a"], yarn: [6.1, 7, "a"],
   postman: [12.5, 8.3, "a"], selenium: [14.3, 8.3, "a"], cypress: [16, 8.3, "a"], playwright: [17.8, 8.3, "a"], vitest: [19.6, 8.3, "a"], jest: [21.1, 8.3, "a"], rollup: [22.6, 8.3, "a"], webpack: [24.3, 8.3, "a"], vite: [26, 8.3, "a"], maven: [28, 8.3, "a"], gradle: [29.8, 8.3, "a"], cmake: [31.7, 8.3, "a"],
   solidity: [-3.9, 10, "a"], julia: [-1.9, 10, "a"], r: [-0.3, 10, "a"], python: [4, 10, "al"], javascript: [10, 10, "ar"], typescript: [17, 10, "a"], php: [19, 10, "a"], ruby: [20.4, 10, "a"], lua: [21.7, 10, "a"], go: [23, 10, "a"], rust: [24.3, 10, "a"], c: [25.6, 10, "a"], zig: [26.9, 10, "a"], java: [29.2, 10, "a"], scala: [31.2, 10, "a"], elixir: [32.7, 10, "a"], haskell: [34.4, 10, "a"], csharp: [37, 10, "a"], cpp: [40.4, 10, "a"],
@@ -145,7 +145,7 @@ for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o
 // Đường đi: mã ga, [x, y] là điểm rẽ, [mã ga, dx, dy] là đi lệch một chút vì chạy song song tuyến khác.
 const s = 0.09;
 const ROUTES = {
-  "ngon-ngu": ["solidity", "julia", "r", "python", "javascript", "typescript", "php", "ruby", "lua", "go", "rust", "c", "zig", "java", "scala", "elixir", "haskell", [36.1, 10], [36.2, 10 - s], ["csharp", 0, -s], ["cpp", 0, -s], [42, 10 - s], [44 - s, 8], ["swift", -s, 0], ["kotlin", -s, 0], ["dart", -s, 0]],
+  "ngon-ngu": ["solidity", "julia", "r", "python", "javascript", "typescript", "php", "ruby", "lua", "go", "rust", "c", "zig", "java", "scala", "elixir", "haskell", [36.1, 10], [36.2, 10 - s], ["csharp", 0, -s], ["cpp", 0, -s], [42, 10 - s], [44 - s, 8], ["swift", -s, 0], ["kotlin", -s, 0], ["dart", -s, 0], [44 - s, -0.2], "markdown", "latex"],
   "terminal": ["bash", "zsh", "pwsh", "curl", "jq", "ssh", "ripgrep", [5.5, 15.7], [4, 14.2], "tmux", "pip", [5.5, 8.5], "uv", [8.5, 8.5], "npm", [10 - s, 8.3], [8.7, 7], "pnpm", "yarn", [5.5, 7], [4, 5.7], "apt", "homebrew", [4, 1.2], [5.2, 0], "winget"],
   "giao-dien-web": [["html-css-js", s, 0], ["tailwind", s, 0], [10 + s, 6.6], [11.2, 5.4], "sass", "bootstrap", "mui", "react", "redux", "vue", "angular", "svelte", "solidjs", "nextjs", "nuxt", "remix", "astro", [35, 5.4], [35, 3.6], "alpinejs", "htmx", "jquery", "threejs", "d3", "wordpress", "webflow"],
   "app": ["flutter", [20, 2], [17.6, 4.4], "react-native", [17.6, 5.8], [18.8, 7], "electron", "tauri", "qt", "swiftui", [44 + s, 6.6], ["jetpack-compose", s, 0]],

@@ -33,6 +33,8 @@ const TERMS = {
   r: ["Statistical computing language", "GPL-2.0 / GPL-3.0", "data frame, tidyverse, ggplot2, CRAN, Shiny, vectorization"],
   julia: ["Technical computing language", "MIT", "multiple dispatch, LLVM JIT, type inference, SciML, Pkg, GPU"],
   solidity: ["Smart contract language for the EVM", "GPL-3.0", "EVM, gas, ABI, ERC-20, Foundry, Hardhat, reentrancy"],
+  markdown: ["Markup language for documents", "CC-BY-SA-4.0 (CommonMark spec)", "CommonMark, GFM, front matter, fenced code block, MDX, Pandoc, README"],
+  latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, BibTeX, TikZ, Beamer, Overleaf, KaTeX"],
   bash: ["Unix shell, command language", "GPL-3.0-or-later", "POSIX shell, pipe, redirection, exit code, environment variable, job control, shebang, .bashrc"],
   zsh: ["Unix shell, command language", "MIT-style", "tab completion, globbing, prompt theme, plugin, Oh My Zsh, .zshrc, macOS default shell"],
   pwsh: ["Object-based shell, scripting language", "MIT", "cmdlet, object pipeline, Verb-Noun, module, execution policy, .NET, remoting"],
