@@ -260,8 +260,9 @@ const MORE = {
   solidity: "address anonymous bool bytes32 calldata constant constructor contract emit error event external immutable int256 internal is mapping memory modifier payable pragma pure returns revert solidity storage uint uint96 uint256 unchecked view virtual override"
 };
 const HASH = "(?<=^|\\s)#.*", DASH = "(?<=^|\\s)--.*";
-const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assembly: ";(?= ).*|(?<![:\\w])\\/\\/.*", ruby: HASH, r: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH };
+const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assembly: ";(?= ).*|(?<![:\\w])\\/\\/.*", ruby: HASH, r: HASH, rstudio: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH };
 for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt"]) NOTES[id] = NOTES.python;
+MORE.rstudio = MORE.r;
 MORE.cuda = MORE.cpp + " " + MORE.c;
 const paint = (text, id) => {
   const python = !id && /^\s*(def |import \w+( as|$)|from \w[\w.]* import)|print\(/m.test(text) && !/[{;]$/m.test(text);

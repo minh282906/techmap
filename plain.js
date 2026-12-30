@@ -16,6 +16,7 @@ const PLAIN = {
   nano: ["Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.","Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom."],
   devcpp: ["Phần mềm học C và C++ rất quen ở trường, cài xong là viết và chạy được ngay.","A school favourite for learning C and C++: install it, then write and run code right away."],
   codeblocks: ["Phần mềm miễn phí để viết C và C++, hay gặp trong giáo trình đại học.","A free program for writing C and C++, common in university courses."],
+  rstudio: ["Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.", "Where you write R code for statistics and plots, with results shown right beside it."],
   jupyter: ["Trang ghi chép chạy được code: viết một đoạn, bấm chạy, thấy ngay bảng hoặc biểu đồ bên dưới.","A notebook that runs code: write a bit, run it, and see the table or chart right below."],
   figma: ["Vẽ màn hình app và web ngay trên trình duyệt, cả nhóm cùng sửa một lúc.", "Draw app and web screens in the browser, with the whole team editing at once."],
   penpot: ["Giống Figma nhưng miễn phí và tự cài lên máy của mình được.", "Like Figma, but free, and you can run it on your own server."],
