@@ -6,6 +6,7 @@ const UI = {
     search: "Tìm ga muốn đến", empty: "Không có ga nào khớp. Thử từ khác ngắn hơn.", back: "Trang đầu", path: "Đường dẫn", up: "Lên đầu trang",
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Dễ nhầm với",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
+    shut: "Ga đã đóng", shutOn: "Đóng cửa", why: "Vì sao đóng", legacy: "Để lại gì", instead: "Nên xuống ga nào thay", source: "Nguồn",
     license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
@@ -19,6 +20,7 @@ const UI = {
     search: "Find your station", empty: "No station matches. Try a shorter word.", back: "Home", path: "Breadcrumb", up: "Back to top",
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Easily confused with",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
+    shut: "Closed stations", shutOn: "Closed", why: "Why it closed", legacy: "What it left behind", instead: "Get off here instead", source: "Source",
     license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
@@ -55,7 +57,11 @@ function build(lang) {
       return { ...t, ...own, name: t.name,
         kana: KANA[t.id] || "", kind: lang === "en" ? kind : t.kind, license, words, no: String(++n).padStart(2, "0"), find: plain([t.name, t.kind, kind, words, ...(FAMILY[t.id] || []).flat()].join(" ")) };
     })]);
-    return { id: s.id, name, ask, analogy, what, need, pick, letter, color, jp, rail, groups,
+    const closed = Object.entries(CLOSED).filter(([, c]) => c[0] === s.id).map(([id, [, name, kana, from, to, vi, en, next, url]]) => {
+      const [kind, what, why, legacy] = lang === "en" ? en : vi;
+      return { id, name, kana, from, to, kind, what, why, legacy, next, url, shut: true, find: plain([name, vi[0], en[0]].join(" ")) };
+    });
+    return { closed, id: s.id, name, ask, analogy, what, need, pick, letter, color, jp, rail, groups,
       short: name.replace(/ \(.*/, ""), find: plain(s.name + " " + name), techs: groups.flatMap((g) => g[1]) };
   });
 }
@@ -63,6 +69,7 @@ function build(lang) {
 let lang = "vi", ui = UI.vi, lines = [];
 
 const code = (s, t) => `<span class="code" aria-hidden="true">${s.letter}<b>${t.no}</b></span>`;
+const shutCode = `<span class="code" lang="ja" aria-hidden="true">廃</span>`;
 const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" width="54" height="54" referrerpolicy="no-referrer">` : "";
 const badge = (s) => `<span class="code big" aria-hidden="true">${s.letter}</span>`;
 
@@ -74,7 +81,7 @@ function drawMap() {
   $("search").setAttribute("aria-label", ui.search);
   $("lines").innerHTML = lines.map((s) => `
     <section class="line" style="--c:${s.color}">
-      <svg class="track" aria-hidden="true"><path/></svg>
+      <svg class="track" aria-hidden="true"><path class="bed"/><path class="old"/><path class="on"/></svg>
       ${badge(s)}
       <div class="head"><h2><a href="#khau-${s.id}">${s.name}</a></h2><p>${s.ask}</p></div>
       ${s.groups.map(([title, techs]) => `
@@ -82,6 +89,9 @@ function drawMap() {
           ${s.groups.length > 1 ? `<h3>${title}</h3>` : ""}
           <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span>${t.name}</span></a>`).join("")}</div>
         </div>`).join("")}
+      ${s.closed.length ? `<div class="group shut"><h3>${ui.shut} <span lang="ja">廃駅</span></h3>
+          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${s.closed.map((t) => `<a class="stop" href="#${t.id}">${shutCode}<span>${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
+        </div>` : ""}
     </section>`).join("");
   document.querySelectorAll("#lines .line").forEach((el, i) => explain(el, lines[i].id));
   filter();
@@ -133,10 +143,14 @@ function drawTracks() {
     const box = el.getBoundingClientRect();
     const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; };
     const [x, y] = mid(el.querySelector(".code.big")), curve = 26;
-    const rows = new Map();
-    el.querySelectorAll(".stop:not([hidden]) .code").forEach((c) => { const [cx, cy] = mid(c); rows.set(Math.round(cy), [cx, cy]); });
-    const d = [...rows.values()].map(([cx, cy]) => small.matches ? `M${x} ${y}V${cy}` : `M${x} ${y}V${cy - curve}Q${x} ${cy} ${x + curve} ${cy}H${cx}`);
-    el.querySelector(".track path").setAttribute("d", d.join(""));
+    // Ga đang chạy là nét liền màu tuyến, ga đã đóng là nét đứt màu xám nối tiếp phía dưới.
+    let from = y;
+    for (const [path, group] of [[".on", ".group:not(.shut)"], [".old, .bed", ".shut"]]) {
+      const rows = new Map(), start = from;
+      el.querySelectorAll(`${group} .stop:not([hidden]) .code`).forEach((c) => { const [cx, cy] = mid(c); rows.set(Math.round(cy), [cx, cy]); });
+      const d = [...rows.values()].map(([cx, cy]) => { from = small.matches ? cy : cy - curve; return small.matches ? `M${x} ${start}V${cy}` : `M${x} ${start}V${cy - curve}Q${x} ${cy} ${x + curve} ${cy}H${cx}`; });
+      el.querySelector(".track").querySelectorAll(path).forEach((p) => p.setAttribute("d", d.join("")));
+    }
   });
 }
 
@@ -147,7 +161,7 @@ function filter() {
   const sections = [...document.querySelectorAll(".line")];
   sections.forEach((el, i) => {
     const s = lines[i], whole = s.find.includes(q);
-    el.querySelectorAll(".stop").forEach((a, j) => { a.hidden = !(whole || s.techs[j].find.includes(q)); });
+    el.querySelectorAll(".stop").forEach((a, j) => { a.hidden = !(whole || [...s.techs, ...s.closed][j].find.includes(q)); });
     const groups = el.querySelectorAll(".group");
     groups.forEach((g) => { g.hidden = !any(g.querySelectorAll(".stop")); });
     el.hidden = !any(groups);
@@ -179,6 +193,17 @@ function stationView(s, t) {
     ${pairs ? `<section class="against"><h3>${ui.together}</h3>${pairs}</section>` : ""}
     ${versus ? `<section class="against"><h3>${ui.compare}</h3>${versus}</section>` : ""}
     <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official}</a></p>`;
+}
+
+// Biển của ga đã đóng: xám, không có ga trước ga sau, thay bằng năm mở và ngày đóng.
+function closedView(s, t) {
+  const next = t.next.map((id) => { const l = lines.find((x) => x.techs.some((o) => o.id === id)), o = l.techs.find((x) => x.id === id); return `<li style="--c:${l.color}"><a href="#${id}">${code(l, o)}<span>${o.name}</span></a></li>`; }).join("");
+  return `<div class="closed">${sign(`${shutCode}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
+    `<div class="sides"><span>${t.from}</span><span class="stamp" lang="ja">廃駅</span><span>${t.to}<small>${ui.shutOn}</small></span></div>`)}</div>
+    <p class="plain">${t.what}</p>
+    <dl>${row(ui.why, t.why)}${row(ui.legacy, t.legacy)}</dl>
+    <section class="trip"><h3>${ui.instead}</h3><ol>${next}</ol></section>
+    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.source}</a></p>`;
 }
 
 // Bảng của cả tuyến: điểm mạnh và cái giá của từng ga.
@@ -323,16 +348,16 @@ function show(moved) {
   // Link cũ từ hồi HTML và CSS còn chung một ga.
   if (/^#(doc-)?html-css-js\b/.test(location.hash)) history.replaceState(null, "", location.hash.replace(/html-css-js.*/, "html"));
   const hash = location.hash.slice(1), [key, chapter] = hash.replace(/^doc-/, "").split("~"), detail = $("detail"), reader = $("reader");
-  const s = lines.find((l) => key === `khau-${l.id}` || l.techs.some((t) => t.id === key));
-  const t = s && s.techs.find((x) => x.id === key);
-  const reading = !!t && hash.startsWith("doc-"), n = reading && LESSONS[key]?.[chapter - 1] ? +chapter : 0, was = document.body.classList.contains("reading");
+  const s = lines.find((l) => key === `khau-${l.id}` || [...l.techs, ...l.closed].some((t) => t.id === key));
+  const t = s && [...s.techs, ...s.closed].find((x) => x.id === key);
+  const reading = !!t && !t.shut && hash.startsWith("doc-"), n = reading && LESSONS[key]?.[chapter - 1] ? +chapter : 0, was = document.body.classList.contains("reading");
   if (reading && !was && !small.matches) mapScroll = scrollY;
   document.body.classList.toggle("reading", reading);
   reader.innerHTML = reading ? readerView(s, t, n) : "";
   reader.style.setProperty("--c", s ? s.color : "");
   document.body.style.setProperty("--line", s ? s.color : "");
   detail.style.setProperty("--c", s ? s.color : "#ff9500");
-  detail.innerHTML = (s ? crumbs(t ? [["#", ui.back], [`#khau-${s.id}`, s.short]] : [["#", ui.back]]) : "") + (t ? stationView(s, t) : s ? lineView(s) : homeView());
+  detail.innerHTML = (s ? crumbs(t ? [["#", ui.back], [`#khau-${s.id}`, s.short]] : [["#", ui.back]]) : "") + (t ? (t.shut ? closedView : stationView)(s, t) : s ? lineView(s) : homeView());
   if (s) { explain(detail, s.id); if (reading) explain(reader.querySelector(".text"), s.id); }
   hideTip();
   document.body.classList.toggle("open", !!s);

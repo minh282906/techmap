@@ -88,6 +88,22 @@ body.reading #up { right: 24px; }
 .stop[aria-current] > span:last-child { font-weight: 700; text-decoration: none; }
 .stop[aria-current] > span:last-child::after { content: ""; position: absolute; left: calc(50% - 16px); bottom: -7px; width: 32px; height: 3px; background: var(--c); }
 
+/* Ga đã đóng: đường ray nét đứt, vòng tròn xám, tên mờ */
+.track .bed { stroke: var(--bg); }
+.track .old { stroke: #5d626a; stroke-dasharray: 10 7; }
+.shut .code, .closed .code { border-color: #5d626a; border-style: dashed; background: var(--bg); color: #a7acb4; font-size: 0.9375rem; }
+.shut .stop { --c: #5d626a; color: var(--muted); }
+.shut .stop[aria-current] .code { background: #33373d; }
+.shut .stop small { display: block; font-size: 0.75rem; font-weight: 500; }
+.closed { --c: #5d626a; }
+.closed .plate h2, .closed .plate .kana { color: #a7acb4; }
+.closed .logo { filter: grayscale(1); opacity: 0.6; }
+.closed .band { background: repeating-linear-gradient(135deg, #5d626a 0 12px, #2b2e33 12px 24px); }
+.closed .band::after, .closed ~ .trip li::before { display: none; }
+.closed .plate .code { font-size: 1.25rem; }
+.closed .sides { align-items: center; }
+.closed .stamp { padding: 2px 12px; border: 3px solid #d2564a; color: #e2695d; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.15em; rotate: -6deg; }
+
 /* Bảng chi tiết */
 #detail { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 0 32px 28px; overflow-y: auto; scrollbar-width: thin; background: var(--panel); outline: none; }
 #detail { display: flex; flex-direction: column; }

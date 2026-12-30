@@ -23,7 +23,7 @@ const LOGO_NAMES = {
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
   // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
-  phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, llamacpp: null
+  flash: null, phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, llamacpp: null
 };
 
 function logoUrl(id) {

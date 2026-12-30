@@ -50,6 +50,11 @@ svg a { cursor: pointer; }
 .st a text { fill: #111; stroke: none; font-size: 17px; font-weight: 800; }
 .st a:hover .cell, .st a:focus-visible .cell { fill: #ffe9a8; }
 .st a:focus { outline: none; }
+.old { fill: none; stroke: #5d626a; stroke-width: 13; stroke-dasharray: 16 10; transition: opacity 0.15s; }
+.shut .plate { fill: #2b2e33; }
+.shut .cell { fill: #0a0a0b; stroke: #6b7078; stroke-dasharray: 7 4; }
+.st.shut text { fill: #a7acb4; }
+.shut a:hover .cell, .shut a:focus-visible .cell { fill: #33373d; }
 .dim { opacity: 0.13; }
 #body { flex: 1; min-height: 0; display: flex; border-top: 2px solid #34373d; }
 #body #view { flex: 1; min-width: 0; border: 0; }
@@ -107,13 +112,14 @@ svg a { cursor: pointer; }
 <script src="data.en.js"></script>
 <script src="rail.js"></script>
 <script src="routes.js"></script>
+<script src="closed.js"></script>
 <script>
 // Tọa độ tính theo ô lưới. Hướng đặt tên ga: a trên, ar trên lệch phải, al trên lệch trái, b dưới, l trái, r phải.
 const U = 84;
 const POS = {
   kali: [-6.3, 5, "a"], nixos: [-4.3, 5, "a"], arch: [-2.3, 5, "a"], redhat: [-0.2, 5, "a"], debian: [1.9, 5, "a"], linux: [4, 5, "al"], homebrew: [4, 3, "l"],
   windows: [9, 0, "a"], macos: [12, 0, "a"], android: [17, 0, "a"], ios: [21, 0, "a"], steam: [24.5, 0, "a"], epic: [26.8, 0, "a"], itch: [29, 0, "a"], chrome: [31, 0, "a"], safari: [33, 0, "a"], firefox: [35, 0, "a"],
-  webflow: [22, 3.6, "a"], wordpress: [24, 3.6, "a"], d3: [25.9, 3.6, "a"], threejs: [27.6, 3.6, "a"], jquery: [29.4, 3.6, "a"], htmx: [31.2, 3.6, "a"], alpinejs: [33, 3.6, "a"],
+  webflow: [23.1, 3.6, "a"], wordpress: [24.5, 3.6, "a"], d3: [25.9, 3.6, "a"], threejs: [27.6, 3.6, "a"], jquery: [29.4, 3.6, "a"], htmx: [31.2, 3.6, "a"], alpinejs: [33, 3.6, "a"],
   css: [10, 7.6, "r"], tailwind: [10, 6.65, "r"], sass: [11.5, 5.4, "a"], bootstrap: [12.9, 5.4, "a"], mui: [14.4, 5.4, "a"], react: [17.6, 5.4, "ar"], redux: [19.6, 5.4, "a"], vue: [20.9, 5.4, "a"], angular: [22.5, 5.4, "a"], svelte: [24.2, 5.4, "a"], solidjs: [26, 5.4, "a"], nextjs: [27.8, 5.4, "a"], nuxt: [29.4, 5.4, "a"], remix: [31.2, 5.4, "a"], astro: [33, 5.4, "a"],
   electron: [21.2, 7, "a"], tauri: [23, 7, "a"], qt: [25, 7, "a"], swift: [44, 7, "r"], kotlin: [44, 4.8, "r"], dart: [44, 2, "r"], markdown: [46, -0.2, "b"], latex: [48, -0.2, "b"],
   uv: [7, 8.5, "b"], pnpm: [7.8, 7, "a"], yarn: [6.1, 7, "a"],
@@ -166,6 +172,9 @@ const ROUTES = {
   "ai-code": ["claude-code", "codex", "opencode", "agy", "grok", "muse", "cursor", "antigravity", "devin", "claude-desktop", "chatgpt", [45.2, 24.2], [46.5, 22.9], "antigravity-app", "gemini", [46.5, 20.9], [45.5, 19.9], [38.4, 19.9], "copilot"],
   "theo-doi": ["opentelemetry", "google-analytics", "sentry", "uptime-kuma", "grafana", [28.7, 21.7], "prometheus"]
 };
+// Ga đã đóng: tọa độ và đoạn ray bỏ hoang nối từ ga đang chạy tới nó.
+const SHUT = { flash: [21.6, 3.6, "a"], angularjs: [20, 3.6, "a"], atom: [-3.3, 24.2, "b"], centos: [-0.2, 6.6, "r"] };
+const OLD = [["webflow", SHUT.angularjs], ["jupyter", SHUT.atom], ["redhat", SHUT.centos]];
 // Hai ga khác tên nối với nhau bằng lối đi bộ.
 const WALKS = [["godot", "blender"]];
 
@@ -193,11 +202,18 @@ function station(id) {
   const [tx, ty, anchor] = { a: [cx * U, y - (sub ? 30 : 10), "middle"], ar: [cx * U + 24, y - 30, "start"], al: [cx * U - 24, y - 30, "end"], b: [cx * U, y + h + 24, "middle"], l: [x - 12, cy * U + (sub ? -3 : 7), "end"], r: [x + w + 12, cy * U + (sub ? -3 : 7), "start"] }[side];
   return `<g class="st" data-s="${ids.map((i) => byId[i].stage).join(" ")}"><rect class="plate" x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/>${cells}<text class="lbl" text-anchor="${anchor}" x="${tx}" y="${ty}">${short(byId[id].name)}</text>${sub ? `<text class="sub lbl" text-anchor="${anchor}" x="${tx}" y="${ty + 20}">${sub}</text>` : ""}</g>`;
 }
+function shutStation([id, [cx, cy, side]]) {
+  const [stage, name, , from, to] = CLOSED[id], w = W + PAD * 2, h = H + PAD * 2, x = cx * U - w / 2, y = cy * U - h / 2;
+  const [tx, ty, anchor] = { a: [cx * U, y - 10, "middle"], b: [cx * U, y + h + 24, "middle"], r: [x + w + 12, cy * U + 7, "start"] }[side];
+  return `<g class="st shut" data-s="${stage}"><rect class="plate" x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/><a href="index.html#${id}" aria-label="${name} (${from}–${to.slice(-4)})"><title>${name} (${from}–${to.slice(-4)})</title><rect class="cell" x="${x + PAD + 3.5}" y="${y + PAD + 1.5}" width="${W - 7}" height="${H - 3}" rx="9"/><text text-anchor="middle" lang="ja" x="${cx * U}" y="${cy * U + 7}">廃</text></a><text class="lbl" text-anchor="${anchor}" x="${tx}" y="${ty}">${name}</text></g>`;
+}
 const others = new Set(Object.values(HUBS).flat()), HOME = [-7.4 * U, -1.3 * U, 56.4 * U, 26.8 * U], box = [...HOME], view = document.getElementById("view");
 view.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="group">
   ${WALKS.map(([a, b]) => `<path data-s="${byId[a].stage} ${byId[b].stage}" d="${path([a, b])}" stroke="#5a5e66" stroke-width="22" fill="none"/>`).join("")}
+  ${OLD.map(([a, b]) => `<path class="old" data-s="${byId[a].stage}" d="${path([a, b])}"/>`).join("")}
   ${Object.entries(ROUTES).map(([k, r]) => `<g data-s="${k}"><path class="halo" d="${path(r)}"/><path class="rail" d="${path(r)}" stroke="${LINES[k][1]}"/></g>`).join("")}
-  ${Object.keys(POS).filter((i) => !others.has(i)).map(station).join("")}</svg>`;
+  ${Object.keys(POS).filter((i) => !others.has(i)).map(station).join("")}
+  ${Object.entries(SHUT).map(shutStation).join("")}</svg>`;
 
 const svg = view.firstElementChild;
 let zoom = 1;
@@ -288,9 +304,9 @@ document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="bu
 
 const TEXT = {
   vi: { go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
-    title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
+    title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung, hộp 廃 là ga đã đóng. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
   en: { go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
-    title: "Network map", back: "Home", hint: "A box with several codes is an interchange. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
+    title: "Network map", back: "Home", hint: "A box with several codes is an interchange; 廃 marks a closed station. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
 const say = (vi, en) => lang === "en" ? en : vi;

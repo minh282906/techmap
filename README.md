@@ -7,6 +7,7 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 - 18 tuyến, 256 ga, có tiếng Việt và tiếng Anh
 - Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
 - 1257 bài học, ga nào cũng có, kèm code mẫu
+- Ga đã đóng (廃駅) ghi lại công nghệ từng nổi tiếng nay đã ngừng, và nên đi ga nào thay
 - Bản đồ toàn mạng phóng to, thu nhỏ được
 - Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D, game 3D...
 
@@ -28,6 +29,7 @@ python -m http.server 8765
 | `compare.js` | So sánh từng cặp ga |
 | `plain.js` | Mỗi ga một câu bằng lời thường |
 | `glossary.js` | Giải nghĩa thuật ngữ, hiện khi bấm |
+| `closed.js` | Ga đã đóng |
 | `routes.js` | Lộ trình từng ga |
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
