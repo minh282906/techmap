@@ -766,6 +766,42 @@ print(torch.cuda.is_available())
 print(torch.version.cuda, torch.backends.cudnn.version())
 print(torch.cuda.get_device_name(0))
 print(torch.cuda.memory_allocated() / 1e6, "MB")`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["except quá rộng", "Catching too much",
+        "AI hay bọc `try/except Exception` cho \"an toàn\". Ở đây `pirce` viết sai, nhưng lỗi bị nuốt nên chương trình vẫn chạy và trả về 0. Khi đọc code, tìm mọi `except` không ghi log hoặc trả về giá trị mặc định, rồi hỏi: lỗi nào thật sự được mong đợi ở đây?",
+        "AI often wraps code in `try/except Exception` to be \"safe\". Here `pirce` is a typo, but the error is swallowed, so the program carries on and returns 0. When reading, find every `except` that logs nothing or returns a default and ask which error is really expected.",
+        [[`def total(cart):
+    try:
+        return sum(item["pirce"] for item in cart)
+    except Exception:
+        return 0
+
+print(total([{"price": 50}, {"price": 20}]))`, `0`]]],
+      ["Quên encoding trên Windows", "Forgetting the encoding on Windows",
+        "`open()` không ghi `encoding` thì dùng bảng mã của máy. Code chạy tốt trên Linux của AI nhưng lỗi trên Windows ngay khi gặp chữ Nhật hay chữ Việt. Luôn ghi `encoding=\"utf-8\"`.",
+        "Without `encoding`, `open()` uses the machine's code page. The code works on Linux and fails on Windows as soon as it meets Japanese or accented text. Always pass `encoding=\"utf-8\"`.",
+        [[`import os, tempfile
+path = os.path.join(tempfile.mkdtemp(), "note.txt")
+try:
+    open(path, "w").write("東京")
+except UnicodeEncodeError as e:
+    print("failed:", e.encoding)
+
+with open(path, "w", encoding="utf-8") as f:
+    f.write("東京")
+print(os.path.getsize(path), "bytes")`, `6 bytes`]]],
+      ["Ghép chuỗi vào SQL", "Building SQL from strings",
+        "Thấy f-string nằm trong câu SQL là phải dừng lại. Người dùng gõ một chuỗi đặc biệt là đọc được cả bảng. Dấu `?` tách dữ liệu khỏi câu lệnh.",
+        "Stop whenever you see an f-string inside SQL. One crafted input reads the whole table. The `?` placeholder keeps data apart from the statement.",
+        [[`import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("CREATE TABLE users(name, secret); INSERT INTO users VALUES('an','A1'),('binh','B2');")
+
+name = "x' OR '1'='1"
+print(db.execute(f"SELECT * FROM users WHERE name = '{name}'").fetchall())
+print(db.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall())`, `[('an', 'A1'), ('binh', 'B2')]
+[]`]]]
     ]]
   ],
   javascript: [
@@ -1415,6 +1451,45 @@ app.post("/users", (req, res) => {
 });
 
 app.listen(3000);`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["forEach không chờ async", "forEach doesn't wait",
+        "`forEach` bỏ qua Promise mà callback trả về, nên \"done\" in ra trước khi việc xong. Cần chờ thì dùng `for...of` để chạy lần lượt, hoặc `Promise.all` để chạy cùng lúc.",
+        "`forEach` ignores the Promise its callback returns, so \"done\" prints before the work finishes. Use `for...of` to run in order or `Promise.all` to run together.",
+        [[`const save = async (n) => { await null; console.log("saved", n); };
+
+[1, 2].forEach(async (n) => { await save(n); });
+console.log("done?");
+
+await new Promise((r) => setTimeout(r, 10));
+for (const n of [3, 4]) await save(n);
+console.log("done");`, `done?
+saved 1
+saved 2
+saved 3
+saved 4
+done`]]],
+      ["Thiếu await trong try", "A missing await inside try",
+        "`return load()` trả Promise ra ngoài trước khi nó lỗi, nên `catch` ở đây không bao giờ chạy. Thêm `await` thì lỗi mới rơi vào đúng chỗ. Rất dễ bỏ sót vì code trông vẫn đúng.",
+        "`return load()` hands the Promise out before it fails, so this `catch` never runs. With `await` the error lands where you expect. It's easy to miss because the code looks right.",
+        [[`const load = async () => { throw new Error("offline"); };
+
+const wrong = async () => { try { return load(); } catch { return "cached"; } };
+const right = async () => { try { return await load(); } catch { return "cached"; } };
+
+console.log(await wrong().catch((e) => "leaked: " + e.message));
+console.log(await right());`, `leaked: offline
+cached`]]],
+      ["|| nuốt mất số 0", "|| swallows zero",
+        "`||` coi 0 và chuỗi rỗng là không có giá trị. `??` chỉ thay khi là `null` hoặc `undefined`. Cũng để ý `sort()` không có hàm so sánh, vì nó sắp số theo thứ tự chữ.",
+        "`||` treats 0 and the empty string as missing. `??` replaces only `null` and `undefined`. Watch for `sort()` with no comparator too, since it orders numbers as text.",
+        [[`const settings = { volume: 0 };
+console.log(settings.volume || 50, settings.volume ?? 50);
+
+console.log([10, 9, 1].sort());
+console.log([10, 9, 1].sort((a, b) => a - b));`, `50 0
+[ 1, 10, 9 ]
+[ 1, 9, 10 ]`]]]
     ]]
   ],
   typescript: [
@@ -5710,6 +5785,51 @@ class _CounterState extends State<Counter> {
 dart format .
 dart analyze
 dart test`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Dấu ! là một lời hứa", "The ! is a promise",
+        "`!` nói với compiler rằng giá trị chắc chắn không null. AI hay thêm nó để hết lỗi đỏ. Sai thì app sập lúc chạy. Hỏi xem khi nào giá trị có thể null, rồi xử lý bằng `??` hoặc `if`.",
+        "`!` tells the compiler a value is never null. AI often adds it to silence an error. If that's wrong the app crashes at runtime. Ask when the value could be null and handle it with `??` or `if`.",
+        [[`void main() {
+  final ages = {'An': 30};
+  print(ages['Binh'] ?? 'unknown');
+  try {
+    print(ages['Binh']! + 1);
+  } catch (e) {
+    print(e);
+  }
+}`, `unknown
+Null check operator used on a null value`]]],
+      ["Future không được chờ", "A Future nobody waits for",
+        "Quên `await` thì hàm đi tiếp và lỗi bên trong không rơi vào `try`. Bật lint `unawaited_futures` để analyzer báo giúp.",
+        "Without `await` the function moves on and errors inside skip the `try`. Enable the `unawaited_futures` lint so the analyzer reports it.",
+        [[`Future<void> save(String name) async {
+  await Future.delayed(Duration(milliseconds: 5));
+  print('saved $name');
+}
+
+Future<void> main() async {
+  save('draft');
+  print('closed the screen');
+  await save('final');
+}`, `closed the screen
+saved draft
+saved final`]]],
+      ["So sánh object", "Comparing objects",
+        "Hai object cùng dữ liệu vẫn khác nhau nếu class không định nghĩa `==`. Vì vậy `contains` và so sánh state trong Riverpod hay Bloc cho kết quả lạ. Record có sẵn so sánh theo giá trị, class thì dùng freezed hoặc tự viết.",
+        "Two objects with the same data differ unless the class defines `==`. That makes `contains` and state comparison in Riverpod or Bloc behave oddly. Records compare by value; for classes use freezed or write it yourself.",
+        [[`class Point {
+  final int x, y;
+  Point(this.x, this.y);
+}
+
+void main() {
+  print(Point(1, 2) == Point(1, 2));
+  print((1, 2) == (1, 2));
+  print([Point(1, 2)].contains(Point(1, 2)));
+}`, `false
+true
+false`]]]
     ]]
   ],
   scala: [
@@ -7328,6 +7448,40 @@ text = "a,b\\n" + "\\n".join(f"{i},{i * 2}" for i in range(1000))
 total = sum(part["b"].sum() for part in pd.read_csv(io.StringIO(text), usecols=["b"], chunksize=300))
 print(total)`, `True
 999000`]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["merge làm tăng số dòng", "merge adds rows",
+        "Bảng bên phải có khóa trùng thì mỗi dòng bên trái bị nhân lên, và tổng tiền sai. Thêm `validate` để pandas báo lỗi ngay, hoặc so `len` trước và sau.",
+        "Duplicate keys on the right multiply rows on the left, and totals go wrong. Add `validate` so pandas raises at once, or compare `len` before and after.",
+        [[`import pandas as pd
+orders = pd.DataFrame({"user": [1, 2], "total": [100, 50]})
+users = pd.DataFrame({"user": [1, 1, 2], "city": ["Hue", "Hue", "Hanoi"]})
+
+print(orders["total"].sum(), orders.merge(users, on="user")["total"].sum())
+try:
+    orders.merge(users, on="user", validate="many_to_one")
+except pd.errors.MergeError as e:
+    print("MergeError")`, `150 250
+MergeError`]]],
+      ["Mất số 0 ở đầu", "Lost leading zeros",
+        "Đọc CSV thì pandas tự đoán kiểu, nên mã bưu chính và số điện thoại mất số 0. Khai `dtype` cho mọi cột là mã, không phải số để tính.",
+        "When reading CSV, pandas guesses types, so postcodes and phone numbers lose their zeros. Set `dtype` for every column that is a code rather than a quantity.",
+        [[`import io
+import pandas as pd
+csv = "code,qty\\n00123,5\\n04567,2\\n"
+print(pd.read_csv(io.StringIO(csv))["code"].tolist())
+print(pd.read_csv(io.StringIO(csv), dtype={"code": str})["code"].tolist())`, `[123, 4567]
+['00123', '04567']`]]],
+      ["Dòng trống bị bỏ qua", "Silently skipped values",
+        "`groupby` bỏ các dòng có khóa trống, còn `mean` bỏ ô trống khỏi mẫu số. Cả hai không báo gì. Đếm `isna` trước khi tin một con số.",
+        "`groupby` drops rows with a missing key, and `mean` leaves missing cells out of the count. Neither says so. Count `isna` before trusting a number.",
+        [[`import pandas as pd
+df = pd.DataFrame({"city": ["Hue", "Hue", None], "total": [10, None, 30]})
+print(df.isna().sum().to_dict())
+print(df.groupby("city")["total"].sum().to_dict())
+print(df.groupby("city", dropna=False)["total"].sum().sum())`, `{'city': 1, 'total': 1}
+{'Hue': 10.0}
+40.0`]]]
     ]]
   ],
   pytorch: [
@@ -7522,6 +7676,47 @@ import onnxruntime as ort
 session = ort.InferenceSession("model.onnx")
 name = session.get_inputs()[0].name
 print(session.run(None, {name: example.numpy()})[0].shape)`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Quên model.eval()", "Forgetting model.eval()",
+        "Dropout vẫn tắt ngẫu nhiên các giá trị nếu còn ở chế độ train, nên cùng một ảnh cho hai kết quả khác nhau. Khi dự đoán phải có `eval()` và `inference_mode()`.",
+        "Dropout keeps zeroing values at random in training mode, so one image gives two different results. Prediction needs both `eval()` and `inference_mode()`.",
+        [[`import torch
+from torch import nn
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(8, 64), nn.Dropout(0.5), nn.Linear(64, 1))
+x = torch.ones(1, 8)
+
+with torch.inference_mode():
+    print("train mode, same answer:", torch.equal(model(x), model(x)))
+    model.eval()
+    print("eval mode, same answer:", torch.equal(model(x), model(x)))`, `train mode, same answer: False
+eval mode, same answer: True`]]],
+      ["Quên zero_grad", "Forgetting zero_grad",
+        "Gradient cộng dồn qua mỗi lần `backward`. Thiếu `zero_grad` thì model vẫn học nhưng bước nhảy ngày càng sai, loss lên xuống thất thường.",
+        "Gradients add up on every `backward`. Without `zero_grad` the model still learns, but with increasingly wrong steps and an erratic loss.",
+        [[`import torch
+w = torch.tensor(1.0, requires_grad=True)
+for step in range(3):
+    (w * 2).backward()
+    print(step, w.grad.item())
+
+w.grad = None
+(w * 2).backward()
+print("after reset", w.grad.item())`, `0 2.0
+1 4.0
+2 6.0
+after reset 2.0`]]],
+      ["Sai kích thước mà không báo lỗi", "Wrong shapes with no error",
+        "Hai tensor `[4, 1]` và `[4]` trừ nhau thành ma trận `[4, 4]` nhờ broadcasting, nên loss sai mà code vẫn chạy. In `shape` ở mỗi bước khi đọc code train.",
+        "Subtracting `[4]` from `[4, 1]` broadcasts to a `[4, 4]` matrix, so the loss is wrong while the code runs. Print shapes at each step when reading training code.",
+        [[`import torch
+predicted = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+target = torch.tensor([1.0, 2.0, 3.0, 4.0])
+
+print((predicted - target).shape, ((predicted - target) ** 2).mean().item())
+print(((predicted.squeeze(1) - target) ** 2).mean().item())`, `torch.Size([4, 4]) 2.5
+0.0`]]]
     ]]
   ],
   tensorflow: [
@@ -8162,6 +8357,42 @@ blob = cv2.dnn.blobFromImage(img, scalefactor=1 / 255, size=(224, 224), swapRB=T
 net.setInput(blob)
 scores = net.forward()[0]
 print(scores.argmax())`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["BGR và RGB", "BGR and RGB",
+        "OpenCV đọc ảnh theo thứ tự xanh dương, xanh lá, đỏ. Đưa thẳng vào Pillow, matplotlib hay model thì đỏ thành xanh, model đoán kém đi mà không báo lỗi.",
+        "OpenCV reads images as blue, green, red. Passed straight to Pillow, matplotlib or a model, red turns blue and the model gets worse with no error.",
+        [[`import cv2
+import numpy as np
+red = np.zeros((1, 1, 3), np.uint8)
+red[..., 2] = 255
+print("OpenCV:", red[0, 0].tolist())
+print("RGB:   ", cv2.cvtColor(red, cv2.COLOR_BGR2RGB)[0, 0].tolist())`, `OpenCV: [0, 0, 255]
+RGB:    [255, 0, 0]`]]],
+      ["Phép cộng bị tràn", "Additions that wrap around",
+        "Ảnh là số 8 bit. Cộng bằng NumPy thì quá 255 sẽ quay về 0, vùng sáng hóa đen. `cv2.add` dừng ở 255.",
+        "Images are 8-bit numbers. Adding with NumPy wraps past 255 back to 0, turning bright areas dark. `cv2.add` stops at 255.",
+        [[`import cv2
+import numpy as np
+pixel = np.array([[200]], np.uint8)
+extra = np.array([[100]], np.uint8)
+print("numpy:", (pixel + extra)[0, 0], " cv2.add:", cv2.add(pixel, extra)[0, 0])`, `numpy: 44  cv2.add: 255`]]],
+      ["imread không báo lỗi", "imread doesn't raise",
+        "Sai đường dẫn thì `imread` trả về `None`, lỗi hiện ra ở dòng khác nên khó tìm. Kiểm tra ngay sau khi đọc. Với đường dẫn có chữ Nhật hay chữ Việt trên Windows, đọc byte bằng Python rồi giải mã là cách chắc chắn.",
+        "With a wrong path `imread` returns `None`, and the error shows up on a later line. Check right after reading. For paths with Japanese or accented characters on Windows, reading bytes in Python and decoding them always works.",
+        [[`import cv2
+import numpy as np
+
+def read(path):
+    try:
+        data = np.fromfile(path, np.uint8)
+    except FileNotFoundError:
+        raise SystemExit(f"no such image: {path}")
+    return cv2.imdecode(data, cv2.IMREAD_COLOR)
+
+print(cv2.imread("missing.png"))
+read("missing.png")`, `None
+no such image: missing.png`]]]
     ]]
   ],
   cuda: [
@@ -8453,6 +8684,43 @@ list.append(li);`, ""]]],
   if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
   return res.json();
 }`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["innerHTML với dữ liệu", "innerHTML with data",
+        "Tìm mọi `innerHTML` và hỏi dữ liệu trong đó từ đâu ra. Tên người dùng chứa thẻ `img` như dưới đây là đủ để chạy mã. Chỉ có chữ thì dùng `textContent`.",
+        "Find every `innerHTML` and ask where its data comes from. A user name containing an `img` tag like this one is enough to run code. For plain text use `textContent`.",
+        [[`const name = \`<img src=x onerror="alert(document.cookie)">\`;
+card.innerHTML = \`<b>\${name}</b>\`;      // runs the attacker's code
+
+const b = document.createElement("b");
+b.textContent = name;                   // shows the text as it is
+card.replaceChildren(b);`, ""]]],
+      ["Layout vỡ khi chữ dài", "Layouts that break on long text",
+        "AI thường thử với chữ ngắn. Phần tử con của flex mặc định không co nhỏ hơn nội dung, nên một tên file dài đẩy tràn cả trang. Thử với tên thật dài, danh sách rỗng và màn hình 375px.",
+        "AI usually tries short text. A flex child won't shrink below its content by default, so one long file name overflows the page. Test with a very long name, an empty list and a 375px screen.",
+        [[`.row { display: flex; gap: 12px; }
+.row .name {
+  flex: 1;
+  min-width: 0;                /* the missing line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}`, ""]]],
+      ["Bấm hai lần", "Double clicks",
+        "Form gửi mà không khóa nút thì bấm nhanh hai lần tạo hai đơn. Để ý cả nhánh lỗi: nút có bật lại không, người dùng có thấy thông báo không?",
+        "A form that doesn't lock its button creates two orders on a fast double click. Check the failure path too: does the button come back, and does the user see a message?",
+        [[`form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  button.disabled = true;
+  try {
+    const res = await fetch("/orders", { method: "POST", body: new FormData(form) });
+    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+    location.href = "/thanks";
+  } catch {
+    message.textContent = "Could not send. Please try again.";
+    button.disabled = false;
+  }
+});`, ""]]]
     ]]
   ],
   "tailwind": [
@@ -8635,6 +8903,34 @@ function Toolbar() {
 
 const sorted = useMemo(() => items.toSorted(byName), [items]);
 const Chart = lazy(() => import("./Chart"));   // loaded only when rendered`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Effect thừa", "Unneeded effects",
+        "Đây là lỗi AI viết React hay mắc nhất: lưu một giá trị tính được vào state rồi đồng bộ bằng effect. Kết quả là render hai lần và có lúc hiện số cũ. Tính thẳng khi render.",
+        "This is the most common flaw in AI-written React: storing a computable value in state and syncing it with an effect. It renders twice and briefly shows the old number. Compute it during render.",
+        [[`// before
+const [total, setTotal] = useState(0);
+useEffect(() => { setTotal(items.reduce((s, i) => s + i.price, 0)); }, [items]);
+
+// after
+const total = items.reduce((s, i) => s + i.price, 0);`, ""]]],
+      ["Giá trị cũ trong closure", "Stale values in closures",
+        "Timer giữ `count` của lần render đầu, nên số đứng ở 1. Dòng `eslint-disable` cạnh mảng dependency gần như luôn che một lỗi kiểu này.",
+        "The timer keeps `count` from the first render, so the number stops at 1. An `eslint-disable` next to a dependency array almost always hides a bug like this.",
+        [[`useEffect(() => {
+  const id = setInterval(() => setCount(count + 1), 1000);      // always 0 + 1
+  return () => clearInterval(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
+
+const id = setInterval(() => setCount((c) => c + 1), 1000);     // correct`, ""]]],
+      ["Vòng lặp gọi API", "Endless requests",
+        "Object tạo trong component là object mới ở mỗi lần render, nên effect phụ thuộc vào nó chạy mãi. Mở tab Network: thấy cùng một request lặp lại không ngừng là gặp lỗi này.",
+        "An object created in a component is new on every render, so an effect depending on it runs forever. Open the Network tab: the same request repeating nonstop is this bug.",
+        [[`const filter = { status };                                  // new object each render
+useEffect(() => { load(filter).then(setRows); }, [filter]); // loops
+
+useEffect(() => { load({ status }).then(setRows); }, [status]);`, ""]]]
     ]]
   ],
   "vue": [
@@ -9225,6 +9521,38 @@ Widget build(BuildContext context) => FutureBuilder(
         _ => const CircularProgressIndicator(),
       },
     );`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Dùng context sau await", "Using context after await",
+        "Trong lúc chờ mạng, người dùng có thể đã thoát màn hình. Dùng `context` hay `setState` lúc đó sẽ gây lỗi. Sau mỗi `await` trong State phải có `if (!mounted) return`.",
+        "While the network call runs, the user may have left the screen. Using `context` or `setState` then throws. After every `await` in a State, add `if (!mounted) return`.",
+        [[`Future<void> submit() async {
+  setState(() => busy = true);
+  final ok = await api.save(form);
+  if (!mounted) return;
+  setState(() => busy = false);
+  if (ok) Navigator.of(context).pop();
+}`, ""]]],
+      ["Tạo mà không dọn", "Created but never disposed",
+        "Controller, animation, subscription tạo trong State phải được hủy trong `dispose`. Đọc code thì đếm: có bao nhiêu thứ được tạo thì phải có bấy nhiêu dòng dọn. Tạo controller ngay trong `build` còn tệ hơn, vì chữ đang gõ mất mỗi lần vẽ lại.",
+        "Controllers, animations and subscriptions made in a State must be released in `dispose`. When reading, count them: each thing created needs a matching cleanup. Creating a controller inside `build` is worse, since typed text vanishes on every rebuild.",
+        [[`class _SearchState extends State<Search> {
+  final query = TextEditingController();
+  late final StreamSubscription sub = events.listen(onEvent);
+
+  @override
+  void dispose() {
+    query.dispose();
+    sub.cancel();
+    super.dispose();
+  }
+}`, ""]]],
+      ["Khóa API trong app", "API keys in the app",
+        "File cài đặt giải nén được, nên mọi khóa nằm trong Dart hay `.env` đóng gói kèm đều bị đọc ra. `--dart-define` cũng không giấu được. Khóa bí mật phải ở server, app chỉ gọi server của mình.",
+        "Anyone can unpack an app, so every key in Dart code or a bundled `.env` can be read. `--dart-define` doesn't hide it either. Keep secret keys on a server and let the app call that.",
+        [[`grep -rnE "(api|secret)_?key" lib/ assets/ --include=*.dart --include=*.env -i
+flutter analyze
+flutter test`, "", "sh"]]]
     ]]
   ],
   "react-native": [
@@ -9786,6 +10114,37 @@ test("adds", () => assert.equal(1 + 2, 3));
 process.on("SIGTERM", () => server.close(() => process.exit(0)));`, ""],
         [`node --test
 node --watch --env-file=.env server.js`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Đường dẫn do người dùng gửi", "Paths from users",
+        "`join` giữ nguyên ý nghĩa của `..`, nên người dùng đi ra khỏi thư mục được. Tính đường dẫn tuyệt đối rồi kiểm tra nó còn nằm trong thư mục cho phép.",
+        "`join` honours `..`, so a user can climb out of the folder. Resolve the absolute path and check it's still inside the allowed folder.",
+        [[`import { posix as path } from "node:path";
+const root = "/srv/files";
+console.log(path.join(root, "../../etc/passwd"));
+
+const safe = (name) => {
+  const full = path.resolve(root, name);
+  return full.startsWith(root + "/") ? full : null;
+};
+console.log(safe("a.txt"), safe("../../etc/passwd"));`, `/etc/passwd
+/srv/files/a.txt null`]]],
+      ["Hàm Sync chặn cả server", "Sync functions block the server",
+        "Các hàm có đuôi `Sync` dừng mọi request khác. Ở ví dụ, timer hẹn 0 ms vẫn phải chờ vòng tính nặng chạy xong. Dùng `Sync` khi khởi động thì được, trong handler thì không.",
+        "Functions ending in `Sync` stop every other request. Here a 0 ms timer still waits for the heavy work to finish. `Sync` is fine at startup, not inside a handler.",
+        [[`import { pbkdf2Sync } from "node:crypto";
+const start = Date.now();
+setTimeout(() => console.log("timer was late:", Date.now() - start > 50), 0);
+
+pbkdf2Sync("password", "salt", 600_000, 64, "sha512");
+console.log("heavy work finished first");`, `heavy work finished first
+timer was late: true`]]],
+      ["Gói không tồn tại", "Packages that don't exist",
+        "AI đôi khi bịa tên gói, và kẻ xấu đăng ký sẵn những tên đó. Trước khi cài, xem gói có thật không, ai giữ, bao nhiêu lượt tải, có script cài đặt không. Cũng hỏi: Node có sẵn tính năng này chưa?",
+        "AI sometimes invents package names, and attackers register them. Before installing, check that the package is real, who maintains it, how many downloads it has and whether it runs install scripts. Also ask whether Node already has the feature.",
+        [[`npm view left-pad name version time.modified maintainers scripts
+npm install left-pad --ignore-scripts
+npm ls --all | wc -l`, "", "sh"]]]
     ]]
   ],
   "deno": [
@@ -9968,6 +10327,50 @@ def create(request):
 class PostAdmin(admin.ModelAdmin):
     list_display = ["title", "author", "published_at"]
     search_fields = ["title"]`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Đếm số truy vấn", "Counting queries",
+        "Vòng lặp này trông vô hại, nhưng mỗi `book.author` là một lần hỏi database. 5 sách là 6 truy vấn, 1000 sách là 1001. Khi đọc view, tìm chỗ truy cập quan hệ bên trong vòng lặp hoặc template.",
+        "This loop looks harmless, but each `book.author` asks the database again. 5 books take 6 queries and 1000 take 1001. When reading a view, look for relations used inside loops or templates.",
+        [[`def names(books):
+    return [f"{b.title}: {b.author.name}" for b in books]
+
+print(count(lambda: names(Book.objects.all())))
+print(count(lambda: names(Book.objects.select_related("author"))))`, `6
+1`]]],
+      ["Đọc rồi ghi lại", "Read, then write back",
+        "Hai người mua cùng lúc đều đọc được số 10, rồi cùng ghi số 9. Một đơn hàng biến mất khỏi kho. `F()` để database tự trừ, còn `filter(stock__gt=0)` chặn bán quá số lượng.",
+        "Two buyers both read 10 and both write 9, so one sale never leaves the stock. `F()` lets the database subtract, and `filter(stock__gt=0)` stops overselling.",
+        [[`a, b = Book.objects.get(pk=1), Book.objects.get(pk=1)   # two requests at once
+a.stock -= 1; a.save()
+b.stock -= 1; b.save()
+print("read then write:", Book.objects.get(pk=1).stock)
+
+for _ in range(2):
+    Book.objects.filter(pk=2, stock__gt=0).update(stock=F("stock") - 1)
+print("with F():", Book.objects.get(pk=2).stock)`, `read then write: 9
+with F(): 8`]]],
+      ["Quên kiểm tra chủ sở hữu", "Forgetting the owner check",
+        "`@login_required` chỉ biết người dùng đã đăng nhập, không biết hóa đơn có phải của họ không. Đổi số trên URL là xem được của người khác. Mọi view nhận id từ URL đều phải lọc theo người dùng.",
+        "`@login_required` only knows someone is signed in, not that the invoice is theirs. Changing the number in the URL shows someone else's. Every view that takes an id must filter by user.",
+        [[`@login_required
+def invoice(request, pk):
+    invoice = get_object_or_404(Invoice, pk=pk)                       # anyone's invoice
+    invoice = get_object_or_404(Invoice, pk=pk, owner=request.user)   # only mine
+    return render(request, "invoice.html", {"invoice": invoice})`, ""]]],
+      ["Trước khi đưa lên server", "Before it goes live",
+        "`fields = \"__all__\"` cho người dùng gửi cả trường như `is_staff`, nên liệt kê từng trường. Kiểm tra `DEBUG`, `SECRET_KEY`, `ALLOWED_HOSTS`, và chạy lệnh có sẵn để Django tự chỉ ra phần thiếu.",
+        "`fields = \"__all__\"` accepts fields such as `is_staff` from users, so list them one by one. Check `DEBUG`, `SECRET_KEY` and `ALLOWED_HOSTS`, and let Django's own command point out what's missing.",
+        [[`class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["first_name", "email"]     # not "__all__"
+
+DEBUG = os.environ.get("DEBUG") == "1"       # off unless asked for
+SECRET_KEY = os.environ["SECRET_KEY"]        # fail loudly when missing`, ""],
+        [`python manage.py check --deploy
+python manage.py makemigrations --check --dry-run
+python manage.py sqlmigrate shop 0004`, "", "sh"]]]
     ]]
   ],
   "fastapi": [
@@ -10013,6 +10416,31 @@ async def read(user_id: int, session: Session):
         "Inside `async def` call only async libraries: `requests` or `time.sleep` would block every request. Declare purely synchronous handlers with `def` and FastAPI runs them in a thread pool.",
         [[`fastapi dev main.py
 fastapi run main.py --workers 4`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Thư viện đồng bộ trong async def", "Blocking calls in async def",
+        "Một request dùng `requests.get` trong `async def` làm mọi người dùng khác phải chờ. Kiểm tra từng dòng trong hàm async: gọi mạng, database, file mà không có `await` là dấu hiệu sai.",
+        "One request calling `requests.get` inside `async def` makes every other user wait. Go through async functions line by line: network, database or file work with no `await` is the warning sign.",
+        [[`@app.get("/rate")
+async def rate():
+    return requests.get(URL).json()          # blocks the whole server
+
+@app.get("/rate")
+async def rate():
+    async with httpx.AsyncClient(timeout=5) as client:
+        return (await client.get(URL)).json()`, ""]]],
+      ["CORS và lỗi trả về", "CORS and error details",
+        "AI hay mở CORS cho tất cả để hết lỗi. Chỉ ghi đúng địa chỉ web của bạn. Cũng đừng trả `str(e)` cho người dùng, vì nó lộ câu SQL và đường dẫn trên server.",
+        "AI tends to open CORS to everyone to make an error go away. List only your own site. Don't return `str(e)` to users either: it leaks SQL and server paths.",
+        [[`app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://shop.example.com"],   # not ["*"]
+    allow_methods=["GET", "POST"],
+)
+
+except Exception as e:
+    logger.exception("order failed")
+    raise HTTPException(500, "Could not create the order")   # not str(e)`, ""]]]
     ]]
   ],
   "flask": [
@@ -10621,6 +11049,47 @@ COMMIT;`, ""]]],
 createdb shop_test
 pg_restore --dbname=shop_test shop.dump
 psql shop -c "SELECT pid, state, query FROM pg_stat_activity WHERE state <> 'idle'"`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["NOT IN gặp NULL", "NOT IN meets NULL",
+        "Chỉ cần một giá trị NULL trong danh sách là `NOT IN` không trả về dòng nào, và không báo lỗi. `NOT EXISTS` cho kết quả đúng. Ví dụ chạy trên SQLite, PostgreSQL cho cùng kết quả.",
+        "A single NULL in the list makes `NOT IN` return no rows, with no error. `NOT EXISTS` gives the right answer. This ran on SQLite; PostgreSQL behaves the same.",
+        [[`CREATE TABLE users(id INTEGER); CREATE TABLE orders(user_id INTEGER);
+INSERT INTO users VALUES (1), (2), (3);
+INSERT INTO orders VALUES (1), (NULL);
+
+SELECT count(*) AS not_in FROM users WHERE id NOT IN (SELECT user_id FROM orders);
+SELECT count(*) AS not_exists FROM users u
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);`, `not_in
+------
+0
+not_exists
+----------
+2`]]],
+      ["Migration khóa bảng", "Migrations that lock tables",
+        "Chạy nhanh trên máy bạn không có nghĩa là nhanh với bảng 10 triệu dòng. Tạo index thường chặn ghi, đổi kiểu cột thường viết lại cả bảng. Đặt `lock_timeout` để migration tự bỏ cuộc thay vì làm treo app.",
+        "Fast on your laptop doesn't mean fast on 10 million rows. A plain index build blocks writes, and changing a column type usually rewrites the table. Set `lock_timeout` so a migration gives up instead of freezing the app.",
+        [[`SET lock_timeout = '3s';
+CREATE INDEX CONCURRENTLY orders_status ON orders (status);
+
+ALTER TABLE orders ADD COLUMN note text;                       -- instant
+ALTER TABLE orders ADD CONSTRAINT total_ok CHECK (total >= 0) NOT VALID;
+ALTER TABLE orders VALIDATE CONSTRAINT total_ok;               -- doesn't block writes`, ""]]],
+      ["JOIN làm tổng tăng gấp đôi", "JOINs that inflate totals",
+        "Nối hai bảng con vào cùng một bảng cha tạo ra mọi cặp ghép, nên `SUM` bị nhân lên. Con số nhìn vẫn hợp lý nên khó thấy. Tính tổng từng bảng trước, rồi mới nối.",
+        "Joining two child tables to one parent creates every combination, so `SUM` is multiplied. The number still looks plausible, which hides it. Aggregate each table first, then join.",
+        [[`CREATE TABLE payments(user_id, amount); CREATE TABLE visits(user_id);
+INSERT INTO payments VALUES (1, 100);
+INSERT INTO visits VALUES (1), (1), (1);
+
+SELECT sum(p.amount) AS wrong FROM payments p JOIN visits v USING (user_id);
+SELECT sum(p.amount) AS correct FROM payments p
+WHERE EXISTS (SELECT 1 FROM visits v WHERE v.user_id = p.user_id);`, `wrong
+-----
+300
+correct
+-------
+100`]]]
     ]]
   ],
   "mysql": [
@@ -10726,6 +11195,47 @@ sqlite3 -box notes.db "SELECT * FROM notes LIMIT 5"
 sqlite3 notes.db ".backup notes-backup.db"`, "", "sh"],
         [`CREATE VIRTUAL TABLE docs USING fts5(title, body);
 SELECT title FROM docs WHERE docs MATCH 'sqlite AND wal' ORDER BY rank;`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Cột số nhận cả chữ", "Number columns that accept text",
+        "Kiểu cột trong SQLite chỉ là gợi ý. Chữ vẫn lưu được vào cột INTEGER rồi gây lỗi ở nơi khác. Thêm `STRICT` khi tạo bảng.",
+        "Column types in SQLite are only hints. Text goes into an INTEGER column and breaks something elsewhere. Add `STRICT` when creating tables.",
+        [[`CREATE TABLE loose(age INTEGER);
+INSERT INTO loose VALUES ('abc'), ('42');
+SELECT age, typeof(age) FROM loose;
+
+CREATE TABLE tight(age INTEGER) STRICT;
+INSERT INTO tight VALUES ('abc');`, `age  typeof(age)
+---  -----------
+abc  text
+42   integer
+Runtime error near line 6: cannot store TEXT value in INTEGER column tight.age (19)`]]],
+      ["Thêm mà không commit", "Writes without a commit",
+        "Code Python mở transaction tự động khi ghi. Quên `commit` thì dữ liệu mất khi đóng kết nối, dù trong lúc chạy vẫn đọc thấy.",
+        "Python opens a transaction automatically on a write. Forget `commit` and the data is gone when the connection closes, even though it was visible while running.",
+        [[`import os, sqlite3, tempfile
+path = os.path.join(tempfile.mkdtemp(), "app.db")
+db = sqlite3.connect(path)
+db.execute("CREATE TABLE notes(body)")
+db.execute("INSERT INTO notes VALUES('hello')")
+print("same connection:", db.execute("SELECT count(*) FROM notes").fetchone()[0])
+db.close()
+print("after reopening:", sqlite3.connect(path).execute("SELECT count(*) FROM notes").fetchone()[0])`, `same connection: 1
+after reopening: 0`]]],
+      ["So sánh ngày dạng chữ", "Dates stored as text",
+        "SQLite không có kiểu ngày. Lưu `YYYY-MM-DD` thì so sánh chữ vẫn đúng thứ tự, còn `D/M/YYYY` thì sai mà không báo gì.",
+        "SQLite has no date type. Stored as `YYYY-MM-DD`, text comparison keeps the right order. With `D/M/YYYY` it's silently wrong.",
+        [[`SELECT '2026-02-01' < '2026-10-01' AS iso_correct;
+SELECT '1/10/2026' < '2/2/2026' AS slash_wrong;
+SELECT date('2026-01-31', '+1 month') AS overflow;`, `iso_correct
+-----------
+1
+slash_wrong
+-----------
+1
+overflow
+----------
+2026-03-03`]]]
     ]]
   ],
   "mongodb": [
@@ -10935,6 +11445,33 @@ fetch() {
   curl "\${args[@]}" --output "$out" "$url"
 }
 fetch https://example.com "$tmp/page.html"`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Biến rỗng và lệnh xóa", "Empty variables and rm",
+        "Biến viết sai tên hoặc rỗng thì `rm -rf \"$DIR/\"*` thành `rm -rf /*`. Dấu `:?` dừng script ngay. Khi đọc script lạ, thêm `echo` trước lệnh xóa để xem nó định xóa gì.",
+        "A misspelled or empty variable turns `rm -rf \"$DIR/\"*` into `rm -rf /*`. `:?` stops the script instead. When reading an unfamiliar script, put `echo` before the delete to see what it would remove.",
+        [[`BUILD_DIR=""
+echo rm -rf "$BUILD_DIR/"'*'
+
+( echo rm -rf "\${BUILD_DIR:?is empty}/"'*' ) 2>&1 | sed 's/.*BUILD_DIR/BUILD_DIR/'`, `rm -rf /*
+BUILD_DIR: is empty`, "sh"]]],
+      ["Lỗi bị pipe che mất", "Errors hidden by a pipe",
+        "Exit code của pipe là của lệnh cuối, nên sao lưu hỏng vẫn báo thành công. `pipefail` sửa điều đó.",
+        "A pipe returns the last command's exit code, so a failed backup reports success. `pipefail` fixes that.",
+        [[`false | gzip > /dev/null
+echo "without pipefail: $?"
+
+set -o pipefail
+false | gzip > /dev/null
+echo "with pipefail: $?"`, `without pipefail: 0
+with pipefail: 1`, "sh"]]],
+      ["Trước khi chạy script lạ", "Before running a strange script",
+        "Không dán thẳng `curl ... | bash`. Tải về, đọc, tìm các từ khóa dưới đây, rồi mới chạy. `bash -n` kiểm tra cú pháp mà không chạy gì.",
+        "Don't paste `curl ... | bash` directly. Download it, read it, search for the keywords below and only then run it. `bash -n` checks syntax without running anything.",
+        [[`curl -fsSL https://example.com/install.sh -o install.sh
+grep -nE "sudo|rm -|curl|eval|base64|chmod|>> ~/" install.sh
+bash -n install.sh
+bash -x install.sh`, "", "sh"]]]
     ]]
   ],
   "zsh": [
@@ -10997,6 +11534,40 @@ function Backup-Folder {
         Write-Error "Backup failed: $_"
     }
 }`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Thử trước với -WhatIf", "Try it with -WhatIf",
+        "Lệnh xóa, di chuyển, đổi tên đều có `-WhatIf` để in ra việc sẽ làm mà không làm. Tập thói quen chạy bản này trước với mọi lệnh AI đưa.",
+        "Delete, move and rename commands accept `-WhatIf`, which prints the plan without acting. Make it a habit to run that version first for anything AI hands you.",
+        [[`$dir = New-Item -ItemType Directory (Join-Path ([IO.Path]::GetTempPath()) "demo-$PID")
+1..3 | ForEach-Object { New-Item (Join-Path $dir "log$_.txt") | Out-Null }
+
+Remove-Item "$dir\\*.txt" -WhatIf
+"still there: $((Get-ChildItem $dir).Count)"
+Remove-Item $dir -Recurse`, `What if: Performing the operation "Remove File" on target "C:\\Temp\\demo\\log1.txt".
+What if: Performing the operation "Remove File" on target "C:\\Temp\\demo\\log2.txt".
+What if: Performing the operation "Remove File" on target "C:\\Temp\\demo\\log3.txt".
+still there: 3`]]],
+      ["Chương trình ngoài không dừng script", "External programs don't stop scripts",
+        "`$ErrorActionPreference = 'Stop'` không áp dụng cho `git`, `npm`, `python`. Lệnh hỏng mà script vẫn chạy tiếp và deploy. Kiểm tra `$LASTEXITCODE` hoặc bật tùy chọn dưới đây ở bản 7.4 trở lên.",
+        "`$ErrorActionPreference = 'Stop'` doesn't cover `git`, `npm` or `python`. The command fails and the script carries on to deploy. Check `$LASTEXITCODE`, or enable the option below in 7.4 and later.",
+        [[`$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
+cmd /c exit 3
+"kept going, exit code $LASTEXITCODE"
+
+$PSNativeCommandUseErrorActionPreference = $true
+try { cmd /c exit 3; "not reached" } catch { "stopped" }`, `kept going, exit code 3
+stopped`]]],
+      ["Một phần tử không phải mảng", "One item isn't an array",
+        "Kết quả có một phần tử thì PowerShell trả về chính phần tử đó, không phải mảng. Code chạy tốt với nhiều file rồi hỏng khi chỉ có một. Bọc trong `@()`.",
+        "When a result has one item, PowerShell returns the item, not an array. Code that works with many files breaks with just one. Wrap it in `@()`.",
+        [[`$names = 'an', 'binh' | Where-Object { $_ -like 'b*' }
+"first: $($names[0])"
+
+$names = @('an', 'binh' | Where-Object { $_ -like 'b*' })
+"first: $($names[0])"`, `first: b
+first: binh`]]]
     ]]
   ],
   "curl": [
@@ -11180,6 +11751,29 @@ print(httpx.get("https://example.com").status_code)`, ""],
 uv tool install httpie
 uv python install 3.13
 uv pip install -r requirements.txt`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Đọc pyproject.toml", "Reading pyproject.toml",
+        "Ba phần cần nhìn: `dependencies` là thứ app cần khi chạy, `dependency-groups` chỉ dùng khi phát triển, `requires-python` giới hạn bản Python. Phần sau dấu chấm phẩy là điều kiện, ví dụ chỉ cài trên Windows.",
+        "Look at three parts: `dependencies` is what the app needs to run, `dependency-groups` is for development only and `requires-python` limits the Python version. The part after a semicolon is a condition, such as Windows only.",
+        [[`[project]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "gunicorn>=23; sys_platform != 'win32'",
+    "waitress>=3; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = ["ruff", "playwright"]`, ""]]],
+      ["Máy tôi chạy được", "It works on my machine",
+        "Khi code AI viết chạy ở máy này mà hỏng ở máy khác, so theo thứ tự: bản Python, lock file, biến môi trường. Đừng để AI \"sửa\" bằng cách xóa `uv.lock`, vì như vậy mọi gói đều nhảy lên bản mới.",
+        "When AI-written code runs here but not there, compare in order: the Python version, the lock file, the environment variables. Don't let AI \"fix\" it by deleting `uv.lock`, since every package then jumps to a new version.",
+        [[`uv python find
+uv lock --check
+uv tree --depth 1
+uv sync --locked
+uv lock --upgrade-package django      # upgrade one package only`, "", "sh"]]]
     ]]
   ],
   "npm": [
@@ -11768,6 +12362,31 @@ claude --resume`, "", "sh"],
         [[`claude -p "What does the auth module do?"
 git diff main | claude -p "Review this diff for bugs" --output-format json
 claude -p "Fix the failing test" --allowedTools "Read,Edit,Bash(npm test:*)"`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Hỏi để hiểu", "Asking to understand",
+        "Không cần đọc từng dòng, nhưng cần trả lời được: dữ liệu đi từ đâu tới đâu, ai được làm, và hỏng thì sao. Yêu cầu AI chỉ rõ file và dòng để bạn kiểm chứng, thay vì chỉ nghe tóm tắt.",
+        "You don't have to read every line, but you should be able to answer where data comes from and goes, who may do it, and what happens on failure. Ask for files and line numbers so you can verify instead of trusting a summary.",
+        [[`Trace what happens when a user uploads a file, from the form to the disk.
+Give file and line for each step. Then list what can fail at each step
+and what the user sees. Do not change anything.`, "", "text"]]],
+      ["Giao việc để dễ kiểm tra", "Asking for work you can check",
+        "Yêu cầu test thất bại trước rồi mới sửa. Giới hạn phạm vi file. Câu \"đã xong\" chỉ đáng tin khi có output của lệnh kiểm tra đi kèm.",
+        "Ask for a failing test before the fix. Limit which files may change. \"Done\" is only worth believing when it comes with the output of the check.",
+        [[`Bug: a 100% discount shows a negative total.
+1. Write a test that fails because of this. Show me the failure.
+2. Fix it in src/cart.py only.
+3. Run the whole test suite and paste the summary line.`, "", "text"]]],
+      ["Danh sách soát nhanh", "A quick review list",
+        "Chạy danh sách này với mọi thay đổi lớn. Mục nào không trả lời được thì hỏi tiếp, đừng merge.",
+        "Go through this list for every large change. If you can't answer an item, keep asking rather than merging.",
+        [[`Files      any file changed that I did not ask for?
+Tests      any test deleted, skipped or loosened?
+Errors     any catch that hides a failure?
+Data       any delete, migration or overwrite? is there a backup?
+Access     does every endpoint check who is asking?
+Secrets    any key or password in the code?
+Packages   any new dependency? is it real and needed?`, "", "text"]]]
     ]]
   ],
   "codex": [
@@ -12302,6 +12921,37 @@ test("user can sign in", async ({ page }) => {
         [`npx playwright test --ui
 npx playwright codegen http://localhost:3000
 npx playwright show-trace trace.zip`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Test luôn xanh", "Tests that always pass",
+        "Thiếu `await` trước `expect` thì test kết thúc trước khi kiểm tra xong. Cách thử chắc nhất: cố ý làm hỏng tính năng, test phải đỏ. Không đỏ thì test đó không có tác dụng.",
+        "Without `await` before `expect`, the test ends before the check finishes. The surest way to know is to break the feature on purpose: the test must fail. If it doesn't, it's useless.",
+        [[`expect(page.getByText("Saved")).toBeVisible();          // never checked
+await expect(page.getByText("Saved")).toBeVisible();
+
+if (await page.getByText("Error").isVisible()) { }      // checks once, no waiting
+await expect(page.getByText("Error")).toBeHidden();`, ""]]],
+      ["Chờ bằng số giây", "Waiting by the clock",
+        "`wait_for_timeout` làm test chậm khi máy nhanh và hỏng khi máy chậm. `expect` tự chờ tới khi đúng. Ví dụ này chạy thật với một trang hiện chữ sau 0,3 giây.",
+        "`wait_for_timeout` is slow on fast machines and fails on slow ones. `expect` waits until the condition holds. This ran against a page that shows its text after 0.3 seconds.",
+        [[`from playwright.sync_api import expect, sync_playwright
+
+page_html = "<p></p><script>setTimeout(() => document.querySelector('p').textContent = 'Saved', 300)</script>"
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel="msedge")
+    page = browser.new_page()
+    page.set_content(page_html)
+    print("right away:", page.get_by_text("Saved").count())
+    expect(page.get_by_text("Saved")).to_be_visible()
+    print("after expect:", page.get_by_text("Saved").count())
+    browser.close()`, `right away: 0
+after expect: 1`]]],
+      ["Selector dễ gãy", "Brittle selectors",
+        "`codegen` và AI hay sinh selector theo vị trí hoặc class. Đổi giao diện một chút là hỏng cả loạt test. Tìm theo vai trò và nhãn thì test còn báo luôn khi trang thiếu nhãn.",
+        "`codegen` and AI often produce selectors based on position or class. A small design change breaks many tests. Finding by role and label also tells you when a label is missing.",
+        [[`page.locator("div.css-1x2y3 > div:nth-child(3) > button")   // breaks often
+page.getByRole("button", { name: "Save" })
+page.getByRole("row", { name: "An" }).getByRole("button", { name: "Delete" })`, ""]]]
     ]]
   ],
   "cypress": [
@@ -12453,6 +13103,29 @@ git blame -L 10,20 src/cart.js`, "", "sh"]]],
         [[`git worktree add ../shop-hotfix main
 git stash push -m "half done" && git stash pop
 git rm --cached .env`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Xem AI đã sửa gì", "Seeing what AI changed",
+        "Commit trước khi giao việc, thì `git diff` chính là toàn bộ những gì AI đã làm. Đọc danh sách file trước: file nào không liên quan tới yêu cầu là phải hỏi. Sau đó xem kỹ phần bị xóa.",
+        "Commit before handing over, and `git diff` is exactly what AI did. Read the file list first and question anything unrelated to the request. Then look closely at what was deleted.",
+        [[`git commit -am "Before AI changes"
+git diff --stat
+git diff --diff-filter=D --name-only      # deleted files
+git diff -- '*test*'                      # were tests weakened?
+git restore src/unrelated.js              # drop one file's changes`, "", "sh"]]],
+      ["Lệnh cần dừng lại đọc", "Commands to stop at",
+        "Những lệnh này xóa thứ chưa commit và `reflog` không cứu được. Có bản an toàn hơn cho từng lệnh.",
+        "These commands delete uncommitted work, and `reflog` can't bring it back. Each has a safer version.",
+        [[`git reset --hard       ->  git stash push -u
+git clean -fdx         ->  git clean -ndx   (only lists)
+git checkout .         ->  git diff, then git restore FILE
+git push --force       ->  git push --force-with-lease`, "", "text"]]],
+      ["Lỡ commit khóa bí mật", "A secret in a commit",
+        "Xóa ở commit sau không đủ, khóa vẫn còn trong lịch sử. Việc đầu tiên là thu hồi khóa ở nơi cấp, rồi mới dọn Git. Tìm trước khi push.",
+        "Deleting it in a later commit isn't enough: the key stays in history. First revoke it where it was issued, then clean up Git. Search before you push.",
+        [[`git diff --cached | grep -nEi "(api|secret|token|password).{0,20}[=:]"
+git log --all -p -S "sk-" --oneline | head
+git ls-files | grep -E "\\.env|\\.pem|\\.key"`, "", "sh"]]]
     ]]
   ],
   "github": [
@@ -12647,6 +13320,40 @@ docker run --init --memory 512m --read-only --tmpfs /tmp shop:1.2.0`, "", "sh"]]
         "An ARM Mac builds ARM images that x86 servers can't run. State the platform and tag by version rather than relying on `latest`.",
         [[`docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/an/shop:1.2.0 --push .
 docker scout cves shop:1.2.0`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Đọc một file Compose", "Reading a Compose file",
+        "Với mỗi service, trả lời bốn câu: image nào, cổng mở cho ai, dữ liệu lưu ở đâu, mật khẩu từ đâu tới. File dưới đây có ba vấn đề: database mở ra Internet, dữ liệu mất khi xóa container, và mật khẩu nằm trong Git.",
+        "For each service answer four questions: which image, who can reach the port, where data lives and where passwords come from. The file below has three problems: the database is open to the Internet, data disappears with the container and the password sits in Git.",
+        [[`services:
+  db:
+    image: postgres:latest          # which version tomorrow?
+    ports: ["5432:5432"]            # open on every interface
+    environment:
+      POSTGRES_PASSWORD: admin123   # committed to Git
+    # no volume: data is lost with the container`, ""],
+        [`services:
+  db:
+    image: postgres:18
+    ports: ["127.0.0.1:5432:5432"]
+    env_file: .env                  # listed in .gitignore
+    volumes: ["pgdata:/var/lib/postgresql"]
+volumes:
+  pgdata:`, ""]]],
+      ["Lệnh xóa dữ liệu", "Commands that delete data",
+        "AI hay đề nghị `down -v` hoặc `system prune` để \"làm sạch rồi thử lại\". Chữ `-v` xóa volume, tức là xóa cả database. Xem danh sách trước khi đồng ý.",
+        "AI often suggests `down -v` or `system prune` to \"clean up and retry\". The `-v` deletes volumes, which means the database. Look at the list before agreeing.",
+        [[`docker compose down           # containers only, data stays
+docker compose down -v        # deletes the volumes too
+docker volume ls
+docker run --rm -v shop_pgdata:/data -v .:/out alpine tar czf /out/pgdata.tgz /data`, "", "sh"]]],
+      ["Container không chạy", "When a container won't start",
+        "Trước khi sửa Dockerfile theo cảm tính, lấy đủ thông tin: mã thoát và log. 137 là hết bộ nhớ hoặc bị kill, 127 là không thấy lệnh, 126 là không có quyền chạy.",
+        "Before editing the Dockerfile by guesswork, collect the facts: the exit code and the logs. 137 means out of memory or killed, 127 command not found, and 126 not executable.",
+        [[`docker ps -a --format "{{.Names}} {{.Status}}"
+docker logs --tail 50 api
+docker inspect api --format "{{.State.ExitCode}} {{.State.OOMKilled}}"
+docker run --rm -it --entrypoint sh shop`, "", "sh"]]]
     ]]
   ],
   "podman": [
@@ -12836,6 +13543,34 @@ jobs:
         [`gh run list --limit 5
 gh run view --log-failed
 gh workflow run deploy.yml -f env=staging`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["CI xanh giả", "A fake green build",
+        "`continue-on-error` và `|| true` khiến bước hỏng vẫn tính là qua. Khi AI \"sửa CI\", xem nó sửa code hay chỉ tắt kiểm tra.",
+        "`continue-on-error` and `|| true` turn a failed step into a pass. When AI \"fixes CI\", check whether it fixed the code or switched the check off.",
+        [[`- run: npm test || true              # always green
+- run: npm test
+  continue-on-error: true            # also green
+- run: npm test                      # red when a test fails`, ""]]],
+      ["Quyền và pull request từ fork", "Permissions and forked pull requests",
+        "`pull_request_target` chạy với secret của bạn. Kết hợp với checkout code của người gửi thì người lạ chạy được mã và lấy được secret. Dùng `pull_request` cho việc test.",
+        "`pull_request_target` runs with your secrets. Combined with checking out the contributor's code, a stranger can run code and take them. Use `pull_request` for tests.",
+        [[`on: pull_request_target              # danger with the next step
+jobs:
+  test:
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "\${{ github.event.pull_request.head.sha }}" }
+      - run: npm ci && npm test      # runs the stranger's code`, ""]]],
+      ["Một workflow cần có gì", "What a workflow should have",
+        "Đọc từ trên xuống theo danh sách này. Thiếu `timeout-minutes` thì job treo có thể chạy tới 6 tiếng.",
+        "Read from the top with this list. Without `timeout-minutes`, a hung job can run for 6 hours.",
+        [[`on              does it run when it should, and only then?
+permissions     contents: read unless it must write
+concurrency     old runs cancelled on a new push
+timeout-minutes set on every job
+uses            third-party actions pinned to a commit
+secrets         only in the steps that need them`, "", "text"]]]
     ]]
   ],
   "jenkins": [
@@ -13681,6 +14416,27 @@ docs.example.com {
 caddy fmt --overwrite /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 caddy reverse-proxy --from localhost:8443 --to localhost:3000`, "", "sh"]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["Đọc từng dòng", "Reading line by line",
+        "Cấu hình này chặn trang quản trị từ Internet, giới hạn dung lượng tải lên rồi chuyển vào app. Lưu ý: chặn ở Caddy chỉ có tác dụng khi app nghe ở `127.0.0.1`. Nếu app nghe ở `0.0.0.0:8000` thì ai cũng vào thẳng được.",
+        "This config hides the admin page from the Internet, limits upload size and proxies to the app. Note that blocking in Caddy only works if the app listens on `127.0.0.1`. If it listens on `0.0.0.0:8000`, anyone can go straight to it.",
+        [[`shop.example.com {
+	respond /admin/* 404
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy 127.0.0.1:8000
+}`, ""],
+        [`curl -I https://shop.example.com/admin/
+sudo ss -tlnp | grep 8000`, "", "sh"]]],
+      ["Đường dẫn không khớp", "Paths that don't match",
+        "`/admin/*` không khớp `/admin` không có dấu gạch chéo cuối, nên khai cả hai. App chạy sau proxy còn phải tin header `X-Forwarded-Proto`, nếu không sẽ tạo link `http`. Với Django là hai dòng dưới.",
+        "`/admin/*` doesn't match `/admin` with no trailing slash, so list both. An app behind a proxy must also trust `X-Forwarded-Proto`, or it creates `http` links. In Django that's the two lines below.",
+        [[`@admin path /admin /admin/*
+respond @admin 404`, ""],
+        [`SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+CSRF_TRUSTED_ORIGINS = ["https://shop.example.com"]`, ""]]]
     ]]
   ],
   "apache": [

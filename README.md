@@ -6,7 +6,7 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 
 - 17 tuyến, 212 ga, có tiếng Việt và tiếng Anh
 - Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
-- 1056 bài học, ga nào cũng có, kèm code mẫu
+- 1123 bài học, ga nào cũng có, kèm code mẫu
 - Bản đồ toàn mạng phóng to, thu nhỏ được
 
 ## Chạy trên máy
