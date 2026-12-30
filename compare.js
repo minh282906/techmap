@@ -5,9 +5,19 @@ const TOGETHER = new Set([
   "html/css", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas"
 ]);
 const VERSUS = {
+  "vscode/notepadpp": ["Viết code cho cả dự án, cần gợi ý và debug","Chỉ xem log, sửa nhanh vài file trên Windows","You code whole projects and want completion and debugging","You just read logs or fix a few files on Windows"],
+  "sublime/notepadpp": ["Dùng macOS, Linux, hoặc hay sửa file rất lớn","Dùng Windows, muốn miễn phí hoàn toàn","You use macOS or Linux, or often edit huge files","You use Windows and want something fully free"],
+  "vim/nano": ["Sửa file trong terminal hằng ngày, chịu học phím tắt","Thỉnh thoảng sửa vài dòng cấu hình, muốn dùng được ngay","You edit in the terminal daily and will learn the keys","You change a few config lines now and then and want no learning"],
+  "devcpp/codeblocks": ["Chỉ viết bài tập từng file lẻ, muốn đơn giản nhất","Cần compiler mới hơn, dùng Linux, hoặc chia project nhiều file","You write single-file exercises and want the simplest tool","You need a newer compiler, Linux, or multi-file projects"],
+  "vscode/devcpp": ["Muốn học công cụ dùng lâu dài, chịu cài compiler riêng","Mới học C/C++, muốn cài xong chạy được ngay","You want a long-term tool and don't mind installing a compiler","You are starting C/C++ and want it to run right after install"],
+  "visual-studio/devcpp": ["Làm app Windows hoặc game, cần debugger mạnh","Máy yếu, chỉ làm bài tập C/C++ cơ bản","You build Windows apps or games and need a strong debugger","Your machine is weak and you only do basic C/C++ exercises"],
+  "visual-studio/codeblocks": ["Dự án C++ lớn trên Windows, dùng MSVC","Cần IDE nhẹ, mã nguồn mở, chạy cả trên Linux","You have a large C++ project on Windows with MSVC","You want a light open-source IDE that also runs on Linux"],
+  "vscode/jupyter": ["Dự án nhiều file, vẫn mở được notebook qua extension","Chỉ cần notebook trong trình duyệt, hoặc chạy trên server","You have a multi-file project; it also opens notebooks through an extension","You only need notebooks in a browser, or run on a server"],
+  "jetbrains/jupyter": ["Viết app Python hoàn chỉnh, cần refactor và debug","Khám phá dữ liệu, thử model, cần thấy kết quả từng bước","You build a full Python app and need refactoring and debugging","You explore data or try models and want results step by step"],
+  "jupyter/pandas": ["Viết, chạy từng đoạn code và xem kết quả","Đọc, lọc và tính toán trên bảng dữ liệu","Writing and running code step by step and seeing results","Loading, filtering and computing on tables of data"],
   "figma/penpot": ["Nhiều người sửa cùng lúc trên file lớn, cần kho plugin và UI kit có sẵn","Phải self-host, muốn layout theo đúng CSS Flex và Grid, tránh vendor lock-in","Many people edit large files together and you need a big plugin and UI kit library","You must self-host, want layouts that follow CSS Flex and Grid, or need to avoid lock-in"],
   "figma/blender": ["Vẽ màn hình, prototype, bàn giao spec cho dev","Dựng model, render và animation 3D để đưa vào web hoặc game","You draw screens, prototypes and developer specs","You make 3D models, renders and animation for the web or a game"],
   "python/javascript": ["Xử lý dữ liệu, machine learning, script tự động hóa","Code phải chạy trong trình duyệt, hoặc dùng chung một ngôn ngữ cho cả frontend và backend","You work on data, machine learning or automation scripts","Code must run in the browser, or one language should cover frontend and backend"],

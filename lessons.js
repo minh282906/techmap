@@ -2,6 +2,146 @@
 // Trong nội dung, chữ nằm giữa hai dấu ` hiện thành code. Kết quả để trống nếu ví dụ chưa được chạy thử.
 // Loại: "sh" là lệnh terminal, "err" là ví dụ mà compiler báo lỗi.
 const LESSONS = {
+  "notepadpp": [
+    ["Dùng Notepad++", "Using Notepad++", [
+      ["Phím tắt hay dùng", "Everyday shortcuts",
+        "Chọn theo cột rất tiện khi sửa bảng hoặc log: giữ `Alt` rồi kéo chuột.",
+        "Column selection is handy for tables and logs: hold `Alt` and drag.",
+        [[`Ctrl+D             duplicate the line
+Ctrl+L             cut the line
+Ctrl+Shift+Up      move the line up
+Ctrl+Q             toggle comment
+Ctrl+G             go to line
+Ctrl+Shift+F       find in files
+Alt+drag           column selection`, "", "text"]]],
+      ["Thay hàng loạt bằng regex", "Bulk replace with regex",
+        "Mở `Ctrl+H`, chọn Regular expression. `$1`, `$2` là phần khớp trong ngoặc. Ví dụ này đổi ngày từ `31/12/2025` sang `2025-12-31`.",
+        "Open `Ctrl+H` and choose Regular expression. `$1` and `$2` are the bracketed matches. This example turns `31/12/2025` into `2025-12-31`.",
+        [[`Find what:     (\\d{2})/(\\d{2})/(\\d{4})
+Replace with:  $3-$2-$1`, "", "text"]]],
+      ["Mở từ dòng lệnh", "Opening from the command line",
+        "`-n` nhảy tới dòng, `-ro` mở chỉ đọc. Dùng được trong script hoặc đặt làm editor cho Git.",
+        "`-n` jumps to a line and `-ro` opens read-only. Useful in scripts or as the editor for Git.",
+        [[`& "C:\\Program Files\\Notepad++\\notepad++.exe" -n42 app.log
+git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -nosession"`, "", "powershell"]]]
+    ]]
+  ],
+  "nano": [
+    ["Dùng nano", "Using nano", [
+      ["Lưu, thoát, tìm", "Save, quit, search",
+        "Dấu `^` ở cuối màn hình nghĩa là `Ctrl`, `M-` nghĩa là `Alt`.",
+        "The `^` at the bottom of the screen means `Ctrl`, and `M-` means `Alt`.",
+        [[`Ctrl+O, Enter   save
+Ctrl+X          quit
+Ctrl+W          search
+Ctrl+\\          replace
+Ctrl+K          cut the line
+Ctrl+U          paste
+Alt+U           undo
+Alt+E           redo`, "", "text"]]],
+      ["Cấu hình nanorc", "The nanorc file",
+        "Đặt trong `~/.nanorc`. Dòng `include` bật tô màu cho các ngôn ngữ có sẵn, đường dẫn có thể khác tùy distro.",
+        "Put this in `~/.nanorc`. The `include` line turns on colouring for bundled languages; the path can differ between distros.",
+        [[`set linenumbers
+set autoindent
+set tabsize 4
+set tabstospaces
+include "/usr/share/nano/*.nanorc"`, "", "text"]]],
+      ["Sửa file hệ thống", "Editing system files",
+        "`+20` mở thẳng dòng 20. `sudoedit` sửa trên bản tạm rồi mới ghi lại bằng quyền root.",
+        "`+20` opens at line 20. `sudoedit` edits a temporary copy, then writes it back as root.",
+        [[`export EDITOR=nano
+nano -l +20 app.conf
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudoedit /etc/ssh/sshd_config
+git config --global core.editor nano`, "", "bash"]]]
+    ]]
+  ],
+  "devcpp": [
+    ["Dùng Dev-C++", "Using Dev-C++", [
+      ["Chương trình đầu tiên", "Your first program",
+        "Tạo Source File mới, lưu đuôi `.cpp`, bấm `F11` để biên dịch và chạy.",
+        "Create a new Source File, save it as `.cpp`, and press `F11` to compile and run.",
+        [[`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "n = ";
+    cin >> n;
+    cout << "n * n = " << n * n << endl;
+    return 0;
+}`, "", "cpp"]]],
+      ["Phím tắt", "Shortcuts",
+        "Biên dịch lỗi thì nhìn dòng đầu tiên trong bảng Compiler trước, các dòng sau thường là lỗi kéo theo.",
+        "When a build fails, read the first line in the Compiler panel; later ones are often knock-on errors.",
+        [[`F9     compile
+F10    run
+F11    compile and run
+F12    rebuild all
+F5     debug`, "", "text"]]],
+      ["Bật chuẩn C++ mới và cảnh báo", "Newer C++ and warnings",
+        "Vào Tools, Compiler Options, thêm các cờ này vào ô lệnh gọi compiler. `-Wall` báo nhiều lỗi hay gặp như biến chưa gán giá trị.",
+        "Go to Tools, Compiler Options and add these flags to the compiler command box. `-Wall` catches common mistakes such as uninitialised variables.",
+        [[`-std=c++17 -Wall -Wextra -g`, "", "text"]]]
+    ]]
+  ],
+  "codeblocks": [
+    ["Dùng Code::Blocks", "Using Code::Blocks", [
+      ["Tạo project và chạy", "Create a project and run",
+        "Chọn File, New, Project, Console application. Bấm `F9` để build rồi chạy.",
+        "Choose File, New, Project, Console application. Press `F9` to build and run.",
+        [[`#include <stdio.h>
+
+int main(void) {
+    int sum = 0;
+    for (int i = 1; i <= 10; i++) sum += i;
+    printf("sum = %d\\n", sum);
+    return 0;
+}`, "", "c"]]],
+      ["Phím tắt build và debug", "Build and debug shortcuts",
+        "Đặt breakpoint trước, rồi bấm `F8` để chạy tới đó.",
+        "Set a breakpoint first, then press `F8` to run to it.",
+        [[`Ctrl+F9    build
+Ctrl+F10   run
+F9         build and run
+F5         toggle breakpoint
+F8         start or continue debugging
+F7         next line
+Shift+F7   step into`, "", "text"]]],
+      ["Build từ dòng lệnh", "Building from the command line",
+        "Hữu ích khi muốn build tự động mà vẫn giữ project `.cbp`.",
+        "Useful for automated builds that keep the `.cbp` project.",
+        [[`codeblocks --no-splash-screen --build app.cbp --target=Release`, "", "bash"]]]
+    ]]
+  ],
+  "jupyter": [
+    ["Dùng Jupyter", "Using Jupyter", [
+      ["Cài và mở", "Install and open",
+        "Lệnh cuối mở JupyterLab trong trình duyệt. Mỗi dự án nên có môi trường riêng.",
+        "The last command opens JupyterLab in the browser. Give each project its own environment.",
+        [[`python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\\Scripts\\activate
+pip install jupyterlab pandas matplotlib
+jupyter lab`, "", "bash"]]],
+      ["Chạy từng ô", "Running cells",
+        "`Shift+Enter` chạy ô và sang ô kế. Dòng cuối của ô tự hiện ra kết quả. `%timeit` đo thời gian chạy.",
+        "`Shift+Enter` runs a cell and moves on. The last line of a cell is displayed automatically. `%timeit` measures run time.",
+        [[`import pandas as pd
+
+df = pd.DataFrame({"month": [1, 2, 3], "sales": [120, 150, 90]})
+df.plot(x="month", y="sales", kind="bar")
+
+%timeit df["sales"].sum()
+df.describe()`, "", "python"]]],
+      ["Xuất và dọn notebook", "Exporting and cleaning",
+        "`nbconvert` đổi notebook thành HTML hoặc file `.py`, và xóa được output trước khi commit.",
+        "`nbconvert` turns a notebook into HTML or a `.py` file, and can clear outputs before a commit.",
+        [[`jupyter nbconvert --to html --execute report.ipynb
+jupyter nbconvert --to script report.ipynb
+jupyter nbconvert --clear-output --inplace report.ipynb`, "", "bash"]]]
+    ]]
+  ],
   python: [
     ["Cú pháp, biến, kiểu dữ liệu", "Syntax, variables, types", [
       ["Chạy code Python", "Running Python",

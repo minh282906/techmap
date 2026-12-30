@@ -1,5 +1,10 @@
 // Mỗi ga một câu bằng lời thường, đọc trước khi vào phần kỹ thuật: [tiếng Việt, tiếng Anh].
 const PLAIN = {
+  notepadpp: ["Bản nâng cấp của Notepad, tô màu code và mở được nhiều file cùng lúc.","A better Notepad that colours code and opens many files at once."],
+  nano: ["Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.","Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom."],
+  devcpp: ["Phần mềm học C và C++ rất quen ở trường, cài xong là viết và chạy được ngay.","A school favourite for learning C and C++: install it, then write and run code right away."],
+  codeblocks: ["Phần mềm miễn phí để viết C và C++, hay gặp trong giáo trình đại học.","A free program for writing C and C++, common in university courses."],
+  jupyter: ["Trang ghi chép chạy được code: viết một đoạn, bấm chạy, thấy ngay bảng hoặc biểu đồ bên dưới.","A notebook that runs code: write a bit, run it, and see the table or chart right below."],
   figma: ["Vẽ màn hình app và web ngay trên trình duyệt, cả nhóm cùng sửa một lúc.", "Draw app and web screens in the browser, with the whole team editing at once."],
   penpot: ["Giống Figma nhưng miễn phí và tự cài lên máy của mình được.", "Like Figma, but free, and you can run it on your own server."],
   blender: ["Nặn vật thể 3D, cho nó cử động rồi xuất thành ảnh hoặc phim, miễn phí.", "Shape 3D objects, make them move, and turn them into images or films, for free."],

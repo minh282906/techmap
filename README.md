@@ -4,9 +4,9 @@ Xem tại https://minh282906.github.io/techmap/
 
 Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhật. Mỗi khâu làm ra một sản phẩm phần mềm là một tuyến, mỗi công nghệ là một ga.
 
-- 18 tuyến, 239 ga, có tiếng Việt và tiếng Anh
+- 18 tuyến, 244 ga, có tiếng Việt và tiếng Anh
 - Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
-- 1206 bài học, ga nào cũng có, kèm code mẫu
+- 1221 bài học, ga nào cũng có, kèm code mẫu
 - Bản đồ toàn mạng phóng to, thu nhỏ được
 - Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D, game 3D...
 

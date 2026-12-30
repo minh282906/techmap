@@ -242,7 +242,7 @@ const STAGES = [
     analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
     what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ.",
     need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
-    pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode.",
+    pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode. Mới học C/C++ có thể dùng Dev-C++, làm dữ liệu thì thêm Jupyter.",
     groups: [
       ["Trình soạn code", [
         T("vscode", "VS Code", "Source code editor trên Electron", "Editor dựa trên Monaco, chạy trên Electron. Extension chạy trong process riêng (extension host), hỗ trợ ngôn ngữ qua LSP và debug qua DAP. Remote Development qua SSH, container, WSL.",
@@ -265,7 +265,12 @@ const STAGES = [
         T("sublime", "Sublime Text", "Trình soạn code native, lõi C++", "Editor thương mại viết bằng C++, UI render bằng GPU. Multi-cursor, Goto Anything, syntax definition riêng, API plugin Python. LSP qua package cộng đồng.",
           ["Mở file hàng trăm MB vẫn mượt", "Khởi động tức thì, ít RAM", "Multi-cursor và Goto Anything rất nhanh"],
           ["Phần mềm trả phí, mã nguồn đóng", "LSP, debugger phải cài thêm", "Hệ package phát triển chậm lại"],
-          "Sửa file lớn, log, chỉnh sửa nhanh.", "Cần debugger, refactor, test runner tích hợp.", "https://www.sublimetext.com")
+          "Sửa file lớn, log, chỉnh sửa nhanh.", "Cần debugger, refactor, test runner tích hợp.", "https://www.sublimetext.com"),
+        T("notepadpp", "Notepad++", "Trình soạn text và code cho Windows", "Editor native C++ dựng trên component Scintilla, gọi thẳng Win32 API. Có tab, tìm và thay bằng regex trên cả thư mục, macro, đổi encoding và ký tự xuống dòng. Không có language server hay debugger sẵn.",
+          ["Mở tức thì, rất nhẹ, máy yếu vẫn chạy tốt", "Tìm và thay hàng loạt bằng regex", "Đổi encoding, ký tự xuống dòng nhanh"],
+          ["Chỉ có trên Windows", "Không có gợi ý code thông minh, debugger sẵn"],
+          "Xem log, sửa file cấu hình, chỉnh nhanh vài dòng code trên Windows.", "Dự án nhiều file cần debugger và refactor: VS Code hoặc IDE.", "https://notepad-plus-plus.org",
+          "Notepad: trình ghi chú có sẵn của Windows, không phải cùng một phần mềm.")
       ]],
       ["Editor trong terminal", [
         T("vim", "Vim", "Modal text editor kinh điển", "Modal editor cho terminal, thao tác theo ngữ pháp operator + motion. Vimscript hoặc Vim9 script để cấu hình. Bản vi có trên hầu hết hệ Unix.",
@@ -284,7 +289,11 @@ const STAGES = [
         T("emacs", "Emacs", "Editor mở rộng bằng Emacs Lisp", "Môi trường Lisp có editor bên trên, gần như mọi hành vi sửa được lúc chạy. Có Org mode, Magit, Eglot (LSP) và Tree-sitter.",
           ["Tùy biến không giới hạn bằng Emacs Lisp", "Org mode và Magit hàng đầu"],
           ["Learning curve dốc, phím tắt nhiều tổ hợp", "Phần lớn chạy một thread, dễ khựng"],
-          "Ghi chú Org mode, Lisp, muốn một môi trường cho mọi việc.", "Muốn dùng ngay với cấu hình tối thiểu.", "https://www.gnu.org/software/emacs/")
+          "Ghi chú Org mode, Lisp, muốn một môi trường cho mọi việc.", "Muốn dùng ngay với cấu hình tối thiểu.", "https://www.gnu.org/software/emacs/"),
+        T("nano", "nano", "Editor đơn giản trong terminal", "Editor GNU không chia chế độ như Vim: gõ là ra chữ, lệnh dùng Ctrl hoặc Alt. Có tô màu cú pháp, tìm bằng regex, undo. Có sẵn trên nhiều distro Linux.",
+          ["Không cần học trước, phím tắt hiện ngay dưới màn hình", "Nhẹ, có sẵn trên nhiều distro", "Chạy tốt qua SSH"],
+          ["Ít tính năng, không có LSP", "Chậm tay hơn Vim khi sửa nhiều"],
+          "Sửa nhanh file cấu hình trên server, người mới dùng Linux.", "Viết code cả ngày trong terminal: Neovim, Vim hoặc Emacs.", "https://www.nano-editor.org")
       ]],
       ["IDE", [
         T("jetbrains", "JetBrains IDEs", "Họ IDE chuyên theo ngôn ngữ", "Họ IDE dựng trên cùng IntelliJ Platform, mỗi IDE đóng gói sẵn plugin và toolchain cho một hệ ngôn ngữ. Index toàn dự án thành PSI để refactor, inspection, navigation theo ngữ nghĩa.",
@@ -308,6 +317,22 @@ const STAGES = [
           ["Miễn phí hoàn toàn, mã nguồn mở", "Biên dịch incremental nhanh", "Nền của nhiều IDE hãng chip"],
           ["Giao diện cũ, cấu hình workspace rối", "Refactor, gợi ý kém IntelliJ"],
           "Dự án Java lâu năm, IDE embedded dựa trên Eclipse.", "Dự án Java mới: IntelliJ IDEA hoặc VS Code.", "https://eclipseide.org")
+      ]],
+      ["IDE để học, notebook", [
+        T("devcpp", "Dev-C++", "IDE nhẹ cho C/C++ trên Windows", "IDE nhỏ viết bằng Delphi, gói sẵn compiler GCC (TDM-GCC) và debugger GDB. Bấm F11 là biên dịch rồi chạy. Bản hiện tại do Embarcadero giữ, dựa trên bản gốc của Bloodshed và bản nối tiếp của Orwell.",
+          ["Cài một lần có luôn compiler, không phải cấu hình", "Rất nhẹ, máy cũ vẫn chạy", "Chạy được từng file .cpp lẻ, không cần tạo project"],
+          ["Bản mới nhất 6.3 ra từ đầu năm 2021, GCC đi kèm đã cũ", "Gợi ý code và debugger yếu", "Chỉ có trên Windows"],
+          "Mới học C/C++, làm bài tập trên lớp, thi lập trình ở phòng máy.", "Dự án thật hoặc cần C++ mới: Visual Studio, CLion hoặc VS Code.", "https://github.com/Embarcadero/Dev-Cpp",
+          "C++: đó là ngôn ngữ, còn Dev-C++ là phần mềm để viết nó."),
+        T("codeblocks", "Code::Blocks", "IDE mã nguồn mở cho C, C++, Fortran", "IDE viết bằng C++ và wxWidgets, mở rộng bằng plugin. Làm việc với nhiều compiler như GCC, Clang, MSVC, có build target và debugger qua GDB. Chạy trên Windows và Linux.",
+          ["Miễn phí, mã nguồn mở", "Bản cài mingw có sẵn compiler", "Dùng được nhiều compiler khác nhau"],
+          ["Giao diện cũ", "Nhiều năm mới có một bản phát hành", "Gợi ý code kém Visual Studio, CLion"],
+          "Học C/C++, project nhỏ, cần cùng một IDE trên Windows và Linux.", "Dự án lớn dùng CMake: CLion, Visual Studio hoặc VS Code.", "https://www.codeblocks.org"),
+        T("jupyter", "Jupyter", "Notebook chạy code từng ô trong trình duyệt", "JupyterLab là giao diện web, code chạy trong một tiến trình riêng gọi là kernel. Notebook .ipynb gộp code, kết quả, biểu đồ và chữ Markdown. Hay dùng nhất với Python, có kernel cho R, Julia và nhiều ngôn ngữ khác.",
+          ["Thấy kết quả ngay dưới từng đoạn code", "Gộp code, biểu đồ và ghi chú trong một file", "Chạy được trên máy hoặc server từ xa"],
+          ["Chạy ô sai thứ tự dễ ra kết quả khó lặp lại", "File .ipynb khó xem diff trong Git"],
+          "Phân tích dữ liệu, thử model, làm báo cáo, dạy học.", "Viết app hoặc thư viện nhiều file: VS Code, PyCharm.", "https://jupyter.org",
+          "Google Colab: dịch vụ của Google chạy notebook Jupyter trên máy của họ.")
       ]]
     ]
   },
