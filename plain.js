@@ -62,6 +62,7 @@ const PLAIN = {
   ripgrep: ["Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.", "Find a word across thousands of code files almost instantly."],
   tmux: ["Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.", "Split one terminal into several, and keep work running even if you disconnect."],
   pip: ["Gõ một lệnh để tải thư viện Python về dùng.", "Download Python libraries with one command."],
+  venv: ["Cho mỗi dự án Python một hộp đồ riêng, thư viện của dự án này không đụng dự án kia.", "Gives each Python project its own toolbox, so libraries don't clash between projects."],
   uv: ["Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.", "Does pip's job much faster, and also handles which Python each project uses."],
   npm: ["Gõ một lệnh để tải thư viện JavaScript, có sẵn khi cài Node.js.", "Download JavaScript libraries with one command. It comes with Node.js."],
   pnpm: ["Giống npm nhưng nhanh hơn và đỡ tốn ổ đĩa vì các dự án dùng chung file.", "Like npm, but faster and lighter on disk because projects share files."],
@@ -200,6 +201,7 @@ const PLAIN = {
   gemma: ["Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.", "Google's small AI models, made to run on personal computers."],
   aistudio: ["Trang web của Google để thử AI làm chữ, ảnh, video, nhạc rồi gắn vào phần mềm của bạn.", "Google's website for trying AI that makes text, images, video and music, then adding it to your own software."],
   langchain: ["Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.", "A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app."],
+  miniconda: ["Bản nhỏ gọn của Anaconda: chỉ có phần lõi, cần gì thì tự cài thêm.", "A small version of Anaconda: just the core, and you add what you need."],
   anaconda: ["Cài một lần có sẵn Python và nhiều thư viện dữ liệu.", "One install that gives you Python and many data libraries."],
 
   vite: ["Chạy thử web lúc đang viết, sửa là thấy ngay, rồi đóng gói để đăng.", "Preview your site as you write it, see changes at once, then pack it for release."],

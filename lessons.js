@@ -9713,6 +9713,13 @@ session = ort.InferenceSession("model.onnx", providers=[
         [[`polygraphy run model.onnx --trt --onnxrt`, "", "sh"]]]
     ]]
   ],
+  miniconda: [
+    ["Dùng Miniconda", "Using Miniconda", [
+      ["Cài và giữ base sạch","Installing and keeping base clean","Trên Windows tải file cài từ trang chủ, còn Linux chạy script. Tắt tự bật `base` để terminal mở ra như bình thường.","On Windows, download the installer from the website; on Linux, run the script. Turn off automatic `base` activation so your terminal opens as usual.",[["curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh\nbash Miniconda3-latest-Linux-x86_64.sh\nconda config --set auto_activate_base false","","sh"]]],
+      ["Môi trường cho từng dự án","One environment per project","Chọn luôn phiên bản Python lúc tạo. Đây là điều venv không làm được.","Choose the Python version as you create it, which venv can't do.",[["conda create -n shop python=3.12\nconda activate shop\nconda install pandas\nconda deactivate","","sh"]]],
+      ["Dọn đĩa","Freeing disk space","conda giữ lại mọi gói đã tải. Lâu lâu dọn cache và xóa môi trường không dùng nữa.","conda keeps every package it downloads. Now and then, clear the cache and remove environments you no longer use.",[["conda env list\nconda env remove -n shop\nconda clean --all","","sh"]]]
+    ]]
+  ],
   anaconda: [
     ["Môi trường", "Environments", [
       ["conda, Miniconda, Miniforge", "conda, Miniconda, Miniforge",
@@ -12918,6 +12925,13 @@ dependencies = ["httpx>=0.27"]
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]`, ""],
         [`python -m pip install -e ".[dev]"`, "", "sh"]]]
+    ]]
+  ],
+  venv: [
+    ["Dùng venv", "Using venv", [
+      ["Tạo và bật môi trường","Creating and activating","Tạo một lần cho mỗi dự án, bật mỗi khi mở terminal mới. PowerShell báo cấm chạy script thì chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` một lần.","Create it once per project and activate it in each new terminal. If PowerShell refuses to run scripts, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.",[["python -m venv .venv\n\nsource .venv/bin/activate      # Linux, macOS\n.venv\\Scripts\\Activate.ps1     # Windows PowerShell\n\npython -m pip install requests\ndeactivate","","sh"]]],
+      ["Đang ở môi trường nào","Which environment am I in","Trong môi trường ảo, `sys.prefix` trỏ vào `.venv`, còn `sys.base_prefix` vẫn trỏ về Python gốc. Hai giá trị khác nhau nghĩa là đang ở trong môi trường ảo.","Inside a virtual environment, `sys.prefix` points to `.venv` while `sys.base_prefix` still points to the original Python. If they differ, you are inside one.",[["import sys\n\nprint(sys.prefix != sys.base_prefix)","True"]]],
+      ["Dựng lại ở máy khác","Rebuilding on another machine","Đừng gửi thư mục `.venv`, chỉ gửi `requirements.txt`. Người nhận tạo môi trường mới rồi cài theo danh sách.","Don't share the `.venv` folder, only `requirements.txt`. The other person creates a new environment and installs from the list.",[["python -m pip freeze > requirements.txt\n\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt","","sh"]]]
     ]]
   ],
   "uv": [

@@ -220,11 +220,16 @@ const STAGES = [
           ["Không sống qua reboot", "Cần cấu hình thêm cho clipboard và true color"],
           "Job dài qua SSH, pair programming, layout terminal cố định.", "Chạy daemon production: dùng systemd hoặc container.", "https://github.com/tmux/tmux")
       ]],
-      ["Quản lý gói: Python, JavaScript", [
+      ["Gói, môi trường: Python, JavaScript", [
         T("pip", "pip", "Package installer chuẩn của Python", "Resolver và installer cho package từ PyPI, ưu tiên wheel, fallback build từ sdist theo PEP 517. Cài vào environment của interpreter gọi nó.",
           ["Đi kèm CPython, tương thích toàn bộ PyPI", "Hoạt động với mọi virtual environment"],
           ["Không quản lý venv và phiên bản Python", "Lockfile chưa phải workflow mặc định", "Resolve chậm hơn uv"],
           "Image tối giản, CI đơn giản, dự án dùng requirements.txt.", "Dự án mới cần lockfile và môi trường reproducible: dùng uv.", "https://pip.pypa.io"),
+        T("venv", "venv", "Tạo môi trường ảo, có sẵn trong Python", "Module chuẩn của Python từ bản 3.3. Tạo một thư mục, thường tên .venv, có Python và chỗ chứa package riêng cho từng dự án. Cài package trong đó vẫn dùng pip.",
+          ["Có sẵn trong Python, không phải cài thêm gì", "Nhẹ, xóa thư mục là sạch", "Mọi editor và công cụ Python đều hiểu"],
+          ["Không tải được phiên bản Python khác", "Không cài được thư viện ngoài Python", "Phải tự ghi lại danh sách package"],
+          "Dự án Python thông thường, học Python, script nhỏ.", "Cần CUDA, GDAL từ kho conda: Miniconda. Cần lockfile và cài nhanh: uv.", "https://docs.python.org/3/library/venv.html",
+          "venv tạo môi trường, còn pip cài package vào môi trường đó. Trên Debian, Ubuntu phải cài thêm gói python3-venv."),
         T("uv", "uv", "Package và project manager cho Python", "Viết bằng Rust, gộp resolver, virtual environment, lockfile, quản lý phiên bản Python và chạy tool (uvx). Global cache kết hợp hard link hoặc copy-on-write.",
           ["Resolve và install nhanh hơn pip nhiều lần", "Lockfile đa nền tảng uv.lock", "Quản lý luôn phiên bản Python"],
           ["Còn phiên bản 0.x lâu, hành vi có thể đổi", "Phụ thuộc một vendor phát triển"],
@@ -975,7 +980,7 @@ const STAGES = [
           "Gọi số lượng lớn với chi phí thấp, tự host trên server, dịch thuật với Hy-MT.", "Chạy trên laptop: Gemma, Qwen bản nhỏ.", "https://huggingface.co/tencent",
           "Hunyuan là tên cũ của Hy, bài trên mạng dùng cả hai.")
       ]],
-      ["Model qua API", [
+      ["Model qua API, trang thử model", [
         T("claude-api", "Claude API", "API gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
           ["Mạnh về code và việc nhiều bước", "Nhiều dòng model, đổi dòng chỉ cần đổi tên", "Có SDK chính thức cho nhiều ngôn ngữ"],
           ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
@@ -991,6 +996,11 @@ const STAGES = [
           ["Tên model và API đổi nhanh, bài hướng dẫn mau cũ", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Model mạnh nhất chỉ có ở mức trả phí"],
           "Làm thử với chi phí thấp, app cần hiểu video, âm thanh, tài liệu dài.", "Dữ liệu mật khi đang dùng miễn phí. Chỉ cần hỏi đáp cho mình: app Gemini.", "https://ai.google.dev/gemini-api/docs/models",
           "Gemini: app để chat. AI Studio: trang để thử và lấy key. Gemini API: thứ code của bạn gọi."),
+        T("aistudio", "Google AI Studio", "Nơi thử các model của Google và lấy API key", "Trang web để thử nhiều loại model của Google: Gemini để hỏi đáp, viết code, cùng các model làm ảnh, video, nhạc, giọng nói, agent và Gemma. Chỉnh tham số, bật tool rồi bấm Get code lấy đoạn code gọi Gemini API. Build mode dựng web app hoặc app Android từ mô tả. Tạo và quản lý API key cũng ở đây.",
+          ["Thử model ngay trên trình duyệt, không cài gì", "Đủ loại model: chữ, ảnh, video, nhạc, giọng nói", "Đổi prompt thành code gọi API bằng một nút", "Có mức miễn phí để bắt đầu"],
+          ["Chỉ dùng model của Google", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Một số model chỉ có ở mức trả phí"],
+          "Thử ý tưởng với model của Google, lấy API key cho app của mình.", "Dữ liệu mật khi đang dùng miễn phí. Cần nhiều hãng model: LangChain.", "https://aistudio.google.com",
+          "Gemini: app chat để hỏi đáp. AI Studio: chỗ để dev thử model và đưa vào app."),
         T("grok-api", "Grok API", "API gọi model Grok của xAI", "Code của bạn gọi model Grok qua HTTP hoặc SDK, tính tiền theo token. Hãng gợi ý dùng Grok 4.7 cho cả chat lẫn code, còn ảnh, video và giọng nói có model riêng. API nhận kiểu gọi của OpenAI.",
           ["Dùng lại được thư viện OpenAI", "Có model tạo ảnh, video và giọng nói", "Giá token đầu ra thấp so với các model cùng hạng"],
           ["Phải nạp tiền trước khi gọi", "Muốn có tin mới thì phải bật công cụ tìm kiếm", "Prompt dài trên 200 nghìn token tính giá gấp đôi"],
@@ -1001,18 +1011,18 @@ const STAGES = [
         T("anaconda", "Anaconda", "Distribution và package manager cho data science", "conda cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment. Anaconda đóng gói sẵn bộ công cụ data science.",
           ["Quản lý được dependency ngoài Python", "Binary dựng sẵn cho Windows, macOS, Linux"],
           ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
-          "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com")
+          "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com"),
+        T("miniconda", "Miniconda", "Bản cài gọn của conda", "Chỉ gồm conda, Python và vài gói đi kèm. Không có giao diện đồ họa, không có sẵn thư viện data science. Tốn khoảng 900 MB, còn Anaconda đầy đủ khoảng 9,7 GB. Cần gói nào thì tạo environment rồi cài gói đó.",
+          ["Nhẹ hơn Anaconda khoảng mười lần", "Lệnh conda và kho gói giống hệt Anaconda", "Hợp với server, Docker, CI"],
+          ["Phải tự biết cần cài gói nào", "Kho mặc định vẫn tính phí với tổ chức lớn", "Vẫn nặng hơn venv nhiều"],
+          "Cần conda nhưng không muốn cài cả bộ Anaconda.", "Chỉ dùng gói Python thông thường: venv hoặc uv.", "https://www.anaconda.com/docs/getting-started/miniconda/main",
+          "Miniforge: gần giống Miniconda, nhưng lấy gói từ conda-forge, miễn phí cho mọi tổ chức.")
       ]],
       ["Làm ứng dụng với LLM", [
         T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
           ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
           ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
-          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
-        T("aistudio", "Google AI Studio", "Nơi thử các model của Google và lấy API key", "Trang web để thử nhiều loại model của Google: Gemini để hỏi đáp, viết code, cùng các model làm ảnh, video, nhạc, giọng nói, agent và Gemma. Chỉnh tham số, bật tool rồi bấm Get code lấy đoạn code gọi Gemini API. Build mode dựng web app hoặc app Android từ mô tả. Tạo và quản lý API key cũng ở đây.",
-          ["Thử model ngay trên trình duyệt, không cài gì", "Đủ loại model: chữ, ảnh, video, nhạc, giọng nói", "Đổi prompt thành code gọi API bằng một nút", "Có mức miễn phí để bắt đầu"],
-          ["Chỉ dùng model của Google", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Một số model chỉ có ở mức trả phí"],
-          "Thử ý tưởng với model của Google, lấy API key cho app của mình.", "Dữ liệu mật khi đang dùng miễn phí. Cần nhiều hãng model: LangChain.", "https://aistudio.google.com",
-          "Gemini: app chat để hỏi đáp. AI Studio: chỗ để dev thử model và đưa vào app.")
+          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com")
       ]]
     ]
   },

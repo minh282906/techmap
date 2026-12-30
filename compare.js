@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv"
 ]);
 const VERSUS = {
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
@@ -126,6 +126,10 @@ const VERSUS = {
   "bash/pwsh": ["Môi trường Linux, nối các lệnh Unix bằng text","Quản trị Windows, Azure, muốn pipeline truyền object thay vì text","You work on Linux and chain Unix commands through text","You manage Windows or Azure and want pipelines that pass objects instead of text"],
   "zsh/pwsh": ["Terminal trên macOS, Linux, quen cú pháp Unix","Máy Windows, hoặc cần một shell giống nhau trên cả ba hệ điều hành","You use macOS or Linux and know Unix syntax","You use Windows, or want the same shell on all three systems"],
   "pip/uv": ["Môi trường tối giản, chỉ có sẵn Python, không muốn cài thêm công cụ","Dự án mới: cần lockfile, cài nhanh, quản lý luôn phiên bản Python","The environment is minimal and you want nothing beyond Python itself","You start a new project and want a lockfile, fast installs and Python version management"],
+  "pip/venv": ["Tải và cài package","Tạo chỗ riêng cho từng dự án để cài vào","It downloads and installs packages","It creates a separate place per project to install into"],
+  "venv/uv": ["Muốn dùng thứ có sẵn trong Python, dự án nhỏ","Cần lockfile, cài nhanh, đổi được phiên bản Python","You want what already comes with Python, for a small project","You need a lockfile, fast installs and a choice of Python versions"],
+  "venv/miniconda": ["Mọi thứ cần dùng đều cài được bằng pip","Cần thư viện ngoài Python hoặc phiên bản Python khác nhau","Everything you need installs with pip","You need non-Python libraries or different Python versions"],
+  "anaconda/miniconda": ["Mới học data science, muốn có sẵn thư viện và giao diện","Đã biết cần gì, muốn nhẹ, chạy trên server hoặc Docker","You are new to data science and want libraries and a graphical app ready","You know what you need and want it light, on a server or in Docker"],
   "pip/anaconda": ["Package có sẵn wheel trên PyPI, ứng dụng web, script","Cần cả thư viện ngoài Python như CUDA, MKL, GDAL trong cùng môi trường","Your packages ship wheels on PyPI, as in web apps and scripts","You need non-Python libraries such as CUDA, MKL or GDAL in the same environment"],
   "uv/anaconda": ["Dự án Python thông thường, cần nhanh và có lockfile","Stack khoa học dùng nhiều thư viện native không có wheel","You have an ordinary Python project and want speed and a lockfile","Your scientific stack relies on native libraries without wheels"],
   "npm/pnpm": ["Muốn dùng ngay thứ đi kèm Node.js, dự án nhỏ","Monorepo, nhiều dự án trên một máy, cần tiết kiệm ổ đĩa và chặn phantom dependency","You want what ships with Node.js for a small project","You have a monorepo or many projects and want to save disk and block phantom dependencies"],

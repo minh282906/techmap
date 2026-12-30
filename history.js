@@ -77,6 +77,8 @@ const HISTORY = {
   rocm: ["AMD phát hành năm 2016 để có nền tảng tính toán mở đối lại CUDA. Tên ban đầu là viết tắt của Radeon Open Compute, sau này AMD chỉ dùng ROCm như một cái tên riêng. Từ khi nhu cầu GPU cho AI tăng mạnh, PyTorch có bản build chính thức cho ROCm.", "AMD released it in 2016 as an open computing platform to answer CUDA. The name first stood for Radeon Open Compute; AMD now uses ROCm simply as a name. As demand for AI GPUs grew, PyTorch gained official ROCm builds."],
   openvino: ["Intel phát hành tháng 5/2018, ban đầu nhắm vào xử lý ảnh và camera. Tên ghép từ Open Visual Inference and Neural network Optimization. Về sau nó mở rộng sang LLM và NPU trên laptop đời mới.", "Intel released it in May 2018, first for computer vision and cameras. The name comes from Open Visual Inference and Neural network Optimization. It later expanded to LLMs and the NPUs in newer laptops."],
   tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
+  miniconda: ["Anaconda đầy đủ rất nặng, nên công ty làm thêm bản chỉ có conda và Python để người dùng tự chọn gói. Về sau cộng đồng conda-forge làm Miniforge theo cách tương tự, dùng kho gói của họ.", "Full Anaconda is very large, so the company also made a version with only conda and Python, leaving the packages to you. The conda-forge community later made Miniforge in the same way, using its own repository."],
+  venv: ["Trước đó mọi người dùng virtualenv, một công cụ ngoài do Ian Bicking viết. PEP 405, đề xuất năm 2011, đưa ý tưởng này vào Python 3.3 thành module venv. Từ Python 3.4, môi trường mới có sẵn luôn pip.", "People used to rely on virtualenv, a separate tool by Ian Bicking. PEP 405, proposed in 2011, brought the idea into Python 3.3 as the venv module. Since Python 3.4, new environments include pip."],
   anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
 };
 
@@ -92,6 +94,13 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const ENVS = ["Chọn cách nào cho dự án Python", "Which setup for a Python project", [
+  ["venv + pip", "Có sẵn trong Python, nhẹ nhất. Đủ cho phần lớn dự án.", "Comes with Python and is the lightest. Enough for most projects."],
+  ["uv", "Tải thêm một công cụ nhỏ, được lockfile, cài nhanh và tự lo phiên bản Python.", "One small extra tool gives you a lockfile, fast installs and Python versions."],
+  ["Miniconda", "Khoảng 900 MB. Cài được cả thư viện ngoài Python như CUDA, GDAL.", "About 900 MB. Also installs non-Python libraries such as CUDA and GDAL."],
+  ["Miniforge", "Giống Miniconda, dùng kho conda-forge miễn phí cho mọi tổ chức.", "Like Miniconda, with the conda-forge repository, free for every organisation."],
+  ["Anaconda", "Khoảng 9,7 GB, có sẵn hơn 600 gói và giao diện Navigator. Hợp với người mới học data science.", "About 9.7 GB, with over 600 packages and the Navigator app. Suits data science beginners."]
+]];
 const CLOUDS = [
   ["Chọn cloud nào", "Which cloud to pick", [
     ["AWS", "Nhiều dịch vụ nhất, dễ tìm người biết dùng.", "The most services, and the easiest to hire for."],
@@ -158,6 +167,10 @@ const TABLES = {
     ["Agent", "Tự làm việc nhiều bước: Antigravity Agent, Deep Research.", "Multi-step work on their own: Antigravity Agent, Deep Research."],
     ["Gemma", "Dòng open-weight, tải về chạy trên máy được.", "The open-weight family you can also download and run."],
     ["Imagen, Veo", "Model ảnh và video đời trước. Trên Gemini API, Imagen 4 đóng 17/08/2026, Veo 3.1 đóng 22/10/2026. Nay thay bằng Nano Banana và Omni Flash.", "The earlier image and video models. On the Gemini API, Imagen 4 closed on 17 Aug 2026 and Veo 3.1 on 22 Oct 2026. Nano Banana and Omni Flash replace them."]
+  ]], ["Trang tương tự của hãng khác", "Similar pages from other makers", [
+    ["Claude Console", "Trang của Anthropic: thử prompt, lấy key cho Claude API.", "Anthropic's page: try prompts and get keys for the Claude API."],
+    ["OpenAI Platform", "Có Playground để thử model GPT, lấy key cho OpenAI API.", "Has a Playground for GPT models, and keys for the OpenAI API."],
+    ["xAI Console", "Lấy key và thử model Grok.", "Keys and a place to try Grok models."]
   ]]],
   // Đời model AI, kể cả bản đã đóng: ngày lấy theo trang của từng hãng, tháng 12/2026.
   "claude-api": [["Các đời model", "Model generations", [
@@ -473,6 +486,9 @@ const TABLES = {
   "alibaba-cloud": CLOUDS,
   "oracle-cloud": CLOUDS,
   "ibm-cloud": CLOUDS,
+  anaconda: [ENVS],
+  miniconda: [ENVS],
+  venv: [ENVS],
   json: FORMATS,
   yaml: FORMATS,
   pascal: [
