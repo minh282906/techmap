@@ -52,7 +52,7 @@ function build(lang) {
       const x = lang === "en" && EN_TECHS[t.id];
       const own = x ? { what: x[0], pros: x[1], cons: x[2], use: x[3], avoid: x[4], confuse: x[5] } : {};
       const [kind = t.kind, license = "", words = ""] = TERMS[t.id] || [];
-      return { ...t, ...own, name: lang === "en" ? t.name.replace("HTML, CSS, JS thuần", "Plain HTML, CSS, JS") : t.name,
+      return { ...t, ...own, name: t.name,
         kana: KANA[t.id] || "", kind: lang === "en" ? kind : t.kind, license, words, no: String(++n).padStart(2, "0"), find: plain([t.name, t.kind, kind, words, ...(FAMILY[t.id] || []).flat()].join(" ")) };
     })]);
     return { id: s.id, name, ask, analogy, what, need, pick, letter, color, jp, rail, groups,
@@ -275,7 +275,7 @@ function readerView(s, t, n) {
       <p class="what">${t.what}</p>
       ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
       ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : ""}
-      ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(name, escape(say(v, e)))).join("")}</dl>`)).join("")}
+      ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(say(name, TABLE_EN[name] || name), escape(say(v, e)))).join("")}</dl>`)).join("")}
       ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
       ${how ? part(ui.how, `<p>${escape(how)}</p>`) : ""}
       ${practice ? part(ui.practice, `<p>${escape(practice)}</p>`) : ""}
@@ -317,6 +317,8 @@ small.addEventListener("change", drawTracks);
 $("lines").addEventListener("click", () => { mapScroll = scrollY; });
 
 function show(moved) {
+  // Link cũ từ hồi HTML và CSS còn chung một ga.
+  if (/^#(doc-)?html-css-js\b/.test(location.hash)) history.replaceState(null, "", location.hash.replace(/html-css-js.*/, "html"));
   const hash = location.hash.slice(1), [key, chapter] = hash.replace(/^doc-/, "").split("~"), detail = $("detail"), reader = $("reader");
   const s = lines.find((l) => key === `khau-${l.id}` || l.techs.some((t) => t.id === key));
   const t = s && s.techs.find((x) => x.id === key);

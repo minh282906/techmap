@@ -1,7 +1,7 @@
 // Logo lấy qua CDN từ hai bộ icon mở: Devicon (có màu) và Simple Icons (đen trắng, tiền tố "si:").
 // Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. null = không có logo.
 const LOGO_NAMES = {
-  cpp: "cplusplus", tailwind: "tailwindcss", vue: "vuejs", "react-native": "reactnative", swiftui: "swift",
+  cpp: "cplusplus", html: "html5", css: "css3", tailwind: "tailwindcss", vue: "vuejs", "react-native": "reactnative", swiftui: "swift",
   "jetpack-compose": "jetpackcompose", unreal: "unrealengine", django: "django/django-plain", "spring-boot": "spring", aspnet: "dotnetcore",
   "sql-server": "microsoftsqlserver", "github-actions": "githubactions", "github-pages": "github", aws: "amazonwebservices", gcp: "googlecloud",
   linux: "ubuntu", windows: "windows11", macos: "apple", ios: "apple",
@@ -19,7 +19,7 @@ const LOGO_NAMES = {
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
   // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
-  phaser: null, jax: null, pingora: null, vps: null, "html-css-js": null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, grok: null, llamacpp: null, gemma: null
+  phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, grok: null, llamacpp: null, gemma: null
 };
 
 function logoUrl(id) {

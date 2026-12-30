@@ -75,7 +75,8 @@ const PLAIN = {
   chatgpt: ["App ChatGPT trên máy tính, để hỏi đáp và nhờ viết code.", "The ChatGPT app for your computer, for questions and coding help."],
   gemini: ["App trợ lý AI của Google trên máy tính.", "Google's AI assistant app for your computer."],
 
-  "html-css-js": ["Ba thứ tạo nên mọi trang web: HTML là nội dung, CSS là hình thức, JavaScript là tương tác.", "The three things behind every web page: HTML for content, CSS for looks, JavaScript for behaviour."],
+  html: ["Phần nội dung của trang web: chữ, ảnh, link, ô nhập.", "The content of a web page: text, images, links and input fields."],
+  css: ["Phần hình thức của trang web: màu sắc, cỡ chữ, bố cục.", "The look of a web page: colours, text sizes and layout."],
   tailwind: ["Trang trí web bằng cách ghép các tên ngắn có sẵn, khỏi viết file CSS riêng.", "Style a page by combining short ready-made names instead of writing separate CSS."],
   sass: ["Viết CSS gọn hơn nhờ có biến và lồng nhau, rồi đổi lại thành CSS thường.", "Write shorter CSS with variables and nesting, then turn it into normal CSS."],
   bootstrap: ["Bộ nút, thanh menu, biểu mẫu làm sẵn, gắn vào là web trông gọn gàng.", "Ready-made buttons, menus and forms that make a site look tidy right away."],

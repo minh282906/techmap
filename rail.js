@@ -30,7 +30,7 @@ const KANA = {
   python: "パイソン", javascript: "ジャバスクリプト", typescript: "タイプスクリプト", php: "ピーエイチピー",
   go: "ゴー", rust: "ラスト", java: "ジャバ", csharp: "シーシャープ", cpp: "シープラスプラス",
   swift: "スウィフト", kotlin: "コトリン", dart: "ダート",
-  "html-css-js": "エイチティーエムエル", tailwind: "テイルウィンド", react: "リアクト", vue: "ビュー",
+  html: "エイチティーエムエル", css: "シーエスエス", tailwind: "テイルウィンド", react: "リアクト", vue: "ビュー",
   angular: "アンギュラー", svelte: "スベルト", nextjs: "ネクストジェイエス", astro: "アストロ",
   flutter: "フラッター", "react-native": "リアクトネイティブ", swiftui: "スウィフトユーアイ", "jetpack-compose": "ジェットパックコンポーズ",
   electron: "エレクトロン", tauri: "タウリ",

@@ -1489,7 +1489,31 @@ console.log(settings.volume || 50, settings.volume ?? 50);
 console.log([10, 9, 1].sort());
 console.log([10, 9, 1].sort((a, b) => a - b));`, `50 0
 [ 1, 10, 9 ]
-[ 1, 9, 10 ]`]]]
+[ 1, 9, 10 ]`]]],
+      ["innerHTML với dữ liệu", "innerHTML with data",
+        "Tìm mọi `innerHTML` và hỏi dữ liệu trong đó từ đâu ra. Tên người dùng chứa thẻ `img` như dưới đây là đủ để chạy mã. Chỉ có chữ thì dùng `textContent`.",
+        "Find every `innerHTML` and ask where its data comes from. A user name containing an `img` tag like this one is enough to run code. For plain text use `textContent`.",
+        [[`const name = \`<img src=x onerror="alert(document.cookie)">\`;
+card.innerHTML = \`<b>\${name}</b>\`;      // runs the attacker's code
+
+const b = document.createElement("b");
+b.textContent = name;                   // shows the text as it is
+card.replaceChildren(b);`, ""]]],
+      ["Bấm hai lần", "Double clicks",
+        "Form gửi mà không khóa nút thì bấm nhanh hai lần tạo hai đơn. Để ý cả nhánh lỗi: nút có bật lại không, người dùng có thấy thông báo không?",
+        "A form that doesn't lock its button creates two orders on a fast double click. Check the failure path too: does the button come back, and does the user see a message?",
+        [[`form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  button.disabled = true;
+  try {
+    const res = await fetch("/orders", { method: "POST", body: new FormData(form) });
+    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+    location.href = "/thanks";
+  } catch {
+    message.textContent = "Could not send. Please try again.";
+    button.disabled = false;
+  }
+});`, ""]]]
     ]]
   ],
   typescript: [
@@ -9080,28 +9104,112 @@ conda list | grep pypi`, "", "sh"]]],
 pixi init && pixi add python numpy gdal`, "", "sh"]]]
     ]]
   ],
-  "html-css-js": [
-    ["HTML và CSS", "HTML and CSS", [
+  html: [
+    ["Cấu trúc trang", "Page structure", [
+      ["Khung của một trang", "The page skeleton",
+        "`head` chứa thông tin về trang, `body` chứa phần người xem thấy. Thiếu `meta viewport` thì điện thoại thu nhỏ cả trang như màn hình máy tính. `lang` giúp trình đọc màn hình đọc đúng giọng.",
+        "`head` holds information about the page and `body` holds what people see. Without `meta viewport`, phones shrink the page as if it were a desktop screen. `lang` lets screen readers pick the right voice.",
+        [[`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Hello</h1>
+  <script src="app.js" defer></script>
+</body>
+</html>`, ""]]],
       ["HTML có ngữ nghĩa", "Semantic HTML",
-        "Chọn thẻ theo ý nghĩa, không theo hình dáng. `button`, `nav`, `main` tự có hành vi bàn phím và vai trò cho trình đọc màn hình, còn `div` thì không. Mỗi `input` cần một `label`.",
-        "Pick tags for meaning, not looks. `button`, `nav` and `main` come with keyboard behaviour and screen reader roles; a `div` has neither. Every `input` needs a `label`.",
-        [[`<main>
-  <h1>Contact</h1>
-  <form action="/contact" method="post">
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" required>
-    <button>Send</button>
-  </form>
-</main>`, ""]]],
-      ["Flexbox và Grid", "Flexbox and Grid",
-        "Flexbox xếp theo một chiều: thanh menu, hàng nút. Grid xếp theo hai chiều: khung trang, lưới thẻ. `auto-fit` với `minmax` cho lưới tự đổi số cột mà không cần media query.",
-        "Flexbox lays out one dimension, such as menus and button rows. Grid handles two, such as page frames and card grids. `auto-fit` with `minmax` changes the column count without media queries.",
-        [[`.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-}`, ""]]],
+        "Chọn thẻ theo ý nghĩa, không theo hình dáng. `button`, `nav`, `main` tự có hành vi bàn phím hoặc vai trò cho trình đọc màn hình, còn `div` thì không.",
+        "Pick tags for meaning, not looks. `button`, `nav` and `main` come with keyboard behaviour or screen reader roles; a `div` has neither.",
+        [[`<header>
+  <nav aria-label="Main"><a href="/">Home</a> <a href="/about">About</a></nav>
+</header>
+<main>
+  <article>
+    <h1>Trains in Japan</h1>
+    <p>Most lines have a letter and a colour.</p>
+  </article>
+</main>
+<footer>Contact us</footer>`, ""]]],
+      ["Link và ảnh", "Links and images",
+        "`a` dẫn sang trang khác, `button` làm một việc ngay tại trang. `alt` mô tả ảnh cho người không thấy ảnh; ảnh chỉ để trang trí thì để `alt` rỗng. Ghi `width` và `height` để trang không giật khi ảnh tải xong.",
+        "Use `a` to go to another page and `button` to do something on this one. `alt` describes the image to people who can't see it; leave it empty for pure decoration. Set `width` and `height` so the page doesn't jump when the image arrives.",
+        [[`<a href="/lines/yamanote">Yamanote line</a>
+
+<img src="map.webp" alt="Map of the Yamanote line"
+     width="800" height="450" loading="lazy">`, ""]]]
+    ]],
+    ["Form và bảng", "Forms and tables", [
+      ["Form", "Forms",
+        "Mỗi `input` cần một `label`, bấm vào chữ là con trỏ nhảy vào ô. `name` là tên gửi lên server, thiếu nó thì ô đó không được gửi. `type` đúng giúp điện thoại hiện đúng bàn phím. Server vẫn phải kiểm tra lại dữ liệu.",
+        "Every `input` needs a `label`; clicking the text focuses the field. `name` is the key sent to the server, and a field without it isn't sent. The right `type` brings up the right phone keyboard. The server must still check the data.",
+        [[`<form action="/contact" method="post">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" maxlength="500"></textarea>
+
+  <button>Send</button>
+</form>`, ""]]],
+      ["Bảng", "Tables",
+        "Dùng `table` cho dữ liệu có hàng và cột, đừng dùng để chia bố cục trang. `th` với `scope` cho biết ô tiêu đề thuộc về cột hay hàng.",
+        "Use `table` for data with rows and columns, never for page layout. `th` with `scope` says whether a heading belongs to a column or a row.",
+        [[`<table>
+  <caption>Ticket prices</caption>
+  <thead>
+    <tr><th scope="col">Type</th><th scope="col">Price</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Adult</th><td>200</td></tr>
+    <tr><th scope="row">Child</th><td>100</td></tr>
+  </tbody>
+</table>`, ""]]]
+    ]],
+    ["Đọc code AI viết", "Reading AI-written code", [
+      ["div giả làm nút", "A div posing as a button",
+        "`div` gắn `onclick` vẫn bấm được bằng chuột nên dễ tưởng là ổn. Nhưng phím Tab không tới được, Enter không chạy, trình đọc màn hình không biết đó là nút. Đổi sang `button` là có đủ.",
+        "A `div` with `onclick` works with a mouse, so it looks fine. But Tab skips it, Enter does nothing and screen readers don't know it's a button. Switching to `button` gives you all of that.",
+        [[`<!-- mouse only -->
+<div class="btn" onclick="save()">Save</div>
+
+<!-- mouse, keyboard and screen reader -->
+<button type="button" class="btn" onclick="save()">Save</button>`, ""]]],
+      ["id trùng nhau", "Duplicate ids",
+        "AI hay chép một khối thành nhiều bản mà quên đổi `id`. Trình duyệt không báo lỗi, nhưng `label` và `querySelector` chỉ nhắm tới phần tử đầu tiên. Dùng chung thì để `class`.",
+        "AI often copies a block several times and forgets to change the `id`. The browser reports nothing, but `label` and `querySelector` only reach the first one. Use a `class` for anything shared.",
+        [[`<!-- both labels focus the first field -->
+<label for="qty">Apples</label>  <input id="qty" name="apples">
+<label for="qty">Oranges</label> <input id="qty" name="oranges">
+
+<!-- fixed -->
+<label for="qty-apples">Apples</label>   <input id="qty-apples" name="apples">
+<label for="qty-oranges">Oranges</label> <input id="qty-oranges" name="oranges">`, ""]]]
+    ]]
+  ],
+  css: [
+    ["Nền tảng", "Basics", [
+      ["Selector", "Selectors",
+        "Selector chọn phần tử, phần trong ngoặc nhọn nói nó trông ra sao. Ưu tiên `class`: dùng lại được và dễ ghi đè. `:hover` và `:focus-visible` là trạng thái khi rê chuột và khi đi bằng bàn phím.",
+        "A selector picks elements, and the braces say how they look. Prefer classes: they're reusable and easy to override. `:hover` and `:focus-visible` cover the mouse and the keyboard.",
+        [[`h1 { font-size: 2rem; }              /* every h1 */
+.card { padding: 16px; }             /* class="card" */
+.card > a { color: teal; }           /* links directly inside a card */
+
+button:hover { background: #eee; }
+button:focus-visible { outline: 3px solid teal; }`, ""]]],
+      ["Box model", "The box model",
+        "Mỗi phần tử là một cái hộp: nội dung, `padding`, `border`, rồi `margin` bên ngoài. Mặc định `width` chỉ tính nội dung, nên thêm `padding` là hộp phình ra. `border-box` tính gộp cả `padding` và `border`.",
+        "Every element is a box: content, `padding`, `border`, then `margin` outside. By default `width` covers only the content, so adding `padding` makes the box bigger. `border-box` includes `padding` and `border`.",
+        [[`.a { width: 200px; padding: 20px; }                          /* 240px wide */
+.b { width: 200px; padding: 20px; box-sizing: border-box; }  /* 200px wide */
+
+/* most projects start with this */
+*, *::before, *::after { box-sizing: border-box; }`, ""]]],
       ["Cascade và biến CSS", "The cascade and variables",
         "Khi nhiều rule cùng nhắm một phần tử, trình duyệt xét layer, rồi specificity, rồi thứ tự. Giữ selector đơn giản để khỏi cần `!important`. Biến CSS kế thừa theo cây DOM nên đổi theme chỉ cần đổi ở gốc.",
         "When several rules hit one element, the browser compares layers, then specificity, then order. Keep selectors simple and you won't need `!important`. CSS variables inherit through the DOM, so a theme changes at the root.",
@@ -9111,38 +9219,39 @@ pixi init && pixi add python numpy gdal`, "", "sh"]]]
 }
 body { background: var(--bg); color: var(--text); }`, ""]]]
     ]],
-    ["JavaScript trong trang", "JavaScript in the page", [
-      ["DOM và sự kiện", "The DOM and events",
-        "Gắn một listener ở phần tử cha thay vì từng phần tử con, phần tử thêm sau vẫn hoạt động. Dùng `textContent` khi chèn chữ của người dùng, `innerHTML` mở đường cho XSS.",
-        "Attach one listener to the parent instead of each child, so elements added later still work. Use `textContent` for user text; `innerHTML` opens the door to XSS.",
-        [[`const list = document.querySelector("#todos");
-list.addEventListener("click", (e) => {
-  const button = e.target.closest("button.remove");
-  if (button) button.closest("li").remove();
-});
+    ["Bố cục", "Layout", [
+      ["Flexbox và Grid", "Flexbox and Grid",
+        "Flexbox xếp theo một chiều: thanh menu, hàng nút. Grid xếp theo hai chiều: khung trang, lưới thẻ. `auto-fit` với `minmax` cho lưới tự đổi số cột mà không cần media query.",
+        "Flexbox lays out one dimension, such as menus and button rows. Grid handles two, such as page frames and card grids. `auto-fit` with `minmax` changes the column count without media queries.",
+        [[`.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}`, ""]]],
+      ["Màn hình lớn nhỏ", "Large and small screens",
+        "Viết cho điện thoại trước, rồi thêm media query cho màn hình rộng. `rem` theo cỡ chữ người dùng đặt, `px` thì không. Container query xét bề rộng của khối cha thay vì cả màn hình, hợp với thẻ đặt ở nhiều chỗ.",
+        "Write for phones first, then add media queries for wide screens. `rem` follows the user's font size and `px` doesn't. A container query looks at the parent's width instead of the screen, which suits cards used in several places.",
+        [[`.page { padding: 1rem; }
+@media (min-width: 48rem) {
+  .page { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; }
+}
 
-const li = document.createElement("li");
-li.textContent = userInput;
-list.append(li);`, ""]]],
-      ["Gọi API với fetch", "Calling APIs with fetch",
-        "`fetch` chỉ reject khi lỗi mạng, nên phải tự kiểm tra `res.ok` cho 404 và 500. `AbortSignal.timeout` đặt thời hạn chờ.",
-        "`fetch` only rejects on network errors, so check `res.ok` yourself for 404 and 500. `AbortSignal.timeout` sets a deadline.",
-        [[`async function load(id) {
-  const res = await fetch(\`/api/users/\${id}\`, { signal: AbortSignal.timeout(5000) });
-  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
-  return res.json();
+.slot { container-type: inline-size; }
+@container (min-width: 25rem) {
+  .card { display: flex; gap: 1rem; }
+}`, ""]]],
+      ["Chuyển động", "Motion",
+        "`transition` làm mượt lúc đổi trạng thái. Nên chuyển động bằng `transform` và `opacity` vì trình duyệt không phải tính lại bố cục. Tôn trọng người đã tắt hiệu ứng trong hệ điều hành.",
+        "`transition` smooths a change of state. Animate `transform` and `opacity`, since the browser doesn't have to redo the layout. Respect people who turned motion off in their system.",
+        [[`.card { transition: transform 150ms ease-out; }
+.card:hover { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
 }`, ""]]]
     ]],
     ["Đọc code AI viết", "Reading AI-written code", [
-      ["innerHTML với dữ liệu", "innerHTML with data",
-        "Tìm mọi `innerHTML` và hỏi dữ liệu trong đó từ đâu ra. Tên người dùng chứa thẻ `img` như dưới đây là đủ để chạy mã. Chỉ có chữ thì dùng `textContent`.",
-        "Find every `innerHTML` and ask where its data comes from. A user name containing an `img` tag like this one is enough to run code. For plain text use `textContent`.",
-        [[`const name = \`<img src=x onerror="alert(document.cookie)">\`;
-card.innerHTML = \`<b>\${name}</b>\`;      // runs the attacker's code
-
-const b = document.createElement("b");
-b.textContent = name;                   // shows the text as it is
-card.replaceChildren(b);`, ""]]],
       ["Layout vỡ khi chữ dài", "Layouts that break on long text",
         "AI thường thử với chữ ngắn. Phần tử con của flex mặc định không co nhỏ hơn nội dung, nên một tên file dài đẩy tràn cả trang. Thử với tên thật dài, danh sách rỗng và màn hình 375px.",
         "AI usually tries short text. A flex child won't shrink below its content by default, so one long file name overflows the page. Test with a very long name, an empty list and a 375px screen.",
@@ -9154,21 +9263,16 @@ card.replaceChildren(b);`, ""]]],
   text-overflow: ellipsis;
   white-space: nowrap;
 }`, ""]]],
-      ["Bấm hai lần", "Double clicks",
-        "Form gửi mà không khóa nút thì bấm nhanh hai lần tạo hai đơn. Để ý cả nhánh lỗi: nút có bật lại không, người dùng có thấy thông báo không?",
-        "A form that doesn't lock its button creates two orders on a fast double click. Check the failure path too: does the button come back, and does the user see a message?",
-        [[`form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  button.disabled = true;
-  try {
-    const res = await fetch("/orders", { method: "POST", body: new FormData(form) });
-    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
-    location.href = "/thanks";
-  } catch {
-    message.textContent = "Could not send. Please try again.";
-    button.disabled = false;
-  }
-});`, ""]]]
+      ["!important chồng nhau", "Stacked !important",
+        "Thấy style không ăn, AI hay thêm `!important`. Lần sau muốn đổi lại phải thêm một cái nữa. Mở DevTools xem rule nào đang thắng, rồi hạ specificity của rule đó xuống.",
+        "When a style doesn't apply, AI tends to add `!important`, and the next change needs another one. Open DevTools to see which rule wins, then lower that rule's specificity.",
+        [[`/* an id beats any class, so the fix was forced */
+#sidebar .link { color: gray; }
+.link.active { color: teal !important; }
+
+/* same weight or higher, no force needed */
+.link { color: gray; }
+.link.active { color: teal; }`, ""]]]
     ]]
   ],
   "tailwind": [
@@ -13843,7 +13947,15 @@ git blame -L 10,20 src/cart.js`, "", "sh"]]],
         "A worktree checks out a second branch in another folder, handier than stash for urgent fixes. `.gitignore` doesn't affect files already tracked. Revoke any secret you pushed: removing it from history isn't enough.",
         [[`git worktree add ../shop-hotfix main
 git stash push -m "half done" && git stash pop
-git rm --cached .env`, "", "sh"]]]
+git rm --cached .env`, "", "sh"]]],
+      ["Git LFS cho file nặng", "Git LFS for large files",
+        "Git giữ mọi phiên bản của mọi file, nên ảnh, model 3D hay video sửa vài lần là repo phình to. Git LFS là phần mở rộng của Git: repo chỉ giữ một file con trỏ nhỏ, file thật nằm ở kho riêng. Bật trước khi commit file nặng, vì file đã nằm trong lịch sử thì không tự chuyển sang.",
+        "Git keeps every version of every file, so images, 3D models or videos bloat the repo after a few edits. Git LFS is a Git extension: the repo holds a small pointer file and the real file lives in separate storage. Turn it on before committing large files, since files already in history don't move over by themselves.",
+        [[`git lfs install                    # once per machine
+git lfs track "*.fbx" "*.psd"      # writes the rules to .gitattributes
+git add .gitattributes model.fbx
+git commit -m "Add model"
+git lfs ls-files                   # lists files stored in LFS`, "", "sh"]]]
     ]],
     ["Đọc code AI viết", "Reading AI-written code", [
       ["Xem AI đã sửa gì", "Seeing what AI changed",

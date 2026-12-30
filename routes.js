@@ -3,7 +3,8 @@
 const JOURNEYS = {
   shop: ["Web bán hàng", "An online shop", "Có danh mục, giỏ hàng, đơn hàng và trang quản trị.", "A catalogue, cart, orders and an admin page.", [
     ["figma", 0, "Vẽ trước ba màn hình: danh sách, chi tiết, giỏ hàng.", "Sketch three screens first: list, detail and cart.", ["penpot"]],
-    ["html-css-js", 1, "Nền của mọi trang web, biết trước khi học framework.", "The base of every web page. Know it before any framework."],
+    ["html", 1, "Dựng nội dung trang, biết trước khi học framework.", "Builds the page content. Know it before any framework."],
+    ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
     ["python", 1, "Ngôn ngữ viết phần server.", "The language for the server side."],
     ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
     ["django", 1, "Có sẵn trang quản trị, đăng nhập và form nên hợp với web bán hàng.", "Comes with an admin page, sign-in and forms, which suits a shop.", ["laravel", "nextjs"]],
@@ -22,7 +23,8 @@ const JOURNEYS = {
     ["pandas", 1, "Đọc và làm sạch file Excel, CSV trước khi đưa vào database.", "Reads and cleans Excel and CSV files before they reach the database."],
     ["postgresql", 1, "Lưu dữ liệu có ràng buộc, nhiều người sửa cùng lúc được.", "Stores data with constraints and lets several people edit at once."],
     ["django", 1, "Có sẵn tài khoản, phân quyền và trang quản trị.", "Comes with accounts, permissions and an admin page.", ["laravel"]],
-    ["html-css-js", 1, "Dựng bảng, bộ lọc và biểu mẫu.", "Builds the tables, filters and forms."],
+    ["html", 1, "Dựng bảng, bộ lọc và biểu mẫu.", "Builds the tables, filters and forms."],
+    ["css", 1, "Cho bảng nhiều cột vẫn dễ đọc.", "Keeps wide tables easy to read."],
     ["htmx", 0, "Lọc, phân trang không tải lại trang mà vẫn ít JavaScript.", "Filters and pages without reloading, with little JavaScript.", ["alpinejs"]],
     ["d3", 0, "Khi cần biểu đồ vẽ riêng.", "For custom charts."],
     ["playwright", 0, "Thử đăng nhập và phân quyền sau mỗi lần sửa.", "Checks sign-in and permissions after each change."],
@@ -57,7 +59,8 @@ const JOURNEYS = {
   ]],
   ext: ["Tiện ích trình duyệt", "A browser extension", "Thêm nút, sửa giao diện hoặc lấy dữ liệu trên trang có sẵn.", "Adds buttons, changes the look or collects data on existing pages.", [
     ["javascript", 1, "Ngôn ngữ duy nhất trình duyệt chạy trực tiếp.", "The one language browsers run directly."],
-    ["html-css-js", 1, "Phải đọc được cấu trúc trang mới biết sửa chỗ nào.", "You need to read a page's structure to know what to change."],
+    ["html", 1, "Phải đọc được cấu trúc trang mới biết sửa chỗ nào.", "You need to read a page's structure to know what to change."],
+    ["css", 1, "Chọn đúng phần tử cần sửa và chỉnh giao diện của nó.", "Picks the elements to change and restyles them."],
     ["git", 1, "Trang web đổi là code hỏng, nên cần lịch sử để so lại.", "Sites change and break your code, so you need history to compare."],
     ["typescript", 0, "Khi code dài, bắt lỗi trước khi chạy.", "For longer code, catches mistakes before running."],
     ["vite", 0, "Gộp nhiều file thành một bản để đăng.", "Bundles many files into one build to publish.", ["rollup"]],
@@ -73,7 +76,7 @@ const JOURNEYS = {
     ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell."]
   ]],
   game3d: ["Game 3D đầu tay", "A first 3D game", "Một khu vực nhỏ đi lại được, có vật thể và một mục tiêu.", "One small area to walk around, with objects and a goal.", [
-    ["git", 1, "Tạo repo trước khi làm. File model và texture lớn thì dùng Git LFS.", "Create the repo first, and use Git LFS for large models and textures."],
+    ["git", 1, "Tạo repo trước khi làm. File model và texture nặng thì bật thêm Git LFS, phần mở rộng của Git cho file lớn.", "Create the repo first, and turn on Git LFS, Git's extension for large files, for models and textures."],
     ["csharp", 1, "Ngôn ngữ viết script trong Unity.", "The scripting language in Unity."],
     ["unity", 1, "Nhiều bài hướng dẫn và asset 3D có sẵn cho người mới.", "Plenty of tutorials and ready 3D assets for beginners.", ["unreal", "godot"]],
     ["visual-studio", 0, "Đặt breakpoint, debug thẳng vào game đang chạy.", "Set breakpoints and debug the running game.", ["jetbrains", "vscode"]],

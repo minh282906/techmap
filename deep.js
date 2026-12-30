@@ -245,16 +245,24 @@ val name = load(1)?.name ?: "Khách"`]),
     "During development Dart runs with a JIT, which enables hot reload. For release it compiles ahead of time to machine code for fast startup. Each isolate has its own memory and event loop, and isolates talk through messages instead of shared memory.",
     "Parsing large JSON on the main isolate makes the UI stutter; move it with Isolate.run. Measure performance in profile mode, never in debug mode.",
     ["parse.dart", `final data = await Isolate.run(() => jsonDecode(body));`]),
-  "html-css-js": D("Trình duyệt parse HTML thành DOM, CSS thành CSSOM, ghép thành render tree rồi qua các bước layout, paint và composite. JavaScript sửa DOM sẽ kích hoạt lại một phần chuỗi này. Thẻ script thường chặn việc parse HTML, còn defer thì không.",
-    "Đọc offsetHeight ngay sau khi ghi style trong vòng lặp gây layout thrashing. Animation nên dùng transform và opacity vì thường chỉ cần composite. Dùng thẻ semantic như button, nav để có sẵn bàn phím và accessibility.",
-    "The browser parses HTML into the DOM and CSS into the CSSOM, combines them into a render tree, then runs layout, paint and composite. Changing the DOM with JavaScript reruns part of that chain. A normal script tag blocks HTML parsing; defer doesn't.",
-    "Reading offsetHeight right after writing styles in a loop causes layout thrashing. Animate transform and opacity, which usually only need compositing. Semantic tags such as button and nav give you keyboard support and accessibility for free.",
+  html: D("Trình duyệt đọc HTML từ trên xuống và dựng thành cây DOM. Gặp thẻ script thường thì nó dừng lại chờ tải và chạy xong, còn script có defer thì đợi trang dựng xong mới chạy. HTML viết sai không báo lỗi: trình duyệt tự sửa theo quy tắc trong chuẩn.",
+    "Dùng thẻ đúng nghĩa như button, nav, main để có sẵn bàn phím và accessibility. Chạy thử trang qua validator.w3.org để thấy thẻ đóng thiếu hoặc id trùng.",
+    "The browser reads HTML from top to bottom and builds the DOM tree. An ordinary script tag makes it stop until the script has loaded and run, while defer waits until the page is built. Broken HTML raises no error: the browser repairs it by rules set in the standard.",
+    "Use meaningful tags such as button, nav and main to get keyboard support and accessibility for free. Run the page through validator.w3.org to spot missing closing tags and duplicate ids.",
     ["index.html", `<link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 
 <nav aria-label="Main">
   <button type="button">Menu</button>
 </nav>`]),
+  css: D("Trình duyệt đọc CSS thành CSSOM, ghép với DOM thành render tree, rồi tính bố cục (layout), tô màu (paint) và ghép lớp (composite). Đổi width phải tính lại từ layout, còn đổi transform hay opacity thường chỉ cần composite.",
+    "Chuyển động nên dùng transform và opacity. Đọc offsetHeight ngay sau khi ghi style trong vòng lặp bắt trình duyệt tính lại bố cục liên tục (layout thrashing). Đặt màu và khoảng cách vào biến để đổi một chỗ.",
+    "The browser turns CSS into the CSSOM, combines it with the DOM into a render tree, then runs layout, paint and composite. Changing width restarts from layout, while transform and opacity usually only need compositing.",
+    "Animate transform and opacity. Reading offsetHeight right after writing styles in a loop forces repeated layout (layout thrashing). Keep colours and spacing in variables so you change them in one place.",
+    ["style.css", `:root { --accent: teal; --gap: 16px; }
+
+.menu { display: flex; gap: var(--gap); }
+.menu a:hover { color: var(--accent); }`]),
   tailwind: D("Tailwind quét mã nguồn để tìm tên class và chỉ sinh ra CSS cho những class thật sự được dùng, nên file CSS cuối thường nhỏ. Biến thể như md: hay hover: được sinh thành media query và pseudo-class.",
     "Vì quét theo chuỗi, class ghép động kiểu \"bg-\" + color sẽ không được sinh ra, hãy viết đủ tên class. Lặp lại nhiều thì tách component, đừng vội gom bằng @apply.",
     "Tailwind scans your source for class names and generates CSS only for the ones you use, so the final file is usually small. Variants such as md: and hover: become media queries and pseudo-classes.",
