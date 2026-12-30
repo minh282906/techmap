@@ -1,6 +1,6 @@
 # Bản đồ công nghệ
 
-Xem tại https://minh282906.github.io/techstack/
+Xem tại https://minh282906.github.io/techmap/
 
 Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhật. Mỗi khâu làm ra một sản phẩm phần mềm là một tuyến, mỗi công nghệ là một ga.
 
