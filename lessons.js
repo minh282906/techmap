@@ -7157,6 +7157,30 @@ eas submit --platform android
 eas update --channel production --message "Fix cart total"`, "", "sh"]]]
     ]]
   ],
+  aistudio: [
+    ["Dùng Google AI Studio", "Using Google AI Studio", [
+      ["Thử prompt", "Trying a prompt",
+        "Mở Playground, chọn model, viết vai trò và quy tắc vào System Instructions rồi nhắn thử. Hài lòng thì bấm Get code để lấy code theo ngôn ngữ bạn dùng.",
+        "Open the Playground, pick a model, put the role and rules in System Instructions and send a message. When you're happy, press Get code for a snippet in your language.",
+        []],
+      ["Gọi từ code", "Calling it from code",
+        "Tạo key ở mục API keys rồi đặt vào biến môi trường `GEMINI_API_KEY`; SDK tự đọc biến này. Tên model đổi theo thời gian, xem danh sách trong docs.",
+        "Create a key under API keys and put it in the `GEMINI_API_KEY` environment variable, which the SDK reads by itself. Model names change over time, so check the list in the docs.",
+        [[`# pip install -U google-genai
+from google import genai
+
+client = genai.Client()
+interaction = client.interactions.create(
+    model="gemini-helium",
+    input="Explain a database index in one sentence.",
+)
+print(interaction.output_text)`, ""]]],
+      ["Dựng bản mẫu", "Building a prototype",
+        "Build mode viết cả app từ mô tả: web app dùng React và Node.js, hoặc app Android bằng Kotlin. Xem code ở tab Code và đọc lại trước khi dùng thật.",
+        "Build mode writes a whole app from a description: a web app with React and Node.js, or an Android app in Kotlin. Read it in the Code tab before real use.",
+        []]
+    ]]
+  ],
   langchain: [
     ["Dùng LangChain", "Using LangChain", [
       ["Gọi model", "Calling a model",
@@ -13319,12 +13343,11 @@ secrets/
     ]]
   ],
   "antigravity": [
-    ["Dùng Antigravity", "Using Antigravity", [
-      ["App, CLI, IDE", "App, CLI, IDE",
-        "Cùng một agent dùng được ở app desktop, extension trong IDE và lệnh `agy` trong terminal. `/plan` cho xem kế hoạch trước khi sửa code.",
-        "The same agent runs in the desktop app, IDE extensions and the `agy` terminal command. `/plan` shows a plan before any code changes.",
-        [[`cd shop && agy
-agy --hub        # web interface on localhost:4400`, "", "sh"]]],
+    ["Dùng Antigravity IDE", "Using Antigravity IDE", [
+      ["Nhận hay bỏ thay đổi", "Accepting or rejecting changes",
+        "Bấm `Tab` để nhận completion. Khi agent sửa file, chỗ đổi được tô ngay trong editor: bấm Accept hoặc Reject từng chỗ, hoặc comment vào dòng để agent làm lại.",
+        "Press `Tab` to take a completion. When the agent edits a file, changes are highlighted in the editor: Accept or Reject each one, or comment on a line to have it redone.",
+        []],
       ["Rule", "Rules",
         "`AGENTS.md` ở gốc dự án luôn được nạp. Rule theo loại file để trong `.agents/rules`.",
         "`AGENTS.md` at the project root always loads. Rules for certain file types go in `.agents/rules`.",
@@ -13335,10 +13358,27 @@ description: "TypeScript conventions"
 ---
 - Avoid \`any\`; use \`unknown\` and narrow the type.
 - Export explicit return types on public functions.`, ""]]],
-      ["Chạy trong script", "Running in scripts",
-        "`-p` trả lời một lần rồi thoát, có thể xuất JSON để lệnh khác đọc.",
-        "`-p` answers once and exits, and can print JSON for other commands.",
-        [[`agy -p "Summarise the changes in the last commit" --output-format json | jq -r '.response'`, "", "sh"]]]
+      ["Giữ editor đang dùng", "Keeping your own editor",
+        "VS Code, Visual Studio và Eclipse có extension với đủ bảng agent. JetBrains, Android Studio, Zed và Xcode gọi Antigravity trong khung agent có sẵn của chúng qua lệnh `agy acp`.",
+        "VS Code, Visual Studio and Eclipse have extensions with the full agent panel. JetBrains, Android Studio, Zed and Xcode run Antigravity in their own agent panel through `agy acp`.",
+        []]
+    ]]
+  ],
+  "antigravity-app": [
+    ["Dùng Antigravity App", "Using the Antigravity App", [
+      ["Project và worktree", "Projects and worktrees",
+        "Tạo project rồi thêm thư mục, ví dụ frontend và backend chung một project. Khi mở hội thoại mới, chọn Local để agent sửa thẳng thư mục đang dùng, hoặc New worktree để nó làm trên bản riêng.",
+        "Create a project and add folders, such as a frontend and a backend together. When starting a conversation, choose Local to edit your current folder or New worktree to give the agent its own copy.",
+        []],
+      ["Mức quyền", "Permission presets",
+        "Request Review là mặc định: lệnh chạy trong sandbox, cần ra ngoài thì hỏi. Auto tự xét lệnh có an toàn không. Turbo bỏ sandbox và không hỏi, chỉ nên dùng trong máy ảo.",
+        "Request Review is the default: commands run in a sandbox and ask before leaving it. Auto judges whether a command is safe. Turbo drops the sandbox and never asks, so keep it to a virtual machine.",
+        []],
+      ["Hẹn giờ", "Scheduling",
+        "`/schedule` hẹn agent quay lại làm tiếp, một lần hoặc lặp lại. Lịch gắn với hội thoại đang mở; việc cần chạy lâu dài thì dùng `/automation`.",
+        "`/schedule` has the agent come back later, once or repeatedly. A schedule belongs to its conversation; for standing jobs use `/automation`.",
+        [[`/schedule in 10 minutes, check whether the deploy finished and summarize any errors
+/schedule every weekday at 9am, run git fetch and list stale local branches`, ""]]]
     ]]
   ],
   "devin": [
@@ -13425,8 +13465,8 @@ git worktree remove ../shop-fix-cart`, "", "sh"]]]
         "Press `Alt+Space` on Windows or `Option+Space` on a Mac to open Gemini over the current window. It can read Gmail, Drive, Docs and Calendar once you allow it.",
         []],
       ["Hỏi cho dev", "Developer questions",
-        "Dán log hoặc đoạn code kèm phiên bản đang dùng và điều đã thử. Kiểm tra lại câu trả lời với docs chính thức. Muốn sửa code trong repo thì dùng Antigravity.",
-        "Paste the log or code with your versions and what you've tried. Check answers against the official docs. To change code in a repo, use Antigravity.",
+        "Dán log hoặc đoạn code kèm phiên bản đang dùng và điều đã thử. Kiểm tra lại câu trả lời với docs chính thức. Muốn sửa code trong repo thì dùng Antigravity App.",
+        "Paste the log or code with your versions and what you've tried. Check answers against the official docs. To change code in a repo, use the Antigravity App.",
         [[`Node 22, Express 5. This route hangs when the database is down.
 I tried a try/catch and it is never reached. What am I missing?`, "", "text"]]]
     ]]

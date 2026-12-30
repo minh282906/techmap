@@ -68,7 +68,8 @@ const PLAIN = {
   grok: ["Trợ lý viết code của xAI dùng trong terminal.", "xAI's coding helper for the terminal."],
   muse: ["Trợ lý viết code của Meta, hỏi ý bạn trước khi chạy lệnh.", "Meta's coding helper, which asks you before running commands."],
   cursor: ["Trông giống VS Code, nhưng có AI viết và sửa code cùng bạn.", "Looks like VS Code, with AI that writes and edits code alongside you."],
-  antigravity: ["Phần mềm viết code của Google, giao việc cho nhiều trợ lý AI làm cùng lúc.", "Google's code editor where several AI helpers can work at once."],
+  antigravity: ["Phần mềm viết code của Google, có trợ lý AI ngay bên cạnh.", "Google's code editor with an AI helper at your side."],
+  "antigravity-app": ["App của Google để giao việc cho nhiều trợ lý AI làm cùng lúc.", "Google's app for giving work to several AI helpers at once."],
   devin: ["Phần mềm viết code có AI làm trọn từng việc, trước đây tên là Windsurf.", "A code editor whose AI finishes whole tasks. It used to be called Windsurf."],
   copilot: ["AI gợi ý đoạn code tiếp theo khi bạn đang gõ.", "AI that suggests the next lines of code as you type."],
   "claude-desktop": ["App Claude trên máy tính, để hỏi đáp và giao việc với file của bạn.", "The Claude app for your computer, for questions and for work on your files."],
@@ -172,6 +173,7 @@ const PLAIN = {
   deepseek: ["Model AI Trung Quốc rất mạnh, cho tải miễn phí, nhưng bản đầy đủ quá lớn với máy cá nhân.", "A very strong Chinese AI model, free to download, but the full version is too big for a home computer."],
   qwen: ["Các model AI của Alibaba, có bản nhỏ chạy được trên laptop.", "Alibaba's AI models, with small versions that run on a laptop."],
   gemma: ["Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.", "Google's small AI models, made to run on personal computers."],
+  aistudio: ["Trang web của Google để thử AI Gemini rồi gắn vào phần mềm của bạn.", "Google's website for trying Gemini AI and then adding it to your own software."],
   langchain: ["Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.", "A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app."],
   anaconda: ["Cài một lần có sẵn Python và nhiều thư viện dữ liệu.", "One install that gives you Python and many data libraries."],
 

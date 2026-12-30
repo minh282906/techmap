@@ -6,7 +6,7 @@ const UI = {
     search: "Tìm ga muốn đến", empty: "Không có ga nào khớp. Thử từ khác ngắn hơn.", back: "Trang đầu", path: "Đường dẫn", up: "Lên đầu trang",
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Dễ nhầm với",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
-    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
+    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
@@ -19,7 +19,7 @@ const UI = {
     search: "Find your station", empty: "No station matches. Try a shorter word.", back: "Home", path: "Breadcrumb", up: "Back to top",
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Easily confused with",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
-    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
+    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
@@ -34,7 +34,7 @@ const TRIPS = [
   ["thiet-ke", "ngon-ngu", "game", "phat-hanh"],
   ["ngon-ngu", "ai", "backend", "database", "ha-tang"],
   ["dong-goi", "ha-tang", "he-dieu-hanh", "cong-vao", "theo-doi"],
-  ["terminal", "editor", "kiem-thu", "dong-goi"]
+  ["terminal", "editor", "ai-code", "kiem-thu", "dong-goi"]
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -165,7 +165,7 @@ const langButton = () => `<button type="button" class="lang" title="${ui.switchT
 const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
 
 function stationView(s, t) {
-  const i = s.techs.indexOf(t), versus = versusTable(s, t, "");
+  const i = s.techs.indexOf(t), versus = versusTable(s, t, ""), pairs = versusTable(s, t, "", true);
   const side = (o, label) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${o.name}<small>${s.letter}-${o.no}</small></a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
     `<nav class="sides">${side(s.techs[i - 1], ui.prev)}${side(s.techs[i + 1], ui.next)}</nav>`) + `
@@ -176,6 +176,7 @@ function stationView(s, t) {
     ${FAMILY[t.id] ? `<section class="family"><h3>${ui.family}</h3>${family(t)}</section>` : ""}
     <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>
     <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
+    ${pairs ? `<section class="against"><h3>${ui.together}</h3>${pairs}</section>` : ""}
     ${versus ? `<section class="against"><h3>${ui.compare}</h3>${versus}</section>` : ""}
     <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official}</a></p>`;
 }
@@ -188,18 +189,19 @@ const compareTable = (s) => `
         <td data-l="${ui.best}">${t.pros[0]}</td><td data-l="${ui.cost}">${t.cons[0]}</td></tr>`).join("")}</tbody>
     </table>`;
 // Bảng của một ga: so ga đang mở với từng ga thay thế được cho nó, ga cùng nhóm đứng trước.
-function versusTable(s, t, to = "doc-") {
+function versusTable(s, t, to = "doc-", together = false) {
   const at = lang === "en" ? 2 : 0, group = s.groups.find((g) => g[1].includes(t))[1], rows = [];
   for (const line of lines) for (const o of line.techs) {
     const straight = VERSUS[`${t.id}/${o.id}`], pair = straight || VERSUS[`${o.id}/${t.id}`];
-    if (pair) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);
+    if (pair && together === TOGETHER.has(`${straight ? t.id : o.id}/${straight ? o.id : t.id}`)) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);
   }
   rows.sort((a, b) => group.includes(b[1]) - group.includes(a[1]));
+  const [mineIs, otherIs, theirsIs] = together ? [ui.useFor(t.name), ui.useOther, ui.useFor] : [ui.pickWhen(t.name), ui.pickOther, ui.pickWhen];
   return rows.length ? `
     <table class="versus">
-      <thead><tr><td></td><th scope="col">${ui.pickWhen(t.name)}</th><th scope="col">${ui.pickOther}</th></tr></thead>
+      <thead><tr><td></td><th scope="col">${mineIs}</th><th scope="col">${otherIs}</th></tr></thead>
       <tbody>${rows.map(([line, o, mine, theirs]) => `<tr><th scope="row"><a href="#${to}${o.id}">${line === s ? code(line, o) : code(line, o).replace("<span ", `<span style="--c:${line.color}" `)}<span>${o.name}</span></a></th>
-        <td data-l="${ui.pickWhen(t.name)}">${escape(mine)}</td><td data-l="${ui.pickWhen(o.name)}">${escape(theirs)}</td></tr>`).join("")}</tbody>
+        <td data-l="${mineIs}">${escape(mine)}</td><td data-l="${theirsIs(o.name)}">${escape(theirs)}</td></tr>`).join("")}</tbody>
     </table>` : "";
 }
 const family = (t) => `<dl>${FAMILY[t.id].map(([name, vi, en]) => row(name, lang === "en" ? en : vi)).join("")}</dl>`;
@@ -261,7 +263,7 @@ function chapterView(t, n) {
 
 function readerView(s, t, n) {
   const deep = DEEP[t.id], part = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
-  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t);
+  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t), pairs = n ? "" : versusTable(s, t, "doc-", true);
   const chapters = (cls) => book.map(([vi, en], i) => `<a class="${cls}" href="#doc-${t.id}~${i + 1}"${i + 1 === n ? ' aria-current="page"' : ""}>${say(vi, en)}</a>`);
   return `
     ${crumbs([["#", ui.back], [`#khau-${s.id}`, s.short], [n && `#doc-${t.id}`, t.name]])}
@@ -284,6 +286,7 @@ function readerView(s, t, n) {
         <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>`)}
       ${part(ui.facts, `<dl>${row(ui.kind, t.kind)}${t.license ? row(ui.license, t.license) : ""}${t.words ? row(ui.terms, t.words) : ""}
         ${row(ui.official, `<a href="${t.url}" target="_blank" rel="noopener">${t.url.replace("https://", "")}</a>`)}</dl>`)}
+      ${pairs ? part(ui.together, pairs) : ""}
       ${versus ? part(ui.compare, versus) : ""}`}
     </div>`;
 }

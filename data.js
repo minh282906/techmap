@@ -238,10 +238,10 @@ const STAGES = [
     ]
   },
   {
-    id: "editor", name: "Editor, IDE & AI Agent", ask: "Viết và sửa code bằng công cụ nào?",
-    analogy: "Mặt bếp chính, và người phụ bếp biết tự làm theo lời dặn.",
-    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ. AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn.",
-    need: "Luôn cần một editor hoặc IDE. AI agent là tùy chọn, dùng kèm với editor nào cũng được.",
+    id: "editor", name: "Editor & IDE", ask: "Tự viết và sửa code bằng gì?",
+    analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
+    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ.",
+    need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
     pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode.",
     groups: [
       ["Trình soạn code", [
@@ -308,8 +308,17 @@ const STAGES = [
           ["Miễn phí hoàn toàn, mã nguồn mở", "Biên dịch incremental nhanh", "Nền của nhiều IDE hãng chip"],
           ["Giao diện cũ, cấu hình workspace rối", "Refactor, gợi ý kém IntelliJ"],
           "Dự án Java lâu năm, IDE embedded dựa trên Eclipse.", "Dự án Java mới: IntelliJ IDEA hoặc VS Code.", "https://eclipseide.org")
-      ]],
-      ["AI agent: CLI", [
+      ]]
+    ]
+  },
+  {
+    id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
+    analogy: "Người phụ bếp biết tự làm theo lời dặn.",
+    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng.",
+    need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
+    pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
+    groups: [
+      ["Agent trong terminal (CLI)", [
         T("claude-code", "Claude Code", "AI coding agent của Anthropic, chạy trong terminal", "Agent harness chạy vòng lặp gọi tool: đọc, sửa file, chạy lệnh, tìm kiếm. Mở rộng bằng CLAUDE.md, skill, hook, subagent, MCP server. Có CLI, desktop, web, IDE extension và Agent SDK.",
           ["Xử lý tác vụ nhiều file, nhiều bước", "Mở rộng bằng hook, skill, subagent, MCP", "Chạy headless trong CI, có Agent SDK"],
           ["Mã nguồn đóng, chỉ dùng model Claude", "Chi phí token cao với tác vụ dài", "Kết quả vẫn cần review"],
@@ -323,11 +332,11 @@ const STAGES = [
           ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
           ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
           "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
-        T("agy", "Antigravity CLI", "AI coding agent của Google trong terminal, lệnh là agy", "Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent và cấu hình với app desktop nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.",
-          ["Dùng chung agent, cấu hình với app Antigravity", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
+        T("agy", "Antigravity CLI", "AI coding agent của Google trong terminal, lệnh là agy", "Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent với Antigravity App nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.",
+          ["Dùng chung agent, skill và đăng nhập với App", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
           ["Mã nguồn đóng, cần tài khoản Google", "Sản phẩm mới, lệnh và cờ đổi nhanh", "Hạn mức sử dụng theo gói"],
-          "Dùng gói Google hoặc model Gemini, làm việc chủ yếu trong terminal hoặc qua SSH.", "Muốn theo dõi nhiều agent bằng giao diện: app Antigravity.", "https://antigravity.google/docs/cli/overview/",
-          "Antigravity: app desktop và IDE cùng hãng. Gemini CLI: công cụ terminal đời trước của Google."),
+          "Dùng gói Google hoặc model Gemini, làm việc chủ yếu trong terminal hoặc qua SSH.", "Muốn theo dõi nhiều agent bằng giao diện: Antigravity App.", "https://antigravity.google/docs/cli/overview/",
+          "Antigravity App và Antigravity IDE: bản có giao diện, cùng hãng. Gemini CLI: công cụ terminal đời trước của Google."),
         T("grok", "Grok Build", "AI coding agent của xAI trong terminal, lệnh là grok", "Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.",
           ["Mã nguồn công khai, Apache-2.0","Đọc sẵn AGENTS.md và CLAUDE.md","Nhúng được vào editor qua ACP"],
           ["Sandbox mặc định tắt","Không nhận đóng góp từ bên ngoài","Sản phẩm mới, đổi nhanh"],
@@ -339,15 +348,16 @@ const STAGES = [
           "Dùng model Muse, muốn có rào chắn sẵn mà không phải cấu hình.", "Muốn đổi qua lại giữa nhiều hãng model: OpenCode.", "https://dev.meta.ai/docs/muse-code",
           "Muse Spark: tên model. Muse Code: công cụ chạy model đó.")
       ]],
-      ["AI IDE, extension", [
+      ["IDE có AI, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
           ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
           ["Mã nguồn đóng, giá theo mức dùng", "Extension Microsoft độc quyền không dùng được", "Cập nhật chậm hơn VS Code gốc"],
           "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://cursor.com"),
-        T("antigravity", "Antigravity", "Nền tảng agentic development của Google", "Ra mắt tháng 11/2025 dưới dạng IDE agent-first. Bản 2.0 (2026) mở rộng thành app desktop, IDE, CLI viết bằng Go và SDK. Điều phối nhiều agent song song.",
-          ["Điều phối nhiều agent song song", "Có đủ app desktop, IDE, CLI, SDK", "Tích hợp model Gemini"],
+        T("antigravity", "Antigravity IDE", "AI IDE độc lập của Google", "Editor riêng có completion nhiều dòng, bảng agent bên cạnh và duyệt diff ngay trong file. Ra mắt tháng 11/2025, dùng chung agent với Antigravity App và CLI. Không muốn đổi editor thì cài extension cho VS Code, JetBrains, Xcode hay Zed.",
+          ["Agent và completion nằm sẵn trong editor", "Dùng chung agent với Antigravity App, CLI", "Tích hợp model Gemini"],
           ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],
-          "Đội dùng Gemini, muốn quản lý nhiều agent cùng lúc.", "Cần công cụ ổn định lâu dài hoặc self-host.", "https://antigravity.google"),
+          "Tự viết code là chính, có gói Google và muốn AI ngay cạnh con trỏ.", "Chủ yếu giao việc cho nhiều agent rồi duyệt kết quả: Antigravity App.", "https://antigravity.google/product/antigravity-ide/",
+          "Antigravity App: app để giao việc và theo dõi nhiều agent. Antigravity CLI: bản chạy trong terminal."),
         T("devin", "Devin Desktop", "AI IDE của Cognition, trước là Windsurf", "Windsurf đổi tên thành Devin Desktop từ tháng 6/2026. Gồm IDE đầy đủ và Agent Command Center để quản lý agent chạy local lẫn trên cloud.",
           ["Quản lý agent local và cloud một chỗ", "Giao việc dài cho Devin chạy nền"],
           ["Mã nguồn đóng, chi phí theo mức dùng", "Vừa đổi tên nên tài liệu cũ dễ gây nhầm"],
@@ -357,7 +367,7 @@ const STAGES = [
           ["Mã nguồn đóng phía dịch vụ", "Giới hạn premium request theo gói", "Tính năng khác nhau giữa các IDE"],
           "Tổ chức dùng GitHub, cần completion và quản trị tập trung.", "Code không được rời hạ tầng nội bộ.", "https://github.com/features/copilot")
       ]],
-      ["AI: app desktop", [
+      ["App desktop", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
           ["Claude Code có UI xem diff, chạy nhiều session", "Kết nối công cụ local bằng MCP"],
           ["Cowork và Code cần gói trả phí", "Chỉ dùng model Claude"],
@@ -366,10 +376,15 @@ const STAGES = [
           ["Chat và coding agent trong một app", "Chế độ Codex chạy nhiều tác vụ song song"],
           ["Mã nguồn đóng, chỉ dùng model OpenAI", "Thay đổi nhanh, tính năng khác nhau giữa macOS và Windows"],
           "Đội dùng gói ChatGPT, muốn Codex có giao diện.", "Cần agent trong terminal hoặc CI: Codex CLI.", "https://chatgpt.com/download"),
+        T("antigravity-app", "Antigravity App", "App desktop của Google để điều phối nhiều AI agent", "App riêng để giao việc, theo dõi và duyệt kết quả của nhiều agent chạy song song. Mỗi project gồm một hoặc nhiều thư mục, có quyền riêng và có thể tách worktree. Có trình duyệt tích hợp, đặt lịch và điều khiển từ điện thoại.",
+          ["Nhiều agent song song, tách bằng Git worktree", "Duyệt plan, diff và trang web ngay trong app", "Dùng được với gói Google miễn phí"],
+          ["Mã nguồn đóng, cần tài khoản Google", "Gói miễn phí bị giới hạn theo tuần, ít model hơn", "Sản phẩm mới, thay đổi nhanh"],
+          "Giao việc lớn cho nhiều agent rồi duyệt plan và diff bằng giao diện.", "Tự gõ code là chính: Antigravity IDE. Chạy trong script hoặc CI: Antigravity CLI.", "https://antigravity.google/product/antigravity-2/",
+          "Antigravity IDE: editor để tự viết code. Gemini: trợ lý chat, không sửa code trong repo."),
         T("gemini", "Gemini", "App desktop của Google, thiên về trợ lý", "App native cho macOS (từ tháng 4/2026) và Windows, gọi nhanh bằng phím tắt toàn cục. Đồng bộ lịch sử chat qua tài khoản Google.",
           ["Gọi nhanh từ mọi nơi bằng phím tắt", "Gắn với hệ sinh thái Google"],
           ["Là trợ lý chat, không phải coding agent", "Bản Windows ít tính năng hơn macOS"],
-          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity.", "https://gemini.google/desktop/")
+          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App.", "https://gemini.google/desktop/")
       ]]
     ]
   },
@@ -381,11 +396,11 @@ const STAGES = [
     pick: "Trang đơn giản thì HTML, CSS và JavaScript là đủ. Ứng dụng nhiều tương tác thì chọn React hoặc Vue.",
     groups: [
       ["Nền tảng web, CSS", [
-        T("html", "HTML", "Ngôn ngữ đánh dấu nội dung trang web", "Mô tả trang gồm những gì: tiêu đề, đoạn văn, link, ảnh, form, bảng. Trình duyệt đọc HTML thành cây DOM, rồi CSS và JavaScript làm việc trên cây đó.",
+        T("html", "HTML", "Ngôn ngữ đánh dấu nội dung trang web", "Mô tả trang gồm những gì: tiêu đề, đoạn văn, link, ảnh, form, bảng. Gần như luôn đi cùng CSS: HTML lo nội dung, CSS lo phần nhìn. Trình duyệt đọc HTML thành cây DOM, rồi CSS và JavaScript làm việc trên cây đó.",
           ["Trình duyệt nào cũng chạy, không cần cài gì", "Thẻ đúng nghĩa có sẵn hỗ trợ bàn phím, trình đọc màn hình và SEO"],
           ["Chỉ mô tả nội dung, không có logic", "Viết sai vẫn hiện ra nên khó thấy lỗi"],
           "Mọi trang web, email, tài liệu hiển thị trong trình duyệt.", "Tài liệu chỉ có chữ, cần viết nhanh: Markdown.", "https://developer.mozilla.org/docs/Web/HTML"),
-        T("css", "CSS", "Ngôn ngữ định dạng giao diện web", "Quy định màu, cỡ chữ, khoảng cách, bố cục và chuyển động cho HTML. Flexbox và Grid lo bố cục, biến CSS lo theme, media query và container query lo màn hình lớn nhỏ.",
+        T("css", "CSS", "Ngôn ngữ định dạng giao diện web", "Quy định màu, cỡ chữ, khoảng cách, bố cục và chuyển động cho HTML. Không đứng một mình: phải có HTML thì CSS mới có thứ để trình bày. Flexbox và Grid lo bố cục, biến CSS lo theme, media query và container query lo màn hình lớn nhỏ.",
           ["Bố cục và hiệu ứng có sẵn trong trình duyệt, không cần thư viện", "Đổi giao diện mà không phải sửa nội dung"],
           ["Các rule ghi đè nhau, dự án lớn dễ rối", "Phải thử trên nhiều cỡ màn hình và trình duyệt"],
           "Mọi trang web, app chạy trên web như Electron, Tauri.", "Nhiều màn hình cần làm nhanh và đồng nhất: thêm Tailwind CSS hoặc Bootstrap.", "https://developer.mozilla.org/docs/Web/CSS"),
@@ -866,11 +881,16 @@ const STAGES = [
           ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
           "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com")
       ]],
-      ["Framework ứng dụng LLM", [
+      ["Làm ứng dụng với LLM", [
         T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
           ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
           ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
-          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com")
+          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
+        T("aistudio", "Google AI Studio", "Nơi thử model Gemini và lấy API key", "Trang web để thử prompt với các model Gemini, chỉnh tham số, bật tool rồi bấm Get code lấy đoạn code gọi Gemini API. Build mode dựng web app hoặc app Android từ mô tả. Tạo và quản lý API key cũng ở đây.",
+          ["Thử model ngay trên trình duyệt, không cài gì", "Đổi prompt thành code gọi API bằng một nút", "Có mức miễn phí để bắt đầu"],
+          ["Chỉ dùng model của Google", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Một số model chỉ có ở mức trả phí"],
+          "Thử ý tưởng với Gemini, lấy API key cho app của mình.", "Dữ liệu mật khi đang dùng miễn phí. Cần nhiều hãng model: LangChain.", "https://aistudio.google.com",
+          "Gemini: app chat để hỏi đáp. AI Studio: chỗ để dev thử model và đưa vào app.")
       ]]
     ]
   },
