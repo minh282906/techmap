@@ -8400,5 +8400,5921 @@ conda list | grep pypi`, "", "sh"]]],
         [[`uv venv && uv pip install numpy pandas
 pixi init && pixi add python numpy gdal`, "", "sh"]]]
     ]]
+  ],
+  "html-css-js": [
+    ["HTML và CSS", "HTML and CSS", [
+      ["HTML có ngữ nghĩa", "Semantic HTML",
+        "Chọn thẻ theo ý nghĩa, không theo hình dáng. `button`, `nav`, `main` tự có hành vi bàn phím và vai trò cho trình đọc màn hình, còn `div` thì không. Mỗi `input` cần một `label`.",
+        "Pick tags for meaning, not looks. `button`, `nav` and `main` come with keyboard behaviour and screen reader roles; a `div` has neither. Every `input` needs a `label`.",
+        [[`<main>
+  <h1>Contact</h1>
+  <form action="/contact" method="post">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+    <button>Send</button>
+  </form>
+</main>`, ""]]],
+      ["Flexbox và Grid", "Flexbox and Grid",
+        "Flexbox xếp theo một chiều: thanh menu, hàng nút. Grid xếp theo hai chiều: khung trang, lưới thẻ. `auto-fit` với `minmax` cho lưới tự đổi số cột mà không cần media query.",
+        "Flexbox lays out one dimension, such as menus and button rows. Grid handles two, such as page frames and card grids. `auto-fit` with `minmax` changes the column count without media queries.",
+        [[`.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}`, ""]]],
+      ["Cascade và biến CSS", "The cascade and variables",
+        "Khi nhiều rule cùng nhắm một phần tử, trình duyệt xét layer, rồi specificity, rồi thứ tự. Giữ selector đơn giản để khỏi cần `!important`. Biến CSS kế thừa theo cây DOM nên đổi theme chỉ cần đổi ở gốc.",
+        "When several rules hit one element, the browser compares layers, then specificity, then order. Keep selectors simple and you won't need `!important`. CSS variables inherit through the DOM, so a theme changes at the root.",
+        [[`:root { --bg: #fff; --text: #111; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0a0b; --text: #eee; }
+}
+body { background: var(--bg); color: var(--text); }`, ""]]]
+    ]],
+    ["JavaScript trong trang", "JavaScript in the page", [
+      ["DOM và sự kiện", "The DOM and events",
+        "Gắn một listener ở phần tử cha thay vì từng phần tử con, phần tử thêm sau vẫn hoạt động. Dùng `textContent` khi chèn chữ của người dùng, `innerHTML` mở đường cho XSS.",
+        "Attach one listener to the parent instead of each child, so elements added later still work. Use `textContent` for user text; `innerHTML` opens the door to XSS.",
+        [[`const list = document.querySelector("#todos");
+list.addEventListener("click", (e) => {
+  const button = e.target.closest("button.remove");
+  if (button) button.closest("li").remove();
+});
+
+const li = document.createElement("li");
+li.textContent = userInput;
+list.append(li);`, ""]]],
+      ["Gọi API với fetch", "Calling APIs with fetch",
+        "`fetch` chỉ reject khi lỗi mạng, nên phải tự kiểm tra `res.ok` cho 404 và 500. `AbortSignal.timeout` đặt thời hạn chờ.",
+        "`fetch` only rejects on network errors, so check `res.ok` yourself for 404 and 500. `AbortSignal.timeout` sets a deadline.",
+        [[`async function load(id) {
+  const res = await fetch(\`/api/users/\${id}\`, { signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  return res.json();
+}`, ""]]]
+    ]]
+  ],
+  "tailwind": [
+    ["Dùng Tailwind", "Using Tailwind", [
+      ["Utility và biến thể", "Utilities and variants",
+        "Mỗi class là một khai báo CSS. Tiền tố như `hover:`, `md:`, `dark:` đặt điều kiện. Viết cho điện thoại trước, `md:` nghĩa là từ 768px trở lên.",
+        "Each class is one CSS declaration. Prefixes such as `hover:`, `md:` and `dark:` add conditions. Write for phones first: `md:` means 768px and wider.",
+        [[`<div class="grid gap-4 p-4 md:grid-cols-3">
+  <a class="rounded border p-4 hover:bg-gray-100 dark:hover:bg-gray-800" href="/docs">Docs</a>
+</div>`, ""]]],
+      ["Cấu hình bằng CSS", "Configuring in CSS",
+        "Từ bản 4, cấu hình nằm ngay trong file CSS. Biến khai báo trong `@theme` sinh ra class tương ứng, ví dụ `--color-brand` cho ra `bg-brand`, `text-brand`.",
+        "Since version 4, configuration lives in the CSS file. Variables in `@theme` generate matching classes: `--color-brand` gives you `bg-brand` and `text-brand`.",
+        [[`@import "tailwindcss";
+
+@theme {
+  --color-brand: #5a8f3c;
+  --font-sans: "Inter", sans-serif;
+}`, ""]]],
+      ["Tên class phải viết đủ", "Write class names in full",
+        "Tailwind quét mã nguồn dưới dạng text, nên tên class ghép chuỗi sẽ không được sinh ra. Dùng bảng ánh xạ. Đoạn lặp nhiều thì tách thành component thay vì gom bằng `@apply`.",
+        "Tailwind scans source as plain text, so concatenated class names are never generated. Use a lookup table. Extract repeated markup into components rather than reaching for `@apply`.",
+        [[`// not generated: \`bg-\${color}-500\`
+const tone = { ok: "bg-green-500", error: "bg-red-500" };
+const Badge = ({ kind, children }) => <span className={\`px-2 \${tone[kind]}\`}>{children}</span>;`, ""]]]
+    ]]
+  ],
+  "sass": [
+    ["Dùng Sass", "Using Sass", [
+      ["Biến, lồng nhau, mixin", "Variables, nesting, mixins",
+        "Biến Sass được thay lúc biên dịch, còn biến CSS đổi được lúc chạy. Lồng tối đa hai, ba tầng, sâu hơn sẽ làm specificity tăng và khó ghi đè.",
+        "Sass variables are resolved at compile time, while CSS variables can change at runtime. Nest two or three levels at most; deeper nesting raises specificity and is hard to override.",
+        [[`$gap: 16px;
+
+@mixin card($padding: $gap) {
+  padding: $padding;
+  border: 1px solid #ddd;
+}
+
+.post {
+  @include card;
+  &:hover { border-color: #333; }
+  .title { font-weight: 700; }
+}`, ""]]],
+      ["Module với @use", "Modules with @use",
+        "`@use` nạp file theo namespace và chỉ nạp một lần. `@import` cũ đưa mọi thứ vào phạm vi toàn cục và đã bị Sass đánh dấu deprecated.",
+        "`@use` loads a file once under a namespace. The old `@import` puts everything in the global scope and is deprecated by Sass.",
+        [[`// _tokens.scss
+$brand: #5a8f3c;
+
+// main.scss
+@use "tokens";
+@use "sass:color";
+.button { background: tokens.$brand; }
+.button:hover { background: color.adjust(tokens.$brand, $lightness: -10%); }`, ""]]],
+      ["Vòng lặp sinh class", "Generating classes",
+        "`@each` duyệt map để sinh nhiều class cùng dạng. Kiểm tra kích thước file CSS đầu ra vì vòng lặp lồng nhau phình rất nhanh.",
+        "`@each` walks a map to produce similar classes. Check the size of the compiled CSS, since nested loops grow quickly.",
+        [[`$tones: (ok: #2e7d32, error: #c62828);
+
+@each $name, $value in $tones {
+  .badge-#{$name} { background: $value; }
+}`, ""],
+        [`sass --watch src/main.scss dist/main.css --style=compressed`, "", "sh"]]]
+    ]]
+  ],
+  "bootstrap": [
+    ["Dùng Bootstrap", "Using Bootstrap", [
+      ["Lưới 12 cột", "The 12-column grid",
+        "`row` chia 12 phần, `col-md-4` chiếm 4 phần từ breakpoint `md`. Dưới mức đó cột tự xếp dọc.",
+        "A `row` has 12 parts and `col-md-4` takes 4 of them from the `md` breakpoint up. Below that, columns stack.",
+        [[`<div class="container">
+  <div class="row g-3">
+    <div class="col-12 col-md-8">Content</div>
+    <div class="col-12 col-md-4">Sidebar</div>
+  </div>
+</div>`, ""]]],
+      ["Component có JavaScript", "Components with JavaScript",
+        "Modal, dropdown, collapse điều khiển bằng thuộc tính `data-bs-*`, không cần viết JavaScript. Nhớ nạp `bootstrap.bundle.min.js`, bản này đã gồm Popper.",
+        "Modals, dropdowns and collapses are driven by `data-bs-*` attributes with no JavaScript of your own. Load `bootstrap.bundle.min.js`, which already includes Popper.",
+        [[`<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confirm">Delete</button>
+<div class="modal fade" id="confirm" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content p-3">Are you sure?</div></div>
+</div>`, ""]]],
+      ["Đổi giao diện qua biến Sass", "Theming through Sass variables",
+        "Ghi đè biến trước khi nạp Bootstrap. Chỉ nạp phần cần dùng để giảm CSS.",
+        "Override variables before loading Bootstrap. Import only the parts you use to cut the CSS size.",
+        [[`$primary: #5a8f3c;
+$border-radius: 0;
+@import "bootstrap/scss/bootstrap";`, ""]]]
+    ]]
+  ],
+  "mui": [
+    ["Dùng Material UI", "Using Material UI", [
+      ["Component và prop sx", "Components and the sx prop",
+        "`sx` nhận CSS kèm token của theme: `p: 2` là 16px, `color: \"primary.main\"` lấy màu từ theme. Hợp cho chỉnh lẻ, style dùng lại thì viết bằng `styled`.",
+        "`sx` takes CSS plus theme tokens: `p: 2` is 16px and `color: \"primary.main\"` reads the theme. It suits one-off tweaks; use `styled` for reusable styles.",
+        [[`import { Button, Stack, TextField } from "@mui/material";
+
+export function Login() {
+  return (
+    <Stack spacing={2} sx={{ maxWidth: 360, p: 2 }}>
+      <TextField label="Email" type="email" />
+      <Button variant="contained">Sign in</Button>
+    </Stack>
+  );
+}`, ""]]],
+      ["Theme tập trung", "A central theme",
+        "Khai báo màu, chữ, mặc định của component một nơi rồi bọc app bằng `ThemeProvider`. Sửa ở `components` để khỏi lặp lại `sx` khắp nơi.",
+        "Declare colours, type and component defaults in one place and wrap the app in `ThemeProvider`. Edit `components` instead of repeating `sx` everywhere.",
+        [[`const theme = createTheme({
+  palette: { mode: "dark", primary: { main: "#8bc34a" } },
+  shape: { borderRadius: 0 },
+  components: { MuiButton: { defaultProps: { disableElevation: true } } }
+});`, ""]]]
+    ]]
+  ],
+  "react": [
+    ["Component và state", "Components and state", [
+      ["Component, props, danh sách", "Components, props, lists",
+        "Component là hàm nhận props và trả về JSX. Danh sách cần `key` ổn định, thường là id. Dùng index làm key sẽ khiến state gắn nhầm dòng khi thêm, xóa hoặc sắp xếp lại.",
+        "A component is a function from props to JSX. Lists need stable `key`s, usually an id. Using the index attaches state to the wrong row when items are added, removed or reordered.",
+        [[`function Todo({ title, done }) {
+  return <li className={done ? "done" : ""}>{title}</li>;
+}
+
+function TodoList({ items }) {
+  if (items.length === 0) return <p>Nothing to do.</p>;
+  return <ul>{items.map((t) => <Todo key={t.id} {...t} />)}</ul>;
+}`, ""]]],
+      ["useState", "useState",
+        "Không sửa trực tiếp state, luôn tạo giá trị mới. Khi giá trị mới phụ thuộc giá trị cũ thì truyền một hàm, vì React gộp nhiều lần cập nhật lại.",
+        "Never mutate state; create a new value. When the new value depends on the old one, pass a function, because React batches updates.",
+        [[`const [items, setItems] = useState([]);
+
+const add = (title) => setItems((old) => [...old, { id: crypto.randomUUID(), title }]);
+const toggle = (id) => setItems((old) => old.map((t) => t.id === id ? { ...t, done: !t.done } : t));
+const left = items.filter((t) => !t.done).length;   // derive it, don't store it`, ""]]],
+      ["useEffect", "useEffect",
+        "Effect dùng để đồng bộ với thứ nằm ngoài React: mạng, timer, DOM API. Trả về hàm dọn dẹp. Giá trị tính được từ props và state thì tính luôn khi render, không cần effect.",
+        "Effects synchronise with things outside React: network, timers, DOM APIs. Return a cleanup function. Values you can compute from props and state belong in render, not an effect.",
+        [[`useEffect(() => {
+  const control = new AbortController();
+  fetch(\`/api/users/\${id}\`, { signal: control.signal })
+    .then((r) => r.json()).then(setUser)
+    .catch((e) => { if (e.name !== "AbortError") setError(e); });
+  return () => control.abort();
+}, [id]);`, ""]]]
+    ]],
+    ["Tổ chức app", "Structuring an app", [
+      ["Hook riêng", "Custom hooks",
+        "Tách logic dùng lại vào hàm bắt đầu bằng `use`. Hook chỉ được gọi ở cấp cao nhất của component, không gọi trong `if` hay vòng lặp.",
+        "Move reusable logic into functions that start with `use`. Call hooks only at the top level of a component, never inside an `if` or a loop.",
+        [[`function useDebounced(value, delay = 300) {
+  const [slow, setSlow] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(value), delay);
+    return () => clearTimeout(id);
+  }, [value, delay]);
+  return slow;
+}`, ""]]],
+      ["Context", "Context",
+        "Context truyền giá trị xuống sâu mà không qua từng tầng props: theme, ngôn ngữ, người dùng. Mọi component đọc context đều render lại khi giá trị đổi, nên không để state đổi liên tục vào đó.",
+        "Context passes values deep without threading props: theme, language, user. Every reader re-renders when the value changes, so keep fast-changing state out of it.",
+        [[`const Theme = createContext("dark");
+
+function App() {
+  return <Theme value="light"><Toolbar /></Theme>;   // React 19
+}
+function Toolbar() {
+  const theme = useContext(Theme);
+  return <div data-theme={theme}>...</div>;
+}`, ""]]],
+      ["Hiệu năng", "Performance",
+        "Đo bằng React DevTools Profiler trước khi tối ưu. Cách rẻ nhất là hạ state xuống gần nơi dùng. React Compiler tự memo hóa, nên dự án có bật nó ít khi cần `useMemo` và `memo` viết tay.",
+        "Measure with the React DevTools Profiler first. The cheapest fix is moving state closer to where it's used. React Compiler memoises automatically, so projects using it rarely need manual `useMemo` or `memo`.",
+        [[`const Row = memo(function Row({ item, onPick }) {
+  return <li onClick={() => onPick(item.id)}>{item.name}</li>;
+});
+
+const sorted = useMemo(() => items.toSorted(byName), [items]);
+const Chart = lazy(() => import("./Chart"));   // loaded only when rendered`, ""]]]
+    ]]
+  ],
+  "vue": [
+    ["Dùng Vue", "Using Vue", [
+      ["ref và computed", "ref and computed",
+        "`ref` bọc một giá trị để Vue theo dõi, trong script đọc qua `.value`, trong template thì không cần. `computed` cache lại tới khi dữ liệu nguồn đổi.",
+        "`ref` wraps a value so Vue can track it; read `.value` in script but not in templates. `computed` caches until its sources change.",
+        [[`<script setup>
+import { ref, computed } from "vue";
+const items = ref([]);
+const left = computed(() => items.value.filter((t) => !t.done).length);
+const add = (title) => items.value.push({ id: Date.now(), title, done: false });
+</script>
+
+<template>
+  <li v-for="t in items" :key="t.id">
+    <input type="checkbox" v-model="t.done"> {{ t.title }}
+  </li>
+  <p v-if="left === 0">All done.</p>
+</template>`, ""]]],
+      ["Props và emit", "Props and emits",
+        "Dữ liệu đi xuống bằng props, sự kiện đi lên bằng emit. `defineModel` gộp cả hai để component hỗ trợ `v-model`.",
+        "Data flows down through props and events go up through emits. `defineModel` combines both so a component supports `v-model`.",
+        [[`<script setup>
+const props = defineProps({ label: { type: String, required: true } });
+const emit = defineEmits(["submit"]);
+const text = defineModel();
+</script>
+
+<template>
+  <label>{{ props.label }} <input v-model="text" @keyup.enter="emit('submit')"></label>
+</template>`, ""]]],
+      ["Composable và watch", "Composables and watch",
+        "Composable là hàm dùng lại logic có state, tương đương hook của React nhưng chỉ chạy một lần khi setup. `watch` dùng cho side effect, đừng dùng để tính giá trị.",
+        "A composable is a function that reuses stateful logic, like a React hook but run once at setup. Use `watch` for side effects, not to compute values.",
+        [[`export function useUser(id) {
+  const user = ref(null);
+  watch(id, async (value, _, onCleanup) => {
+    const control = new AbortController();
+    onCleanup(() => control.abort());
+    user.value = await (await fetch(\`/api/users/\${value}\`, { signal: control.signal })).json();
+  }, { immediate: true });
+  return { user };
+}`, ""]]]
+    ]]
+  ],
+  "angular": [
+    ["Dùng Angular", "Using Angular", [
+      ["Component và signal", "Components and signals",
+        "`signal` giữ state, `computed` suy ra giá trị. Template dùng `@if`, `@for` có sẵn. Component standalone là mặc định, không cần NgModule.",
+        "`signal` holds state and `computed` derives values. Templates use built-in `@if` and `@for`. Components are standalone by default, with no NgModule.",
+        [[`@Component({
+  selector: "app-cart",
+  template: \`
+    @for (item of items(); track item.id) { <li>{{ item.name }}</li> }
+    @empty { <p>Cart is empty</p> }
+    <b>{{ total() }}</b>\`
+})
+export class Cart {
+  items = signal<Item[]>([]);
+  total = computed(() => this.items().reduce((s, i) => s + i.price, 0));
+  add(item: Item) { this.items.update((old) => [...old, item]); }
+}`, ""]]],
+      ["Service và dependency injection", "Services and dependency injection",
+        "Service chứa logic dùng chung. `providedIn: \"root\"` tạo một instance cho cả app. `inject()` lấy ra ở nơi cần, khi test thì thay bằng bản giả.",
+        "Services hold shared logic. `providedIn: \"root\"` creates one instance per app. `inject()` retrieves it where needed, and tests can swap in a fake.",
+        [[`@Injectable({ providedIn: "root" })
+export class UserService {
+  private http = inject(HttpClient);
+  find(id: string) { return this.http.get<User>(\`/api/users/\${id}\`); }
+}`, ""]]],
+      ["RxJS và signal", "RxJS and signals",
+        "HTTP trả về Observable, chỉ chạy khi có người subscribe. `toSignal` tự subscribe và tự hủy theo component. `switchMap` bỏ request cũ khi có giá trị mới.",
+        "HTTP returns Observables, which run only when subscribed. `toSignal` subscribes and cleans up with the component. `switchMap` drops the old request when a new value arrives.",
+        [[`query = new FormControl("", { nonNullable: true });
+results = toSignal(this.query.valueChanges.pipe(
+  debounceTime(300),
+  distinctUntilChanged(),
+  switchMap((q) => this.api.search(q))
+), { initialValue: [] });`, ""]]]
+    ]]
+  ],
+  "svelte": [
+    ["Dùng Svelte", "Using Svelte", [
+      ["Rune", "Runes",
+        "Svelte 5 dùng rune để đánh dấu state. `$state` theo dõi cả thao tác sửa object và mảng, `$derived` tự tính lại, `$effect` cho side effect.",
+        "Svelte 5 marks state with runes. `$state` tracks object and array mutations too, `$derived` recomputes, and `$effect` handles side effects.",
+        [[`<script>
+  let items = $state([]);
+  let left = $derived(items.filter((t) => !t.done).length);
+  const add = (title) => items.push({ id: crypto.randomUUID(), title, done: false });
+</script>
+
+{#each items as t (t.id)}
+  <label><input type="checkbox" bind:checked={t.done}> {t.title}</label>
+{:else}
+  <p>Nothing to do.</p>
+{/each}
+<p>{left} left</p>`, ""]]],
+      ["Props và snippet", "Props and snippets",
+        "`$props` nhận giá trị từ cha, sự kiện chỉ là props dạng hàm. Snippet thay cho slot, truyền được tham số.",
+        "`$props` receives values from the parent, and events are just function props. Snippets replace slots and can take arguments.",
+        [[`<script>
+  let { title, onclose, children } = $props();
+</script>
+
+<section>
+  <h2>{title}</h2>
+  {@render children()}
+  <button onclick={onclose}>Close</button>
+</section>`, ""]]],
+      ["SvelteKit", "SvelteKit",
+        "Thư mục trong `src/routes` là URL. `load` trong `+page.server.js` chạy ở server, `actions` xử lý form và vẫn chạy khi tắt JavaScript.",
+        "Folders in `src/routes` are URLs. `load` in `+page.server.js` runs on the server, and `actions` handle forms even without JavaScript.",
+        [[`// src/routes/todos/+page.server.js
+export const load = async ({ locals }) => ({ todos: await locals.db.todos() });
+
+export const actions = {
+  default: async ({ request, locals }) => {
+    const form = await request.formData();
+    await locals.db.add(form.get("title"));
+  }
+};`, ""]]]
+    ]]
+  ],
+  "solidjs": [
+    ["Dùng SolidJS", "Using SolidJS", [
+      ["Signal", "Signals",
+        "Component chỉ chạy một lần. Đọc signal bằng cách gọi hàm, nơi nào gọi thì chỉ nơi đó cập nhật. Đọc ngoài JSX hoặc effect thì giá trị không được theo dõi.",
+        "A component runs once. Read a signal by calling it, and only the places that call it update. Reads outside JSX or effects aren't tracked.",
+        [[`function Counter() {
+  const [count, setCount] = createSignal(0);
+  const double = () => count() * 2;
+  createEffect(() => console.log("count is", count()));
+  return <button onClick={() => setCount((c) => c + 1)}>{count()} / {double()}</button>;
+}`, ""]]],
+      ["Danh sách và điều kiện", "Lists and conditions",
+        "Dùng `For` và `Show` thay cho `map` và `&&` để DOM được giữ lại. Không destructure props vì sẽ mất tính phản ứng.",
+        "Use `For` and `Show` instead of `map` and `&&` so DOM nodes are kept. Don't destructure props, or they lose reactivity.",
+        [[`function List(props) {
+  return (
+    <Show when={props.items.length} fallback={<p>Empty</p>}>
+      <ul><For each={props.items}>{(item) => <li>{item.name}</li>}</For></ul>
+    </Show>
+  );
+}`, ""]]],
+      ["Store", "Stores",
+        "Store dành cho object lồng nhau, cập nhật đúng một trường mà không render lại cả danh sách.",
+        "Stores suit nested objects: updating one field doesn't touch the rest of the list.",
+        [[`const [state, setState] = createStore({ todos: [{ id: 1, done: false }] });
+setState("todos", (t) => t.id === 1, "done", true);
+setState("todos", state.todos.length, { id: 2, done: false });`, ""]]]
+    ]]
+  ],
+  "alpinejs": [
+    ["Dùng Alpine.js", "Using Alpine.js", [
+      ["x-data và sự kiện", "x-data and events",
+        "`x-data` khai báo state cho một vùng HTML. `@click` gắn sự kiện, `x-show` ẩn hiện, `:class` gắn thuộc tính theo state.",
+        "`x-data` declares state for a piece of HTML. `@click` attaches events, `x-show` toggles visibility and `:class` binds attributes to state.",
+        [[`<div x-data="{ open: false }" @keydown.escape="open = false">
+  <button @click="open = !open" :aria-expanded="open">Menu</button>
+  <ul x-show="open" @click.outside="open = false" x-cloak>
+    <li><a href="/profile">Profile</a></li>
+  </ul>
+</div>`, ""]]],
+      ["Danh sách và form", "Lists and forms",
+        "`x-model` nối ô nhập với state, `x-for` đặt trên thẻ `template`. Thêm rule `[x-cloak] { display: none }` để không nháy lúc tải.",
+        "`x-model` binds an input to state, and `x-for` goes on a `template` tag. Add `[x-cloak] { display: none }` to avoid a flash while loading.",
+        [[`<div x-data="{ q: '', names: ['An', 'Binh', 'Chi'] }">
+  <input x-model="q" placeholder="Filter">
+  <template x-for="n in names.filter(n => n.toLowerCase().includes(q.toLowerCase()))" :key="n">
+    <p x-text="n"></p>
+  </template>
+</div>`, ""]]],
+      ["Tách component", "Extracting components",
+        "Khi `x-data` dài hơn vài dòng thì chuyển vào `Alpine.data`. `Alpine.store` giữ state dùng chung toàn trang.",
+        "When `x-data` grows past a few lines, move it to `Alpine.data`. `Alpine.store` holds state shared across the page.",
+        [[`document.addEventListener("alpine:init", () => {
+  Alpine.store("cart", { count: 0 });
+  Alpine.data("addButton", (id) => ({
+    busy: false,
+    async add() {
+      this.busy = true;
+      await fetch(\`/cart/\${id}\`, { method: "POST" });
+      this.$store.cart.count++;
+      this.busy = false;
+    }
+  }));
+});`, ""]]]
+    ]]
+  ],
+  "htmx": [
+    ["Dùng htmx", "Using htmx", [
+      ["Gửi request bằng thuộc tính", "Requests from attributes",
+        "`hx-post` gửi request, `hx-target` chọn nơi nhận, `hx-swap` chọn cách chèn. Server trả về một mảnh HTML, không phải JSON.",
+        "`hx-post` sends a request, `hx-target` picks where the result goes and `hx-swap` how it's inserted. The server returns an HTML fragment, not JSON.",
+        [[`<form hx-post="/todos" hx-target="#todos" hx-swap="beforeend" hx-on::after-request="this.reset()">
+  <input name="title" required>
+  <button>Add</button>
+</form>
+<ul id="todos"></ul>`, ""]]],
+      ["Trigger và chỉ báo tải", "Triggers and loading state",
+        "`hx-trigger` đổi sự kiện kích hoạt, kèm `delay` để chờ người dùng gõ xong. `hx-indicator` hiện phần tử trong lúc chờ.",
+        "`hx-trigger` changes what fires the request, with `delay` waiting for typing to pause. `hx-indicator` shows an element meanwhile.",
+        [[`<input type="search" name="q" hx-get="/search" hx-target="#results"
+       hx-trigger="input changed delay:300ms, keyup[key=='Enter']" hx-indicator="#spin">
+<span id="spin" class="htmx-indicator">Loading</span>
+<div id="results"></div>`, ""]]],
+      ["Phía server", "The server side",
+        "Header `HX-Request` cho biết request đến từ htmx, nên trả mảnh hoặc cả trang tùy trường hợp. Luôn escape dữ liệu người dùng và giữ kiểm tra CSRF như form thường.",
+        "The `HX-Request` header tells you htmx sent the request, so return a fragment or a full page accordingly. Escape user data and keep CSRF checks as with normal forms.",
+        [[`@app.get("/search")
+def search():
+    rows = find(request.args.get("q", ""))
+    template = "_rows.html" if request.headers.get("HX-Request") else "search.html"
+    return render_template(template, rows=rows)`, ""]]]
+    ]]
+  ],
+  "jquery": [
+    ["Đọc và thay code jQuery", "Reading and replacing jQuery", [
+      ["Chọn và sửa phần tử", "Selecting and changing elements",
+        "`$()` trả về một tập phần tử và mọi lệnh áp dụng cho cả tập. Lệnh nối chuỗi được vì trả lại chính tập đó.",
+        "`$()` returns a set and every method applies to the whole set. Methods chain because they return that set.",
+        [[`$("#todos li.done").addClass("faded").find("button").prop("disabled", true);
+$("#title").text(userInput);          // safe
+$("#todos").append($("<li>").text(userInput));`, ""]]],
+      ["Sự kiện và AJAX", "Events and AJAX",
+        "Truyền selector vào `on` để bắt sự kiện của phần tử thêm sau. `$.ajax` trả về Promise nên dùng được với `await`.",
+        "Pass a selector to `on` to catch events from elements added later. `$.ajax` returns a thenable, so `await` works.",
+        [[`$("#todos").on("click", ".remove", function () {
+  $(this).closest("li").remove();
+});
+const user = await $.getJSON("/api/users/1");`, ""]]],
+      ["Chuyển sang DOM API", "Moving to the DOM API",
+        "Trình duyệt hiện nay đã có sẵn hầu hết tính năng của jQuery. Khi bỏ jQuery thì đổi từng file, kiểm tra plugin còn phụ thuộc trước.",
+        "Browsers now include most of what jQuery offers. When removing it, convert one file at a time and check which plugins still depend on it.",
+        [[`// $(".tab").hide()
+document.querySelectorAll(".tab").forEach((el) => { el.hidden = true; });
+// $(el).toggleClass("on")
+el.classList.toggle("on");
+// $(form).serialize()
+new URLSearchParams(new FormData(form)).toString();`, ""]]]
+    ]]
+  ],
+  "nextjs": [
+    ["App Router", "The App Router", [
+      ["File và route", "Files and routes",
+        "Thư mục trong `app/` là URL, `page.tsx` là trang, `layout.tsx` bọc các trang con và giữ nguyên khi chuyển trang. `[id]` là tham số, và `params` là Promise nên phải `await`.",
+        "Folders in `app/` are URLs, `page.tsx` is the page and `layout.tsx` wraps children and persists across navigation. `[id]` is a parameter, and `params` is a Promise you must `await`.",
+        [[`// app/posts/[id]/page.tsx
+import { notFound } from "next/navigation";
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const post = await db.post.findUnique({ where: { id } });
+  if (!post) notFound();
+  return <article><h1>{post.title}</h1>{post.body}</article>;
+}`, ""]]],
+      ["Server và Client Component", "Server and Client Components",
+        "Component mặc định chạy ở server: đọc database được, không gửi JavaScript xuống. Cần state, sự kiện hoặc API trình duyệt thì thêm `\"use client\"`. Đặt ranh giới này càng gần lá càng tốt.",
+        "Components run on the server by default: they can read the database and ship no JavaScript. Add `\"use client\"` for state, events or browser APIs. Push that boundary as close to the leaves as possible.",
+        [[`"use client";
+import { useState } from "react";
+
+export function LikeButton({ initial }: { initial: number }) {
+  const [likes, setLikes] = useState(initial);
+  return <button onClick={() => setLikes(likes + 1)}>{likes}</button>;
+}`, ""]]],
+      ["Server Action và cache", "Server Actions and caching",
+        "Server Action là hàm server gọi được từ form. Nó là một endpoint công khai, nên phải kiểm tra đăng nhập và dữ liệu ngay trong hàm. Sửa xong thì `revalidatePath` để trang lấy dữ liệu mới.",
+        "A Server Action is a server function called from a form. It's a public endpoint, so check the session and the input inside it. Call `revalidatePath` afterwards so the page fetches fresh data.",
+        [[`"use server";
+import { revalidatePath } from "next/cache";
+
+export async function addPost(form: FormData) {
+  const user = await requireUser();
+  const title = String(form.get("title") ?? "").trim();
+  if (!title) return { error: "Title is required" };
+  await db.post.create({ data: { title, authorId: user.id } });
+  revalidatePath("/posts");
+}`, ""]]]
+    ]]
+  ],
+  "nuxt": [
+    ["Dùng Nuxt", "Using Nuxt", [
+      ["Trang và auto-import", "Pages and auto-imports",
+        "File trong `pages/` thành route, component và composable tự được import. Trong Nuxt 4 các thư mục này nằm trong `app/`.",
+        "Files in `pages/` become routes, and components and composables are imported automatically. In Nuxt 4 these folders live inside `app/`.",
+        [[`<!-- app/pages/posts/[id].vue -->
+<script setup>
+const route = useRoute();
+const { data: post, error } = await useFetch(\`/api/posts/\${route.params.id}\`);
+if (error.value) throw createError({ statusCode: 404 });
+</script>
+
+<template><h1>{{ post.title }}</h1></template>`, ""]]],
+      ["Lấy dữ liệu", "Fetching data",
+        "`useFetch` chạy ở server rồi chuyển kết quả xuống client, tránh gọi hai lần. `$fetch` trần chỉ nên dùng trong xử lý sự kiện.",
+        "`useFetch` runs on the server and passes the result to the client, avoiding a double request. Use bare `$fetch` only in event handlers.",
+        [[`const page = ref(1);
+const { data, status, refresh } = await useFetch("/api/posts", { query: { page } });
+
+async function remove(id) {
+  await $fetch(\`/api/posts/\${id}\`, { method: "DELETE" });
+  refresh();
+}`, ""]]],
+      ["Server route", "Server routes",
+        "File trong `server/api` là endpoint chạy trên Nitro. Biến bí mật để trong `runtimeConfig`, chỉ phần `public` mới lộ ra client.",
+        "Files in `server/api` are endpoints on Nitro. Put secrets in `runtimeConfig`; only the `public` part reaches the client.",
+        [[`// server/api/posts/index.post.ts
+export default defineEventHandler(async (event) => {
+  const { title } = await readBody(event);
+  if (!title) throw createError({ statusCode: 400, statusMessage: "Title is required" });
+  const { dbUrl } = useRuntimeConfig(event);
+  return savePost(dbUrl, title);
+});`, ""]]]
+    ]]
+  ],
+  "remix": [
+    ["React Router ở framework mode", "React Router in framework mode", [
+      ["Loader và action", "Loaders and actions",
+        "`loader` lấy dữ liệu trước khi render, `action` xử lý form. Action chạy xong thì mọi loader đang dùng tự chạy lại, nên giao diện luôn khớp với server.",
+        "`loader` fetches data before rendering and `action` handles forms. After an action, active loaders re-run, so the UI stays in step with the server.",
+        [[`// app/routes/todos.tsx
+export async function loader() { return { todos: await db.todos() }; }
+
+export async function action({ request }: Route.ActionArgs) {
+  const form = await request.formData();
+  await db.add(String(form.get("title")));
+  return { ok: true };
+}
+
+export default function Todos({ loaderData }: Route.ComponentProps) {
+  return <Form method="post"><input name="title" />{loaderData.todos.length} items</Form>;
+}`, ""]]],
+      ["Route lồng nhau", "Nested routes",
+        "Route con render vào `Outlet` của route cha. Các loader trong cùng nhánh chạy song song, và mỗi route có `ErrorBoundary` riêng nên lỗi một phần không làm sập cả trang.",
+        "Child routes render into the parent's `Outlet`. Loaders in a branch run in parallel, and each route has its own `ErrorBoundary`, so one failure doesn't take down the page.",
+        [[`// app/routes.ts
+import { type RouteConfig, index, layout, route } from "@react-router/dev/routes";
+
+export default [
+  index("routes/home.tsx"),
+  layout("routes/dashboard.tsx", [route("todos", "routes/todos.tsx")])
+] satisfies RouteConfig;`, ""]]]
+    ]]
+  ],
+  "astro": [
+    ["Dùng Astro", "Using Astro", [
+      ["Trang tĩnh", "Static pages",
+        "Phần giữa hai dấu `---` chạy lúc build, không gửi xuống trình duyệt. Trang mặc định không có JavaScript.",
+        "Code between the `---` fences runs at build time and never reaches the browser. Pages ship no JavaScript by default.",
+        [[`---
+import Layout from "../layouts/Layout.astro";
+const posts = await fetch("https://api.example.com/posts").then((r) => r.json());
+---
+<Layout title="Blog">
+  {posts.map((p) => <a href={\`/blog/\${p.slug}\`}>{p.title}</a>)}
+</Layout>`, ""]]],
+      ["Content collection", "Content collections",
+        "Bài viết Markdown được kiểm tra theo schema lúc build, sai kiểu hoặc thiếu trường là báo lỗi ngay.",
+        "Markdown posts are validated against a schema at build time, so a wrong type or missing field fails at once.",
+        [[`// src/content.config.ts
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: z.object({ title: z.string(), date: z.coerce.date(), draft: z.boolean().default(false) })
+});
+export const collections = { blog };`, ""]]],
+      ["Island", "Islands",
+        "Component React, Vue, Svelte chỉ được hydrate khi có chỉ thị `client:*`. `client:visible` đợi tới lúc cuộn tới, hợp cho biểu đồ nằm cuối trang.",
+        "React, Vue and Svelte components hydrate only with a `client:*` directive. `client:visible` waits until the component scrolls into view, which suits charts far down a page.",
+        [[`---
+import Search from "../components/Search.jsx";
+import Chart from "../components/Chart.svelte";
+---
+<Search client:load />
+<Chart client:visible data={points} />`, ""]]]
+    ]]
+  ],
+  "redux": [
+    ["Redux Toolkit", "Redux Toolkit", [
+      ["Slice và store", "Slices and the store",
+        "`createSlice` gộp state, reducer và action. Trong reducer được viết như sửa trực tiếp vì Immer tạo bản sao phía dưới. Chỉ đưa vào Redux state dùng chung nhiều nơi.",
+        "`createSlice` bundles state, reducers and actions. Reducers can be written as mutations because Immer makes copies underneath. Keep only widely shared state in Redux.",
+        [[`const cart = createSlice({
+  name: "cart",
+  initialState: { items: [] },
+  reducers: {
+    added: (state, action) => { state.items.push(action.payload); },
+    removed: (state, action) => { state.items = state.items.filter((i) => i.id !== action.payload); }
+  }
+});
+export const { added, removed } = cart.actions;
+export const store = configureStore({ reducer: { cart: cart.reducer } });`, ""]]],
+      ["Đọc và gửi action", "Reading and dispatching",
+        "`useSelector` chỉ render lại khi giá trị trả về đổi theo `===`. Selector tạo mảng hoặc object mới mỗi lần thì bọc bằng `createSelector`.",
+        "`useSelector` re-renders only when its result changes by `===`. Wrap selectors that build new arrays or objects in `createSelector`.",
+        [[`const selectTotal = createSelector(
+  (s) => s.cart.items,
+  (items) => items.reduce((sum, i) => sum + i.price, 0)
+);
+
+function Cart() {
+  const total = useSelector(selectTotal);
+  const dispatch = useDispatch();
+  return <button onClick={() => dispatch(added({ id: 1, price: 50 }))}>{total}</button>;
+}`, ""]]],
+      ["RTK Query", "RTK Query",
+        "Dữ liệu từ server nên để RTK Query lo cache, trạng thái tải và gọi lại. Tag nối truy vấn với thao tác ghi: ghi xong thì truy vấn liên quan tự chạy lại.",
+        "Let RTK Query handle caching, loading states and refetching for server data. Tags link queries to writes: after a mutation, related queries run again.",
+        [[`const api = createApi({
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  tagTypes: ["Post"],
+  endpoints: (build) => ({
+    posts: build.query({ query: () => "posts", providesTags: ["Post"] }),
+    addPost: build.mutation({ query: (body) => ({ url: "posts", method: "POST", body }), invalidatesTags: ["Post"] })
+  })
+});
+export const { usePostsQuery, useAddPostMutation } = api;`, ""]]]
+    ]]
+  ],
+  "threejs": [
+    ["Dùng Three.js", "Using Three.js", [
+      ["Cảnh, camera, renderer", "Scene, camera, renderer",
+        "Ba thứ bắt buộc: scene chứa vật thể, camera chọn góc nhìn, renderer vẽ ra canvas. Giới hạn pixel ratio ở 2 để màn hình mật độ cao không quá tải.",
+        "Three things are required: a scene for objects, a camera for the view and a renderer that draws to a canvas. Cap the pixel ratio at 2 so dense screens don't overload the GPU.",
+        [[`const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+camera.position.z = 4;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.append(renderer.domElement);
+
+const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: "tomato" }));
+scene.add(cube, new THREE.HemisphereLight("white", "gray", 2));
+renderer.setAnimationLoop((time) => {
+  cube.rotation.y = time / 1000;
+  renderer.render(scene, camera);
+});`, ""]]],
+      ["Nạp model", "Loading models",
+        "Dùng định dạng glTF hoặc GLB. Nén bằng Draco hoặc Meshopt và giảm texture trước khi đưa lên web.",
+        "Use glTF or GLB files. Compress with Draco or Meshopt and shrink textures before shipping them.",
+        [[`import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const { scene: model } = await new GLTFLoader().loadAsync("/chair.glb");
+scene.add(model);
+new OrbitControls(camera, renderer.domElement);`, ""]]],
+      ["Hiệu năng và bộ nhớ", "Performance and memory",
+        "Số draw call quan trọng hơn số đa giác. Vẽ nhiều vật giống nhau bằng `InstancedMesh`. Geometry, material, texture không tự giải phóng, phải gọi `dispose`.",
+        "Draw calls matter more than polygon count. Draw many identical objects with `InstancedMesh`. Geometries, materials and textures aren't freed automatically: call `dispose`.",
+        [[`const trees = new THREE.InstancedMesh(geometry, material, 1000);
+const matrix = new THREE.Matrix4();
+for (let i = 0; i < 1000; i++) {
+  matrix.setPosition(Math.random() * 50, 0, Math.random() * 50);
+  trees.setMatrixAt(i, matrix);
+}
+scene.add(trees);
+console.log(renderer.info.render.calls);
+geometry.dispose(); material.dispose();`, ""]]]
+    ]]
+  ],
+  "d3": [
+    ["Dùng D3", "Using D3", [
+      ["Scale và trục", "Scales and axes",
+        "Scale đổi dữ liệu thành toạ độ. Trục y trên màn hình đi xuống nên range viết ngược.",
+        "Scales turn data into coordinates. Screen y grows downwards, so its range is reversed.",
+        [[`const x = d3.scaleBand().domain(data.map((d) => d.name)).range([40, 600]).padding(0.2);
+const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.value)]).nice().range([280, 20]);
+
+svg.append("g").attr("transform", "translate(0,280)").call(d3.axisBottom(x));
+svg.append("g").attr("transform", "translate(40,0)").call(d3.axisLeft(y));`, ""]]],
+      ["Data join", "The data join",
+        "`join` tạo, cập nhật và xóa phần tử cho khớp dữ liệu. Truyền hàm khóa để D3 nhận ra cùng một dòng khi dữ liệu đổi thứ tự.",
+        "`join` creates, updates and removes elements to match the data. Pass a key function so D3 recognises the same row when the order changes.",
+        [[`svg.selectAll("rect").data(data, (d) => d.name).join("rect")
+  .attr("x", (d) => x(d.name))
+  .attr("width", x.bandwidth())
+  .transition().duration(400)
+  .attr("y", (d) => y(d.value))
+  .attr("height", (d) => y(0) - y(d.value));`, ""]]],
+      ["Dùng chung với React", "Together with React",
+        "Để React vẽ SVG, D3 chỉ lo tính toán. Cách này tránh hai thư viện cùng sửa một phần DOM.",
+        "Let React render the SVG and D3 do the maths. That avoids two libraries editing the same DOM.",
+        [[`function Line({ data, width = 600, height = 200 }) {
+  const x = d3.scaleUtc(d3.extent(data, (d) => d.date), [0, width]);
+  const y = d3.scaleLinear([0, d3.max(data, (d) => d.value)], [height, 0]);
+  const path = d3.line((d) => x(d.date), (d) => y(d.value));
+  return <svg viewBox={\`0 0 \${width} \${height}\`}><path d={path(data)} fill="none" stroke="currentColor" /></svg>;
+}`, ""]]]
+    ]]
+  ],
+  "wordpress": [
+    ["Phát triển với WordPress", "Developing with WordPress", [
+      ["Hook", "Hooks",
+        "Plugin gắn vào WordPress qua hook. Action chạy thêm việc, filter sửa một giá trị rồi trả lại. Không bao giờ sửa file lõi vì lần cập nhật sau sẽ mất.",
+        "Plugins attach to WordPress through hooks. Actions do extra work; filters change a value and return it. Never edit core files, since the next update overwrites them.",
+        [[`<?php
+/* Plugin Name: Reading time */
+add_filter('the_content', function ($content) {
+    if (!is_singular('post')) return $content;
+    $minutes = max(1, round(str_word_count(wp_strip_all_tags($content)) / 200));
+    return '<p>' . esc_html($minutes) . ' min read</p>' . $content;
+});`, ""]]],
+      ["Loại nội dung riêng và REST", "Custom post types and REST",
+        "Đăng ký post type cho nội dung khác bài viết, ví dụ sản phẩm. `show_in_rest` bật cả editor khối lẫn REST API.",
+        "Register a post type for content that isn't a post, such as products. `show_in_rest` enables both the block editor and the REST API.",
+        [[`<?php
+add_action('init', function () {
+    register_post_type('book', [
+        'label' => 'Books', 'public' => true, 'has_archive' => true,
+        'show_in_rest' => true, 'supports' => ['title', 'editor', 'thumbnail'],
+    ]);
+});
+// GET /wp-json/wp/v2/book?per_page=5`, ""]]],
+      ["An toàn", "Security",
+        "Ba việc bắt buộc với form: kiểm tra quyền, kiểm tra nonce, làm sạch dữ liệu vào. Khi in ra thì escape, khi truy vấn thì dùng `prepare`.",
+        "Every form handler needs three things: a capability check, a nonce check and sanitised input. Escape on output and use `prepare` for queries.",
+        [[`<?php
+if (!current_user_can('edit_posts')) wp_die('Forbidden');
+check_admin_referer('save_note');
+$note = sanitize_text_field(wp_unslash($_POST['note'] ?? ''));
+$row = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}notes WHERE id = %d", $id));
+echo esc_html($row->note);`, ""]]]
+    ]]
+  ],
+  "webflow": [
+    ["Dùng Webflow", "Using Webflow", [
+      ["Class và khối", "Classes and boxes",
+        "Webflow là giao diện trực quan của HTML và CSS. Style gắn theo class, nên sửa class dùng chung là đổi mọi nơi. Combo class ghi đè một phần, giống `.button.is-small`.",
+        "Webflow is a visual interface to HTML and CSS. Styles belong to classes, so editing a shared class changes it everywhere. A combo class overrides part of it, like `.button.is-small`.",
+        []],
+      ["CMS Collection", "CMS Collections",
+        "Collection là một bảng có các trường. Collection Page sinh một trang cho mỗi mục, Collection List hiện danh sách ở trang khác. Kiểm tra giới hạn số mục theo gói trước khi chọn cho blog lớn.",
+        "A Collection is a table with fields. A Collection Page generates one page per item, and a Collection List shows items elsewhere. Check your plan's item limit before using it for a large blog.",
+        []],
+      ["Code riêng và xuất site", "Custom code and export",
+        "Chèn script trong phần cài đặt trang hoặc khối Embed. Xuất code được HTML, CSS, JS nhưng CMS và form không chạy ngoài Webflow. Đẩy dữ liệu tự động thì dùng Data API.",
+        "Add scripts in page settings or an Embed block. Code export gives you HTML, CSS and JS, but the CMS and forms don't work outside Webflow. Automate content through the Data API.",
+        [[`curl -X POST "https://api.webflow.com/v2/collections/$COLLECTION/items" \\
+  -H "Authorization: Bearer $WEBFLOW_TOKEN" -H "Content-Type: application/json" \\
+  -d '{"fieldData": {"name": "Hello", "slug": "hello"}}'`, "", "sh"]]]
+    ]]
+  ],
+  "flutter": [
+    ["Dùng Flutter", "Using Flutter", [
+      ["Widget và setState", "Widgets and setState",
+        "Giao diện là cây widget bất biến. State nằm trong lớp `State`, gọi `setState` thì Flutter dựng lại phần cây đó. Thêm `const` cho widget không đổi để bỏ qua việc dựng lại.",
+        "The UI is a tree of immutable widgets. State lives in a `State` class, and `setState` rebuilds that part of the tree. Mark unchanging widgets `const` to skip rebuilding them.",
+        [[`class Counter extends StatefulWidget {
+  const Counter({super.key});
+  @override
+  State<Counter> createState() => _CounterState();
+}
+
+class _CounterState extends State<Counter> {
+  int count = 0;
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        Text('$count'),
+        FilledButton(onPressed: () => setState(() => count++), child: const Text('Add')),
+      ]);
+}`, ""]]],
+      ["Layout", "Layout",
+        "Quy tắc: cha đưa giới hạn xuống, con chọn kích thước, cha đặt vị trí. Lỗi tràn vạch vàng đen thường sửa bằng `Expanded` trong `Row`, `Column`. Danh sách dài dùng `ListView.builder` để chỉ dựng dòng đang thấy.",
+        "The rule: constraints go down, sizes go up, the parent sets the position. The yellow and black overflow stripes are usually fixed with `Expanded` in a `Row` or `Column`. Use `ListView.builder` for long lists so only visible rows are built.",
+        [[`Row(children: [
+  const Icon(Icons.person),
+  Expanded(child: Text(user.name, overflow: TextOverflow.ellipsis)),
+]);
+ListView.builder(itemCount: users.length, itemBuilder: (context, i) => UserTile(users[i]));`, ""]]],
+      ["Dữ liệu bất đồng bộ", "Async data",
+        "Tạo `Future` trong `initState`, không tạo trong `build`, nếu không mỗi lần dựng lại sẽ gọi API một lần nữa. Kiểm tra `mounted` trước khi dùng `context` sau `await`.",
+        "Create the `Future` in `initState`, not in `build`, or every rebuild calls the API again. Check `mounted` before using `context` after an `await`.",
+        [[`late final Future<List<User>> users = api.fetchUsers();
+
+@override
+Widget build(BuildContext context) => FutureBuilder(
+      future: users,
+      builder: (context, snap) => switch (snap) {
+        AsyncSnapshot(hasError: true) => Text('\${snap.error}'),
+        AsyncSnapshot(hasData: true) => UserList(snap.data!),
+        _ => const CircularProgressIndicator(),
+      },
+    );`, ""]]]
+    ]]
+  ],
+  "react-native": [
+    ["Dùng React Native", "Using React Native", [
+      ["Component gốc", "Core components",
+        "Không có HTML: dùng `View`, `Text`, `Pressable`. Chữ phải nằm trong `Text`. Style là object, flexbox mặc định xếp theo cột.",
+        "There's no HTML: use `View`, `Text` and `Pressable`. Text must sit inside `Text`. Styles are objects, and flexbox defaults to a column.",
+        [[`import { Pressable, StyleSheet, Text, View } from "react-native";
+
+export function Row({ name, onPress }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}>
+      <Text style={styles.name}>{name}</Text>
+    </Pressable>
+  );
+}
+const styles = StyleSheet.create({ row: { padding: 16 }, name: { fontSize: 16 } });`, ""]]],
+      ["Expo", "Expo",
+        "Tài liệu React Native khuyên bắt đầu bằng Expo. Expo Router dùng file làm màn hình, EAS build app iOS trên cloud nên không bắt buộc có máy Mac.",
+        "React Native's docs recommend starting with Expo. Expo Router turns files into screens, and EAS builds iOS apps in the cloud, so a Mac isn't required.",
+        [[`npx create-expo-app@latest shop
+cd shop && npx expo start
+npx expo install expo-camera      # picks a compatible version
+npx eas-cli build --platform ios`, "", "sh"]]],
+      ["Danh sách và nền tảng", "Lists and platforms",
+        "`FlatList` chỉ render phần gần màn hình, đừng `map` hàng trăm phần tử trong `ScrollView`. Khác biệt giữa hai hệ xử lý bằng `Platform` hoặc đuôi file `.ios.tsx`, `.android.tsx`.",
+        "`FlatList` renders only rows near the screen; don't `map` hundreds of items in a `ScrollView`. Handle platform differences with `Platform` or `.ios.tsx` and `.android.tsx` files.",
+        [[`<FlatList
+  data={users}
+  keyExtractor={(u) => u.id}
+  renderItem={({ item }) => <Row name={item.name} />}
+  onEndReached={loadMore}
+/>
+const shadow = Platform.select({ ios: { shadowOpacity: 0.2 }, android: { elevation: 4 } });`, ""]]]
+    ]]
+  ],
+  "swiftui": [
+    ["Dùng SwiftUI", "Using SwiftUI", [
+      ["View và state", "Views and state",
+        "View là struct mô tả giao diện. `@State` giữ dữ liệu riêng của view, `@Binding` cho view con sửa dữ liệu của cha qua dấu `$`.",
+        "A view is a struct describing UI. `@State` holds a view's own data, and `@Binding` lets a child edit the parent's data through `$`.",
+        [[`struct TodoRow: View {
+    @Binding var todo: Todo
+    var body: some View {
+        Toggle(todo.title, isOn: $todo.done)
+    }
+}
+
+struct TodoList: View {
+    @State private var todos = [Todo(title: "Buy milk")]
+    var body: some View {
+        List($todos) { $todo in TodoRow(todo: $todo) }
+    }
+}`, ""]]],
+      ["Model với @Observable", "Models with @Observable",
+        "Từ iOS 17, macro `@Observable` thay cho `ObservableObject`. View chỉ vẽ lại khi thuộc tính nó đọc thay đổi.",
+        "From iOS 17 the `@Observable` macro replaces `ObservableObject`. A view redraws only when a property it reads changes.",
+        [[`@Observable @MainActor
+final class Store {
+    var users: [User] = []
+    var error: String?
+    func load() async {
+        do { users = try await api.users() } catch { self.error = error.localizedDescription }
+    }
+}
+
+struct UsersView: View {
+    @State private var store = Store()
+    var body: some View {
+        List(store.users) { Text($0.name) }
+            .task { await store.load() }     // cancelled when the view goes away
+    }
+}`, ""]]],
+      ["Điều hướng", "Navigation",
+        "`NavigationStack` điều hướng theo dữ liệu: đẩy một giá trị, khai báo màn hình cho kiểu của giá trị đó. Thứ tự modifier có ảnh hưởng, `padding` trước `background` khác với đặt sau.",
+        "`NavigationStack` navigates by data: push a value and declare the screen for its type. Modifier order matters: `padding` before `background` differs from after.",
+        [[`NavigationStack {
+    List(users) { user in NavigationLink(user.name, value: user) }
+        .navigationDestination(for: User.self) { UserDetail(user: $0) }
+        .navigationTitle("Users")
+}`, ""]]]
+    ]]
+  ],
+  "jetpack-compose": [
+    ["Dùng Jetpack Compose", "Using Jetpack Compose", [
+      ["Composable và remember", "Composables and remember",
+        "Hàm `@Composable` mô tả giao diện và được gọi lại khi state nó đọc thay đổi. `remember` giữ giá trị giữa các lần gọi, `rememberSaveable` giữ cả khi xoay màn hình.",
+        "A `@Composable` function describes UI and re-runs when state it reads changes. `remember` keeps a value between runs, and `rememberSaveable` survives screen rotation.",
+        [[`@Composable
+fun Counter() {
+    var count by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.padding(16.dp)) {
+        Text("Count: $count")
+        Button(onClick = { count++ }) { Text("Add") }
+    }
+}`, ""]]],
+      ["State hoisting và ViewModel", "State hoisting and ViewModel",
+        "Đưa state lên cha, composable con chỉ nhận giá trị và callback. State của màn hình nằm trong `ViewModel`, phát ra bằng `StateFlow`.",
+        "Lift state to the parent so children take only values and callbacks. Screen state lives in a `ViewModel` exposed as a `StateFlow`.",
+        [[`class UsersViewModel(private val repo: UserRepo) : ViewModel() {
+    val users = repo.users()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+}
+
+@Composable
+fun UsersScreen(vm: UsersViewModel = viewModel()) {
+    val users by vm.users.collectAsStateWithLifecycle()
+    UserList(users, onPick = { })
+}`, ""]]],
+      ["Danh sách và side effect", "Lists and side effects",
+        "`LazyColumn` chỉ dựng dòng đang thấy, thêm `key` để giữ state đúng dòng. Việc bất đồng bộ đặt trong `LaunchedEffect`, tự hủy khi khóa đổi hoặc màn hình đóng.",
+        "`LazyColumn` builds only visible rows; add a `key` to keep state on the right row. Put async work in `LaunchedEffect`, which cancels when its key changes or the screen closes.",
+        [[`@Composable
+fun UserList(users: List<User>, onPick: (User) -> Unit) {
+    LazyColumn {
+        items(users, key = { it.id }) { user ->
+            Text(user.name, Modifier.fillMaxWidth().clickable { onPick(user) }.padding(16.dp))
+        }
+    }
+}`, ""]]]
+    ]]
+  ],
+  "electron": [
+    ["Dùng Electron", "Using Electron", [
+      ["Main và renderer", "Main and renderer",
+        "Main process chạy Node.js, tạo cửa sổ và gọi hệ điều hành. Renderer là trang web. Giữ `contextIsolation` bật và `nodeIntegration` tắt, đó là mặc định và là hàng rào chính.",
+        "The main process runs Node.js, creates windows and talks to the OS. The renderer is a web page. Keep `contextIsolation` on and `nodeIntegration` off: those defaults are your main protection.",
+        [[`const { app, BrowserWindow } = require("electron");
+const path = require("node:path");
+
+app.whenReady().then(() => {
+  const win = new BrowserWindow({
+    width: 1000, height: 700,
+    webPreferences: { preload: path.join(__dirname, "preload.js") }
+  });
+  win.loadFile("index.html");
+});`, ""]]],
+      ["IPC qua preload", "IPC through preload",
+        "Preload mở đúng vài hàm cho trang web. Không đưa nguyên `ipcRenderer` ra, và main phải kiểm tra tham số vì trang có thể bị chèn mã.",
+        "Preload exposes only a few functions to the page. Never expose `ipcRenderer` itself, and validate arguments in main, since the page could be compromised.",
+        [[`// preload.js
+const { contextBridge, ipcRenderer } = require("electron");
+contextBridge.exposeInMainWorld("files", { open: () => ipcRenderer.invoke("files:open") });
+
+// main.js
+ipcMain.handle("files:open", async () => {
+  const { canceled, filePaths } = await dialog.showOpenDialog();
+  return canceled ? null : fs.readFile(filePaths[0], "utf8");
+});`, ""]]],
+      ["Đóng gói", "Packaging",
+        "Electron Forge tạo bộ cài cho từng hệ điều hành. Muốn tự cập nhật và không bị cảnh báo thì phải ký code, trên macOS còn cần notarize.",
+        "Electron Forge builds installers per OS. Code signing is needed for auto-update and to avoid warnings, plus notarisation on macOS.",
+        [[`npm create electron-app@latest notes
+cd notes && npm start
+npm run make`, "", "sh"]]]
+    ]]
+  ],
+  "tauri": [
+    ["Dùng Tauri", "Using Tauri", [
+      ["Command", "Commands",
+        "Phần lõi viết bằng Rust, giao diện là web chạy trong webview của hệ điều hành. Hàm gắn `#[tauri::command]` gọi được từ JavaScript, `Err` trả về thành Promise bị reject.",
+        "The core is Rust and the UI is web content in the OS webview. Functions marked `#[tauri::command]` are callable from JavaScript, and an `Err` rejects the Promise.",
+        [[`#[tauri::command]
+fn read_note(name: String) -> Result<String, String> {
+    std::fs::read_to_string(format!("notes/{name}.md")).map_err(|e| e.to_string())
+}
+
+pub fn run() {
+    tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![read_note])
+        .run(tauri::generate_context!())
+        .expect("failed to start");
+}`, ""],
+        [`import { invoke } from "@tauri-apps/api/core";
+const text = await invoke("read_note", { name: "todo" });`, ""]]],
+      ["Quyền", "Permissions",
+        "Từ Tauri 2, mỗi cửa sổ chỉ được dùng API của plugin đã khai trong file capability. Cấp đúng quyền cần, giới hạn đường dẫn khi mở filesystem.",
+        "Since Tauri 2 each window can use only the plugin APIs listed in a capability file. Grant exactly what's needed and scope paths when opening the filesystem.",
+        [[`{
+  "identifier": "main",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    { "identifier": "fs:allow-read-text-file", "allow": [{ "path": "$APPDATA/notes/*" }] }
+  ]
+}`, ""]]],
+      ["Chạy và đóng gói", "Running and bundling",
+        "Bộ cài nhỏ vì không kèm trình duyệt. Đổi lại phải thử trên từng hệ: WebView2 ở Windows, WebKit ở macOS và Linux.",
+        "Installers are small because no browser is bundled. In return, test on every OS: WebView2 on Windows, WebKit on macOS and Linux.",
+        [[`npm create tauri-app@latest
+npm run tauri dev
+npm run tauri build`, "", "sh"]]]
+    ]]
+  ],
+  "qt": [
+    ["Dùng Qt", "Using Qt", [
+      ["Signal và slot", "Signals and slots",
+        "Đối tượng phát signal, slot nhận. Dùng cú pháp con trỏ hàm để compiler kiểm tra kiểu. Con có parent thì được parent tự giải phóng.",
+        "Objects emit signals and slots receive them. Use the function pointer syntax so the compiler checks types. A child with a parent is freed by that parent.",
+        [[`#include <QApplication>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+    QWidget window;
+    auto *layout = new QVBoxLayout(&window);
+    auto *button = new QPushButton("Clicked 0");
+    layout->addWidget(button);
+    int count = 0;
+    QObject::connect(button, &QPushButton::clicked, [&] {
+        button->setText(QString("Clicked %1").arg(++count));
+    });
+    window.show();
+    return app.exec();
+}`, ""]]],
+      ["QML", "QML",
+        "QML mô tả giao diện, logic nặng để trong C++. Thuộc tính là binding: nguồn đổi thì giá trị tự tính lại.",
+        "QML describes the UI and heavy logic stays in C++. Properties are bindings: when the source changes, the value recomputes.",
+        [[`import QtQuick
+import QtQuick.Controls
+
+ApplicationWindow {
+    visible: true; width: 320; height: 200
+    property int count: 0
+    Column {
+        anchors.centerIn: parent
+        Label { text: "Count: " + count }
+        Button { text: "Add"; onClicked: count++ }
+    }
+}`, ""]]],
+      ["License", "Licensing",
+        "Bản mã nguồn mở theo LGPL: app đóng mã nguồn vẫn dùng được nếu link động và cho người dùng thay thư viện. Một số module chỉ có GPL hoặc bản thương mại, kiểm tra trước khi dùng.",
+        "The open-source edition is LGPL: closed apps may use it if they link dynamically and let users replace the library. Some modules are GPL or commercial only, so check first.",
+        []]
+    ]]
+  ],
+  "unity": [
+    ["Dùng Unity", "Using Unity", [
+      ["MonoBehaviour", "MonoBehaviour",
+        "Script gắn vào GameObject. `Update` chạy mỗi khung hình, `FixedUpdate` chạy theo nhịp vật lý. Nhân với `Time.deltaTime` để tốc độ không phụ thuộc FPS.",
+        "Scripts attach to GameObjects. `Update` runs each frame and `FixedUpdate` on the physics step. Multiply by `Time.deltaTime` so speed doesn't depend on FPS.",
+        [[`using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody))]
+public class Player : MonoBehaviour
+{
+    [SerializeField] float speed = 5f;
+    [SerializeField] InputActionReference move;
+    Rigidbody body;
+
+    void Awake() => body = GetComponent<Rigidbody>();
+    void OnEnable() => move.action.Enable();
+    void FixedUpdate()
+    {
+        Vector2 input = move.action.ReadValue<Vector2>();
+        body.MovePosition(body.position + new Vector3(input.x, 0, input.y) * speed * Time.fixedDeltaTime);
+    }
+}`, ""]]],
+      ["Prefab và ScriptableObject", "Prefabs and ScriptableObjects",
+        "Prefab là bản mẫu để tạo nhiều bản sao. ScriptableObject giữ dữ liệu cấu hình như chỉ số vũ khí, tách khỏi scene để designer sửa mà không đụng code.",
+        "Prefabs are templates for making copies. ScriptableObjects hold configuration such as weapon stats outside the scene, so designers can edit without touching code.",
+        [[`[CreateAssetMenu(menuName = "Game/Weapon")]
+public class Weapon : ScriptableObject { public int damage; public GameObject bullet; }
+
+public class Gun : MonoBehaviour
+{
+    [SerializeField] Weapon weapon;
+    void Fire() => Instantiate(weapon.bullet, transform.position, transform.rotation);
+}`, ""]]],
+      ["Hiệu năng", "Performance",
+        "Tạo và hủy object liên tục gây khựng vì garbage collector, nên dùng pool. Không gọi `Find` hay `GetComponent` trong `Update`. Luôn đo bằng Profiler trên máy đích.",
+        "Constantly creating and destroying objects stutters because of garbage collection, so pool them. Avoid `Find` and `GetComponent` in `Update`. Always profile on the target device.",
+        [[`ObjectPool<GameObject> pool;
+void Awake() => pool = new ObjectPool<GameObject>(
+    createFunc: () => Instantiate(bullet),
+    actionOnGet: b => b.SetActive(true),
+    actionOnRelease: b => b.SetActive(false));`, ""]]]
+    ]]
+  ],
+  "unreal": [
+    ["Dùng Unreal Engine", "Using Unreal Engine", [
+      ["Actor và macro", "Actors and macros",
+        "Lớp C++ kế thừa `AActor`. `UPROPERTY` cho engine biết biến để hiện trong editor và để garbage collector theo dõi. Con trỏ tới UObject thiếu `UPROPERTY` có thể trỏ vào vùng đã bị thu hồi.",
+        "C++ classes derive from `AActor`. `UPROPERTY` exposes a variable to the editor and the garbage collector. A UObject pointer without it may dangle after collection.",
+        [[`UCLASS()
+class APickup : public AActor
+{
+    GENERATED_BODY()
+public:
+    APickup();
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 Value = 10;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Mesh;
+    UFUNCTION(BlueprintCallable) void Collect(AActor* By);
+    virtual void Tick(float DeltaTime) override;
+};`, ""]]],
+      ["Blueprint và C++", "Blueprint and C++",
+        "Viết hệ thống lõi bằng C++ rồi mở ra cho Blueprint nối luồng, chỉnh số. `BlueprintImplementableEvent` khai báo ở C++ nhưng phần thân làm trong Blueprint.",
+        "Write core systems in C++ and expose them for Blueprint to wire and tune. `BlueprintImplementableEvent` is declared in C++ with its body made in Blueprint.",
+        [[`UFUNCTION(BlueprintImplementableEvent) void OnCollected();
+
+void APickup::Collect(AActor* By)
+{
+    OnCollected();      // effects and sound live in Blueprint
+    Destroy();
+}`, ""]]],
+      ["Đo hiệu năng", "Profiling",
+        "Gõ lệnh trong console để biết nghẽn ở game thread, render thread hay GPU trước khi sửa. Tắt `Tick` ở actor không cần cập nhật mỗi khung hình.",
+        "Use console commands to see whether the game thread, render thread or GPU is the bottleneck. Turn off `Tick` on actors that needn't update every frame.",
+        [[`stat unit
+stat game
+stat gpu
+// in the constructor
+PrimaryActorTick.bCanEverTick = false;`, ""]]]
+    ]]
+  ],
+  "godot": [
+    ["Dùng Godot", "Using Godot", [
+      ["Node và scene", "Nodes and scenes",
+        "Game là cây node, mỗi scene là một cây con dùng lại được. `_physics_process` dành cho di chuyển, `move_and_slide` tự xử lý va chạm.",
+        "A game is a tree of nodes, and each scene is a reusable subtree. Use `_physics_process` for movement; `move_and_slide` handles collisions.",
+        [[`extends CharacterBody2D
+
+@export var speed := 200.0
+@export var jump := -400.0
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = jump
+	velocity.x = Input.get_axis("ui_left", "ui_right") * speed
+	move_and_slide()`, ""]]],
+      ["Signal", "Signals",
+        "Node con báo lên bằng signal, node cha gọi xuống bằng hàm. Cách này giúp scene con không phải biết ai đang dùng nó.",
+        "Children report up with signals, and parents call down with functions. That way a scene doesn't need to know who uses it.",
+        [[`# coin.gd
+extends Area2D
+signal collected(value: int)
+
+func _on_body_entered(body: Node2D) -> void:
+	collected.emit(10)
+	queue_free()
+
+# level.gd
+func _ready() -> void:
+	for coin in $Coins.get_children():
+		coin.collected.connect(func(v): score += v)`, ""]]],
+      ["Tạo scene lúc chạy và xuất bản", "Spawning scenes and exporting",
+        "`preload` nạp scene lúc biên dịch, `instantiate` tạo bản sao. Xuất bản cần tải export template và tạo preset trong editor trước.",
+        "`preload` loads a scene at compile time and `instantiate` makes a copy. Exporting needs export templates and a preset created in the editor first.",
+        [[`const Bullet := preload("res://bullet.tscn")
+
+func shoot() -> void:
+	var b := Bullet.instantiate()
+	b.global_position = $Muzzle.global_position
+	get_tree().current_scene.add_child(b)`, ""],
+        [`godot --headless --export-release "Web" build/index.html`, "", "sh"]]]
+    ]]
+  ],
+  "gamemaker": [
+    ["Dùng GameMaker", "Using GameMaker", [
+      ["Object và event", "Objects and events",
+        "Object có các event: Create chạy một lần, Step chạy mỗi khung hình, Draw để vẽ. Instance là bản sao của object đặt trong room.",
+        "Objects have events: Create runs once, Step runs every frame and Draw renders. An instance is a copy of an object placed in a room.",
+        [[`// Create
+spd = 4;
+hp = 3;
+
+// Step
+var h = keyboard_check(vk_right) - keyboard_check(vk_left);
+var v = keyboard_check(vk_down) - keyboard_check(vk_up);
+if (!place_meeting(x + h * spd, y, obj_wall)) x += h * spd;
+if (!place_meeting(x, y + v * spd, obj_wall)) y += v * spd;`, ""]]],
+      ["Tạo instance và gọi giữa các object", "Creating and reaching instances",
+        "`with` chạy code trong ngữ cảnh của mọi instance thuộc một object. `other` là instance đang va chạm hoặc instance gọi.",
+        "`with` runs code in the context of every instance of an object. `other` is the colliding or calling instance.",
+        [[`var b = instance_create_layer(x, y, "Instances", obj_bullet);
+b.direction = point_direction(x, y, mouse_x, mouse_y);
+b.speed = 8;
+
+with (obj_enemy) {
+    if (point_distance(x, y, other.x, other.y) < 64) hp -= 1;
+}`, ""]]],
+      ["Lưu game", "Saving",
+        "Gom dữ liệu vào struct, đổi thành JSON rồi ghi ra file.",
+        "Collect data in a struct, turn it into JSON and write it to a file.",
+        [[`var data = { level: global.level, hp: obj_player.hp };
+var file = file_text_open_write("save.json");
+file_text_write_string(file, json_stringify(data));
+file_text_close(file);`, ""]]]
+    ]]
+  ],
+  "roblox": [
+    ["Dùng Roblox Studio", "Using Roblox Studio", [
+      ["Server và client", "Server and client",
+        "`Script` chạy ở server, `LocalScript` chạy ở máy người chơi. Mọi thứ quan trọng như tiền và sát thương phải tính ở server, vì client có thể bị sửa.",
+        "A `Script` runs on the server and a `LocalScript` on the player's device. Compute anything important, such as money and damage, on the server, since clients can be modified.",
+        [[`-- ServerScriptService/Coins.server.lua
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Parent = stats
+	stats.Parent = player
+end)`, ""]]],
+      ["RemoteEvent", "RemoteEvents",
+        "Client gửi yêu cầu qua `RemoteEvent`, server kiểm tra rồi mới làm. Tham số đầu ở server luôn là người chơi, do Roblox điền nên tin được.",
+        "Clients send requests through a `RemoteEvent`, and the server validates before acting. The first server argument is always the player, filled in by Roblox and safe to trust.",
+        [[`local buy = game.ReplicatedStorage.BuyItem
+local PRICE = { sword = 100 }
+
+buy.OnServerEvent:Connect(function(player, item)
+	local price = PRICE[item]
+	local coins = player.leaderstats.Coins
+	if price and coins.Value >= price then
+		coins.Value -= price
+	end
+end)`, ""]]],
+      ["Lưu dữ liệu", "Saving data",
+        "`DataStoreService` có thể lỗi nên phải bọc `pcall`. Dùng `UpdateAsync` thay cho `SetAsync` để không ghi đè dữ liệu của server khác.",
+        "`DataStoreService` calls can fail, so wrap them in `pcall`. Prefer `UpdateAsync` to `SetAsync` so you don't overwrite another server's data.",
+        [[`local store = game:GetService("DataStoreService"):GetDataStore("Coins")
+
+local function save(player)
+	local ok, err = pcall(function()
+		store:UpdateAsync("p_" .. player.UserId, function() return player.leaderstats.Coins.Value end)
+	end)
+	if not ok then warn(err) end
+end
+game.Players.PlayerRemoving:Connect(save)`, ""]]]
+    ]]
+  ],
+  "phaser": [
+    ["Dùng Phaser", "Using Phaser", [
+      ["Scene", "Scenes",
+        "Mỗi scene có `preload` nạp tài nguyên, `create` dựng cảnh, `update` chạy mỗi khung hình.",
+        "Each scene has `preload` for assets, `create` to build the level and `update` for every frame.",
+        [[`class Play extends Phaser.Scene {
+  preload() { this.load.image("ship", "ship.png"); }
+  create() {
+    this.ship = this.physics.add.image(400, 300, "ship").setCollideWorldBounds(true);
+    this.keys = this.input.keyboard.createCursorKeys();
+  }
+  update() {
+    const { left, right } = this.keys;
+    this.ship.setVelocityX(left.isDown ? -200 : right.isDown ? 200 : 0);
+  }
+}
+new Phaser.Game({ width: 800, height: 600, physics: { default: "arcade" }, scene: Play });`, ""]]],
+      ["Va chạm và nhóm", "Collisions and groups",
+        "`collider` làm vật chặn nhau, `overlap` chỉ báo chạm. Group giữ và dùng lại sprite, hợp cho đạn.",
+        "`collider` makes bodies block each other and `overlap` only reports contact. Groups recycle sprites, which suits bullets.",
+        [[`this.bullets = this.physics.add.group({ defaultKey: "bullet", maxSize: 30 });
+this.physics.add.overlap(this.bullets, this.enemies, (bullet, enemy) => {
+  bullet.disableBody(true, true);
+  enemy.destroy();
+  this.score.setText(\`Score: \${this.points += 10}\`);
+});
+this.bullets.get(this.ship.x, this.ship.y)?.enableBody(true, this.ship.x, this.ship.y, true, true).setVelocityY(-400);`, ""]]],
+      ["Co giãn màn hình", "Scaling",
+        "`Scale.FIT` giữ tỉ lệ trên mọi màn hình. Trình duyệt chặn âm thanh tới lần chạm đầu tiên, nên bắt đầu nhạc sau khi người chơi bấm.",
+        "`Scale.FIT` keeps the aspect ratio on any screen. Browsers block sound until the first interaction, so start music after a tap.",
+        [[`new Phaser.Game({
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: 800, height: 600 },
+  scene: [Menu, Play]
+});`, ""]]]
+    ]]
+  ],
+  "bevy": [
+    ["Dùng Bevy", "Using Bevy", [
+      ["Entity, component, system", "Entities, components, systems",
+        "Component là struct dữ liệu, entity là tập component, system là hàm chạy trên các entity khớp truy vấn. API còn đổi giữa các bản, nên khóa phiên bản trong `Cargo.toml`.",
+        "Components are data structs, entities are sets of components and systems are functions over matching entities. The API still changes between releases, so pin the version in `Cargo.toml`.",
+        [[`use bevy::prelude::*;
+
+#[derive(Component)]
+struct Velocity(Vec3);
+
+fn main() {
+    App::new()
+        .add_plugins(DefaultPlugins)
+        .add_systems(Startup, setup)
+        .add_systems(Update, movement)
+        .run();
+}
+
+fn setup(mut commands: Commands) {
+    commands.spawn(Camera2d);
+    commands.spawn((Sprite::from_color(Color::WHITE, Vec2::splat(40.0)), Velocity(Vec3::X * 50.0)));
+}
+
+fn movement(time: Res<Time>, mut query: Query<(&mut Transform, &Velocity)>) {
+    for (mut transform, velocity) in &mut query {
+        transform.translation += velocity.0 * time.delta_secs();
+    }
+}`, ""]]],
+      ["Resource và bộ lọc", "Resources and filters",
+        "Resource là dữ liệu chỉ có một bản, như điểm số. `With`, `Without` lọc entity mà không đọc dữ liệu của component đó.",
+        "A resource is single-instance data such as the score. `With` and `Without` filter entities without reading that component.",
+        [[`#[derive(Resource, Default)]
+struct Score(u32);
+
+fn collect(
+    mut commands: Commands,
+    mut score: ResMut<Score>,
+    player: Single<&Transform, With<Player>>,
+    coins: Query<(Entity, &Transform), With<Coin>>,
+) {
+    for (entity, at) in &coins {
+        if at.translation.distance(player.translation) < 30.0 {
+            commands.entity(entity).despawn();
+            score.0 += 1;
+        }
+    }
+}`, ""]]],
+      ["Biên dịch nhanh hơn", "Faster builds",
+        "Bật `dynamic_linking` khi phát triển để build lại nhanh, và tối ưu dependency ở profile dev vì Bevy chạy debug rất chậm. Bỏ `dynamic_linking` khi phát hành.",
+        "Enable `dynamic_linking` in development for quick rebuilds and optimise dependencies in the dev profile, since Bevy is slow in debug. Drop `dynamic_linking` for releases.",
+        [[`[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3`, ""],
+        [`cargo run --features bevy/dynamic_linking`, "", "sh"]]]
+    ]]
+  ],
+  "nodejs": [
+    ["Dùng Node.js", "Using Node.js", [
+      ["HTTP server và event loop", "HTTP servers and the event loop",
+        "Một thread chạy JavaScript, còn I/O do libuv và hệ điều hành lo. Việc nặng CPU trong handler chặn mọi request khác, nên chuyển sang worker thread.",
+        "One thread runs JavaScript while libuv and the OS handle I/O. Heavy CPU work in a handler blocks every other request, so move it to a worker thread.",
+        [[`import { createServer } from "node:http";
+
+createServer(async (req, res) => {
+  if (req.method === "GET" && req.url === "/health") return res.end("ok");
+  res.writeHead(404, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({ error: "Not found" }));
+}).listen(3000);`, ""]]],
+      ["File và stream", "Files and streams",
+        "Stream xử lý file lớn từng phần nên không tốn RAM. `pipeline` lo cả backpressure và dọn dẹp khi lỗi.",
+        "Streams process large files in pieces without filling memory. `pipeline` handles backpressure and cleanup on errors.",
+        [[`import { createReadStream, createWriteStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
+import { createGzip } from "node:zlib";
+
+await pipeline(createReadStream("app.log"), createGzip(), createWriteStream("app.log.gz"));`, ""]]],
+      ["Test, watch, env có sẵn", "Built-in test, watch and env",
+        "Node có sẵn test runner, chế độ watch và nạp file `.env`, dự án nhỏ không cần thêm thư viện. Tắt server êm khi nhận SIGTERM để request đang chạy kịp xong.",
+        "Node ships a test runner, watch mode and `.env` loading, so small projects need no extra packages. Shut down gracefully on SIGTERM so running requests can finish.",
+        [[`import test from "node:test";
+import assert from "node:assert/strict";
+
+test("adds", () => assert.equal(1 + 2, 3));
+
+process.on("SIGTERM", () => server.close(() => process.exit(0)));`, ""],
+        [`node --test
+node --watch --env-file=.env server.js`, "", "sh"]]]
+    ]]
+  ],
+  "deno": [
+    ["Dùng Deno", "Using Deno", [
+      ["Quyền", "Permissions",
+        "Mặc định script không đọc được file, mạng hay biến môi trường. Cấp quyền hẹp bằng cờ, thiếu quyền thì Deno hỏi hoặc báo lỗi.",
+        "By default a script can't touch files, the network or environment variables. Grant narrow permissions with flags; otherwise Deno prompts or fails.",
+        [[`Deno.serve({ port: 8000 }, async (req) => {
+  const url = new URL(req.url);
+  if (url.pathname === "/note") return new Response(await Deno.readTextFile("note.txt"));
+  return new Response("Not found", { status: 404 });
+});`, ""],
+        [`deno run --allow-net=:8000 --allow-read=note.txt server.ts`, "", "sh"]]],
+      ["Dependency và task", "Dependencies and tasks",
+        "Import từ JSR hoặc npm, khai trong `deno.json`. `deno add` ghi giúp phiên bản.",
+        "Import from JSR or npm and declare them in `deno.json`. `deno add` records the version for you.",
+        [[`{
+  "tasks": { "dev": "deno run --watch --allow-net server.ts" },
+  "imports": { "@std/assert": "jsr:@std/assert@1", "zod": "npm:zod@4" }
+}`, ""]]],
+      ["Công cụ có sẵn", "Built-in tools",
+        "Format, lint, kiểm tra kiểu, test và đóng gói binary đều nằm trong một lệnh `deno`.",
+        "Formatting, linting, type checking, testing and binary compilation all live in the `deno` command.",
+        [[`deno fmt && deno lint && deno check server.ts
+deno test --allow-read
+deno compile --allow-net --output app server.ts`, "", "sh"]]]
+    ]]
+  ],
+  "bun": [
+    ["Dùng Bun", "Using Bun", [
+      ["Server và file", "Servers and files",
+        "`Bun.serve` có sẵn router, `Bun.file` đọc file theo kiểu lười. Phần lớn API của Node.js cũng dùng được.",
+        "`Bun.serve` includes routing and `Bun.file` reads files lazily. Most Node.js APIs work too.",
+        [[`Bun.serve({
+  port: 3000,
+  routes: {
+    "/": () => new Response(Bun.file("index.html")),
+    "/api/users/:id": (req) => Response.json({ id: req.params.id })
+  },
+  fetch: () => new Response("Not found", { status: 404 })
+});`, ""]]],
+      ["SQLite và shell", "SQLite and shell",
+        "Bun có sẵn SQLite và cú pháp chạy lệnh shell, giá trị chèn vào được escape tự động.",
+        "Bun includes SQLite and a shell syntax that escapes interpolated values.",
+        [[`import { Database } from "bun:sqlite";
+import { $ } from "bun";
+
+const db = new Database("app.db");
+db.run("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT)");
+db.query("INSERT INTO notes (body) VALUES (?)").run("hello");
+console.log(db.query("SELECT * FROM notes").all());
+const branch = await $\`git branch --show-current\`.text();`, ""]]],
+      ["Cài gói, test, build", "Install, test, build",
+        "Có thể chỉ dùng từng phần, ví dụ `bun install` cho dự án vẫn chạy bằng Node.js.",
+        "You can adopt parts of it, such as `bun install` in a project that still runs on Node.js.",
+        [[`bun install
+bun test --watch
+bun build ./src/index.ts --outdir dist --minify
+bun build ./cli.ts --compile --outfile mycli`, "", "sh"]]]
+    ]]
+  ],
+  "express": [
+    ["Dùng Express", "Using Express", [
+      ["Route và middleware", "Routes and middleware",
+        "Request đi qua middleware theo đúng thứ tự khai báo. Middleware hoặc trả lời, hoặc gọi `next()`. Nhóm route bằng `Router`.",
+        "Requests pass through middleware in declaration order. Each one either responds or calls `next()`. Group routes with a `Router`.",
+        [[`import express from "express";
+const app = express();
+app.use(express.json({ limit: "100kb" }));
+
+const users = express.Router();
+users.get("/:id", async (req, res) => {
+  const user = await db.findUser(req.params.id);
+  if (!user) return res.status(404).json({ error: "Not found" });
+  res.json(user);
+});
+app.use("/users", users);
+app.listen(3000);`, ""]]],
+      ["Xử lý lỗi", "Error handling",
+        "Express 5 tự chuyển lỗi của handler async vào middleware lỗi. Middleware này có đủ bốn tham số và đặt sau cùng. Không trả stack trace cho client.",
+        "Express 5 forwards errors from async handlers to the error middleware. That middleware takes four arguments and goes last. Never send stack traces to clients.",
+        [[`app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status ?? 500).json({ error: err.expose ? err.message : "Internal error" });
+});`, ""]]],
+      ["Kiểm tra dữ liệu", "Validating input",
+        "Express không kiểm tra body. Dùng Zod hoặc thư viện tương đương trước khi đụng tới database.",
+        "Express doesn't validate bodies. Use Zod or similar before touching the database.",
+        [[`const NewUser = z.object({ email: z.email(), age: z.number().int().min(13) });
+
+app.post("/users", async (req, res) => {
+  const parsed = NewUser.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ errors: parsed.error.issues });
+  res.status(201).json(await db.createUser(parsed.data));
+});`, ""]]]
+    ]]
+  ],
+  "nestjs": [
+    ["Dùng NestJS", "Using NestJS", [
+      ["Module, controller, service", "Modules, controllers, services",
+        "Controller nhận request, service chứa logic, module khai báo ai dùng được gì. Nest tự tạo và truyền service qua constructor.",
+        "Controllers take requests, services hold logic and modules declare what's available. Nest creates services and passes them through constructors.",
+        [[`@Injectable()
+export class UsersService {
+  private users = new Map<string, User>();
+  find(id: string) {
+    const user = this.users.get(id);
+    if (!user) throw new NotFoundException();
+    return user;
+  }
+}
+
+@Controller("users")
+export class UsersController {
+  constructor(private readonly users: UsersService) {}
+  @Get(":id") find(@Param("id") id: string) { return this.users.find(id); }
+}
+
+@Module({ controllers: [UsersController], providers: [UsersService] })
+export class UsersModule {}`, ""]]],
+      ["DTO và ValidationPipe", "DTOs and ValidationPipe",
+        "`ValidationPipe` kiểm tra body theo decorator trên DTO. `whitelist` bỏ các trường không khai báo.",
+        "`ValidationPipe` checks bodies against decorators on the DTO. `whitelist` strips undeclared fields.",
+        [[`export class CreateUserDto {
+  @IsEmail() email: string;
+  @IsInt() @Min(13) age: number;
+}
+// main.ts
+app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));`, ""]]],
+      ["Guard", "Guards",
+        "Guard quyết định request có được vào handler không, hợp cho đăng nhập và phân quyền.",
+        "A guard decides whether a request reaches the handler, which suits authentication and roles.",
+        [[`@Injectable()
+export class AuthGuard implements CanActivate {
+  constructor(private jwt: JwtService) {}
+  async canActivate(context: ExecutionContext) {
+    const req = context.switchToHttp().getRequest();
+    const token = req.headers.authorization?.replace("Bearer ", "");
+    try { req.user = await this.jwt.verifyAsync(token); return true; }
+    catch { throw new UnauthorizedException(); }
+  }
+}`, ""]]]
+    ]]
+  ],
+  "django": [
+    ["Dùng Django", "Using Django", [
+      ["Model và migration", "Models and migrations",
+        "Model là bảng, thuộc tính là cột. Sửa model xong thì tạo migration và commit file đó. `on_delete` bắt buộc với khóa ngoại.",
+        "A model is a table and its attributes are columns. After editing one, create a migration and commit the file. Foreign keys require `on_delete`.",
+        [[`class Post(models.Model):
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="posts")
+    title = models.CharField(max_length=200)
+    published_at = models.DateTimeField(null=True, blank=True, db_index=True)
+
+    class Meta:
+        ordering = ["-published_at"]`, ""],
+        [`python manage.py makemigrations
+python manage.py migrate`, "", "sh"]]],
+      ["Truy vấn và N+1", "Queries and N+1",
+        "QuerySet chỉ chạy khi được duyệt. Truy cập quan hệ trong vòng lặp gây N+1: dùng `select_related` cho khóa ngoại, `prefetch_related` cho quan hệ nhiều.",
+        "A QuerySet runs only when iterated. Touching relations in a loop causes N+1: use `select_related` for foreign keys and `prefetch_related` for many relations.",
+        [[`posts = (Post.objects.filter(published_at__isnull=False, title__icontains="python")
+         .select_related("author").prefetch_related("tags")[:20])
+top = User.objects.annotate(n=Count("posts")).order_by("-n")[:5]
+Post.objects.filter(pk=1).update(views=F("views") + 1)   # atomic in SQL`, ""]]],
+      ["View, form, admin", "Views, forms, admin",
+        "Form kiểm tra dữ liệu và chống CSRF qua `{% csrf_token %}`. Đăng ký model vào admin là có ngay trang quản trị.",
+        "Forms validate input, and `{% csrf_token %}` protects against CSRF. Register a model with the admin to get a management page.",
+        [[`@login_required
+def create(request):
+    form = PostForm(request.POST or None)
+    if form.is_valid():
+        post = form.save(commit=False)
+        post.author = request.user
+        post.save()
+        return redirect("post", pk=post.pk)
+    return render(request, "post_form.html", {"form": form})
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ["title", "author", "published_at"]
+    search_fields = ["title"]`, ""]]]
+    ]]
+  ],
+  "fastapi": [
+    ["Dùng FastAPI", "Using FastAPI", [
+      ["Kiểu là hợp đồng", "Types are the contract",
+        "Type hint vừa kiểm tra dữ liệu vào, vừa sinh tài liệu ở `/docs`. `response_model` lọc đầu ra nên không lộ trường nhạy cảm.",
+        "Type hints validate input and generate the docs at `/docs`. `response_model` filters output so sensitive fields don't leak.",
+        [[`from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, EmailStr, Field
+
+app = FastAPI()
+
+class UserIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=12)
+
+class UserOut(BaseModel):
+    id: int
+    email: EmailStr
+
+@app.post("/users", response_model=UserOut, status_code=201)
+async def create(user: UserIn):
+    if await repo.exists(user.email):
+        raise HTTPException(409, "Email already used")
+    return await repo.create(user)`, ""]]],
+      ["Dependency", "Dependencies",
+        "`Depends` cấp session database, người dùng hiện tại. Phần sau `yield` chạy khi request xong, và test thay được bằng `dependency_overrides`.",
+        "`Depends` supplies a database session or the current user. Code after `yield` runs when the request ends, and tests can swap it through `dependency_overrides`.",
+        [[`async def get_session():
+    async with SessionLocal() as session:
+        yield session
+
+Session = Annotated[AsyncSession, Depends(get_session)]
+
+@app.get("/users/{user_id}", response_model=UserOut)
+async def read(user_id: int, session: Session):
+    user = await session.get(User, user_id)
+    if user is None:
+        raise HTTPException(404)
+    return user`, ""]]],
+      ["async hay def", "async or def",
+        "Trong `async def` chỉ gọi thư viện async, gọi `requests` hay `time.sleep` sẽ chặn mọi request. Hàm chỉ có code đồng bộ thì khai `def`, FastAPI tự chạy trong thread pool.",
+        "Inside `async def` call only async libraries: `requests` or `time.sleep` would block every request. Declare purely synchronous handlers with `def` and FastAPI runs them in a thread pool.",
+        [[`fastapi dev main.py
+fastapi run main.py --workers 4`, "", "sh"]]]
+    ]]
+  ],
+  "flask": [
+    ["Dùng Flask", "Using Flask", [
+      ["Route và template", "Routes and templates",
+        "Jinja tự escape biến nên chống XSS mặc định. `request` là của riêng từng request dù trông như biến toàn cục.",
+        "Jinja escapes variables, which prevents XSS by default. `request` belongs to each request even though it looks global.",
+        [[`from flask import Flask, abort, redirect, render_template, request, url_for
+
+app = Flask(__name__)
+
+@app.get("/posts/<int:post_id>")
+def show(post_id):
+    post = find_post(post_id) or abort(404)
+    return render_template("post.html", post=post)
+
+@app.post("/posts")
+def create():
+    post = add_post(request.form["title"])
+    return redirect(url_for("show", post_id=post.id))`, ""]]],
+      ["create_app và blueprint", "create_app and blueprints",
+        "Hàm tạo app giúp test dùng cấu hình riêng và tránh import vòng. Blueprint chia app thành từng phần.",
+        "An app factory lets tests use their own config and avoids circular imports. Blueprints split the app into parts.",
+        [[`def create_app(config=None):
+    app = Flask(__name__)
+    app.config.from_prefixed_env()      # FLASK_SECRET_KEY, FLASK_DATABASE_URL
+    app.config.update(config or {})
+    db.init_app(app)
+    app.register_blueprint(auth_bp, url_prefix="/auth")
+    return app`, ""]]],
+      ["Test và chạy thật", "Testing and production",
+        "`flask run` chỉ để phát triển. Production chạy qua Gunicorn sau reverse proxy.",
+        "`flask run` is for development only. In production use Gunicorn behind a reverse proxy.",
+        [[`def test_home():
+    client = create_app({"TESTING": True}).test_client()
+    assert client.get("/").status_code == 200`, ""],
+        [`flask --app shop run --debug
+gunicorn "shop:create_app()" --workers 4 --bind 127.0.0.1:8000`, "", "sh"]]]
+    ]]
+  ],
+  "spring-boot": [
+    ["Dùng Spring Boot", "Using Spring Boot", [
+      ["REST và constructor injection", "REST and constructor injection",
+        "Khai dependency qua constructor để dễ test và để trường là `final`. `@Valid` kiểm tra body theo annotation.",
+        "Take dependencies through the constructor so fields can be `final` and tests are easy. `@Valid` checks the body against annotations.",
+        [[`record NewUser(@Email String email, @Min(13) int age) {}
+
+@RestController
+@RequestMapping("/users")
+class UserController {
+    private final UserService users;
+    UserController(UserService users) { this.users = users; }
+
+    @GetMapping("/{id}")
+    User find(@PathVariable long id) {
+        return users.find(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    User create(@Valid @RequestBody NewUser body) { return users.create(body); }
+}`, ""]]],
+      ["Data và transaction", "Data and transactions",
+        "Spring Data sinh truy vấn từ tên hàm. `@Transactional` hoạt động qua proxy, nên gọi hàm đó từ trong cùng class sẽ không mở transaction.",
+        "Spring Data derives queries from method names. `@Transactional` works through a proxy, so calling the method from inside the same class starts no transaction.",
+        [[`interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    @Query("select u from User u join fetch u.orders where u.id = :id")
+    Optional<User> withOrders(long id);
+}
+
+@Service
+class TransferService {
+    @Transactional
+    public void transfer(long from, long to, BigDecimal amount) { /* both or neither */ }
+}`, ""]]],
+      ["Cấu hình và Actuator", "Configuration and Actuator",
+        "Giá trị trong `application.yml` bị biến môi trường ghi đè. Actuator cho health check và metrics, chỉ mở endpoint cần thiết.",
+        "Environment variables override `application.yml`. Actuator provides health checks and metrics; expose only the endpoints you need.",
+        [[`spring:
+  datasource:
+    url: \${DATABASE_URL}
+  threads:
+    virtual:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus`, ""]]]
+    ]]
+  ],
+  "ktor": [
+    ["Dùng Ktor", "Using Ktor", [
+      ["Routing và plugin", "Routing and plugins",
+        "Server chỉ có những gì bạn `install`. Handler là coroutine nên gọi hàm `suspend` trực tiếp.",
+        "A server has only what you `install`. Handlers are coroutines, so they call `suspend` functions directly.",
+        [[`@Serializable data class User(val id: Int, val name: String)
+
+fun main() {
+    embeddedServer(Netty, port = 8080, module = Application::module).start(wait = true)
+}
+
+fun Application.module() {
+    install(ContentNegotiation) { json() }
+    routing {
+        get("/users/{id}") {
+            val id = call.parameters["id"]?.toIntOrNull()
+                ?: return@get call.respond(HttpStatusCode.BadRequest)
+            call.respond(repo.find(id) ?: return@get call.respond(HttpStatusCode.NotFound))
+        }
+    }
+}`, ""]]],
+      ["Xử lý lỗi", "Error handling",
+        "`StatusPages` đổi exception thành phản hồi ở một chỗ. Code chặn thread như JDBC phải bọc trong `Dispatchers.IO`.",
+        "`StatusPages` maps exceptions to responses in one place. Wrap thread-blocking code such as JDBC in `Dispatchers.IO`.",
+        [[`install(StatusPages) {
+    exception<IllegalArgumentException> { call, e ->
+        call.respond(HttpStatusCode.BadRequest, mapOf("error" to e.message))
+    }
+}
+suspend fun find(id: Int): User? = withContext(Dispatchers.IO) { jdbcFind(id) }`, ""]]],
+      ["Test và client", "Tests and the client",
+        "`testApplication` chạy app trong bộ nhớ, không mở cổng. HTTP client của Ktor dùng chung được với Android và iOS.",
+        "`testApplication` runs the app in memory with no open port. Ktor's HTTP client can be shared with Android and iOS.",
+        [[`@Test
+fun missingUser() = testApplication {
+    application { module() }
+    assertEquals(HttpStatusCode.NotFound, client.get("/users/999").status)
+}`, ""]]]
+    ]]
+  ],
+  "aspnet": [
+    ["Dùng ASP.NET Core", "Using ASP.NET Core", [
+      ["Minimal API", "Minimal APIs",
+        "Mỗi endpoint là một hàm, tham số tự lấy từ route, query, body hoặc dependency injection. `TypedResults` giữ kiểu trả về cho OpenAPI.",
+        "Each endpoint is a function whose parameters bind from the route, query, body or dependency injection. `TypedResults` keeps return types for OpenAPI.",
+        [[`var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDb>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Db")));
+var app = builder.Build();
+
+app.MapGet("/users/{id:int}", async Task<Results<Ok<User>, NotFound>> (int id, AppDb db) =>
+    await db.Users.FindAsync(id) is { } user ? TypedResults.Ok(user) : TypedResults.NotFound());
+
+app.Run();`, ""]]],
+      ["Vòng đời service", "Service lifetimes",
+        "Singleton sống suốt app, Scoped theo request, Transient mỗi lần lấy. Không đưa service Scoped như `DbContext` vào Singleton.",
+        "Singletons live for the app, scoped services per request and transient ones per resolve. Never inject a scoped service such as `DbContext` into a singleton.",
+        [[`builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddHttpClient<GitHubClient>(c => c.BaseAddress = new("https://api.github.com"));`, ""]]],
+      ["EF Core", "EF Core",
+        "Thêm `AsNoTracking` khi chỉ đọc. Chọn đúng cột bằng `Select` thay vì kéo cả entity.",
+        "Add `AsNoTracking` for read-only queries. Pick columns with `Select` instead of loading whole entities.",
+        [[`var recent = await db.Orders.AsNoTracking()
+    .Where(o => o.CreatedAt > since)
+    .OrderByDescending(o => o.CreatedAt)
+    .Select(o => new { o.Id, Customer = o.Customer.Name, o.Total })
+    .Take(20).ToListAsync();`, ""],
+        [`dotnet ef migrations add AddOrders
+dotnet ef database update`, "", "sh"]]]
+    ]]
+  ],
+  "laravel": [
+    ["Dùng Laravel", "Using Laravel", [
+      ["Route, validate, Eloquent", "Routes, validation, Eloquent",
+        "Khai kiểu model ở tham số thì Laravel tự tìm theo id và trả 404 nếu không có. `validate` lỗi thì tự quay lại form.",
+        "Type-hint a model and Laravel finds it by id or returns 404. If `validate` fails, it redirects back to the form.",
+        [[`Route::get('/posts/{post}', fn (Post $post) => view('posts.show', compact('post')));
+
+Route::post('/posts', function (Request $request) {
+    $data = $request->validate(['title' => 'required|max:200', 'body' => 'required']);
+    $post = $request->user()->posts()->create($data);
+    return redirect("/posts/{$post->id}");
+})->middleware('auth');`, ""]]],
+      ["Quan hệ và N+1", "Relationships and N+1",
+        "Dùng `with` để nạp trước quan hệ. Bật `preventLazyLoading` ở môi trường dev để N+1 báo lỗi ngay.",
+        "Eager load relations with `with`. Turn on `preventLazyLoading` in development so N+1 fails loudly.",
+        [[`class Post extends Model
+{
+    protected $fillable = ['title', 'body'];
+    public function author() { return $this->belongsTo(User::class, 'user_id'); }
+}
+$posts = Post::with('author')->latest()->paginate(20);
+
+Model::preventLazyLoading(! app()->isProduction());   // AppServiceProvider::boot`, ""]]],
+      ["Queue và lịch chạy", "Queues and scheduling",
+        "Việc chậm như gửi mail đưa vào queue. Production cần một process chạy `queue:work` và khởi động lại nó sau mỗi lần deploy.",
+        "Push slow work such as email to a queue. Production needs a running `queue:work` process, restarted after each deploy.",
+        [[`class SendInvoice implements ShouldQueue
+{
+    use Queueable;
+    public int $tries = 3;
+    public function __construct(public Order $order) {}
+    public function handle(): void { Mail::to($this->order->email)->send(new InvoiceMail($this->order)); }
+}
+SendInvoice::dispatch($order);
+Schedule::command('reports:daily')->dailyAt('07:00');`, ""]]]
+    ]]
+  ],
+  "symfony": [
+    ["Dùng Symfony", "Using Symfony", [
+      ["Controller và autowiring", "Controllers and autowiring",
+        "Route khai bằng attribute. Container nhìn kiểu tham số để truyền service vào, hầu như không cần cấu hình.",
+        "Routes are declared with attributes. The container passes services by parameter type with almost no configuration.",
+        [[`final class PostController extends AbstractController
+{
+    #[Route('/posts/{id}', methods: ['GET'])]
+    public function show(Post $post): Response
+    {
+        return $this->render('post/show.html.twig', ['post' => $post]);
+    }
+
+    #[Route('/api/posts', methods: ['POST'])]
+    public function create(#[MapRequestPayload] NewPost $input, PostService $posts): JsonResponse
+    {
+        return $this->json($posts->create($input), 201);
+    }
+}`, ""]]],
+      ["Doctrine", "Doctrine",
+        "Entity là class PHP thường. `persist` đánh dấu, `flush` mới ghi xuống database trong một transaction.",
+        "Entities are plain PHP classes. `persist` marks them and `flush` writes everything in one transaction.",
+        [[`#[ORM\\Entity(repositoryClass: PostRepository::class)]
+class Post
+{
+    #[ORM\\Id, ORM\\GeneratedValue, ORM\\Column] private ?int $id = null;
+    public function __construct(#[ORM\\Column(length: 200)] private string $title) {}
+}
+$em->persist(new Post('Hello'));
+$em->flush();`, ""]]],
+      ["Messenger và lệnh console", "Messenger and the console",
+        "Messenger gửi message sang worker chạy nền. Lệnh `make` sinh khung code, `debug` cho xem route và service.",
+        "Messenger hands messages to background workers. `make` commands scaffold code and `debug` lists routes and services.",
+        [[`php bin/console make:entity Post
+php bin/console make:migration && php bin/console doctrine:migrations:migrate
+php bin/console debug:router
+php bin/console messenger:consume async --time-limit=3600`, "", "sh"]]]
+    ]]
+  ],
+  "rails": [
+    ["Dùng Rails", "Using Rails", [
+      ["Scaffold và route", "Scaffolds and routes",
+        "`resources` sinh đủ bảy route chuẩn REST. Generator tạo model, migration, controller và test.",
+        "`resources` creates the seven standard REST routes. Generators make the model, migration, controller and tests.",
+        [[`rails new blog && cd blog
+bin/rails generate scaffold Post title:string body:text
+bin/rails db:migrate
+bin/dev`, "", "sh"],
+        [`Rails.application.routes.draw do
+  resources :posts do
+    resources :comments, only: %i[create destroy]
+  end
+  root "posts#index"
+end`, ""]]],
+      ["Active Record", "Active Record",
+        "Quan hệ và ràng buộc khai trong model. `includes` tránh N+1. Đặt thêm index unique ở database vì `validates` không chặn được hai request cùng lúc.",
+        "Declare associations and validations in the model. `includes` avoids N+1. Add a unique index in the database too, since `validates` can't stop two simultaneous requests.",
+        [[`class Post < ApplicationRecord
+  belongs_to :author, class_name: "User"
+  has_many :comments, dependent: :destroy
+  validates :title, presence: true, length: { maximum: 200 }
+  scope :published, -> { where.not(published_at: nil) }
+end
+
+Post.published.includes(:author).order(published_at: :desc).limit(20)`, ""]]],
+      ["Hotwire", "Hotwire",
+        "Turbo Frame chỉ thay phần trang nằm trong frame. Server vẫn trả HTML nên hiếm khi cần viết JavaScript.",
+        "A Turbo Frame replaces only the part of the page inside it. The server still returns HTML, so JavaScript is rarely needed.",
+        [[`<%= turbo_frame_tag post do %>
+  <h2><%= post.title %></h2>
+  <%= link_to "Edit", edit_post_path(post) %>
+<% end %>`, ""],
+        [`def update
+  if @post.update(params.expect(post: %i[title body]))
+    redirect_to @post
+  else
+    render :edit, status: :unprocessable_content
+  end
+end`, ""]]]
+    ]]
+  ],
+  "gin": [
+    ["Dùng Gin", "Using Gin", [
+      ["Route và binding", "Routes and binding",
+        "`ShouldBindJSON` đọc body và kiểm tra theo tag `binding`. Trả lời xong phải `return`, Gin không tự dừng handler.",
+        "`ShouldBindJSON` reads the body and checks the `binding` tags. `return` after responding: Gin doesn't stop the handler for you.",
+        [[`type NewUser struct {
+	Email string \`json:"email" binding:"required,email"\`
+	Age   int    \`json:"age" binding:"gte=13"\`
+}
+
+func main() {
+	r := gin.Default()
+	r.POST("/users", func(c *gin.Context) {
+		var in NewUser
+		if err := c.ShouldBindJSON(&in); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+		c.JSON(http.StatusCreated, in)
+	})
+	r.Run(":8080")
+}`, ""]]],
+      ["Middleware và nhóm route", "Middleware and route groups",
+        "Middleware gọi `c.Next()` để đi tiếp, `c.Abort...` để dừng chuỗi.",
+        "Middleware calls `c.Next()` to continue or `c.Abort...` to stop the chain.",
+        [[`func Auth(verify func(string) (string, error)) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		user, err := verify(strings.TrimPrefix(c.GetHeader("Authorization"), "Bearer "))
+		if err != nil {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
+			return
+		}
+		c.Set("user", user)
+		c.Next()
+	}
+}
+api := r.Group("/api", Auth(verify))`, ""]]],
+      ["Context và goroutine", "Context and goroutines",
+        "Truyền `c.Request.Context()` xuống database để hủy truy vấn khi client ngắt. Dùng `c.Copy()` nếu đưa context vào goroutine, vì Gin tái sử dụng nó.",
+        "Pass `c.Request.Context()` to the database so queries cancel when the client leaves. Use `c.Copy()` before handing the context to a goroutine, since Gin reuses it.",
+        [[`r.GET("/report", func(c *gin.Context) {
+	rows, err := db.QueryContext(c.Request.Context(), "SELECT id, total FROM orders")
+	if err != nil {
+		c.Status(http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+	cp := c.Copy()
+	go audit(cp.FullPath(), cp.ClientIP())
+})`, ""]]]
+    ]]
+  ],
+  "actix": [
+    ["Dùng Actix Web", "Using Actix Web", [
+      ["Handler và extractor", "Handlers and extractors",
+        "Tham số của handler tự trích từ request theo kiểu: `Path`, `Query`, `Json`, `Data`. Sai kiểu thì trả 400 trước khi vào handler.",
+        "Handler parameters are extracted by type: `Path`, `Query`, `Json`, `Data`. A mismatch returns 400 before the handler runs.",
+        [[`use actix_web::{get, web, App, HttpResponse, HttpServer, Responder};
+
+#[get("/users/{id}")]
+async fn find(id: web::Path<i64>, db: web::Data<sqlx::PgPool>) -> impl Responder {
+    match find_user(&db, *id).await {
+        Ok(Some(user)) => HttpResponse::Ok().json(user),
+        Ok(None) => HttpResponse::NotFound().finish(),
+        Err(_) => HttpResponse::InternalServerError().finish(),
+    }
+}
+
+#[actix_web::main]
+async fn main() -> std::io::Result<()> {
+    let pool = web::Data::new(connect().await);
+    HttpServer::new(move || App::new().app_data(pool.clone()).service(find))
+        .bind(("127.0.0.1", 8080))?.run().await
+}`, ""]]],
+      ["Lỗi", "Errors",
+        "Cài `ResponseError` cho kiểu lỗi của mình rồi dùng `?` trong handler. Mỗi lỗi ứng với một mã HTTP.",
+        "Implement `ResponseError` for your error type and use `?` in handlers. Each error maps to one HTTP status.",
+        [[`#[derive(Debug, thiserror::Error)]
+enum ApiError {
+    #[error("not found")] NotFound,
+    #[error("database error")] Db(#[from] sqlx::Error),
+}
+
+impl actix_web::ResponseError for ApiError {
+    fn status_code(&self) -> StatusCode {
+        match self {
+            ApiError::NotFound => StatusCode::NOT_FOUND,
+            ApiError::Db(_) => StatusCode::INTERNAL_SERVER_ERROR,
+        }
+    }
+}`, ""]]],
+      ["State dùng chung", "Shared state",
+        "Tạo `web::Data` bên ngoài closure, vì closure chạy một lần cho mỗi worker. Tạo bên trong thì mỗi worker có một bản riêng. Việc chặn thread đưa vào `web::block`.",
+        "Create `web::Data` outside the closure, because the closure runs once per worker. Inside it, each worker gets its own copy. Put blocking work in `web::block`.",
+        [[`let hits = web::Data::new(AtomicU64::new(0));
+HttpServer::new(move || App::new().app_data(hits.clone()));
+
+let hash = web::block(move || hash_password(&password)).await??;`, ""]]]
+    ]]
+  ],
+  "graphql": [
+    ["Dùng GraphQL", "Using GraphQL", [
+      ["Schema và truy vấn", "Schemas and queries",
+        "Schema khai báo kiểu, dấu `!` là không null. Client chọn đúng trường cần và truyền giá trị qua biến.",
+        "The schema declares types, and `!` means non-null. Clients choose exactly the fields they need and pass values as variables.",
+        [[`type User { id: ID!  name: String!  posts(first: Int = 10): [Post!]! }
+type Post { id: ID!  title: String!  author: User! }
+type Query { user(id: ID!): User }
+type Mutation { addPost(title: String!): Post! }`, ""],
+        [`query UserPage($id: ID!) {
+  user(id: $id) { name posts(first: 5) { title } }
+}`, ""]]],
+      ["Resolver và DataLoader", "Resolvers and DataLoader",
+        "Mỗi trường có một resolver. Lấy tác giả cho 20 bài sẽ thành 20 truy vấn, DataLoader gom lại thành một. Tạo loader mới cho mỗi request.",
+        "Each field has a resolver. Fetching authors for 20 posts becomes 20 queries; DataLoader batches them into one. Create loaders per request.",
+        [[`const context = () => ({
+  users: new DataLoader(async (ids) => {
+    const rows = await db.users.findMany({ where: { id: { in: ids } } });
+    return ids.map((id) => rows.find((r) => r.id === id));
+  })
+});
+const resolvers = {
+  Query: { user: (_, { id }, ctx) => ctx.users.load(id) },
+  Post: { author: (post, _, ctx) => ctx.users.load(post.authorId) }
+};`, ""]]],
+      ["Bảo vệ API", "Protecting the API",
+        "Một truy vấn lồng sâu có thể làm sập server. Giới hạn độ sâu và độ phức tạp, dùng danh sách truy vấn được duyệt nếu chỉ có client của mình. Lỗi trả về trong mảng `errors`, thường vẫn kèm HTTP 200.",
+        "A deeply nested query can take a server down. Limit depth and complexity, and use an allow-list if only your own clients connect. Errors arrive in an `errors` array, often with HTTP 200.",
+        []]
+    ]]
+  ],
+  "prisma": [
+    ["Dùng Prisma", "Using Prisma", [
+      ["Schema và migration", "Schema and migrations",
+        "Model khai trong `schema.prisma`. `migrate dev` sinh file SQL để xem lại, `migrate deploy` chạy trên production.",
+        "Models live in `schema.prisma`. `migrate dev` generates SQL you can review, and `migrate deploy` runs in production.",
+        [[`model User {
+  id    Int    @id @default(autoincrement())
+  email String @unique
+  posts Post[]
+}
+
+model Post {
+  id       Int    @id @default(autoincrement())
+  title    String
+  author   User   @relation(fields: [authorId], references: [id])
+  authorId Int
+  @@index([authorId])
+}`, ""],
+        [`npx prisma migrate dev --name init
+npx prisma migrate deploy
+npx prisma studio`, "", "sh"]]],
+      ["Truy vấn có kiểu", "Typed queries",
+        "Kiểu trả về thay đổi theo `select` và `include`. Chỉ chọn cột cần để giảm dữ liệu.",
+        "The return type follows `select` and `include`. Pick only the columns you need.",
+        [[`const user = await prisma.user.findUnique({
+  where: { email },
+  select: { id: true, posts: { where: { title: { contains: "sql" } }, take: 5 } }
+});`, ""]]],
+      ["Transaction và SQL thuần", "Transactions and raw SQL",
+        "`$transaction` với một hàm sẽ rollback khi có lỗi. `$queryRaw` dạng template tự tham số hóa, còn `$queryRawUnsafe` thì không.",
+        "`$transaction` with a function rolls back on error. The `$queryRaw` template parameterises values; `$queryRawUnsafe` doesn't.",
+        [[`await prisma.$transaction(async (tx) => {
+  const from = await tx.account.update({ where: { id: a }, data: { balance: { decrement: 100 } } });
+  if (from.balance < 0) throw new Error("Insufficient funds");
+  await tx.account.update({ where: { id: b }, data: { balance: { increment: 100 } } });
+});
+const rows = await prisma.$queryRaw\`SELECT date_trunc('day', "createdAt") d, count(*) FROM "Post" GROUP BY 1\`;`, ""]]]
+    ]]
+  ],
+  "hibernate": [
+    ["Dùng Hibernate", "Using Hibernate", [
+      ["Entity và dirty checking", "Entities and dirty checking",
+        "Entity lấy trong transaction thì được theo dõi: sửa thuộc tính là Hibernate tự sinh `UPDATE` khi commit, không cần gọi lưu.",
+        "Entities loaded in a transaction are tracked: change a property and Hibernate issues the `UPDATE` at commit without a save call.",
+        [[`@Entity
+class Book {
+    @Id @GeneratedValue(strategy = GenerationType.SEQUENCE) Long id;
+    String title;
+    @ManyToOne(fetch = FetchType.LAZY) Author author;
+    @Version int version;          // optimistic locking
+}
+
+sessionFactory.inTransaction(session -> {
+    Book book = session.find(Book.class, 1L);
+    book.title = "New title";      // UPDATE on commit
+});`, ""]]],
+      ["N+1 và LazyInitializationException", "N+1 and LazyInitializationException",
+        "`@ManyToOne` mặc định là EAGER, nên đổi sang LAZY. Lấy quan hệ cần dùng bằng `join fetch` ngay trong truy vấn, thay vì để session mở tới tận view.",
+        "`@ManyToOne` is EAGER by default, so switch it to LAZY. Load the relations you need with `join fetch` instead of keeping the session open until the view.",
+        [[`List<Book> books = session.createSelectionQuery(
+        "from Book b join fetch b.author where b.title like :q", Book.class)
+    .setParameter("q", "%java%")
+    .setMaxResults(20)
+    .getResultList();`, ""]]],
+      ["Ghi hàng loạt", "Bulk writes",
+        "Bật batch và xả session theo từng đợt để không giữ hàng nghìn entity trong bộ nhớ. ID kiểu `IDENTITY` làm mất batch insert.",
+        "Enable batching and clear the session periodically so it doesn't hold thousands of entities. `IDENTITY` ids disable batched inserts.",
+        [[`// hibernate.jdbc.batch_size=50, hibernate.order_inserts=true
+for (int i = 0; i < rows.size(); i++) {
+    session.persist(rows.get(i));
+    if (i % 50 == 49) { session.flush(); session.clear(); }
+}`, ""]]]
+    ]]
+  ],
+  "kafka": [
+    ["Dùng Kafka", "Using Kafka", [
+      ["Topic, partition, consumer group", "Topics, partitions, consumer groups",
+        "Thứ tự chỉ đảm bảo trong một partition. Cùng key vào cùng partition. Mỗi partition chỉ do một consumer trong group đọc, nên số partition là giới hạn song song.",
+        "Order holds only within a partition, and equal keys go to the same one. Each partition is read by one consumer per group, so partitions cap parallelism.",
+        [[`kafka-topics.sh --bootstrap-server localhost:9092 --create --topic orders --partitions 6 --replication-factor 3
+kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders --from-beginning
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group billing`, "", "sh"]]],
+      ["Producer", "Producers",
+        "`acks=all` cùng producer idempotent tránh mất và tránh trùng do gửi lại. `send` là bất đồng bộ, phải xem kết quả trong callback.",
+        "`acks=all` with an idempotent producer avoids loss and duplicates from retries. `send` is asynchronous, so check the callback.",
+        [[`props.put("acks", "all");
+props.put("enable.idempotence", "true");
+try (var producer = new KafkaProducer<String, String>(props)) {
+    producer.send(new ProducerRecord<>("orders", order.customerId(), json), (meta, error) -> {
+        if (error != null) log.error("send failed", error);
+    });
+}`, ""]]],
+      ["Consumer", "Consumers",
+        "Commit offset sau khi xử lý xong thì được at-least-once, nghĩa là có thể nhận trùng. Xử lý phải idempotent, ví dụ upsert theo id của event.",
+        "Committing offsets after processing gives at-least-once delivery, so duplicates can happen. Make processing idempotent, for example by upserting on the event id.",
+        [[`props.put("enable.auto.commit", "false");
+consumer.subscribe(List.of("orders"));
+while (running) {
+    for (var record : consumer.poll(Duration.ofMillis(500))) {
+        repository.upsert(record.key(), record.value());
+    }
+    consumer.commitSync();
+}`, ""]]]
+    ]]
+  ],
+  "rabbitmq": [
+    ["Dùng RabbitMQ", "Using RabbitMQ", [
+      ["Exchange và queue", "Exchanges and queues",
+        "Producer gửi vào exchange, exchange chuyển tới queue theo binding. `direct` khớp chính xác, `topic` khớp theo mẫu, `fanout` gửi tất cả.",
+        "Producers publish to an exchange, which routes to queues by bindings. `direct` matches exactly, `topic` by pattern and `fanout` sends everywhere.",
+        [[`import pika
+
+channel = pika.BlockingConnection(pika.ConnectionParameters("localhost")).channel()
+channel.exchange_declare("events", exchange_type="topic", durable=True)
+channel.queue_declare("emails", durable=True, arguments={"x-queue-type": "quorum"})
+channel.queue_bind("emails", "events", routing_key="order.*")
+channel.basic_publish("events", "order.created", b'{"id": 1}',
+                      pika.BasicProperties(delivery_mode=2))`, ""]]],
+      ["Ack và prefetch", "Acks and prefetch",
+        "Chỉ ack sau khi làm xong. Worker chết trước khi ack thì message được giao lại. `prefetch` giới hạn số message mỗi worker giữ, nhờ đó chia việc đều.",
+        "Ack only when the work is done. If a worker dies first, the message is redelivered. `prefetch` caps how many each worker holds, which spreads work evenly.",
+        [[`def handle(ch, method, properties, body):
+    try:
+        send_email(body)
+        ch.basic_ack(method.delivery_tag)
+    except Exception:
+        ch.basic_nack(method.delivery_tag, requeue=False)   # to the dead letter exchange
+
+channel.basic_qos(prefetch_count=10)
+channel.basic_consume("emails", handle)
+channel.start_consuming()`, ""]]],
+      ["Dead letter", "Dead letters",
+        "Message bị từ chối hoặc quá hạn được chuyển sang exchange dự phòng để xem lại, thay vì lặp vô hạn. Theo dõi độ dài queue vì hàng đợi dài lên là dấu hiệu worker không kịp.",
+        "Rejected or expired messages move to a fallback exchange for inspection instead of looping forever. Watch queue length: growth means workers can't keep up.",
+        [[`rabbitmqctl set_policy dlx "^emails$" '{"dead-letter-exchange":"failed"}' --apply-to queues
+rabbitmqctl list_queues name messages consumers`, "", "sh"]]]
+    ]]
+  ],
+  "postgresql": [
+    ["Dùng PostgreSQL", "Using PostgreSQL", [
+      ["Bảng và ràng buộc", "Tables and constraints",
+        "Để database giữ dữ liệu đúng bằng `NOT NULL`, `UNIQUE`, `CHECK` và khóa ngoại. Dùng `timestamptz` cho thời gian, `numeric` cho tiền, `text` cho chữ.",
+        "Let the database keep data valid with `NOT NULL`, `UNIQUE`, `CHECK` and foreign keys. Use `timestamptz` for time, `numeric` for money and `text` for strings.",
+        [[`CREATE TABLE users (
+  id    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email text NOT NULL UNIQUE
+);
+CREATE TABLE orders (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id    bigint NOT NULL REFERENCES users(id),
+  total      numeric(12, 2) NOT NULL CHECK (total >= 0),
+  created_at timestamptz NOT NULL DEFAULT now()
+);`, ""]]],
+      ["Upsert và RETURNING", "Upserts and RETURNING",
+        "`ON CONFLICT` cập nhật nếu dòng đã có, không bị lỗi khi hai request tới cùng lúc. `RETURNING` trả lại dòng vừa ghi, khỏi truy vấn thêm.",
+        "`ON CONFLICT` updates an existing row and stays safe when two requests race. `RETURNING` gives back the written row without another query.",
+        [[`INSERT INTO users (email) VALUES ('an@example.com')
+ON CONFLICT (email) DO UPDATE SET email = excluded.email
+RETURNING id;`, ""]]],
+      ["JSONB", "JSONB",
+        "`jsonb` hợp cho phần dữ liệu có cấu trúc thay đổi. Trường hay lọc và nối bảng thì nên là cột thật.",
+        "`jsonb` suits data whose shape varies. Fields you often filter or join on should be real columns.",
+        [[`CREATE TABLE events (id bigserial PRIMARY KEY, data jsonb NOT NULL);
+CREATE INDEX ON events USING gin (data jsonb_path_ops);
+
+SELECT data->>'page' AS page, count(*)
+FROM events
+WHERE data @> '{"type": "view"}'
+GROUP BY 1 ORDER BY 2 DESC;`, ""]]]
+    ]],
+    ["Hiệu năng và vận hành", "Performance and operations", [
+      ["Index và EXPLAIN", "Indexes and EXPLAIN",
+        "`EXPLAIN (ANALYZE, BUFFERS)` chạy thật truy vấn rồi cho biết từng bước tốn bao lâu. Index nhiều cột hiệu quả nhất khi điều kiện dùng cột đứng đầu. PostgreSQL không tự tạo index cho khóa ngoại.",
+        "`EXPLAIN (ANALYZE, BUFFERS)` runs the query and reports the cost of each step. Multi-column indexes work best when the condition uses the leading column. PostgreSQL doesn't index foreign keys automatically.",
+        [[`EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20;
+
+CREATE INDEX CONCURRENTLY orders_user_created ON orders (user_id, created_at DESC);`, ""]]],
+      ["Transaction và khóa", "Transactions and locks",
+        "`FOR UPDATE` khóa dòng cho tới khi commit. `SKIP LOCKED` cho nhiều worker lấy việc từ cùng một bảng mà không chờ nhau. Transaction để mở lâu cản vacuum dọn dòng cũ.",
+        "`FOR UPDATE` locks rows until commit. `SKIP LOCKED` lets several workers take jobs from one table without waiting. Long-open transactions stop vacuum from cleaning up old rows.",
+        [[`BEGIN;
+SELECT id, payload FROM jobs
+WHERE done_at IS NULL
+ORDER BY id LIMIT 1
+FOR UPDATE SKIP LOCKED;
+-- do the work, then
+UPDATE jobs SET done_at = now() WHERE id = 7;
+COMMIT;`, ""]]],
+      ["Sao lưu và kết nối", "Backups and connections",
+        "`pg_dump` tạo bản sao lưu nhất quán khi database vẫn chạy. Mỗi kết nối là một process, nên app nhiều instance cần pooler như PgBouncer. Bản sao lưu chưa từng khôi phục thử thì chưa đáng tin.",
+        "`pg_dump` takes a consistent backup while the database runs. Each connection is a process, so apps with many instances need a pooler such as PgBouncer. A backup you've never restored can't be trusted.",
+        [[`pg_dump --format=custom --file=shop.dump shop
+createdb shop_test
+pg_restore --dbname=shop_test shop.dump
+psql shop -c "SELECT pid, state, query FROM pg_stat_activity WHERE state <> 'idle'"`, "", "sh"]]]
+    ]]
+  ],
+  "mysql": [
+    ["Dùng MySQL", "Using MySQL", [
+      ["Bảng và charset", "Tables and charset",
+        "Dùng `utf8mb4`, bảng mã `utf8` cũ của MySQL chỉ chứa ba byte nên không lưu được emoji. InnoDB xếp dữ liệu theo khóa chính, vì vậy khóa ngắn và tăng dần ghi nhanh hơn.",
+        "Use `utf8mb4`: MySQL's old `utf8` holds only three bytes and can't store emoji. InnoDB orders rows by primary key, so short, increasing keys write faster.",
+        [[`CREATE TABLE products (
+  id    BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sku   VARCHAR(32) NOT NULL UNIQUE,
+  name  VARCHAR(200) NOT NULL,
+  price DECIMAL(12, 2) NOT NULL,
+  INDEX (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO products (sku, name, price) VALUES ('A1', 'Desk', 120) AS new
+ON DUPLICATE KEY UPDATE price = new.price;`, ""]]],
+      ["EXPLAIN và truy vấn chậm", "EXPLAIN and slow queries",
+        "Cột `type` bằng `ALL` nghĩa là đọc cả bảng. Bọc cột trong hàm khiến index không dùng được, nên viết điều kiện theo khoảng.",
+        "A `type` of `ALL` means a full table scan. Wrapping a column in a function defeats the index, so write range conditions.",
+        [[`EXPLAIN ANALYZE SELECT * FROM orders WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01';
+-- instead of WHERE YEAR(created_at) = 2026
+
+SET GLOBAL slow_query_log = ON;
+SET GLOBAL long_query_time = 0.5;`, ""]]],
+      ["Quyền và sao lưu", "Users and backups",
+        "App dùng tài khoản riêng, chỉ có quyền trên database của nó. `--single-transaction` sao lưu InnoDB mà không khóa bảng.",
+        "Give the app its own account limited to its database. `--single-transaction` backs up InnoDB without locking tables.",
+        [[`CREATE USER 'shop'@'10.0.0.%' IDENTIFIED BY 'change-me';
+GRANT SELECT, INSERT, UPDATE, DELETE ON shop.* TO 'shop'@'10.0.0.%';`, ""],
+        [`mysqldump --single-transaction --routines shop > shop.sql
+mysql shop_test < shop.sql`, "", "sh"]]]
+    ]]
+  ],
+  "sql-server": [
+    ["Dùng SQL Server", "Using SQL Server", [
+      ["T-SQL cơ bản", "T-SQL basics",
+        "Dùng `NVARCHAR` và tiền tố `N` cho chữ Unicode. `OUTPUT` trả về dòng vừa ghi. Phân trang bằng `OFFSET ... FETCH`.",
+        "Use `NVARCHAR` and the `N` prefix for Unicode text. `OUTPUT` returns written rows. Page with `OFFSET ... FETCH`.",
+        [[`CREATE TABLE dbo.Products (
+  Id    INT IDENTITY PRIMARY KEY,
+  Name  NVARCHAR(200) NOT NULL,
+  Price DECIMAL(12, 2) NOT NULL
+);
+INSERT dbo.Products (Name, Price) OUTPUT inserted.Id VALUES (N'Café table', 120);
+
+SELECT Id, Name FROM dbo.Products ORDER BY Id OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;`, ""]]],
+      ["Procedure và lỗi", "Procedures and errors",
+        "`SET XACT_ABORT ON` tự rollback khi có lỗi. `THROW` ném lại lỗi gốc cho app.",
+        "`SET XACT_ABORT ON` rolls back on errors. `THROW` re-raises the original error to the app.",
+        [[`CREATE OR ALTER PROCEDURE dbo.Transfer @From INT, @To INT, @Amount DECIMAL(12, 2) AS
+BEGIN
+  SET NOCOUNT, XACT_ABORT ON;
+  BEGIN TRY
+    BEGIN TRAN;
+    UPDATE dbo.Accounts SET Balance -= @Amount WHERE Id = @From AND Balance >= @Amount;
+    IF @@ROWCOUNT = 0 THROW 50001, 'Insufficient funds', 1;
+    UPDATE dbo.Accounts SET Balance += @Amount WHERE Id = @To;
+    COMMIT;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    THROW;
+  END CATCH
+END`, ""]]],
+      ["Index và execution plan", "Indexes and execution plans",
+        "Cột trong `INCLUDE` giúp truy vấn đọc xong ngay trên index. Query Store giữ lịch sử plan để so khi truy vấn bỗng chậm đi.",
+        "`INCLUDE` columns let a query finish on the index alone. Query Store keeps plan history to compare when a query suddenly slows down.",
+        [[`CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId, CreatedAt DESC) INCLUDE (Total);
+SET STATISTICS IO, TIME ON;
+ALTER DATABASE Shop SET QUERY_STORE = ON;`, ""]]]
+    ]]
+  ],
+  "sqlite": [
+    ["Dùng SQLite", "Using SQLite", [
+      ["Mở file và thiết lập", "Opening and settings",
+        "Cả database là một file, thư viện chạy ngay trong app. WAL cho phép đọc trong lúc ghi, nhưng mỗi lúc vẫn chỉ có một nơi ghi. Khóa ngoại mặc định tắt và phải bật ở mỗi kết nối.",
+        "The database is one file and the library runs inside your app. WAL allows reads during a write, but there's still one writer at a time. Foreign keys are off by default and must be enabled per connection.",
+        [[`PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;
+
+CREATE TABLE notes (
+  id   INTEGER PRIMARY KEY,
+  body TEXT NOT NULL,
+  at   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+) STRICT;`, ""]]],
+      ["Dùng trong code", "From code",
+        "Gom nhiều lệnh ghi vào một transaction, nhanh hơn rất nhiều vì chỉ đồng bộ đĩa một lần. Truyền giá trị bằng `?`.",
+        "Group writes into one transaction: it's far faster because the disk syncs once. Pass values with `?`.",
+        [[`import sqlite3
+
+db = sqlite3.connect("notes.db")
+with db:                                  # commit, or roll back on error
+    db.executemany("INSERT INTO notes (body) VALUES (?)", [("a",), ("b",)])
+for row in db.execute("SELECT id, body FROM notes WHERE body = ?", ("a",)):
+    print(row)`, ""]]],
+      ["Dòng lệnh và sao lưu", "The shell and backups",
+        "Không copy file khi app đang ghi, dùng `.backup` hoặc `VACUUM INTO`. Tìm toàn văn có sẵn qua FTS5.",
+        "Don't copy the file while the app is writing: use `.backup` or `VACUUM INTO`. Full-text search is built in as FTS5.",
+        [[`sqlite3 notes.db ".schema"
+sqlite3 -box notes.db "SELECT * FROM notes LIMIT 5"
+sqlite3 notes.db ".backup notes-backup.db"`, "", "sh"],
+        [`CREATE VIRTUAL TABLE docs USING fts5(title, body);
+SELECT title FROM docs WHERE docs MATCH 'sqlite AND wal' ORDER BY rank;`, ""]]]
+    ]]
+  ],
+  "mongodb": [
+    ["Dùng MongoDB", "Using MongoDB", [
+      ["Đọc và ghi document", "Reading and writing documents",
+        "Document là object kiểu JSON. Toán tử như `$set`, `$inc`, `$push` sửa đúng một phần và là atomic trên một document.",
+        "A document is a JSON-like object. Operators such as `$set`, `$inc` and `$push` change one part and are atomic per document.",
+        [[`db.posts.insertOne({ title: "Hello", tags: ["js"], views: 0, comments: [] });
+db.posts.find({ tags: "js", views: { $gte: 10 } }, { title: 1 }).sort({ views: -1 }).limit(10);
+db.posts.updateOne({ _id: id }, { $inc: { views: 1 }, $push: { comments: { by: "an", text: "Nice" } } });`, ""]]],
+      ["Nhúng hay tham chiếu", "Embed or reference",
+        "Dữ liệu luôn đọc cùng nhau thì nhúng. Danh sách tăng không giới hạn thì tách collection, vì một document tối đa 16 MB. Thêm schema validation để dữ liệu không lộn xộn dần.",
+        "Embed data that's always read together. Put unbounded lists in their own collection, since a document is capped at 16 MB. Add schema validation so data doesn't drift.",
+        [[`db.createCollection("users", {
+  validator: { $jsonSchema: {
+    bsonType: "object",
+    required: ["email"],
+    properties: { email: { bsonType: "string" }, age: { bsonType: "int", minimum: 0 } }
+  } }
+});
+db.users.createIndex({ email: 1 }, { unique: true });`, ""]]],
+      ["Aggregation", "Aggregation",
+        "Pipeline xử lý dữ liệu qua từng bước. Đặt `$match` trước để dùng được index. `$lookup` nối collection nhưng tốn hơn dữ liệu nhúng.",
+        "A pipeline processes data in stages. Put `$match` first so it can use an index. `$lookup` joins collections but costs more than embedded data.",
+        [[`db.orders.aggregate([
+  { $match: { status: "paid" } },
+  { $group: { _id: "$customerId", total: { $sum: "$total" }, orders: { $sum: 1 } } },
+  { $sort: { total: -1 } },
+  { $limit: 5 }
+]);
+db.orders.find({ status: "paid" }).explain("executionStats");`, ""]]]
+    ]]
+  ],
+  "redis": [
+    ["Dùng Redis", "Using Redis", [
+      ["Cache có hạn", "Caching with expiry",
+        "Luôn đặt thời gian hết hạn cho cache. Quy trình cache-aside: đọc Redis, không có thì đọc database rồi ghi lại vào Redis.",
+        "Always give cache entries an expiry. Cache-aside means reading Redis first, then the database on a miss, then writing back.",
+        [[`async function getUser(id) {
+  const key = \`user:\${id}\`;
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit);
+  const user = await db.users.find(id);
+  await redis.set(key, JSON.stringify(user), { EX: 300 });
+  return user;
+}`, ""]]],
+      ["Kiểu dữ liệu", "Data types",
+        "Hash cho object, list cho hàng đợi, set cho tập không trùng, sorted set cho bảng xếp hạng. Mỗi lệnh là atomic nên đếm không bị sai khi nhiều nơi cùng ghi.",
+        "Hashes suit objects, lists queues, sets unique items and sorted sets leaderboards. Each command is atomic, so counters stay right under concurrent writes.",
+        [[`redis-cli HSET user:1 name An city Hue
+redis-cli INCR page:home:views
+redis-cli ZADD scores 120 an 95 binh
+redis-cli ZRANGE scores 0 9 REV WITHSCORES`, "", "sh"]]],
+      ["Giới hạn tần suất và khóa", "Rate limits and locks",
+        "Đếm theo khung thời gian để giới hạn request. Khóa bằng `SET NX` cần thời hạn và giá trị ngẫu nhiên, để chỉ người giữ khóa mới mở được.",
+        "Count per time window to limit requests. A `SET NX` lock needs an expiry and a random value, so only the holder can release it.",
+        [[`const key = \`rate:\${ip}:\${Math.floor(Date.now() / 60000)}\`;
+const [count] = await redis.multi().incr(key).expire(key, 60).exec();
+if (count > 100) return res.status(429).end();
+
+const token = crypto.randomUUID();
+const locked = await redis.set("lock:report", token, { NX: true, PX: 30000 });`, ""]]],
+      ["Bộ nhớ và lưu xuống đĩa", "Memory and persistence",
+        "Đặt `maxmemory` cùng chính sách xóa, nếu không Redis sẽ báo lỗi hoặc bị hệ điều hành tắt khi hết RAM. AOF giữ dữ liệu tốt hơn snapshot RDB. Không chạy `KEYS *` trên production, dùng `SCAN`.",
+        "Set `maxmemory` with an eviction policy, or Redis fails writes or gets killed when RAM runs out. AOF loses less data than RDB snapshots. Use `SCAN`, never `KEYS *`, in production.",
+        [[`maxmemory 512mb
+maxmemory-policy allkeys-lru
+appendonly yes
+appendfsync everysec`, ""]]]
+    ]]
+  ],
+  "cassandra": [
+    ["Dùng Cassandra", "Using Cassandra", [
+      ["Thiết kế theo truy vấn", "Query-first design",
+        "Mỗi truy vấn có bảng riêng, chấp nhận lưu trùng. Partition key quyết định dữ liệu nằm ở node nào, clustering key quyết định thứ tự bên trong.",
+        "Give each query its own table and accept duplicated data. The partition key decides which nodes hold the data, and clustering keys decide the order inside.",
+        [[`CREATE KEYSPACE chat WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};
+
+CREATE TABLE chat.messages (
+  room_id uuid,
+  day     date,
+  sent_at timeuuid,
+  body    text,
+  PRIMARY KEY ((room_id, day), sent_at)
+) WITH CLUSTERING ORDER BY (sent_at DESC);`, ""]]],
+      ["Đọc và ghi", "Reads and writes",
+        "Truy vấn phải có đủ partition key. Cần `ALLOW FILTERING` thường là dấu hiệu thiếu bảng. `INSERT` thực chất là upsert.",
+        "Queries must include the whole partition key. Needing `ALLOW FILTERING` usually means a table is missing. `INSERT` is really an upsert.",
+        [[`INSERT INTO chat.messages (room_id, day, sent_at, body)
+VALUES (62c36092-82a1-3a00-93d1-46196ee77204, '2026-05-01', now(), 'hi') USING TTL 2592000;
+
+SELECT body FROM chat.messages
+WHERE room_id = 62c36092-82a1-3a00-93d1-46196ee77204 AND day = '2026-05-01' LIMIT 50;`, ""]]],
+      ["Consistency và tombstone", "Consistency and tombstones",
+        "Với ba bản sao, ghi và đọc cùng ở mức `QUORUM` thì luôn thấy dữ liệu mới nhất. Xóa tạo tombstone và làm chậm đọc, nên tránh dùng bảng Cassandra làm hàng đợi.",
+        "With three replicas, `QUORUM` writes plus `QUORUM` reads always see the latest data. Deletes create tombstones that slow reads, so don't use a Cassandra table as a queue.",
+        [[`nodetool status
+nodetool tablestats chat.messages
+nodetool repair -pr chat`, "", "sh"]]]
+    ]]
+  ],
+  "dynamodb": [
+    ["Dùng DynamoDB", "Using DynamoDB", [
+      ["Khóa và truy vấn", "Keys and queries",
+        "`Query` đọc trong một partition key và sắp theo sort key. `Scan` đọc cả bảng và tính tiền theo lượng đọc, chỉ dùng cho việc hiếm.",
+        "`Query` reads within one partition key, ordered by the sort key. `Scan` reads the whole table and bills for it, so keep it for rare jobs.",
+        [[`import { DynamoDBDocumentClient, QueryCommand } from "@aws-sdk/lib-dynamodb";
+
+const { Items } = await client.send(new QueryCommand({
+  TableName: "shop",
+  KeyConditionExpression: "pk = :pk AND begins_with(sk, :sk)",
+  ExpressionAttributeValues: { ":pk": "USER#1", ":sk": "ORDER#" },
+  ScanIndexForward: false,
+  Limit: 20
+}));`, ""]]],
+      ["Ghi có điều kiện", "Conditional writes",
+        "Điều kiện được kiểm tra cùng lúc với việc ghi, nên tránh được ghi đè. Nhiều item cần đổi cùng nhau thì dùng `TransactWrite`.",
+        "Conditions are checked together with the write, which prevents overwrites. Use `TransactWrite` when several items must change together.",
+        [[`await client.send(new UpdateCommand({
+  TableName: "shop",
+  Key: { pk: "PRODUCT#7", sk: "STOCK" },
+  UpdateExpression: "SET quantity = quantity - :n",
+  ConditionExpression: "quantity >= :n",
+  ExpressionAttributeValues: { ":n": 1 }
+}));`, ""]]],
+      ["Index phụ và chi phí", "Secondary indexes and cost",
+        "GSI cho truy vấn theo khóa khác nhưng đọc trễ một chút và tính tiền ghi thêm. Chế độ on-demand hợp khi tải thất thường. Khóa phân bố lệch gây hot partition.",
+        "A GSI queries by another key, with slightly stale reads and extra write cost. On-demand mode suits uneven load. Skewed keys create hot partitions.",
+        [[`aws dynamodb create-table --table-name shop --billing-mode PAY_PER_REQUEST \\
+  --attribute-definitions AttributeName=pk,AttributeType=S AttributeName=sk,AttributeType=S \\
+  --key-schema AttributeName=pk,KeyType=HASH AttributeName=sk,KeyType=RANGE`, "", "sh"]]]
+    ]]
+  ],
+  "elasticsearch": [
+    ["Dùng Elasticsearch", "Using Elasticsearch", [
+      ["Mapping", "Mappings",
+        "`text` được tách từ để tìm kiếm, `keyword` giữ nguyên để lọc và gom nhóm. Kiểu của trường đã có không đổi được, phải tạo index mới rồi reindex.",
+        "`text` is analysed for search, while `keyword` stays exact for filters and grouping. You can't change an existing field's type: create a new index and reindex.",
+        [[`PUT /products
+{
+  "mappings": { "properties": {
+    "name":  { "type": "text", "fields": { "raw": { "type": "keyword" } } },
+    "brand": { "type": "keyword" },
+    "price": { "type": "double" }
+  } }
+}`, ""]]],
+      ["Tìm kiếm", "Searching",
+        "`must` tính điểm liên quan, `filter` chỉ lọc nên nhanh hơn và cache được. `fuzziness` chấp nhận gõ sai.",
+        "`must` affects the relevance score; `filter` only filters, so it's faster and cacheable. `fuzziness` tolerates typos.",
+        [[`GET /products/_search
+{
+  "query": { "bool": {
+    "must":   [{ "match": { "name": { "query": "wireles mouse", "fuzziness": "AUTO" } } }],
+    "filter": [{ "term": { "brand": "logi" } }, { "range": { "price": { "lte": 50 } } }]
+  } },
+  "aggs": { "brands": { "terms": { "field": "brand" } } }
+}`, ""]]],
+      ["Đưa dữ liệu vào", "Indexing data",
+        "Dùng `_bulk` cho nhiều document. Dữ liệu mới tìm thấy sau khoảng một giây. Giữ dữ liệu gốc ở database chính, Elasticsearch là bản sao để tìm.",
+        "Use `_bulk` for many documents. New data becomes searchable after about a second. Keep the source of truth in your main database and treat Elasticsearch as a search copy.",
+        [[`POST /_bulk
+{ "index": { "_index": "products", "_id": "1" } }
+{ "name": "Wireless mouse", "brand": "logi", "price": 25 }
+{ "delete": { "_index": "products", "_id": "2" } }`, ""]]]
+    ]]
+  ],
+  "bash": [
+    ["Viết script Bash", "Writing Bash scripts", [
+      ["Biến và dấu nháy", "Variables and quoting",
+        "Luôn đặt biến trong nháy kép, nếu không tên file có dấu cách sẽ bị tách thành nhiều từ. `set -euo pipefail` cho script dừng khi có lệnh lỗi hoặc biến chưa khai báo.",
+        "Always double-quote variables, or file names with spaces split into several words. `set -euo pipefail` stops the script on failed commands and unset variables.",
+        [[`#!/usr/bin/env bash
+set -euo pipefail
+
+dir=\${1:?usage: backup.sh DIR}
+name="$(basename "$dir")-$(date +%F).tar.gz"
+tar -czf "$name" "$dir"
+echo "saved $name"`, ""]]],
+      ["Điều kiện và vòng lặp", "Conditions and loops",
+        "Dùng `[[ ]]` thay cho `[ ]`. Lặp qua file bằng glob, không lặp qua kết quả của `ls`.",
+        "Use `[[ ]]` rather than `[ ]`. Loop over files with a glob, never over the output of `ls`.",
+        [[`for file in logs/*.log; do
+  [[ -s "$file" ]] || continue
+  lines=$(wc -l < "$file")
+  if (( lines > 1000 )); then gzip "$file"; fi
+done
+
+while IFS=, read -r name email; do
+  echo "$name <$email>"
+done < users.csv`, ""]]],
+      ["Pipe và chuyển hướng", "Pipes and redirection",
+        "`>` ghi đè, `>>` ghi nối, `2>&1` gộp lỗi vào output. Pipe đưa output của lệnh trước vào lệnh sau.",
+        "`>` overwrites, `>>` appends and `2>&1` merges errors into output. A pipe feeds one command's output to the next.",
+        [[`cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head
+make > build.log 2>&1
+diff <(sort a.txt) <(sort b.txt)`, "", "sh"]]],
+      ["Hàm, mảng, dọn dẹp", "Functions, arrays, cleanup",
+        "`trap` chạy khi script kết thúc, kể cả lúc lỗi. Dùng mảng để ghép tham số, tránh ghép chuỗi. Kiểm tra script bằng ShellCheck.",
+        "`trap` runs when the script ends, even on failure. Build arguments in an array, not a string. Check scripts with ShellCheck.",
+        [[`tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+fetch() {
+  local url=$1 out=$2
+  local args=(--fail --silent --location)
+  [[ -n "\${TOKEN:-}" ]] && args+=(--header "Authorization: Bearer $TOKEN")
+  curl "\${args[@]}" --output "$out" "$url"
+}
+fetch https://example.com "$tmp/page.html"`, ""]]]
+    ]]
+  ],
+  "zsh": [
+    ["Dùng Zsh", "Using Zsh", [
+      ["File .zshrc", "The .zshrc file",
+        "`.zshrc` chạy mỗi lần mở shell tương tác. Bật hệ thống gợi ý bằng `compinit`, và lưu lịch sử chung cho mọi cửa sổ.",
+        "`.zshrc` runs for each interactive shell. Enable completion with `compinit` and share history between windows.",
+        [[`autoload -Uz compinit && compinit
+HISTSIZE=50000 SAVEHIST=50000 HISTFILE=~/.zsh_history
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS AUTO_CD
+
+alias gs='git status --short'
+export EDITOR=nvim
+typeset -U path
+path=(~/.local/bin $path)`, ""]]],
+      ["Glob mở rộng", "Extended globs",
+        "`**` tìm trong mọi thư mục con. Phần trong ngoặc là bộ lọc: `.` là file, `/` là thư mục, `om` xếp theo thời gian sửa.",
+        "`**` searches all subfolders. The part in parentheses filters: `.` for files, `/` for folders and `om` to sort by modification time.",
+        [[`ls **/*.ts(.om[1,5])      # five most recently changed
+ls -d *(/)                # folders only
+ls **/*(.Lm+10)           # files over 10 MB`, "", "sh"]]],
+      ["Khác Bash ở đâu", "How it differs from Bash",
+        "Zsh không tách từ khi mở biến không có nháy, và mảng bắt đầu từ 1. Glob không khớp gì thì báo lỗi. Vì vậy script dùng chung nên viết cho Bash với shebang rõ ràng.",
+        "Zsh doesn't split unquoted variables, and arrays start at 1. A glob with no matches is an error. For shared scripts, write Bash with an explicit shebang.",
+        [[`files=(a.txt b.txt)
+echo $files[1]        # a.txt
+text="one two"
+print -l $text        # one line; print -l \${=text} splits it`, ""]]]
+    ]]
+  ],
+  "pwsh": [
+    ["Dùng PowerShell", "Using PowerShell", [
+      ["Pipeline truyền object", "Pipelines carry objects",
+        "Lệnh trả về object có thuộc tính, không phải text, nên lọc và sắp xếp không cần cắt chuỗi. `Get-Member` cho biết object có gì.",
+        "Commands return objects with properties, not text, so filtering and sorting need no string cutting. `Get-Member` shows what an object has.",
+        [[`Get-ChildItem -Recurse -File |
+  Where-Object Length -gt 10MB |
+  Sort-Object Length -Descending |
+  Select-Object -First 5 Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }
+
+Get-Process | Get-Member`, ""]]],
+      ["JSON, API, CSV", "JSON, APIs, CSV",
+        "`Invoke-RestMethod` đổi JSON thành object. Khi xuất JSON lồng sâu nhớ thêm `-Depth`, mặc định chỉ có 2 tầng.",
+        "`Invoke-RestMethod` turns JSON into objects. When exporting nested JSON, set `-Depth`; the default is only 2 levels.",
+        [[`$repo = Invoke-RestMethod https://api.github.com/repos/PowerShell/PowerShell
+"$($repo.full_name): $($repo.stargazers_count)"
+
+Import-Csv users.csv | Where-Object City -eq 'Hue' | ConvertTo-Json -Depth 5 | Set-Content hue.json`, ""]]],
+      ["Hàm và xử lý lỗi", "Functions and errors",
+        "Nhiều lỗi mặc định không dừng script. Đặt `$ErrorActionPreference = 'Stop'` để `try/catch` bắt được. Chương trình ngoài thì kiểm tra `$LASTEXITCODE`.",
+        "Many errors don't stop a script by default. Set `$ErrorActionPreference = 'Stop'` so `try/catch` sees them. For external programs, check `$LASTEXITCODE`.",
+        [[`$ErrorActionPreference = 'Stop'
+
+function Backup-Folder {
+    param([Parameter(Mandatory)][string]$Path, [string]$To = "$HOME\\Backup")
+    try {
+        New-Item -ItemType Directory -Force $To | Out-Null
+        Compress-Archive -Path $Path -DestinationPath "$To\\$(Get-Date -Format yyyy-MM-dd).zip"
+    } catch {
+        Write-Error "Backup failed: $_"
+    }
+}`, ""]]]
+    ]]
+  ],
+  "curl": [
+    ["Dùng curl", "Using curl", [
+      ["Gọi API", "Calling APIs",
+        "`--json` đặt sẵn POST cùng header JSON. `-i` in header trả về, `-v` in cả quá trình bắt tay.",
+        "`--json` sets POST and the JSON headers for you. `-i` prints response headers and `-v` the whole exchange.",
+        [[`curl https://api.example.com/users/1
+curl --json '{"name": "An"}' https://api.example.com/users
+curl -i -X DELETE -H "Authorization: Bearer $TOKEN" https://api.example.com/users/1
+curl -F "file=@photo.jpg" https://api.example.com/upload`, "", "sh"]]],
+      ["Dùng trong script", "In scripts",
+        "Mặc định curl trả mã 0 cả khi server báo 500. `--fail` sửa điều đó. Thêm thời hạn và số lần thử lại.",
+        "By default curl exits 0 even on a 500. `--fail` fixes that. Add a timeout and retries.",
+        [[`curl --fail --silent --show-error --location \\
+     --max-time 20 --retry 3 --output app.tar.gz https://example.com/app.tar.gz`, "", "sh"]]],
+      ["Đo thời gian", "Measuring time",
+        "`-w` in các mốc thời gian, giúp biết chậm ở DNS, TLS hay ở server.",
+        "`-w` prints timings, showing whether DNS, TLS or the server is slow.",
+        [[`curl -s -o /dev/null -w "dns %{time_namelookup}\\ntls %{time_appconnect}\\nfirst byte %{time_starttransfer}\\ntotal %{time_total}\\nstatus %{http_code}\\n" https://example.com
+curl --resolve example.com:443:203.0.113.10 https://example.com`, "", "sh"]]]
+    ]]
+  ],
+  "jq": [
+    ["Dùng jq", "Using jq", [
+      ["Lấy và lọc", "Picking and filtering",
+        "`.` là đầu vào, `[]` duyệt mảng, `|` nối bước. `-r` in chuỗi không có dấu nháy để dùng trong shell.",
+        "`.` is the input, `[]` iterates arrays and `|` chains steps. `-r` prints strings without quotes for the shell.",
+        [[`jq '.name' package.json
+jq -r '.dependencies | keys[]' package.json
+jq '.[] | select(.age >= 18) | {name, age}' users.json`, "", "sh"]]],
+      ["Biến đổi", "Transforming",
+        "`map` đổi từng phần tử, `group_by` gom nhóm, `add` cộng dồn. Bọc trong `[]` để gom kết quả lại thành mảng.",
+        "`map` changes each item, `group_by` groups and `add` sums. Wrap an expression in `[]` to collect results into an array.",
+        [[`jq 'group_by(.city) | map({city: .[0].city, total: map(.amount) | add})' orders.json
+jq -r '.[] | [.id, .name, .email] | @csv' users.json > users.csv`, "", "sh"]]],
+      ["Truyền giá trị và sửa file", "Passing values and editing",
+        "Dùng `--arg` thay vì ghép chuỗi vào biểu thức. jq không sửa trực tiếp file, phải ghi ra file tạm. `-e` đặt exit code theo kết quả.",
+        "Use `--arg` rather than splicing strings into the filter. jq doesn't edit in place, so write a temporary file. `-e` sets the exit code from the result.",
+        [[`jq --arg v "2.0.0" '.version = $v' package.json > tmp.json && mv tmp.json package.json
+curl -s https://api.example.com/health | jq -e '.status == "ok"' > /dev/null && echo up`, "", "sh"]]]
+    ]]
+  ],
+  "ssh": [
+    ["Dùng SSH", "Using SSH", [
+      ["Khóa và cấu hình", "Keys and config",
+        "Tạo khóa Ed25519 có passphrase, chỉ chép phần `.pub` lên server. `~/.ssh/config` đặt tên ngắn cho từng máy.",
+        "Create an Ed25519 key with a passphrase and copy only the `.pub` part to servers. `~/.ssh/config` gives each host a short name.",
+        [[`ssh-keygen -t ed25519
+ssh-copy-id deploy@203.0.113.10
+ssh web`, "", "sh"],
+        [`Host web
+  HostName 203.0.113.10
+  User deploy
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+
+Host db
+  HostName 10.0.0.5
+  ProxyJump web`, ""]]],
+      ["Chuyển tiếp cổng", "Port forwarding",
+        "`-L` mang cổng ở phía server về máy mình, hợp để vào database không mở ra Internet. `-R` làm chiều ngược lại.",
+        "`-L` brings a remote port to your machine, useful for a database that isn't exposed to the Internet. `-R` goes the other way.",
+        [[`ssh -N -L 5433:localhost:5432 web      # then psql -h localhost -p 5433
+ssh -N -R 8080:localhost:3000 web
+rsync -avz --delete dist/ web:/srv/app/`, "", "sh"]]],
+      ["Khóa chặt server", "Hardening the server",
+        "Tắt đăng nhập bằng mật khẩu và root. Giữ một phiên đang mở khi khởi động lại dịch vụ, để còn đường vào nếu cấu hình sai.",
+        "Turn off password and root logins. Keep one session open while reloading, so you still have a way in if the config is wrong.",
+        [[`# /etc/ssh/sshd_config.d/10-hardening.conf
+PasswordAuthentication no
+PermitRootLogin no
+AllowUsers deploy`, ""],
+        [`sudo sshd -t && sudo systemctl reload ssh`, "", "sh"]]]
+    ]]
+  ],
+  "ripgrep": [
+    ["Dùng ripgrep", "Using ripgrep", [
+      ["Tìm cơ bản", "Basic searches",
+        "Tìm đệ quy, tự bỏ qua file trong `.gitignore`, file ẩn và file nhị phân. `-F` coi mẫu là chữ thường, không phải regex.",
+        "It searches recursively and skips `.gitignore`d, hidden and binary files. `-F` treats the pattern as literal text.",
+        [[`rg "useState" src
+rg -i -w "todo"
+rg -F "price * (1 + tax)"
+rg -n -C 3 "throw new Error"`, "", "sh"]]],
+      ["Lọc file", "Filtering files",
+        "`-t` chọn theo loại, `-g` theo mẫu, thêm `!` để loại trừ. `-uuu` tắt mọi bộ lọc khi không tìm ra thứ chắc chắn có.",
+        "`-t` picks a file type and `-g` a pattern, with `!` to exclude. `-uuu` turns all filtering off when something you know exists isn't found.",
+        [[`rg "SELECT" -t py -g '!tests/**'
+rg -l "deprecated" | wc -l
+rg --files -g '*.env*' --hidden`, "", "sh"]]],
+      ["Thay thế và regex", "Replacing and regex",
+        "`-r` chỉ đổi phần in ra, không sửa file. Muốn sửa thì nối với `sed`. Lookaround cần `-P`, tìm qua nhiều dòng cần `-U`.",
+        "`-r` changes only the output, not the files. Pipe into `sed` to edit. Lookarounds need `-P` and multi-line matches need `-U`.",
+        [[`rg "getUser\\((\\w+)\\)" -r 'fetchUser($1)'
+rg -l "getUser" | xargs sed -i 's/getUser/fetchUser/g'
+rg -U "try \\{\\s*\\}"`, "", "sh"]]]
+    ]]
+  ],
+  "tmux": [
+    ["Dùng tmux", "Using tmux", [
+      ["Session", "Sessions",
+        "Session chạy tiếp khi bạn thoát hoặc rớt mạng, rất hợp với việc dài qua SSH. Bấm `Ctrl+b` rồi `d` để rời ra.",
+        "Sessions keep running when you leave or lose the connection, which suits long jobs over SSH. Press `Ctrl+b` then `d` to detach.",
+        [[`tmux new -s work
+tmux ls
+tmux attach -t work
+tmux kill-session -t work`, "", "sh"]]],
+      ["Cửa sổ và pane", "Windows and panes",
+        "Mọi phím tắt bắt đầu bằng prefix `Ctrl+b`.",
+        "Every shortcut starts with the `Ctrl+b` prefix.",
+        [[`c        new window          n / p    next / previous window
+%        split left-right    "        split top-bottom
+arrows   move between panes  z        zoom the pane
+[        scroll mode         q        leave scroll mode`, "", "text"]]],
+      ["Cấu hình và tự động", "Configuration and scripting",
+        "Bật chuột, đánh số từ 1, lưu nhiều dòng hơn. Script dưới đây dựng sẵn môi trường làm việc.",
+        "Turn on the mouse, count from 1 and keep more history. The script below sets up a workspace.",
+        [[`# ~/.tmux.conf
+set -g mouse on
+set -g base-index 1
+set -g history-limit 50000
+bind r source-file ~/.tmux.conf`, ""],
+        [`tmux new -d -s dev 'npm run dev'
+tmux split-window -h -t dev 'npm test -- --watch'
+tmux attach -t dev`, "", "sh"]]]
+    ]]
+  ],
+  "pip": [
+    ["Dùng pip", "Using pip", [
+      ["Môi trường ảo", "Virtual environments",
+        "Mỗi dự án một môi trường riêng. Gọi `python -m pip` để chắc chắn cài vào đúng Python đang dùng.",
+        "Give each project its own environment. Call `python -m pip` to be sure you install into the right Python.",
+        [[`python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\\Scripts\\Activate.ps1
+python -m pip install requests
+python -m pip list --outdated`, "", "sh"]]],
+      ["Khóa phiên bản", "Pinning versions",
+        "`pip freeze` ghi lại tất cả gói đang cài. pip-tools tách gói bạn chọn trong `.in` khỏi file khóa đầy đủ.",
+        "`pip freeze` records everything installed. pip-tools separates the packages you chose in an `.in` file from the full lock file.",
+        [[`python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+pip-compile requirements.in --generate-hashes`, "", "sh"]]],
+      ["Cài dự án của mình", "Installing your own project",
+        "Cài dạng `-e` để sửa code là có hiệu lực ngay. Nhóm phụ thuộc phụ khai trong `pyproject.toml`.",
+        "Install with `-e` so code changes take effect at once. Declare optional groups in `pyproject.toml`.",
+        [[`[project]
+name = "shop"
+version = "0.1.0"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]`, ""],
+        [`python -m pip install -e ".[dev]"`, "", "sh"]]]
+    ]]
+  ],
+  "uv": [
+    ["Dùng uv", "Using uv", [
+      ["Dự án", "Projects",
+        "uv lo cả bản Python, môi trường ảo và lock file. `uv run` tự đồng bộ môi trường trước khi chạy, không cần activate.",
+        "uv handles the Python version, virtual environment and lock file. `uv run` syncs the environment first, so there's nothing to activate.",
+        [[`uv init shop && cd shop
+uv add httpx
+uv add --dev pytest ruff
+uv run pytest
+uv sync --locked              # CI: fail if the lock file is stale`, "", "sh"]]],
+      ["Script một file", "Single-file scripts",
+        "Khai dependency ngay trong script, uv tạo môi trường tạm khi chạy.",
+        "Declare dependencies inside the script and uv builds a temporary environment to run it.",
+        [[`# /// script
+# requires-python = ">=3.12"
+# dependencies = ["httpx"]
+# ///
+import httpx
+print(httpx.get("https://example.com").status_code)`, ""],
+        [`uv run check.py`, "", "sh"]]],
+      ["Tool và Python", "Tools and Python",
+        "`uvx` chạy công cụ mà không cài vào dự án. `uv pip` dùng cho dự án còn giữ `requirements.txt`.",
+        "`uvx` runs a tool without adding it to the project. `uv pip` serves projects still on `requirements.txt`.",
+        [[`uvx ruff check .
+uv tool install httpie
+uv python install 3.13
+uv pip install -r requirements.txt`, "", "sh"]]]
+    ]]
+  ],
+  "npm": [
+    ["Dùng npm", "Using npm", [
+      ["Dependency và lock file", "Dependencies and the lock file",
+        "`^1.2.0` nhận mọi bản 1.x mới hơn. `package-lock.json` ghi đúng bản đã cài và phải commit. CI dùng `npm ci` để cài đúng theo lock.",
+        "`^1.2.0` accepts any newer 1.x. `package-lock.json` records exact versions and must be committed. CI uses `npm ci` to install exactly the lock.",
+        [[`npm install express
+npm install --save-dev vitest
+npm ci
+npm outdated
+npm ls react`, "", "sh"]]],
+      ["Script", "Scripts",
+        "Lệnh trong `scripts` thấy được các binary trong `node_modules/.bin`. Tham số đặt sau `--`.",
+        "Commands in `scripts` can see binaries in `node_modules/.bin`. Pass arguments after `--`.",
+        [[`{
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=22" }
+}`, ""],
+        [`npm run dev -- --port 4000
+npx create-vite@latest`, "", "sh"]]],
+      ["An toàn và xuất bản", "Safety and publishing",
+        "Script cài đặt của gói chạy với quyền của bạn, nên xem kỹ gói lạ. `npm pack --dry-run` cho biết chính xác file nào sẽ được đưa lên.",
+        "Package install scripts run with your permissions, so look closely at unfamiliar packages. `npm pack --dry-run` lists exactly which files would be published.",
+        [[`npm audit
+npm ci --ignore-scripts
+npm version minor
+npm pack --dry-run
+npm publish --access public`, "", "sh"]]]
+    ]]
+  ],
+  "pnpm": [
+    ["Dùng pnpm", "Using pnpm", [
+      ["Khác npm ở đâu", "How it differs from npm",
+        "Gói nằm ở một kho chung trên máy và được liên kết vào dự án, nên tiết kiệm đĩa. Code chỉ import được gói đã khai báo, lộ ra dependency bị thiếu.",
+        "Packages live in one store on disk and are linked into projects, which saves space. Code can import only declared packages, exposing missing dependencies.",
+        [[`pnpm add zod
+pnpm add -D vitest
+pnpm install --frozen-lockfile
+pnpm why react
+pnpm dlx create-vite`, "", "sh"]]],
+      ["Workspace", "Workspaces",
+        "Monorepo khai trong `pnpm-workspace.yaml`. `catalog` giữ một phiên bản dùng chung cho mọi gói.",
+        "Declare a monorepo in `pnpm-workspace.yaml`. A `catalog` keeps one shared version across packages.",
+        [[`packages:
+  - "apps/*"
+  - "packages/*"
+catalog:
+  react: ^19.0.0`, ""],
+        [`pnpm --filter web dev
+pnpm --filter "./packages/*" build
+pnpm -r test`, "", "sh"]]],
+      ["Script cài đặt", "Install scripts",
+        "Từ bản 10, pnpm không chạy script cài đặt của dependency trừ khi bạn cho phép, để giảm rủi ro chuỗi cung ứng.",
+        "Since version 10 pnpm doesn't run dependency install scripts unless you approve them, which reduces supply chain risk.",
+        [[`pnpm approve-builds
+pnpm store prune`, "", "sh"]]]
+    ]]
+  ],
+  "yarn": [
+    ["Dùng Yarn", "Using Yarn", [
+      ["Bản mới và Corepack", "Modern Yarn and Corepack",
+        "Yarn 1 đã ngừng phát triển tính năng. Dự án mới dùng bản 4, khai phiên bản trong `packageManager` để cả đội giống nhau.",
+        "Yarn 1 no longer gets features. New projects use version 4, with `packageManager` pinning it for the whole team.",
+        [[`corepack enable
+yarn init -2
+yarn add express
+yarn add -D vitest
+yarn install --immutable`, "", "sh"]]],
+      ["Plug'n'Play hay node_modules", "Plug'n'Play or node_modules",
+        "PnP bỏ thư mục `node_modules` và đọc gói từ file zip, cài nhanh hơn nhưng editor và vài công cụ cần thiết lập thêm. Muốn cách cũ thì đổi một dòng.",
+        "PnP drops `node_modules` and reads packages from zip files. It's faster to install, but editors and some tools need setup. One line switches back.",
+        [[`# .yarnrc.yml
+nodeLinker: node-modules
+enableGlobalCache: true`, ""]]],
+      ["Workspace", "Workspaces",
+        "Gói trong cùng repo tham chiếu nhau bằng `workspace:`. `foreach` chạy lệnh ở nhiều gói, `-t` giữ đúng thứ tự phụ thuộc.",
+        "Packages in the same repo refer to each other with `workspace:`. `foreach` runs a command across them, and `-t` respects dependency order.",
+        [[`yarn workspace web add ui@workspace:*
+yarn workspaces foreach -At run build
+yarn up "@types/*"`, "", "sh"]]]
+    ]]
+  ],
+  "apt": [
+    ["Dùng APT", "Using APT", [
+      ["Cài và cập nhật", "Installing and updating",
+        "`update` chỉ tải danh sách gói, `upgrade` mới nâng cấp. `purge` xóa cả file cấu hình.",
+        "`update` only refreshes the package lists; `upgrade` installs newer versions. `purge` also removes config files.",
+        [[`sudo apt update && sudo apt upgrade
+sudo apt install nginx
+apt search postgres
+apt show nginx
+sudo apt purge nginx && sudo apt autoremove`, "", "sh"]]],
+      ["Tra cứu và giữ phiên bản", "Inspecting and holding versions",
+        "`apt policy` cho biết có những bản nào và đến từ kho nào. `hold` giữ nguyên một gói khi nâng cấp cả máy.",
+        "`apt policy` shows available versions and where they come from. `hold` keeps a package back during upgrades.",
+        [[`apt policy nginx
+sudo apt install nginx=1.24.0-2ubuntu7
+sudo apt-mark hold nginx
+dpkg -L nginx              # files it installed
+dpkg -S /usr/sbin/nginx    # package owning a file`, "", "sh"]]],
+      ["Kho ngoài và script", "Extra repositories and scripts",
+        "Gắn khóa riêng cho từng kho bằng `signed-by`. Trong script và Dockerfile dùng `apt-get` vì giao diện ổn định, rồi xóa danh sách để image nhỏ.",
+        "Bind each repository to its own key with `signed-by`. In scripts and Dockerfiles use `apt-get`, whose interface is stable, and remove the lists to keep images small.",
+        [[`# /etc/apt/sources.list.d/example.sources
+Types: deb
+URIs: https://packages.example.com/apt
+Suites: stable
+Components: main
+Signed-By: /etc/apt/keyrings/example.gpg`, ""],
+        [`apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*`, "", "sh"]]]
+    ]]
+  ],
+  "homebrew": [
+    ["Dùng Homebrew", "Using Homebrew", [
+      ["Formula và cask", "Formulae and casks",
+        "Formula là công cụ dòng lệnh, cask là app có giao diện. Trên Mac chip Apple, Homebrew nằm ở `/opt/homebrew`.",
+        "Formulae are command-line tools and casks are GUI apps. On Apple silicon, Homebrew lives in `/opt/homebrew`.",
+        [[`brew install ripgrep
+brew install --cask visual-studio-code
+brew update && brew upgrade
+brew info postgresql@17
+brew uninstall ripgrep && brew autoremove`, "", "sh"]]],
+      ["Dịch vụ chạy nền", "Background services",
+        "`brew services` khởi động database và để nó tự chạy khi đăng nhập.",
+        "`brew services` starts databases and keeps them running at login.",
+        [[`brew services start postgresql@17
+brew services list
+brew services stop postgresql@17`, "", "sh"]]],
+      ["Brewfile", "Brewfile",
+        "Ghi mọi thứ đã cài vào `Brewfile`, sang máy mới chỉ cần một lệnh.",
+        "Record everything you've installed in a `Brewfile`, and a new machine takes one command.",
+        [[`brew bundle dump --file=Brewfile
+brew bundle install --file=Brewfile
+brew cleanup
+brew doctor`, "", "sh"]]]
+    ]]
+  ],
+  "winget": [
+    ["Dùng WinGet", "Using WinGet", [
+      ["Cài và cập nhật", "Installing and updating",
+        "Cài theo `--id` cùng `-e` để khớp chính xác, tránh nhầm gói trùng tên.",
+        "Install by `--id` with `-e` for an exact match, so a similar name isn't picked by mistake.",
+        [[`winget search vscode
+winget install -e --id Microsoft.VisualStudioCode
+winget list --upgrade-available
+winget upgrade --all
+winget uninstall -e --id Microsoft.VisualStudioCode`, ""]]],
+      ["Chuyển máy", "Moving to a new PC",
+        "Xuất danh sách ứng dụng ra JSON rồi nhập lại ở máy mới. App không có trong kho sẽ được báo khi xuất.",
+        "Export your apps to JSON and import them on a new PC. Apps missing from the source are reported during export.",
+        [[`winget export -o apps.json
+winget import -i apps.json --accept-package-agreements --accept-source-agreements`, ""]]],
+      ["Cấu hình máy dev", "Configuring a dev machine",
+        "`winget configure` đọc file YAML mô tả cả phần mềm lẫn thiết lập Windows. Đọc kỹ file từ người khác trước khi chạy vì nó có quyền sửa hệ thống.",
+        "`winget configure` reads a YAML file describing software and Windows settings. Read files from other people first, since they can change your system.",
+        [[`winget configure show dev.winget
+winget configure -f dev.winget
+winget pin add --id OpenJS.NodeJS.LTS`, ""]]]
+    ]]
+  ],
+  "vscode": [
+    ["Dùng VS Code", "Using VS Code", [
+      ["Phím tắt cần nhớ", "Shortcuts to know",
+        "Command Palette mở được mọi lệnh. Trên macOS thay `Ctrl` bằng `Cmd`.",
+        "The Command Palette reaches every command. On macOS use `Cmd` instead of `Ctrl`.",
+        [[`Ctrl+Shift+P   Command Palette      Ctrl+P         open a file
+F12            go to definition     Shift+F12      find references
+F2             rename symbol        Ctrl+.         quick fix
+Ctrl+D         select next match    Alt+Click      add a cursor
+Ctrl+\`         terminal             Ctrl+Shift+F   search the project`, "", "text"]]],
+      ["Thiết lập theo dự án", "Project settings",
+        "Commit `.vscode/settings.json` và `extensions.json` để cả đội dùng chung format và được gợi ý đúng extension.",
+        "Commit `.vscode/settings.json` and `extensions.json` so the team shares formatting and gets the right extension suggestions.",
+        [[`{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+  "files.exclude": { "**/dist": true }
+}`, ""]]],
+      ["Debug", "Debugging",
+        "Khai cách chạy trong `launch.json` rồi bấm F5. Chuột phải vào breakpoint để thêm điều kiện, hoặc đổi thành logpoint để in giá trị mà không sửa code.",
+        "Describe the launch in `launch.json` and press F5. Right-click a breakpoint to add a condition, or make it a logpoint that prints without editing code.",
+        [[`{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Server", "type": "node", "request": "launch", "program": "\${workspaceFolder}/server.js",
+      "envFile": "\${workspaceFolder}/.env", "skipFiles": ["<node_internals>/**"] },
+    { "name": "Browser", "type": "chrome", "request": "launch", "url": "http://localhost:5173" }
+  ]
+}`, ""]]],
+      ["Làm việc từ xa", "Working remotely",
+        "Remote SSH, WSL và Dev Containers chạy phần xử lý ở máy đích, giao diện vẫn ở máy bạn. Dev Container mô tả môi trường trong repo nên người mới mở lên là chạy được.",
+        "Remote SSH, WSL and Dev Containers run the backend on the target while the UI stays local. A Dev Container describes the environment in the repo, so newcomers can open it and run.",
+        [[`{
+  "name": "shop",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "forwardPorts": [3000],
+  "postCreateCommand": "npm ci",
+  "customizations": { "vscode": { "extensions": ["dbaeumer.vscode-eslint"] } }
+}`, ""]]]
+    ]]
+  ],
+  "vscodium": [
+    ["Dùng VSCodium", "Using VSCodium", [
+      ["Cài và chuyển từ VS Code", "Installing and moving from VS Code",
+        "Cùng mã nguồn với VS Code nhưng build không có telemetry và nhãn hiệu Microsoft. Setting và phím tắt chép sang là dùng được.",
+        "It's the same source as VS Code, built without Microsoft telemetry and branding. Copy your settings and keybindings across and they work.",
+        [[`winget install -e --id VSCodium.VSCodium
+brew install --cask vscodium
+code --list-extensions > extensions.txt
+xargs -n1 codium --install-extension < extensions.txt`, "", "sh"]]],
+      ["Extension từ Open VSX", "Extensions from Open VSX",
+        "VSCodium lấy extension từ Open VSX. Một số extension của Microsoft như Pylance, Remote SSH, C# Dev Kit chỉ được cấp phép cho VS Code. Thường có bản thay thế, ví dụ basedpyright. File `.vsix` cài tay cũng được.",
+        "VSCodium uses Open VSX. Some Microsoft extensions, such as Pylance, Remote SSH and C# Dev Kit, are licensed only for VS Code. Alternatives often exist, such as basedpyright. You can also install a `.vsix` by hand.",
+        [[`codium --install-extension detachhead.basedpyright
+codium --install-extension ./my-extension.vsix`, "", "sh"]]]
+    ]]
+  ],
+  "rscode": [
+    ["Dùng RSCode", "Using RSCode", [
+      ["Mở dự án và mang thiết lập sang", "Opening a project and importing settings",
+        "RSCode viết lại giao diện VS Code bằng Rust, nhập được setting, phím tắt và extension từ VS Code. Phím tắt trong bài VS Code dùng được ở đây.",
+        "RSCode rebuilds the VS Code interface in Rust and imports settings, shortcuts and extensions from VS Code. The shortcuts in the VS Code lesson apply here.",
+        [[`rscode .`, "", "sh"]]],
+      ["Kiểm tra trước khi chuyển hẳn", "Checks before switching",
+        "Extension chạy trong extension host của VS Code, mặc định lấy từ Open VSX. Trang chủ dự án liệt kê phần đã khớp và phần còn thiếu, nên đối chiếu với extension bạn dùng hằng ngày. Remote SSH và Dev Containers chưa thay được, giữ VS Code cho những việc đó.",
+        "Extensions run in VS Code's extension host and come from Open VSX by default. The project site lists which parts match and which are missing, so compare it with the extensions you use daily. Remote SSH and Dev Containers aren't covered: keep VS Code for those.",
+        []]
+    ]]
+  ],
+  "zed": [
+    ["Dùng Zed", "Using Zed", [
+      ["Bắt đầu", "Getting started",
+        "Zed hiểu TypeScript, Python, Rust, Go qua language server và tự tải về. Có sẵn keymap kiểu VS Code, JetBrains và chế độ Vim.",
+        "Zed supports TypeScript, Python, Rust and Go through language servers it downloads itself. It ships VS Code and JetBrains keymaps and a Vim mode.",
+        [[`{
+  "base_keymap": "VSCode",
+  "vim_mode": false,
+  "format_on_save": "on",
+  "buffer_font_family": "JetBrains Mono",
+  "languages": { "Python": { "tab_size": 4 } }
+}`, ""]]],
+      ["Multibuffer và task", "Multibuffers and tasks",
+        "Kết quả tìm kiếm mở trong một buffer gồm nhiều file, sửa trực tiếp ở đó rồi lưu tất cả. Task của dự án để trong `.zed/tasks.json`.",
+        "Search results open in one buffer spanning many files; edit there and save them all. Project tasks live in `.zed/tasks.json`.",
+        [[`[
+  { "label": "test file", "command": "npx vitest run $ZED_FILE" },
+  { "label": "dev", "command": "npm run dev", "reveal": "always" }
+]`, ""]]],
+      ["Từ xa và agent", "Remote work and agents",
+        "Mở thư mục trên server qua SSH, giao diện vẫn vẽ ở máy bạn. Agent bên ngoài gắn vào Zed qua Agent Client Protocol.",
+        "Open a server folder over SSH while the UI renders locally. External agents connect to Zed through the Agent Client Protocol.",
+        [[`zed .
+zed ssh://deploy@203.0.113.10/srv/app`, "", "sh"]]]
+    ]]
+  ],
+  "sublime": [
+    ["Dùng Sublime Text", "Using Sublime Text", [
+      ["Di chuyển và nhiều con trỏ", "Navigation and multiple cursors",
+        "Goto Anything nhảy tới file, dòng, ký hiệu trong cùng một ô. Trên macOS thay `Ctrl` bằng `Cmd`.",
+        "Goto Anything jumps to files, lines and symbols from one box. On macOS use `Cmd` instead of `Ctrl`.",
+        [[`Ctrl+P             file      name:42  line      name@main  symbol
+Ctrl+D             select the next match
+Alt+F3             select every match (Windows, Linux)
+Ctrl+Shift+L       one cursor per selected line`, "", "text"]]],
+      ["Package và cấu hình", "Packages and settings",
+        "Cài Package Control trước, sau đó thêm LSP cho gợi ý code. Cài đặt là JSON, bên trái mặc định, bên phải của bạn.",
+        "Install Package Control first, then add LSP for code intelligence. Settings are JSON: defaults on the left, yours on the right.",
+        [[`{
+  "font_size": 12,
+  "tab_size": 2,
+  "translate_tabs_to_spaces": true,
+  "trim_trailing_white_space_on_save": "all",
+  "ensure_newline_at_eof_on_save": true
+}`, ""]]],
+      ["Build system", "Build systems",
+        "`Ctrl+B` chạy file hiện tại theo build system, `file_regex` cho phép bấm vào dòng lỗi.",
+        "`Ctrl+B` runs the current file through a build system, and `file_regex` makes error lines clickable.",
+        [[`{
+  "cmd": ["python", "-u", "$file"],
+  "file_regex": "^[ ]*File \\"(...*?)\\", line ([0-9]*)",
+  "selector": "source.python"
+}`, ""]]]
+    ]]
+  ],
+  "vim": [
+    ["Dùng Vim", "Using Vim", [
+      ["Chế độ và di chuyển", "Modes and movement",
+        "Normal để ra lệnh, Insert để gõ, Visual để chọn. Bấm `Esc` về Normal. Bản thực hành đi kèm là lệnh `vimtutor`.",
+        "Normal is for commands, Insert for typing and Visual for selecting. `Esc` returns to Normal. Practise with the bundled `vimtutor`.",
+        [[`i a o        insert before, after, on a new line
+w b e        next word, back, end of word
+0 ^ $        line start, first character, line end
+gg G 42G     top, bottom, line 42
+/text n N    search, next, previous
+:w :q :q!    save, quit, quit without saving`, "", "text"]]],
+      ["Toán tử và text object", "Operators and text objects",
+        "Lệnh ghép từ động từ và phạm vi: `d` xóa, `c` sửa, `y` chép. `i` là bên trong, `a` là cả phần bao quanh. Dấu `.` lặp lại lần sửa cuối.",
+        "Commands combine a verb and a range: `d` deletes, `c` changes, `y` copies. `i` means inside and `a` includes the surroundings. `.` repeats the last change.",
+        [[`dw           delete to the next word
+ciw          change the word under the cursor
+ci"          change text inside quotes
+da(          delete parentheses and contents
+yap          copy a paragraph
+>i{          indent a block`, "", "text"]]],
+      ["Thay thế và macro", "Replace and macros",
+        "Thêm `c` cuối lệnh thay thế để xác nhận từng chỗ. Macro ghi thao tác vào thanh ghi rồi chạy lại.",
+        "Add `c` to a substitution to confirm each match. A macro records actions in a register and replays them.",
+        [[`:%s/old/new/gc
+:g/debug/d              delete lines containing debug
+qa ... q                record into register a
+10@a                    run it ten times`, "", "text"]]],
+      ["File .vimrc", "The .vimrc file",
+        "Vài dòng này đủ cho phần lớn việc sửa file trên server.",
+        "A few lines cover most editing on servers.",
+        [[`syntax on
+filetype plugin indent on
+set number relativenumber
+set expandtab shiftwidth=2 tabstop=2
+set ignorecase smartcase incsearch hlsearch
+set undofile undodir=~/.vim/undo
+nnoremap <Space>w :w<CR>`, ""]]]
+    ]]
+  ],
+  "neovim": [
+    ["Dùng Neovim", "Using Neovim", [
+      ["init.lua", "init.lua",
+        "Neovim cấu hình bằng Lua ở `~/.config/nvim/init.lua`, trên Windows là `~/AppData/Local/nvim`. Phím của Vim giữ nguyên.",
+        "Neovim is configured in Lua at `~/.config/nvim/init.lua`, or `~/AppData/Local/nvim` on Windows. Vim's keys stay the same.",
+        [[`vim.g.mapleader = " "
+vim.opt.number = true
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 2
+vim.opt.clipboard = "unnamedplus"
+
+vim.keymap.set("n", "<leader>w", "<cmd>write<cr>", { desc = "Save" })
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function() vim.hl.on_yank() end,
+})`, ""]]],
+      ["LSP có sẵn", "Built-in LSP",
+        "Từ bản 0.11, khai báo server bằng `vim.lsp.config` rồi bật bằng `vim.lsp.enable`. Phải tự cài chương trình language server. Lệnh `:checkhealth vim.lsp` cho biết vì sao server không chạy.",
+        "Since 0.11, describe servers with `vim.lsp.config` and turn them on with `vim.lsp.enable`. You install the language server yourself. `:checkhealth vim.lsp` shows why one isn't running.",
+        [[`vim.lsp.config("ts_ls", {
+  cmd = { "typescript-language-server", "--stdio" },
+  filetypes = { "typescript", "typescriptreact", "javascript" },
+  root_markers = { "tsconfig.json", "package.json", ".git" },
+})
+vim.lsp.enable("ts_ls")
+vim.keymap.set("n", "gd", vim.lsp.buf.definition)
+-- defaults: K hover, grn rename, grr references, gra code action`, ""]]],
+      ["Plugin", "Plugins",
+        "lazy.nvim tải plugin khi cần và khóa phiên bản trong `lazy-lock.json`. Bắt đầu với vài plugin rồi thêm dần.",
+        "lazy.nvim loads plugins on demand and pins versions in `lazy-lock.json`. Start with a few and add more later.",
+        [[`require("lazy").setup({
+  { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" },
+    keys = { { "<leader>f", "<cmd>Telescope find_files<cr>" } } },
+  { "lewis6991/gitsigns.nvim", opts = {} },
+})`, ""]]]
+    ]]
+  ],
+  "lazyvim": [
+    ["Dùng LazyVim", "Using LazyVim", [
+      ["Cài", "Installing",
+        "Sao lưu cấu hình cũ, chép bản khởi đầu về rồi bỏ thư mục `.git` để biến nó thành cấu hình của bạn.",
+        "Back up your old config, clone the starter, then remove `.git` so the config becomes yours.",
+        [[`mv ~/.config/nvim ~/.config/nvim.bak
+mv ~/.local/share/nvim ~/.local/share/nvim.bak
+git clone https://github.com/LazyVim/starter ~/.config/nvim
+rm -rf ~/.config/nvim/.git
+nvim`, "", "sh"]]],
+      ["Phím chính", "Main keys",
+        "Bấm phím cách rồi chờ, which-key hiện mọi lệnh tiếp theo.",
+        "Press space and wait: which-key lists what comes next.",
+        [[`<Space><Space>   find a file         <Space>/    search the project
+<Space>e         file explorer       <Space>gg   lazygit
+gd  gr           definition, references
+<Space>ca        code action         <Space>cr   rename
+<Space>l         plugin manager      :LazyExtras language packs`, "", "text"]]],
+      ["Đổi theo ý mình", "Making it yours",
+        "Mỗi file trong `lua/plugins/` được gộp với cấu hình mặc định. Ghi đè bằng `opts`, tắt bằng `enabled = false`.",
+        "Every file in `lua/plugins/` merges with the defaults. Override with `opts` and disable with `enabled = false`.",
+        [[`-- lua/plugins/custom.lua
+return {
+  { "LazyVim/LazyVim", opts = { colorscheme = "tokyonight-night" } },
+  { "folke/flash.nvim", enabled = false },
+  { "stevearc/conform.nvim", opts = { formatters_by_ft = { python = { "ruff_format" } } } },
+}`, ""]]]
+    ]]
+  ],
+  "emacs": [
+    ["Dùng Emacs", "Using Emacs", [
+      ["Phím và khái niệm", "Keys and concepts",
+        "`C-` là Ctrl, `M-` là Alt. Buffer là nội dung đang mở, window là khung chia trong cửa sổ. `C-g` hủy lệnh đang dở.",
+        "`C-` is Ctrl and `M-` is Alt. A buffer is open content and a window is a pane. `C-g` cancels anything in progress.",
+        [[`C-x C-f   open a file       C-x C-s   save
+C-x b     switch buffer     C-x 2 / 3 split
+M-x       run a command     C-s       search
+C-h k     describe a key    C-h f     describe a function
+C-space   set the mark      C-w / M-w / C-y   cut, copy, paste`, "", "text"]]],
+      ["init.el và package", "init.el and packages",
+        "`use-package` có sẵn từ Emacs 29. Eglot là LSP client đi kèm.",
+        "`use-package` is built in since Emacs 29, and Eglot is the bundled LSP client.",
+        [[`(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+
+(use-package vertico :ensure t :init (vertico-mode))
+(use-package magit :ensure t :bind ("C-x g" . magit-status))
+(use-package eglot :hook ((python-mode typescript-ts-mode) . eglot-ensure))
+
+(setq-default indent-tabs-mode nil)
+(global-display-line-numbers-mode 1)`, ""]]],
+      ["Org và Magit", "Org and Magit",
+        "Org mode giữ ghi chú, việc cần làm và chạy được code trong file. Magit thao tác Git bằng phím đơn: `s` để stage, `c c` để commit, `P p` để push.",
+        "Org mode holds notes and tasks and can run code in the file. Magit drives Git with single keys: `s` stages, `c c` commits and `P p` pushes.",
+        [[`* TODO Release 1.2
+  DEADLINE: <2026-06-01 Mon>
+  - [X] changelog
+  - [ ] tag
+#+begin_src python :results output
+print(1 + 2)
+#+end_src`, ""]]]
+    ]]
+  ],
+  "jetbrains": [
+    ["Dùng IDE của JetBrains", "Using JetBrains IDEs", [
+      ["Phím tắt", "Shortcuts",
+        "Phím tắt giống nhau ở IntelliJ IDEA, PyCharm, WebStorm, Rider, GoLand. Bấm Shift hai lần để tìm mọi thứ.",
+        "Shortcuts are the same across IntelliJ IDEA, PyCharm, WebStorm, Rider and GoLand. Press Shift twice to search everywhere.",
+        [[`Shift Shift      search everywhere    Ctrl+Shift+A   find an action
+Alt+Enter        fix or suggestion    Ctrl+B         go to declaration
+Shift+F6         rename               Ctrl+Alt+L     reformat
+Ctrl+W           extend selection     Alt+F7         find usages
+Ctrl+Alt+M       extract method       Ctrl+Alt+V     extract variable`, "", "text"]]],
+      ["Refactor và template", "Refactoring and templates",
+        "IDE hiểu cấu trúc code nên đổi tên, tách hàm, chuyển class sửa đúng mọi nơi dùng. Postfix completion viết code từ biểu thức có sẵn.",
+        "The IDE understands code structure, so renaming, extracting and moving update every usage. Postfix completion builds code from an existing expression.",
+        [[`users.for     ->  for (User user : users) { }
+name.nn       ->  if (name != null) { }
+order.var     ->  Order order1 = order;
+Ctrl+Alt+Shift+T   the full refactoring menu`, "", "text"]]],
+      ["Debug và database", "Debugging and databases",
+        "Evaluate Expression chạy code tại điểm dừng, Drop Frame quay lại đầu hàm. Các bản trả phí có công cụ database, nối thẳng rồi viết SQL có gợi ý. Lỡ tay xóa thì mở Local History, lấy lại được cả khi chưa commit.",
+        "Evaluate Expression runs code at a breakpoint and Drop Frame returns to the start of a method. Paid editions include database tools with SQL completion. Local History recovers deleted work even if you never committed.",
+        []]
+    ]]
+  ],
+  "visual-studio": [
+    ["Dùng Visual Studio", "Using Visual Studio", [
+      ["Workload, solution", "Workloads and solutions",
+        "Khi cài, chọn workload theo việc: web, desktop, C++. Solution gom nhiều project. Thiết lập chung đặt trong `.editorconfig` và `Directory.Build.props`.",
+        "Choose workloads during setup: web, desktop, C++. A solution groups projects. Put shared settings in `.editorconfig` and `Directory.Build.props`.",
+        [[`<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>`, ""]]],
+      ["Debug", "Debugging",
+        "Hot Reload áp dụng thay đổi khi app đang chạy. Cửa sổ Diagnostic Tools hiện CPU và bộ nhớ theo thời gian.",
+        "Hot Reload applies edits while the app runs. Diagnostic Tools plots CPU and memory over time.",
+        [[`F5        start              F9        breakpoint
+F10 F11   step over, into    Shift+F11 step out
+Ctrl+T    go to anything     Ctrl+.    quick action
+Ctrl+R,R  rename             Alt+F2    performance profiler`, "", "text"]]],
+      ["Build từ dòng lệnh", "Building from the command line",
+        "Mở Developer PowerShell để có sẵn MSBuild và trình biên dịch C++.",
+        "Open Developer PowerShell to get MSBuild and the C++ compiler on the path.",
+        [[`msbuild Shop.sln /p:Configuration=Release /m
+dotnet test --logger trx
+cl /std:c++20 /W4 /EHsc main.cpp`, ""]]]
+    ]]
+  ],
+  "xcode": [
+    ["Dùng Xcode", "Using Xcode", [
+      ["Target, scheme, ký app", "Targets, schemes, signing",
+        "Target là một sản phẩm, scheme chọn cách build, chạy, test. Bật Automatically manage signing và chọn team là chạy được trên iPhone của mình, kể cả tài khoản miễn phí.",
+        "A target is a product and a scheme chooses how to build, run and test. Turn on Automatically manage signing and pick a team to run on your own iPhone, even with a free account.",
+        [[`Cmd+R          run              Cmd+B          build
+Cmd+U          test             Cmd+Shift+O    open quickly
+Cmd+Shift+K    clean            Cmd+Ctrl+E     edit all in scope`, "", "text"]]],
+      ["Debug và Instruments", "Debugging and Instruments",
+        "Lệnh `po` trong LLDB in object. Time Profiler tìm chỗ tốn CPU, Leaks tìm bộ nhớ không được giải phóng. Bật Thread Sanitizer trong scheme để bắt data race.",
+        "`po` in LLDB prints an object. Time Profiler finds CPU hot spots and Leaks finds memory that's never freed. Enable Thread Sanitizer in the scheme to catch data races.",
+        [[`(lldb) po user
+(lldb) expression count = 5
+(lldb) bt`, ""]]],
+      ["Dòng lệnh", "Command line",
+        "CI dùng `xcodebuild`. `simctl` điều khiển simulator.",
+        "CI uses `xcodebuild`, and `simctl` controls simulators.",
+        [[`xcodebuild test -scheme Shop -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild archive -scheme Shop -archivePath build/Shop.xcarchive
+xcrun simctl list devices booted
+xcrun simctl openurl booted "shop://cart"`, "", "sh"]]]
+    ]]
+  ],
+  "android-studio": [
+    ["Dùng Android Studio", "Using Android Studio", [
+      ["Dự án và emulator", "Projects and emulators",
+        "Thiết lập app nằm trong `app/build.gradle.kts`. `minSdk` là bản Android thấp nhất, `targetSdk` là bản đã kiểm tra. Emulator nhanh khi dùng image đúng kiến trúc CPU của máy.",
+        "App settings live in `app/build.gradle.kts`. `minSdk` is the oldest Android supported and `targetSdk` the version you tested. The emulator is fast when the image matches your CPU architecture.",
+        [[`android {
+    namespace = "com.example.shop"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "com.example.shop"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 12
+        versionName = "1.4.0"
+    }
+}`, ""]]],
+      ["Logcat và công cụ", "Logcat and tools",
+        "Lọc Logcat theo app để khỏi lẫn log hệ thống. Layout Inspector xem cây giao diện đang chạy, Profiler đo CPU và bộ nhớ.",
+        "Filter Logcat by app to hide system noise. Layout Inspector shows the live UI tree and the Profiler measures CPU and memory.",
+        [[`package:mine level:error
+package:mine tag:Checkout`, ""]]],
+      ["adb và bản phát hành", "adb and release builds",
+        "Google Play nhận file `.aab` đã ký. Giữ keystore ngoài repo và sao lưu.",
+        "Google Play takes a signed `.aab`. Keep the keystore out of the repo and back it up.",
+        [[`adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb logcat --pid=$(adb shell pidof -s com.example.shop)
+./gradlew bundleRelease`, "", "sh"]]]
+    ]]
+  ],
+  "eclipse": [
+    ["Dùng Eclipse", "Using Eclipse", [
+      ["Workspace và perspective", "Workspaces and perspectives",
+        "Workspace giữ thiết lập và danh sách project. Perspective là bố cục cho từng việc, ví dụ Java hoặc Debug. Project Maven hay Gradle nên nhập bằng Import để Eclipse tự lấy classpath.",
+        "A workspace holds settings and the project list. A perspective is a layout for a job, such as Java or Debug. Bring in Maven or Gradle projects with Import so Eclipse sets the classpath itself.",
+        [[`Ctrl+Shift+T   open a type       Ctrl+Shift+R   open a file
+F3             declaration       Ctrl+Shift+G   references
+Ctrl+1         quick fix         Alt+Shift+R    rename
+Ctrl+Shift+O   organize imports  Ctrl+Shift+F   format`, "", "text"]]],
+      ["Khi Eclipse báo lỗi lạ", "When Eclipse shows odd errors",
+        "Eclipse dùng trình biên dịch riêng, nên lỗi trong IDE có thể khác Maven. Thử lần lượt: Maven, Update Project; rồi Project, Clean; cuối cùng chạy với `-clean`. Tăng bộ nhớ trong `eclipse.ini` nếu workspace lớn.",
+        "Eclipse has its own compiler, so IDE errors can differ from Maven's. Try Maven, Update Project; then Project, Clean; and finally start with `-clean`. Raise memory in `eclipse.ini` for large workspaces.",
+        [[`-vmargs
+-Xms1g
+-Xmx4g`, ""]]]
+    ]]
+  ],
+  "claude-code": [
+    ["Dùng Claude Code", "Using Claude Code", [
+      ["Phiên làm việc đầu tiên", "The first session",
+        "Chạy `claude` trong thư mục dự án. Nói rõ kết quả cần có và cách kiểm tra. Việc lớn thì dùng plan mode để duyệt hướng làm trước khi sửa file.",
+        "Run `claude` in the project folder. State the result you want and how to check it. For large jobs use plan mode to approve the approach before files change.",
+        [[`cd shop && claude
+claude --continue
+claude --resume`, "", "sh"],
+        [`> /init
+> The cart total ignores discounts. Write a failing test first, then fix it and run npm test.
+> /clear`, "", "text"]]],
+      ["CLAUDE.md", "CLAUDE.md",
+        "File này được nạp vào đầu mỗi phiên. Ghi lệnh build, lệnh test và quy ước không thấy được từ code. Giữ ngắn, vì dòng nào cũng chiếm context.",
+        "This file loads at the start of every session. Record build and test commands and conventions the code doesn't show. Keep it short, since every line uses context.",
+        [[`# Shop
+- Run \`npm test -- <file>\` for one test file. Run \`npm run typecheck\` before finishing.
+- Money is stored in cents as integers.
+- Never edit files in \`src/generated/\`.`, "", "text"]]],
+      ["Quyền và hook", "Permissions and hooks",
+        "Luật quyền cho phép lệnh an toàn và chặn thứ nguy hiểm. Hook là lệnh luôn chạy ở một thời điểm, dùng cho việc không được phép quên như format.",
+        "Permission rules allow safe commands and block dangerous ones. Hooks are commands that always run at a given moment, for things that must not be forgotten, such as formatting.",
+        [[`{
+  "permissions": {
+    "allow": ["Bash(npm test:*)", "Bash(git diff:*)"],
+    "deny": ["Read(./.env)"]
+  },
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{ "type": "command", "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write --ignore-unknown" }]
+    }]
+  }
+}`, ""]]],
+      ["Chạy trong script", "Running in scripts",
+        "`claude -p` trả lời một lần rồi thoát, hợp cho CI. Chỉ mở đúng công cụ cần bằng `--allowedTools`. Với repo lạ, thêm `--bare` để không nạp hook và MCP của repo đó.",
+        "`claude -p` answers once and exits, which suits CI. Allow only the tools it needs with `--allowedTools`. For unfamiliar repos add `--bare` so their hooks and MCP servers aren't loaded.",
+        [[`claude -p "What does the auth module do?"
+git diff main | claude -p "Review this diff for bugs" --output-format json
+claude -p "Fix the failing test" --allowedTools "Read,Edit,Bash(npm test:*)"`, "", "sh"]]]
+    ]]
+  ],
+  "codex": [
+    ["Dùng Codex", "Using Codex", [
+      ["Chạy và cấu hình", "Running and configuring",
+        "Sandbox giới hạn lệnh được đụng vào đâu, approval policy quyết định khi nào phải hỏi. Đây là hai thứ riêng, cấu hình trong `~/.codex/config.toml`.",
+        "The sandbox limits what commands can touch, and the approval policy decides when to ask. They're separate settings in `~/.codex/config.toml`.",
+        [[`approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+model_reasoning_effort = "medium"
+web_search = "cached"`, ""],
+        [`npm install -g @openai/codex
+cd shop && codex`, "", "sh"]]],
+      ["AGENTS.md", "AGENTS.md",
+        "Codex đọc `AGENTS.md` ở repo và thư mục con. Nhiều agent khác cũng đọc file này, nên một file dùng được cho cả đội.",
+        "Codex reads `AGENTS.md` in the repo and its subfolders. Many other agents read it too, so one file serves the whole team.",
+        [[`# AGENTS.md
+- Install with \`pnpm install\`, test with \`pnpm test\`.
+- Use the existing helpers in \`src/lib\` before adding new ones.
+- Do not change database migrations that are already merged.`, "", "text"]]],
+      ["Chạy không tương tác", "Non-interactive runs",
+        "`codex exec` nhận yêu cầu, làm xong thì thoát. Trong CI hãy bắt đầu với quyền chỉ đọc.",
+        "`codex exec` takes a request and exits when done. Start with read-only access in CI.",
+        [[`codex exec --sandbox read-only "List risky changes in the last commit"
+codex exec --sandbox workspace-write "Fix the lint errors"`, "", "sh"]]]
+    ]]
+  ],
+  "opencode": [
+    ["Dùng OpenCode", "Using OpenCode", [
+      ["Chọn model", "Choosing a model",
+        "Chạy `opencode` trong dự án, kết nối nhà cung cấp rồi chọn model theo dạng `provider/model`. Chi phí tính theo khóa API của bạn, nên đặt hạn mức ở phía nhà cung cấp.",
+        "Run `opencode` in a project, connect a provider and pick a model as `provider/model`. Costs go to your own API key, so set a spending limit with the provider.",
+        [[`npm install -g @opencode/cli
+cd shop && opencode`, "", "sh"],
+        [`/connect
+/models`, "", "text"]]],
+      ["Quyền", "Permissions",
+        "Luật xét theo thứ tự, luật khớp cuối cùng thắng, nên đặt luật chung trước rồi tới ngoại lệ. Bản 1 dùng tên trường khác, xem hướng dẫn chuyển đổi nếu có cấu hình cũ.",
+        "Rules apply in order and the last match wins, so put the general rule first and exceptions after. Version 1 used different field names; see the migration guide for old configs.",
+        [[`{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ]
+}`, ""]]],
+      ["Subagent riêng", "Custom subagents",
+        "Khai agent bằng file Markdown. Ví dụ này chỉ đọc và nhận xét, không sửa được file.",
+        "Define an agent in a Markdown file. This one can read and comment but not edit files.",
+        [[`---
+description: Reviews the current changes
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+Review the current changes. List findings by severity with file and line.`, ""]]]
+    ]]
+  ],
+  "cursor": [
+    ["Dùng Cursor", "Using Cursor", [
+      ["Tab và agent", "Tab and the agent",
+        "Tab gợi ý chỗ sửa kế tiếp, không chỉ phần đang gõ. Agent dành cho việc nhiều file. Dùng `@` để đưa đúng file vào yêu cầu, và xem từng phần diff trước khi nhận.",
+        "Tab suggests the next edit, not just the text you're typing. The agent handles multi-file work. Use `@` to attach the right files, and read each diff before accepting it.",
+        [[`@src/cart.ts @tests/cart.test.ts
+Apply the discount before tax. Add a test for a 100% discount.`, "", "text"]]],
+      ["Rule theo dự án", "Project rules",
+        "Rule nằm trong `.cursor/rules` và phải có đuôi `.mdc`. `globs` tự gắn rule khi làm với file khớp. Muốn đơn giản thì dùng `AGENTS.md`.",
+        "Rules live in `.cursor/rules` and need the `.mdc` extension. `globs` attaches a rule when matching files are in play. For something simpler, use `AGENTS.md`.",
+        [[`---
+description: API route conventions
+globs: src/api/**/*.ts
+alwaysApply: false
+---
+- Validate input with zod before touching the database.
+- Return errors as { error: string } with the right status code.`, ""]]],
+      ["Giữ quyền kiểm soát", "Staying in control",
+        "Commit trước khi giao việc lớn để lùi lại dễ dàng. Chia thành bước nhỏ có test. Thêm file nhạy cảm vào `.cursorignore`, nhưng vẫn đừng để khóa thật trong repo.",
+        "Commit before handing over a big job so you can roll back. Split work into small steps with tests. List sensitive files in `.cursorignore`, and still keep real keys out of the repo.",
+        [[`.env*
+secrets/
+*.pem`, ""]]]
+    ]]
+  ],
+  "antigravity": [
+    ["Dùng Antigravity", "Using Antigravity", [
+      ["App, CLI, IDE", "App, CLI, IDE",
+        "Cùng một agent dùng được ở app desktop, extension trong IDE và lệnh `agy` trong terminal. `/plan` cho xem kế hoạch trước khi sửa code.",
+        "The same agent runs in the desktop app, IDE extensions and the `agy` terminal command. `/plan` shows a plan before any code changes.",
+        [[`cd shop && agy
+agy --hub        # web interface on localhost:4400`, "", "sh"]]],
+      ["Rule", "Rules",
+        "`AGENTS.md` ở gốc dự án luôn được nạp. Rule theo loại file để trong `.agents/rules`.",
+        "`AGENTS.md` at the project root always loads. Rules for certain file types go in `.agents/rules`.",
+        [[`---
+trigger: glob
+globs: "*.ts, *.tsx"
+description: "TypeScript conventions"
+---
+- Avoid \`any\`; use \`unknown\` and narrow the type.
+- Export explicit return types on public functions.`, ""]]],
+      ["Chạy trong script", "Running in scripts",
+        "`-p` trả lời một lần rồi thoát, có thể xuất JSON để lệnh khác đọc.",
+        "`-p` answers once and exits, and can print JSON for other commands.",
+        [[`agy -p "Summarise the changes in the last commit" --output-format json | jq -r '.response'`, "", "sh"]]]
+    ]]
+  ],
+  "devin": [
+    ["Dùng Devin Desktop", "Using Devin Desktop", [
+      ["Agent local và cloud", "Local and cloud agents",
+        "Devin Local chạy trên máy bạn, Devin Cloud chạy trên máy ảo riêng. Agent Command Center xem cả hai trong một màn hình. Việc cần môi trường local thì chạy local, việc dài và độc lập thì đẩy lên cloud.",
+        "Devin Local runs on your machine and Devin Cloud on its own VM. Agent Command Center shows both in one view. Keep work that needs your environment local, and send long independent jobs to the cloud.",
+        []],
+      ["Rule", "Rules",
+        "Cách đơn giản nhất là `AGENTS.md`. Muốn chia theo loại file thì đặt trong `.devin/rules`. File `.windsurf/rules` cũ vẫn được đọc.",
+        "The simplest option is `AGENTS.md`. To split by file type, use `.devin/rules`. Old `.windsurf/rules` files are still read.",
+        [[`---
+trigger: glob
+globs: "**/*.test.ts"
+---
+Use \`describe\` and \`it\` blocks. Mock external API calls.`, ""]]],
+      ["Quyền", "Permissions",
+        "Có ba mức: Deny chặn hẳn, Ask hỏi trước, Allow tự chạy. Deny luôn được ưu tiên. Nên chặn đọc file khóa ngay từ đầu.",
+        "There are three levels: Deny blocks, Ask prompts and Allow runs without asking. Deny always wins. Block key files from the start.",
+        [[`Deny   Read(**/*.pem)
+Deny   Read(**/.env)`, "", "text"]]]
+    ]]
+  ],
+  "copilot": [
+    ["Dùng GitHub Copilot", "Using GitHub Copilot", [
+      ["Gợi ý khi gõ", "Completions",
+        "Copilot dựa vào code xung quanh và các tab đang mở. Tên hàm, kiểu và một dòng chú thích rõ ràng cho gợi ý tốt hơn.",
+        "Copilot uses the surrounding code and open tabs. A clear name, types and a one-line comment give better suggestions.",
+        [[`// Split a full name into first and last. "An" -> { first: "An", last: "" }
+function splitName(full: string): { first: string; last: string } {`, ""]]],
+      ["Hướng dẫn cho repo", "Repository instructions",
+        "File chung là `.github/copilot-instructions.md`. Hướng dẫn riêng cho từng đường dẫn đặt trong `.github/instructions`, tên kết thúc bằng `.instructions.md`.",
+        "The shared file is `.github/copilot-instructions.md`. Path-specific instructions go in `.github/instructions` with names ending in `.instructions.md`.",
+        [[`---
+applyTo: "src/api/**/*.ts"
+---
+Validate input with zod. Never log request bodies.`, ""]]],
+      ["Giao issue cho agent", "Assigning issues to the agent",
+        "Gán issue cho Copilot, agent làm trên nhánh riêng rồi mở pull request. Issue cần nêu kết quả mong muốn, phạm vi và cách kiểm tra. Người vẫn phải review trước khi merge.",
+        "Assign an issue to Copilot and it works on its own branch and opens a pull request. State the expected result, the scope and how to verify it. A person still reviews before merging.",
+        [[`Title: Return 404 for unknown products
+GET /products/:id returns 500 when the id does not exist.
+Expected: 404 with { "error": "Not found" }.
+Only change src/api/products.ts and its test.`, "", "text"]]]
+    ]]
+  ],
+  "claude-desktop": [
+    ["Dùng Claude Desktop", "Using Claude Desktop", [
+      ["Ba chế độ", "Three modes",
+        "Chat để hỏi đáp, Cowork cho việc với file và tài liệu, Code là Claude Code có giao diện: xem diff, chạy nhiều phiên. Trong repo Git, bật Worktree để mỗi phiên sửa một bản sao riêng, không đụng nhau.",
+        "Chat answers questions, Cowork handles files and documents, and Code is Claude Code with a UI for diffs and parallel sessions. In a Git repo, turn on Worktree so each session edits its own copy.",
+        []],
+      ["Nối công cụ qua MCP", "Connecting tools with MCP",
+        "MCP server cho Claude dùng dữ liệu và công cụ trên máy. Mở file cấu hình từ Settings, phần Developer. Chỉ cài server bạn tin và chỉ mở đúng thư mục cần.",
+        "MCP servers give Claude local data and tools. Open the config file from Settings, under Developer. Install only servers you trust and expose only the folders you need.",
+        [[`{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/an/Documents/notes"]
+    }
+  }
+}`, ""]]]
+    ]]
+  ],
+  "chatgpt": [
+    ["Dùng ChatGPT Desktop", "Using ChatGPT Desktop", [
+      ["Work và Codex", "Work and Codex",
+        "Chế độ Work cho hỏi đáp và tài liệu, chế độ Codex cho việc trong repo. Codex dùng chung `config.toml` và `AGENTS.md` với bản CLI, nên chỉ thiết lập một lần.",
+        "Work mode is for questions and documents, Codex mode for repositories. Codex shares `config.toml` and `AGENTS.md` with the CLI, so you set things up once.",
+        []],
+      ["Chạy nhiều việc song song", "Running tasks in parallel",
+        "Cho mỗi việc một worktree để các thay đổi không lẫn vào nhau. Xem diff rồi mới gộp. Tác vụ theo lịch hợp cho việc lặp lại như tóm tắt issue mới.",
+        "Give each task its own worktree so changes don't mix. Read the diff before merging. Scheduled tasks suit recurring work such as summarising new issues.",
+        [[`git worktree list
+git diff main...fix-cart
+git worktree remove ../shop-fix-cart`, "", "sh"]]]
+    ]]
+  ],
+  "gemini": [
+    ["Dùng Gemini Desktop", "Using Gemini Desktop", [
+      ["Gọi nhanh", "Quick access",
+        "Bấm `Alt+Space` trên Windows hoặc `Option+Space` trên Mac để mở Gemini trên cửa sổ đang làm việc. App đọc được Gmail, Drive, Docs và Calendar khi bạn cho phép.",
+        "Press `Alt+Space` on Windows or `Option+Space` on a Mac to open Gemini over the current window. It can read Gmail, Drive, Docs and Calendar once you allow it.",
+        []],
+      ["Hỏi cho dev", "Developer questions",
+        "Dán log hoặc đoạn code kèm phiên bản đang dùng và điều đã thử. Kiểm tra lại câu trả lời với docs chính thức. Muốn sửa code trong repo thì dùng Antigravity.",
+        "Paste the log or code with your versions and what you've tried. Check answers against the official docs. To change code in a repo, use Antigravity.",
+        [[`Node 22, Express 5. This route hangs when the database is down.
+I tried a try/catch and it is never reached. What am I missing?`, "", "text"]]]
+    ]]
+  ],
+  "vite": [
+    ["Dùng Vite", "Using Vite", [
+      ["Dev và build", "Dev and build",
+        "Lúc dev, Vite đưa thẳng ES module cho trình duyệt nên khởi động nhanh. Vite không kiểm tra kiểu TypeScript, phải chạy `tsc` riêng.",
+        "In development Vite serves ES modules straight to the browser, so it starts fast. Vite doesn't type-check TypeScript; run `tsc` separately.",
+        [[`npm create vite@latest shop -- --template react-ts
+npm run dev
+npx tsc --noEmit && npx vite build
+npx vite preview`, "", "sh"]]],
+      ["Cấu hình", "Configuration",
+        "`server.proxy` chuyển request API sang backend để khỏi vướng CORS khi dev. `base` cần đặt khi web nằm trong thư mục con.",
+        "`server.proxy` forwards API calls to your backend and avoids CORS in development. Set `base` when the site lives in a subfolder.",
+        [[`import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  base: "/shop/",
+  resolve: { alias: { "@": "/src" } },
+  server: { proxy: { "/api": "http://localhost:8000" } }
+});`, ""]]],
+      ["Biến môi trường và tài nguyên", "Env variables and assets",
+        "Chỉ biến bắt đầu bằng `VITE_` mới có trong code, và giá trị nằm công khai trong bundle. Vì vậy không để khóa bí mật ở đó.",
+        "Only variables starting with `VITE_` reach your code, and their values are public in the bundle. Never put secrets there.",
+        [[`const api = import.meta.env.VITE_API_URL;
+import logo from "./logo.svg";                       // hashed URL
+const pages = import.meta.glob("./pages/*.tsx");     // lazy imports
+if (import.meta.env.DEV) console.log("dev only");`, ""]]]
+    ]]
+  ],
+  "webpack": [
+    ["Dùng webpack", "Using webpack", [
+      ["Entry, loader, plugin", "Entry, loaders, plugins",
+        "webpack chỉ hiểu JavaScript và JSON. Loader đổi loại file khác thành module, plugin can thiệp vào toàn bộ quá trình. Loader chạy từ phải sang trái.",
+        "webpack understands only JavaScript and JSON. Loaders turn other files into modules and plugins act on the whole build. Loaders run right to left.",
+        [[`const HtmlWebpackPlugin = require("html-webpack-plugin");
+
+module.exports = {
+  entry: "./src/index.js",
+  output: { filename: "[name].[contenthash].js", clean: true },
+  module: { rules: [
+    { test: /\\.css$/, use: ["style-loader", "css-loader"] },
+    { test: /\\.(png|svg)$/, type: "asset" }
+  ] },
+  plugins: [new HtmlWebpackPlugin({ template: "./src/index.html" })]
+};`, ""]]],
+      ["Tách bundle", "Code splitting",
+        "`import()` tạo chunk tải khi cần. Tách thư viện ra chunk riêng để trình duyệt cache lâu hơn.",
+        "`import()` creates a chunk loaded on demand. Put libraries in their own chunk so browsers cache them longer.",
+        [[`button.onclick = async () => {
+  const { openEditor } = await import("./editor.js");
+  openEditor();
+};
+// webpack.config.js
+optimization: { splitChunks: { chunks: "all" }, runtimeChunk: "single" }`, ""]]],
+      ["Build chậm hoặc nặng", "Slow or heavy builds",
+        "Bật cache trên đĩa để build lại nhanh. Xem bundle có gì trước khi tối ưu.",
+        "Enable the disk cache for quick rebuilds. Look at what's in the bundle before optimising.",
+        [[`npx webpack --mode production --json > stats.json
+npx webpack-bundle-analyzer stats.json
+npx webpack serve --mode development`, "", "sh"],
+        [`module.exports = { cache: { type: "filesystem" }, devtool: "source-map" };`, ""]]]
+    ]]
+  ],
+  "rollup": [
+    ["Dùng Rollup", "Using Rollup", [
+      ["Đóng gói thư viện", "Bundling a library",
+        "Rollup hợp cho thư viện: đầu ra gọn và loại code không dùng tốt. Đánh dấu dependency là `external` để không đóng gói kèm.",
+        "Rollup suits libraries: clean output and good tree shaking. Mark dependencies `external` so they aren't bundled in.",
+        [[`import typescript from "@rollup/plugin-typescript";
+
+export default {
+  input: "src/index.ts",
+  external: ["react", /^react\\//],
+  output: [
+    { file: "dist/index.js", format: "es", sourcemap: true },
+    { file: "dist/index.cjs", format: "cjs", exports: "named" }
+  ],
+  plugins: [typescript()]
+};`, ""]]],
+      ["package.json cho thư viện", "package.json for a library",
+        "`exports` chỉ rõ file cho từng cách import, `types` phải đứng đầu. `sideEffects: false` cho bundler của người dùng bỏ phần không dùng.",
+        "`exports` maps each import style to a file, with `types` first. `sideEffects: false` lets users' bundlers drop unused parts.",
+        [[`{
+  "name": "my-lib",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "peerDependencies": { "react": ">=18" }
+}`, ""]]],
+      ["Viết plugin", "Writing a plugin",
+        "Plugin là object có các hook. Vite dùng chung giao diện này, nên nhiều plugin chạy được ở cả hai.",
+        "A plugin is an object of hooks. Vite shares this interface, so many plugins work in both.",
+        [[`export function textFiles() {
+  return {
+    name: "text-files",
+    transform(code, id) {
+      if (!id.endsWith(".txt")) return null;
+      return { code: \`export default \${JSON.stringify(code)}\`, map: null };
+    }
+  };
+}`, ""]]]
+    ]]
+  ],
+  "gradle": [
+    ["Dùng Gradle", "Using Gradle", [
+      ["File build", "The build file",
+        "Luôn chạy qua wrapper `./gradlew` để cả đội dùng cùng phiên bản. `toolchain` chọn bản JDK riêng cho dự án.",
+        "Always run the `./gradlew` wrapper so the team shares one version. `toolchain` selects the project's JDK.",
+        [[`plugins {
+    java
+    application
+}
+repositories { mavenCentral() }
+dependencies {
+    implementation("com.google.guava:guava:33.4.0-jre")
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+application { mainClass = "com.example.App" }
+tasks.test { useJUnitPlatform() }`, ""]]],
+      ["Lệnh và dependency", "Commands and dependencies",
+        "`implementation` giấu dependency khỏi người dùng thư viện, `api` thì lộ ra. Xung đột phiên bản được chọn theo bản cao nhất.",
+        "`implementation` hides a dependency from library users, while `api` exposes it. Version conflicts resolve to the highest version.",
+        [[`./gradlew build
+./gradlew test --tests "*UserTest"
+./gradlew dependencies --configuration runtimeClasspath
+./gradlew dependencyInsight --dependency guava`, "", "sh"]]],
+      ["Task và cache", "Tasks and caching",
+        "Khai rõ input và output thì Gradle bỏ qua task không đổi. Phiên bản dùng chung để trong `gradle/libs.versions.toml`.",
+        "Declare inputs and outputs and Gradle skips unchanged tasks. Keep shared versions in `gradle/libs.versions.toml`.",
+        [[`tasks.register("writeVersion") {
+    val out = layout.buildDirectory.file("version.txt")
+    val v = version.toString()
+    inputs.property("version", v)
+    outputs.file(out)
+    doLast { out.get().asFile.writeText(v) }
+}`, ""],
+        [`org.gradle.caching=true
+org.gradle.parallel=true
+org.gradle.configuration-cache=true`, ""]]]
+    ]]
+  ],
+  "maven": [
+    ["Dùng Maven", "Using Maven", [
+      ["pom.xml", "pom.xml",
+        "Dự án được định danh bằng group, artifact, version. Scope `test` và `provided` không đi vào bản chạy.",
+        "A project is identified by group, artifact and version. The `test` and `provided` scopes stay out of the runtime.",
+        [[`<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>shop</artifactId>
+  <version>1.0.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.4</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>`, ""]]],
+      ["Vòng đời build", "The build lifecycle",
+        "Các pha chạy theo thứ tự: `compile`, `test`, `package`, `verify`, `install`, `deploy`. Gọi một pha là chạy mọi pha trước nó.",
+        "Phases run in order: `compile`, `test`, `package`, `verify`, `install`, `deploy`. Calling one runs everything before it.",
+        [[`./mvnw verify
+./mvnw test -Dtest=UserTest
+./mvnw package -DskipTests
+./mvnw -pl web -am package`, "", "sh"]]],
+      ["Xung đột phiên bản", "Version conflicts",
+        "Maven chọn bản gần gốc nhất trong cây dependency, không phải bản cao nhất. Ép phiên bản ở `dependencyManagement`.",
+        "Maven picks the version nearest the root of the tree, not the highest. Force versions in `dependencyManagement`.",
+        [[`./mvnw dependency:tree -Dincludes=com.google.guava
+./mvnw dependency:analyze
+./mvnw versions:display-dependency-updates`, "", "sh"]]]
+    ]]
+  ],
+  "cmake": [
+    ["Dùng CMake", "Using CMake", [
+      ["Target", "Targets",
+        "CMake sinh file build cho Ninja, Make hay Visual Studio. Gắn mọi thiết lập vào target. `PUBLIC` truyền tiếp cho nơi dùng, `PRIVATE` thì không.",
+        "CMake generates build files for Ninja, Make or Visual Studio. Attach settings to targets. `PUBLIC` passes them to consumers and `PRIVATE` doesn't.",
+        [[`cmake_minimum_required(VERSION 3.25)
+project(shop LANGUAGES CXX)
+
+add_library(core src/core.cpp)
+target_include_directories(core PUBLIC include)
+target_compile_features(core PUBLIC cxx_std_20)
+
+add_executable(shop src/main.cpp)
+target_link_libraries(shop PRIVATE core)`, ""]]],
+      ["Cấu hình và build", "Configuring and building",
+        "Build trong thư mục riêng, không lẫn với mã nguồn. Preset lưu cấu hình dùng chung cho máy dev và CI.",
+        "Build in a separate folder, away from the source. Presets store settings shared by developers and CI.",
+        [[`cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix ./out`, "", "sh"]]],
+      ["Thư viện ngoài", "External libraries",
+        "`find_package` tìm thư viện đã cài. `FetchContent` tải mã nguồn về khi cấu hình, nên ghim vào một tag hoặc commit.",
+        "`find_package` locates installed libraries. `FetchContent` downloads source while configuring, so pin a tag or commit.",
+        [[`include(FetchContent)
+FetchContent_Declare(googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.15.2)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+add_executable(tests tests/core_test.cpp)
+target_link_libraries(tests PRIVATE core GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(tests)`, ""]]]
+    ]]
+  ],
+  "jest": [
+    ["Dùng Jest", "Using Jest", [
+      ["Test và matcher", "Tests and matchers",
+        "`toBe` so bằng `Object.is`, `toEqual` so nội dung. Test bất đồng bộ phải `await`, nếu quên thì test luôn qua.",
+        "`toBe` compares with `Object.is` and `toEqual` by content. `await` async assertions; forget it and the test always passes.",
+        [[`describe("cart", () => {
+  test("adds up prices", () => {
+    expect(total([{ price: 2 }, { price: 3 }])).toBe(5);
+  });
+  test.each([[0, "0.00"], [1.5, "1.50"]])("formats %p", (value, text) => {
+    expect(format(value)).toBe(text);
+  });
+  test("rejects an unknown id", async () => {
+    await expect(load("nope")).rejects.toThrow("Not found");
+  });
+});`, ""]]],
+      ["Mock", "Mocks",
+        "`jest.fn` ghi lại lần gọi, `jest.mock` thay cả module. Chỉ giả phần ở ranh giới như mạng và thời gian, giả quá nhiều thì test không còn ý nghĩa.",
+        "`jest.fn` records calls and `jest.mock` replaces a module. Fake only the edges, such as network and time; too many mocks make a test meaningless.",
+        [[`jest.mock("./mailer");
+const { send } = require("./mailer");
+
+test("emails the buyer", async () => {
+  send.mockResolvedValue({ ok: true });
+  await checkout({ email: "an@example.com" });
+  expect(send).toHaveBeenCalledWith("an@example.com", expect.any(String));
+});
+afterEach(() => jest.clearAllMocks());`, ""]]],
+      ["Dòng lệnh", "Command line",
+        "`--watch` chỉ chạy test liên quan tới file vừa sửa. Kiểm tra kỹ snapshot trước khi cập nhật bằng `-u`.",
+        "`--watch` runs only tests related to changed files. Review snapshots before updating them with `-u`.",
+        [[`npx jest --watch
+npx jest cart -t "adds up"
+npx jest --coverage
+npx jest -u`, "", "sh"]]]
+    ]]
+  ],
+  "vitest": [
+    ["Dùng Vitest", "Using Vitest", [
+      ["Viết test", "Writing tests",
+        "API gần giống Jest, dùng chung cấu hình với Vite nên hiểu sẵn TypeScript, JSX và alias.",
+        "The API is close to Jest and shares Vite's config, so TypeScript, JSX and aliases already work.",
+        [[`import { expect, test, vi } from "vitest";
+import { debounce } from "./debounce";
+
+test("runs once after the delay", () => {
+  vi.useFakeTimers();
+  const fn = vi.fn();
+  const run = debounce(fn, 100);
+  run(); run();
+  vi.advanceTimersByTime(100);
+  expect(fn).toHaveBeenCalledTimes(1);
+  vi.useRealTimers();
+});`, ""]]],
+      ["Test component", "Testing components",
+        "Chạy trong `jsdom` cùng Testing Library. Tìm phần tử theo vai trò và nhãn như người dùng thấy, không theo class.",
+        "Run in `jsdom` with Testing Library. Find elements by role and label, as users do, not by class.",
+        [[`// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+test("counts clicks", async () => {
+  render(<Counter />);
+  await userEvent.click(screen.getByRole("button", { name: "Add" }));
+  expect(screen.getByText("Count: 1")).toBeTruthy();
+});`, ""]]],
+      ["Cấu hình và lệnh", "Configuration and commands",
+        "`vitest` ở chế độ theo dõi, `vitest run` chạy một lần cho CI.",
+        "`vitest` watches for changes; `vitest run` runs once for CI.",
+        [[`import { defineConfig } from "vitest/config";
+export default defineConfig({
+  test: { setupFiles: "./test/setup.ts", coverage: { provider: "v8", thresholds: { lines: 80 } } }
+});`, ""],
+        [`npx vitest
+npx vitest run --coverage
+npx vitest --ui`, "", "sh"]]]
+    ]]
+  ],
+  "playwright": [
+    ["Dùng Playwright", "Using Playwright", [
+      ["Locator và kiểm tra", "Locators and assertions",
+        "Locator tự chờ phần tử sẵn sàng. `expect` của Playwright thử lại tới khi đúng hoặc hết giờ, nên không cần chờ bằng số giây cố định.",
+        "Locators wait for elements to be ready. Playwright's `expect` retries until it passes or times out, so there's no need for fixed sleeps.",
+        [[`import { expect, test } from "@playwright/test";
+
+test("user can sign in", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("an@example.com");
+  await page.getByLabel("Password").fill("test-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+});`, ""]]],
+      ["Giả API", "Mocking APIs",
+        "`page.route` chặn request để thử trạng thái khó tạo như lỗi 500. Dùng `request` để chuẩn bị dữ liệu nhanh hơn bấm qua giao diện.",
+        "`page.route` intercepts requests to reach hard states such as a 500. Use `request` to set up data faster than clicking through the UI.",
+        [[`test("shows an error", async ({ page }) => {
+  await page.route("**/api/orders", (route) => route.fulfill({ status: 500 }));
+  await page.goto("/orders");
+  await expect(page.getByRole("alert")).toContainText("Try again");
+});`, ""]]],
+      ["Cấu hình và gỡ lỗi", "Configuration and debugging",
+        "Trace ghi lại từng bước, DOM và mạng, mở ra xem được lỗi xảy ra trên CI.",
+        "Traces record every step, the DOM and the network, so you can inspect failures that happened in CI.",
+        [[`export default defineConfig({
+  use: { baseURL: "http://localhost:3000", trace: "on-first-retry" },
+  retries: process.env.CI ? 2 : 0,
+  webServer: { command: "npm run start", url: "http://localhost:3000", reuseExistingServer: !process.env.CI },
+  projects: [{ name: "chromium", use: devices["Desktop Chrome"] }, { name: "mobile", use: devices["Pixel 7"] }]
+});`, ""],
+        [`npx playwright test --ui
+npx playwright codegen http://localhost:3000
+npx playwright show-trace trace.zip`, "", "sh"]]]
+    ]]
+  ],
+  "cypress": [
+    ["Dùng Cypress", "Using Cypress", [
+      ["Lệnh và tự thử lại", "Commands and retrying",
+        "Lệnh `cy` xếp vào hàng đợi, không trả về Promise nên không dùng `await`. Truy vấn và `should` tự thử lại tới khi đạt.",
+        "`cy` commands are queued and don't return Promises, so don't `await` them. Queries and `should` retry until they pass.",
+        [[`describe("todos", () => {
+  beforeEach(() => cy.visit("/"));
+
+  it("adds a todo", () => {
+    cy.get("[data-cy=new]").type("Buy milk{enter}");
+    cy.get("[data-cy=item]").should("have.length", 1).first().should("contain", "Buy milk");
+  });
+});`, ""]]],
+      ["Chặn request", "Intercepting requests",
+        "`cy.intercept` giả phản hồi hoặc chờ request thật bằng alias, tránh `cy.wait` với số mili giây.",
+        "`cy.intercept` stubs responses or waits for real requests by alias, instead of `cy.wait` with milliseconds.",
+        [[`cy.intercept("GET", "/api/users", { fixture: "users.json" }).as("users");
+cy.visit("/users");
+cy.wait("@users");
+cy.contains("An").should("be.visible");`, ""]]],
+      ["Đăng nhập và CI", "Login and CI",
+        "`cy.session` nhớ phiên đăng nhập giữa các test. Đăng nhập bằng API thay vì qua giao diện mỗi lần.",
+        "`cy.session` caches a login between tests. Sign in through the API rather than the UI each time.",
+        [[`Cypress.Commands.add("login", (email) => {
+  cy.session(email, () => {
+    cy.request("POST", "/api/login", { email, password: "test-password" });
+  });
+});`, ""],
+        [`npx cypress open
+npx cypress run --browser chrome --spec "cypress/e2e/login.cy.js"`, "", "sh"]]]
+    ]]
+  ],
+  "selenium": [
+    ["Dùng Selenium", "Using Selenium", [
+      ["Điều khiển trình duyệt", "Driving a browser",
+        "Selenium Manager tự tải driver phù hợp. Đóng bằng `quit` để không còn tiến trình trình duyệt chạy ngầm.",
+        "Selenium Manager downloads the right driver. Close with `quit` so no browser process is left behind.",
+        [[`from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+options = webdriver.ChromeOptions()
+options.add_argument("--headless=new")
+driver = webdriver.Chrome(options=options)
+try:
+    driver.get("https://example.com")
+    print(driver.find_element(By.TAG_NAME, "h1").text)
+finally:
+    driver.quit()`, ""]]],
+      ["Chờ đúng cách", "Waiting properly",
+        "Chờ theo điều kiện bằng `WebDriverWait`, không dùng `time.sleep`. Đừng trộn implicit wait với explicit wait.",
+        "Wait for a condition with `WebDriverWait`, not `time.sleep`. Don't mix implicit and explicit waits.",
+        [[`from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+wait = WebDriverWait(driver, 10)
+wait.until(EC.element_to_be_clickable((By.ID, "submit"))).click()
+wait.until(EC.url_contains("/dashboard"))`, ""]]],
+      ["Page Object và Grid", "Page Objects and Grid",
+        "Gom selector của mỗi trang vào một class, giao diện đổi thì sửa một chỗ. Grid chạy test trên nhiều trình duyệt cùng lúc.",
+        "Keep each page's selectors in one class, so a UI change is fixed in one place. Grid runs tests on many browsers at once.",
+        [[`class LoginPage:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def sign_in(self, email, password):
+        self.driver.find_element(By.ID, "email").send_keys(email)
+        self.driver.find_element(By.ID, "password").send_keys(password)
+        self.driver.find_element(By.CSS_SELECTOR, "button[type=submit]").click()`, ""],
+        [`docker run -d -p 4444:4444 --shm-size=2g selenium/standalone-chrome`, "", "sh"]]]
+    ]]
+  ],
+  "postman": [
+    ["Dùng Postman", "Using Postman", [
+      ["Collection và biến", "Collections and variables",
+        "Gom request vào collection, đặt địa chỉ và token vào biến theo môi trường. Token để ở giá trị cục bộ, đừng chia sẻ lên workspace chung.",
+        "Group requests in a collection and keep addresses and tokens in environment variables. Store tokens as local values, not in a shared workspace.",
+        [[`GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}`, ""]]],
+      ["Script kiểm tra", "Test scripts",
+        "Script chạy sau phản hồi để kiểm tra và lưu giá trị cho request kế tiếp.",
+        "Scripts run after the response to check it and save values for the next request.",
+        [[`pm.test("status is 201", () => pm.response.to.have.status(201));
+pm.test("has an id", () => {
+  const body = pm.response.json();
+  pm.expect(body.id).to.be.a("number");
+  pm.environment.set("userId", body.id);
+});`, ""]]],
+      ["Chạy trong CI", "Running in CI",
+        "Newman chạy collection từ dòng lệnh, trả mã lỗi khi có test hỏng.",
+        "Newman runs a collection from the command line and exits non-zero when a test fails.",
+        [[`npm install -g newman
+newman run shop.postman_collection.json -e staging.postman_environment.json --reporters cli,junit`, "", "sh"]]]
+    ]]
+  ],
+  "git": [
+    ["Git hằng ngày", "Everyday Git", [
+      ["Ba vùng", "The three areas",
+        "File đi từ thư mục làm việc, qua staging, rồi vào commit. `git add -p` cho chọn từng đoạn, nhờ đó mỗi commit chỉ chứa một việc.",
+        "Files move from the working tree to staging, then into a commit. `git add -p` picks individual hunks, so each commit does one thing.",
+        [[`git status --short
+git add -p
+git diff --staged
+git commit -m "Fix rounding in cart total"
+git log --oneline --graph --all`, "", "sh"]]],
+      ["Nhánh và merge", "Branches and merging",
+        "Nhánh chỉ là con trỏ tới một commit nên tạo rất nhẹ. Khi conflict, sửa phần nằm giữa các dấu, `add` lại rồi tiếp tục.",
+        "A branch is just a pointer to a commit, so it's cheap. On a conflict, fix the text between the markers, `add` the file and continue.",
+        [[`git switch -c fix-cart
+git fetch origin
+git rebase origin/main
+git push -u origin fix-cart`, "", "sh"],
+        [`<<<<<<< HEAD
+const tax = 0.1;
+=======
+const tax = config.tax;
+>>>>>>> fix-cart`, ""]]],
+      ["Sửa sai", "Undoing things",
+        "`restore` bỏ thay đổi trong file, `revert` tạo commit đảo ngược và an toàn cho nhánh chung, `reset` dời nhánh nên chỉ dùng với commit chưa push. Lỡ mất commit thì tìm trong `reflog`.",
+        "`restore` discards file changes, `revert` adds a reversing commit and is safe on shared branches, and `reset` moves the branch, so use it only on unpushed commits. `reflog` finds lost commits.",
+        [[`git restore src/cart.js
+git restore --staged .env
+git commit --amend --no-edit
+git revert a1b2c3d
+git reset --soft HEAD~1
+git reflog`, "", "sh"]]]
+    ]],
+    ["Làm việc với lịch sử", "Working with history", [
+      ["Rebase tương tác", "Interactive rebase",
+        "Gộp và sắp xếp commit trước khi mở pull request. Không rebase nhánh mà người khác đang dùng. Khi push lại thì dùng `--force-with-lease` để không đè lên commit của người khác.",
+        "Squash and reorder commits before opening a pull request. Don't rebase branches others are using. Push with `--force-with-lease` so you don't overwrite someone's commits.",
+        [[`git rebase -i origin/main
+git push --force-with-lease`, "", "sh"],
+        [`pick   a1b2c3d Add discount field
+fixup  d4e5f6a typo
+reword 0a1b2c3 wip`, "", "text"]]],
+      ["Tìm commit gây lỗi", "Finding a bad commit",
+        "`bisect` tìm nhị phân giữa bản tốt và bản lỗi. `log -S` tìm commit thêm hoặc xóa một đoạn chữ.",
+        "`bisect` does a binary search between a good and a bad version. `log -S` finds commits that added or removed a string.",
+        [[`git bisect start HEAD v1.2.0
+git bisect run npm test
+git bisect reset
+git log -S "calculateTax" --oneline
+git blame -L 10,20 src/cart.js`, "", "sh"]]],
+      ["Stash, worktree, .gitignore", "Stash, worktrees, .gitignore",
+        "Worktree mở nhánh thứ hai ở thư mục khác, tiện hơn stash khi cần sửa gấp. `.gitignore` không có tác dụng với file đã được theo dõi. Khóa bí mật đã lỡ push thì phải thu hồi, xóa khỏi lịch sử là chưa đủ.",
+        "A worktree checks out a second branch in another folder, handier than stash for urgent fixes. `.gitignore` doesn't affect files already tracked. Revoke any secret you pushed: removing it from history isn't enough.",
+        [[`git worktree add ../shop-hotfix main
+git stash push -m "half done" && git stash pop
+git rm --cached .env`, "", "sh"]]]
+    ]]
+  ],
+  "github": [
+    ["Dùng GitHub", "Using GitHub", [
+      ["Pull request", "Pull requests",
+        "Pull request nhỏ được review nhanh và kỹ hơn. Ghi rõ vì sao thay đổi và cách kiểm tra. `Closes #12` tự đóng issue khi merge.",
+        "Small pull requests get faster, better reviews. Say why the change is needed and how to test it. `Closes #12` closes the issue on merge.",
+        [[`gh pr create --fill --draft
+gh pr checks --watch
+gh pr checkout 42
+gh pr merge --squash --delete-branch`, "", "sh"]]],
+      ["Bảo vệ nhánh", "Protecting branches",
+        "Ruleset bắt buộc pull request, review và CI xanh trước khi vào `main`. `CODEOWNERS` tự gán người review theo thư mục.",
+        "Rulesets require pull requests, reviews and green CI before `main`. `CODEOWNERS` assigns reviewers by folder.",
+        [[`# .github/CODEOWNERS
+*            @org/web
+/infra/      @org/platform
+/docs/       @org/writers`, ""]]],
+      ["Dòng lệnh và API", "CLI and API",
+        "`gh api` gọi thẳng API với tài khoản đã đăng nhập. Release kèm file build tạo được bằng một lệnh.",
+        "`gh api` calls the API with your login. One command creates a release with build files.",
+        [[`gh issue list --label bug --state open
+gh api repos/{owner}/{repo}/actions/runs --jq '.workflow_runs[0].conclusion'
+gh release create v1.2.0 dist/*.zip --generate-notes
+gh secret set DEPLOY_KEY < key.txt`, "", "sh"]]]
+    ]]
+  ],
+  "gitlab": [
+    ["Dùng GitLab", "Using GitLab", [
+      ["Pipeline", "Pipelines",
+        "Mọi thứ khai trong `.gitlab-ci.yml`. Job cùng stage chạy song song, `needs` cho job chạy sớm mà không chờ cả stage.",
+        "Everything goes in `.gitlab-ci.yml`. Jobs in a stage run in parallel, and `needs` lets a job start without waiting for the whole stage.",
+        [[`stages: [test, build, deploy]
+
+test:
+  stage: test
+  image: node:22
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm
+    - npm test
+
+deploy:
+  stage: deploy
+  script: ./deploy.sh
+  environment: { name: production, url: https://shop.example.com }
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual`, ""]]],
+      ["Merge request", "Merge requests",
+        "Tạo merge request ngay khi push. Thêm `workflow` để không bị chạy hai pipeline cho cùng một commit.",
+        "Create a merge request right from the push. Add `workflow` so one commit doesn't run two pipelines.",
+        [[`git push -o merge_request.create -o merge_request.target=main
+glab mr checkout 42
+glab ci lint`, "", "sh"],
+        [`workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH`, ""]]],
+      ["Registry và tự host", "Registry and self-hosting",
+        "Mỗi dự án có sẵn container registry. Bản tự host cần nhiều RAM và phải sao lưu cả file cấu hình bí mật, thiếu file đó thì không giải mã được biến CI.",
+        "Each project includes a container registry. Self-hosting needs plenty of RAM and a backup of the secrets file too: without it CI variables can't be decrypted.",
+        [[`build:
+  image: docker:28
+  services: [docker:28-dind]
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"`, ""]]]
+    ]]
+  ],
+  "bitbucket": [
+    ["Dùng Bitbucket", "Using Bitbucket", [
+      ["Pipelines", "Pipelines",
+        "Mỗi step chạy trong một container riêng, truyền file cho nhau bằng `artifacts`.",
+        "Each step runs in its own container and passes files along through `artifacts`.",
+        [[`image: node:22
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Test
+          caches: [node]
+          script: [npm ci, npm test]
+  branches:
+    main:
+      - step:
+          name: Build
+          script: [npm ci, npm run build]
+          artifacts: [dist/**]
+      - step:
+          name: Deploy
+          deployment: production
+          trigger: manual
+          script: [./deploy.sh]`, ""]]],
+      ["Nối với Jira", "Connecting to Jira",
+        "Ghi mã issue vào tên nhánh, commit hoặc tiêu đề pull request, Jira tự hiện trạng thái. Smart Commit ghi được cả thời gian và chuyển trạng thái.",
+        "Put the issue key in the branch name, commit or pull request title and Jira shows the status. Smart Commits can also log time and move the issue.",
+        [[`git switch -c SHOP-42-fix-cart
+git commit -m "SHOP-42 #time 1h #comment Fix rounding"`, "", "sh"]]]
+    ]]
+  ],
+  "gitbucket": [
+    ["Dùng GitBucket", "Using GitBucket", [
+      ["Chạy server", "Running the server",
+        "GitBucket là một file WAR, chỉ cần Java. Tài khoản đầu tiên là `root`, mật khẩu `root`, đổi ngay sau khi đăng nhập. Dữ liệu nằm trong một thư mục nên sao lưu cả thư mục đó.",
+        "GitBucket is one WAR file and needs only Java. The first account is `root` with password `root`: change it right after signing in. Data sits in one folder, so back up that folder.",
+        [[`java -jar gitbucket.war --port=8080 --gitbucket.home=/srv/gitbucket
+docker run -d -p 8080:8080 -v gitbucket:/gitbucket gitbucket/gitbucket`, "", "sh"]]],
+      ["API và CI", "API and CI",
+        "API đi theo dạng của GitHub với đường dẫn `/api/v3`, nên nhiều công cụ dùng lại được. GitBucket không có CI sẵn, thường nối webhook sang Jenkins.",
+        "The API follows GitHub's at `/api/v3`, so many tools work with it. There's no built-in CI, so a webhook to Jenkins is the usual setup.",
+        [[`curl -H "Authorization: token $TOKEN" http://git.internal:8080/api/v3/repos/an/shop
+git clone http://git.internal:8080/git/an/shop.git`, "", "sh"]]]
+    ]]
+  ],
+  "docker": [
+    ["Image và container", "Images and containers", [
+      ["Chạy container", "Running containers",
+        "Image là bản mẫu chỉ đọc, container là tiến trình chạy từ image. `-p 127.0.0.1:...` chỉ mở cổng cho máy mình, còn `-p 5432:5432` mở ra mọi địa chỉ mạng.",
+        "An image is a read-only template and a container is a process started from it. `-p 127.0.0.1:...` exposes a port only locally, while `-p 5432:5432` opens it on every interface.",
+        [[`docker run -d --name db -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=dev -v pgdata:/var/lib/postgresql postgres:18
+docker logs -f db
+docker exec -it db psql -U postgres
+docker stop db && docker rm db`, "", "sh"]]],
+      ["Dockerfile", "Dockerfile",
+        "Mỗi lệnh tạo một layer được cache. Chép file dependency trước rồi mới chép code, sửa code sẽ không phải cài lại. Multi-stage giữ image cuối nhỏ, và chạy bằng user thường thay vì root.",
+        "Each instruction is a cached layer. Copy dependency files before the code so code edits don't trigger a reinstall. Multi-stage builds keep the final image small, and run as a normal user instead of root.",
+        [[`FROM node:22-slim AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build && npm prune --omit=dev
+
+FROM node:22-slim
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/server.js"]`, ""]]],
+      ["Volume và .dockerignore", "Volumes and .dockerignore",
+        "Dữ liệu trong container mất khi xóa container, nên để ở volume. `.dockerignore` giữ `node_modules` và khóa bí mật ngoài image.",
+        "Data inside a container goes away with it, so keep it in a volume. `.dockerignore` keeps `node_modules` and secrets out of the image.",
+        [[`node_modules
+dist
+.git
+.env*`, ""],
+        [`docker volume ls
+docker system df
+docker image prune`, "", "sh"]]]
+    ]],
+    ["Compose và production", "Compose and production", [
+      ["Docker Compose", "Docker Compose",
+        "Các service gọi nhau bằng tên, ở đây `api` nối tới host `db`. `depends_on` kèm `service_healthy` chờ tới khi database sẵn sàng thật.",
+        "Services reach each other by name: here `api` connects to host `db`. `depends_on` with `service_healthy` waits until the database is really ready.",
+        [[`services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://postgres:dev@db:5432/postgres
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:18
+    environment: { POSTGRES_PASSWORD: dev }
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+volumes:
+  pgdata:`, ""],
+        [`docker compose up -d --build
+docker compose logs -f api
+docker compose down`, "", "sh"]]],
+      ["Dừng đúng cách và bí mật khi build", "Clean shutdown and build secrets",
+        "Dùng `CMD` dạng mảng để app nhận được SIGTERM. Không truyền token qua `ARG` vì nó nằm lại trong lịch sử image, dùng secret mount.",
+        "Use the array form of `CMD` so the app receives SIGTERM. Don't pass tokens through `ARG`, since they stay in the image history; use a secret mount.",
+        [[`RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci`, ""],
+        [`docker build --secret id=npmrc,src=$HOME/.npmrc -t shop:1.2.0 .
+docker run --init --memory 512m --read-only --tmpfs /tmp shop:1.2.0`, "", "sh"]]],
+      ["Build nhiều kiến trúc", "Multi-platform builds",
+        "Máy Mac chip ARM build ra image ARM, server x86 không chạy được. Chỉ rõ platform và gắn tag theo phiên bản, đừng chỉ dựa vào `latest`.",
+        "An ARM Mac builds ARM images that x86 servers can't run. State the platform and tag by version rather than relying on `latest`.",
+        [[`docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/an/shop:1.2.0 --push .
+docker scout cves shop:1.2.0`, "", "sh"]]]
+    ]]
+  ],
+  "podman": [
+    ["Dùng Podman", "Using Podman", [
+      ["Thay cho Docker", "In place of Docker",
+        "Lệnh gần như giống hệt Docker nhưng không có daemon và chạy bằng user thường. Nên ghi đủ tên registry của image.",
+        "Commands match Docker's almost exactly, with no daemon and no root. Write the full registry name of images.",
+        [[`podman run -d --name web -p 8080:80 docker.io/library/nginx
+podman ps
+podman build -t shop .
+podman machine init && podman machine start    # macOS, Windows`, "", "sh"]]],
+      ["Rootless", "Rootless",
+        "Root trong container được ánh xạ thành user thường ở máy chủ. Cổng dưới 1024 cần quyền. Trên máy có SELinux, thêm `:Z` khi mount để container đọc được.",
+        "Root inside the container maps to a normal user on the host. Ports below 1024 need extra permission. On SELinux hosts add `:Z` to mounts so the container can read them.",
+        [[`podman run --rm -v ./data:/data:Z alpine ls -l /data
+podman unshare cat /proc/self/uid_map`, "", "sh"]]],
+      ["Quadlet", "Quadlet",
+        "Quadlet biến file `.container` thành service systemd, container tự chạy lại sau khi khởi động máy.",
+        "Quadlet turns a `.container` file into a systemd service, so the container comes back after a reboot.",
+        [[`# ~/.config/containers/systemd/web.container
+[Container]
+Image=docker.io/library/nginx:1.29
+PublishPort=8080:80
+[Service]
+Restart=always
+[Install]
+WantedBy=default.target`, ""],
+        [`systemctl --user daemon-reload
+systemctl --user start web
+loginctl enable-linger $USER`, "", "sh"]]]
+    ]]
+  ],
+  "kiri": [
+    ["Dùng Kiri", "Using Kiri", [
+      ["Chạy container đầu tiên", "The first container",
+        "Kiri dùng lại Docker CLI qua một context riêng. Lệnh `kiri run`, `kiri ps` luôn gọi vào Kiri, còn `docker` theo context đang chọn.",
+        "Kiri reuses the Docker CLI through its own context. `kiri run` and `kiri ps` always target Kiri, while `docker` follows the current context.",
+        [[`brew install --cask libracoder/kiri/kiri      # macOS
+kiri run --rm hello-world
+docker context use kiri
+docker compose up -d`, "", "sh"]]],
+      ["Kubernetes và chia sẻ cổng", "Kubernetes and sharing a port",
+        "`kiri k8s start` dựng cluster k3s một node. `kiri share` tạo địa chỉ HTTPS công khai, nên đặt mật khẩu và tắt khi dùng xong.",
+        "`kiri k8s start` brings up a single-node k3s cluster. `kiri share` creates a public HTTPS address, so set a password and stop it when you're done.",
+        [[`kiri k8s start
+kubectl --context kiri get nodes
+kiri share 3000 --auth an:choose-a-password`, "", "sh"]]],
+      ["Khi có lỗi, quay lại Docker", "Troubleshooting and going back",
+        "Kiri còn ở bản 0.x, nên giữ sẵn đường quay về. Đổi context là đủ, image và volume của hai bên tách riêng.",
+        "Kiri is still at 0.x, so keep a way back. Switching the context is enough; images and volumes are separate on each side.",
+        [[`kiri doctor
+docker context ls
+docker context use desktop-linux`, "", "sh"]]]
+    ]]
+  ],
+  "orbstack": [
+    ["Dùng OrbStack", "Using OrbStack", [
+      ["Thay Docker Desktop", "Replacing Docker Desktop",
+        "Cài xong là lệnh `docker` chạy với OrbStack. Mỗi container có tên miền dạng `tên.orb.local`, không cần mở cổng.",
+        "After installing, the `docker` command uses OrbStack. Each container gets a domain such as `web.orb.local` with no published port.",
+        [[`brew install orbstack
+docker run -d --name web nginx
+curl http://web.orb.local
+docker context use orbstack`, "", "sh"]]],
+      ["Máy Linux", "Linux machines",
+        "Tạo máy Linux trong vài giây để thử lệnh hoặc service. Thư mục home của Mac được mount sẵn.",
+        "Create a Linux machine in seconds to try commands or services. Your Mac home folder is mounted in it.",
+        [[`orb create ubuntu dev
+orb -m dev
+ssh dev@orb
+orb delete dev`, "", "sh"]]]
+    ]]
+  ],
+  "kubernetes": [
+    ["Dùng Kubernetes", "Using Kubernetes", [
+      ["Deployment", "Deployments",
+        "Bạn khai trạng thái mong muốn, Kubernetes đưa cluster về đúng trạng thái đó. `requests` dùng để xếp chỗ, vượt `limits` bộ nhớ thì container bị tắt. Readiness quyết định khi nào pod nhận traffic.",
+        "You declare the desired state and Kubernetes moves the cluster there. `requests` drive scheduling, and exceeding a memory `limit` kills the container. Readiness decides when a pod gets traffic.",
+        [[`apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/an/shop:1.2.0
+          ports: [{ containerPort: 3000 }]
+          envFrom: [{ secretRef: { name: api-env } }]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          readinessProbe: { httpGet: { path: /health, port: 3000 } }`, ""]]],
+      ["Service và truy cập từ ngoài", "Services and outside access",
+        "Pod đổi IP liên tục, Service cho địa chỉ cố định theo label. Ingress hoặc Gateway API đưa HTTP từ ngoài vào, và cần cài controller mới chạy.",
+        "Pod IPs keep changing, so a Service gives a stable address by label. Ingress or the Gateway API brings HTTP in from outside, and needs a controller installed.",
+        [[`apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec:
+  selector: { app: api }
+  ports: [{ port: 80, targetPort: 3000 }]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: api }
+spec:
+  parentRefs: [{ name: public }]
+  hostnames: [shop.example.com]
+  rules: [{ backendRefs: [{ name: api, port: 80 }] }]`, ""]]],
+      ["Triển khai và quay lại", "Rolling out and back",
+        "Luôn xem trước bằng `diff`. Rollout thay pod dần dần, lỗi thì quay về bản trước.",
+        "Preview with `diff` first. A rollout replaces pods gradually, and you can undo it if something breaks.",
+        [[`kubectl diff -f k8s/
+kubectl apply -f k8s/
+kubectl rollout status deployment/api
+kubectl rollout undo deployment/api
+kubectl scale deployment/api --replicas=5`, "", "sh"]]],
+      ["Tìm lỗi", "Debugging",
+        "Bắt đầu với `describe`, phần Events thường nói rõ lý do. `CrashLoopBackOff` thì xem log của lần chạy trước. Secret chỉ mã hóa base64, không phải mã hóa bảo mật.",
+        "Start with `describe`: its Events usually give the reason. For `CrashLoopBackOff` read the previous run's logs. Secrets are only base64-encoded, which isn't encryption.",
+        [[`kubectl get pods -l app=api
+kubectl describe pod api-7d9f-x2x
+kubectl logs api-7d9f-x2x --previous
+kubectl exec -it deploy/api -- sh
+kubectl port-forward svc/api 8080:80
+kubectl get events --sort-by=.lastTimestamp`, "", "sh"]]]
+    ]]
+  ],
+  "github-actions": [
+    ["Dùng GitHub Actions", "Using GitHub Actions", [
+      ["Workflow CI", "A CI workflow",
+        "File trong `.github/workflows` chạy khi có sự kiện. `matrix` thử nhiều phiên bản cùng lúc. Luôn khai `permissions` ở mức thấp nhất.",
+        "Files in `.github/workflows` run on events. `matrix` tests several versions at once. Always set the lowest `permissions` you need.",
+        [[`name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-\${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix: { node: [22, 24] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "\${{ matrix.node }}", cache: npm }
+      - run: npm ci
+      - run: npm test`, ""]]],
+      ["Build và đẩy image", "Building and pushing an image",
+        "`GITHUB_TOKEN` có sẵn, chỉ cần cấp thêm `packages: write`. Cache của buildx giúp lần sau nhanh hơn.",
+        "`GITHUB_TOKEN` already exists; just grant `packages: write`. The buildx cache speeds up later runs.",
+        [[`jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: \${{ github.actor }}
+          password: \${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ghcr.io/\${{ github.repository }}:\${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max`, ""]]],
+      ["An toàn", "Security",
+        "Không chèn thẳng tiêu đề issue hay tên nhánh vào `run`, người ngoài có thể chèn lệnh, hãy đi qua `env`. Ghim action của bên thứ ba bằng SHA của commit. Lên cloud thì dùng OIDC thay cho khóa dài hạn.",
+        "Never insert issue titles or branch names straight into `run`, since outsiders can inject commands; go through `env`. Pin third-party actions to a commit SHA. Use OIDC for cloud access instead of long-lived keys.",
+        [[`steps:
+  - env:
+      TITLE: \${{ github.event.issue.title }}
+    run: echo "$TITLE"`, ""],
+        [`gh run list --limit 5
+gh run view --log-failed
+gh workflow run deploy.yml -f env=staging`, "", "sh"]]]
+    ]]
+  ],
+  "jenkins": [
+    ["Dùng Jenkins", "Using Jenkins", [
+      ["Jenkinsfile", "Jenkinsfile",
+        "Pipeline nằm trong repo cùng với code. Mỗi stage chạy được trên agent riêng, ví dụ một container.",
+        "The pipeline lives in the repo with the code. Each stage can run on its own agent, such as a container.",
+        [[`pipeline {
+  agent { docker { image 'node:22' } }
+  options { timeout(time: 20, unit: 'MINUTES'); disableConcurrentBuilds() }
+  stages {
+    stage('Test') {
+      steps { sh 'npm ci && npm test' }
+    }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps { sh './deploy.sh' }
+    }
+  }
+  post {
+    always { junit 'reports/*.xml' }
+    failure { echo 'Build failed' }
+  }
+}`, ""]]],
+      ["Credential", "Credentials",
+        "Lưu khóa trong Credentials và lấy ra bằng `withCredentials`, log sẽ tự che. Dùng nháy đơn để shell thay biến, nháy kép sẽ làm Groovy chèn khóa vào lệnh.",
+        "Store keys in Credentials and read them with `withCredentials`, which masks logs. Use single quotes so the shell expands the variable; double quotes make Groovy put the secret in the command.",
+        [[`withCredentials([string(credentialsId: 'deploy-token', variable: 'TOKEN')]) {
+  sh 'curl --fail -H "Authorization: Bearer $TOKEN" https://deploy.example.com'
+}`, ""]]],
+      ["Vận hành", "Operations",
+        "Controller chỉ điều phối, build chạy trên agent. Cập nhật Jenkins và plugin đều đặn vì lỗ hổng xuất hiện thường xuyên. Sao lưu `JENKINS_HOME`.",
+        "Let the controller coordinate and run builds on agents. Update Jenkins and its plugins regularly, since vulnerabilities appear often. Back up `JENKINS_HOME`.",
+        [[`docker run -d -p 127.0.0.1:8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`, "", "sh"]]]
+    ]]
+  ],
+  "terraform": [
+    ["Dùng Terraform", "Using Terraform", [
+      ["Resource và plan", "Resources and plans",
+        "Khai báo hạ tầng cần có, `plan` cho xem sẽ thêm, sửa, xóa gì. Đọc kỹ dòng `must be replaced` vì nó nghĩa là xóa rồi tạo lại.",
+        "Declare the infrastructure you want and `plan` shows what will be added, changed or destroyed. Watch for `must be replaced`: it means delete and recreate.",
+        [[`terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 6.0" }
+  }
+}
+provider "aws" { region = "ap-southeast-1" }
+
+variable "env" { type = string }
+
+resource "aws_s3_bucket" "assets" {
+  bucket = "shop-assets-\${var.env}"
+  lifecycle { prevent_destroy = true }
+}
+output "bucket" { value = aws_s3_bucket.assets.id }`, ""],
+        [`terraform init
+terraform fmt && terraform validate
+terraform plan -var env=dev -out=tf.plan
+terraform apply tf.plan`, "", "sh"]]],
+      ["State", "State",
+        "State ghi lại tài nguyên thật đang được quản lý, có thể chứa mật khẩu, nên không commit. Để ở backend chung có khóa để hai người không apply cùng lúc.",
+        "State records the real resources being managed and may contain passwords, so never commit it. Keep it in a shared backend with locking so two people can't apply at once.",
+        [[`terraform {
+  backend "s3" {
+    bucket       = "shop-tfstate"
+    key          = "prod/terraform.tfstate"
+    region       = "ap-southeast-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}`, ""]]],
+      ["Module, for_each, import", "Modules, for_each, import",
+        "`for_each` tạo nhiều tài nguyên theo khóa, thêm bớt không làm lệch phần còn lại như `count`. Khối `import` đưa tài nguyên tạo tay vào quản lý.",
+        "`for_each` creates resources by key, so adding or removing one doesn't shift the rest as `count` does. An `import` block brings hand-made resources under management.",
+        [[`module "bucket" {
+  source   = "./modules/bucket"
+  for_each = toset(["images", "backups"])
+  name     = "shop-\${each.key}"
+}
+import {
+  to = aws_s3_bucket.legacy
+  id = "shop-legacy"
+}`, ""]]]
+    ]]
+  ],
+  "ansible": [
+    ["Dùng Ansible", "Using Ansible", [
+      ["Inventory và playbook", "Inventory and playbooks",
+        "Ansible nối vào server qua SSH, không cần cài agent. Task mô tả trạng thái, chạy lại nhiều lần vẫn ra cùng kết quả.",
+        "Ansible connects over SSH with no agent. Tasks describe a state, so running them again gives the same result.",
+        [[`# inventory.ini
+[web]
+203.0.113.10
+203.0.113.11
+[web:vars]
+ansible_user=deploy`, ""],
+        [`- hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt: { name: nginx, state: present, update_cache: true }
+    - name: Copy the site config
+      ansible.builtin.template: { src: site.conf.j2, dest: /etc/nginx/conf.d/site.conf }
+      notify: Reload nginx
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service: { name: nginx, state: reloaded }`, ""]]],
+      ["Chạy an toàn", "Running safely",
+        "`--check --diff` cho xem trước thay đổi. `--limit` chạy thử một máy trước. Handler chỉ chạy khi task có thay đổi.",
+        "`--check --diff` previews changes. `--limit` tries one machine first. Handlers run only when a task changed something.",
+        [[`ansible -i inventory.ini web -m ping
+ansible-playbook -i inventory.ini site.yml --check --diff
+ansible-playbook -i inventory.ini site.yml --limit 203.0.113.10`, "", "sh"]]],
+      ["Role và Vault", "Roles and Vault",
+        "Role gom task, template, biến để dùng lại. Vault mã hóa file biến bí mật để commit được.",
+        "A role bundles tasks, templates and variables for reuse. Vault encrypts secret variable files so they can be committed.",
+        [[`ansible-galaxy role init roles/app
+ansible-vault create group_vars/web/vault.yml
+ansible-playbook site.yml --ask-vault-pass`, "", "sh"]]]
+    ]]
+  ],
+  "github-pages": [
+    ["Dùng GitHub Pages", "Using GitHub Pages", [
+      ["Xuất bản từ nhánh", "Publishing from a branch",
+        "Web tĩnh không cần build thì chọn nhánh `main` là xong. Trang dự án nằm ở `user.github.io/repo/`, nên link phải là tương đối. Thêm file `.nojekyll` nếu có thư mục bắt đầu bằng dấu gạch dưới.",
+        "For a static site with no build, choose the `main` branch. Project sites live at `user.github.io/repo/`, so links must be relative. Add `.nojekyll` if folders start with an underscore.",
+        [[`touch .nojekyll
+gh api -X POST repos/{owner}/{repo}/pages -f "source[branch]=main" -f "source[path]=/"
+gh api repos/{owner}/{repo}/pages --jq '.status, .html_url'`, "", "sh"]]],
+      ["Build bằng Actions", "Building with Actions",
+        "Dự án cần build thì đổi nguồn sang GitHub Actions. App một trang nên có `404.html` giống `index.html` để tải lại không lỗi.",
+        "If the project needs a build, switch the source to GitHub Actions. Single-page apps should copy `index.html` to `404.html` so reloads work.",
+        [[`permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci && npm run build && cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - uses: actions/deploy-pages@v5`, ""]]],
+      ["Tên miền riêng", "Custom domains",
+        "Tên miền phụ dùng bản ghi CNAME trỏ tới `user.github.io`. Xác minh tên miền trong cài đặt tài khoản để người khác không chiếm được, rồi bật Enforce HTTPS.",
+        "A subdomain uses a CNAME record pointing at `user.github.io`. Verify the domain in your account settings so nobody else can claim it, then turn on Enforce HTTPS.",
+        [[`docs.example.com.   CNAME   an.github.io.`, "", "text"]]]
+    ]]
+  ],
+  "vercel": [
+    ["Dùng Vercel", "Using Vercel", [
+      ["Deploy", "Deploying",
+        "Nối repo là mỗi nhánh có một bản xem trước, `main` lên production. Quay lại bản cũ là đổi con trỏ nên gần như tức thì.",
+        "Connect a repo and every branch gets a preview while `main` goes to production. Rolling back only moves a pointer, so it's nearly instant.",
+        [[`npm install -g vercel
+vercel link
+vercel env pull .env.local
+vercel --prod
+vercel rollback`, "", "sh"]]],
+      ["Function và cấu hình", "Functions and configuration",
+        "File trong `api/` là endpoint. Function không giữ state giữa các lần gọi, nên database cần connection pooling. Đặt region gần database.",
+        "Files in `api/` are endpoints. Functions keep no state between calls, so databases need connection pooling. Place the region near the database.",
+        [[`// api/hello.js
+export function GET(request) {
+  const name = new URL(request.url).searchParams.get("name") ?? "world";
+  return Response.json({ hello: name });
+}`, ""],
+        [`{
+  "regions": ["sin1"],
+  "redirects": [{ "source": "/blog", "destination": "/posts", "permanent": true }],
+  "crons": [{ "path": "/api/cleanup", "schedule": "0 3 * * *" }]
+}`, ""]]],
+      ["Chi phí", "Cost",
+        "Gói Hobby chỉ cho dùng cá nhân, không thương mại. Đặt giới hạn chi tiêu trong Spend Management, nhất là khi dùng nhiều băng thông và tối ưu ảnh.",
+        "The Hobby plan is for personal, non-commercial use. Set a limit in Spend Management, especially with heavy bandwidth or image optimisation.",
+        []]
+    ]]
+  ],
+  "netlify": [
+    ["Dùng Netlify", "Using Netlify", [
+      ["Cấu hình và redirect", "Configuration and redirects",
+        "Khai trong `netlify.toml`. App một trang cần rule cuối cùng trả về `index.html` với mã 200.",
+        "Configure in `netlify.toml`. Single-page apps need a final rule returning `index.html` with status 200.",
+        [[`[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://api.example.com/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200`, ""]]],
+      ["Function và form", "Functions and forms",
+        "Form HTML thêm `data-netlify` là có chỗ nhận, không cần backend. Function đặt trong `netlify/functions`.",
+        "Add `data-netlify` to an HTML form and submissions are collected with no backend. Functions go in `netlify/functions`.",
+        [[`<form name="contact" method="POST" data-netlify="true">
+  <input name="email" type="email" required>
+  <button>Send</button>
+</form>`, ""],
+        [`// netlify/functions/hello.mjs
+export default async (req) => Response.json({ method: req.method });
+export const config = { path: "/api/hello" };`, ""]]],
+      ["Deploy thử", "Draft deploys",
+        "`netlify dev` chạy cả redirect và function trên máy. Deploy không có `--prod` chỉ tạo link xem trước.",
+        "`netlify dev` runs redirects and functions locally. A deploy without `--prod` only creates a preview link.",
+        [[`npx netlify dev
+npx netlify deploy
+npx netlify deploy --prod`, "", "sh"]]]
+    ]]
+  ],
+  "cloudflare": [
+    ["Dùng Cloudflare", "Using Cloudflare", [
+      ["DNS và proxy", "DNS and the proxy",
+        "Đám mây cam nghĩa là traffic đi qua Cloudflare, có CDN và chống DDoS. Chọn SSL ở chế độ Full (strict), vì Flexible để đoạn tới server không mã hóa và hay gây lặp redirect.",
+        "An orange cloud means traffic passes through Cloudflare, with its CDN and DDoS protection. Set SSL to Full (strict): Flexible leaves the hop to your server unencrypted and often causes redirect loops.",
+        [[`A      shop      203.0.113.10          proxied
+CNAME  www       shop.example.com      proxied
+MX     @         mail.example.com      DNS only`, "", "text"]]],
+      ["Workers", "Workers",
+        "Worker chạy ở nhiều điểm trên thế giới theo từng request, tính theo thời gian CPU. Dữ liệu nối qua binding: KV, D1, R2.",
+        "A Worker runs per request in many locations and is billed by CPU time. Data comes through bindings: KV, D1, R2.",
+        [[`export default {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/notes") {
+      const { results } = await env.DB.prepare("SELECT id, body FROM notes LIMIT ?").bind(20).all();
+      return Response.json(results);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};`, ""],
+        [`{
+  "name": "notes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "notes", "database_id": "<id>" }]
+}`, ""]]],
+      ["Wrangler và Tunnel", "Wrangler and Tunnel",
+        "Wrangler chạy thử và deploy Worker. Tunnel đưa server trong nhà ra Internet mà không mở cổng nào.",
+        "Wrangler runs and deploys Workers. Tunnel publishes a home server without opening any port.",
+        [[`npx wrangler dev
+npx wrangler deploy
+npx wrangler secret put API_KEY
+npx wrangler tail
+cloudflared tunnel --url http://localhost:3000`, "", "sh"]]]
+    ]]
+  ],
+  "heroku": [
+    ["Dùng Heroku", "Using Heroku", [
+      ["Deploy bằng Git", "Deploying with Git",
+        "Heroku nhận diện ngôn ngữ rồi tự build. `Procfile` khai lệnh chạy, app phải nghe ở cổng trong biến `PORT`.",
+        "Heroku detects the language and builds the app. A `Procfile` declares the processes, and the app must listen on `PORT`.",
+        [[`web: node server.js
+worker: node worker.js
+release: npx prisma migrate deploy`, ""],
+        [`heroku create my-shop
+git push heroku main
+heroku logs --tail
+heroku ps:scale web=1 worker=1`, "", "sh"]]],
+      ["Cấu hình và add-on", "Config and add-ons",
+        "Khóa để ở config vars. Đổi biến là app khởi động lại. Database thêm bằng add-on, địa chỉ nằm trong `DATABASE_URL` và có thể thay đổi, nên luôn đọc từ biến.",
+        "Keep keys in config vars; changing one restarts the app. Add a database as an add-on. Its `DATABASE_URL` can change, so always read it from the environment.",
+        [[`heroku addons:create heroku-postgresql:essential-0
+heroku config:set API_KEY=change-me
+heroku pg:psql
+heroku rollback`, "", "sh"]]],
+      ["Ổ đĩa tạm", "The ephemeral disk",
+        "Dyno khởi động lại ít nhất mỗi ngày một lần và mất mọi file đã ghi. File người dùng tải lên phải để ở S3 hoặc dịch vụ tương đương.",
+        "Dynos restart at least daily and lose any written files. Store user uploads in S3 or a similar service.",
+        []]
+    ]]
+  ],
+  "supabase": [
+    ["Dùng Supabase", "Using Supabase", [
+      ["Truy vấn từ client", "Querying from the client",
+        "Supabase là PostgreSQL có API sinh sẵn. Khóa publishable được phép nằm trong web, còn secret key thì chỉ dùng ở server.",
+        "Supabase is PostgreSQL with a generated API. The publishable key may appear in a web page; the secret key belongs only on a server.",
+        [[`import { createClient } from "@supabase/supabase-js";
+const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_KEY);
+
+const { data, error } = await supabase.from("posts")
+  .select("id, title, author:profiles(name)")
+  .eq("published", true)
+  .order("created_at", { ascending: false })
+  .limit(20);
+if (error) throw error;`, ""]]],
+      ["Row Level Security", "Row Level Security",
+        "Vì client gọi thẳng database, RLS là lớp bảo vệ chính. Bảng chưa bật RLS thì ai có khóa công khai cũng đọc được. Viết policy cho từng loại thao tác.",
+        "Because clients query the database directly, RLS is the main protection. Without it, anyone with the public key can read a table. Write a policy for each operation.",
+        [[`alter table posts enable row level security;
+
+create policy "read published" on posts for select
+  using (published or (select auth.uid()) = author_id);
+
+create policy "insert own" on posts for insert to authenticated
+  with check ((select auth.uid()) = author_id);`, ""]]],
+      ["Auth, realtime, chạy local", "Auth, realtime, local setup",
+        "CLI dựng cả hệ thống trên máy bằng Docker. Thay đổi schema lưu thành migration và commit.",
+        "The CLI runs the whole stack locally with Docker. Save schema changes as migrations and commit them.",
+        [[`await supabase.auth.signInWithOtp({ email });
+supabase.channel("posts")
+  .on("postgres_changes", { event: "INSERT", schema: "public", table: "posts" }, (p) => add(p.new))
+  .subscribe();`, ""],
+        [`npx supabase start
+npx supabase migration new add_posts
+npx supabase db push
+npx supabase gen types typescript --local > database.types.ts`, "", "sh"]]]
+    ]]
+  ],
+  "firebase": [
+    ["Dùng Firebase", "Using Firebase", [
+      ["Firestore", "Firestore",
+        "Firestore lưu document trong collection và đẩy thay đổi về client ngay. Tính tiền theo số document đọc, nên luôn có `limit`.",
+        "Firestore stores documents in collections and pushes changes to clients. Billing counts documents read, so always set a `limit`.",
+        [[`import { addDoc, collection, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
+
+await addDoc(collection(db, "messages"), { room: "a", text, uid: user.uid, at: serverTimestamp() });
+
+const latest = query(collection(db, "messages"), where("room", "==", "a"), orderBy("at", "desc"), limit(50));
+const stop = onSnapshot(latest, (snap) => show(snap.docs.map((d) => ({ id: d.id, ...d.data() }))));`, ""]]],
+      ["Security Rules", "Security Rules",
+        "Config của Firebase trong web là công khai, rule mới là thứ bảo vệ dữ liệu. Không để rule cho phép tất cả sau khi thử xong. Kiểm tra cả dữ liệu ghi vào.",
+        "The Firebase config in a web page is public; rules protect the data. Don't leave open rules after testing. Validate written data too.",
+        [[`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /messages/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth.uid == request.resource.data.uid
+                    && request.resource.data.text.size() < 1000;
+      allow update, delete: if request.auth.uid == resource.data.uid;
+    }
+  }
+}`, ""]]],
+      ["Emulator và deploy", "Emulators and deploying",
+        "Emulator chạy Firestore, Auth, Functions trên máy, không tốn tiền và thử được rule. Đặt cảnh báo ngân sách, vì cảnh báo không tự ngắt dịch vụ.",
+        "Emulators run Firestore, Auth and Functions locally for free and let you test rules. Set budget alerts, but note that alerts don't stop the service.",
+        [[`npx firebase init
+npx firebase emulators:start
+npx firebase deploy --only firestore:rules,hosting`, "", "sh"]]]
+    ]]
+  ],
+  "appwrite": [
+    ["Dùng Appwrite", "Using Appwrite", [
+      ["Tự host và nối client", "Self-hosting and connecting",
+        "Appwrite có bản cloud và bản tự host bằng Docker. Web phải được thêm vào danh sách platform trong Console, nếu không sẽ bị chặn CORS.",
+        "Appwrite comes as a cloud service or self-hosted with Docker. Add your site as a platform in the Console or CORS blocks it.",
+        [[`import { Client, Account, ID } from "appwrite";
+
+const client = new Client().setEndpoint("https://cloud.appwrite.io/v1").setProject("shop");
+const account = new Account(client);
+await account.create({ userId: ID.unique(), email, password, name });
+await account.createEmailPasswordSession({ email, password });`, ""]]],
+      ["Quyền", "Permissions",
+        "Quyền gắn vào bảng hoặc từng dòng theo vai trò: `any`, `users`, `user:ID`, `team:ID`. Khóa API của server bỏ qua các quyền này nên không đưa xuống client.",
+        "Permissions attach to a table or a row by role: `any`, `users`, `user:ID`, `team:ID`. Server API keys bypass them, so never ship one to a client.",
+        [[`import { Permission, Role } from "appwrite";
+
+const permissions = [
+  Permission.read(Role.any()),
+  Permission.update(Role.user(userId)),
+  Permission.delete(Role.team("admins"))
+];`, ""]]]
+    ]]
+  ],
+  "vps": [
+    ["Dùng VPS", "Using a VPS", [
+      ["Việc đầu tiên", "First steps",
+        "Tạo user thường có sudo, đăng nhập bằng khóa, bật tường lửa và tự cập nhật bản vá. Mở cổng SSH trước khi bật tường lửa để không tự khóa mình ở ngoài.",
+        "Create a sudo user, sign in with a key, enable the firewall and automatic security updates. Allow SSH before turning the firewall on, or you'll lock yourself out.",
+        [[`adduser deploy && usermod -aG sudo deploy
+rsync --archive --chown=deploy:deploy ~/.ssh /home/deploy
+ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
+apt install unattended-upgrades`, "", "sh"]]],
+      ["Chạy app bằng systemd", "Running an app with systemd",
+        "systemd khởi động lại khi app chết và khi máy reboot. App nghe ở `127.0.0.1`, reverse proxy lo phần HTTPS.",
+        "systemd restarts the app after a crash or reboot. Let the app listen on `127.0.0.1` and a reverse proxy handle HTTPS.",
+        [[`# /etc/systemd/system/shop.service
+[Unit]
+After=network-online.target
+[Service]
+User=deploy
+WorkingDirectory=/srv/shop
+EnvironmentFile=/etc/shop.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target`, ""],
+        [`sudo systemctl daemon-reload
+sudo systemctl enable --now shop
+journalctl -u shop -f`, "", "sh"]]],
+      ["Sao lưu và theo dõi", "Backups and monitoring",
+        "Sao lưu phải nằm ở nơi khác với server, và thử khôi phục định kỳ. Đầy ổ đĩa là lỗi hay gặp nhất.",
+        "Keep backups somewhere other than the server and test restoring them. A full disk is the most common failure.",
+        [[`df -h && du -xh / --max-depth=2 2>/dev/null | sort -h | tail
+free -h
+restic -r s3:s3.amazonaws.com/shop-backup backup /srv/shop /var/backups
+restic -r s3:s3.amazonaws.com/shop-backup restore latest --target /tmp/restore`, "", "sh"]]]
+    ]]
+  ],
+  "aws": [
+    ["Dùng AWS", "Using AWS", [
+      ["Tài khoản và IAM", "Accounts and IAM",
+        "Bật MFA cho tài khoản root rồi không dùng nó nữa. Người dùng đăng nhập qua IAM Identity Center, dịch vụ dùng role. Tránh khóa truy cập dài hạn. Đặt cảnh báo ngân sách ngay ngày đầu.",
+        "Enable MFA on the root account, then stop using it. People sign in through IAM Identity Center and services use roles. Avoid long-lived access keys. Set a budget alert on day one.",
+        [[`{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": ["s3:GetObject", "s3:PutObject"],
+    "Resource": "arn:aws:s3:::shop-assets/*"
+  }]
+}`, ""],
+        [`aws configure sso
+aws sts get-caller-identity`, "", "sh"]]],
+      ["Chọn dịch vụ chạy app", "Choosing compute",
+        "Lambda cho việc ngắn theo sự kiện, ECS Fargate cho container chạy liên tục, EC2 khi cần toàn quyền trên máy. S3 giữ file, RDS giữ database.",
+        "Lambda suits short event-driven work, ECS Fargate long-running containers and EC2 full control of the machine. S3 holds files and RDS databases.",
+        [[`import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+const s3 = new S3Client({});
+
+export const handler = async (event) => {
+  const body = JSON.parse(event.body ?? "{}");
+  await s3.send(new PutObjectCommand({ Bucket: process.env.BUCKET, Key: \`\${body.id}.json\`, Body: event.body }));
+  return { statusCode: 201, body: JSON.stringify({ ok: true }) };
+};`, ""]]],
+      ["Mạng và chi phí", "Networking and cost",
+        "Security group là tường lửa cho từng tài nguyên, database chỉ nên cho phép group của app. Khoản hay bị bất ngờ: NAT Gateway, lưu lượng ra Internet, ổ đĩa và IP bỏ quên.",
+        "A security group is a per-resource firewall: a database should admit only the app's group. Common surprises on the bill are NAT Gateways, outbound traffic and forgotten disks and IPs.",
+        [[`aws ec2 authorize-security-group-ingress --group-id sg-db --protocol tcp --port 5432 --source-group sg-app
+aws ce get-cost-and-usage --time-period Start=2026-05-01,End=2026-06-01 \\
+  --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE
+aws logs tail /aws/lambda/shop --follow`, "", "sh"]]]
+    ]]
+  ],
+  "gcp": [
+    ["Dùng Google Cloud", "Using Google Cloud", [
+      ["Project và IAM", "Projects and IAM",
+        "Project gom tài nguyên, quyền và hóa đơn, nên tách dev và production thành hai project. Mỗi dịch vụ dùng service account riêng, không tải file khóa về.",
+        "A project groups resources, permissions and billing, so separate dev and production. Give each service its own service account and avoid downloading key files.",
+        [[`gcloud auth login
+gcloud config set project shop-dev
+gcloud auth application-default login
+gcloud projects add-iam-policy-binding shop-dev \\
+  --member="serviceAccount:api@shop-dev.iam.gserviceaccount.com" --role="roles/cloudsql.client"`, "", "sh"]]],
+      ["Cloud Run", "Cloud Run",
+        "Cloud Run chạy container và co về 0 khi không có request. Container phải nghe ở cổng trong biến `PORT`.",
+        "Cloud Run runs a container and scales to zero when idle. The container must listen on `PORT`.",
+        [[`gcloud run deploy api --source . --region asia-southeast1 --allow-unauthenticated \\
+  --set-secrets DATABASE_URL=database-url:latest --max-instances 10
+gcloud run services logs tail api --region asia-southeast1
+gcloud run services update-traffic api --region asia-southeast1 --to-revisions api-00012=100`, "", "sh"]]],
+      ["BigQuery", "BigQuery",
+        "BigQuery tính tiền theo lượng dữ liệu quét, không theo số dòng trả về, nên `LIMIT` không giúp tiết kiệm. Chọn đúng cột và chia bảng theo ngày.",
+        "BigQuery bills by data scanned, not rows returned, so `LIMIT` saves nothing. Select only needed columns and partition tables by date.",
+        [[`bq query --use_legacy_sql=false --dry_run \\
+  'SELECT country, COUNT(*) FROM shop.orders WHERE DATE(created_at) = "2026-05-01" GROUP BY country'`, "", "sh"]]]
+    ]]
+  ],
+  "azure": [
+    ["Dùng Azure", "Using Azure", [
+      ["Resource group và danh tính", "Resource groups and identity",
+        "Resource group gom tài nguyên cùng vòng đời, xóa group là xóa hết. Managed identity cho app truy cập dịch vụ khác mà không cần mật khẩu.",
+        "A resource group holds resources with one lifecycle, and deleting it deletes everything. Managed identities let an app reach other services with no password.",
+        [[`az login
+az group create -n shop-dev -l southeastasia
+az webapp identity assign -g shop-dev -n shop-api
+az role assignment create --assignee "$PRINCIPAL_ID" --role "Key Vault Secrets User" --scope "$VAULT_ID"`, "", "sh"]]],
+      ["Chạy app", "Running apps",
+        "App Service cho web thông thường, Container Apps cho container có thể co về 0, Functions cho việc theo sự kiện.",
+        "App Service suits ordinary web apps, Container Apps containers that can scale to zero, and Functions event-driven work.",
+        [[`az containerapp up -n shop-api -g shop-dev --source . --ingress external --target-port 3000
+az containerapp logs show -n shop-api -g shop-dev --follow
+az functionapp list -o table`, "", "sh"]]],
+      ["Bicep", "Bicep",
+        "Bicep khai hạ tầng bằng cú pháp ngắn hơn ARM JSON. `what-if` cho xem trước thay đổi.",
+        "Bicep declares infrastructure with less syntax than ARM JSON. `what-if` previews the changes.",
+        [[`param location string = resourceGroup().location
+
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: 'shop\${uniqueString(resourceGroup().id)}'
+  location: location
+  sku: { name: 'Standard_LRS' }
+  kind: 'StorageV2'
+  properties: { allowBlobPublicAccess: false }
+}
+output name string = storage.name`, ""],
+        [`az deployment group what-if -g shop-dev -f main.bicep
+az deployment group create -g shop-dev -f main.bicep`, "", "sh"]]]
+    ]]
+  ],
+  "linux": [
+    ["Dùng Linux", "Using Linux", [
+      ["File và quyền", "Files and permissions",
+        "Mỗi file có quyền đọc, ghi, chạy cho chủ, nhóm và người khác. `640` nghĩa là chủ đọc ghi, nhóm chỉ đọc. Thư mục cần quyền `x` mới vào được. `chmod 777` gần như luôn là cách sửa sai.",
+        "Each file has read, write and execute permissions for owner, group and others. `640` means the owner reads and writes and the group reads. Entering a folder needs `x`. `chmod 777` is almost always the wrong fix.",
+        [[`ls -l /etc/shop.env
+sudo chown root:deploy /etc/shop.env
+sudo chmod 640 /etc/shop.env
+namei -l /srv/shop/public/index.html`, "", "sh"]]],
+      ["Tiến trình và cổng", "Processes and ports",
+        "Gửi SIGTERM trước để app kịp dọn dẹp, chỉ dùng `-9` khi không còn cách khác. `ss` cho biết ai đang giữ cổng.",
+        "Send SIGTERM first so the app can clean up, and use `-9` only as a last resort. `ss` shows what holds a port.",
+        [[`ps aux --sort=-%mem | head
+sudo ss -tlnp
+kill 1234
+lsof -p 1234
+nohup ./job.sh > job.log 2>&1 &`, "", "sh"]]],
+      ["Service và log", "Services and logs",
+        "systemd quản lý dịch vụ, journald giữ log. Lọc log theo thời gian và mức độ cho nhanh.",
+        "systemd manages services and journald keeps logs. Filter by time and priority to get to the point.",
+        [[`systemctl status nginx
+systemctl list-units --failed
+journalctl -u nginx --since "1 hour ago" -p warning
+systemctl list-timers`, "", "sh"]]],
+      ["Khi server chậm", "When a server is slow",
+        "Xem lần lượt CPU, bộ nhớ, đĩa, mạng. Load cao mà CPU rảnh thường là do chờ đĩa. Tiến trình bị tắt bất ngờ thì tìm OOM killer trong log của kernel.",
+        "Check CPU, memory, disk and network in turn. High load with idle CPU usually means waiting on disk. If a process died unexpectedly, look for the OOM killer in the kernel log.",
+        [[`uptime
+vmstat 1 5
+free -h
+df -h && df -i
+sudo dmesg -T | grep -i "out of memory"`, "", "sh"]]]
+    ]]
+  ],
+  "debian": [
+    ["Debian và Ubuntu", "Debian and Ubuntu", [
+      ["Phiên bản và cập nhật", "Releases and updates",
+        "Bản stable giữ nguyên phiên bản phần mềm và chỉ vá lỗi, nên hợp cho server. Cần gói mới hơn thì lấy từ backports thay vì trộn kho của testing.",
+        "Stable keeps software versions fixed and only patches them, which suits servers. For newer packages use backports rather than mixing in testing.",
+        [[`cat /etc/os-release
+sudo apt update && sudo apt full-upgrade
+sudo apt install -t trixie-backports golang
+sudo dpkg-reconfigure -plow unattended-upgrades`, "", "sh"]]],
+      ["Mạng và tường lửa", "Networking and firewall",
+        "Ubuntu Server cấu hình mạng bằng Netplan. `netplan try` tự quay lại nếu bạn không xác nhận, tránh mất kết nối.",
+        "Ubuntu Server configures networking with Netplan. `netplan try` reverts unless you confirm, so you don't lose the connection.",
+        [[`network:
+  version: 2
+  ethernets:
+    eth0:
+      addresses: [10.0.0.5/24]
+      routes: [{ to: default, via: 10.0.0.1 }]
+      nameservers: { addresses: [1.1.1.1] }`, ""],
+        [`sudo netplan try
+sudo ufw status verbose`, "", "sh"]]]
+    ]]
+  ],
+  "redhat": [
+    ["Fedora, RHEL và họ hàng", "Fedora, RHEL and relatives", [
+      ["dnf", "dnf",
+        "`dnf history undo` hoàn tác cả một lần cài. Rocky Linux và AlmaLinux tương thích với RHEL và miễn phí.",
+        "`dnf history undo` reverses a whole transaction. Rocky Linux and AlmaLinux are free and compatible with RHEL.",
+        [[`sudo dnf install nginx
+dnf provides /usr/bin/dig
+dnf history
+sudo dnf history undo 42`, "", "sh"]]],
+      ["SELinux", "SELinux",
+        "Quyền file đúng mà vẫn bị từ chối thì thường do SELinux. Sửa nhãn hoặc bật đúng boolean, đừng tắt SELinux.",
+        "If file permissions look right but access is denied, it's usually SELinux. Fix the label or enable the right boolean instead of turning SELinux off.",
+        [[`getenforce
+sudo ausearch -m avc -ts recent
+sudo semanage fcontext -a -t httpd_sys_content_t "/srv/shop(/.*)?"
+sudo restorecon -Rv /srv/shop
+sudo setsebool -P httpd_can_network_connect on`, "", "sh"]]],
+      ["firewalld", "firewalld",
+        "Thay đổi chỉ giữ tới lần reload nếu thiếu `--permanent`.",
+        "Without `--permanent`, changes last only until the next reload.",
+        [[`sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all`, "", "sh"]]]
+    ]]
+  ],
+  "arch": [
+    ["Dùng Arch Linux", "Using Arch Linux", [
+      ["pacman", "pacman",
+        "Arch cập nhật liên tục, không có phiên bản. Luôn nâng cấp cả hệ thống bằng `-Syu`, vì chỉ `-Sy` rồi cài một gói dễ làm hỏng thư viện.",
+        "Arch is rolling, with no releases. Always upgrade everything with `-Syu`: running `-Sy` and installing one package can break libraries.",
+        [[`sudo pacman -Syu
+sudo pacman -S neovim
+pacman -Qo /usr/bin/nvim
+sudo pacman -Rns neovim
+pacman -Qdtq`, "", "sh"]]],
+      ["AUR", "The AUR",
+        "AUR là công thức build do người dùng đăng, không được kiểm duyệt. Đọc `PKGBUILD` trước khi chạy.",
+        "The AUR holds user-submitted build recipes that nobody vets. Read the `PKGBUILD` before running it.",
+        [[`git clone https://aur.archlinux.org/visual-studio-code-bin.git
+cd visual-studio-code-bin
+less PKGBUILD
+makepkg -si`, "", "sh"]]],
+      ["Khi nâng cấp hỏng", "When an upgrade breaks",
+        "Xem tin trên trang chủ Arch trước khi nâng cấp lớn. Gói cũ còn trong cache nên hạ cấp được. Máy không khởi động thì vào USB cài đặt rồi `arch-chroot`.",
+        "Read the news on the Arch home page before big upgrades. Old packages stay in the cache, so you can downgrade. If the machine won't boot, use the install USB and `arch-chroot`.",
+        [[`sudo pacman -U /var/cache/pacman/pkg/linux-6.12.1.arch1-1-x86_64.pkg.tar.zst
+sudo pacdiff
+arch-chroot /mnt`, "", "sh"]]]
+    ]]
+  ],
+  "nixos": [
+    ["Dùng NixOS", "Using NixOS", [
+      ["Cấu hình cả máy trong một file", "The whole machine in one file",
+        "Gói, dịch vụ, user khai trong `configuration.nix`. Mỗi lần áp dụng tạo một generation, lỗi thì chọn bản cũ ở menu khởi động.",
+        "Packages, services and users are declared in `configuration.nix`. Each apply creates a generation, and you can pick an older one from the boot menu.",
+        [[`{ pkgs, ... }: {
+  environment.systemPackages = with pkgs; [ git neovim ];
+  services.openssh.enable = true;
+  services.postgresql.enable = true;
+  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  users.users.an = { isNormalUser = true; extraGroups = [ "wheel" ]; };
+}`, ""],
+        [`sudo nixos-rebuild test
+sudo nixos-rebuild switch
+sudo nixos-rebuild switch --rollback`, "", "sh"]]],
+      ["Môi trường theo dự án", "Per-project environments",
+        "Flake khóa phiên bản mọi công cụ trong `flake.lock`. Dùng được cả trên macOS và distro khác khi chỉ cài Nix.",
+        "A flake pins every tool in `flake.lock`. It also works on macOS and other distros with just Nix installed.",
+        [[`{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { nixpkgs, ... }:
+    let pkgs = nixpkgs.legacyPackages.x86_64-linux; in {
+      devShells.x86_64-linux.default = pkgs.mkShell { packages = [ pkgs.nodejs pkgs.postgresql ]; };
+    };
+}`, ""],
+        [`nix develop
+nix flake update
+nix shell nixpkgs#jq
+sudo nix-collect-garbage --delete-older-than 14d`, "", "sh"]]]
+    ]]
+  ],
+  "kali": [
+    ["Dùng Kali Linux", "Using Kali Linux", [
+      ["Dựng phòng thí nghiệm", "Building a lab",
+        "Chỉ kiểm tra hệ thống của mình hoặc nơi đã cho phép bằng văn bản. Chạy Kali trong máy ảo, thực hành với mục tiêu cố ý có lỗi như Juice Shop, đặt trong mạng nội bộ.",
+        "Test only systems you own or have written permission for. Run Kali in a virtual machine and practise on deliberately vulnerable targets such as Juice Shop, kept on an internal network.",
+        [[`docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+sudo apt update && sudo apt full-upgrade
+sudo apt install kali-tools-web`, "", "sh"]]],
+      ["Kiểm tra web của mình", "Checking your own site",
+        "nmap cho biết cổng nào đang mở, ZAP tìm lỗi web phổ biến, testssl kiểm tra TLS. Kết quả tự động có báo nhầm nên cần kiểm tra lại từng mục.",
+        "nmap shows open ports, ZAP finds common web flaws and testssl checks TLS. Automated results include false positives, so verify each one.",
+        [[`nmap -sV localhost
+zaproxy -cmd -quickurl http://localhost:3000 -quickprogress
+testssl https://staging.example.com`, "", "sh"]]]
+    ]]
+  ],
+  "windows": [
+    ["Windows cho dev", "Windows for developers", [
+      ["WSL 2", "WSL 2",
+        "WSL chạy Linux thật trong máy ảo nhẹ. Để code trong ổ của Linux, vì đọc ghi qua `/mnt/c` chậm hơn nhiều. Giới hạn RAM trong `.wslconfig`.",
+        "WSL runs real Linux in a light VM. Keep code on the Linux disk, since access through `/mnt/c` is much slower. Cap memory in `.wslconfig`.",
+        [[`wsl --install -d Ubuntu
+wsl --list --verbose
+wsl --shutdown`, ""],
+        [`# %UserProfile%\\.wslconfig
+[wsl2]
+memory=8GB
+networkingMode=mirrored`, ""]]],
+      ["Biến môi trường và cổng", "Environment variables and ports",
+        "Biến đặt bằng `$env:` chỉ sống trong cửa sổ hiện tại. Đổi PATH lâu dài thì đặt ở mức User rồi mở terminal mới.",
+        "Variables set with `$env:` last only for the current window. For a lasting PATH change, set it at the User level and open a new terminal.",
+        [[`$env:NODE_ENV = 'development'
+$path = [Environment]::GetEnvironmentVariable('Path', 'User')
+[Environment]::SetEnvironmentVariable('Path', "$path;C:\\Tools", 'User')
+
+Get-NetTCPConnection -LocalPort 3000 -State Listen | Select-Object OwningProcess
+Stop-Process -Id 1234`, ""]]],
+      ["Những khác biệt hay gặp", "Common differences",
+        "Dòng kết thúc CRLF làm script Linux lỗi, nên commit `.gitattributes`. Đường dẫn dài hơn 260 ký tự cần bật hỗ trợ riêng. Tên file không phân biệt hoa thường, code chạy trên máy bạn có thể lỗi trên Linux.",
+        "CRLF line endings break Linux scripts, so commit a `.gitattributes`. Paths over 260 characters need extra support. File names ignore case, so code that works locally may fail on Linux.",
+        [[`* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf`, ""],
+        [`git config --global core.longpaths true`, "", "sh"]]]
+    ]]
+  ],
+  "macos": [
+    ["macOS cho dev", "macOS for developers", [
+      ["Công cụ và khác biệt với Linux", "Tools and Linux differences",
+        "Command Line Tools cho `git`, `clang`. Lệnh trên macOS là bản BSD, ví dụ `sed -i` cần thêm tham số rỗng. Muốn giống Linux thì cài bản GNU qua Homebrew.",
+        "Command Line Tools provide `git` and `clang`. macOS ships BSD commands: `sed -i`, for example, needs an empty argument. Install GNU versions with Homebrew to match Linux.",
+        [[`xcode-select --install
+sed -i '' 's/old/new/g' file.txt
+brew install coreutils gnu-sed
+lsof -nP -iTCP:3000 -sTCP:LISTEN`, "", "sh"]]],
+      ["Gatekeeper và quyền", "Gatekeeper and permissions",
+        "App tải về bị gắn cờ quarantine. Chỉ bỏ cờ với phần mềm bạn chắc về nguồn gốc. Terminal cần quyền Full Disk Access để đọc một số thư mục.",
+        "Downloaded apps carry a quarantine flag. Remove it only for software whose origin you're sure of. Terminal needs Full Disk Access to read some folders.",
+        [[`xattr -l MyTool.app
+xattr -d com.apple.quarantine MyTool.app
+codesign -dv --verbose=2 MyTool.app
+spctl --assess --verbose MyTool.app`, "", "sh"]]],
+      ["launchd và thiết lập", "launchd and settings",
+        "launchd chạy tác vụ nền, thay cho cron. `defaults` sửa thiết lập từ dòng lệnh.",
+        "launchd runs background jobs in place of cron. `defaults` changes settings from the command line.",
+        [[`defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.backup.plist
+launchctl list | grep example
+caffeinate -i npm run build`, "", "sh"]]]
+    ]]
+  ],
+  "android": [
+    ["Nền tảng Android", "The Android platform", [
+      ["Vòng đời và tiến trình", "Lifecycle and processes",
+        "Hệ thống có thể hủy màn hình khi xoay máy hoặc thiếu bộ nhớ. State giao diện để trong `ViewModel`, dữ liệu phải lưu xuống đĩa. Bật Don't keep activities để thử.",
+        "The system may destroy a screen on rotation or low memory. Keep UI state in a `ViewModel` and save data to disk. Turn on Don't keep activities to test this.",
+        [[`adb shell am kill com.example.shop
+adb shell am start -n com.example.shop/.MainActivity
+adb shell dumpsys activity activities | grep mResumed`, "", "sh"]]],
+      ["Quyền", "Permissions",
+        "Quyền nhạy cảm phải hỏi lúc chạy, đúng lúc cần dùng. Chọn ảnh thì dùng Photo Picker, không cần xin quyền.",
+        "Sensitive permissions are requested at runtime, when needed. Use the Photo Picker for images: it needs no permission.",
+        [[`val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    if (granted) startCamera() else showWhy()
+}
+Button(onClick = { ask.launch(Manifest.permission.CAMERA) }) { Text("Scan") }`, ""]]],
+      ["Việc nền", "Background work",
+        "Android giới hạn chạy nền để giữ pin. Việc cần chắc chắn hoàn thành giao cho WorkManager.",
+        "Android limits background work to save battery. Give work that must finish to WorkManager.",
+        [[`val sync = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS)
+    .setConstraints(Constraints(requiredNetworkType = NetworkType.UNMETERED))
+    .build()
+WorkManager.getInstance(context)
+    .enqueueUniquePeriodicWork("sync", ExistingPeriodicWorkPolicy.KEEP, sync)`, ""]]]
+    ]]
+  ],
+  "ios": [
+    ["Nền tảng iOS", "The iOS platform", [
+      ["Sandbox và quyền", "Sandbox and permissions",
+        "Mỗi app chỉ thấy thư mục của mình. Dùng camera, vị trí phải có lời giải thích trong `Info.plist`, thiếu là app bị tắt ngay khi gọi.",
+        "Each app sees only its own folder. Camera and location need an explanation in `Info.plist`; without it the app is terminated when it asks.",
+        [[`<key>NSCameraUsageDescription</key>
+<string>Scan product barcodes</string>`, ""],
+        [`let granted = await AVCaptureDevice.requestAccess(for: .video)`, ""]]],
+      ["Lưu dữ liệu", "Storing data",
+        "Token để trong Keychain, thiết lập nhỏ để trong UserDefaults, file tạo lại được để trong Caches vì hệ thống có thể xóa.",
+        "Put tokens in the Keychain, small settings in UserDefaults and re-creatable files in Caches, which the system may clear.",
+        [[`let query: [String: Any] = [
+    kSecClass as String: kSecClassGenericPassword,
+    kSecAttrAccount as String: "token",
+    kSecValueData as String: Data(token.utf8),
+]
+SecItemDelete(query as CFDictionary)
+let status = SecItemAdd(query as CFDictionary, nil)`, ""]]],
+      ["Chạy nền và thử nghiệm", "Background work and testing",
+        "App bị treo vài giây sau khi rời màn hình. Việc định kỳ đăng ký qua BGTaskScheduler, hệ thống tự chọn thời điểm. TestFlight phát bản thử cho người dùng thật.",
+        "Apps are suspended seconds after leaving the screen. Register periodic work with BGTaskScheduler and the system picks the time. TestFlight distributes beta builds to real users.",
+        [[`BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.example.sync", using: nil) { task in
+    let work = Task { await sync(); task.setTaskCompleted(success: true) }
+    task.expirationHandler = { work.cancel() }
+}
+let request = BGAppRefreshTaskRequest(identifier: "com.example.sync")
+request.earliestBeginDate = .now + 3600
+try? BGTaskScheduler.shared.submit(request)`, ""]]]
+    ]]
+  ],
+  "nginx": [
+    ["Dùng Nginx", "Using Nginx", [
+      ["Reverse proxy", "Reverse proxy",
+        "Nginx nhận HTTPS rồi chuyển vào app chạy ở localhost. Truyền header để app biết địa chỉ thật và giao thức gốc.",
+        "Nginx takes HTTPS and forwards to an app on localhost. Pass headers so the app knows the real address and original protocol.",
+        [[`server {
+    listen 443 ssl;
+    http2 on;
+    server_name shop.example.com;
+    ssl_certificate     /etc/letsencrypt/live/shop.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/shop.example.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}`, ""]]],
+      ["File tĩnh và location", "Static files and location",
+        "`=` khớp chính xác, `^~` ưu tiên tiền tố, `~` là regex, còn lại lấy tiền tố dài nhất. Có dấu `/` ở cuối `proxy_pass` thì phần tiền tố bị cắt đi.",
+        "`=` matches exactly, `^~` prefers a prefix, `~` is a regex, and otherwise the longest prefix wins. A trailing `/` on `proxy_pass` strips the matched prefix.",
+        [[`root /srv/shop/dist;
+location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
+location /api/    { proxy_pass http://127.0.0.1:3000/; }
+location /        { try_files $uri $uri/ /index.html; }`, ""]]],
+      ["WebSocket và giới hạn request", "WebSockets and rate limits",
+        "WebSocket cần chuyển header `Upgrade`. `limit_req` chặn bớt request dồn dập theo IP.",
+        "WebSockets need the `Upgrade` header forwarded. `limit_req` slows bursts per IP.",
+        [[`limit_req_zone $binary_remote_addr zone=login:10m rate=5r/s;
+
+location /login { limit_req zone=login burst=10 nodelay; proxy_pass http://127.0.0.1:3000; }
+location /ws {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 1h;
+}`, ""]]],
+      ["Kiểm tra và tìm lỗi", "Testing and troubleshooting",
+        "Luôn chạy `nginx -t` trước khi reload. 502 là app không trả lời, 504 là app quá chậm, 413 là file tải lên vượt `client_max_body_size`.",
+        "Always run `nginx -t` before reloading. 502 means the app isn't answering, 504 that it's too slow, and 413 that an upload exceeds `client_max_body_size`.",
+        [[`sudo nginx -t && sudo systemctl reload nginx
+sudo tail -f /var/log/nginx/error.log
+sudo certbot --nginx -d shop.example.com
+curl -I https://shop.example.com`, "", "sh"]]]
+    ]]
+  ],
+  "caddy": [
+    ["Dùng Caddy", "Using Caddy", [
+      ["Caddyfile", "The Caddyfile",
+        "Ghi tên miền là Caddy tự xin và gia hạn chứng chỉ. DNS phải trỏ đúng, cổng 80 và 443 phải mở.",
+        "Name a domain and Caddy gets and renews its certificate. DNS must point to the server and ports 80 and 443 must be open.",
+        [[`shop.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+docs.example.com {
+	root * /srv/docs
+	file_server
+}`, ""]]],
+      ["Chia route và header", "Routing and headers",
+        "`handle_path` cắt tiền tố trước khi chuyển tiếp, `handle` thì giữ nguyên. App một trang dùng `try_files`.",
+        "`handle_path` strips the prefix before proxying and `handle` keeps it. Single-page apps use `try_files`.",
+        [[`example.com {
+	header Strict-Transport-Security max-age=31536000
+	handle_path /api/* {
+		reverse_proxy api1:3000 api2:3000 {
+			health_uri /health
+		}
+	}
+	handle {
+		root * /srv/app
+		try_files {path} /index.html
+		file_server
+	}
+}`, ""]]],
+      ["Chạy và kiểm tra", "Running and checking",
+        "Reload không làm rớt kết nối. Giữ thư mục dữ liệu của Caddy khi chạy bằng Docker, nếu mất thì phải xin lại chứng chỉ và dễ chạm giới hạn.",
+        "Reloads don't drop connections. Persist Caddy's data folder in Docker, or it requests certificates again and may hit rate limits.",
+        [[`caddy validate --config /etc/caddy/Caddyfile
+caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+caddy reverse-proxy --from localhost:8443 --to localhost:3000`, "", "sh"]]]
+    ]]
+  ],
+  "apache": [
+    ["Dùng Apache HTTP Server", "Using Apache HTTP Server", [
+      ["Virtual host", "Virtual hosts",
+        "Một server phục vụ nhiều tên miền. Trên Debian, bật site bằng `a2ensite`, bật module bằng `a2enmod`.",
+        "One server hosts many domains. On Debian, enable sites with `a2ensite` and modules with `a2enmod`.",
+        [[`<VirtualHost *:80>
+    ServerName shop.example.com
+    DocumentRoot /srv/shop/public
+    <Directory /srv/shop/public>
+        AllowOverride None
+        Require all granted
+        FallbackResource /index.php
+    </Directory>
+    <FilesMatch "\\.php$">
+        SetHandler "proxy:unix:/run/php/php-fpm.sock|fcgi://localhost"
+    </FilesMatch>
+</VirtualHost>`, ""],
+        [`sudo a2enmod proxy_fcgi headers
+sudo a2ensite shop && sudo apachectl configtest && sudo systemctl reload apache2`, "", "sh"]]],
+      [".htaccess và rewrite", ".htaccess and rewrites",
+        "`.htaccess` tiện cho shared hosting nhưng bị đọc lại ở mỗi request. Quản lý được server thì đưa rule vào virtual host.",
+        "`.htaccess` is handy on shared hosting but is read on every request. If you control the server, move rules into the virtual host.",
+        [[`RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+<FilesMatch "^\\.env">
+    Require all denied
+</FilesMatch>`, ""]]],
+      ["Reverse proxy và MPM", "Reverse proxy and MPMs",
+        "Dùng MPM `event` cùng PHP-FPM thay cho `mod_php` để chịu nhiều kết nối hơn.",
+        "Use the `event` MPM with PHP-FPM instead of `mod_php` to handle more connections.",
+        [[`ProxyPreserveHost On
+ProxyPass        /api/ http://127.0.0.1:3000/
+ProxyPassReverse /api/ http://127.0.0.1:3000/`, ""],
+        [`apachectl -V | grep MPM
+apachectl -S`, "", "sh"]]]
+    ]]
+  ],
+  "traefik": [
+    ["Dùng Traefik", "Using Traefik", [
+      ["Tự nhận container", "Discovering containers",
+        "Traefik đọc label của container để tạo route, thêm service mới không cần sửa cấu hình proxy. Để `exposedbydefault=false` cho chắc.",
+        "Traefik reads container labels to create routes, so new services need no proxy changes. Set `exposedbydefault=false` to be safe.",
+        [[`services:
+  traefik:
+    image: traefik:v3
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.tlschallenge=true
+      - --certificatesresolvers.le.acme.email=admin@example.com
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+    ports: ["443:443"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro", "acme:/acme"]
+  api:
+    image: ghcr.io/an/shop:1.2.0
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.api.rule=Host(\`shop.example.com\`)
+      - traefik.http.routers.api.tls.certresolver=le
+      - traefik.http.services.api.loadbalancer.server.port=3000
+volumes:
+  acme:`, ""]]],
+      ["Middleware", "Middleware",
+        "Middleware đứng giữa router và service: cắt tiền tố, giới hạn tần suất, đăng nhập. Khai một lần rồi gắn vào nhiều router.",
+        "Middleware sits between router and service: prefix stripping, rate limits, authentication. Define it once and attach it to many routers.",
+        [[`labels:
+  - traefik.http.middlewares.api-strip.stripprefix.prefixes=/api
+  - traefik.http.middlewares.api-limit.ratelimit.average=50
+  - traefik.http.routers.api.middlewares=api-strip,api-limit`, ""]]],
+      ["Khi route không chạy", "When a route doesn't work",
+        "Xem dashboard hoặc log để biết router có được nhận không. Lỗi hay gặp: container khác mạng Docker, hoặc sai cổng. Không mở dashboard và Docker socket ra ngoài.",
+        "Check the dashboard or logs to see whether the router was picked up. Common causes are a different Docker network or a wrong port. Never expose the dashboard or the Docker socket publicly.",
+        [[`docker compose logs traefik | grep -i error
+docker network inspect shop_default
+curl -kI --resolve shop.example.com:443:127.0.0.1 https://shop.example.com`, "", "sh"]]]
+    ]]
+  ],
+  "haproxy": [
+    ["Dùng HAProxy", "Using HAProxy", [
+      ["Frontend và backend", "Frontends and backends",
+        "Frontend nhận kết nối, ACL chọn backend, backend chia tải và kiểm tra sức khỏe từng server.",
+        "Frontends accept connections, ACLs pick a backend, and backends balance load and health-check servers.",
+        [[`defaults
+    mode http
+    timeout connect 5s
+    timeout client 30s
+    timeout server 30s
+
+frontend web
+    bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1
+    acl is_api path_beg /api
+    use_backend api if is_api
+    default_backend site
+
+backend api
+    balance leastconn
+    option httpchk GET /health
+    server api1 10.0.0.11:3000 check
+    server api2 10.0.0.12:3000 check`, ""]]],
+      ["Chia tải TCP", "TCP load balancing",
+        "Chế độ `tcp` dùng cho database và giao thức khác HTTP. Server có `backup` chỉ nhận khi server chính hỏng.",
+        "`tcp` mode serves databases and other non-HTTP protocols. A `backup` server takes over only when the main ones fail.",
+        [[`listen postgres
+    bind :5432
+    mode tcp
+    option pgsql-check user haproxy
+    server db1 10.0.0.21:5432 check
+    server db2 10.0.0.22:5432 check backup`, ""]]],
+      ["Theo dõi và rút server", "Monitoring and draining",
+        "Rút server về trạng thái `drain` trước khi bảo trì để kết nối cũ chạy xong. Lệnh gửi qua runtime socket, không cần reload.",
+        "Set a server to `drain` before maintenance so existing connections finish. Commands go through the runtime socket with no reload.",
+        [[`haproxy -c -f /etc/haproxy/haproxy.cfg
+echo "show stat" | sudo socat stdio /run/haproxy/admin.sock | cut -d, -f1,2,18
+echo "set server api/api1 state drain" | sudo socat stdio /run/haproxy/admin.sock`, "", "sh"]]]
+    ]]
+  ],
+  "envoy": [
+    ["Dùng Envoy", "Using Envoy", [
+      ["Listener, route, cluster", "Listeners, routes, clusters",
+        "Listener nhận kết nối, filter xử lý, route chọn cluster, cluster là nhóm server phía sau. Cấu hình dài nên thường được control plane sinh ra.",
+        "Listeners accept connections, filters process them, routes pick a cluster and a cluster is a group of backends. Configuration is verbose, so a control plane usually generates it.",
+        [[`static_resources:
+  listeners:
+    - address: { socket_address: { address: 0.0.0.0, port_value: 8080 } }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: web
+                route_config:
+                  virtual_hosts:
+                    - name: all
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route: { cluster: api, timeout: 5s }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config: { "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router }
+  clusters:
+    - name: api
+      type: STRICT_DNS
+      load_assignment:
+        cluster_name: api
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: api, port_value: 3000 } } }`, ""]]],
+      ["Thử lại và ngắt mạch", "Retries and circuit breaking",
+        "Chỉ thử lại request idempotent và giới hạn số lần, nếu không lỗi nhỏ thành quá tải. Outlier detection tạm loại server trả lỗi liên tục.",
+        "Retry only idempotent requests and cap the attempts, or a small failure turns into an overload. Outlier detection temporarily removes servers that keep failing.",
+        [[`route:
+  cluster: api
+  retry_policy: { retry_on: "5xx,reset", num_retries: 2, per_try_timeout: 1s }
+
+# on the cluster
+circuit_breakers: { thresholds: [{ max_connections: 1000, max_pending_requests: 200 }] }
+outlier_detection: { consecutive_5xx: 5, base_ejection_time: 30s }`, ""]]],
+      ["Admin và dùng trong mesh", "Admin and service meshes",
+        "Cổng admin cho xem cluster và số liệu, chỉ mở ở localhost. Nếu dùng Istio hay Envoy Gateway thì bạn viết tài nguyên Kubernetes, không viết file này.",
+        "The admin port shows clusters and stats: bind it to localhost only. With Istio or Envoy Gateway you write Kubernetes resources, not this file.",
+        [[`envoy --mode validate -c envoy.yaml
+curl -s localhost:9901/clusters | grep health_flags
+curl -s "localhost:9901/stats?filter=upstream_rq_5xx"`, "", "sh"]]]
+    ]]
+  ],
+  "pingora": [
+    ["Dùng Pingora", "Using Pingora", [
+      ["Proxy tối thiểu", "A minimal proxy",
+        "Bạn cài trait `ProxyHttp`. Hàm bắt buộc là `upstream_peer`, trả về server đích cho từng request. API còn đổi trước bản 1.0, nên khóa phiên bản.",
+        "You implement the `ProxyHttp` trait. The required function, `upstream_peer`, returns the target server per request. The API still changes before 1.0, so pin the version.",
+        [[`use async_trait::async_trait;
+use pingora::prelude::*;
+
+struct App;
+
+#[async_trait]
+impl ProxyHttp for App {
+    type CTX = ();
+    fn new_ctx(&self) {}
+
+    async fn upstream_peer(&self, _s: &mut Session, _ctx: &mut ()) -> Result<Box<HttpPeer>> {
+        Ok(Box::new(HttpPeer::new(("127.0.0.1", 3000), false, String::new())))
+    }
+}
+
+fn main() {
+    let mut server = Server::new(None).unwrap();
+    server.bootstrap();
+    let mut proxy = http_proxy_service(&server.configuration, App);
+    proxy.add_tcp("0.0.0.0:8080");
+    server.add_service(proxy);
+    server.run_forever();
+}`, ""]]],
+      ["Can thiệp vào request", "Hooking into requests",
+        "`request_filter` chạy trước khi chuyển tiếp, trả `true` nghĩa là đã trả lời xong. `upstream_request_filter` sửa header gửi vào trong.",
+        "`request_filter` runs before proxying, and returning `true` means the response has been sent. `upstream_request_filter` edits headers going to the backend.",
+        [[`async fn request_filter(&self, session: &mut Session, _ctx: &mut ()) -> Result<bool> {
+    if session.req_header().headers.get("x-api-key").is_none() {
+        session.respond_error(401).await?;
+        return Ok(true);
+    }
+    Ok(false)
+}
+
+async fn upstream_request_filter(&self, _s: &mut Session, req: &mut RequestHeader, _ctx: &mut ()) -> Result<()> {
+    req.insert_header("X-Proxy", "pingora")
+}`, ""]]],
+      ["Chia tải", "Load balancing",
+        "Feature `lb` thêm chia tải và kiểm tra sức khỏe. Đặt kiểm tra trong background service để nó chạy định kỳ.",
+        "The `lb` feature adds load balancing and health checks. Put the check in a background service so it runs periodically.",
+        [[`let mut upstreams = LoadBalancer::<RoundRobin>::try_from_iter(["10.0.0.11:3000", "10.0.0.12:3000"])?;
+upstreams.set_health_check(TcpHealthCheck::new());
+upstreams.health_check_frequency = Some(std::time::Duration::from_secs(5));
+let background = background_service("health check", upstreams);
+let upstreams = background.task();
+// in upstream_peer: upstreams.select(b"", 256)`, ""]]]
+    ]]
+  ],
+  "figma": [
+    ["Dùng Figma", "Using Figma", [
+      ["Auto layout", "Auto layout",
+        "Auto layout tương ứng với flexbox: hướng, gap, padding, căn hàng. Hug là vừa nội dung, Fill là chiếm phần còn lại, Fixed là kích thước cố định.",
+        "Auto layout maps to flexbox: direction, gap, padding and alignment. Hug fits the content, Fill takes the remaining space and Fixed sets a size.",
+        [[`Shift+A      add auto layout        Ctrl+Alt+K   create a component
+Ctrl+D       duplicate              Ctrl+G       group
+Alt + hover  measure distances      Shift+1      zoom to fit`, "", "text"]]],
+      ["Component và variable", "Components and variables",
+        "Component có variant cho từng trạng thái, sửa bản gốc là mọi instance đổi theo. Variable giữ màu và khoảng cách, có mode cho sáng và tối. Đặt tên trùng với token trong code.",
+        "Components have variants for each state, and editing the main one updates every instance. Variables hold colours and spacing with light and dark modes. Name them the same as your code tokens.",
+        [[`color/bg/default     ->  --color-bg-default
+space/4              ->  --space-4
+Button / size=sm, state=hover`, "", "text"]]],
+      ["Giao cho dev", "Handing off to developers",
+        "Dev Mode cho xem kích thước, token và xuất ảnh. CSS sinh ra chỉ để tham khảo, không nên chép nguyên. REST API lấy được file và ảnh để tự động xuất icon.",
+        "Dev Mode shows sizes, tokens and exports. Treat the generated CSS as a reference rather than copying it. The REST API reads files and images, useful for exporting icons automatically.",
+        [[`curl -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/files/$FILE_KEY/nodes?ids=1:2"
+curl -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/images/$FILE_KEY?ids=1:2&format=svg"`, "", "sh"]]]
+    ]]
+  ],
+  "penpot": [
+    ["Dùng Penpot", "Using Penpot", [
+      ["Layout theo CSS", "Layouts that match CSS",
+        "Penpot dùng thẳng Flex và Grid của CSS, nên tab Inspect cho ra CSS sát với thiết kế. Design token lưu theo chuẩn W3C và xuất được ra JSON.",
+        "Penpot uses CSS Flex and Grid directly, so the Inspect tab gives CSS close to the design. Design tokens follow the W3C format and export as JSON.",
+        [[`{
+  "color": {
+    "bg": { "$value": "#0a0a0b", "$type": "color" },
+    "accent": { "$value": "#8bc34a", "$type": "color" }
+  }
+}`, ""]]],
+      ["Tự host", "Self-hosting",
+        "Chạy bằng Docker Compose từ file chính thức. Tắt đăng ký tự do nếu chỉ dùng nội bộ, và sao lưu cả PostgreSQL lẫn thư mục assets.",
+        "Run it with the official Docker Compose file. Disable open registration for internal use, and back up both PostgreSQL and the assets folder.",
+        [[`curl -o docker-compose.yaml https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml
+docker compose -p penpot up -d`, "", "sh"]]]
+    ]]
+  ],
+  "blender": [
+    ["Dùng Blender", "Using Blender", [
+      ["Phím và chế độ", "Keys and modes",
+        "Object Mode xử lý cả vật, Edit Mode sửa đỉnh, cạnh, mặt. Gõ trục và số ngay sau lệnh, ví dụ `G X 2` dời 2 mét theo trục X.",
+        "Object Mode handles whole objects and Edit Mode vertices, edges and faces. Type an axis and a number after a command: `G X 2` moves 2 metres along X.",
+        [[`G R S        move, rotate, scale       Tab       toggle Edit Mode
+E  I         extrude, inset            Ctrl+B    bevel
+Shift+D      duplicate                 Ctrl+A    apply transforms
+Numpad 1 3 7 front, right, top view    F12       render`, "", "text"]]],
+      ["Đưa vào web và game", "Exporting to web and games",
+        "Áp dụng scale trước khi xuất, nếu không vật thể sai tỉ lệ trong engine. glTF hợp cho web và Godot, FBX thường dùng cho Unity và Unreal. Giảm số mặt và kích thước texture trước.",
+        "Apply scale before exporting or objects come out the wrong size. glTF suits the web and Godot, while FBX is common for Unity and Unreal. Reduce polygons and texture sizes first.",
+        [[`Ctrl+A  ->  All Transforms
+File  ->  Export  ->  glTF 2.0 (.glb)
+  Apply Modifiers: on
+  Compression: on`, "", "text"]]],
+      ["Script Python", "Python scripting",
+        "Mọi thao tác đều gọi được bằng `bpy`. Chạy ở chế độ nền để xuất hoặc render hàng loạt.",
+        "Every operation is available through `bpy`. Run in background mode to export or render in bulk.",
+        [[`import bpy
+
+for obj in bpy.context.scene.objects:
+    if obj.type == "MESH":
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.ops.export_scene.gltf(filepath=f"//{obj.name}.glb", use_selection=True)`, ""],
+        [`blender --background scene.blend --python export.py
+blender -b scene.blend -o //frame_#### -F PNG -s 1 -e 120 -a`, "", "sh"]]]
+    ]]
+  ],
+  "google-play": [
+    ["Phát hành trên Google Play", "Publishing on Google Play", [
+      ["Chuẩn bị", "Preparation",
+        "Phí đăng ký 25 USD, trả một lần. Tài khoản cá nhân mới phải thử kín với một nhóm người dùng trong 14 ngày trước khi ra production, nên tính thời gian này vào kế hoạch.",
+        "Registration costs 25 USD once. New personal accounts must run a closed test with a group of users for 14 days before production, so plan for it.",
+        [[`./gradlew bundleRelease
+bundletool build-apks --bundle=app-release.aab --output=app.apks --connected-device
+bundletool install-apks --apks=app.apks`, "", "sh"]]],
+      ["Các track và phát hành dần", "Tracks and staged rollouts",
+        "Đi từ internal, closed, open rồi tới production. Phát hành cho một phần nhỏ người dùng trước, có lỗi thì dừng lại. Không quay về bản cũ được, phải đăng bản mới có `versionCode` cao hơn.",
+        "Move through internal, closed and open to production. Release to a small share first and halt if something breaks. You can't roll back: publish a new build with a higher `versionCode`.",
+        [[`internal   up to 100 testers, minutes to appear
+closed     invited testers
+open       anyone can join
+production 5% -> 20% -> 50% -> 100%`, "", "text"]]],
+      ["Lý do hay bị từ chối", "Common rejection reasons",
+        "Khai Data safety không khớp với SDK thật sự dùng, xin quyền không cần thiết, thiếu cách xóa tài khoản, targetSdk quá cũ. Theo dõi tỉ lệ crash và ANR trong Android vitals vì nó ảnh hưởng tới thứ hạng.",
+        "A Data safety form that doesn't match your SDKs, unneeded permissions, no way to delete an account, and an outdated targetSdk. Watch crash and ANR rates in Android vitals, since they affect ranking.",
+        []]
+    ]]
+  ],
+  "app-store": [
+    ["Phát hành trên App Store", "Publishing on the App Store", [
+      ["Tài khoản và chữ ký", "Accounts and signing",
+        "Phí 99 USD mỗi năm. Certificate xác nhận bạn là ai, provisioning profile gắn app với certificate và quyền. Để Xcode tự quản lý ký cho tới khi có CI.",
+        "The fee is 99 USD a year. A certificate proves who you are, and a provisioning profile ties the app to it and its capabilities. Let Xcode manage signing until you have CI.",
+        [[`xcodebuild archive -scheme Shop -archivePath build/Shop.xcarchive
+xcodebuild -exportArchive -archivePath build/Shop.xcarchive \\
+  -exportOptionsPlist ExportOptions.plist -exportPath build`, "", "sh"]]],
+      ["TestFlight và phát hành", "TestFlight and release",
+        "Người trong đội thử được ngay, người ngoài cần một lượt duyệt beta. Chọn phased release để đưa bản cập nhật ra dần trong 7 ngày.",
+        "Team members can test at once, and external testers need a beta review. Choose phased release to roll an update out over 7 days.",
+        [[`lane :beta do
+  increment_build_number
+  build_app(scheme: "Shop")
+  upload_to_testflight
+end`, ""]]],
+      ["Qua vòng duyệt", "Getting through review",
+        "Cung cấp tài khoản demo hoạt động. Lỗi hay gặp: app crash, bán hàng số không qua In-App Purchase, có đăng ký tài khoản nhưng không cho xóa, thiếu mô tả quyền. Bị từ chối thì trả lời ngay trong App Store Connect.",
+        "Provide a working demo account. Frequent problems are crashes, digital goods sold outside In-App Purchase, sign-up with no account deletion and missing permission text. Reply to rejections in App Store Connect.",
+        []]
+    ]]
+  ],
+  "steam": [
+    ["Phát hành trên Steam", "Publishing on Steam", [
+      ["Từ đăng ký tới ngày ra mắt", "From sign-up to launch",
+        "Phí Steam Direct 100 USD cho mỗi game, được trả lại sau khi đạt 1.000 USD doanh thu. Trang Coming Soon phải mở ít nhất hai tuần trước ngày phát hành. Mở càng sớm càng tốt để gom wishlist.",
+        "Steam Direct costs 100 USD per game, returned after 1,000 USD in revenue. The Coming Soon page must be up at least two weeks before release. Open it as early as you can to gather wishlists.",
+        []],
+      ["Đẩy bản build", "Uploading builds",
+        "SteamPipe chỉ gửi phần thay đổi. Đẩy lên branch beta để thử, rồi chuyển sang `default` trong Steamworks.",
+        "SteamPipe uploads only what changed. Push to a beta branch for testing, then move it to `default` in Steamworks.",
+        [[`"AppBuild"
+{
+  "AppID" "480"
+  "Desc" "1.2.0"
+  "ContentRoot" "..\\build\\"
+  "BuildOutput" "..\\output\\"
+  "SetLive" "beta"
+  "Depots" { "481" { "FileMapping" { "LocalPath" "*" "DepotPath" "." "recursive" "1" } } }
+}`, ""],
+        [`steamcmd +login builder +run_app_build ../scripts/app_build.vdf +quit`, "", "sh"]]],
+      ["Steamworks SDK", "The Steamworks SDK",
+        "SDK cho achievement, lưu cloud, workshop, multiplayer. Gọi `SteamAPI_RunCallbacks` đều đặn, thiếu nó thì không nhận được phản hồi nào.",
+        "The SDK provides achievements, cloud saves, workshop and multiplayer. Call `SteamAPI_RunCallbacks` regularly, or no responses arrive.",
+        [[`if (SteamAPI_RestartAppIfNecessary(480)) return 1;
+if (!SteamAPI_Init()) return 1;
+
+SteamUserStats()->SetAchievement("FIRST_WIN");
+SteamUserStats()->StoreStats();
+
+while (running) { SteamAPI_RunCallbacks(); update(); }
+SteamAPI_Shutdown();`, ""]]]
+    ]]
+  ],
+  "epic": [
+    ["Phát hành trên Epic Games Store", "Publishing on the Epic Games Store", [
+      ["Quy trình", "The process",
+        "Đăng ký tổ chức trong Dev Portal, trả phí nộp game, rồi tạo sản phẩm, trang store và bản build. Epic duyệt nội dung trước khi mở bán. Nếu bán ở nhiều store, giữ cùng một bộ hình và mô tả để đỡ công cập nhật.",
+        "Register an organisation in the Dev Portal, pay the submission fee, then create the product, store page and build. Epic reviews the content before it goes on sale. If you sell on several stores, keep one set of images and copy to save work.",
+        []],
+      ["Đẩy bản build", "Uploading builds",
+        "BuildPatchTool tải lên theo từng phần thay đổi. Khóa bí mật nên truyền qua biến môi trường.",
+        "BuildPatchTool uploads only changed chunks. Pass the client secret through an environment variable.",
+        [[`BuildPatchTool -mode=UploadBinary \\
+  -OrganizationId="<org>" -ProductId="<product>" -ArtifactId="<artifact>" \\
+  -ClientId="<client>" -ClientSecretEnvVar=EPIC_CLIENT_SECRET \\
+  -BuildRoot="./build" -CloudDir="./cloud" \\
+  -BuildVersion="1.2.0-win" -AppLaunch="Game.exe" -AppArgs=""`, "", "sh"]]],
+      ["Epic Online Services", "Epic Online Services",
+        "EOS cho lobby, matchmaking, achievement, chống gian lận và chạy được trên mọi nền tảng, kể cả game bán ở Steam. Tách product cho dev và bản thật để dữ liệu không lẫn.",
+        "EOS offers lobbies, matchmaking, achievements and anti-cheat on any platform, including games sold on Steam. Separate development from live so data doesn't mix.",
+        []]
+    ]]
+  ],
+  "itch": [
+    ["Phát hành trên itch.io", "Publishing on itch.io", [
+      ["Đăng game HTML5", "Uploading an HTML5 game",
+        "Nén thư mục build có `index.html` ở gốc, tải lên rồi chọn chơi trong trình duyệt. Đường dẫn trong game phải là tương đối, và phân biệt hoa thường.",
+        "Zip the build with `index.html` at the root, upload it and choose to play in the browser. Paths must be relative and are case-sensitive.",
+        [[`cd dist && zip -r ../game.zip .`, "", "sh"]]],
+      ["butler", "butler",
+        "butler chỉ đẩy phần thay đổi. Mỗi nền tảng một channel, tên channel giúp itch nhận ra hệ điều hành.",
+        "butler pushes only differences. Use one channel per platform; its name tells itch which OS it's for.",
+        [[`butler login
+butler push dist an/my-game:html5 --userversion 1.2.0
+butler push build/win an/my-game:windows
+butler status an/my-game`, "", "sh"]]],
+      ["Trang game và bản thử", "The page and playtests",
+        "Để trang ở chế độ Restricted kèm mật khẩu hoặc key khi cần thử kín. GIF gameplay ngắn ở đầu trang có ích hơn mô tả dài. Devlog giúp người theo dõi biết có bản mới.",
+        "Keep the page Restricted with a password or keys for closed tests. A short gameplay GIF at the top helps more than long text. Devlogs tell followers about new versions.",
+        []]
+    ]]
+  ],
+  "chrome": [
+    ["Làm web trên Chrome", "Developing with Chrome", [
+      ["DevTools", "DevTools",
+        "Elements sửa CSS trực tiếp, Network xem từng request, Performance ghi lại việc gì làm trang giật. Tắt cache trong Network khi đang phát triển.",
+        "Elements edits CSS live, Network shows each request and Performance records what makes a page stutter. Disable the cache in Network while developing.",
+        [[`Ctrl+Shift+C   pick an element        Ctrl+Shift+P   command menu
+$0             the selected element   $$("a")        query all
+copy(obj)      copy to the clipboard  Esc            console drawer`, "", "text"]]],
+      ["Core Web Vitals", "Core Web Vitals",
+        "LCP dưới 2,5 giây, INP dưới 200 ms, CLS dưới 0,1. Lighthouse đo trên máy bạn, còn số liệu người dùng thật nằm trong báo cáo CrUX.",
+        "LCP under 2.5 s, INP under 200 ms, CLS under 0.1. Lighthouse measures on your machine; real user data is in the CrUX report.",
+        [[`import { onCLS, onINP, onLCP } from "web-vitals";
+
+const send = (metric) => navigator.sendBeacon("/vitals", JSON.stringify(metric));
+onLCP(send); onINP(send); onCLS(send);`, ""],
+        [`npx lighthouse https://example.com --view`, "", "sh"]]],
+      ["Extension", "Extensions",
+        "Manifest V3 dùng service worker thay cho trang nền. Nạp thử ở `chrome://extensions` bằng Load unpacked. Xin ít quyền nhất, `activeTab` thường là đủ.",
+        "Manifest V3 uses a service worker instead of a background page. Load it at `chrome://extensions` with Load unpacked. Request few permissions: `activeTab` is often enough.",
+        [[`{
+  "manifest_version": 3,
+  "name": "Reading time",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Count words" },
+  "background": { "service_worker": "background.js" }
+}`, ""]]]
+    ]]
+  ],
+  "safari": [
+    ["Làm web trên Safari", "Developing for Safari", [
+      ["Web Inspector", "Web Inspector",
+        "Bật menu Develop trong phần Advanced của Settings. Trên iPhone bật Web Inspector rồi cắm cáp vào Mac để debug trang đang mở. Không có Mac thì dùng dịch vụ máy thật trên cloud.",
+        "Turn on the Develop menu under Advanced in Settings. On an iPhone enable Web Inspector and connect it to a Mac to debug the open page. Without a Mac, use a cloud service with real devices.",
+        []],
+      ["Lỗi hay gặp trên iPhone", "Common iPhone issues",
+        "Dùng `dvh` thay `vh` vì thanh địa chỉ co giãn. Ô nhập có chữ dưới 16px khiến trang tự phóng to. Video tự chạy cần `muted` và `playsinline`.",
+        "Use `dvh` instead of `vh`, since the address bar resizes. Inputs under 16px make the page zoom in. Autoplaying video needs `muted` and `playsinline`.",
+        [[`.screen { min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+input, select, textarea { font-size: 16px; }`, ""],
+        [`<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<video autoplay muted loop playsinline src="intro.mp4"></video>`, ""]]],
+      ["Web app trên màn hình chính", "Home Screen web apps",
+        "Push chỉ chạy khi người dùng đã thêm trang vào màn hình chính, và phải xin quyền sau một lần bấm. Dữ liệu lưu bằng script có thể bị xóa sau bảy ngày không dùng.",
+        "Push works only after the user adds the site to the Home Screen, and permission must be requested from a tap. Script-written storage may be deleted after seven days without use.",
+        [[`{
+  "name": "Shop",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}`, ""]]]
+    ]]
+  ],
+  "firefox": [
+    ["Làm web trên Firefox", "Developing with Firefox", [
+      ["Công cụ riêng", "Distinctive tools",
+        "Inspector của Firefox vẽ rõ lưới Grid, Flexbox và cho biết vì sao một khai báo CSS không có tác dụng. Tab Fonts và Accessibility cũng chi tiết hơn.",
+        "Firefox's Inspector draws Grid and Flexbox clearly and explains why a CSS declaration has no effect. Its Fonts and Accessibility panels are detailed too.",
+        [[`Ctrl+Shift+C   pick an element     Ctrl+Shift+M   responsive mode
+Ctrl+Shift+K   console             about:debugging   extensions, workers, phones`, "", "text"]]],
+      ["Kiểm tra tương thích", "Compatibility checks",
+        "Firefox dùng engine Gecko nên lộ ra chỗ code chỉ chạy trên Chromium. Kiểm tra tính năng thay vì kiểm tra tên trình duyệt.",
+        "Firefox runs on Gecko, so it exposes code that works only in Chromium. Detect features, not browser names.",
+        [[`@supports (animation-timeline: scroll()) {
+  .bar { animation: grow linear; animation-timeline: scroll(); }
+}`, ""],
+        [`if ("startViewTransition" in document) document.startViewTransition(update);
+else update();`, ""]]],
+      ["Extension", "Extensions",
+        "API dùng tên `browser` và trả về Promise. `web-ext` chạy thử, kiểm tra và đóng gói. Mọi extension phải được Mozilla ký mới cài được trên bản thường.",
+        "The API uses the `browser` name and returns Promises. `web-ext` runs, lints and packages. Mozilla must sign every extension before regular Firefox will install it.",
+        [[`npx web-ext run
+npx web-ext lint
+npx web-ext build`, "", "sh"]]]
+    ]]
+  ],
+  "sentry": [
+    ["Dùng Sentry", "Using Sentry", [
+      ["Gửi lỗi", "Sending errors",
+        "Khởi tạo sớm nhất có thể. DSN được phép công khai. Ghi `release` để biết lỗi bắt đầu từ bản nào.",
+        "Initialise as early as possible. The DSN may be public. Set `release` to see which version introduced an error.",
+        [[`import * as Sentry from "@sentry/browser";
+
+Sentry.init({
+  dsn: import.meta.env.VITE_SENTRY_DSN,
+  release: import.meta.env.VITE_COMMIT,
+  environment: import.meta.env.MODE,
+  tracesSampleRate: 0.1,
+  beforeSend(event) {
+    if (event.request?.headers) delete event.request.headers.Authorization;
+    return event;
+  }
+});`, ""]]],
+      ["Thêm ngữ cảnh", "Adding context",
+        "Tag để lọc, context để đọc. Chỉ gửi id người dùng, không gửi email hay dữ liệu nhạy cảm nếu không cần.",
+        "Tags are for filtering and context for reading. Send only a user id, not emails or sensitive data, unless you must.",
+        [[`Sentry.setUser({ id: user.id });
+Sentry.setTag("plan", user.plan);
+try {
+  await checkout(cart);
+} catch (error) {
+  Sentry.captureException(error, { extra: { cartId: cart.id } });
+  throw error;
+}`, ""]]],
+      ["Source map", "Source maps",
+        "Thiếu source map thì stack trace chỉ là code đã nén. Tải lên lúc build rồi xóa khỏi bản deploy.",
+        "Without source maps, stack traces show minified code. Upload them at build time and drop them from the deployment.",
+        [[`npx sentry-cli sourcemaps inject dist
+npx sentry-cli sourcemaps upload --release "$COMMIT" dist
+find dist -name "*.map" -delete`, "", "sh"]]]
+    ]]
+  ],
+  "uptime-kuma": [
+    ["Dùng Uptime Kuma", "Using Uptime Kuma", [
+      ["Cài và đặt monitor", "Installing and adding monitors",
+        "Chạy trên máy khác với server cần theo dõi, nếu không server chết thì không ai báo. Không đặt thư mục dữ liệu trên ổ mạng NFS vì SQLite dễ hỏng.",
+        "Run it on a different machine from what you monitor, or nobody gets told when that server dies. Keep the data folder off NFS, since SQLite can get corrupted.",
+        [[`docker run -d --restart=always -p 127.0.0.1:3001:3001 \\
+  -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2`, "", "sh"]]],
+      ["Loại kiểm tra", "Kinds of checks",
+        "Kiểm tra từ khóa trong trang chắc hơn chỉ xem mã 200. Đặt vài lần thử lại để tránh báo nhầm. Bật cảnh báo chứng chỉ sắp hết hạn.",
+        "Checking for a keyword is stronger than checking for a 200. Add a few retries to avoid false alarms. Turn on certificate expiry warnings.",
+        [[`HTTP keyword   https://shop.example.com        "Add to cart"
+TCP port       db.internal:5432
+DNS            example.com  A
+Push           cron job calls the URL when it finishes`, "", "text"]]],
+      ["Theo dõi cron", "Monitoring cron jobs",
+        "Loại Push làm ngược lại: tác vụ gọi về, quá giờ không gọi là báo động. Hợp cho sao lưu hằng đêm.",
+        "Push works the other way round: the job calls in, and silence past the deadline raises an alert. It suits nightly backups.",
+        [[`0 3 * * * /srv/backup.sh && curl -fsS "https://status.example.com/api/push/<token>?status=up"`, "", "sh"]]]
+    ]]
+  ],
+  "prometheus": [
+    ["Dùng Prometheus", "Using Prometheus", [
+      ["Thu thập số liệu", "Collecting metrics",
+        "Prometheus tự kéo số liệu từ `/metrics`. Counter chỉ tăng, gauge lên xuống, histogram đo phân bố. Không dùng id người dùng làm label vì mỗi giá trị tạo một chuỗi dữ liệu mới.",
+        "Prometheus pulls metrics from `/metrics`. Counters only rise, gauges go both ways and histograms measure distributions. Never use a user id as a label, since each value creates a new series.",
+        [[`import client from "prom-client";
+client.collectDefaultMetrics();
+const seconds = new client.Histogram({
+  name: "http_request_duration_seconds", help: "Request time",
+  labelNames: ["method", "route", "status"], buckets: [0.05, 0.1, 0.3, 1, 3]
+});
+app.get("/metrics", async (_, res) => res.type(client.register.contentType).send(await client.register.metrics()));`, ""],
+        [`scrape_configs:
+  - job_name: api
+    scrape_interval: 15s
+    static_configs: [{ targets: ["api:3000"] }]`, ""]]],
+      ["PromQL", "PromQL",
+        "Counter phải đi qua `rate` trước khi `sum`. Xem phần trăm người dùng chậm bằng quantile, không xem trung bình.",
+        "Apply `rate` to a counter before `sum`. Look at quantiles rather than averages to see slow users.",
+        [[`sum by (route) (rate(http_request_duration_seconds_count[5m]))
+
+sum(rate(http_request_duration_seconds_count{status=~"5.."}[5m]))
+  / sum(rate(http_request_duration_seconds_count[5m]))
+
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))`, ""]]],
+      ["Cảnh báo", "Alerts",
+        "Báo theo điều người dùng cảm nhận được, như tỉ lệ lỗi, thay vì CPU cao. `for` tránh báo động vì một cú nhảy ngắn. Alertmanager lo gom nhóm và gửi đi.",
+        "Alert on what users feel, such as the error rate, rather than high CPU. `for` avoids firing on a brief spike. Alertmanager handles grouping and delivery.",
+        [[`groups:
+  - name: api
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_request_duration_seconds_count{status=~"5.."}[5m]))
+            / sum(rate(http_request_duration_seconds_count[5m])) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "More than 5% of requests fail" }`, ""],
+        [`promtool check config prometheus.yml
+promtool check rules alerts.yml`, "", "sh"]]]
+    ]]
+  ],
+  "grafana": [
+    ["Dùng Grafana", "Using Grafana", [
+      ["Data source và dashboard", "Data sources and dashboards",
+        "Grafana không lưu số liệu, nó truy vấn Prometheus, Loki, PostgreSQL và nhiều nguồn khác. Mỗi dashboard nên trả lời một câu hỏi, chỉ số quan trọng nằm trên cùng.",
+        "Grafana doesn't store metrics: it queries Prometheus, Loki, PostgreSQL and more. Each dashboard should answer one question, with key numbers at the top.",
+        [[`Row 1   requests per second, error rate, p95 latency
+Row 2   the same, split by route
+Row 3   CPU, memory, database connections`, "", "text"]]],
+      ["Biến", "Variables",
+        "Biến cho một dashboard dùng chung nhiều service. `$__rate_interval` tự chọn khoảng phù hợp với mức zoom.",
+        "Variables let one dashboard serve many services. `$__rate_interval` picks a window that fits the zoom level.",
+        [[`label_values(up, job)
+
+sum by (route) (rate(http_request_duration_seconds_count{job="$job"}[$__rate_interval]))`, ""]]],
+      ["Cấu hình bằng file", "Configuration as files",
+        "Khai data source và dashboard bằng file rồi commit, dựng lại server là có ngay. Dashboard chỉ sửa trên giao diện dễ bị mất.",
+        "Declare data sources and dashboards in files and commit them, so a rebuilt server has everything. Dashboards edited only in the UI are easy to lose.",
+        [[`# provisioning/datasources/prometheus.yml
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    url: http://prometheus:9090
+    isDefault: true`, ""],
+        [`docker run -d -p 127.0.0.1:3000:3000 -v grafana:/var/lib/grafana \\
+  -v ./provisioning:/etc/grafana/provisioning grafana/grafana`, "", "sh"]]]
+    ]]
+  ],
+  "google-analytics": [
+    ["Dùng Google Analytics", "Using Google Analytics", [
+      ["Gắn thẻ và sự kiện", "The tag and events",
+        "GA4 ghi mọi thứ dưới dạng sự kiện. Dùng tên sự kiện Google gợi ý khi có, vì báo cáo có sẵn dựa vào đó.",
+        "GA4 records everything as events. Use Google's recommended event names where they exist, since built-in reports depend on them.",
+        [[`<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-XXXXXXX");
+</script>`, ""],
+        [`gtag("event", "add_to_cart", { currency: "USD", value: 25, items: [{ item_id: "A1", item_name: "Mouse" }] });`, ""]]],
+      ["Đồng ý và dữ liệu cá nhân", "Consent and personal data",
+        "Với người dùng ở châu Âu phải có sự đồng ý trước. Consent Mode để mặc định là từ chối, rồi cập nhật khi người dùng chọn. Không gửi email hay tên vào sự kiện hoặc URL.",
+        "Users in Europe must consent first. Default Consent Mode to denied and update it when they choose. Never send emails or names in events or URLs.",
+        [[`gtag("consent", "default", { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+acceptButton.onclick = () => gtag("consent", "update", { analytics_storage: "granted" });`, ""]]],
+      ["Kiểm tra và phân tích sâu", "Debugging and deeper analysis",
+        "DebugView hiện sự kiện gần như ngay lập tức, báo cáo thường trễ một ngày. Muốn dữ liệu thô thì nối BigQuery từ sớm, vì dữ liệu cũ không được chép ngược lại.",
+        "DebugView shows events almost immediately, while reports can lag a day. Link BigQuery early for raw data, because past data isn't backfilled.",
+        [[`SELECT event_name, COUNT(*) AS n, COUNT(DISTINCT user_pseudo_id) AS users
+FROM \`shop.analytics_123.events_*\`
+WHERE _TABLE_SUFFIX BETWEEN '20260501' AND '20260531'
+GROUP BY event_name ORDER BY n DESC;`, ""]]]
+    ]]
   ]
 };

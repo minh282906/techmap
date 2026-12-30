@@ -203,7 +203,7 @@ const paint = (text, id) => {
   return html + escape(text.slice(at));
 };
 const say = (vi, en) => lang === "en" ? en : vi;
-const figure = (title, text, out, kind, id) => `<figure><figcaption>${kind === "sh" ? "Shell" : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${paint(text, kind === "sh" ? "" : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
+const figure = (title, text, out, kind, id) => `<figure><figcaption>${kind === "sh" ? "Shell" : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${kind === "text" ? escape(text) : paint(text, kind === "sh" ? "" : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
 
 function chapterView(t, n) {
   const book = LESSONS[t.id], [vi, en, list] = book[n - 1];
