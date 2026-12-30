@@ -401,7 +401,11 @@ const STAGES = [
         T("mui", "Material UI", "Thư viện component cho React", "Bộ component React theo Material Design, có theme tập trung, prop sx và hỗ trợ accessibility. MUI X thêm DataGrid, date picker.",
           ["Bộ component đầy đủ, có accessibility", "Theme tập trung, TypeScript tốt"],
           ["Bundle nặng, chi phí CSS-in-JS lúc runtime", "Khó thoát khỏi phong cách Material"],
-          "Dashboard, công cụ nội bộ bằng React.", "Trang marketing cần thiết kế riêng và nhẹ.", "https://mui.com")
+          "Dashboard, công cụ nội bộ bằng React.", "Trang marketing cần thiết kế riêng và nhẹ.", "https://mui.com"),
+        T("shadcn", "shadcn/ui", "Component React chép thẳng vào dự án", "Không phải thư viện cài qua npm: CLI chép mã nguồn component vào repo để bạn sửa tùy ý. Component dựng trên primitive không có style sẵn, trang trí bằng Tailwind, màu qua CSS variable.",
+          ["Sở hữu mã nguồn, sửa được mọi chi tiết", "Hỗ trợ bàn phím và screen reader từ primitive", "Nhiều công cụ AI sinh giao diện dùng nó"],
+          ["Tự cập nhật khi bản gốc sửa lỗi", "Cần React và Tailwind", "Để mặc định thì web nào cũng giống nhau"],
+          "Dashboard, SaaS bằng React muốn giao diện riêng.", "Không dùng Tailwind, hoặc cần data grid nặng có sẵn: MUI.", "https://ui.shadcn.com")
       ]],
       ["Thư viện và framework UI", [
         T("react", "React", "Thư viện UI dạng declarative, component-based", "UI là hàm của state. Reconciler (Fiber) so sánh element tree và commit thay đổi tối thiểu xuống DOM. Hỗ trợ concurrent rendering và Server Components.",
@@ -500,7 +504,11 @@ const STAGES = [
           ["Dùng lại kỹ năng React, TypeScript", "Render bằng native view thật", "Cập nhật OTA phần JavaScript"],
           ["Nâng cấp phiên bản dễ vỡ native dependency", "Animation nặng cần worklet (Reanimated)"],
           "Đội React làm iOS và Android.", "Game hoặc xử lý đồ họa nặng.", "https://reactnative.dev",
-          "WebView app như Ionic, Capacitor: React Native render native view, không render HTML trong WebView.")
+          "WebView app như Ionic, Capacitor: React Native render native view, không render HTML trong WebView."),
+        T("expo", "Expo", "Framework và công cụ build cho React Native", "Bộ thư viện native, router theo file và CLI cho React Native, được chính tài liệu React Native khuyên dùng. EAS build app trên cloud, nên làm app iOS được cả khi không có máy Mac.",
+          ["Không phải tự đụng tới Xcode, Gradle phần lớn thời gian", "Xem app trên điện thoại thật bằng QR", "Cập nhật phần JavaScript không cần chờ duyệt store"],
+          ["Build cloud bản miễn phí phải xếp hàng, có giới hạn", "Nâng SDK phải nâng nhiều package cùng lúc"],
+          "App React Native mới, nhóm nhỏ, máy Windows cần ra app iOS.", "App thiên về code native riêng hoặc không dùng React.", "https://expo.dev")
       ]],
       ["Di động native", [
         T("swiftui", "SwiftUI", "Framework UI declarative của Apple", "View là value type, mô tả UI theo state. Framework theo dõi dependency qua Observation và diff view tree. Interop hai chiều với UIKit, AppKit.",
@@ -695,6 +703,11 @@ const STAGES = [
           ["Read throughput cao với truy vấn theo primary key", "Replication qua binlog trưởng thành", "Managed service ở mọi cloud"],
           ["Tính năng SQL và kiểu dữ liệu ít hơn PostgreSQL", "DDL nặng có thể khóa bảng", "Do Oracle kiểm soát"],
           "Web app đọc nhiều, hệ sinh thái PHP, WordPress.", "Truy vấn phân tích phức tạp, JSONB hoặc geospatial nâng cao.", "https://www.mysql.com"),
+        T("mariadb", "MariaDB", "RDBMS mã nguồn mở, fork từ MySQL", "Tách ra từ MySQL và giữ phần lớn cú pháp, giao thức kết nối. Dùng InnoDB, có thêm engine Aria, ColumnStore, bảng lưu lịch sử theo thời gian và sequence. Là bản mặc định thay MySQL trên nhiều distro Linux.",
+          ["Mã nguồn mở do foundation quản lý", "Phần lớn ứng dụng MySQL chạy được", "Có sẵn trong kho của Debian, Fedora"],
+          ["Ngày càng khác MySQL 8 trở đi: JSON, replication", "Ít dịch vụ cloud quản lý sẵn hơn MySQL"],
+          "Web PHP, WordPress, hosting tự quản lý.", "Phần mềm đòi đúng tính năng MySQL mới, hoặc dự án mới tự do chọn: PostgreSQL.", "https://mariadb.org",
+          "MySQL: hai database từng thay thế cho nhau được, nay đã khác nhau, nên thử kỹ trước khi chuyển."),
         T("sql-server", "SQL Server", "RDBMS thương mại của Microsoft, T-SQL", "RDBMS với T-SQL, columnstore index, In-Memory OLTP, Query Store. High availability bằng Always On availability group. Chạy trên Windows, Linux, Azure SQL.",
           ["Query Store, execution plan và tooling mạnh", "Columnstore cho HTAP", "Tích hợp Active Directory, Power BI"],
           ["License theo core đắt", "Bản Express giới hạn dung lượng và tài nguyên"],
@@ -727,6 +740,16 @@ const STAGES = [
           ["Full-text search, facet, fuzzy mạnh", "Aggregation gần real-time cho log"],
           ["Tốn RAM, vận hành shard phức tạp", "Không phải primary database, thiếu transaction"],
           "Tìm kiếm sản phẩm, log analytics với Kibana.", "Dữ liệu ít: full-text của PostgreSQL hoặc Meilisearch.", "https://www.elastic.co/elasticsearch")
+      ]],
+      ["Graph, phân tích", [
+        T("neo4j", "Neo4j", "Graph database, ngôn ngữ truy vấn Cypher", "Lưu dữ liệu thành node và relationship, cả hai đều gắn được property. Quan hệ được lưu sẵn nên đi từ node này sang node kia không cần join. Truy vấn bằng Cypher, có index, constraint và transaction ACID.",
+          ["Truy vấn quan hệ nhiều tầng nhanh và ngắn gọn", "Cypher vẽ pattern giống sơ đồ, dễ đọc", "Có vector index, hay dùng cho GraphRAG"],
+          ["Không hợp với báo cáo quét toàn bộ dữ liệu", "Cluster và nhiều tính năng vận hành nằm ở bản trả phí"],
+          "Mạng xã hội, gợi ý, phát hiện gian lận, phân quyền, knowledge graph.", "Dữ liệu dạng bảng, ít tầng quan hệ: PostgreSQL.", "https://neo4j.com"),
+        T("clickhouse", "ClickHouse", "Database OLAP dạng cột", "Database lưu theo cột cho truy vấn phân tích: nén tốt, đọc đúng cột cần dùng và xử lý theo khối trên nhiều core. Dùng SQL, engine chính là họ MergeTree.",
+          ["Tổng hợp hàng tỷ dòng rất nhanh", "Nén tốt, tốn ít ổ đĩa", "SQL quen thuộc, nhiều hàm phân tích"],
+          ["Sửa, xóa từng dòng tốn kém", "Insert lẻ từng dòng là phản tác dụng", "Không thay được database giao dịch"],
+          "Log, event, analytics, dashboard trên dữ liệu lớn.", "Đơn hàng, tài khoản, dữ liệu sửa liên tục: PostgreSQL.", "https://clickhouse.com")
       ]]
     ]
   },
@@ -791,7 +814,11 @@ const STAGES = [
         T("tensorrt", "TensorRT", "Tối ưu inference trên GPU NVIDIA", "Nhận model đã train, thường qua ONNX, rồi biên dịch thành engine tối ưu cho đúng GPU. Không dùng để train. Bản riêng cho LLM là TensorRT-LLM.",
           ["Latency thấp hàng đầu trên GPU NVIDIA", "Hỗ trợ FP16, INT8, gộp layer"],
           ["Engine gắn với đời GPU và phiên bản", "Phép không hỗ trợ phải tự viết plugin"],
-          "Đưa model lên production: camera, robot, API cần latency thấp.", "Còn đang thử nghiệm model, hoặc không có GPU NVIDIA: ONNX Runtime.", "https://developer.nvidia.com/tensorrt")
+          "Đưa model lên production: camera, robot, API cần latency thấp.", "Còn đang thử nghiệm model, hoặc không có GPU NVIDIA: ONNX Runtime.", "https://developer.nvidia.com/tensorrt"),
+        T("onnx", "ONNX", "Định dạng model mở, chạy bằng ONNX Runtime", "Định dạng file chung để mang model giữa các framework. ONNX Runtime chạy file đó trên CPU, GPU, điện thoại và trình duyệt, gọi được từ Python, C++, C#, Java, JavaScript.",
+          ["Train bằng PyTorch, chạy ở nơi không có Python", "Bản cài nhẹ hơn nhiều so với PyTorch", "Một file dùng cho nhiều loại phần cứng"],
+          ["Có model xuất ra bị lỗi hoặc thiếu operator", "Chỉ hợp để chạy, không phải để nghiên cứu"],
+          "Đưa model vào app desktop, mobile, web, backend không phải Python.", "Chạy LLM lớn trên server: vLLM. Chỉ dùng GPU NVIDIA và cần nhanh nhất: TensorRT.", "https://onnx.ai")
       ]],
       ["Chạy model trên máy", [
         T("ollama", "Ollama", "Tải và chạy LLM trên máy bằng một lệnh", "Gói model, template và tham số lại để tải về rồi chạy bằng một lệnh. Có sẵn server API tương thích OpenAI, tự chia tải giữa GPU và CPU, và nối được với Claude Code, Codex, OpenCode.",
@@ -834,6 +861,12 @@ const STAGES = [
           ["Quản lý được dependency ngoài Python", "Binary dựng sẵn cho Windows, macOS, Linux"],
           ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
           "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com")
+      ]],
+      ["Framework ứng dụng LLM", [
+        T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
+          ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
+          ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
+          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com")
       ]]
     ]
   },
@@ -880,7 +913,11 @@ const STAGES = [
         T("vitest", "Vitest", "Testing framework chạy trên Vite", "Dùng chung config, plugin, transform với Vite. API tương thích Jest, hỗ trợ ESM và TypeScript sẵn, có browser mode.",
           ["Watch mode rất nhanh", "ESM, TypeScript không cần cấu hình", "API giống Jest"],
           ["Gắn với Vite", "Một số plugin Jest chưa có bản tương đương"],
-          "Dự án Vite, thư viện TypeScript hiện đại.", "React Native: Jest.", "https://vitest.dev")
+          "Dự án Vite, thư viện TypeScript hiện đại.", "React Native: Jest.", "https://vitest.dev"),
+        T("pytest", "pytest", "Test framework cho Python", "Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.",
+          ["Cú pháp gọn, không cần class", "Thông báo lỗi chi tiết", "Plugin cho Django, asyncio, coverage"],
+          ["Fixture nhiều tầng khó lần ra nguồn", "Là package ngoài, không có sẵn trong Python"],
+          "Test mọi dự án Python, từ thư viện tới API.", "Script nhỏ không muốn thêm dependency: `unittest` có sẵn.", "https://pytest.org")
       ]],
       ["E2E, test API", [
         T("playwright", "Playwright", "E2E testing trên Chromium, Firefox, WebKit", "Framework của Microsoft điều khiển ba engine bằng một API, tự chờ phần tử sẵn sàng. Có trace viewer, codegen, chạy song song miễn phí.",
@@ -899,6 +936,16 @@ const STAGES = [
           ["Collection, environment, test trong một chỗ", "Chia sẻ trong đội, sinh tài liệu"],
           ["Cần tài khoản, dữ liệu đồng bộ cloud", "Ngày càng nặng, tính năng nhóm trả phí"],
           "Khám phá và test API theo nhóm.", "Muốn lưu request trong Git, offline: Bruno.", "https://www.postman.com")
+      ]],
+      ["Kiểm tra, định dạng code", [
+        T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file `eslint.config.js`.",
+          ["Bắt lỗi trước khi chạy", "Nhiều plugin, tự viết được rule", "`--fix` tự sửa nhiều lỗi"],
+          ["Cấu hình kèm nhiều plugin dễ rối", "Chậm hơn Biome, Oxlint trên repo lớn"],
+          "Mọi dự án JavaScript, TypeScript có nhiều người viết.", "Chỉ cần định dạng code: Prettier.", "https://eslint.org"),
+        T("prettier", "Prettier", "Công cụ tự định dạng code", "Đọc code rồi in lại theo một kiểu thống nhất: thụt lề, xuống dòng, dấu nháy. Hỗ trợ JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML. Cố tình có rất ít tùy chọn.",
+          ["Hết tranh cãi về cách trình bày code", "Diff chỉ còn thay đổi thật", "Tự chạy khi lưu file"],
+          ["Ít tùy chọn, có chỗ xuống dòng khó ưa", "Lần đầu chạy trên repo cũ tạo diff rất lớn"],
+          "Dự án web nhiều người cùng viết.", "Python dùng Ruff, Go có gofmt, Rust có rustfmt.", "https://prettier.io")
       ]]
     ]
   },
@@ -954,7 +1001,11 @@ const STAGES = [
           ["Self-healing và rolling update tự động", "Horizontal autoscaling", "API chuẩn trên mọi cloud, mở rộng bằng CRD"],
           ["Độ phức tạp vận hành cao", "Overhead control plane và nhân lực", "Networking, RBAC, storage khó debug"],
           "Nhiều service, nhiều node, cần high availability và scale tự động.", "Vài container trên một VPS: Docker Compose đủ dùng.", "https://kubernetes.io",
-          "Docker Compose: Compose chạy nhiều container trên một host, Kubernetes điều phối trên cả cluster.")
+          "Docker Compose: Compose chạy nhiều container trên một host, Kubernetes điều phối trên cả cluster."),
+        T("helm", "Helm", "Package manager cho Kubernetes", "Gói các file YAML của Kubernetes thành chart có tham số, cài bằng một lệnh. Mỗi lần cài hoặc nâng cấp là một revision, quay lại bản trước được. Chart chia sẻ qua OCI registry hoặc repository.",
+          ["Cài phần mềm phức tạp bằng một lệnh", "Một chart dùng cho nhiều môi trường", "Rollback về revision cũ"],
+          ["Template Go trong YAML khó đọc, dễ sai thụt lề", "Chart của bên khác thường có quá nhiều tùy chọn"],
+          "Cài Prometheus, cert-manager, đóng gói app nội bộ cho nhiều môi trường.", "Vài file YAML ít khác nhau: Kustomize có sẵn trong kubectl.", "https://helm.sh")
       ]],
       ["CI/CD", [
         T("github-actions", "GitHub Actions", "CI/CD theo event, tích hợp GitHub", "Workflow YAML kích hoạt bởi event của repo, chạy job trên hosted hoặc self-hosted runner. Hỗ trợ matrix, cache, reusable workflow và OIDC tới cloud.",
@@ -1216,7 +1267,11 @@ const STAGES = [
         T("google-analytics", "Google Analytics", "Web và product analytics theo event", "GA4 dùng event-based data model, thu thập qua gtag.js, Firebase SDK hoặc Measurement Protocol. Export dữ liệu thô sang BigQuery.",
           ["Miễn phí, export raw event sang BigQuery", "Attribution tích hợp Google Ads"],
           ["Báo cáo có thể bị sampling, thresholding", "Ad blocker làm hụt số liệu", "Nghĩa vụ consent theo GDPR"],
-          "Đo acquisition, conversion, hiệu quả quảng cáo.", "Ưu tiên riêng tư, không cookie: Plausible, Umami.", "https://marketingplatform.google.com/about/analytics/")
+          "Đo acquisition, conversion, hiệu quả quảng cáo.", "Ưu tiên riêng tư, không cookie: Plausible, Umami.", "https://marketingplatform.google.com/about/analytics/"),
+        T("opentelemetry", "OpenTelemetry", "Chuẩn mở để thu trace, metric, log", "Bộ API, SDK và giao thức OTLP để ứng dụng gửi dữ liệu theo dõi theo một chuẩn chung. Collector nhận, lọc rồi chuyển tới Grafana, Jaeger, Datadog hay nơi khác. Bản thân nó không lưu và không vẽ biểu đồ.",
+          ["Đổi nơi xem dữ liệu mà không sửa ứng dụng", "Trace đi xuyên qua nhiều service", "Tự gắn vào nhiều framework phổ biến"],
+          ["Nhiều khái niệm, mất công cài lần đầu", "Vẫn cần thêm nơi lưu và xem"],
+          "Nhiều service gọi nhau, cần biết request chậm ở đâu.", "Web nhỏ chỉ cần báo lỗi: Sentry.", "https://opentelemetry.io")
       ]]
     ]
   }

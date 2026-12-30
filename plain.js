@@ -80,6 +80,7 @@ const PLAIN = {
   sass: ["Viết CSS gọn hơn nhờ có biến và lồng nhau, rồi đổi lại thành CSS thường.", "Write shorter CSS with variables and nesting, then turn it into normal CSS."],
   bootstrap: ["Bộ nút, thanh menu, biểu mẫu làm sẵn, gắn vào là web trông gọn gàng.", "Ready-made buttons, menus and forms that make a site look tidy right away."],
   mui: ["Bộ nút và bảng theo phong cách Google, dùng sẵn cho web viết bằng React.", "Ready-made buttons and tables in Google's style, for sites built with React."],
+  shadcn: ["Bộ nút, hộp thoại, biểu mẫu làm sẵn cho React, chép vào dự án rồi sửa thoải mái.", "Ready-made buttons, dialogs and forms for React that you copy in and change freely."],
   react: ["Ghép giao diện web từ các mảnh nhỏ, dữ liệu đổi thì màn hình tự đổi theo.", "Build web interfaces from small pieces that update themselves when data changes."],
   vue: ["Cùng việc với React nhưng dễ bắt đầu hơn, viết gần giống HTML thường.", "Does the same job as React but is easier to start, with code close to normal HTML."],
   angular: ["Bộ đầy đủ của Google để làm web lớn, mọi thứ có sẵn theo một cách thống nhất.", "Google's complete kit for large web apps, with one set way to do things."],
@@ -100,6 +101,7 @@ const PLAIN = {
 
   flutter: ["Viết một lần, ra app cho cả Android, iPhone và máy tính.", "Write once and get an app for Android, iPhone and computers."],
   "react-native": ["Làm app Android và iPhone bằng kiến thức React sẵn có.", "Make Android and iPhone apps using what you know from React."],
+  expo: ["Giúp làm app bằng React Native dễ hơn nhiều: quét QR là thấy app trên điện thoại, không cần máy Mac.", "Makes React Native much easier: scan a QR code to see your app on a phone, no Mac needed."],
   swiftui: ["Cách mới của Apple để dựng màn hình cho app iPhone và Mac.", "Apple's modern way to build screens for iPhone and Mac apps."],
   "jetpack-compose": ["Cách mới của Google để dựng màn hình cho app Android.", "Google's modern way to build screens for Android apps."],
   electron: ["Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.", "Turn a website into a computer program. VS Code is made this way."],
@@ -138,6 +140,7 @@ const PLAIN = {
 
   postgresql: ["Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.", "Stores data in tables, free and very capable. A safe first choice."],
   mysql: ["Nơi lưu dữ liệu dạng bảng, có mặt ở hầu hết hosting và WordPress.", "Stores data in tables, found on most web hosts and behind WordPress."],
+  mariadb: ["Bản anh em của MySQL, miễn phí, do chính người làm ra MySQL tách ra làm tiếp.", "MySQL's free sibling, started by the person who created MySQL."],
   "sql-server": ["Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.", "Microsoft's table database. The full version is paid."],
   sqlite: ["Cả database nằm gọn trong một file, hợp với app điện thoại và phần mềm nhỏ.", "A whole database in a single file, good for phone apps and small programs."],
   mongodb: ["Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.", "Stores data like JSON cards, where each card can be different."],
@@ -145,6 +148,8 @@ const PLAIN = {
   cassandra: ["Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.", "Stores huge amounts of data across many machines and keeps going if some fail."],
   dynamodb: ["Database của Amazon, không phải trông server, đông khách tự co giãn.", "Amazon's database with no server to look after. It grows and shrinks with traffic."],
   elasticsearch: ["Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.", "A search box for your own data that copes with typos."],
+  neo4j: ["Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.", "Stores data as a web of connected people and things, ideal for asking who knows whom."],
+  clickhouse: ["Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.", "Adds up and counts billions of rows in the blink of an eye."],
 
   numpy: ["Tính toán nhanh trên cả bảng số lớn trong Python.", "Fast maths on large grids of numbers in Python."],
   pandas: ["Excel trong Python: lọc, gộp, tính trên bảng dữ liệu bằng code.", "Excel inside Python: filter, combine and calculate tables with code."],
@@ -158,6 +163,7 @@ const PLAIN = {
   cuda: ["Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.", "Lets NVIDIA cards do calculations, not just run games."],
   cudnn: ["Phần chạy bên dưới giúp PyTorch và TensorFlow tính nhanh trên card NVIDIA.", "The hidden part that makes PyTorch and TensorFlow fast on NVIDIA cards."],
   tensorrt: ["Làm cho model đã dạy xong chạy nhanh hơn trên card NVIDIA.", "Makes a finished model run faster on NVIDIA cards."],
+  onnx: ["Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.", "Like a PDF for AI models: train anywhere, save one file and run it in many places."],
   ollama: ["Gõ một lệnh là tải và chat với AI ngay trên máy mình, không cần mạng.", "Download and chat with an AI on your own computer with one command, no internet needed."],
   lmstudio: ["App có giao diện để tải và chat với AI chạy trên máy mình.", "An app with a window for downloading and chatting with AI on your own computer."],
   llamacpp: ["Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.", "The engine that lets ordinary computers run AI. Ollama was built on it."],
@@ -165,6 +171,7 @@ const PLAIN = {
   deepseek: ["Model AI Trung Quốc rất mạnh, cho tải miễn phí, nhưng bản đầy đủ quá lớn với máy cá nhân.", "A very strong Chinese AI model, free to download, but the full version is too big for a home computer."],
   qwen: ["Các model AI của Alibaba, có bản nhỏ chạy được trên laptop.", "Alibaba's AI models, with small versions that run on a laptop."],
   gemma: ["Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.", "Google's small AI models, made to run on personal computers."],
+  langchain: ["Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.", "A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app."],
   anaconda: ["Cài một lần có sẵn Python và nhiều thư viện dữ liệu.", "One install that gives you Python and many data libraries."],
 
   vite: ["Chạy thử web lúc đang viết, sửa là thấy ngay, rồi đóng gói để đăng.", "Preview your site as you write it, see changes at once, then pack it for release."],
@@ -175,10 +182,13 @@ const PLAIN = {
   cmake: ["Viết một bản hướng dẫn build cho C++, dùng được trên Windows, Mac và Linux.", "One set of build instructions for C++ that works on Windows, Mac and Linux."],
   jest: ["Tự kiểm tra code JavaScript có chạy đúng không.", "Checks automatically that JavaScript code works."],
   vitest: ["Giống Jest nhưng nhanh hơn trong dự án dùng Vite.", "Like Jest, but faster in projects that use Vite."],
+  pytest: ["Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.", "Checks automatically that Python code works, and shows exactly where it doesn't."],
   playwright: ["Tự mở trình duyệt, bấm và gõ như người dùng để xem web có lỗi không.", "Opens a browser and clicks and types like a user to find bugs."],
   cypress: ["Tự thử web như người dùng, xem lại được từng bước trên màn hình.", "Tests a site like a user and lets you watch every step."],
   selenium: ["Công cụ lâu đời điều khiển trình duyệt bằng code, hỗ trợ nhiều ngôn ngữ.", "The long-standing tool for controlling browsers with code, in many languages."],
   postman: ["Gửi thử yêu cầu tới API bằng giao diện, khỏi viết code.", "Try out an API through a window instead of writing code."],
+  eslint: ["Đọc code JavaScript và gạch chân chỗ dễ gây lỗi, như máy soát lỗi chính tả.", "Reads your JavaScript and underlines risky spots, like a spell checker."],
+  prettier: ["Tự sắp code cho ngay ngắn mỗi lần lưu, ai viết cũng ra một kiểu.", "Tidies your code every time you save, so everyone's looks the same."],
 
   git: ["Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.", "Records every change to your code, so you can go back and work together safely."],
   github: ["Nơi để code trên mạng, chia sẻ và cùng làm với người khác.", "Where code lives online, to share and work on with others."],
@@ -190,6 +200,7 @@ const PLAIN = {
   kiri: ["Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.", "Runs containers like Docker but lighter. Still a young project."],
   orbstack: ["Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.", "Runs Docker on a Mac faster and with less battery."],
   kubernetes: ["Người điều phối hàng trăm container trên nhiều máy, cái nào hỏng thì tự dựng lại.", "Directs hundreds of containers over many machines and restarts any that fail."],
+  helm: ["Cài phần mềm lên Kubernetes bằng một lệnh thay vì viết cả chục file.", "Installs software on Kubernetes with one command instead of a dozen files."],
   "github-actions": ["Mỗi lần đẩy code lên GitHub là máy tự chạy test và đăng bản mới.", "Runs your tests and releases automatically each time you push to GitHub."],
   jenkins: ["Máy tự động build và test đặt trên server của mình, lâu đời và chỉnh được nhiều.", "An automatic build and test machine on your own server, old and very adjustable."],
   terraform: ["Ghi ra file những server mình muốn có, nó tự tạo trên cloud đúng như vậy.", "Write down the servers you want and it creates them in the cloud."],
@@ -240,5 +251,6 @@ const PLAIN = {
   "uptime-kuma": ["Cứ vài phút gõ cửa web một lần, thấy sập là nhắn cho bạn.", "Knocks on your site every few minutes and messages you if it is down."],
   prometheus: ["Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.", "Regularly records server numbers such as CPU and errors, and warns when they go too high."],
   grafana: ["Vẽ các con số của server thành biểu đồ để nhìn là hiểu.", "Turns server numbers into charts you can read at a glance."],
-  "google-analytics": ["Cho biết bao nhiêu người vào web, từ đâu tới và xem trang nào.", "Shows how many people visit, where they come from and what they read."]
+  "google-analytics": ["Cho biết bao nhiêu người vào web, từ đâu tới và xem trang nào.", "Shows how many people visit, where they come from and what they read."],
+  opentelemetry: ["Đi theo một yêu cầu qua từng dịch vụ trong hệ thống để thấy nó chậm ở khúc nào.", "Follows one request through every service to show where it gets slow."]
 };

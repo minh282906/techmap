@@ -6995,6 +6995,364 @@ Figure~\\ref{fig:loss} follows the method of~\\cite{vaswani2017}.
 \\bibliography{refs}   % reads refs.bib`, "", "text"]]]
     ]]
   ],
+  neo4j: [
+    ["Dùng Neo4j", "Using Neo4j", [
+      ["Node và relationship", "Nodes and relationships",
+        "Ngoặc tròn là node, mũi tên là relationship. `MERGE` tìm trước, chưa có mới tạo, nên chạy lại không bị trùng.",
+        "Round brackets are nodes and arrows are relationships. `MERGE` looks first and creates only if missing, so running it again makes no duplicates.",
+        [[`CREATE CONSTRAINT person_id IF NOT EXISTS
+FOR (p:Person) REQUIRE p.id IS UNIQUE;
+
+MERGE (an:Person {id: 1}) SET an.name = 'An'
+MERGE (binh:Person {id: 2}) SET binh.name = 'Binh'
+MERGE (an)-[:FOLLOWS {since: 2026}]->(binh);`, ""]]],
+      ["Truy vấn quan hệ", "Querying relationships",
+        "Vẽ ra hình dạng cần tìm rồi lấy kết quả. Ví dụ này gợi ý người mà bạn bè của An theo dõi nhưng An chưa theo dõi.",
+        "Draw the shape you want, then return the parts you need. This one suggests people followed by those An follows, but not yet by An.",
+        [[`MATCH (me:Person {id: $id})-[:FOLLOWS]->()-[:FOLLOWS]->(other)
+WHERE other <> me AND NOT (me)-[:FOLLOWS]->(other)
+RETURN other.name AS name, count(*) AS mutual
+ORDER BY mutual DESC
+LIMIT 10;`, ""]]],
+      ["Đường đi", "Paths",
+        "`{1,4}` nghĩa là đi từ một tới bốn bước. Luôn đặt giới hạn trên, vì số đường tăng rất nhanh theo mỗi bước.",
+        "`{1,4}` means one to four steps. Always set an upper limit, since the number of paths grows quickly with each step.",
+        [[`MATCH p = SHORTEST 1 (a:Person {id: 1})-[:FOLLOWS]->{1,4}(b:Person {id: 9})
+RETURN [n IN nodes(p) | n.name] AS route;`, ""]]]
+    ]]
+  ],
+  clickhouse: [
+    ["Dùng ClickHouse", "Using ClickHouse", [
+      ["Tạo bảng", "Creating a table",
+        "`ORDER BY` quyết định truy vấn nào nhanh. `LowCardinality` nén tốt cho cột có ít giá trị khác nhau. `TTL` tự xóa dữ liệu cũ.",
+        "`ORDER BY` decides which queries are fast. `LowCardinality` compresses columns with few distinct values. `TTL` deletes old data for you.",
+        [[`CREATE TABLE events (
+    ts      DateTime,
+    site    LowCardinality(String),
+    path    String,
+    user_id UInt64,
+    ms      UInt32
+)
+ENGINE = MergeTree
+PARTITION BY toYYYYMM(ts)
+ORDER BY (site, ts)
+TTL ts + INTERVAL 1 YEAR;`, ""]]],
+      ["Truy vấn phân tích", "Analytics queries",
+        "`uniq` đếm gần đúng nên nhanh, cần chính xác thì dùng `uniqExact`. `quantile` cho biết mức mà phần lớn yêu cầu không vượt qua.",
+        "`uniq` counts approximately, which is fast; use `uniqExact` when you need the exact number. `quantile` shows the level most requests stay under.",
+        [[`SELECT
+    toStartOfHour(ts) AS hour,
+    count()           AS views,
+    uniq(user_id)     AS visitors,
+    quantile(0.95)(ms) AS p95
+FROM events
+WHERE site = 'shop' AND ts >= now() - INTERVAL 1 DAY
+GROUP BY hour
+ORDER BY hour;`, ""]]]
+    ]]
+  ],
+  mariadb: [
+    ["Dùng MariaDB", "Using MariaDB", [
+      ["Tạo database và user", "Database and user",
+        "Mỗi ứng dụng nên có user riêng, chỉ có quyền trên database của nó. Đừng để ứng dụng đăng nhập bằng root.",
+        "Give each application its own user with rights only on its own database. Never let an app sign in as root.",
+        [[`CREATE DATABASE shop CHARACTER SET utf8mb4;
+CREATE USER 'shop'@'localhost' IDENTIFIED BY 'change-me';
+GRANT SELECT, INSERT, UPDATE, DELETE ON shop.* TO 'shop'@'localhost';`, ""]]],
+      ["Bảng lưu lịch sử", "Tables with history",
+        "Thêm `WITH SYSTEM VERSIONING` thì mọi bản cũ của dòng được giữ lại, xem được dữ liệu tại một thời điểm trong quá khứ. MySQL không có tính năng này.",
+        "With `WITH SYSTEM VERSIONING`, old versions of each row are kept, so you can see the data as it was at a past moment. MySQL doesn't have this.",
+        [[`CREATE TABLE prices (
+    product_id INT PRIMARY KEY,
+    price DECIMAL(10, 2) NOT NULL
+) WITH SYSTEM VERSIONING;
+
+SELECT * FROM prices
+FOR SYSTEM_TIME AS OF TIMESTAMP '2026-12-01 00:00:00';`, ""]]],
+      ["Backup", "Backups",
+        "`--single-transaction` giúp dump nhất quán mà không khóa bảng InnoDB. Một bản backup chưa từng restore thử thì chưa thể tin.",
+        "`--single-transaction` gives a consistent dump without locking InnoDB tables. A backup you have never restored can't be trusted yet.",
+        [[`mariadb-dump --single-transaction shop > shop.sql
+mariadb -e "CREATE DATABASE shop_test"
+mariadb shop_test < shop.sql`, "", "sh"]]]
+    ]]
+  ],
+  shadcn: [
+    ["Dùng shadcn/ui", "Using shadcn/ui", [
+      ["Thêm component", "Adding components",
+        "`init` chạy một lần cho mỗi dự án. File được ghi vào `components/ui`, mở ra sửa như code của bạn.",
+        "Run `init` once per project. Files go into `components/ui`; open and edit them like your own code.",
+        [[`npx shadcn@latest init
+npx shadcn@latest add button dialog`, "", "sh"]]],
+      ["Dùng trong trang", "Using them in a page",
+        "`variant` đổi kiểu, `className` thêm class Tailwind. Muốn có kiểu nút mới thì thêm variant ngay trong `button.tsx`.",
+        "`variant` switches style and `className` adds Tailwind classes. For a new button style, add a variant in `button.tsx`.",
+        [[`import { Button } from "@/components/ui/button";
+
+export function CartActions({ onClear }: { onClear: () => void }) {
+  return (
+    <div className="flex gap-2">
+      <Button type="submit">Checkout</Button>
+      <Button variant="outline" onClick={onClear}>Clear cart</Button>
+    </div>
+  );
+}`, ""]]]
+    ]]
+  ],
+  expo: [
+    ["Dùng Expo", "Using Expo", [
+      ["Tạo và chạy", "Create and run",
+        "Quét mã QR bằng app Expo Go để xem trên điện thoại cùng mạng Wi-Fi. Khác mạng thì thêm `--tunnel`.",
+        "Scan the QR code with the Expo Go app to see it on a phone on the same Wi-Fi. On another network, add `--tunnel`.",
+        [[`npx create-expo-app@latest shop
+cd shop
+npx expo start
+npx expo install expo-camera   # picks the version that fits your SDK`, "", "sh"]]],
+      ["Màn hình theo file", "Screens from files",
+        "Với Expo Router, mỗi file trong `app` là một màn hình. File này là `app/product/[id].tsx`, mở bằng đường dẫn `/product/42`.",
+        "With Expo Router, each file in `app` is a screen. This one is `app/product/[id].tsx`, opened with the path `/product/42`.",
+        [[`import { Link, useLocalSearchParams } from "expo-router";
+import { Text, View } from "react-native";
+
+export default function Product() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return (
+    <View>
+      <Text>Product {id}</Text>
+      <Link href="/">Back to shop</Link>
+    </View>
+  );
+}`, ""]]],
+      ["Build và cập nhật", "Build and update",
+        "`build` tạo file cài đặt trên cloud, `submit` gửi lên store, `update` đẩy riêng phần JavaScript tới app đã cài.",
+        "`build` makes the installable file in the cloud, `submit` sends it to the store, and `update` pushes only the JavaScript to installed apps.",
+        [[`npm install --global eas-cli
+eas login
+eas build --platform all
+eas submit --platform android
+eas update --channel production --message "Fix cart total"`, "", "sh"]]]
+    ]]
+  ],
+  langchain: [
+    ["Dùng LangChain", "Using LangChain", [
+      ["Gọi model", "Calling a model",
+        "Tên model viết dạng `hãng:model`. API key đọc từ biến môi trường, đừng ghi vào code.",
+        "Model names use `provider:model`. API keys are read from environment variables, so keep them out of the code.",
+        [[`# pip install langchain langchain-anthropic
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model("anthropic:claude-sonnet-5-6")
+reply = model.invoke("Explain a database index in one sentence.")
+print(reply.text)`, ""]]],
+      ["Agent có tool", "An agent with a tool",
+        "Docstring nói cho model biết khi nào nên dùng tool, nên viết rõ. Hàm chạy trên máy bạn, vì vậy phải tự kiểm tra tham số.",
+        "The docstring tells the model when to use the tool, so write it clearly. The function runs on your machine, so check its arguments yourself.",
+        [[`from langchain.agents import create_agent
+
+STOCK = {"mouse": 12, "keyboard": 0}
+
+def check_stock(product: str) -> str:
+    """Return how many units of a product are in stock."""
+    if product not in STOCK:
+        return "Unknown product"
+    return str(STOCK[product])
+
+agent = create_agent("anthropic:claude-sonnet-5-6", tools=[check_stock])
+result = agent.invoke({"messages": [{"role": "user", "content": "Any keyboards left?"}]})
+print(result["messages"][-1].text)`, ""]]]
+    ]]
+  ],
+  onnx: [
+    ["Dùng ONNX", "Using ONNX", [
+      ["Xuất từ PyTorch", "Exporting from PyTorch",
+        "Đưa một đầu vào mẫu để PyTorch ghi lại graph. `dynamic_shapes` cho phép batch thay đổi khi chạy. Cần cài thêm `onnx` và `onnxscript`.",
+        "Give PyTorch a sample input so it can record the graph. `dynamic_shapes` lets the batch size vary at run time. You also need the `onnx` and `onnxscript` packages.",
+        [[`import torch
+
+model = torch.nn.Linear(4, 2).eval()
+sample = torch.randn(2, 4)
+
+torch.onnx.export(
+    model, (sample,), "model.onnx",
+    input_names=["x"], output_names=["y"],
+    dynamic_shapes=({0: torch.export.Dim("batch")},),
+    dynamo=True,
+)`, ""]]],
+      ["Chạy bằng ONNX Runtime", "Running it",
+        "Máy chạy chỉ cần `onnxruntime` và NumPy. Các provider được thử theo thứ tự bạn ghi, không có CUDA thì dùng CPU.",
+        "The target machine only needs `onnxruntime` and NumPy. Providers are tried in the order given, falling back to the CPU without CUDA.",
+        [[`import numpy as np
+import onnxruntime as ort
+
+wanted = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+usable = [p for p in wanted if p in ort.get_available_providers()]
+session = ort.InferenceSession("model.onnx", providers=usable)
+
+x = np.random.rand(3, 4).astype(np.float32)
+(y,) = session.run(["y"], {"x": x})
+print(y.shape)   # (3, 2)`, ""]]]
+    ]]
+  ],
+  pytest: [
+    ["Dùng pytest", "Using pytest", [
+      ["Test đầu tiên", "A first test",
+        "File tên `test_*.py`, hàm tên `test_*`. `parametrize` biến một hàm thành nhiều test, mỗi bộ dữ liệu báo kết quả riêng.",
+        "Files are named `test_*.py` and functions `test_*`. `parametrize` turns one function into several tests, each reported separately.",
+        [[`import pytest
+
+def total(prices, discount=0):
+    if not 0 <= discount <= 1:
+        raise ValueError("discount must be between 0 and 1")
+    return sum(prices) * (1 - discount)
+
+@pytest.mark.parametrize("prices, discount, expected", [
+    ([], 0, 0),
+    ([10, 20], 0, 30),
+    ([100], 0.25, 75),
+])
+def test_total(prices, discount, expected):
+    assert total(prices, discount) == pytest.approx(expected)
+
+def test_rejects_bad_discount():
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        total([10], 2)`, ""]]],
+      ["Fixture", "Fixtures",
+        "Test nhận fixture qua tên tham số. `tmp_path` có sẵn, cho một thư mục tạm riêng cho mỗi test.",
+        "A test receives fixtures by parameter name. `tmp_path` is built in and gives each test its own temporary folder.",
+        [[`import json
+import pytest
+
+@pytest.fixture
+def cart_file(tmp_path):
+    path = tmp_path / "cart.json"
+    path.write_text(json.dumps({"items": ["mouse"]}))
+    yield path
+    # code here runs after the test, even if it failed
+
+def test_reads_cart(cart_file):
+    assert json.loads(cart_file.read_text())["items"] == ["mouse"]`, ""]]],
+      ["Chạy chọn lọc", "Running a selection",
+        "Khi sửa lỗi, `--lf` chỉ chạy lại những test vừa hỏng nên đỡ phải chờ.",
+        "While fixing things, `--lf` reruns only the tests that just failed, which saves waiting.",
+        [[`pytest                   # everything
+pytest -k discount       # names containing "discount"
+pytest --lf              # only the last failures
+pytest -x                # stop at the first failure`, "", "sh"]]]
+    ]]
+  ],
+  eslint: [
+    ["Dùng ESLint", "Using ESLint", [
+      ["Cấu hình", "Configuration",
+        "Mỗi mục trong mảng áp dụng cho các file khớp với nó. `ignores` đứng riêng một mục thì bỏ qua cả thư mục.",
+        "Each entry in the array applies to the files it matches. An entry with only `ignores` skips whole folders.",
+        [[`// eslint.config.js
+import js from "@eslint/js";
+import globals from "globals";
+import { defineConfig } from "eslint/config";
+
+export default defineConfig([
+  { ignores: ["dist/"] },
+  {
+    files: ["**/*.js"],
+    plugins: { js },
+    extends: ["js/recommended"],
+    languageOptions: { globals: globals.browser },
+    rules: { eqeqeq: "error", "prefer-const": "warn" },
+  },
+]);`, ""]]],
+      ["Chạy", "Running it",
+        "`--max-warnings 0` khiến CI thất bại cả khi chỉ có cảnh báo, để cảnh báo không dồn lại.",
+        "`--max-warnings 0` makes CI fail on warnings too, so they don't pile up.",
+        [[`npm install --save-dev eslint @eslint/js globals
+npx eslint .
+npx eslint . --fix
+npx eslint . --max-warnings 0`, "", "sh"]]]
+    ]]
+  ],
+  prettier: [
+    ["Dùng Prettier", "Using Prettier", [
+      ["Cài và chạy", "Install and run",
+        "`--write` sửa file, `--check` chỉ báo file nào chưa đúng nên hợp với CI.",
+        "`--write` changes files; `--check` only reports which ones are off, which suits CI.",
+        [[`npm install --save-dev --save-exact prettier
+npx prettier . --write
+npx prettier . --check`, "", "sh"]]],
+      ["Cấu hình", "Configuration",
+        "Để file `.prettierrc` ở gốc dự án, editor và CI sẽ dùng chung. Chỉ ghi những gì khác mặc định.",
+        "Put `.prettierrc` in the project root so the editor and CI share it. List only what differs from the defaults.",
+        [[`{
+  "printWidth": 100,
+  "singleQuote": true,
+  "overrides": [
+    { "files": "*.md", "options": { "proseWrap": "preserve" } }
+  ]
+}`, ""]]]
+    ]]
+  ],
+  helm: [
+    ["Dùng Helm", "Using Helm", [
+      ["Cài một chart", "Installing a chart",
+        "`upgrade --install` chạy được cả lần đầu lẫn các lần sau, nên hợp với script và CI.",
+        "`upgrade --install` works the first time and every time after, so it suits scripts and CI.",
+        [[`helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \\
+  --namespace monitoring --create-namespace -f values.yaml
+
+helm history monitoring -n monitoring
+helm rollback monitoring 1 -n monitoring`, "", "sh"]]],
+      ["Viết chart", "Writing a chart",
+        "`helm create shop` tạo sẵn khung. Chỗ trong ngoặc nhọn lấy giá trị từ `values.yaml`, `quote` giúp chuỗi không bị YAML hiểu nhầm.",
+        "`helm create shop` makes a starting layout. Values in braces come from `values.yaml`, and `quote` stops YAML misreading strings.",
+        [[`# templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-web
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app: {{ .Release.Name }} }
+  template:
+    metadata:
+      labels: { app: {{ .Release.Name }} }
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.image }}:{{ .Values.tag }}"
+          env:
+            - name: LOG_LEVEL
+              value: {{ .Values.logLevel | quote }}`, ""]]]
+    ]]
+  ],
+  opentelemetry: [
+    ["Dùng OpenTelemetry", "Using OpenTelemetry", [
+      ["Không cần sửa code", "Without changing code",
+        "Công cụ này tự gắn vào các thư viện đã cài như Flask, Django, requests. In ra màn hình trước để xem dữ liệu có gì.",
+        "This tool hooks into installed libraries such as Flask, Django and requests. Print to the screen first to see what the data looks like.",
+        [[`pip install opentelemetry-distro opentelemetry-exporter-otlp
+opentelemetry-bootstrap -a install
+
+opentelemetry-instrument \\
+  --service_name shop \\
+  --traces_exporter console \\
+  --metrics_exporter none \\
+  python app.py`, "", "sh"]]],
+      ["Tự tạo span", "Your own spans",
+        "Bọc đoạn quan trọng trong một span và gắn vài thông tin để tìm lại. Span lồng nhau tự thành quan hệ cha con.",
+        "Wrap an important section in a span and attach a few details so you can find it later. Nested spans become parent and child.",
+        [[`from opentelemetry import trace
+
+tracer = trace.get_tracer("shop.checkout")
+
+def checkout(order_id: int, items: list[str]) -> None:
+    with tracer.start_as_current_span("checkout") as span:
+        span.set_attribute("order.id", order_id)
+        span.set_attribute("order.items", len(items))
+        with tracer.start_as_current_span("charge-card"):
+            ...  # call the payment service`, ""]]]
+    ]]
+  ],
   solidity: [
     ["Cơ bản", "Basics", [
       ["Hợp đồng đầu tiên", "A first contract",
