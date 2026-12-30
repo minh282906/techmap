@@ -7,7 +7,7 @@ const UI = {
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Lưu ý",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
     shut: "Ga đã đóng", shutOn: "Đóng cửa", why: "Vì sao đóng", legacy: "Để lại gì", instead: "Nên xuống ga nào thay", source: "Nguồn",
-    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
+    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
@@ -21,7 +21,7 @@ const UI = {
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Note",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
     shut: "Closed stations", shutOn: "Closed", why: "Why it closed", legacy: "What it left behind", instead: "Get off here instead", source: "Source",
-    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
+    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
@@ -281,6 +281,26 @@ const paint = (text, id) => {
 const say = (vi, en) => lang === "en" ? en : vi;
 const figure = (title, text, out, kind, id) => `<figure><figcaption>${kind === "sh" ? "Shell" : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${kind === "text" ? escape(text) : paint(text, kind === "sh" ? "" : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
 
+// Bài học của mỗi ga nằm ở lessons/<mã ga>.js, chỉ tải khi cần. LESSONS[mã ga] là null nếu tải hỏng.
+// Mỗi file: [[tên chương Việt, Anh, [[tên bài Việt, Anh, nội dung Việt, Anh, [[code, kết quả, loại?]…]]…]]…].
+// Trong nội dung, chữ nằm giữa hai dấu ` hiện thành code. Kết quả để trống nếu ví dụ chưa được chạy thử.
+// Loại: "sh" là lệnh terminal, "err" là ví dụ mà compiler báo lỗi.
+window.LESSONS ??= {};
+const loading = {};
+const loadLessons = (id) => loading[id] ??= new Promise((done) => {
+  const file = document.createElement("script");
+  file.src = `lessons/${id}.js`;
+  file.onload = done;
+  file.onerror = () => { LESSONS[id] = null; delete loading[id]; file.remove(); done(); };
+  document.head.append(file);
+});
+const readable = (id) => lines.some((l) => l.techs.some((t) => t.id === id));
+// Trỏ chuột vào link là tải trước, bấm xong thấy ngay.
+document.addEventListener("pointerover", (e) => {
+  const id = e.target.closest?.('a[href^="#doc-"]')?.hash.slice(5).split("~")[0];
+  if (id && !LESSONS[id] && readable(id)) loadLessons(id);
+});
+
 function chapterView(t, n) {
   const book = LESSONS[t.id], [vi, en, list] = book[n - 1];
   const go = (i, label) => `<a href="#doc-${t.id}${i ? "~" + i : ""}">${label}<b>${i ? say(book[i - 1][0], book[i - 1][1]) : ui.overview}</b></a>`;
@@ -306,7 +326,7 @@ function readerView(s, t, n) {
       <p class="lead">${say(...PLAIN[t.id])}</p>
       <p class="what">${t.what}</p>
       ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
-      ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : ""}
+      ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : part(ui.lessons, `<p>${ui.noLessons} <button type="button" class="retry">${ui.retry}</button></p>`)}
       ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(say(name, TABLE_EN[name] || name), escape(say(v, e)))).join("")}</dl>`)).join("")}
       ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
       ${how ? part(ui.how, `<p>${md(how)}</p>`) : ""}
@@ -349,13 +369,19 @@ new ResizeObserver(drawTracks).observe($("lines"));
 small.addEventListener("change", drawTracks);
 $("lines").addEventListener("click", () => { mapScroll = scrollY; });
 
-function show(moved) {
+function show(moved, tried) {
   // Link cũ từ hồi HTML và CSS còn chung một ga.
   if (/^#(doc-)?html-css-js\b/.test(location.hash)) history.replaceState(null, "", location.hash.replace(/html-css-js.*/, "html"));
   const hash = location.hash.slice(1), [key, chapter] = hash.replace(/^doc-/, "").split("~"), detail = $("detail"), reader = $("reader");
   const s = lines.find((l) => key === `khau-${l.id}` || [...l.techs, ...l.closed].some((t) => t.id === key));
   const t = s && [...s.techs, ...s.closed].find((x) => x.id === key);
-  const reading = !!t && !t.shut && hash.startsWith("doc-"), n = reading && LESSONS[key]?.[chapter - 1] ? +chapter : 0, was = document.body.classList.contains("reading");
+  const reading = !!t && !t.shut && hash.startsWith("doc-");
+  if (reading && !LESSONS[key] && !tried) {
+    // Mở thẳng trang đọc: đừng để bản đồ hiện ra rồi biến mất.
+    if (!moved && !reader.innerHTML) document.body.classList.add("reading");
+    return loadLessons(key).then(() => { if (location.hash.slice(1) === hash) show(moved, true); });
+  }
+  const n = reading && LESSONS[key]?.[chapter - 1] ? +chapter : 0, was = document.body.classList.contains("reading");
   if (reading && !was && !small.matches) mapScroll = scrollY;
   document.body.classList.toggle("reading", reading);
   reader.innerHTML = reading ? readerView(s, t, n) : "";
@@ -458,6 +484,7 @@ $("search").addEventListener("input", () => {
 // Bấm tên trang: về trang đầu, bỏ luôn từ khóa đang lọc.
 $("home").addEventListener("click", () => { $("search").value = ""; filter(); });
 addEventListener("hashchange", () => show(true));
+$("reader").addEventListener("click", (e) => { if (e.target.closest(".retry")) show(true); });
 // Quay lại từ bản đồ toàn mạng bằng nút Back: theo ngôn ngữ vừa chọn ở trang kia.
 addEventListener("pageshow", (e) => {
   if (!e.persisted) return;

@@ -1,0 +1,7 @@
+LESSONS["microsoft-store"] = [
+    ["Phát hành trên Microsoft Store", "Publishing on the Microsoft Store", [
+      ["Chọn loại gói","Choosing a package","MSIX là lựa chọn gọn nhất: Store ký lại, lưu file và lo cập nhật. MSI, EXE thì bạn tự ký, tự đặt file ở một link HTTPS và phải cài được không cần hỏi gì.","MSIX is the simplest choice: the Store re-signs it, hosts it and handles updates. With MSI or EXE you sign it, host it at an HTTPS link and support silent install.",[["MSIX       signed, hosted and updated by the Store\nPWA        packaged from your website\nMSI, EXE   you sign, you host, silent install required","","text"]]],
+      ["Đăng bằng dòng lệnh","Publishing from the command line","`msstore` nhận ra project WinUI, MAUI, Flutter, Electron và đóng gói giúp. `--noCommit` để bản nộp ở dạng nháp cho bạn xem lại trước.","`msstore` recognises WinUI, MAUI, Flutter and Electron projects and packages them. `--noCommit` keeps the submission as a draft so you can check it first.",[["msstore init .\nmsstore package .\nmsstore publish . --noCommit","","sh"]]],
+      ["Thử và phát hành dần","Testing and gradual rollout","Package flight đưa bản thử cho một nhóm người được chọn. Gradual rollout đưa bản mới cho một phần trăm người dùng, thấy lỗi thì dừng lại mà không phải nộp bản khác.","A package flight sends a test build to a chosen group. Gradual rollout sends an update to a percentage of users, and you can halt it without a new submission.",[["msstore publish . --packageRolloutPercentage 10","","sh"]]]
+    ]]
+];

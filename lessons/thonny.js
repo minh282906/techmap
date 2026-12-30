@@ -1,0 +1,6 @@
+LESSONS["thonny"] = [
+    ["Dùng Thonny", "Using Thonny", [
+      ["Xem code chạy từng bước","Watching code run","Gõ đoạn dưới, lưu lại rồi bấm Ctrl+F5 thay cho F5. Bấm F7 liên tục để thấy `factorial(3)` gọi `factorial(2)` rồi `factorial(1)`, mỗi lần gọi mở một cửa sổ riêng.","Type the code below, save it, then press Ctrl+F5 instead of F5. Keep pressing F7 to watch `factorial(3)` call `factorial(2)`, then `factorial(1)`, each in its own window.",[["def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(3))","6"]]],
+      ["Nháy đèn trên Raspberry Pi Pico","Blinking a Raspberry Pi Pico","Cắm mạch vào máy, chọn MicroPython (Raspberry Pi Pico) ở góc dưới bên phải; lần đầu Thonny cho cài MicroPython vào mạch. Bấm F5 là đèn nháy. Lưu file vào mạch với tên `main.py` thì cắm điện là tự chạy.","Plug in the board and choose MicroPython (Raspberry Pi Pico) at the bottom right; the first time, Thonny offers to install MicroPython on it. Press F5 and the light blinks. Save the file on the board as `main.py` and it runs whenever it has power.",[["from machine import Pin\nfrom time import sleep\n\nled = Pin(\"LED\", Pin.OUT)\nwhile True:\n    led.toggle()\n    sleep(0.5)",""]]]
+    ]]
+];
