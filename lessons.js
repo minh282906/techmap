@@ -515,6 +515,18 @@ Shift+F7   step into`, "", "text"]]],
       ["Khóa phiên bản package","Locking package versions","`renv` cài package riêng cho từng project và ghi phiên bản vào `renv.lock`. Người khác mở project, chạy `renv::restore()` là có đúng bộ đó.","`renv` installs packages per project and records versions in `renv.lock`. Someone else opens the project, runs `renv::restore()` and gets the same set.",[["install.packages(\"renv\")\nrenv::init()        # start using renv in this project\nrenv::snapshot()    # write versions to renv.lock\nrenv::restore()     # install what renv.lock lists",""]]]
     ]]
   ],
+  spyder: [
+    ["Dùng Spyder", "Using Spyder", [
+      ["Chạy từng đoạn code","Running code in cells","Dòng `# %%` chia file thành từng đoạn. Ctrl+Enter chạy đoạn đang đứng, F5 chạy cả file. File vẫn là .py bình thường, chạy được ở mọi nơi.","A `# %%` line splits the file into cells. Ctrl+Enter runs the current cell and F5 the whole file. It stays an ordinary .py file that runs anywhere.",[["# %% Load data\nprices = [120, 80, 200]\n\n# %% Calculate\naverage = sum(prices) / len(prices)\nprint(round(average, 2))","133.33"]]],
+      ["Cài và dùng với môi trường của dự án","Installing and using a project environment","Tải bản cài từ trang chủ, hoặc cài bằng conda vào một môi trường riêng. Muốn chạy bằng môi trường khác thì cài `spyder-kernels` vào đó, rồi chọn Python của nó trong Preferences, mục Python interpreter.","Use the installer from the website, or install with conda into its own environment. To run code in another environment, install `spyder-kernels` there and choose its Python in Preferences, under Python interpreter.",[["conda create -c conda-forge -n spyder-env spyder numpy pandas matplotlib\nconda activate spyder-env\nspyder","","sh"]]]
+    ]]
+  ],
+  thonny: [
+    ["Dùng Thonny", "Using Thonny", [
+      ["Xem code chạy từng bước","Watching code run","Gõ đoạn dưới, lưu lại rồi bấm Ctrl+F5 thay cho F5. Bấm F7 liên tục để thấy `factorial(3)` gọi `factorial(2)` rồi `factorial(1)`, mỗi lần gọi mở một cửa sổ riêng.","Type the code below, save it, then press Ctrl+F5 instead of F5. Keep pressing F7 to watch `factorial(3)` call `factorial(2)`, then `factorial(1)`, each in its own window.",[["def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(3))","6"]]],
+      ["Nháy đèn trên Raspberry Pi Pico","Blinking a Raspberry Pi Pico","Cắm mạch vào máy, chọn MicroPython (Raspberry Pi Pico) ở góc dưới bên phải; lần đầu Thonny cho cài MicroPython vào mạch. Bấm F5 là đèn nháy. Lưu file vào mạch với tên `main.py` thì cắm điện là tự chạy.","Plug in the board and choose MicroPython (Raspberry Pi Pico) at the bottom right; the first time, Thonny offers to install MicroPython on it. Press F5 and the light blinks. Save the file on the board as `main.py` and it runs whenever it has power.",[["from machine import Pin\nfrom time import sleep\n\nled = Pin(\"LED\", Pin.OUT)\nwhile True:\n    led.toggle()\n    sleep(0.5)",""]]]
+    ]]
+  ],
   "jupyter": [
     ["Dùng Jupyter", "Using Jupyter", [
       ["Cài và mở", "Install and open",
@@ -9755,6 +9767,7 @@ conda env update -f environment.yml --prune`, "", "sh"]]],
         [[`conda activate vision
 python -m pip install torch torchvision
 conda list | grep pypi`, "", "sh"]]],
+      ["Dùng Navigator thay cho gõ lệnh","Using Navigator instead of commands","Mở Anaconda Navigator từ menu Start. Trang Home có các app, bấm Launch để mở hoặc Install để cài. Trang Environments để tạo môi trường và cài gói. Nhớ chọn đúng môi trường ở trang Home trước khi mở app. Với Miniconda thì cài thêm bằng lệnh dưới.","Open Anaconda Navigator from the Start menu. The Home page lists apps: press Launch to open or Install to add one. Use the Environments page to create environments and install packages. Pick the right environment on Home before opening an app. With Miniconda, add it with the command below.",[["conda install -n base anaconda-navigator\nanaconda-navigator","","sh"]]],
       ["Có cần conda không", "Do you need conda",
         "Chỉ dùng gói Python thì `uv` hoặc venv nhẹ và nhanh hơn. Chọn conda khi cần thư viện ngoài Python, nhất là trong khoa học và địa lý. Pixi là lựa chọn mới dùng cùng kho conda-forge và có lock file.",
         "For Python packages only, `uv` or venv is lighter and faster. Choose conda when you need non-Python libraries, especially in science and geography. Pixi is a newer option using conda-forge with a lock file.",

@@ -17,6 +17,8 @@ const TERMS = {
   devcpp: ["Lightweight C/C++ IDE for Windows", "GPL-2.0", "MinGW, TDM-GCC, GDB, .dev project, Bloodshed, Orwell, Embarcadero"],
   codeblocks: ["Open-source IDE for C, C++ and Fortran", "GPL-3.0", "wxWidgets, MinGW, .cbp project, build target, GDB, plugin"],
   rstudio: ["IDE for the R language", "AGPL-3.0", "Posit, Console, Environment pane, Plots pane, .Rproj, Quarto, R Markdown, knitr, renv, Shiny, RStudio Server"],
+  spyder: ["Scientific Python IDE", "MIT", "Variable Explorer, IPython Console, code cell, spyder-kernels, Plots pane, profiler, NumFOCUS"],
+  thonny: ["Python IDE for beginners", "MIT", "Step into, Variables view, Shell, Assistant, MicroPython, CircuitPython, Raspberry Pi Pico, ESP32, micro:bit"],
   jupyter: ["Browser notebook that runs code cell by cell", "BSD-3-Clause", "JupyterLab, notebook (.ipynb), kernel, cell, magic command, nbconvert, ipywidgets"],
   numpy: ["N-dimensional array library", "BSD-3-Clause", "ndarray, broadcasting, dtype, vectorization, BLAS, ufunc"],
   pandas: ["Tabular data analysis library", "BSD-3-Clause", "DataFrame, Series, groupby, merge, time series, Parquet, Arrow"],
