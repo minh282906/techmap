@@ -317,7 +317,17 @@ const STAGES = [
           ["Dùng chung agent, cấu hình với app Antigravity", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
           ["Mã nguồn đóng, cần tài khoản Google", "Sản phẩm mới, lệnh và cờ đổi nhanh", "Hạn mức sử dụng theo gói"],
           "Dùng gói Google hoặc model Gemini, làm việc chủ yếu trong terminal hoặc qua SSH.", "Muốn theo dõi nhiều agent bằng giao diện: app Antigravity.", "https://antigravity.google/docs/cli/overview/",
-          "Antigravity: app desktop và IDE cùng hãng. Gemini CLI: công cụ terminal đời trước của Google.")
+          "Antigravity: app desktop và IDE cùng hãng. Gemini CLI: công cụ terminal đời trước của Google."),
+        T("grok", "Grok Build", "AI coding agent của xAI trong terminal, lệnh là grok", "Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.",
+          ["Mã nguồn công khai, Apache-2.0","Đọc sẵn AGENTS.md và CLAUDE.md","Nhúng được vào editor qua ACP"],
+          ["Sandbox mặc định tắt","Không nhận đóng góp từ bên ngoài","Sản phẩm mới, đổi nhanh"],
+          "Dùng gói hoặc API của Grok, muốn agent trong terminal.", "Cần sandbox bật sẵn từ đầu: Codex, Muse Code.", "https://docs.x.ai/build/overview",
+          "Grok: chatbot và tên model. Có dự án cộng đồng tên grok-cli cũng dùng lệnh grok."),
+        T("muse", "Muse Code", "AI coding agent của Meta, lệnh là muse", "Agent của Meta cho terminal và CI, làm riêng cho dòng model Muse Spark. Cơ chế duyệt lệnh và sandbox mức OS đều bật ngay từ lần chạy đầu. Có SDK TypeScript để điều khiển từ chương trình khác.",
+          ["Duyệt lệnh và sandbox bật sẵn","Chạy được trên macOS, Linux, Windows","Có SDK TypeScript và chế độ headless"],
+          ["Gắn với model Muse của Meta","Một số tính năng chưa có trên Windows","Sản phẩm mới, đổi nhanh"],
+          "Dùng model Muse, muốn có rào chắn sẵn mà không phải cấu hình.", "Muốn đổi qua lại giữa nhiều hãng model: OpenCode.", "https://dev.meta.ai/docs/muse-code",
+          "Muse Spark: tên model. Muse Code: công cụ chạy model đó.")
       ]],
       ["AI IDE, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
@@ -715,7 +725,7 @@ const STAGES = [
     analogy: "Người nếm món, nếm đủ nhiều thì đoán được khách sẽ thích gì.",
     what: "Các thư viện để xử lý dữ liệu, train và chạy model. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA.",
     need: "Chỉ cần khi sản phẩm có model của riêng bạn. Nếu gọi API của model có sẵn thì tuyến Backend là đủ.",
-    pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch.",
+    pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [
       ["Dữ liệu", [
         T("numpy", "NumPy", "Mảng nhiều chiều và tính toán số", "Cung cấp ndarray và các phép tính vector hóa viết bằng C. Là nền cho pandas, scikit-learn, OpenCV và định hình API của PyTorch, JAX.",
@@ -772,6 +782,42 @@ const STAGES = [
           ["Latency thấp hàng đầu trên GPU NVIDIA", "Hỗ trợ FP16, INT8, gộp layer"],
           ["Engine gắn với đời GPU và phiên bản", "Phép không hỗ trợ phải tự viết plugin"],
           "Đưa model lên production: camera, robot, API cần latency thấp.", "Còn đang thử nghiệm model, hoặc không có GPU NVIDIA: ONNX Runtime.", "https://developer.nvidia.com/tensorrt")
+      ]],
+      ["Chạy model trên máy", [
+        T("ollama", "Ollama", "Tải và chạy LLM trên máy bằng một lệnh", "Gói model, template và tham số lại để tải về rồi chạy bằng một lệnh. Có sẵn server API tương thích OpenAI, tự chia tải giữa GPU và CPU, và nối được với Claude Code, Codex, OpenCode.",
+          ["Cài và chạy trong vài phút","API tương thích OpenAI có sẵn","Kho model lớn, có Modelfile để tùy chỉnh"],
+          ["Ít tùy chỉnh sâu hơn llama.cpp","Context mặc định nhỏ khi ít VRAM","Thông lượng thấp hơn vLLM khi nhiều người dùng"],
+          "Thử model trên máy, làm app gọi LLM local.", "Phục vụ nhiều người dùng cùng lúc: vLLM.", "https://docs.ollama.com",
+          "Llama: dòng model của Meta. Tag có chữ cloud chạy trên server của Ollama, không phải máy bạn."),
+        T("lmstudio", "LM Studio", "App desktop để tải, chat và phục vụ LLM trên máy", "App có giao diện để tìm model, xem trước có vừa máy không, chat và chỉnh tham số bằng thanh kéo. Bật được server API tương thích OpenAI, và có lệnh lms cho terminal.",
+          ["Giao diện dễ dùng, không cần terminal","So sánh nhiều bản nén của một model","Server API và SDK cho JS, Python"],
+          ["App chính là mã nguồn đóng","Tốn RAM hơn bản chỉ có dòng lệnh"],
+          "Mới làm quen với model local, muốn thử nhiều model bằng giao diện.", "Server không màn hình hoặc cần mã nguồn mở: Ollama, llama.cpp.", "https://lmstudio.ai/docs"),
+        T("llamacpp", "llama.cpp", "Engine C/C++ chạy LLM trên gần như mọi phần cứng", "Engine viết bằng C/C++, chạy được bằng CPU, GPU NVIDIA, AMD, Intel và Apple. Dùng định dạng GGUF với nhiều mức nén. Nhiều app model local dựng trên nó, và bạn nhúng được thẳng vào phần mềm của mình.",
+          ["Chạy trên phần cứng rất đa dạng","Nhúng được vào app, giấy phép MIT","Kiểm soát chi tiết bộ nhớ và cách nén"],
+          ["Nhiều tham số phải tự tìm hiểu","Thay đổi rất nhanh"],
+          "Đóng gói model vào app desktop, máy yếu hoặc không có GPU.", "Chỉ cần chạy thử cho nhanh: Ollama, LM Studio.", "https://github.com/ggml-org/llama.cpp",
+          "Llama: dòng model của Meta. llama.cpp chạy được nhiều model khác."),
+        T("vllm", "vLLM", "Server chạy LLM thông lượng cao trên GPU", "Server Python tối ưu cho nhiều người dùng cùng lúc. Gộp các yêu cầu đang chạy thành một lô liên tục và chia bộ nhớ context thành trang nhỏ để tận dụng hết VRAM. API tương thích OpenAI.",
+          ["Thông lượng cao khi nhiều yêu cầu cùng lúc","API tương thích OpenAI","Chia model ra nhiều GPU"],
+          ["Cần Linux và GPU đủ mạnh","Cài đặt nặng, khởi động chậm"],
+          "Tự host LLM cho đội hoặc sản phẩm, có server GPU.", "Chạy một mình trên laptop hoặc Windows: Ollama, LM Studio.", "https://docs.vllm.ai")
+      ]],
+      ["Model open-weight", [
+        T("deepseek", "DeepSeek", "Dòng model open-weight cỡ lớn, giấy phép MIT", "Các model MoE cỡ lớn của DeepSeek, công khai trọng số theo giấy phép MIT. Bản V4.1 Flash có 552 tỉ tham số nên cần server nhiều GPU. Đa số người dùng gọi qua API, tương thích cả OpenAI lẫn Anthropic.",
+          ["Trọng số mở, giấy phép MIT","API dùng được với Claude Code, OpenCode","Mạnh về code và suy luận"],
+          ["Bản đầy đủ quá lớn cho máy cá nhân","API đặt ở nước ngoài, cân nhắc dữ liệu nhạy cảm"],
+          "Cần model mạnh qua API, hoặc tự host trên server lớn.", "Chạy trên laptop: Gemma, Qwen bản nhỏ.", "https://api-docs.deepseek.com",
+          "deepseek-r1:8b trên Ollama: bản chưng cất từ model nhỏ của hãng khác, không phải DeepSeek đầy đủ."),
+        T("qwen", "Qwen", "Dòng model open-weight của Alibaba, đủ mọi cỡ", "Dòng model của Alibaba, có từ bản dưới 1 tỉ tham số cho máy yếu tới bản hàng nghìn tỉ. Giỏi code và đa ngôn ngữ, gồm tiếng Việt, Nhật, Trung. Nhiều bản cỡ vừa dùng giấy phép Apache-2.0.",
+          ["Đủ cỡ từ laptop tới server","Mạnh về code và đa ngôn ngữ","Nhiều bản dùng Apache-2.0"],
+          ["Bản lớn dùng giấy phép riêng","Ra bản mới dồn dập, dễ rối tên"],
+          "Coding và đa ngôn ngữ chạy trên máy mình.", "Không có thời gian theo dõi tên và bản: gọi API có sẵn.", "https://huggingface.co/Qwen"),
+        T("gemma", "Gemma", "Dòng model open-weight nhỏ gọn của Google", "Dòng model open-weight của Google, nhắm vào laptop và điện thoại. Gemma 4 có các bản E2B, E4B, 12B, 26B và 31B, đọc được ảnh, giấy phép Apache-2.0.",
+          ["Bản nhỏ chạy được trên laptop 8 GB VRAM","Đọc được ảnh, gọi được tool","Gemma 4 dùng Apache-2.0"],
+          ["Bản nhỏ yếu hơn hẳn model lớn trên cloud","Các bản cũ dùng điều khoản riêng của Google"],
+          "App chạy offline, máy cấu hình vừa phải.", "Việc khó cần suy luận nhiều bước: gọi model lớn qua API.", "https://ai.google.dev/gemma/docs",
+          "Gemini: dòng model đóng của Google, chỉ dùng qua app và API.")
       ]],
       ["Môi trường, quản lý gói", [
         T("anaconda", "Anaconda", "Distribution và package manager cho data science", "conda cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment. Anaconda đóng gói sẵn bộ công cụ data science.",

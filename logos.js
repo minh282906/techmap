@@ -9,12 +9,12 @@ const LOGO_NAMES = {
   steam: "si:steam", itch: "si:itchdotio", "uptime-kuma": "si:uptimekuma", "google-analytics": "si:googleanalytics",
   bash: "bash", pwsh: "powershell", curl: "si:curl",
   "visual-studio": "visualstudio", "android-studio": "androidstudio", "claude-code": "claudecode", copilot: "githubcopilot",
-  sublime: "si:sublimetext", lazyvim: "si:lazyvim", opencode: "si:opencode", agy: "antigravity",
+  sublime: "si:sublimetext", lazyvim: "si:lazyvim", opencode: "si:opencode", agy: "antigravity", muse: "si:meta", lmstudio: "si:lmstudio", vllm: "si:vllm", deepseek: "si:deepseek", qwen: "si:qwen",
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
   // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
-  phaser: null, jax: null, pingora: null, vps: null, "html-css-js": null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null
+  phaser: null, jax: null, pingora: null, vps: null, "html-css-js": null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, grok: null, llamacpp: null, gemma: null
 };
 
 function logoUrl(id) {

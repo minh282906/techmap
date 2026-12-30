@@ -12490,6 +12490,257 @@ agy --sandbox`, "", "sh"],
 cat agy.log`, "", "sh"]]]
     ]]
   ],
+  "grok": [
+    ["Dùng Grok Build", "Using Grok Build", [
+      ["Cài và đăng nhập", "Installing and signing in",
+        "Lần đầu mở, trình duyệt hiện ra để đăng nhập. Máy ở xa thì dùng mã thiết bị. Cập nhật bằng `grok update`.",
+        "The first start opens a browser to sign in. On a remote machine use a device code. Update with `grok update`.",
+        [[`curl -fsSL https://x.ai/cli/unified/install.sh -o install.sh
+less install.sh && bash install.sh
+grok login --device-auth      # over SSH
+cd shop && grok`, "", "sh"]]],
+      ["Bật sandbox", "Turning the sandbox on",
+        "Mặc định agent ghi được mọi nơi bạn ghi được. `workspace` chỉ cho ghi trong thư mục dự án. Repo lạ thì dùng `strict`. Sandbox dựa vào Landlock của Linux và Seatbelt của macOS.",
+        "By default the agent can write wherever you can. `workspace` limits writes to the project folder. For unfamiliar repos use `strict`. The sandbox relies on Landlock on Linux and Seatbelt on macOS.",
+        [[`# ~/.grok/sandbox.toml
+[profiles.shop]
+extends = "workspace"
+restrict_network = true
+deny = ["**/.env", "**/*.pem"]`, ""],
+        [`grok --sandbox shop`, "", "sh"]]],
+      ["Rule cho phép và cấm", "Allow and deny rules",
+        "`deny` luôn thắng. Lệnh `git push` nên để cấm hoặc phải hỏi, vì nó đưa code ra ngoài.",
+        "`deny` always wins. Keep `git push` denied or on ask, since it sends code out.",
+        [[`# ~/.grok/config.toml
+[permission]
+rules = [
+  { action = "allow", tool = "bash", pattern = "npm test*" },
+  { action = "allow", tool = "read" },
+  { action = "deny",  tool = "bash", pattern = "git push*" },
+]`, ""]]],
+      ["Chạy trong script", "Running in scripts",
+        "`-p` gửi một yêu cầu rồi thoát. Chỉ dùng `--always-approve` trong container dùng một lần.",
+        "`-p` sends one request and exits. Use `--always-approve` only in a throwaway container.",
+        [[`export XAI_API_KEY="xai-..."
+grok --no-auto-update -p "List TODO comments" --output-format json`, "", "sh"]]]
+    ]]
+  ],
+  "muse": [
+    ["Dùng Muse Code", "Using Muse Code", [
+      ["Cài và chạy", "Installing and starting",
+        "Lần đầu vào một thư mục, `muse` hỏi có tin tưởng workspace không. Với repo tải từ mạng, xem qua thư mục `.muse` và `.agents` trước khi đồng ý.",
+        "The first time in a folder, `muse` asks whether to trust the workspace. For a repo from the internet, look through `.muse` and `.agents` before agreeing.",
+        [[`curl -fsSL https://dev.meta.ai/install.sh -o install.sh
+less install.sh && bash install.sh
+muse --version
+cd shop && muse`, "", "sh"]]],
+      ["Chọn mức kiểm soát", "Choosing how much control",
+        "Mặc định một bộ duyệt tự động xét các lệnh cần hỏi. Muốn tự quyết thì tắt nó đi.",
+        "By default an automatic reviewer decides on commands that need approval. Turn it off to decide yourself.",
+        [[`muse --approval-judge off           # you answer every request
+muse --approval-mode untrusted      # ask about any command without a rule`, "", "sh"]]],
+      ["Dùng trong CI", "In CI",
+        "Exit code 0 chỉ có nghĩa là agent đã chạy xong lượt của nó, test vẫn có thể đang hỏng. Vì vậy chạy lại test ở bước sau.",
+        "Exit code 0 only means the agent finished its turn; tests may still fail. Run the tests again as the next step.",
+        [[`export META_API_KEY="..."
+muse exec --disable-approval --max-model-steps 40 "Fix the lint errors"
+npm run lint && npm test`, "", "sh"]]]
+    ]]
+  ],
+  "ollama": [
+    ["Dùng Ollama", "Using Ollama", [
+      ["Chạy model đầu tiên", "Running a first model",
+        "Chọn bản vừa với VRAM. Card 8 GB hợp với file khoảng 4 đến 6 GB, vì còn phải chừa chỗ cho context. Cột PROCESSOR của `ollama ps` ghi 100% GPU là tốt.",
+        "Pick a size that fits your VRAM. An 8 GB card suits files of about 4 to 6 GB, since context needs room too. You want `ollama ps` to show 100% GPU under PROCESSOR.",
+        [[`ollama run gemma4:e2b "Explain what a mutex is in two sentences"
+ollama ls        # downloaded models and their size
+ollama ps        # what is loaded, GPU or CPU
+ollama rm gemma4:e2b`, "", "sh"]]],
+      ["Gọi từ code", "Calling it from code",
+        "API giống của OpenAI nên dùng lại được thư viện sẵn có, chỉ đổi địa chỉ. `api_key` bắt buộc phải có nhưng giá trị nào cũng được.",
+        "The API matches OpenAI's, so existing libraries work with a different address. `api_key` is required but its value is ignored.",
+        [[`from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+reply = client.chat.completions.create(
+    model="gemma4:e2b",
+    messages=[{"role": "user", "content": "Give me three names for a cat"}],
+)
+print(reply.choices[0].message.content)`, ""]]],
+      ["Tăng context", "A larger context",
+        "Máy dưới 24 GB VRAM mặc định chỉ có 4k token, phần đầu cuộc trò chuyện sẽ bị cắt. Tạo bản riêng bằng Modelfile, rồi xem lại `ollama ps` để chắc nó vẫn nằm trên GPU.",
+        "Below 24 GB of VRAM the default is only 4k tokens, and the start of the conversation gets cut. Make your own version with a Modelfile, then check `ollama ps` to be sure it still fits on the GPU.",
+        [[`FROM gemma4:e2b
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.2
+SYSTEM You review Python code. Point out bugs first.`, ""],
+        [`ollama create reviewer -f Modelfile
+ollama run reviewer`, "", "sh"]]],
+      ["Dùng với coding agent", "With a coding agent",
+        "Agent local giữ được code trên máy, nhưng model nhỏ hay gọi sai tool. Thử với việc nhỏ trước.",
+        "A local agent keeps code on your machine, but small models often misuse tools. Start with small jobs.",
+        [[`OLLAMA_CONTEXT_LENGTH=64000 ollama serve
+ollama launch opencode --model gemma4:12b`, "", "sh"]]]
+    ]]
+  ],
+  "lmstudio": [
+    ["Dùng LM Studio", "Using LM Studio", [
+      ["Chọn bản nén", "Choosing a quantised version",
+        "Tên file cho biết số bit. Q4_K_M là điểm khởi đầu tốt. Còn dư VRAM thì lên Q6 hoặc Q8. Dưới Q4 thì chất lượng giảm rõ.",
+        "The file name tells you the bits. Q4_K_M is a good start. With VRAM to spare, move up to Q6 or Q8. Below Q4, quality drops noticeably.",
+        [[`Q4_K_M   about 0.6 GB per billion parameters
+Q6_K     about 0.8 GB
+Q8_0     about 1.1 GB
+F16      about 2 GB`, "", "text"]]],
+      ["Dùng từ terminal", "From the terminal",
+        "Mở app ít nhất một lần thì lệnh `lms` mới dùng được. `--gpu` là tỉ lệ đưa lên card đồ họa.",
+        "Open the app at least once before `lms` works. `--gpu` is the share to place on the graphics card.",
+        [[`lms get              # search and download
+lms ls
+lms load openai/gpt-oss-20b --gpu=max --context-length=16384 --identifier="local"
+lms server start`, "", "sh"]]],
+      ["Gọi server", "Calling the server",
+        "Server nghe ở cổng 1234. Xem log để biết chính xác prompt nào được gửi vào model.",
+        "The server listens on port 1234. Watch the log to see the exact prompt sent to the model.",
+        [[`curl http://localhost:1234/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"local","messages":[{"role":"user","content":"Hello"}]}'
+lms log stream`, "", "sh"]]]
+    ]]
+  ],
+  "llamacpp": [
+    ["Dùng llama.cpp", "Using llama.cpp", [
+      ["Chạy thử", "A quick run",
+        "`-hf` tải thẳng model từ Hugging Face. Bản 0.8B đủ nhỏ để chạy bằng CPU. `serve` mở API tương thích OpenAI kèm trang chat.",
+        "`-hf` downloads a model straight from Hugging Face. The 0.8B one is small enough for a CPU. `serve` opens an OpenAI-compatible API with a chat page.",
+        [[`llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF
+llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF --port 8080`, "", "sh"]]],
+      ["Ước lượng bộ nhớ", "Estimating memory",
+        "Bộ nhớ cần xấp xỉ số tham số nhân số bit chia 8, cộng thêm phần cho context. Vì vậy máy 8 GB VRAM hợp với model cỡ 8B nén 4 bit, còn 284B là việc của server.",
+        "Memory is roughly parameters times bits divided by 8, plus room for context. So 8 GB of VRAM suits an 8B model at 4 bits, while 284B belongs on a server.",
+        [[`def gigabytes(billions, bits, overhead=1.2):
+    return billions * bits / 8 * overhead
+
+for name, billions in [("8B", 8), ("27B", 27), ("284B", 284)]:
+    print(name, *(f"{bits}-bit: {gigabytes(billions, bits):.0f} GB" for bits in (16, 8, 4)), sep="  ")`, `8B  16-bit: 19 GB  8-bit: 10 GB  4-bit: 5 GB
+27B  16-bit: 65 GB  8-bit: 32 GB  4-bit: 16 GB
+284B  16-bit: 682 GB  8-bit: 341 GB  4-bit: 170 GB`]]],
+      ["Ép câu trả lời đúng JSON", "Forcing valid JSON",
+        "Model nhỏ hay trả JSON hỏng. Đưa schema vào thì engine chỉ cho phép sinh ra token hợp lệ, nên kết quả luôn parse được. Nội dung thì vẫn phải kiểm tra.",
+        "Small models often return broken JSON. With a schema, the engine only allows valid tokens, so the result always parses. You still have to check the content.",
+        [[`curl http://localhost:8080/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "messages": [{"role": "user", "content": "Tokyo: country and population?"}],
+    "response_format": {"type": "json_schema", "json_schema": {"name": "city", "schema": {
+      "type": "object",
+      "properties": {"country": {"type": "string"}, "population": {"type": "integer"}},
+      "required": ["country", "population"]
+    }}}
+  }'`, "", "sh"]]]
+    ]]
+  ],
+  "vllm": [
+    ["Dùng vLLM", "Using vLLM", [
+      ["Mở server", "Starting a server",
+        "Chỉ chạy trên Linux, Windows thì qua WSL2. Bắt đầu với model nhỏ để chắc driver và CUDA ổn.",
+        "Linux only; on Windows use WSL2. Start with a small model to confirm the driver and CUDA work.",
+        [[`uv venv --python 3.12
+source .venv/bin/activate
+uv pip install vllm --torch-backend=auto
+vllm serve Qwen/Qwen2.5-1.5B-Instruct --api-key "$KEY"`, "", "sh"],
+        [`curl http://localhost:8000/v1/models -H "Authorization: Bearer $KEY"`, "", "sh"]]],
+      ["Khi hết VRAM", "Running out of VRAM",
+        "Giảm context trước vì nó tốn nhiều nhất, sau đó giảm số yêu cầu chạy cùng lúc. Có nhiều GPU thì chia model ra.",
+        "Cut the context first, since it costs the most, then the number of parallel requests. With several GPUs, split the model.",
+        [[`vllm serve MODEL --max-model-len 8192 --max-num-seqs 32
+vllm serve MODEL --gpu-memory-utilization 0.85
+vllm serve MODEL --tensor-parallel-size 2`, "", "sh"]]],
+      ["Nên tự host hay gọi API?", "Self-host or call an API?",
+        "Thuê GPU tính tiền cả lúc không ai dùng. Tự host hợp khi dữ liệu không được ra ngoài hoặc lượng dùng lớn và đều.",
+        "A rented GPU costs money even when idle. Self-hosting fits when data can't leave or when usage is high and steady.",
+        [[`self-host cost = GPU price per hour x 730 hours
+API cost       = tokens per month x price per token
+
+self-host  private data, steady heavy load, your own fine-tuned model
+API        light or uneven load, the strongest models, no one to run servers`, "", "text"]]]
+    ]]
+  ],
+  "deepseek": [
+    ["Dùng DeepSeek", "Using DeepSeek", [
+      ["Gọi API", "Calling the API",
+        "Dùng lại thư viện OpenAI, chỉ đổi địa chỉ và khóa. Khóa để trong biến môi trường, đừng ghi vào code.",
+        "Reuse the OpenAI library with a different address and key. Keep the key in an environment variable, not in code.",
+        [[`import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
+reply = client.chat.completions.create(
+    model="deepseek-flash",
+    messages=[{"role": "user", "content": "Find the bug: for i in range(1, len(a)): print(a[i])"}],
+)
+print(reply.choices[0].message.content)`, ""]]],
+      ["Máy tôi chạy được không?", "Can my machine run it?",
+        "Bản đầy đủ thì không. Bản 8B chạy được trên card 8 GB, nhưng đó là model nhỏ học theo cách trả lời của DeepSeek, nên yếu hơn nhiều.",
+        "Not the full one. The 8B version runs on an 8 GB card, but it's a small model trained to imitate DeepSeek's answers, so it's much weaker.",
+        [[`ollama run deepseek-r1:8b                 # 5.2 GB, distilled, runs locally
+ollama run deepseek-v4.1-flash:cloud      # full model, runs on Ollama's servers`, "", "sh"]]],
+      ["Open-weight là gì?", "What does open-weight mean?",
+        "Bạn tải được trọng số để chạy và chỉnh, nhưng thường không có dữ liệu train. Giấy phép quyết định có được dùng thương mại không, nên đọc trước khi đưa vào sản phẩm.",
+        "You can download the weights to run and tune, but usually not the training data. The licence decides whether commercial use is allowed, so read it before shipping.",
+        [[`open source    code, weights and training details, free to reuse
+open weights   weights only; check the licence
+API only       nothing to download, you send your data to them`, "", "text"]]]
+    ]]
+  ],
+  "qwen": [
+    ["Dùng Qwen", "Using Qwen", [
+      ["Đọc tên model", "Reading a model name",
+        "Nhìn tên là đoán được có chạy nổi không. Với model MoE, tính bộ nhớ theo số đầu, tính tốc độ theo số sau chữ A.",
+        "The name tells you whether you can run it. For MoE models, count memory by the first number and speed by the one after the A.",
+        [[`Qwen3.8-27B        27B dense, all used for every token
+Qwen4-35B-A3B      35B stored, 3B active per token
+-Instruct, -it     trained to follow requests
+-Base              only continues text, for fine-tuning
+-GGUF, -FP8        packaged for llama.cpp, or 8-bit for servers`, "", "text"]]],
+      ["Chọn cỡ cho máy", "Choosing a size",
+        "Chọn bản lớn nhất nằm gọn trong VRAM. Tràn sang RAM thì chậm đi nhiều lần. Bản 0.8B chỉ hợp phân loại và trích xuất đơn giản.",
+        "Take the largest version that fits entirely in VRAM. Spilling into RAM is many times slower. The 0.8B version only suits simple sorting and extraction.",
+        [[`llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF     # any machine
+ollama run qwen4:35b-a3b                     # 37 GB file, large workstation`, "", "sh"]]],
+      ["Tự kiểm tra trước khi tin", "Testing before trusting",
+        "Bảng điểm không nói lên việc của bạn. Viết khoảng 20 câu hỏi thật có đáp án, chạy qua từng model rồi đếm số câu đúng.",
+        "Leaderboards say little about your task. Write about 20 real questions with answers, run each model and count the correct ones.",
+        [[`cases = [("Is 'tuyệt vời' positive or negative? One word.", "positive"),
+         ("Capital of Japan? One word.", "tokyo")]
+
+def score(ask):
+    return sum(answer in ask(question).lower() for question, answer in cases) / len(cases)`, ""]]]
+    ]]
+  ],
+  "gemma": [
+    ["Dùng Gemma", "Using Gemma", [
+      ["Chọn bản", "Choosing a version",
+        "Kích thước dưới đây là của file trên Ollama. Chừa thêm 1 đến 3 GB cho context.",
+        "The sizes below are for the files on Ollama. Leave another 1 to 3 GB for context.",
+        [[`ollama run gemma4:e2b     # from about 4.3 GB
+ollama run gemma4:12b     # about 8 GB, needs a 12 GB card to be comfortable
+ollama run gemma4:26b     # 16 GB and up`, "", "sh"]]],
+      ["Hỏi về ảnh", "Asking about an image",
+        "Kèm đường dẫn ảnh trong câu hỏi. Hợp để mô tả, phân loại. Đọc chữ nhỏ hoặc cần chính xác thì dùng OCR riêng.",
+        "Put the image path in the question. Good for describing and sorting. For small text or exact reading, use a dedicated OCR tool.",
+        [[`ollama run gemma4:e2b "What is in this photo? ./receipt.jpg"`, "", "sh"]]],
+      ["Bắt model dựa vào tài liệu", "Keeping it to your text",
+        "Đưa đoạn văn bản vào và cho phép nó trả lời không biết. Cách này giảm bịa nhiều hơn là đổi sang model lớn hơn một chút.",
+        "Supply the text and allow it to say it doesn't know. This cuts invention more than moving to a slightly larger model.",
+        [[`Answer using only the text between the lines.
+If the answer is not there, reply: not in the text.
+---
+Returns are accepted within 14 days with a receipt.
+---
+Question: Can I return an item after three weeks?`, "", "text"]]]
+    ]]
+  ],
   "cursor": [
     ["Dùng Cursor", "Using Cursor", [
       ["Tab và agent", "Tab and the agent",
