@@ -17,7 +17,7 @@ const LOGO_NAMES = {
   shadcn: "si:shadcnui",
   expo: "si:expo",
   langchain: "si:langchain", aistudio: "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/aistudio.svg",
-  onnx: "si:onnx", spyder: "si:spyderide", thonny: "icons/thonny.png", "alibaba-cloud": "si:alibabacloud", "oracle-cloud": "oracle", "ibm-cloud": "icons/ibm-cloud.png", rocm: "icons/rocm.png", openvino: "icons/openvino.svg",
+  onnx: "si:onnx", spyder: "si:spyderide", scipy: "si:scipy", thonny: "icons/thonny.png", "alibaba-cloud": "si:alibabacloud", "oracle-cloud": "oracle", "ibm-cloud": "icons/ibm-cloud.png", rocm: "icons/rocm.png", openvino: "icons/openvino.svg",
   prettier: "si:prettier",
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",

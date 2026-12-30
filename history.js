@@ -63,6 +63,8 @@ const HISTORY = {
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
+  matplotlib: ["John D. Hunter viết năm 2003 khi phân tích tín hiệu não (EEG), vì muốn vẽ được như MATLAB mà lập trình bằng Python. Bộ lệnh pyplot giống MATLAB là do vậy. Ông mất năm 2012, cộng đồng tiếp tục phát triển.", "John D. Hunter wrote it in 2003 while analysing brain signals (EEG), wanting MATLAB-like plots with Python as the language. That is why pyplot resembles MATLAB. He died in 2012 and the community has carried it on."],
+  scipy: ["Travis Oliphant, Eric Jones và Pearu Peterson gộp các module khoa học rời rạc của Python lại thành SciPy năm 2001. Mãi tới năm 2017 mới có bản 1.0. Về sau Oliphant còn tạo ra NumPy.", "Travis Oliphant, Eric Jones and Pearu Peterson merged Python's scattered scientific modules into SciPy in 2001. Version 1.0 only came in 2017. Oliphant later created NumPy too."],
   pandas: ["Wes McKinney bắt đầu viết năm 2008 khi làm ở quỹ đầu tư AQR, mở mã nguồn năm 2009. Tên lấy từ \"panel data\", thuật ngữ kinh tế lượng.", "Wes McKinney began it in 2008 at the investment firm AQR and open-sourced it in 2009. The name comes from \"panel data\", a term in econometrics."],
   pytorch: ["Kế thừa Torch, thư viện viết bằng Lua. Nhóm AI của Facebook công bố bản Python đầu năm 2017 và nhanh chóng được giới nghiên cứu ưa chuộng vì viết như Python thường. Từ năm 2022 dự án thuộc PyTorch Foundation, trực thuộc Linux Foundation.", "The successor to Torch, a Lua library. Facebook's AI group released the Python version in early 2017, and researchers adopted it quickly because it reads like ordinary Python. Since 2022 it has belonged to the PyTorch Foundation, part of the Linux Foundation."],
   tensorflow: ["Google Brain phát triển để thay hệ thống nội bộ DistBelief, mở mã nguồn tháng 11 năm 2015. Bản 1 bắt dựng graph trước rồi mới chạy; bản 2.0 năm 2019 chuyển sang chạy từng lệnh ngay và lấy Keras làm API chính.", "Built by Google Brain to replace its internal DistBelief system and open-sourced in November 2015. Version 1 required building a graph before running it; version 2.0 in 2019 switched to immediate execution with Keras as the main API."],
@@ -287,6 +289,12 @@ const TABLES = {
       ["Node.js, Bun, Deno", "Chạy thẳng file .ts, không cần bước build.", "Run .ts files directly with no build step."],
       ["Zod, Valibot", "Kiểm tra dữ liệu lúc chạy và suy ra kiểu từ schema.", "Validate data at runtime and infer types from the schema."],
       ["typescript-eslint", "Luật lint dựa trên kiểu, ví dụ phát hiện promise quên await.", "Lint rules that use types, such as finding promises that are never awaited."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Dùng chung với JavaScript", "Mọi thư viện npm đều dùng được. Thư viện không kèm kiểu thì cài thêm gói @types.", "Every npm library works. If one ships no types, install its @types package."],
+      ["Giao diện web", "Angular viết hẳn bằng TypeScript. React, Vue, Svelte, Next.js đều hỗ trợ sẵn.", "Angular is written in TypeScript. React, Vue, Svelte and Next.js all support it out of the box."],
+      ["Server, API", "NestJS cho dự án lớn, Hono và Fastify cho API gọn, tRPC để client và server dùng chung kiểu.", "NestJS for large projects, Hono and Fastify for small APIs, tRPC to share types between client and server."],
+      ["Database", "Prisma, Drizzle, Kysely: câu truy vấn có kiểu, sai tên cột là báo lỗi ngay.", "Prisma, Drizzle, Kysely: typed queries that flag a wrong column name at once."]
     ]]
   ],
   python: [
@@ -297,7 +305,8 @@ const TABLES = {
       ["Cython", "Không phải bản hiện thực mà là compiler: dịch code gần giống Python, có thêm kiểu, sang C để làm extension cho CPython.", "Not an implementation but a compiler: it turns Python-like code with added types into C, producing extensions for CPython."]
     ]],
     ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
-      ["Dữ liệu", "NumPy cho mảng số, pandas và Polars cho bảng, matplotlib và Plotly để vẽ, Jupyter để chạy từng ô.", "NumPy for numeric arrays, pandas and Polars for tables, matplotlib and Plotly for charts, Jupyter for running cell by cell."],
+      ["Dữ liệu", "NumPy cho mảng số, SciPy cho thuật toán khoa học, pandas và Polars cho bảng, Jupyter để chạy từng ô.", "NumPy for numeric arrays, SciPy for scientific algorithms, pandas and Polars for tables, Jupyter for running cell by cell."],
+      ["Biểu đồ", "Matplotlib là nền tảng, Seaborn cho biểu đồ thống kê, Plotly và Bokeh cho biểu đồ tương tác.", "Matplotlib is the base, Seaborn for statistical charts, Plotly and Bokeh for interactive ones."],
       ["Machine learning", "scikit-learn và XGBoost cho dữ liệu bảng. PyTorch, TensorFlow, Keras, JAX cho deep learning.", "scikit-learn and XGBoost for tabular data. PyTorch, TensorFlow, Keras and JAX for deep learning."],
       ["Dùng model có sẵn", "Hugging Face Transformers, Diffusers để tải model. vLLM, ONNX Runtime, TensorRT để chạy nhanh.", "Hugging Face Transformers and Diffusers to load models. vLLM, ONNX Runtime and TensorRT to serve them fast."],
       ["Web, API", "FastAPI cho API, Django cho web trọn bộ, Flask cho app nhỏ.", "FastAPI for APIs, Django for full websites, Flask for small apps."],
@@ -552,6 +561,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Dùng chung với JavaScript": "Shared with JavaScript",
   "Điểm chung": "In common",
   "Thị phần": "Market share", "Cloud Việt Nam": "Vietnamese clouds",
   "GPU NVIDIA": "NVIDIA GPU", "GPU AMD": "AMD GPU", "Chip Intel": "Intel chips", "Máy Mac chip Apple": "Macs with Apple chips", "Nhiều hãng cùng lúc": "Several makers at once",

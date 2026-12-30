@@ -21,6 +21,8 @@ const TERMS = {
   thonny: ["Python IDE for beginners", "MIT", "Step into, Variables view, Shell, Assistant, MicroPython, CircuitPython, Raspberry Pi Pico, ESP32, micro:bit"],
   jupyter: ["Browser notebook that runs code cell by cell", "BSD-3-Clause", "JupyterLab, notebook (.ipynb), kernel, cell, magic command, nbconvert, ipywidgets"],
   numpy: ["N-dimensional array library", "BSD-3-Clause", "ndarray, broadcasting, dtype, vectorization, BLAS, ufunc"],
+  matplotlib: ["Python plotting library", "Matplotlib License (BSD-style)", "Figure, Axes, Artist, pyplot, backend, colormap, Seaborn, SVG"],
+  scipy: ["Scientific computing library", "BSD-3-Clause", "optimize, integrate, stats, signal, sparse, interpolate, LAPACK, ndarray"],
   pandas: ["Tabular data analysis library", "BSD-3-Clause", "DataFrame, Series, groupby, merge, time series, Parquet, Arrow"],
   keras: ["High-level deep learning API", "Apache-2.0", "Sequential, Functional API, layer, callback, KerasHub, multi-backend"],
   jax: ["Composable numerical computing library", "Apache-2.0", "grad, jit, vmap, XLA, TPU, Flax, Optax"],

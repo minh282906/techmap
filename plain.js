@@ -180,6 +180,8 @@ const PLAIN = {
   clickhouse: ["Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.", "Adds up and counts billions of rows in the blink of an eye."],
 
   numpy: ["Tính toán nhanh trên cả bảng số lớn trong Python.", "Fast maths on large grids of numbers in Python."],
+  matplotlib: ["Vẽ biểu đồ đường, cột, tròn từ số liệu bằng code Python.", "Draws line, bar and pie charts from numbers with Python code."],
+  scipy: ["Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.", "Ready-made maths and science formulas: finding minimums, areas and statistical tests."],
   pandas: ["Excel trong Python: lọc, gộp, tính trên bảng dữ liệu bằng code.", "Excel inside Python: filter, combine and calculate tables with code."],
   pytorch: ["Thư viện để xây và dạy model AI, giới nghiên cứu dùng nhiều nhất.", "The library for building and training AI models, the favourite in research."],
   tensorflow: ["Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.", "Google's library for training and running AI models, including on phones."],

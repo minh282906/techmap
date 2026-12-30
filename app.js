@@ -261,7 +261,7 @@ const MORE = {
 };
 const HASH = "(?<=^|\\s)#.*", DASH = "(?<=^|\\s)--.*";
 const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assembly: ";(?= ).*|(?<![:\\w])\\/\\/.*", ruby: HASH, r: HASH, rstudio: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH };
-for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt"]) NOTES[id] = NOTES.python;
+for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt", "matplotlib", "scipy", "llamaindex", "spyder", "thonny"]) NOTES[id] = NOTES.python;
 MORE.rstudio = MORE.r;
 MORE.tomcat = MORE.java;
 MORE.cuda = MORE.rocm = MORE.cpp + " " + MORE.c;

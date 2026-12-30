@@ -844,7 +844,7 @@ const STAGES = [
     need: "Cần khi sản phẩm có tính năng AI. Dùng model có sẵn thì chỉ cần nhánh Model qua API và tuyến Backend, các nhánh còn lại dành cho người tự train hoặc tự chạy model.",
     pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [
-      ["Dữ liệu", [
+      ["Tính toán, dữ liệu, biểu đồ", [
         T("numpy", "NumPy", "Mảng nhiều chiều và tính toán số", "Cung cấp ndarray và các phép tính vector hóa viết bằng C. Là nền cho pandas, scikit-learn, OpenCV và định hình API của PyTorch, JAX.",
           ["Nền tảng chung của hệ Python khoa học", "Nhanh hơn list nhiều lần, tốn ít bộ nhớ"],
           ["Chỉ chạy trên CPU", "Không tự tính đạo hàm"],
@@ -852,7 +852,16 @@ const STAGES = [
         T("pandas", "pandas", "Xử lý dữ liệu dạng bảng với DataFrame", "DataFrame có tên cột và index, đọc được CSV, Excel, SQL, Parquet. Lọc, gom nhóm, ghép bảng, xử lý chuỗi thời gian trong vài dòng.",
           ["Thao tác bảng gọn, đọc gần như mọi định dạng", "Ghép tốt với scikit-learn, matplotlib"],
           ["Dữ liệu phải vừa RAM", "Phần lớn chạy một thread"],
-          "Làm sạch, khám phá, tổng hợp dữ liệu.", "Dữ liệu vượt RAM hoặc cần tốc độ: Polars, DuckDB, Spark.", "https://pandas.pydata.org")
+          "Làm sạch, khám phá, tổng hợp dữ liệu.", "Dữ liệu vượt RAM hoặc cần tốc độ: Polars, DuckDB, Spark.", "https://pandas.pydata.org"),
+        T("matplotlib", "Matplotlib", "Thư viện vẽ biểu đồ nền tảng của Python", "Vẽ đường, cột, điểm, histogram, bản đồ nhiệt và xuất ra PNG, SVG, PDF. Chỉnh được từng chi tiết trên hình. pandas và Seaborn dùng nó để vẽ bên dưới.",
+          ["Vẽ được gần như mọi loại biểu đồ 2D", "Xuất hình đủ nét cho báo cáo, bài báo khoa học", "Nhiều thư viện khác vẽ dựa trên nó"],
+          ["Muốn đẹp phải chỉnh nhiều dòng", "Có hai kiểu viết, dễ lẫn khi chép code", "Hình tĩnh, tương tác hạn chế"],
+          "Biểu đồ cho phân tích dữ liệu, báo cáo, bài báo.", "Biểu đồ tương tác trên web: Plotly, D3.js. Biểu đồ thống kê đẹp sẵn: Seaborn.", "https://matplotlib.org",
+          "Seaborn: thư viện xây trên Matplotlib, vẽ biểu đồ thống kê từ bảng pandas chỉ với một dòng."),
+        T("scipy", "SciPy", "Thuật toán khoa học trên mảng NumPy", "Bổ sung cho NumPy các thuật toán có sẵn: tối ưu hóa, tích phân, phương trình vi phân, thống kê, xử lý tín hiệu, nội suy, ma trận thưa. Phần lõi dùng thư viện Fortran, C, C++ đã kiểm chứng lâu năm.",
+          ["Có sẵn thuật toán, khỏi tự viết", "Nhanh vì phần lõi là code biên dịch", "Dùng thẳng với mảng NumPy"],
+          ["Chủ yếu chạy trên CPU", "Phải hiểu bài toán mới chọn đúng hàm", "Thống kê chuyên sâu thì R, statsmodels đủ hơn"],
+          "Tính toán khoa học, kỹ thuật, kiểm định thống kê, xử lý tín hiệu.", "Machine learning: scikit-learn. Chỉ cần tính trên mảng: NumPy.", "https://scipy.org")
       ]],
       ["Deep learning", [
         T("pytorch", "PyTorch", "Framework deep learning, chạy từng lệnh ngay (eager)", "Tensor trên GPU với autograd, viết model như code Python thường. torch.compile tối ưu graph. Framework chính trong nghiên cứu và LLM.",
