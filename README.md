@@ -8,7 +8,7 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 - Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
 - 1156 bài học, ga nào cũng có, kèm code mẫu
 - Bản đồ toàn mạng phóng to, thu nhỏ được
-- Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D...
+- Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D, game 3D...
 
 ## Chạy trên máy
 

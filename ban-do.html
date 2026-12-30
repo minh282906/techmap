@@ -343,7 +343,7 @@ function travel(next, fast = express) {
   }
 }
 function depart() {
-  const [, k, slow] = location.hash.match(/^#lo-trinh(?:-([a-z]+))?(-du)?$/) || [];
+  const [, k, slow] = location.hash.match(/^#lo-trinh(?:-([a-z0-9]+))?(-du)?$/) || [];
   if (location.hash.startsWith("#lo-trinh")) travel(k in JOURNEYS ? k : "shop", !slow);
 }
 function setLang(next) {

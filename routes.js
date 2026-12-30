@@ -69,8 +69,16 @@ const JOURNEYS = {
   game: ["Game 2D đầu tay", "A first 2D game", "Một màn chơi hoàn chỉnh, đăng cho mọi người thử.", "One finished level, published for people to try.", [
     ["git", 1, "Tạo repo trước khi làm, để thử ý tưởng mà không sợ hỏng.", "Create the repo first, so you can try ideas without fear."],
     ["godot", 1, "Nhẹ, miễn phí, làm 2D thuận tay.", "Light, free and comfortable for 2D.", ["unity", "gamemaker"]],
-    ["blender", 0, "Chỉ cần khi có hình 3D.", "Only needed for 3D art."],
     ["itch", 1, "Đăng miễn phí, chơi được ngay trên trình duyệt.", "Publish for free and let people play in the browser."],
     ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell."]
+  ]],
+  game3d: ["Game 3D đầu tay", "A first 3D game", "Một khu vực nhỏ đi lại được, có vật thể và một mục tiêu.", "One small area to walk around, with objects and a goal.", [
+    ["git", 1, "Tạo repo trước khi làm. File model và texture lớn thì dùng Git LFS.", "Create the repo first, and use Git LFS for large models and textures."],
+    ["csharp", 1, "Ngôn ngữ viết script trong Unity.", "The scripting language in Unity."],
+    ["unity", 1, "Nhiều bài hướng dẫn và asset 3D có sẵn cho người mới.", "Plenty of tutorials and ready 3D assets for beginners.", ["unreal", "godot"]],
+    ["visual-studio", 0, "Đặt breakpoint, debug thẳng vào game đang chạy.", "Set breakpoints and debug the running game.", ["jetbrains", "vscode"]],
+    ["blender", 0, "Khi muốn tự làm model. Lúc đầu dùng asset có sẵn cũng được.", "For making your own models. Ready assets are fine at first."],
+    ["itch", 1, "Đăng miễn phí để mọi người tải về thử.", "Publish for free so people can download and try it."],
+    ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell.", ["epic"]]
   ]]
 };
