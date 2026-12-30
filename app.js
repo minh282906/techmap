@@ -417,6 +417,18 @@ $("reader").addEventListener("click", async (e) => {
 });
 // Logo tải lỗi (mất mạng, icon đổi tên) thì bỏ đi thay vì hiện khung ảnh hỏng.
 document.addEventListener("error", (e) => { if (e.target.matches?.(".logo")) e.target.remove(); }, true);
+// Tên ga sắp chạm logo thì xuống dòng dưới logo.
+function fitSign() {
+  const plate = document.querySelector("#detail .plate"), mark = plate?.querySelector(".logo");
+  if (!mark) return;
+  plate.classList.remove("stack");
+  const text = document.createRange();
+  text.selectNodeContents(plate.querySelector("h2"));
+  plate.classList.toggle("stack", text.getBoundingClientRect().right + 10 > mark.getBoundingClientRect().left);
+}
+document.addEventListener("load", (e) => { if (e.target.matches?.(".plate .logo")) fitSign(); }, true);
+addEventListener("resize", fitSign);
+document.fonts?.ready.then(fitSign);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") asked = null;
   // Phím / nhảy tới ô tìm kiếm. Đang ở trang che mất bản đồ thì quay về bản đồ trước.
