@@ -2,7 +2,7 @@
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Hay dùng cùng" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
-  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
@@ -81,6 +81,12 @@ const VERSUS = {
   "javascript/wasm": ["Điều khiển trang, xử lý nút bấm, gọi API","Gánh phần tính toán nặng rồi trả kết quả","Control the page, handle clicks and call APIs","Do the heavy computation and return the result"],
   "rust/wasm": ["Viết phần tính toán, kiểm tra lỗi lúc biên dịch","Chạy phần đó trong trình duyệt","Write the computation with compile-time checks","Run it inside the browser"],
   "cpp/wasm": ["Giữ lại engine, thư viện đã có","Đưa chúng lên web mà không viết lại","Keep existing engines and libraries","Bring them to the web without a rewrite"],
+  "assembly/wasm": ["Cần đúng từng lệnh của một loại CPU","Cần chạy trong trình duyệt hoặc trên nhiều loại máy","You need exact instructions on one CPU family","You need to run in a browser or on many kinds of machine"],
+  "c/assembly": ["Gần như mọi việc bậc thấp, muốn chạy được trên nhiều CPU","Đoạn rất ngắn cần lệnh CPU mà C không gọi được","Almost any low-level work that should run on many CPUs","A very short section needs CPU instructions C can't reach"],
+  "json/yaml": ["Máy gửi cho máy: API, lưu dữ liệu, cần chặt và nhanh","Người viết và đọc: file cấu hình cần comment, chuỗi nhiều dòng","Machine to machine: APIs and stored data that must be strict and fast","Written and read by people: settings that need comments and multi-line strings"],
+  "markdown/yaml": ["Viết phần nội dung cho người đọc","Ghi thông tin kèm theo ở đầu file: tiêu đề, ngày, tag","Write the content people read","Record details at the top of the file: title, date, tags"],
+  "python/pascal": ["Học để đi làm: dữ liệu, AI, web, tự động hóa","Lớp học hoặc kỳ thi vẫn dùng Pascal, hoặc bảo trì phần mềm Delphi","You are learning for work: data, AI, web, automation","Your class or contest still uses Pascal, or you maintain Delphi software"],
+  "c/pascal": ["Kernel, thiết bị nhúng, thư viện cho ngôn ngữ khác gọi","Học thuật toán với cú pháp rõ, ít bẫy con trỏ hơn","Kernels, embedded devices, or libraries other languages call","Learning algorithms with clear syntax and fewer pointer traps"],
   "c/zig": ["Cần chuẩn ổn định, mọi nền tảng đều hỗ trợ","Muốn thay C: có comptime, error union, cross-compile dễ, chấp nhận chưa có bản 1.0","You need a stable standard supported everywhere","You want a C replacement with comptime, error unions and easy cross-compiling, and accept pre-1.0 changes"],
   "cpp/rust": ["Dùng Unreal, thư viện C++ sẵn có, CUDA","Viết mới, muốn compiler chặn use-after-free và data race","You use Unreal, existing C++ libraries or CUDA","You start fresh and want the compiler to stop use-after-free and data races"],
   "cpp/zig": ["Dự án lớn cần thư viện và tooling trưởng thành","Muốn ngôn ngữ nhỏ, không có luồng điều khiển ẩn, gọi thư viện C trực tiếp","A large project needs mature libraries and tooling","You want a small language with no hidden control flow and direct calls to C libraries"],

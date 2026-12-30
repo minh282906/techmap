@@ -32,10 +32,12 @@ const PLAIN = {
   csharp: ["Ngôn ngữ của Microsoft để làm phần mềm Windows, web và game Unity.", "Microsoft's language for Windows software, websites and Unity games."],
   scala: ["Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.", "Runs on the same base as Java with shorter code, often used for very large data."],
   elixir: ["Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.", "A language for apps with millions of live connections, such as chat, where one failure doesn't stop the rest."],
+  pascal: ["Ngôn ngữ nhiều người Việt học đầu tiên ở trường, viết gần như câu tiếng Anh.", "A classic first language taught in schools, reading almost like English sentences."],
   haskell: ["Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.", "A language where programs look like maths formulas. Hard to learn, but it sharpens how you think."],
   c: ["Ngôn ngữ sát phần cứng nhất mà vẫn dễ đọc, dùng để viết hệ điều hành và thiết bị nhỏ.", "A language very close to the hardware, used for operating systems and small devices."],
   cpp: ["Ngôn ngữ rất nhanh cho game lớn, trình duyệt và phần mềm nặng, đổi lại khó viết đúng.", "A very fast language for big games, browsers and heavy software, though hard to get right."],
   rust: ["Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.", "As fast as C++, but blocks most memory mistakes before the program ever runs."],
+  assembly: ["Ra lệnh thẳng cho CPU, từng bước nhỏ một.", "Giving the CPU orders directly, one tiny step at a time."],
   wasm: ["Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.", "A way to run software written in C++ or Rust right inside the browser."],
   zig: ["Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.", "A new language that aims to replace C: just as close to the hardware, with fewer traps."],
   swift: ["Ngôn ngữ của Apple để làm app iPhone, iPad và Mac.", "Apple's language for iPhone, iPad and Mac apps."],
@@ -46,6 +48,8 @@ const PLAIN = {
   solidity: ["Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.", "The language for programs that run on the Ethereum blockchain."],
 
   markdown: ["Viết tài liệu bằng vài ký hiệu đơn giản như # và *, GitHub tự hiện thành trang đẹp.", "Write documents with a few simple symbols like # and *, and GitHub shows them as a neat page."],
+  json: ["Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.", "A way to write data as text so programs can send it to each other."],
+  yaml: ["Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.", "A way to write settings as indented lines that people can read too."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

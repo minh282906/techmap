@@ -26,6 +26,7 @@ const HISTORY = {
     "Martin Odersky designed it at EPFL in Switzerland from 2001 and released it around 2004. The name comes from \"scalable language\". Twitter and Apache Spark, itself written in Scala, made it popular. Scala 3 (2021) brought a new compiler and cleaner syntax."],
   elixir: ["José Valim, từng ở nhóm phát triển Rails, bắt đầu năm 2011 và ra bản 1.0 năm 2014. Elixir chạy trên máy ảo của Erlang, thứ Ericsson làm từ thập niên 1980 cho tổng đài điện thoại, nên thừa hưởng khả năng chịu lỗi.",
     "José Valim, a former Rails core member, started it in 2011 and shipped 1.0 in 2014. It runs on the virtual machine of Erlang, built by Ericsson in the 1980s for telephone switches, and inherits its fault tolerance."],
+  pascal: ["Niklaus Wirth công bố năm 1970 tại Thụy Sĩ để dạy lập trình có cấu trúc, tên theo nhà toán học Blaise Pascal. Turbo Pascal của Borland (1983) đưa nó lên máy tính cá nhân, rồi Delphi (1995) thêm giao diện kéo thả. Ở Việt Nam, nó từng là ngôn ngữ trong sách Tin học phổ thông và các kỳ thi học sinh giỏi, nay phần lớn đã nhường chỗ cho Python và C++. Delphi và Free Pascal vẫn được phát triển.", "Niklaus Wirth published it in 1970 in Switzerland to teach structured programming, naming it after the mathematician Blaise Pascal. Borland's Turbo Pascal (1983) brought it to personal computers, and Delphi (1995) added drag-and-drop interfaces. In Vietnam it was long the language of school textbooks and programming contests, and has mostly given way to Python and C++. Delphi and Free Pascal are still developed."],
   haskell: ["Một ủy ban học thuật lập ra năm 1987 để thống nhất các ngôn ngữ hàm lazy đang phân tán, bản đặc tả đầu tiên ra năm 1990. Tên theo nhà logic học Haskell Curry. Compiler chính, GHC, chủ yếu viết bằng Haskell. Ý tưởng của nó ảnh hưởng tới Rust, Swift, Scala.",
     "An academic committee formed in 1987 to unify the scattered lazy functional languages, publishing the first report in 1990. It is named after the logician Haskell Curry. The main compiler, GHC, is mostly written in Haskell. Its ideas influenced Rust, Swift and Scala."],
   c: ["Dennis Ritchie tạo ra tại Bell Labs khoảng 1972, phát triển từ ngôn ngữ B, để viết lại Unix. Cuốn sách của Kernighan và Ritchie (1978) là chuẩn không chính thức cho tới khi có ANSI C năm 1989. Bản chuẩn mới nhất là C23. Linux, CPython và SQLite đều viết bằng C.",
@@ -34,6 +35,7 @@ const HISTORY = {
     "Bjarne Stroustrup started it in 1979 at Bell Labs as \"C with Classes\", renamed C++ in 1983. The first ISO standard came in 1998. C++11 changed the style with auto, lambdas and smart pointers, and a new standard has followed every three years."],
   rust: ["Graydon Hoare bắt đầu như dự án cá nhân năm 2006, Mozilla tài trợ từ 2009, bản 1.0 ra tháng 5/2015. Compiler đầu tiên viết bằng OCaml, sau đó viết lại bằng chính Rust. Rust Foundation lập năm 2021, và nhân Linux bắt đầu nhận code Rust từ cuối 2022.",
     "Graydon Hoare began it as a personal project in 2006, Mozilla sponsored it from 2009, and 1.0 shipped in May 2015. The first compiler was written in OCaml, then rewritten in Rust. The Rust Foundation formed in 2021, and the Linux kernel has accepted Rust code since late 2022."],
+  assembly: ["Ra đời cuối thập niên 1940 để người ta khỏi phải viết mã máy bằng số. Kathleen Booth thường được nhắc tới là người đầu tiên đưa ra ý tưởng này, khoảng năm 1947 ở London. Tới năm 1973, Unix được viết lại phần lớn bằng C, mở đầu cho việc viết hệ điều hành bằng ngôn ngữ bậc cao hơn.", "It appeared in the late 1940s so people no longer had to write machine code as numbers. Kathleen Booth is often credited with the idea, around 1947 in London. In 1973 Unix was largely rewritten in C, opening the way for operating systems in higher-level languages."],
   wasm: ["Mozilla, Google, Microsoft và Apple cùng công bố năm 2015, thay cho asm.js, một tập con của JavaScript dùng làm đích biên dịch cho C++. Cuối năm 2017 cả bốn trình duyệt lớn đều chạy được, và W3C nhận làm chuẩn web năm 2019.", "Mozilla, Google, Microsoft and Apple announced it together in 2015 to replace asm.js, a JavaScript subset used as a compile target for C++. All four major browsers supported it by the end of 2017, and it became a W3C standard in 2019."],
   zig: ["Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. Bun và TigerBeetle là hai dự án nổi tiếng từng xây trên Zig.",
     "Andrew Kelley announced it in 2016, wanting a replacement for C without macros or hidden behaviour. The nonprofit Zig Software Foundation formed in 2020. The compiler began in C++ and is now written in Zig. Bun and TigerBeetle are two well-known projects built with it."],
@@ -49,6 +51,8 @@ const HISTORY = {
     "Jeff Bezanson, Stefan Karpinski, Viral Shah and Alan Edelman started it at MIT in 2009, announced it in 2012 and shipped 1.0 in 2018. The goal was to stop prototyping in Python and rewriting in C++ for speed. The \"Ju\" in Jupyter comes from Julia."],
   markdown: ["John Gruber công bố năm 2004, có Aaron Swartz góp ý, với mục tiêu viết văn bản đọc được ngay mà vẫn đổi thành HTML. Mỗi nơi hiểu cú pháp một kiểu, nên năm 2014 CommonMark ra đời để thống nhất. GitHub dựa vào đó làm bản GFM có thêm bảng và checklist.",
     "John Gruber released it in 2004 with input from Aaron Swartz, aiming for text that reads well as is and still converts to HTML. Tools disagreed on the syntax, so CommonMark appeared in 2014 to settle it. GitHub built GFM on top, adding tables and checklists."],
+  json: ["Douglas Crockford đặt tên và mô tả JSON đầu những năm 2000, lấy từ cách viết object có sẵn trong JavaScript. Nó dần thay XML trong web API vì gọn hơn. Hiện có hai chuẩn cùng mô tả một cú pháp: ECMA-404 và RFC 8259 (2017).", "Douglas Crockford named and described JSON in the early 2000s, based on the object syntax JavaScript already had. It gradually replaced XML in web APIs because it is more compact. Two standards describe the same syntax: ECMA-404 and RFC 8259 (2017)."],
+  yaml: ["Clark Evans, Ingy döt Net và Oren Ben-Kiki làm ra từ năm 2001. Tên đọc là YAML Ain't Markup Language, ý nói nó chứa dữ liệu chứ không đánh dấu văn bản. Bản 1.2 (2009) bỏ kiểu đoán yes, no thành true, false, nhưng nhiều thư viện như PyYAML vẫn theo bản 1.1. Bản sửa mới nhất là 1.2.2, tháng 10/2021.", "Created from 2001 by Clark Evans, Ingy döt Net and Oren Ben-Kiki. The name stands for YAML Ain't Markup Language: it holds data rather than marking up text. Version 1.2 (2009) stopped reading yes and no as true and false, but many libraries, such as PyYAML, still follow 1.1. The latest revision is 1.2.2, from October 2021."],
   latex: ["Donald Knuth làm ra TeX từ năm 1978 vì không hài lòng với bản in sách của mình. Đầu thập niên 1980, Leslie Lamport viết LaTeX trên TeX để người dùng lo nội dung thay vì dàn trang. LaTeX2e ra năm 1994 và vẫn là bản đang dùng.",
     "Donald Knuth began TeX in 1978, unhappy with how his own book was printed. In the early 1980s Leslie Lamport wrote LaTeX on top of it, so authors could think about content rather than layout. LaTeX2e came out in 1994 and is still the version in use."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
@@ -79,6 +83,31 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
   ["Engine đã ngừng", "Trident chạy trong Internet Explorer. EdgeHTML là bản tách từ Trident cho Edge đời đầu, tới năm 2020 Edge chuyển sang Chromium. Presto là của Opera, tới năm 2013 Opera cũng chuyển sang Chromium.", "Trident ran in Internet Explorer. EdgeHTML was forked from Trident for the first Edge, until Edge moved to Chromium in 2020. Presto was Opera's own, until Opera moved to Chromium in 2013."]
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
+// Assembly và WebAssembly dùng chung bảng này.
+const FORMATS = [
+  ["JSON và YAML khác gì nhau", "JSON versus YAML", [
+    ["Cú pháp", "JSON dùng ngoặc và dấu phẩy. YAML dùng thụt lề và xuống dòng.", "JSON uses brackets and commas. YAML uses indentation and line breaks."],
+    ["Chú thích", "JSON không có. YAML viết sau dấu #.", "JSON has none. YAML writes them after #."],
+    ["Kiểu dữ liệu", "JSON ghi rõ: có ngoặc kép là chuỗi. YAML tự đoán khi không có ngoặc kép.", "JSON is explicit: quotes mean a string. YAML guesses when there are no quotes."],
+    ["Hay gặp ở", "JSON: web API, package.json, dữ liệu máy gửi cho máy. YAML: Docker Compose, Kubernetes, GitHub Actions.", "JSON: web APIs, package.json, data sent between machines. YAML: Docker Compose, Kubernetes, GitHub Actions."],
+    ["Bẫy hay gặp", "JSON: dấu phẩy thừa ở cuối. YAML: no thành false, 3.10 thành 3.1.", "JSON: a trailing comma. YAML: no becomes false, 3.10 becomes 3.1."],
+    ["Quan hệ", "YAML 1.2 được thiết kế để đọc được cả JSON, chiều ngược lại thì không.", "YAML 1.2 was designed to read JSON as well; JSON parsers can't read YAML."]
+  ]],
+  ["Các định dạng dữ liệu khác", "Other data formats", [
+    ["XML", "Dùng thẻ như HTML. Còn nhiều trong Android, Maven, file Office, hệ thống ngân hàng.", "Uses tags like HTML. Still common in Android, Maven, Office files and banking systems."],
+    ["TOML", "Cấu hình dạng tên = giá trị, có kiểu ngày giờ. Cargo.toml, pyproject.toml.", "Settings as name = value, with date types. Cargo.toml, pyproject.toml."],
+    ["CSV", "Bảng dạng chữ, mỗi dòng một hàng. Mở được bằng Excel, không ghi kiểu dữ liệu.", "Tables as text, one row per line. Opens in Excel, but records no types."],
+    ["Protocol Buffers", "Dạng nhị phân có khai báo kiểu trước, nhỏ và nhanh hơn JSON. gRPC dùng cái này.", "A binary format with types declared up front, smaller and faster than JSON. Used by gRPC."]
+  ]]
+];
+const LOWLEVEL = ["Assembly và WebAssembly khác gì nhau", "Assembly versus WebAssembly", [
+  ["Bản chất", "Assembly là ngôn ngữ dạng chữ, assembler dịch sang mã máy. WebAssembly là định dạng nhị phân, dạng chữ của nó gọi là WAT.", "Assembly is a text language that an assembler turns into machine code. WebAssembly is a binary format; its text form is called WAT."],
+  ["Chạy trên", "Assembly chạy thẳng trên CPU thật. WebAssembly chạy trên máy ảo, rồi máy ảo dịch tiếp sang lệnh của CPU đang dùng.", "Assembly runs directly on a real CPU. WebAssembly runs on a virtual machine, which translates it to the CPU at hand."],
+  ["Mang sang máy khác", "Assembly viết cho x86 không chạy trên ARM. Một file .wasm chạy được trên cả hai.", "Assembly written for x86 doesn't run on ARM. One .wasm file runs on both."],
+  ["Cách tính", "Assembly dùng thanh ghi có tên của CPU. WebAssembly dùng stack và biến cục bộ.", "Assembly uses the CPU's named registers. WebAssembly uses a stack and local variables."],
+  ["Quyền", "Assembly làm được mọi thứ hệ điều hành cho phép. WebAssembly bị nhốt trong sandbox, chỉ gọi được hàm bên ngoài đưa vào.", "Assembly can do anything the operating system allows. WebAssembly sits in a sandbox and can only call functions it is given."],
+  ["Ai viết", "Assembly vẫn có người viết tay ở kernel, codec, mã hóa. WebAssembly gần như luôn do compiler sinh ra.", "People still write assembly by hand for kernels, codecs and cryptography. WebAssembly is almost always produced by a compiler."]
+]];
 const TABLES = {
   aistudio: [["Các loại model thử được", "Models you can try", [
     ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
@@ -281,7 +310,16 @@ const TABLES = {
       ["WebAssembly", "wasm-bindgen nối Rust với JavaScript.", "wasm-bindgen connects Rust and JavaScript."]
     ]]
   ],
+  assembly: [
+    LOWLEVEL,
+    ["Các bộ lệnh phổ biến", "Common instruction sets", [
+      ["x86-64", "Của Intel và AMD. Phần lớn máy tính Windows, máy chủ, PlayStation, Xbox.", "By Intel and AMD. Most Windows PCs, servers, PlayStation and Xbox."],
+      ["ARM64 (AArch64)", "Của Arm. Hầu hết điện thoại, máy Mac dùng chip Apple, một phần máy chủ cloud.", "By Arm. Most phones, Macs with Apple chips, and some cloud servers."],
+      ["RISC-V", "Bộ lệnh mở, ai cũng làm chip được mà không trả phí. Hay gặp ở chip nhúng.", "An open instruction set anyone can build chips for without a fee. Common in embedded chips."]
+    ]]
+  ],
   wasm: [
+    LOWLEVEL,
     ["Các phiên bản", "Versions", [
       ["Wasm 1.0", "2019. Số nguyên, số thực, bộ nhớ tuyến tính, gọi qua lại với JavaScript.", "2019. Integers, floats, linear memory, and calls to and from JavaScript."],
       ["Wasm 2.0", "03/2025. Gộp SIMD, trả nhiều giá trị, tham chiếu tới object của JavaScript.", "Mar 2025. Adds SIMD, multiple return values and references to JavaScript objects."],
@@ -378,6 +416,16 @@ const TABLES = {
       ["Thiết bị nhúng", "Nerves.", "Nerves."]
     ]]
   ],
+  json: FORMATS,
+  yaml: FORMATS,
+  pascal: [
+    ["Các bản Pascal", "Pascal implementations", [
+      ["Turbo Pascal", "Của Borland, 1983, chạy trên DOS. Đã ngừng, nhưng là bản nhiều người từng học ở trường.", "By Borland, 1983, for DOS. Discontinued, but the version many people learned at school."],
+      ["Delphi", "Của Embarcadero, vẫn ra bản mới. Làm app Windows, macOS, iOS, Android, Linux. Thương mại, có bản Community miễn phí.", "By Embarcadero, still releasing new versions. Builds apps for Windows, macOS, iOS, Android and Linux. Commercial, with a free Community Edition."],
+      ["Free Pascal", "Compiler mã nguồn mở, chạy trên nhiều hệ điều hành, hiểu được cả cú pháp Turbo Pascal và Delphi.", "Open-source compiler for many operating systems that understands both Turbo Pascal and Delphi syntax."],
+      ["Lazarus", "IDE mã nguồn mở đi kèm Free Pascal, kéo thả giao diện giống Delphi.", "Open-source IDE for Free Pascal with Delphi-style drag-and-drop design."]
+    ]]
+  ],
   haskell: [
     ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
       ["Web, API", "Servant mô tả API bằng kiểu, Yesod, IHP.", "Servant describes APIs as types; also Yesod and IHP."],
@@ -418,6 +466,8 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Cú pháp": "Syntax", "Chú thích": "Comments", "Kiểu dữ liệu": "Types", "Hay gặp ở": "Found in", "Bẫy hay gặp": "Common trap", "Quan hệ": "Relationship",
+  "Bản chất": "What it is", "Chạy trên": "Runs on", "Mang sang máy khác": "Portability", "Cách tính": "How it computes", "Quyền": "Access", "Ai viết": "Who writes it",
   "Engine đã ngừng": "Discontinued engines", "Và nhiều trình duyệt khác": "And many others", "Chrome, Firefox, Edge trên iPhone": "Chrome, Firefox and Edge on iPhone",
   "Ảnh": "Images",
   "Âm thanh": "Audio",

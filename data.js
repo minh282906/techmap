@@ -34,9 +34,9 @@ const STAGES = [
     ]
   },
   {
-    id: "ngon-ngu", name: "Ngôn ngữ lập trình", ask: "Ra lệnh cho máy tính bằng tiếng gì?",
+    id: "ngon-ngu", name: "Ngôn ngữ lập trình & định dạng", ask: "Viết code và ghi dữ liệu bằng gì?",
     analogy: "Ngôn ngữ mà cả bếp dùng để viết công thức.",
-    what: "Mọi phần mềm đều được viết bằng một ngôn ngữ nào đó. Bạn thường chọn theo thứ mình muốn làm, vì mỗi ngôn ngữ mạnh ở một mảng và kéo theo bộ công cụ riêng.",
+    what: "Mọi phần mềm đều được viết bằng một ngôn ngữ nào đó. Bạn thường chọn theo thứ mình muốn làm, vì mỗi ngôn ngữ mạnh ở một mảng và kéo theo bộ công cụ riêng. Nhánh cuối là các định dạng: Markdown, LaTeX để viết tài liệu, JSON, YAML để ghi dữ liệu. Chúng đi cùng code nhưng không phải ngôn ngữ lập trình.",
     need: "Luôn cần. Một sản phẩm có thể dùng hai, ba ngôn ngữ cho các phần khác nhau.",
     pick: "Làm web thì học JavaScript rồi TypeScript. Làm dữ liệu, AI hoặc tự động hóa thì học Python.",
     groups: [
@@ -68,7 +68,7 @@ const STAGES = [
           ["Standard library tối giản", "Biến global theo mặc định, chỉ số bắt đầu từ 1", "Phân mảnh giữa Lua 5.x và LuaJIT"],
           "Script trong game, cấu hình Neovim, mở rộng Nginx, Redis.", "Ứng dụng độc lập cần nhiều thư viện.", "https://www.lua.org")
       ]],
-      ["Ngôn ngữ biên dịch: backend, lập trình hàm", [
+      ["Ngôn ngữ biên dịch: backend, desktop, lập trình hàm", [
         T("go", "Go", "Ngôn ngữ biên dịch, static typing, có GC", "Biên dịch AOT ra static binary, concurrency theo CSP với goroutine và channel trên scheduler M:N. GC concurrent ưu tiên độ trễ thấp.",
           ["Goroutine nhẹ, concurrency có sẵn trong ngôn ngữ", "Static binary, cross-compile dễ", "Compile nhanh, tooling chuẩn sẵn"],
           ["Xử lý lỗi if err != nil lặp lại nhiều", "Type system đơn giản, không có sum type", "Overhead của GC"],
@@ -92,7 +92,11 @@ const STAGES = [
         T("haskell", "Haskell", "Ngôn ngữ hàm thuần túy", "Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.",
           ["Type system bắt được nhiều lỗi logic", "Purity giúp suy luận và test dễ"],
           ["Learning curve rất dốc", "Lazy evaluation gây space leak khó đoán", "Ít thư viện, ít việc làm"],
-          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org")
+          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org"),
+        T("pascal", "Pascal", "Ngôn ngữ thủ tục, static typing, dùng để dạy học", "Cú pháp rõ ràng, gần tiếng Anh, thiết kế để dạy lập trình có cấu trúc. Bản hướng đối tượng gọi là Object Pascal, dùng trong Delphi và Free Pascal, biên dịch ra mã máy.",
+          ["Cú pháp rõ, kiểu chặt, hợp để học thuật toán", "Biên dịch rất nhanh, ra một file chạy độc lập", "Delphi và Lazarus kéo thả làm app desktop nhanh"],
+          ["Cộng đồng và thư viện nhỏ hơn nhiều so với trước", "Ít việc làm, chủ yếu bảo trì phần mềm cũ", "Delphi là phần mềm thương mại"],
+          "Học thuật toán, bảo trì phần mềm Delphi, app desktop nội bộ.", "Dự án mới cần thư viện web, AI hoặc dễ tuyển người.", "https://www.freepascal.org")
       ]],
       ["Ngôn ngữ hệ thống", [
         T("c", "C", "Ngôn ngữ hệ thống mức thấp", "Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.",
@@ -110,7 +114,13 @@ const STAGES = [
         T("zig", "Zig", "Ngôn ngữ hệ thống, thay thế C", "Quản lý bộ nhớ thủ công qua allocator truyền tường minh, không có control flow ẩn. comptime chạy code lúc compile thay cho macro và generic.",
           ["Interop trực tiếp với C, import được header", "comptime thay macro", "Cross-compile có sẵn, dùng làm C compiler"],
           ["Chưa tới 1.0, còn breaking change", "Không đảm bảo memory safety như Rust", "Hệ sinh thái nhỏ"],
-          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org"),
+          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org")
+      ]],
+      ["Mã bậc thấp", [
+        T("assembly", "Assembly", "Ngôn ngữ viết từng lệnh của CPU", "Hợp ngữ: mỗi dòng gần như ứng với một lệnh máy, assembler dịch sang mã máy. Mỗi kiến trúc CPU có bộ lệnh riêng: x86-64, ARM64, RISC-V. Cùng một CPU còn có nhiều cú pháp, như NASM và GNU as.",
+          ["Kiểm soát từng lệnh, từng thanh ghi", "Dùng được lệnh CPU mà ngôn ngữ khác chưa hỗ trợ", "Đọc được mã compiler sinh ra để tối ưu, tìm lỗi"],
+          ["Không mang sang CPU khác được, phải viết lại", "Dài, khó đọc, khó bảo trì", "Compiler thường tối ưu tốt hơn người viết tay"],
+          "Bootloader, kernel, mã hóa, codec video, dịch ngược.", "Hầu hết phần mềm: viết C, C++, Rust rồi để compiler lo.", "https://www.nasm.us"),
         T("wasm", "WebAssembly", "Mã nhị phân chạy trong trình duyệt", "Đích biên dịch chung cho C, C++, Rust, Zig, Go, ít ai viết tay. Chạy trên máy ảo dạng stack trong sandbox, gọi qua lại với JavaScript bằng import và export. Ngoài trình duyệt có WASI để dùng file, mạng.",
           ["Tính toán nặng gần nhanh như app cài trên máy", "Mang code C++, Rust có sẵn lên web", "Sandbox: không tự chạm được vào máy"],
           ["Không tự sửa được trang, phải gọi qua JavaScript", "Truyền chuỗi, mảng phải qua bộ nhớ chung", "Debug khó hơn JavaScript"],
@@ -144,7 +154,7 @@ const STAGES = [
           ["Lỗi sau deploy khó sửa, mất tiền thật", "Gas giới hạn cách thiết kế"],
           "Token, DeFi, logic on-chain cần minh bạch.", "Ứng dụng không cần đồng thuận phi tập trung.", "https://soliditylang.org")
       ]],
-      ["Ngôn ngữ đánh dấu, tài liệu", [
+      ["Ngôn ngữ đánh dấu, định dạng dữ liệu", [
         T("markdown", "Markdown", "Ngôn ngữ đánh dấu cho tài liệu", "Văn bản thuần với ký hiệu nhẹ, đọc được cả khi chưa render, chuyển thành HTML. CommonMark là spec chuẩn, GitHub Flavored Markdown thêm bảng, checklist và khối code có tô màu.",
           ["Học trong vài phút, đọc được ngay ở dạng thô", "GitHub, GitLab và nhiều công cụ hiển thị sẵn", "Diff rõ ràng trong Git"],
           ["Mỗi nơi hỗ trợ một phần cú pháp mở rộng khác nhau", "Gần như không chỉnh được dàn trang"],
@@ -152,7 +162,15 @@ const STAGES = [
         T("latex", "LaTeX", "Hệ thống soạn thảo, dàn trang tài liệu", "Bộ macro trên engine TeX. Bạn viết nội dung kèm lệnh, compiler dàn trang rồi xuất PDF. Tự đánh số chương, hình, công thức, tham chiếu chéo và tài liệu tham khảo.",
           ["Công thức toán đẹp và chuẩn", "Tự đánh số, mục lục, trích dẫn", "Nhiều tạp chí, hội nghị có sẵn template"],
           ["Thông báo lỗi khó đọc", "Bộ cài đầy đủ nặng vài GB", "Chỉnh vị trí hình và bảng mất công"],
-          "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org")
+          "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org"),
+        T("json", "JSON", "Định dạng dữ liệu dạng văn bản", "Không phải ngôn ngữ lập trình: chỉ chứa dữ liệu, không có lệnh. Gồm object, array, chuỗi, số, true, false và null. Cú pháp lấy từ JavaScript nhưng ngôn ngữ nào cũng đọc được.",
+          ["Ngôn ngữ nào cũng có thư viện đọc, ghi", "Cú pháp nhỏ, chặt, mỗi thứ chỉ viết một kiểu", "Là định dạng mặc định của hầu hết web API"],
+          ["Không viết được comment", "Không có kiểu ngày giờ hay dữ liệu nhị phân", "Thừa một dấu phẩy là lỗi cả file"],
+          "Web API, trao đổi dữ liệu giữa chương trình, package.json.", "File cấu hình dài do người viết tay: YAML hoặc TOML dễ đọc hơn.", "https://www.json.org"),
+        T("yaml", "YAML", "Định dạng dữ liệu cho file cấu hình", "Không phải ngôn ngữ lập trình: là cách ghi dữ liệu cho người dễ đọc, phân cấp bằng thụt lề. Có comment, chuỗi nhiều dòng, và dùng lại một đoạn bằng anchor. Từ bản 1.2, file JSON gần như luôn là YAML hợp lệ.",
+          ["Dễ đọc, viết được comment", "Chuỗi nhiều dòng gọn, hợp để nhúng script", "Docker Compose, Kubernetes, GitHub Actions đều dùng"],
+          ["Thụt lề sai là lỗi hoặc sai nghĩa", "Tự đoán kiểu: no có thể thành false", "Đặc tả dài, mỗi thư viện hiểu hơi khác nhau"],
+          "Cấu hình CI/CD, container, hạ tầng, do người viết tay.", "Trao đổi dữ liệu giữa chương trình: JSON nhanh và chặt hơn.", "https://yaml.org")
       ]]
     ]
   },

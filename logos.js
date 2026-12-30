@@ -28,7 +28,7 @@ const LOGO_NAMES = {
   "microsoft-store": "icons/microsoft-store.png", "chrome-web-store": "icons/chrome-web-store.svg", "f-droid": "si:fdroid",
   pip: "pypi",
   // Không có logo riêng: tự vẽ.
-  vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
+  assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };
 
 function logoUrl(id) {
