@@ -988,6 +988,34 @@ fn main() {
     "Lý do bị từ chối hay gặp: app lỗi khi duyệt, thiếu tài khoản demo, không có chức năng xóa tài khoản, bán nội dung số mà không theo quy định thanh toán của Apple. Nên tính thời gian duyệt vào lịch ra mắt.",
     "A signed build is uploaded from Xcode, checked automatically and distributed with TestFlight. On submission, Apple reviews it against the App Review Guidelines. Releases can be phased over seven days.",
     "Common rejection reasons: crashes during review, no demo account, no way to delete an account, or selling digital content outside Apple's payment rules. Include review time in your launch plan."),
+  "microsoft-store": D("Bạn giữ tên app trong Partner Center rồi nộp gói MSIX, hoặc link HTTPS tới file MSI, EXE. Gói qua bước certification rồi mới lên kho. Với MSIX, Store thay chữ ký của bạn bằng chữ ký của Microsoft nên máy người dùng không hiện cảnh báo.",
+    "File MSI, EXE phải cài được ở chế độ im lặng và mỗi phiên bản cần một link riêng. Phát hành dần theo phần trăm rồi mới mở hết. App dùng cổng thanh toán của Microsoft thì mất 15%, game 12%.",
+    "You reserve a name in Partner Center, then submit an MSIX package or an HTTPS link to an MSI or EXE. Packages pass certification before going live. For MSIX, the Store replaces your signature with Microsoft's, so users see no warnings.",
+    "MSI and EXE installers must support silent install, and each version needs its own URL. Roll out by percentage before going to everyone. Microsoft's own payment system takes 15% for apps and 12% for games.",
+    ["Terminal", `winget install "Microsoft Store Developer CLI"
+msstore init .
+msstore publish . --packageRolloutPercentage 10`]),
+  "f-droid": D("Mỗi app có một file metadata trong repo fdroiddata, ghi link mã nguồn và cách build. Server build lại từ mã nguồn, ký APK rồi cập nhật danh mục. App hỗ trợ reproducible build thì có thể giữ chữ ký của chính tác giả.",
+    "Gắn tag cho từng bản phát hành để F-Droid tự nhận ra bản mới. Tách phần dùng Google Play Services hay Firebase ra một build flavor riêng. Bản F-Droid và bản Google Play thường khác chữ ký, nên người dùng không cài đè lên nhau được.",
+    "Each app has a metadata file in the fdroiddata repo with the source link and build steps. The server rebuilds from source, signs the APK and updates the catalogue. Apps with reproducible builds can keep the author's own signature.",
+    "Tag every release so F-Droid can detect new versions. Move code that uses Google Play Services or Firebase into a separate build flavor. F-Droid and Google Play builds usually have different signatures, so one can't install over the other.",
+    ["metadata/com.example.notes.yml", `Categories: [Writing]
+License: GPL-3.0-only
+SourceCode: https://github.com/an/notes
+Repo: https://github.com/an/notes.git
+Builds:
+  - versionName: 1.2.0
+    versionCode: 12
+    commit: v1.2.0
+    subdir: app
+    gradle: [yes]
+AutoUpdateMode: Version
+UpdateCheckMode: Tags`]),
+  "chrome-web-store": D("Bạn tải zip lên Developer Dashboard, điền mô tả, ảnh và lý do xin từng quyền. Google duyệt xong thì extension lên kho, trình duyệt của người dùng tự tải bản mới. Phần lớn được duyệt trong vài ngày, có khi vài tuần.",
+    "Mọi code phải nằm trong gói, không được tải script từ server về chạy. Chỉ xin quyền thật sự cần, vì quyền rộng làm duyệt lâu và khiến người dùng ngại cài. Mỗi lần đăng phải tăng version trong manifest.json.",
+    "You upload a zip to the Developer Dashboard, then add a description, screenshots and a reason for each permission. Once Google approves it, users' browsers fetch updates by themselves. Most reviews finish within days, some take weeks.",
+    "All code must be inside the package; scripts can't be fetched from a server and run. Ask only for permissions you need, since broad ones slow the review and put users off. Raise the version in manifest.json for every upload.",
+    ["Terminal", `cd dist && zip -r ../extension.zip .`]),
   steam: D("Game được chia thành depot và tải lên bằng SteamPipe, chỉ phần thay đổi mới được truyền. Branch cho phép giữ bản beta song song bản chính. Steamworks SDK cung cấp achievement, lưu đám mây, matchmaking.",
     "Mở trang cửa hàng sớm để gom wishlist trước ngày ra mắt. Trang cửa hàng và bản build đều phải được duyệt trước. Tham gia Next Fest với bản demo tốt là cách tiếp cận người chơi hiệu quả.",
     "A game is divided into depots and uploaded with SteamPipe, which transfers only what changed. Branches let you keep a beta beside the main version. The Steamworks SDK provides achievements, cloud saves and matchmaking.",

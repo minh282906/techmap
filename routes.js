@@ -66,7 +66,7 @@ const JOURNEYS = {
     ["vite", 0, "Gộp nhiều file thành một bản để đăng.", "Bundles many files into one build to publish.", ["rollup"]],
     ["playwright", 0, "Mở trang thật và thử tiện ích tự động.", "Opens real pages and tries the extension automatically."],
     ["github", 1, "Để mã nguồn và nhận báo lỗi.", "Holds the source and receives bug reports."],
-    ["chrome", 1, "Đăng lên Chrome Web Store.", "Publish on the Chrome Web Store."],
+    ["chrome-web-store", 1, "Nơi người dùng Chrome, Edge, Brave tìm và cài.", "Where Chrome, Edge and Brave users find and install it."],
     ["firefox", 0, "Đăng thêm cho người dùng Firefox.", "Also publish for Firefox users."]
   ]],
   game: ["Game 2D đầu tay", "A first 2D game", "Một màn chơi hoàn chỉnh, đăng cho mọi người thử.", "One finished level, published for people to try.", [

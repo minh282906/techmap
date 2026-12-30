@@ -1321,11 +1321,11 @@ const STAGES = [
   {
     id: "phat-hanh", name: "Phát hành (Distribution)", ask: "Người dùng tìm và mở sản phẩm ở đâu?",
     analogy: "Kệ trưng bày và quầy giao hàng.",
-    what: "Web chỉ cần một đường link và trình duyệt. App điện thoại và game thường phải qua chợ ứng dụng, có phí và có kiểm duyệt.",
-    need: "Web chỉ cần một địa chỉ để mở. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
-    pick: "Web thì không phải nộp ở đâu. Làm app lần đầu thì phát hành Android trước vì phí thấp hơn.",
+    what: "Web chỉ cần một đường link và trình duyệt. App điện thoại và game thường phải qua chợ ứng dụng, có phí và có kiểm duyệt. Vì vậy tuyến này chỉ có kho app và kho game.",
+    need: "Web không phải nộp lên kho nào, chỉ cần chỗ đặt: xem tuyến Hosting & Cloud. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
+    pick: "Làm app lần đầu thì phát hành Android trước vì phí thấp hơn.",
     groups: [
-      ["Kho ứng dụng, kho game", [
+      ["Kho ứng dụng", [
         T("google-play", "Google Play Console", "Kênh phân phối app Android", "Phân phối AAB, Play App Signing giữ app signing key, sinh split APK theo thiết bị. Có track internal, closed, open, production và staged rollout. Theo dõi qua Android vitals.",
           ["Staged rollout và nhiều testing track", "Dynamic delivery giảm download size", "Android vitals: crash rate, ANR"],
           ["Yêu cầu target API level cập nhật hằng năm", "Policy enforcement tự động, khiếu nại chậm", "Thu phí trên doanh thu số"],
@@ -1334,6 +1334,20 @@ const STAGES = [
           ["TestFlight cho beta tới 10.000 tester ngoài", "Hạ tầng thanh toán, subscription sẵn (StoreKit)", "Phát hành dần cho từng nhóm người dùng"],
           ["App Review có thể từ chối, khó đoán", "Phí developer hằng năm, phí trên doanh thu số", "Bắt buộc theo App Review Guidelines"],
           "Phát hành app iOS, macOS cho người dùng cuối.", "Phân phối nội bộ: Apple Business Manager, ad hoc.", "https://appstoreconnect.apple.com"),
+        T("microsoft-store", "Microsoft Store", "Kho ứng dụng của Windows", "Nhận MSIX, MSI, EXE và PWA. Gói MSIX được Store ký lại bằng certificate của Microsoft, còn MSI và EXE phải tự ký. Có package flight, gradual rollout và CLI msstore cho CI.",
+          ["Đăng ký tài khoản developer miễn phí", "MSIX không cần tự mua certificate", "App không phải game giữ 100% doanh thu nếu dùng cổng thanh toán riêng"],
+          ["Nhiều người dùng Windows vẫn quen tải file cài từ web", "MSI, EXE phải tự ký và tự host file cài"],
+          "App Windows cần cài đặt, cập nhật gọn và không bị cảnh báo.", "Công cụ cho dev: thêm vào WinGet là đủ.", "https://learn.microsoft.com/windows/apps/publish/"),
+        T("f-droid", "F-Droid", "Kho app Android mã nguồn mở", "Server của F-Droid tự build app từ mã nguồn theo file metadata, rồi ký và đưa lên kho. Chỉ nhận app mã nguồn mở, cấm SDK theo dõi và quảng cáo độc quyền. Ai cũng dựng được repo riêng bằng fdroidserver.",
+          ["Miễn phí, không cần tài khoản để tải app", "Build từ mã nguồn, kiểm chứng được", "Tự dựng repo riêng được"],
+          ["Không nhận app dùng Google Play Services, Firebase", "Bản mới lên chậm hơn vì phải chờ build", "Người dùng ít hơn Google Play nhiều"],
+          "App Android mã nguồn mở, coi trọng riêng tư.", "App có code đóng hoặc cần bán hàng trong app: Google Play.", "https://f-droid.org/en/docs/"),
+        T("chrome-web-store", "Chrome Web Store", "Kho extension cho trình duyệt Chromium", "Tải lên file zip chứa extension Manifest V3, khai báo quyền riêng tư rồi chờ duyệt. Có deferred publishing, rollback và API để đăng từ CI. Edge, Brave, Opera cũng cài được extension từ đây.",
+          ["Một lần đăng tới được nhiều trình duyệt Chromium", "Tự cập nhật cho người dùng", "Có API để đăng từ CI"],
+          ["Phí đăng ký một lần, bắt buộc xác minh 2 bước", "Xin nhiều quyền thì duyệt lâu", "Cấm chạy code tải từ xa"],
+          "Đăng extension cho Chrome, Edge, Brave.", "Extension cho Firefox: đăng ở addons.mozilla.org.", "https://developer.chrome.com/docs/webstore")
+      ]],
+      ["Kho game", [
         T("steam", "Steam", "Nền tảng phân phối game PC", "SteamPipe truyền delta giữa các build theo depot và branch. Steamworks SDK cung cấp achievement, cloud save, matchmaking, Workshop, DRM tùy chọn.",
           ["Lượng người chơi PC lớn nhất", "Chỉ tải phần thay đổi khi cập nhật, có nhánh beta", "Steamworks: matchmaking, cloud save, Workshop"],
           ["Phí nộp cho mỗi game, chia doanh thu mặc định 30%", "Discoverability cạnh tranh gay gắt"],

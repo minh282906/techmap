@@ -16194,6 +16194,27 @@ end`, ""]]],
         []]
     ]]
   ],
+  "microsoft-store": [
+    ["Phát hành trên Microsoft Store", "Publishing on the Microsoft Store", [
+      ["Chọn loại gói","Choosing a package","MSIX là lựa chọn gọn nhất: Store ký lại, lưu file và lo cập nhật. MSI, EXE thì bạn tự ký, tự đặt file ở một link HTTPS và phải cài được không cần hỏi gì.","MSIX is the simplest choice: the Store re-signs it, hosts it and handles updates. With MSI or EXE you sign it, host it at an HTTPS link and support silent install.",[["MSIX       signed, hosted and updated by the Store\nPWA        packaged from your website\nMSI, EXE   you sign, you host, silent install required","","text"]]],
+      ["Đăng bằng dòng lệnh","Publishing from the command line","`msstore` nhận ra project WinUI, MAUI, Flutter, Electron và đóng gói giúp. `--noCommit` để bản nộp ở dạng nháp cho bạn xem lại trước.","`msstore` recognises WinUI, MAUI, Flutter and Electron projects and packages them. `--noCommit` keeps the submission as a draft so you can check it first.",[["msstore init .\nmsstore package .\nmsstore publish . --noCommit","","sh"]]],
+      ["Thử và phát hành dần","Testing and gradual rollout","Package flight đưa bản thử cho một nhóm người được chọn. Gradual rollout đưa bản mới cho một phần trăm người dùng, thấy lỗi thì dừng lại mà không phải nộp bản khác.","A package flight sends a test build to a chosen group. Gradual rollout sends an update to a percentage of users, and you can halt it without a new submission.",[["msstore publish . --packageRolloutPercentage 10","","sh"]]]
+    ]]
+  ],
+  "f-droid": [
+    ["Phát hành trên F-Droid", "Publishing on F-Droid", [
+      ["Điều kiện nhận app","What gets accepted","Toàn bộ app và thư viện phải là mã nguồn mở, build được bằng công cụ mở. Không dùng Google Play Services, Firebase hay SDK quảng cáo, theo dõi độc quyền.","The app and all its libraries must be open source and build with open tools. No Google Play Services, Firebase, or proprietary ad and tracking SDKs.",[]],
+      ["Gửi app lên kho","Submitting an app","Để mô tả và ảnh trong repo của bạn, gắn tag cho bản phát hành, rồi mở merge request thêm file metadata vào `fdroiddata` trên GitLab.","Keep descriptions and screenshots in your own repo, tag the release, then open a merge request that adds a metadata file to `fdroiddata` on GitLab.",[["fastlane/metadata/android/en-US/\n  short_description.txt\n  full_description.txt\n  images/icon.png\n  images/phoneScreenshots/1.png\n  changelogs/12.txt","","text"],["git tag v1.2.0 && git push origin v1.2.0","","sh"]]],
+      ["Dựng repo riêng","Hosting your own repo","App không vào được kho chính vẫn phát qua repo riêng: bỏ APK vào thư mục `repo` rồi đưa lên một web server. Android đang siết xác minh developer từ 30/09/2026, bắt đầu ở Brazil, Indonesia, Singapore, Thái Lan, nên hãy theo dõi quy định này khi phát app ngoài Google Play.","Apps that can't join the main repo can use their own: put APKs in the `repo` folder and upload it to a web server. Android began enforcing developer verification on 30 Sep 2026, starting in Brazil, Indonesia, Singapore and Thailand, so follow those rules when distributing outside Google Play.",[["fdroid init\ncp app-release.apk repo/\nfdroid update -c\nfdroid deploy","","sh"]]]
+    ]]
+  ],
+  "chrome-web-store": [
+    ["Đăng extension lên Chrome Web Store", "Publishing on the Chrome Web Store", [
+      ["Chuẩn bị gói","Preparing the package","Đăng ký developer, trả phí một lần và bật xác minh 2 bước. File `manifest.json` phải nằm ở gốc zip, kèm icon 128px.","Register as a developer, pay the one-time fee and turn on 2-Step Verification. `manifest.json` must sit at the root of the zip, with a 128px icon.",[["{\n  \"manifest_version\": 3,\n  \"name\": \"Reading time\",\n  \"version\": \"1.2.0\",\n  \"icons\": { \"128\": \"icon128.png\" },\n  \"permissions\": [\"activeTab\", \"scripting\"]\n}",""],["cd dist && zip -r ../extension.zip .","","sh"]]],
+      ["Qua được khâu duyệt","Getting through review","Ghi rõ vì sao cần từng quyền và extension thu thập dữ liệu gì. Hay bị từ chối vì xin quyền thừa, tải code từ xa, hoặc mô tả không khớp với việc nó làm.","Explain why each permission is needed and what data you collect. Common rejections: extra permissions, remotely hosted code, or a description that doesn't match what it does.",[]],
+      ["Đăng từ CI","Publishing from CI","API nhận file zip rồi gửi duyệt, hợp để chạy sau mỗi tag. Token để trong secret của CI, không để trong repo.","The API takes a zip and submits it for review, which suits a run after every tag. Keep the token in CI secrets, not in the repo.",[["API=https://chromewebstore.googleapis.com\nITEM=publishers/$PUBLISHER_ID/items/$EXTENSION_ID\n\ncurl -H \"Authorization: Bearer $TOKEN\" -X POST -T extension.zip \"$API/upload/v2/$ITEM:upload\"\ncurl -H \"Authorization: Bearer $TOKEN\" -X POST \"$API/v2/$ITEM:publish\"","","sh"]]]
+    ]]
+  ],
   "steam": [
     ["Phát hành trên Steam", "Publishing on Steam", [
       ["Từ đăng ký tới ngày ra mắt", "From sign-up to launch",
