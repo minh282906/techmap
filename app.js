@@ -70,7 +70,7 @@ let lang = "vi", ui = UI.vi, lines = [];
 
 const code = (s, t) => `<span class="code" aria-hidden="true">${s.letter}<b>${t.no}</b></span>`;
 const shutCode = `<span class="code" lang="ja" aria-hidden="true">廃</span>`;
-const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" width="54" height="54" referrerpolicy="no-referrer">` : "";
+const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" height="64" referrerpolicy="no-referrer">` : "";
 const badge = (s) => `<span class="code big" aria-hidden="true">${s.letter}</span>`;
 
 function drawMap() {
