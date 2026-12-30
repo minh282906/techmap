@@ -973,10 +973,10 @@ const STAGES = [
           ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
           ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
           "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
-        T("aistudio", "Google AI Studio", "Nơi thử model Gemini và lấy API key", "Trang web để thử prompt với các model Gemini, chỉnh tham số, bật tool rồi bấm Get code lấy đoạn code gọi Gemini API. Build mode dựng web app hoặc app Android từ mô tả. Tạo và quản lý API key cũng ở đây.",
-          ["Thử model ngay trên trình duyệt, không cài gì", "Đổi prompt thành code gọi API bằng một nút", "Có mức miễn phí để bắt đầu"],
+        T("aistudio", "Google AI Studio", "Nơi thử các model của Google và lấy API key", "Trang web để thử nhiều loại model của Google: Gemini để hỏi đáp, viết code, cùng các model làm ảnh, video, nhạc, giọng nói, agent và Gemma. Chỉnh tham số, bật tool rồi bấm Get code lấy đoạn code gọi Gemini API. Build mode dựng web app hoặc app Android từ mô tả. Tạo và quản lý API key cũng ở đây.",
+          ["Thử model ngay trên trình duyệt, không cài gì", "Đủ loại model: chữ, ảnh, video, nhạc, giọng nói", "Đổi prompt thành code gọi API bằng một nút", "Có mức miễn phí để bắt đầu"],
           ["Chỉ dùng model của Google", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Một số model chỉ có ở mức trả phí"],
-          "Thử ý tưởng với Gemini, lấy API key cho app của mình.", "Dữ liệu mật khi đang dùng miễn phí. Cần nhiều hãng model: LangChain.", "https://aistudio.google.com",
+          "Thử ý tưởng với model của Google, lấy API key cho app của mình.", "Dữ liệu mật khi đang dùng miễn phí. Cần nhiều hãng model: LangChain.", "https://aistudio.google.com",
           "Gemini: app chat để hỏi đáp. AI Studio: chỗ để dev thử model và đưa vào app.")
       ]]
     ]

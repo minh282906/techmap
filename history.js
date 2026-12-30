@@ -77,6 +77,17 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
   ["Trên iPhone, iPad", "Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.", "Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one."]
 ]];
 const TABLES = {
+  aistudio: [["Các loại model thử được", "Models you can try", [
+    ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
+    ["Live", "Nói chuyện và dịch trực tiếp bằng giọng nói: Gemini Live 1, Gemini 4 Live Translate.", "Real-time voice conversation and translation: Gemini Live 1, Gemini 4 Live Translate."],
+    ["Ảnh", "Tạo và sửa ảnh: các bản Nano Banana.", "Making and editing images: the Nano Banana models."],
+    ["Video", "Tạo và sửa video ngắn có tiếng: Gemini Omni Flash.", "Making and editing short videos with sound: Gemini Omni Flash."],
+    ["Âm thanh", "Đọc văn bản thành giọng nói (Gemini TTS) và chép lời thành chữ (Gemini Transcribe).", "Text to speech (Gemini TTS) and speech to text (Gemini Transcribe)."],
+    ["Nhạc", "Tạo bài hát từ mô tả: Lyria.", "Making songs from a description: Lyria."],
+    ["Agent", "Tự làm việc nhiều bước: Antigravity Agent, Deep Research.", "Multi-step work on their own: Antigravity Agent, Deep Research."],
+    ["Gemma", "Dòng open-weight, tải về chạy trên máy được.", "The open-weight family you can also download and run."],
+    ["Imagen, Veo", "Model ảnh và video đời trước. Trên Gemini API, Imagen 4 đóng 17/08/2026, Veo 3.1 đóng 22/10/2026. Nay thay bằng Nano Banana và Omni Flash.", "The earlier image and video models. On the Gemini API, Imagen 4 closed on 17 Aug 2026 and Veo 3.1 on 22 Oct 2026. Nano Banana and Omni Flash replace them."]
+  ]]],
   // Đời model AI, kể cả bản đã đóng: ngày lấy theo trang của từng hãng, tháng 12/2026.
   "claude-api": [["Các đời model", "Model generations", [
     ["Claude 3, 3.5 Haiku", "3.5 Haiku đóng 19/02/2026, 3 Haiku đóng 20/04/2026. Thay bằng dòng Haiku mới.", "3.5 Haiku closed on 19 Feb 2026, 3 Haiku on 20 Apr 2026. Use the current Haiku instead."],
@@ -371,6 +382,9 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Ảnh": "Images",
+  "Âm thanh": "Audio",
+  "Nhạc": "Music",
   "Các bản vẫn gọi được": "Older, still available",
   "Grok 4.3 đến 4.6": "Grok 4.3 to 4.6",
   "Trên iPhone, iPad": "On iPhone and iPad",

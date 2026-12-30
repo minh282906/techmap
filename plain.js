@@ -190,7 +190,7 @@ const PLAIN = {
   deepseek: ["Model AI Trung Quốc rất mạnh, cho tải miễn phí, nhưng bản đầy đủ quá lớn với máy cá nhân.", "A very strong Chinese AI model, free to download, but the full version is too big for a home computer."],
   qwen: ["Các model AI của Alibaba, có bản nhỏ chạy được trên laptop.", "Alibaba's AI models, with small versions that run on a laptop."],
   gemma: ["Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.", "Google's small AI models, made to run on personal computers."],
-  aistudio: ["Trang web của Google để thử AI Gemini rồi gắn vào phần mềm của bạn.", "Google's website for trying Gemini AI and then adding it to your own software."],
+  aistudio: ["Trang web của Google để thử AI làm chữ, ảnh, video, nhạc rồi gắn vào phần mềm của bạn.", "Google's website for trying AI that makes text, images, video and music, then adding it to your own software."],
   langchain: ["Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.", "A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app."],
   anaconda: ["Cài một lần có sẵn Python và nhiều thư viện dữ liệu.", "One install that gives you Python and many data libraries."],
 
