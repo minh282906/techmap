@@ -229,7 +229,7 @@ const STAGES = [
           ["Có sẵn trong Python, không phải cài thêm gì", "Nhẹ, xóa thư mục là sạch", "Mọi editor và công cụ Python đều hiểu"],
           ["Không tải được phiên bản Python khác", "Không cài được thư viện ngoài Python", "Phải tự ghi lại danh sách package"],
           "Dự án Python thông thường, học Python, script nhỏ.", "Cần CUDA, GDAL từ kho conda: Miniconda. Cần lockfile và cài nhanh: uv.", "https://docs.python.org/3/library/venv.html",
-          "venv tạo môi trường, còn pip cài package vào môi trường đó. Trên Debian, Ubuntu phải cài thêm gói python3-venv. venv là một phần của Python nên không có logo riêng, ở đây dùng logo Python."),
+          "venv tạo môi trường, còn pip cài package vào môi trường đó. Trên Debian, Ubuntu phải cài thêm gói python3-venv."),
         T("conda", "conda", "Công cụ dòng lệnh quản lý package và môi trường", "Tạo môi trường, tải phiên bản Python tùy chọn và cài package đã biên dịch sẵn. Không chỉ cho Python: cài được cả R, CUDA, GDAL. Đây là lệnh bên trong Anaconda và Miniconda.",
           ["Cài được cả thư viện ngoài Python", "Mỗi môi trường một phiên bản Python", "Quay lại được trạng thái trước khi cài hỏng"],
           ["Nặng hơn venv, uv", "Trộn với pip không cẩn thận dễ hỏng môi trường", "Kho mặc định thu phí tổ chức lớn"],

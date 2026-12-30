@@ -26,7 +26,7 @@ const LOGO_NAMES = {
   flash: "icons/flash.svg", phaser: "icons/phaser.png", jax: "icons/jax.svg", pingora: "icons/pingora.png", jq: "icons/jq.svg", rscode: "icons/rscode.png", kiri: "icons/kiri.png", orbstack: "icons/orbstack.png", llamacpp: "icons/llamacpp.svg",
   chrome: "icons/chromium.svg", safari: "icons/webkit.svg", firefox: "icons/gecko.svg",
   "microsoft-store": "icons/microsoft-store.png", "chrome-web-store": "icons/chrome-web-store.svg", "f-droid": "si:fdroid",
-  pip: "pypi", venv: "python", conda: "icons/conda.svg", miniconda: "icons/miniconda.webp", llamaindex: "icons/llamaindex.svg",
+  pip: "pypi", venv: "", conda: "icons/conda.svg", miniconda: "icons/miniconda.webp", llamaindex: "icons/llamaindex.svg",
   // Không có logo riêng: tự vẽ.
   assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };
