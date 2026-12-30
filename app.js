@@ -9,6 +9,7 @@ const UI = {
     license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
+    plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
     where: "Bạn muốn đi đâu?", whereNote: "Không cần đi hết. Mỗi tuyến thường chỉ cần xuống một ga.",
     trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày"]
   },
@@ -21,6 +22,7 @@ const UI = {
     license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
+    plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
     where: "Where are you going?", whereNote: "You don't need to ride everything. One station per line is usually enough.",
     trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit"]
   }
@@ -253,7 +255,10 @@ function lineView(s) {
 }
 
 function homeView() {
-  return sign(`<h2>${ui.where}</h2><p>${ui.whereNote}</p>`) + TRIPS.map((ids, i) => `
+  return sign(`<h2>${ui.where}</h2><p>${ui.whereNote}</p>`) + `
+    <section class="routes"><h3>${ui.routes}</h3><p>${ui.routesNote}</p>
+      <ul>${Object.entries(JOURNEYS).map(([k, j]) => `<li><a href="ban-do.html#lo-trinh-${k}">${say(j[0], j[1])}</a></li>`).join("")}</ul></section>
+    <h3 class="by-line">${ui.byLine}</h3>` + TRIPS.map((ids, i) => `
     <section class="trip"><h3>${ui.trips[i]}</h3><ol>${ids.map((id) => {
       const s = lines.find((l) => l.id === id);
       return `<li style="--c:${s.color}"><a href="#khau-${s.id}">${badge(s)}<span>${s.short}</span></a></li>`;

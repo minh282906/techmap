@@ -166,6 +166,16 @@ tbody th a:hover { text-decoration: underline; }
 .versus tbody th a > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 
 /* Lộ trình gợi ý ở trang đầu */
+#plan { display: none; margin-top: 14px; font-weight: 700; }
+.routes { margin-top: 28px; }
+.routes h3, .by-line { font-size: 1.25rem; }
+.routes p { margin-top: 4px; color: var(--muted); }
+.routes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+.routes li { display: flex; }
+.routes a { flex: 1; padding: 10px 14px; border: 2px solid var(--rule); background: var(--board); font-weight: 700; text-decoration: none; }
+.routes a:hover { border-color: var(--text); }
+.by-line { margin-top: 36px; }
+.by-line + .trip { margin-top: 16px; }
 .trip { margin-top: 28px; }
 .trip h3 { font-size: 1.125rem; }
 .trip ol { display: flex; margin-top: 14px; }
@@ -248,6 +258,7 @@ pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent
 @media (max-width: 1340px) { .stop { padding: 46px 2px 6px; font-size: 0.8125rem; } }
 
 @media (max-width: 1200px) {
+  #plan { display: inline-block; }
   /* Màn hình hẹp: chỉ hiện bản đồ hoặc chi tiết; tuyến tàu chạy thẳng đứng */
   body { display: block; }
   #map { padding: 20px 20px 60px; }

@@ -22,7 +22,7 @@ button:hover, button[aria-pressed="true"] { border-color: #f1f1ec; }
 #lines button { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 4px; border-color: transparent; font-size: 0.8125rem; font-weight: 500; }
 #lines button[aria-pressed="true"] { border-color: var(--c); }
 #lines b { display: grid; place-items: center; width: 24px; height: 24px; border: 4px solid var(--c); border-radius: 50%; background: #fff; color: #111; font-size: 0.6875rem; }
-#view { flex: 1; min-height: 0; overflow: auto; border-top: 2px solid #34373d; cursor: grab; touch-action: none; overscroll-behavior: none; }
+#view { overflow: auto; cursor: grab; touch-action: none; overscroll-behavior: none; }
 #view.drag { cursor: grabbing; user-select: none; }
 svg { display: block; margin: 0 auto; font-family: inherit; }
 svg a { cursor: pointer; }
@@ -39,7 +39,32 @@ svg a { cursor: pointer; }
 .st a:hover .cell, .st a:focus-visible .cell { fill: #ffe9a8; }
 .st a:focus { outline: none; }
 .dim { opacity: 0.13; }
+#body { flex: 1; min-height: 0; display: flex; border-top: 2px solid #34373d; }
+#body #view { flex: 1; min-width: 0; border: 0; }
+.going #lines, .going #hint { display: none; }
+#trip { flex: 0 0 400px; overflow: auto; padding: 18px 24px 40px; border-right: 2px solid #34373d; }
+#trip label { display: block; font-size: 1.125rem; font-weight: 800; }
+#goal { width: 100%; height: 44px; margin: 8px 0 12px; padding: 0 10px; border: 2px solid #4b5058; border-radius: 0; background: #15171a; color: inherit; font: 700 1rem "M PLUS 1p", system-ui, sans-serif; }
+.speed { display: flex; }
+.speed button { flex: 1; }
+.speed button + button { margin-left: -2px; }
+.speed button[aria-pressed="true"] { position: relative; border-color: #f1f1ec; background: #f1f1ec; color: #111; }
+#about { margin: 10px 0 18px; color: #a9adb3; font-size: 0.875rem; line-height: 1.55; }
+#stops { margin: 0; padding: 0; list-style: none; }
+#stops li { position: relative; padding: 0 0 22px 54px; }
+#stops li::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 10px; background: var(--c); }
+#stops li:last-child::before { bottom: auto; height: 20px; }
+#stops b { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border: 6px solid var(--c); border-radius: 50%; background: #fff; color: #111; font-size: 0.875rem; }
+#stops small { display: block; color: #a9adb3; font-size: 0.8125rem; }
+#stops a { color: inherit; font-size: 1.0625rem; font-weight: 800; text-underline-offset: 4px; }
+#stops p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.55; }
+#stops p a { font-size: inherit; font-weight: 500; }
+.going .lbl, .going .sub { display: none; }
+.st text.mark { font-weight: 800; }
+.mark tspan { fill: #ffd84a; }
 @media (max-width: 700px) {
+  #body { flex-direction: column; }
+  #trip { flex: 0 0 60%; padding: 14px 16px 24px; border-right: 0; border-bottom: 2px solid #34373d; }
   header { padding: 12px 16px; }
   header p { display: none; }
   #lines { flex-wrap: nowrap; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
@@ -52,13 +77,24 @@ svg a { cursor: pointer; }
   <a href="index.html" id="back"></a>
   <h1 id="title"></h1>
   <p id="hint"></p>
+  <button type="button" id="go" aria-pressed="false" aria-controls="trip"></button>
   <div class="zoom"><button type="button" id="out">−</button><button type="button" id="fit"></button><button type="button" id="in">+</button><button type="button" id="lang"></button></div>
 </header>
 <div id="lines" role="group"></div>
-<div id="view"></div>
+<div id="body">
+  <section id="trip" hidden>
+    <label for="goal"></label>
+    <select id="goal"></select>
+    <div class="speed" role="group"><button type="button" id="express"></button><button type="button" id="local"></button></div>
+    <p id="about" role="status"></p>
+    <ol id="stops"></ol>
+  </section>
+  <div id="view"></div>
+</div>
 <script src="data.js"></script>
 <script src="data.en.js"></script>
 <script src="rail.js"></script>
+<script src="routes.js"></script>
 <script>
 // Tọa độ tính theo ô lưới. Hướng đặt tên ga: a trên, ar trên lệch phải, al trên lệch trái, b dưới, l trái, r phải.
 const U = 84;
@@ -142,7 +178,7 @@ function station(id) {
   const [tx, ty, anchor] = { a: [cx * U, y - (sub ? 30 : 10), "middle"], ar: [cx * U + 24, y - 30, "start"], al: [cx * U - 24, y - 30, "end"], b: [cx * U, y + h + 24, "middle"], l: [x - 12, cy * U + (sub ? -3 : 7), "end"], r: [x + w + 12, cy * U + (sub ? -3 : 7), "start"] }[side];
   return `<g class="st" data-s="${ids.map((i) => byId[i].stage).join(" ")}"><rect class="plate" x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/>${cells}<text class="lbl" text-anchor="${anchor}" x="${tx}" y="${ty}">${short(byId[id].name)}</text>${sub ? `<text class="sub lbl" text-anchor="${anchor}" x="${tx}" y="${ty + 20}">${sub}</text>` : ""}</g>`;
 }
-const others = new Set(Object.values(HUBS).flat()), box = [-7.4 * U, -1.3 * U, 56.4 * U, 26.8 * U], view = document.getElementById("view");
+const others = new Set(Object.values(HUBS).flat()), HOME = [-7.4 * U, -1.3 * U, 56.4 * U, 26.8 * U], box = [...HOME], view = document.getElementById("view");
 view.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="group">
   ${WALKS.map(([a, b]) => `<path data-s="${byId[a].stage} ${byId[b].stage}" d="${path([a, b])}" stroke="#5a5e66" stroke-width="22" fill="none"/>`).join("")}
   ${Object.entries(ROUTES).map(([k, r]) => `<g data-s="${k}"><path class="halo" d="${path(r)}"/><path class="rail" d="${path(r)}" stroke="${LINES[k][1]}"/></g>`).join("")}
@@ -167,7 +203,17 @@ const fit = (least = 0) => { own = false; setZoom(Math.max(least, whole())); };
 document.getElementById("in").onclick = () => { own = true; setZoom(zoom * 1.3); };
 document.getElementById("out").onclick = () => { own = true; setZoom(zoom / 1.3); };
 document.getElementById("fit").onclick = () => fit();
-new ResizeObserver(() => { if (!own) fit(0.45); }).observe(view, { box: "border-box" });
+
+// Lộ trình: chọn thứ muốn làm, bản đồ chỉ để sáng những ga cần xuống. Đường dẫn: #lo-trinh-<mã>, thêm -du nếu đi tàu thường.
+let goal = "", express = true, around = [0, 0, 1, 1];
+const stops = () => JOURNEYS[goal][4].filter((x) => !express || x[1]);
+// Phóng to vừa đủ thấy mọi ga trong lộ trình.
+function frame() {
+  const [x0, y0, x1, y1] = around;
+  setZoom(Math.min(1, view.clientWidth / (x1 - x0), view.clientHeight / (y1 - y0)));
+  view.scrollTo(((x0 + x1) / 2 - box[0]) * zoom - view.clientWidth / 2, ((y0 + y1) / 2 - box[1]) * zoom - view.clientHeight / 2);
+}
+new ResizeObserver(() => { if (!own) { if (goal) frame(); else fit(0.45); } }).observe(view, { box: "border-box" });
 
 // Một ngón hoặc chuột: kéo để di chuyển, thả tay thì trôi thêm một đoạn. Hai ngón: chụm để phóng to thu nhỏ.
 const fingers = new Map();
@@ -226,10 +272,80 @@ let picked = null;
 document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
 
 const TEXT = {
-  vi: { title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
-  en: { title: "Network map", back: "Home", hint: "A box with several codes is an interchange. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
+  vi: { go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu nhanh", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
+    title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
+  en: { go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
+    title: "Network map", back: "Home", hint: "A box with several codes is an interchange. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
+const say = (vi, en) => lang === "en" ? en : vi;
+const lineName = (k) => short(say(STAGES.find((q) => q.id === k).name, EN_STAGES[k][0]));
+function draw() {
+  const t = TEXT[lang], $ = (id) => document.getElementById(id), [, , vi, en] = JOURNEYS[goal], list = stops();
+  $("goal").value = goal;
+  $("express").setAttribute("aria-pressed", express); $("local").setAttribute("aria-pressed", !express);
+  $("about").textContent = `${say(vi, en)} ${(express ? t.few : t.all)(list.length)}`;
+  $("stops").innerHTML = list.map(([id, , why, whyEn, swap], i) => `<li style="--c:${byId[id].color}"><b>${i + 1}</b><small>${lineName(byId[id].stage)}</small><a href="index.html#${id}">${short(byId[id].name)}</a>
+    <p>${say(why, whyEn)}${swap ? ` ${t.swap} ${swap.map((o) => `<a href="index.html#${o}">${short(byId[o].name)}</a>`).join(t.or)}.` : ""}</p></li>`).join("");
+  clear();
+  svg.querySelectorAll("[data-s]").forEach((g) => g.classList.add("dim"));
+  // Gộp các điểm dừng nằm chung một ga, phóng to ga đó và ghi "số, tên" ở phía còn trống.
+  const halts = new Map();
+  list.forEach(([id], i) => { const key = POS[id].join(); halts.set(key, [...(halts.get(key) || []), [id, i + 1]]); });
+  const placed = [], lit = [...halts.values()].map((ids) => {
+    const g = svg.querySelector(`a[href="index.html#${ids[0][0]}"]`).closest(".st"), p = g.querySelector(".plate"), num = (k) => +p.getAttribute(k);
+    const [cx, cy, side] = POS[ids[0][0]], w = num("width"), h = num("height"), x = cx * U, y = cy * U;
+    g.classList.remove("dim");
+    g.setAttribute("transform", `translate(${x} ${y}) scale(${BIG}) translate(${-x} ${-y})`);
+    placed.push([x - w / 2 * BIG, y - h / 2 * BIG, x + w / 2 * BIG, y + h / 2 * BIG]);
+    return { ids, g, x, y, w, h, side: side[0] };
+  });
+  for (const { ids, g, x, y, w, h, side } of lit) {
+    const spots = { a: [x, y - h / 2 - 9, "middle"], b: [x, y + h / 2 + 23, "middle"], r: [x + w / 2 + 10, y + 7, "start"], l: [x - w / 2 - 10, y + 7, "end"] };
+    g.insertAdjacentHTML("beforeend", `<text class="mark">${ids.map(([id, n]) => `<tspan>${n}</tspan> ${short(byId[id].name)}`).join(", ")}</text>`);
+    const text = g.lastElementChild, wide = text.getComputedTextLength() * BIG;
+    const area = (k) => { const [a, b, anchor] = spots[k], X = x + (a - x) * BIG, Y = y + (b - y) * BIG, left = X - wide * { start: 0, middle: 0.5, end: 1 }[anchor]; return [left - 8, Y - 21 * BIG, left + wide + 8, Y + 6 * BIG]; };
+    const free = ([a, b, c, d]) => placed.every((q) => a >= q[2] || q[0] >= c || b >= q[3] || q[1] >= d);
+    const pickSide = [side, "b", "a", "r", "l"].find((k) => free(area(k))) || side, [tx, ty, anchor] = spots[pickSide];
+    text.setAttribute("x", tx); text.setAttribute("y", ty); text.setAttribute("text-anchor", anchor);
+    placed.push(area(pickSide));
+  }
+  around = [0, 1, 2, 3].map((k) => (k < 2 ? Math.min : Math.max)(...placed.map((q) => q[k])) + (k < 2 ? -40 : 40));
+  // Nới khung vẽ để tên ga sát mép không bị cắt.
+  const [l, u] = [Math.min(HOME[0], around[0]), Math.min(HOME[1], around[1])];
+  resize([l, u, Math.max(HOME[0] + HOME[2], around[2]) - l, Math.max(HOME[1] + HOME[3], around[3]) - u]);
+}
+function resize(next) {
+  box.splice(0, 4, ...next);
+  svg.setAttribute("viewBox", box.join(" "));
+  setZoom(zoom);
+}
+const BIG = 2.2;
+function clear() {
+  svg.querySelectorAll(".mark").forEach((m) => m.remove());
+  svg.querySelectorAll(".st[transform]").forEach((g) => g.removeAttribute("transform"));
+  svg.querySelectorAll(".dim").forEach((g) => g.classList.remove("dim"));
+}
+// Bật, đổi hoặc tắt lộ trình rồi ghi vào đường dẫn để bấm Back từ trang ga quay lại đúng chỗ.
+function travel(next, fast = express) {
+  if (picked) pick(picked);
+  goal = next; express = fast;
+  document.body.classList.toggle("going", !!goal);
+  document.getElementById("trip").hidden = !goal;
+  document.getElementById("go").setAttribute("aria-pressed", !!goal);
+  history.replaceState(null, "", goal ? `#lo-trinh-${goal}${express ? "" : "-du"}` : location.pathname);
+  own = false;
+  if (goal) { draw(); frame(); }
+  else {
+    clear();
+    resize(HOME);
+    fit(0.45);
+  }
+}
+function depart() {
+  const [, k, slow] = location.hash.match(/^#lo-trinh(?:-([a-z]+))?(-du)?$/) || [];
+  if (location.hash.startsWith("#lo-trinh")) travel(k in JOURNEYS ? k : "shop", !slow);
+}
 function setLang(next) {
   lang = next in TEXT ? next : "vi";
   const t = TEXT[lang], $ = (id) => document.getElementById(id);
@@ -241,6 +357,10 @@ function setLang(next) {
   svg.setAttribute("aria-label", t.title);
   $("lang").textContent = t.other; $("lang").title = t.switchTo; $("lang").setAttribute("aria-label", t.switchTo);
   document.querySelectorAll("#lines button").forEach((b, i) => { b.lastElementChild.textContent = short(lang === "en" ? EN_STAGES[b.dataset.k][0] : STAGES[i].name); });
+  $("go").textContent = t.go; document.querySelector("label").textContent = t.ask;
+  $("express").textContent = t.express; $("local").textContent = t.local;
+  $("goal").innerHTML = Object.entries(JOURNEYS).map(([k, j]) => `<option value="${k}">${say(j[0], j[1])}</option>`).join("");
+  if (goal) draw();
   try { localStorage.setItem("lang", lang); } catch { /* không nhớ được lựa chọn, vẫn dùng bình thường */ }
 }
 const savedLang = () => { try { return localStorage.getItem("lang") || "vi"; } catch { return lang; } };
@@ -248,6 +368,7 @@ document.getElementById("lang").onclick = () => setLang(lang === "vi" ? "en" : "
 addEventListener("pageshow", (e) => { if (e.persisted) setLang(savedLang()); });
 setLang(savedLang());
 function pick(k) {
+  if (goal) return;
   picked = picked === k ? null : k;
   document.querySelectorAll("#lines button").forEach((o) => {
     const on = o.dataset.k === picked;
@@ -256,6 +377,13 @@ function pick(k) {
   });
   svg.querySelectorAll("[data-s]").forEach((g) => g.classList.toggle("dim", !!picked && !g.dataset.s.split(" ").includes(picked)));
 }
+document.getElementById("go").onclick = () => travel(goal ? "" : "shop");
+document.getElementById("goal").onchange = (e) => { travel(e.target.value); document.getElementById("trip").scrollTop = 0; };
+document.getElementById("express").onclick = () => travel(goal, true);
+document.getElementById("local").onclick = () => travel(goal, false);
+addEventListener("hashchange", depart);
+depart();
+document.fonts?.ready.then(() => { if (goal) { draw(); if (!own) frame(); } });
 document.getElementById("lines").onclick = (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
 svg.addEventListener("click", (e) => { if (e.target.matches(".rail, .halo")) pick(e.target.parentNode.dataset.s); });
 </script>

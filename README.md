@@ -8,6 +8,7 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 - Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
 - 1156 bài học, ga nào cũng có, kèm code mẫu
 - Bản đồ toàn mạng phóng to, thu nhỏ được
+- Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D...
 
 ## Chạy trên máy
 
@@ -25,6 +26,7 @@ python -m http.server 8765
 | `terms.js`, `deep.js`, `history.js` | Từ khóa kỹ thuật, cách hoạt động, lịch sử |
 | `lessons.js` | Bài học và code mẫu |
 | `compare.js` | So sánh từng cặp ga |
+| `routes.js` | Lộ trình từng ga |
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
 | `ban-do.html` | Bản đồ toàn mạng |
