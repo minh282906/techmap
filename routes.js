@@ -83,5 +83,14 @@ const JOURNEYS = {
     ["blender", 0, "Khi muốn tự làm model. Lúc đầu dùng asset có sẵn cũng được.", "For making your own models. Ready assets are fine at first."],
     ["itch", 1, "Đăng miễn phí để mọi người tải về thử.", "Publish for free so people can download and try it."],
     ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell.", ["epic"]]
+  ]],
+  // Tuyến vòng trên bản đồ: đi hết thì quay lại ga đầu.
+  vong: ["Vòng đời phần mềm", "The software loop", "Đưa code ra cho người dùng chưa phải là hết: theo dõi, sửa rồi lại phát hành.", "Shipping is not the end: you watch it, fix it and ship again.", [
+    ["github", 1, "Push code lên, mở pull request để người khác xem.", "Push your code and open a pull request for review.", ["gitlab"]],
+    ["github-actions", 1, "Tự chạy test và build mỗi lần push. Lỗi thì dừng ở đây.", "Runs tests and the build on every push. A failure stops here.", ["jenkins"]],
+    ["docker", 1, "Đóng gói app thành image, chạy đâu cũng giống nhau.", "Packs the app into an image that runs the same everywhere.", ["podman"]],
+    ["kubernetes", 1, "Đưa bản mới lên server, hỏng thì quay về bản cũ. App nhỏ chỉ cần một VPS.", "Rolls out the new version and can go back if it breaks. A small app only needs a VPS.", ["vps"]],
+    ["prometheus", 1, "Đo số request, độ trễ, RAM và báo khi vượt ngưỡng.", "Measures requests, latency and RAM, and drives alerts when limits are crossed."],
+    ["sentry", 1, "Gom lỗi người dùng gặp, chỉ ra dòng code và release gây lỗi.", "Collects the errors users hit, with the line of code and release behind them."]
   ]]
 };

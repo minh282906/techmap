@@ -1,26 +1,28 @@
 // Phần "đường sắt": chữ cái, màu tuyến và tên katakana của từng ga.
-// Màu mượn từ tuyến tàu thật ở Nhật, vài màu làm sáng hơn một chút để nổi trên nền tối.
+// Màu lấy đúng mã màu của tuyến tàu thật ở Nhật, theo trang của từng tuyến trên Wikipedia tiếng Nhật.
 // mã khâu: [chữ cái, màu, tên tuyến thật, hãng]
 const LINES = {
-  "thiet-ke": ["T", "#1fb1d6", "東西線", "Tōzai, Sendai Subway"],
+  "thiet-ke": ["T", "#00b1dd", "東西線", "Tōzai, Sendai Subway"],
   "ngon-ngu": ["N", "#a9cc51", "長堀鶴見緑地線", "Nagahori Tsurumi-ryokuchi, Osaka Metro"],
-  "terminal": ["S", "#c86bd6", "名城線", "Meijō, Nagoya Subway"],
-  "editor": ["E", "#d6148c", "大江戸線", "Ōedo, Toei"],
-  "ai-code": ["V", "#4d60e6", "JRゆめ咲線", "JR Yumesaki, JR West"],
-  "giao-dien-web": ["F", "#b8723f", "奈良線", "Nara, JR West"],
-  "app": ["A", "#ee6ba9", "土讃線", "Dosan, JR Shikoku"],
-  "game": ["G", "#ff9500", "東西線", "Tōzai, Sapporo Subway"],
-  "backend": ["B", "#3d8fe0", "箱崎線", "Hakozaki, Fukuoka Subway"],
-  "database": ["D", "#cdb07a", "有楽町線", "Yūrakuchō, Tokyo Metro"],
-  "ai": ["L", "#6cbb5a", "都営新宿線", "Shinjuku, Toei"],
-  "kiem-thu": ["Q", "#35c7b6", "可部線", "Kabe, JR West"],
-  "dong-goi": ["C", "#00bb85", "西神・山手線", "Seishin-Yamate, Kobe Subway"],
+  "terminal": ["S", "#f387b7", "白新線", "Hakushin, JR East"],
+  "editor": ["E", "#dc208f", "美祢線", "Mine, JR West"],
+  "ai-code": ["V", "#3366ff", "北勢線", "Hokusei, Sangi Railway"],
+  "giao-dien-web": ["F", "#aa731c", "奈良線", "Nara, JR West"],
+  "app": ["A", "#e25885", "土讃線", "Dosan, JR Shikoku"],
+  "game": ["G", "#ffa500", "東西線", "Tōzai, Sapporo Subway"],
+  "backend": ["B", "#0077cc", "箱崎線", "Hakozaki, Fukuoka Subway"],
+  "database": ["D", "#c1a470", "有楽町線", "Yūrakuchō, Tokyo Metro"],
+  "ai": ["L", "#5a9934", "草津線", "Kusatsu, JR West"],
+  "kiem-thu": ["Q", "#63d2d3", "宇野線", "Uno, JR West"],
+  "dong-goi": ["C", "#00ae8e", "西神・山手線", "Seishin-Yamate, Kobe Subway"],
   "ha-tang": ["H", "#b5b5ac", "日比谷線", "Hibiya, Tokyo Metro"],
-  "he-dieu-hanh": ["O", "#9d86e0", "嵯峨野線", "Sagano, JR West"],
+  "he-dieu-hanh": ["O", "#878ddc", "嵯峨野線", "Sagano, JR West"],
   "cong-vao": ["W", "#ffd400", "中央・総武線", "Chūō-Sōbu, JR East"],
-  "phat-hanh": ["P", "#b8465c", "阪急電車", "Hankyū"],
-  "theo-doi": ["M", "#f0383f", "御堂筋線", "Midōsuji, Osaka Metro"]
+  "phat-hanh": ["P", "#e86c4c", "山口線", "Yamaguchi, JR West"],
+  "theo-doi": ["M", "#e5171f", "御堂筋線", "Midōsuji, Osaka Metro"]
 };
+// Tuyến vòng trên bản đồ: không có ga riêng, chỉ nối các ga sẵn có. Meijō ngoài đời cũng chạy vòng.
+const LOOP = ["#b074d6", "名城線", "Meijō, Nagoya Subway"];
 
 const KANA = {
   numpy: "ナンパイ", pandas: "パンダス", keras: "ケラス", jax: "ジャックス", huggingface: "ハギングフェイス", cuda: "クーダ", cudnn: "クーディーエヌエヌ", tensorrt: "テンソルアールティー",
