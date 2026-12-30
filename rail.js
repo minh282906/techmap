@@ -51,6 +51,6 @@ const KANA = {
   linux: "リナックス", windows: "ウィンドウズ", macos: "マックオーエス", android: "アンドロイド", ios: "アイオーエス",
   nginx: "エンジンエックス", caddy: "キャディ", apache: "アパッチ", traefik: "トラフィック", haproxy: "エイチエープロキシ", envoy: "エンボイ", pingora: "ピンゴラ",
   "google-play": "グーグルプレイ", "app-store": "アップストア", steam: "スチーム", itch: "イッチアイオー",
-  chrome: "クローム", safari: "サファリ", firefox: "ファイアフォックス",
+  chrome: "クロミウム", safari: "ウェブキット", firefox: "ゲッコー",
   sentry: "セントリー", "uptime-kuma": "アップタイムクマ", "google-analytics": "グーグルアナリティクス"
 };

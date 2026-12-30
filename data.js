@@ -1308,7 +1308,7 @@ const STAGES = [
     id: "phat-hanh", name: "Phát hành (Distribution)", ask: "Người dùng tìm và mở sản phẩm ở đâu?",
     analogy: "Kệ trưng bày và quầy giao hàng.",
     what: "Web chỉ cần một đường link và trình duyệt. App điện thoại và game thường phải qua chợ ứng dụng, có phí và có kiểm duyệt.",
-    need: "Web cần trình duyệt. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
+    need: "Web cần trình duyệt, mà gần như trình duyệt nào cũng chạy trên một trong ba nhân. App cần chợ ứng dụng. Game máy tính thường lên Steam hoặc itch.io.",
     pick: "Có web thì thử trên cả Chrome và Safari. Làm app lần đầu thì phát hành Android trước vì phí thấp hơn.",
     groups: [
       ["Kho ứng dụng, kho game", [
@@ -1333,19 +1333,19 @@ const STAGES = [
           ["Traffic tự nhiên thấp hơn Steam nhiều", "Không có SDK matchmaking, achievement"],
           "Bản thử nghiệm, game jam, nhờ người chơi thử, game HTML5.", "Kênh doanh thu chính cho game thương mại lớn.", "https://itch.io")
       ]],
-      ["Trình duyệt web", [
-        T("chrome", "Chrome", "Trình duyệt engine Blink, V8", "Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
+      ["Nhân trình duyệt (Browser engine)", [
+        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
           ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
           ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
-          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.google.com/chrome/"),
-        T("safari", "Safari", "Trình duyệt engine WebKit, JavaScriptCore", "Engine WebKit, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
+          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
+        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
           ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
           ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
-          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://www.apple.com/safari/"),
-        T("firefox", "Firefox", "Trình duyệt engine Gecko, SpiderMonkey", "Engine Gecko độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
+          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
+        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
           ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
           ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
-          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://www.mozilla.org/firefox/")
+          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
       ]]
     ]
   },

@@ -22,8 +22,9 @@ const LOGO_NAMES = {
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
-  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash lấy từ Wikimedia Commons.
+  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash và ba nhân trình duyệt lấy từ Wikipedia, Wikimedia Commons.
   flash: "icons/flash.svg", phaser: "icons/phaser.png", jax: "icons/jax.svg", pingora: "icons/pingora.png", jq: "icons/jq.svg", rscode: "icons/rscode.png", kiri: "icons/kiri.png", orbstack: "icons/orbstack.png", llamacpp: "icons/llamacpp.svg",
+  chrome: "icons/chromium.svg", safari: "icons/webkit.svg", firefox: "icons/gecko.svg",
   pip: "pypi",
   // Không có logo riêng: tự vẽ.
   vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"

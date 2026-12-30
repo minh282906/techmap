@@ -16266,7 +16266,7 @@ butler status an/my-game`, "", "sh"]]],
     ]]
   ],
   "chrome": [
-    ["Làm web trên Chrome", "Developing with Chrome", [
+    ["Làm web trên Chromium", "Developing with Chromium", [
       ["DevTools", "DevTools",
         "Elements sửa CSS trực tiếp, Network xem từng request, Performance ghi lại việc gì làm trang giật. Tắt cache trong Network khi đang phát triển.",
         "Elements edits CSS live, Network shows each request and Performance records what makes a page stutter. Disable the cache in Network while developing.",
@@ -16295,7 +16295,7 @@ onLCP(send); onINP(send); onCLS(send);`, ""],
     ]]
   ],
   "safari": [
-    ["Làm web trên Safari", "Developing for Safari", [
+    ["Làm web cho WebKit", "Developing for WebKit", [
       ["Web Inspector", "Web Inspector",
         "Bật menu Develop trong phần Advanced của Settings. Trên iPhone bật Web Inspector rồi cắm cáp vào Mac để debug trang đang mở. Không có Mac thì dùng dịch vụ máy thật trên cloud.",
         "Turn on the Develop menu under Advanced in Settings. On an iPhone enable Web Inspector and connect it to a Mac to debug the open page. Without a Mac, use a cloud service with real devices.",
@@ -16319,7 +16319,7 @@ input, select, textarea { font-size: 16px; }`, ""],
     ]]
   ],
   "firefox": [
-    ["Làm web trên Firefox", "Developing with Firefox", [
+    ["Làm web cho Gecko", "Developing for Gecko", [
       ["Công cụ riêng", "Distinctive tools",
         "Inspector của Firefox vẽ rõ lưới Grid, Flexbox và cho biết vì sao một khai báo CSS không có tác dụng. Tab Fonts và Accessibility cũng chi tiết hơn.",
         "Firefox's Inspector draws Grid and Flexbox clearly and explains why a CSS declaration has no effect. Its Fonts and Accessibility panels are detailed too.",

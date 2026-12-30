@@ -263,9 +263,9 @@ const PLAIN = {
   steam: ["Nơi bán game máy tính lớn nhất.", "The biggest shop for PC games."],
   epic: ["Nơi bán game máy tính lấy phần chia thấp hơn Steam, đổi lại ít người mua hơn.", "A PC game shop that takes a smaller cut than Steam but has fewer buyers."],
   itch: ["Nơi đăng game nhỏ miễn phí, hợp để khoe game đầu tay.", "A free place to post small games, good for showing your first one."],
-  chrome: ["Trình duyệt nhiều người dùng nhất, web phải chạy tốt ở đây trước.", "The most used browser, so your site has to work here first."],
-  safari: ["Trình duyệt của iPhone và Mac, hay có chỗ hiển thị khác Chrome nên phải thử riêng.", "The browser on iPhones and Macs. It can differ from Chrome, so test it separately."],
-  firefox: ["Trình duyệt độc lập, không dùng chung lõi với Chrome.", "An independent browser that doesn't share Chrome's core."],
+  chrome: ["Bộ máy bên trong Chrome, Edge, Brave và rất nhiều trình duyệt khác, web phải chạy tốt ở đây trước.", "The machinery inside Chrome, Edge, Brave and many other browsers, so your site has to work here first."],
+  safari: ["Bộ máy bên trong Safari và gần như mọi trình duyệt trên iPhone, hay có chỗ hiển thị khác Chrome nên phải thử riêng.", "The machinery inside Safari and nearly every iPhone browser. It can differ from Chrome, so test it separately."],
+  firefox: ["Bộ máy bên trong Firefox, không dùng chung lõi với Chrome.", "The machinery inside Firefox. It doesn't share Chrome's core."],
 
   sentry: ["Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.", "Tells you when a user hits an error and points at the line of code."],
   "uptime-kuma": ["Cứ vài phút gõ cửa web một lần, thấy sập là nhắn cho bạn.", "Knocks on your site every few minutes and messages you if it is down."],

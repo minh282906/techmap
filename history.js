@@ -68,14 +68,16 @@ const HISTORY = {
 };
 
 // Bảng thêm trong trang đọc kỹ: mã ga: [[tên bảng Việt, tên bảng Anh, [[mục, Việt, Anh]…]]…].
-// Ba ga trình duyệt dùng chung bảng này.
+// Ba ga nhân trình duyệt dùng chung bảng này.
 const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the part that draws the page", [
   ["Browser engine", "Đọc HTML, CSS rồi vẽ thành trang. Mỗi engine đi kèm một engine JavaScript riêng. Cùng một trang có thể hiện hơi khác nhau giữa các engine, nên phải thử trên cả ba.", "Reads HTML and CSS and draws the page. Each comes with its own JavaScript engine. The same page can look slightly different from one engine to another, so test on all three."],
   ["Blink", "Google tách từ WebKit năm 2013. Chạy trong Chrome, Edge, Opera, Brave và các app Electron, đi cùng V8.", "Forked from WebKit by Google in 2013. Runs in Chrome, Edge, Opera, Brave and Electron apps, alongside V8."],
   ["WebKit", "Của Apple, tách từ KHTML của dự án KDE. Chạy trong Safari, đi cùng JavaScriptCore.", "Apple's engine, forked from KHTML of the KDE project. Runs in Safari, alongside JavaScriptCore."],
   ["Gecko", "Của Mozilla, không chung gốc với hai engine kia. Chạy trong Firefox, đi cùng SpiderMonkey.", "Mozilla's engine, with no shared origin with the other two. Runs in Firefox, alongside SpiderMonkey."],
-  ["Trên iPhone, iPad", "Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.", "Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one."]
+  ["Trên iPhone, iPad", "Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.", "Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one."],
+  ["Engine đã ngừng", "Trident chạy trong Internet Explorer. EdgeHTML là bản tách từ Trident cho Edge đời đầu, tới năm 2020 Edge chuyển sang Chromium. Presto là của Opera, tới năm 2013 Opera cũng chuyển sang Chromium.", "Trident ran in Internet Explorer. EdgeHTML was forked from Trident for the first Edge, until Edge moved to Chromium in 2020. Presto was Opera's own, until Opera moved to Chromium in 2013."]
 ]];
+const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 const TABLES = {
   aistudio: [["Các loại model thử được", "Models you can try", [
     ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
@@ -145,7 +147,27 @@ const TABLES = {
     ["Gemma 3", "03/2025. Bắt đầu đọc được ảnh. Dùng giấy phép riêng của Google.", "Mar 2025. The first to read images. Under Google's own licence."],
     ["Gemma 4", "2026. Đổi sang giấy phép Apache-2.0.", "2026. Moved to the Apache-2.0 licence."]
   ]]],
-  chrome: [ENGINES], safari: [ENGINES], firefox: [ENGINES],
+  chrome: [BROWSERS([
+    ["Chrome", "Của Google, nhiều người dùng nhất.", "Google's own, the most used."],
+    ["Edge", "Của Microsoft, có sẵn trong Windows.", "Microsoft's, built into Windows."],
+    ["Brave", "Chặn quảng cáo và tracker mặc định.", "Blocks ads and trackers by default."],
+    ["Opera, Opera GX", "Có VPN và thanh bên gắn sẵn. GX là bản cho người chơi game.", "Built-in VPN and sidebar. GX is the version for gamers."],
+    ["Vivaldi", "Tùy chỉnh giao diện rất sâu.", "Deeply customisable interface."],
+    ["Samsung Internet", "Có sẵn trên điện thoại Samsung.", "Preinstalled on Samsung phones."],
+    ["Và nhiều trình duyệt khác", "Cùng một nhân nên trang web hiện gần như nhau, thử trên một cái là đủ cho phần lớn trường hợp.", "They share one engine, so pages look almost the same. Testing one of them covers most cases."]
+  ]), ENGINES],
+  safari: [BROWSERS([
+    ["Safari", "Của Apple, có sẵn trên iPhone, iPad, Mac.", "Apple's own, built into iPhone, iPad and Mac."],
+    ["Chrome, Firefox, Edge trên iPhone", "Cùng tên với bản máy tính nhưng bên trong là WebKit.", "The same names as on desktop, but WebKit inside."],
+    ["GNOME Web", "Trình duyệt của môi trường GNOME trên Linux, dùng bản WebKitGTK.", "The GNOME desktop's browser on Linux, using WebKitGTK."],
+    ["Orion", "Của Kagi, cho Mac và iPhone.", "By Kagi, for Mac and iPhone."]
+  ]), ENGINES],
+  firefox: [BROWSERS([
+    ["Firefox", "Của Mozilla, có trên Windows, macOS, Linux, Android.", "Mozilla's own, on Windows, macOS, Linux and Android."],
+    ["Tor Browser", "Firefox chỉnh lại để ẩn danh, đi qua mạng Tor.", "A modified Firefox for anonymity over the Tor network."],
+    ["LibreWolf", "Firefox bỏ phần gửi dữ liệu, siết chặt riêng tư.", "Firefox without telemetry and with stricter privacy."],
+    ["Zen Browser", "Tab dọc, chia màn hình, giao diện mới trên nền Firefox.", "Vertical tabs, split view and a new interface on top of Firefox."]
+  ]), ENGINES],
   javascript: [
     ["Engine và runtime", "Engines and runtimes", [
       ["V8", "Engine của Google, viết bằng C++. Chạy trong Chrome, Edge, Node.js, Deno.", "Google's engine, written in C++. Runs in Chrome, Edge, Node.js and Deno."],
@@ -382,6 +404,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Engine đã ngừng": "Discontinued engines", "Và nhiều trình duyệt khác": "And many others", "Chrome, Firefox, Edge trên iPhone": "Chrome, Firefox and Edge on iPhone",
   "Ảnh": "Images",
   "Âm thanh": "Audio",
   "Nhạc": "Music",
