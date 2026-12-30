@@ -3,6 +3,18 @@
 const D = (howVi, noteVi, howEn, noteEn, code) => ({ vi: [howVi, noteVi], en: [howEn, noteEn], code });
 
 const DEEP = {
+  "claude-api": D("Mỗi request gửi cả hội thoại, vì Messages API không tự nhớ lượt trước. Tiền tính riêng cho token đầu vào và đầu ra, đầu ra đắt hơn. Prompt caching giảm giá phần đầu lặp lại giữa các request.",
+    "Để key trong biến môi trường `ANTHROPIC_API_KEY` ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Đặt giới hạn chi tiêu trước khi mở cho khách. Luôn xem `stop_reason` trước khi dùng câu trả lời, vì model có thể dừng giữa chừng hoặc từ chối.",
+    "Every request sends the whole conversation, because the Messages API does not remember earlier turns. Input and output tokens are billed separately, and output costs more. Prompt caching discounts a prefix repeated between requests.",
+    "Keep the key in an `ANTHROPIC_API_KEY` environment variable on the server, never in browser code or Git. Set a spending limit before opening it to users. Check `stop_reason` before using a reply, since the model may stop early or decline."),
+  "openai-api": D("Responses API nhận `input` và trả về các bước model đã làm. Có thể nối lượt bằng `previous_response_id` thay vì gửi lại cả hội thoại, nhưng các lượt trước vẫn tính tiền như token đầu vào.",
+    "Để key trong biến môi trường `OPENAI_API_KEY` ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Đặt giới hạn chi tiêu trước khi mở cho khách. Bài cũ trên mạng hay dùng Chat Completions, code mới nên dùng Responses.",
+    "The Responses API takes an `input` and returns the steps the model took. You can link turns with `previous_response_id` instead of resending the conversation, though earlier turns are still billed as input tokens.",
+    "Keep the key in an `OPENAI_API_KEY` environment variable on the server, never in browser code or Git. Set a spending limit before opening it to users. Older tutorials use Chat Completions; prefer Responses for new code."),
+  "gemini-api": D("Interactions API lưu lượt trước ở phía Google, bạn nối tiếp bằng `previous_interaction_id`. Key gắn với một project Google Cloud, nơi tính hạn mức và chi phí. Token suy nghĩ của model cũng tính tiền.",
+    "Để key trong biến môi trường `GEMINI_API_KEY` ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Nhiều bài cũ dùng `generate_content` hoặc gói `google-generativeai`, code mới nên dùng `google-genai`. Kiểm tra tên model còn hoạt động trước khi chép.",
+    "The Interactions API keeps earlier turns on Google's side, and you continue with `previous_interaction_id`. A key belongs to a Google Cloud project, where limits and costs are counted. The model's thinking tokens are billed too.",
+    "Keep the key in a `GEMINI_API_KEY` environment variable on the server, never in browser code or Git. Many older posts use `generate_content` or the `google-generativeai` package; use `google-genai` for new code. Check that a model name is still active before copying it."),
   notepadpp: D("Scintilla lo phần hiển thị, tô màu bằng lexer theo từng ngôn ngữ, không phân tích ngữ nghĩa. Session giữ cả tab chưa lưu để mở lại lần sau. Plugin là file DLL nạp vào cùng tiến trình.",
     "Cuối năm 2025 kênh cập nhật từng bị chiếm để phát file độc, nên hãy tải từ trang chính thức và dùng bản 8.9.2 trở lên. Sửa script cho Linux thì đổi xuống dòng sang LF trước khi lưu.",
     "Scintilla does the rendering and colours text with a per-language lexer, with no semantic analysis. Sessions keep even unsaved tabs for next time. Plugins are DLLs loaded into the same process.",

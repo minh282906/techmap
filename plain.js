@@ -1,5 +1,8 @@
 // Mỗi ga một câu bằng lời thường, đọc trước khi vào phần kỹ thuật: [tiếng Việt, tiếng Anh].
 const PLAIN = {
+  "claude-api": ["Để code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.","Lets your code call Claude, for example so a shop site can answer customers."],
+  "openai-api": ["Để code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.","Lets your code call GPT models, the ones behind ChatGPT."],
+  "gemini-api": ["Để code của bạn gọi AI Gemini của Google, có mức dùng miễn phí để thử.","Lets your code call Google's Gemini AI, with a free tier to try it."],
   notepadpp: ["Bản nâng cấp của Notepad, tô màu code và mở được nhiều file cùng lúc.","A better Notepad that colours code and opens many files at once."],
   nano: ["Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.","Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom."],
   devcpp: ["Phần mềm học C và C++ rất quen ở trường, cài xong là viết và chạy được ngay.","A school favourite for learning C and C++: install it, then write and run code right away."],

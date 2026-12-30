@@ -1,5 +1,8 @@
 // mã công nghệ: [phân loại tiếng Anh, license, từ khóa kỹ thuật]
 const TERMS = {
+  "claude-api": ["API for Anthropic's Claude models", "Proprietary (pay per token), MIT (SDK)", "Messages API, API key, token, max_tokens, system prompt, streaming, tool use, prompt caching, stop_reason"],
+  "openai-api": ["API for OpenAI's GPT models", "Proprietary (pay per token), Apache-2.0 (SDK)", "Responses API, API key, token, instructions, previous_response_id, streaming, function calling, structured outputs"],
+  "gemini-api": ["API for Google's Gemini models", "Proprietary (free tier, paid API), Apache-2.0 (SDK)", "Interactions API, google-genai, API key, token, system_instruction, multimodal, streaming, function calling, free tier"],
   notepadpp: ["Text and code editor for Windows", "GPL-3.0", "Scintilla, syntax highlighting, macro, session, regex replace, encoding, EOL, Plugins Admin"],
   nano: ["Simple terminal editor", "GPL-3.0-or-later", "GNU, nanorc, cut buffer, sudoedit, $EDITOR, syntax highlighting"],
   devcpp: ["Lightweight C/C++ IDE for Windows", "GPL-2.0", "MinGW, TDM-GCC, GDB, .dev project, Bloodshed, Orwell, Embarcadero"],

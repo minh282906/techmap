@@ -5,9 +5,20 @@ const TOGETHER = new Set([
   "html/css", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio"
 ]);
 const VERSUS = {
+  "claude-api/openai-api": ["App thiên về code, agent làm việc nhiều bước","Cần thêm giọng nói, tạo ảnh, hoặc thư viện chỉ hỗ trợ OpenAI","Your app leans on code or multi-step agents","You also need voice or image generation, or a library that only supports OpenAI"],
+  "claude-api/gemini-api": ["App thiên về code, agent làm việc nhiều bước","Muốn thử miễn phí, hoặc cần hiểu video, âm thanh","Your app leans on code or multi-step agents","You want a free tier, or need video and audio input"],
+  "openai-api/gemini-api": ["Cần cộng đồng lớn, nhiều ví dụ và thư viện","Muốn thử miễn phí, hoặc đang dùng Google Cloud","You want a large community with many examples and libraries","You want a free tier, or already use Google Cloud"],
+  "claude-api/claude-desktop": ["Đưa Claude vào app cho người khác dùng","Tự mình hỏi đáp, soạn thảo hằng ngày","You put Claude in an app for other people","You chat and write with it yourself every day"],
+  "claude-api/claude-code": ["Viết app có tính năng AI","Nhờ AI sửa code ngay trong dự án của mình","You are building an app with an AI feature","You want AI to edit code in your own project"],
+  "openai-api/chatgpt": ["Đưa GPT vào app cho người khác dùng","Tự mình hỏi đáp hằng ngày","You put GPT in an app for other people","You chat with it yourself every day"],
+  "gemini-api/gemini": ["Đưa Gemini vào app cho người khác dùng","Tự mình hỏi đáp hằng ngày","You put Gemini in an app for other people","You chat with it yourself every day"],
+  "openai-api/ollama": ["Cần model mạnh nhất, không muốn lo phần cứng","Dữ liệu phải ở lại máy, chấp nhận model nhỏ hơn","You need the strongest models and no hardware to manage","Data must stay on your machine and smaller models are fine"],
+  "claude-api/deepseek": ["Cần chất lượng cao cho code và agent","Muốn giá thấp, hoặc tải trọng số về server riêng","You need high quality for code and agents","You want low prices, or to host the weights yourself"],
+  "langchain/claude-api": ["Ghép nhiều hãng model, nhiều bước, nhiều nguồn dữ liệu","Chỉ dùng một hãng, muốn code ít lớp và dễ debug","You join several providers, steps and data sources","You use one provider and want fewer layers and easier debugging"],
+  "gemini-api/aistudio": ["Gọi model từ code của app","Thử prompt, lấy API key, xem code mẫu","Calling the model from your app's code","Trying prompts, getting an API key and sample code"],
   "vscode/notepadpp": ["Viết code cho cả dự án, cần gợi ý và debug","Chỉ xem log, sửa nhanh vài file trên Windows","You code whole projects and want completion and debugging","You just read logs or fix a few files on Windows"],
   "sublime/notepadpp": ["Dùng macOS, Linux, hoặc hay sửa file rất lớn","Dùng Windows, muốn miễn phí hoàn toàn","You use macOS or Linux, or often edit huge files","You use Windows and want something fully free"],
   "vim/nano": ["Sửa file trong terminal hằng ngày, chịu học phím tắt","Thỉnh thoảng sửa vài dòng cấu hình, muốn dùng được ngay","You edit in the terminal daily and will learn the keys","You change a few config lines now and then and want no learning"],

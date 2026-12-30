@@ -801,7 +801,7 @@ const STAGES = [
     id: "ai", name: "AI & Machine Learning", ask: "Dạy máy nhận biết và dự đoán bằng gì?",
     analogy: "Người nếm món, nếm đủ nhiều thì đoán được khách sẽ thích gì.",
     what: "Các thư viện để xử lý dữ liệu, train và chạy model. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA.",
-    need: "Chỉ cần khi sản phẩm có model của riêng bạn. Nếu gọi API của model có sẵn thì tuyến Backend là đủ.",
+    need: "Cần khi sản phẩm có tính năng AI. Dùng model có sẵn thì chỉ cần nhánh Model qua API và tuyến Backend, các nhánh còn lại dành cho người tự train hoặc tự chạy model.",
     pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [
       ["Dữ liệu", [
@@ -899,6 +899,23 @@ const STAGES = [
           ["Bản nhỏ yếu hơn hẳn model lớn trên cloud","Các bản cũ dùng điều khoản riêng của Google"],
           "App chạy offline, máy cấu hình vừa phải.", "Việc khó cần suy luận nhiều bước: gọi model lớn qua API.", "https://ai.google.dev/gemma/docs",
           "Gemini: dòng model đóng của Google, chỉ dùng qua app và API.")
+      ]],
+      ["Model qua API", [
+        T("claude-api", "Claude API", "API gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
+          ["Mạnh về code và việc nhiều bước", "Nhiều dòng model, đổi dòng chỉ cần đổi tên", "Có SDK chính thức cho nhiều ngôn ngữ"],
+          ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
+          "Chatbot, tóm tắt, trích dữ liệu, agent nằm trong app của bạn.", "Chỉ cần hỏi đáp cho mình: Claude Desktop. Dữ liệu không được ra khỏi máy: Ollama.", "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: để code của bạn gọi."),
+        T("openai-api", "OpenAI API", "API gọi model GPT của OpenAI", "Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.",
+          ["Cộng đồng lớn, ví dụ và thư viện rất nhiều", "Nhiều công cụ khác hỗ trợ API kiểu OpenAI", "Có cả model giọng nói, hình ảnh"],
+          ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
+          "Thêm chat, giọng nói, xử lý ảnh hoặc agent vào app của bạn.", "Chỉ cần hỏi đáp cho mình: ChatGPT. Dữ liệu không được ra khỏi máy: Ollama.", "https://developers.openai.com/api/docs/models",
+          "ChatGPT: app để chat, trả theo tháng. OpenAI API: để code gọi, trả theo token."),
+        T("gemini-api", "Gemini API", "API gọi model Gemini của Google", "Code của bạn gọi Interactions API qua HTTP hoặc SDK google-genai. Model đọc được chữ, ảnh, âm thanh, video và tài liệu. Google có dòng mạnh cho việc khó và dòng nhẹ, nhanh cho việc nhiều, tên đổi theo từng đợt ra mắt.",
+          ["Có mức miễn phí với một số model", "Nhận cả video và âm thanh", "Thử prompt trên AI Studio rồi lấy code luôn"],
+          ["Tên model và API đổi nhanh, bài hướng dẫn mau cũ", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Model mạnh nhất chỉ có ở mức trả phí"],
+          "Làm thử với chi phí thấp, app cần hiểu video, âm thanh, tài liệu dài.", "Dữ liệu mật khi đang dùng miễn phí. Chỉ cần hỏi đáp cho mình: app Gemini.", "https://ai.google.dev/gemini-api/docs/models",
+          "Gemini: app để chat. AI Studio: trang để thử và lấy key. Gemini API: thứ code của bạn gọi.")
       ]],
       ["Môi trường, quản lý gói", [
         T("anaconda", "Anaconda", "Distribution và package manager cho data science", "conda cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment. Anaconda đóng gói sẵn bộ công cụ data science.",

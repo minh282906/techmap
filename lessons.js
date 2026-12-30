@@ -2,6 +2,121 @@
 // Trong nội dung, chữ nằm giữa hai dấu ` hiện thành code. Kết quả để trống nếu ví dụ chưa được chạy thử.
 // Loại: "sh" là lệnh terminal, "err" là ví dụ mà compiler báo lỗi.
 const LESSONS = {
+  "claude-api": [
+    ["Gọi Claude API", "Calling the Claude API", [
+      ["Chọn dòng model", "Choosing a model",
+        "Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Opus, chạy tốt rồi mới thử dòng rẻ hơn.",
+        "This list is from December 2026 and will age; the station's official link always has the latest. Start with Opus, and try a cheaper tier once it works.",
+        [[`claude-fable-5-2    hardest reasoning, long agent runs
+claude-opus-5-6     most work, start here
+claude-sonnet-5-6   balance of speed and quality
+claude-haiku-5-5    fast and cheap: classify, extract`, "", "text"]]],
+      ["Lời gọi đầu tiên", "Your first call",
+        "SDK tự đọc `ANTHROPIC_API_KEY`. `system` là chỉ dẫn chung, `messages` là hội thoại. Câu trả lời là một danh sách khối, nên lọc lấy khối chữ.",
+        "The SDK reads `ANTHROPIC_API_KEY` itself. `system` holds standing instructions and `messages` the conversation. A reply is a list of blocks, so pick out the text ones.",
+        [[`# pip install anthropic
+import anthropic
+
+client = anthropic.Anthropic()
+reply = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=16000,
+    system="You answer customers of a small shoe shop. Be brief.",
+    messages=[{"role": "user", "content": "Do you ship on Sundays?"}],
+)
+if reply.stop_reason == "end_turn":
+    print("".join(b.text for b in reply.content if b.type == "text"))
+else:
+    print("Stopped early:", reply.stop_reason)
+print(reply.usage.input_tokens, reply.usage.output_tokens)`, "", "python"]]],
+      ["Chữ hiện dần", "Showing text as it arrives",
+        "Streaming cho người dùng thấy chữ ngay thay vì chờ cả câu. Muốn hỏi tiếp thì thêm câu trả lời và câu hỏi mới vào `messages` rồi gửi lại.",
+        "Streaming shows text at once instead of waiting for the full reply. To continue, add the reply and the next question to `messages` and send it all again.",
+        [[`messages = [{"role": "user", "content": "Explain a database index."}]
+
+with client.messages.stream(
+    model="claude-opus-5-6", max_tokens=64000, messages=messages
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    final = stream.get_final_message()
+
+messages.append({"role": "assistant", "content": final.content})
+messages.append({"role": "user", "content": "Give an example."})`, "", "python"]]]
+    ]]
+  ],
+  "openai-api": [
+    ["Gọi OpenAI API", "Calling the OpenAI API", [
+      ["Chọn dòng model", "Choosing a model",
+        "Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Astra, chạy tốt rồi mới thử dòng rẻ hơn.",
+        "This list is from December 2026 and will age; the station's official link always has the latest. Start with Astra, and try a cheaper tier once it works.",
+        [[`gpt-6.3-astra   complex reasoning and coding
+gpt-6.2-sol     balance of quality and cost
+gpt-6.1-terra   fast, visual tasks, computer use
+gpt-6-luna      cheapest, high volume`, "", "text"]]],
+      ["Lời gọi đầu tiên", "Your first call",
+        "SDK tự đọc `OPENAI_API_KEY`. `instructions` là chỉ dẫn chung, `output_text` gộp sẵn phần chữ của câu trả lời.",
+        "The SDK reads `OPENAI_API_KEY` itself. `instructions` holds standing instructions, and `output_text` joins the text of the reply for you.",
+        [[`# pip install openai
+from openai import OpenAI
+
+client = OpenAI()
+response = client.responses.create(
+    model="gpt-6.3-astra",
+    instructions="You answer customers of a small shoe shop. Be brief.",
+    input="Do you ship on Sundays?",
+)
+print(response.output_text)`, "", "python"]]],
+      ["Hỏi tiếp và chữ hiện dần", "Follow-ups and streaming",
+        "`previous_response_id` nối với lượt trước. `stream=True` trả về từng sự kiện, phần chữ nằm ở `response.output_text.delta`.",
+        "`previous_response_id` continues from the last turn. `stream=True` returns events, with text in `response.output_text.delta`.",
+        [[`stream = client.responses.create(
+    model="gpt-6.3-astra",
+    previous_response_id=response.id,
+    input="And on public holidays?",
+    stream=True,
+)
+for event in stream:
+    if event.type == "response.output_text.delta":
+        print(event.delta, end="", flush=True)`, "", "python"]]]
+    ]]
+  ],
+  "gemini-api": [
+    ["Gọi Gemini API", "Calling the Gemini API", [
+      ["Chọn dòng model", "Choosing a model",
+        "Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Google gợi ý bắt đầu với Helium.",
+        "This list is from December 2026 and will age; the station's official link always has the latest. Google suggests starting with Helium.",
+        [[`gemini-4-carbon         strongest reasoning, paid only
+gemini-4-neon           hard work, finishes faster, paid only
+gemini-helium           everyday work, high volume
+gemini-3.5-flash-lite   lightest and cheapest`, "", "text"]]],
+      ["Lời gọi đầu tiên", "Your first call",
+        "Lấy key ở Google AI Studio, SDK tự đọc `GEMINI_API_KEY`. `output_text` là phần chữ của câu trả lời.",
+        "Get a key in Google AI Studio; the SDK reads `GEMINI_API_KEY` itself. `output_text` is the text of the reply.",
+        [[`# pip install google-genai
+from google import genai
+
+client = genai.Client()
+interaction = client.interactions.create(
+    model="gemini-helium",
+    system_instruction="You answer customers of a small shoe shop. Be brief.",
+    input="Do you ship on Sundays?",
+)
+print(interaction.output_text)`, "", "python"]]],
+      ["Hỏi tiếp và chữ hiện dần", "Follow-ups and streaming",
+        "`previous_interaction_id` nối với lượt trước. `stream=True` trả về từng sự kiện, chỉ in phần chữ.",
+        "`previous_interaction_id` continues from the last turn. `stream=True` returns events; print only the text ones.",
+        [[`stream = client.interactions.create(
+    model="gemini-helium",
+    previous_interaction_id=interaction.id,
+    input="And on public holidays?",
+    stream=True,
+)
+for event in stream:
+    if event.event_type == "step.delta" and event.delta.type == "text":
+        print(event.delta.text, end="", flush=True)`, "", "python"]]]
+    ]]
+  ],
   "notepadpp": [
     ["Dùng Notepad++", "Using Notepad++", [
       ["Phím tắt hay dùng", "Everyday shortcuts",
