@@ -77,6 +77,7 @@ const GLOSSARY = {
   "browser engine|engine Blink": ["Phần của trình duyệt đọc HTML, CSS rồi vẽ thành trang. Ba engine chính: Blink (Chrome, Edge), WebKit (Safari), Gecko (Firefox).", "The part of a browser that reads HTML and CSS and draws the page. The main three are Blink (Chrome, Edge), WebKit (Safari) and Gecko (Firefox)."],
   "WebKit": ["Browser engine của Safari. Trên iPhone, Chrome và Firefox cũng chạy bằng WebKit.", "Safari's browser engine. On iPhone, Chrome and Firefox run on it too."],
   "Gecko": ["Browser engine của Firefox, do Mozilla phát triển.", "Firefox's browser engine, developed by Mozilla."],
+  "isolate": ["Luồng chạy riêng của Dart, có bộ nhớ riêng. Các isolate chỉ gửi tin nhắn cho nhau nên không sửa nhầm dữ liệu của nhau.", "Dart's separate thread of work with its own memory. Isolates only send each other messages, so they can't corrupt each other's data.", "dart flutter"],
   "ABI": ["Application Binary Interface: quy ước để các file đã biên dịch gọi được nhau. ABI đổi thì phải biên dịch lại.", "Application binary interface: the rules that let compiled files call each other. If it changes, you recompile."],
   "interop": ["Khả năng gọi qua lại với code viết bằng ngôn ngữ khác.", "Being able to call code written in another language, and be called by it."],
   "SDK": ["Software Development Kit: bộ công cụ và thư viện để viết phần mềm cho một nền tảng.", "Software development kit: the tools and libraries for building software on a platform."],
