@@ -30,5 +30,6 @@ python -m http.server 8765
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
 | `ban-do.html` | Bản đồ toàn mạng |
+| `og.png` | Ảnh xem trước khi chia sẻ link |
 
 Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và dự án GitBucket. Tên và logo thuộc về chủ sở hữu của chúng.
