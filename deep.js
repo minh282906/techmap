@@ -1296,6 +1296,15 @@ orb create ubuntu dev`]),
     "Dùng foldl' và strict field để tránh tích tụ thunk. Cài toolchain bằng GHCup. Chuỗi mặc định String chậm, nên dùng Text.",
     "Expressions are evaluated only when needed, and pending ones sit on the heap as thunks. Type classes give ad hoc polymorphism. GHC compiles through the Core intermediate language with heavy optimisation.",
     "Use foldl' and strict fields to avoid thunk build-up. Install the toolchain with GHCup. The default String is slow, so prefer Text."),
+  wasm: D("Compiler biến code nguồn thành file .wasm, trình duyệt kiểm tra tính hợp lệ rồi dịch tiếp sang mã máy. Module chỉ thấy một vùng nhớ của riêng nó và những hàm được JavaScript đưa vào. Muốn vẽ, gọi mạng hay sửa trang thì phải nhờ các hàm đó.",
+    "Đo trước khi chuyển: việc nhẹ mà gọi qua lại nhiều lần có khi chậm hơn JavaScript thuần. Gom dữ liệu rồi gọi một lần. Server phải trả đúng kiểu application/wasm, và nên nén file vì bản build C++ hay Rust khá nặng.",
+    "A compiler turns source code into a .wasm file, which the browser validates and then translates to machine code. A module sees only its own memory and the functions JavaScript hands it. Drawing, networking and page changes all go through those functions.",
+    "Measure before switching: light work with many calls back and forth can be slower than plain JavaScript. Batch data and call once. The server must send the application/wasm type, and compress the file, since C++ and Rust builds can be large.",
+    ["add.wat", `(module
+  (func (export "add") (param i32 i32) (result i32)
+    local.get 0
+    local.get 1
+    i32.add))`]),
   zig: D("Hàm nào cần cấp phát phải nhận allocator, nên chi phí bộ nhớ luôn lộ rõ. Lỗi là giá trị trong error union, xử lý bằng try và catch. Bản Debug và ReleaseSafe chèn kiểm tra bounds, overflow.",
     "Cố định đúng phiên bản compiler cho dự án vì mỗi bản có thể đổi cú pháp và build API. Dùng testing.allocator để phát hiện leak trong unit test.",
     "Functions that allocate must take an allocator, so memory costs are always visible. Errors are values in an error union, handled with try and catch. Debug and ReleaseSafe builds insert bounds and overflow checks.",

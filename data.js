@@ -110,7 +110,11 @@ const STAGES = [
         T("zig", "Zig", "Ngôn ngữ hệ thống, thay thế C", "Quản lý bộ nhớ thủ công qua allocator truyền tường minh, không có control flow ẩn. comptime chạy code lúc compile thay cho macro và generic.",
           ["Interop trực tiếp với C, import được header", "comptime thay macro", "Cross-compile có sẵn, dùng làm C compiler"],
           ["Chưa tới 1.0, còn breaking change", "Không đảm bảo memory safety như Rust", "Hệ sinh thái nhỏ"],
-          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org")
+          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org"),
+        T("wasm", "WebAssembly", "Mã nhị phân chạy trong trình duyệt", "Đích biên dịch chung cho C, C++, Rust, Zig, Go, ít ai viết tay. Chạy trên máy ảo dạng stack trong sandbox, gọi qua lại với JavaScript bằng import và export. Ngoài trình duyệt có WASI để dùng file, mạng.",
+          ["Tính toán nặng gần nhanh như app cài trên máy", "Mang code C++, Rust có sẵn lên web", "Sandbox: không tự chạm được vào máy"],
+          ["Không tự sửa được trang, phải gọi qua JavaScript", "Truyền chuỗi, mảng phải qua bộ nhớ chung", "Debug khó hơn JavaScript"],
+          "Game, sửa ảnh và video, CAD, chạy model AI trong trình duyệt.", "Web form, blog, bán hàng: JavaScript là đủ.", "https://webassembly.org")
       ]],
       ["Di động", [
         T("swift", "Swift", "Ngôn ngữ biên dịch cho hệ Apple, dùng ARC", "Biên dịch qua LLVM, quản lý bộ nhớ bằng ARC. Ưu tiên value type, protocol-oriented, optional an toàn và structured concurrency với actor.",

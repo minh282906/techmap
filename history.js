@@ -34,6 +34,7 @@ const HISTORY = {
     "Bjarne Stroustrup started it in 1979 at Bell Labs as \"C with Classes\", renamed C++ in 1983. The first ISO standard came in 1998. C++11 changed the style with auto, lambdas and smart pointers, and a new standard has followed every three years."],
   rust: ["Graydon Hoare bắt đầu như dự án cá nhân năm 2006, Mozilla tài trợ từ 2009, bản 1.0 ra tháng 5/2015. Compiler đầu tiên viết bằng OCaml, sau đó viết lại bằng chính Rust. Rust Foundation lập năm 2021, và nhân Linux bắt đầu nhận code Rust từ cuối 2022.",
     "Graydon Hoare began it as a personal project in 2006, Mozilla sponsored it from 2009, and 1.0 shipped in May 2015. The first compiler was written in OCaml, then rewritten in Rust. The Rust Foundation formed in 2021, and the Linux kernel has accepted Rust code since late 2022."],
+  wasm: ["Mozilla, Google, Microsoft và Apple cùng công bố năm 2015, thay cho asm.js, một tập con của JavaScript dùng làm đích biên dịch cho C++. Cuối năm 2017 cả bốn trình duyệt lớn đều chạy được, và W3C nhận làm chuẩn web năm 2019.", "Mozilla, Google, Microsoft and Apple announced it together in 2015 to replace asm.js, a JavaScript subset used as a compile target for C++. All four major browsers supported it by the end of 2017, and it became a W3C standard in 2019."],
   zig: ["Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. Bun và TigerBeetle là hai dự án nổi tiếng từng xây trên Zig.",
     "Andrew Kelley announced it in 2016, wanting a replacement for C without macros or hidden behaviour. The nonprofit Zig Software Foundation formed in 2020. The compiler began in C++ and is now written in Zig. Bun and TigerBeetle are two well-known projects built with it."],
   swift: ["Chris Lattner, tác giả LLVM, bắt đầu tại Apple năm 2010. Apple công bố ở WWDC 2014 để thay Objective-C và mở mã nguồn cuối năm 2015. Từ Swift 5 (2019) ABI đã ổn định. Compiler viết bằng C++ và Swift, dùng LLVM.",
@@ -278,6 +279,19 @@ const TABLES = {
       ["CLI, desktop", "clap đọc tham số, Ratatui làm giao diện terminal, Tauri làm app desktop.", "clap for arguments, Ratatui for terminal interfaces, Tauri for desktop apps."],
       ["Lỗi", "anyhow cho ứng dụng, thiserror cho thư viện.", "anyhow for applications, thiserror for libraries."],
       ["WebAssembly", "wasm-bindgen nối Rust với JavaScript.", "wasm-bindgen connects Rust and JavaScript."]
+    ]]
+  ],
+  wasm: [
+    ["Các phiên bản", "Versions", [
+      ["Wasm 1.0", "2019. Số nguyên, số thực, bộ nhớ tuyến tính, gọi qua lại với JavaScript.", "2019. Integers, floats, linear memory, and calls to and from JavaScript."],
+      ["Wasm 2.0", "03/2025. Gộp SIMD, trả nhiều giá trị, tham chiếu tới object của JavaScript.", "Mar 2025. Adds SIMD, multiple return values and references to JavaScript objects."],
+      ["Wasm 3.0", "09/2025, bản hiện tại. Có garbage collection, bộ nhớ 64-bit, exception, nên hợp hơn với Kotlin, Dart, Java.", "Sep 2025, the current version. Adds garbage collection, 64-bit memory and exceptions, a better fit for Kotlin, Dart and Java."]
+    ]],
+    ["Biên dịch từ ngôn ngữ nào", "Which languages compile to it", [
+      ["C, C++", "Emscripten, thay cho GCC hay Clang khi build.", "Emscripten, in place of GCC or Clang."],
+      ["Rust", "wasm-bindgen và wasm-pack, sinh luôn phần nối với JavaScript.", "wasm-bindgen and wasm-pack, which also generate the JavaScript glue."],
+      ["Zig, Go", "Có sẵn trong compiler, chỉ cần đổi target.", "Built into the compiler: just change the target."],
+      ["C#, Kotlin, Dart", "Blazor, Compose for Web, Flutter web.", "Blazor, Compose for Web and Flutter web."]
     ]]
   ],
   zig: [

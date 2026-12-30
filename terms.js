@@ -43,6 +43,7 @@ const TERMS = {
   c: ["Low-level systems language", "ISO standard", "pointer, manual memory, ABI, libc, undefined behavior, preprocessor"],
   cpp: ["Compiled systems language", "Open standard (ISO/IEC 14882)", "manual memory management, RAII, smart pointer, template, STL, undefined behavior, move semantics, CMake"],
   rust: ["Compiled systems language", "MIT / Apache-2.0", "ownership, borrow checker, lifetime, zero-cost abstraction, no GC, trait, Cargo, async runtime (Tokio)"],
+  wasm: ["Binary instruction format, compile target", "W3C open standard", "WASM, module, linear memory, import, export, WAT, WASI, Component Model, Emscripten, wasm-bindgen, sandbox"],
   zig: ["Systems language with manual memory", "MIT", "comptime, allocator, zig cc, cross-compile, error union"],
   swift: ["Compiled, statically typed language", "Apache-2.0", "ARC (automatic reference counting), optional, protocol-oriented, value type, actor, LLVM, Swift Package Manager"],
   kotlin: ["Statically typed language on the JVM", "Apache-2.0", "null safety, coroutine, extension function, data class, Java interop, Kotlin Multiplatform"],

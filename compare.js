@@ -2,7 +2,7 @@
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Hay dùng cùng" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
-  "html/css", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
@@ -78,6 +78,9 @@ const VERSUS = {
   "scala/elixir": ["Xử lý dữ liệu lớn trên JVM, cần static typing","Web realtime, cần chịu lỗi theo mô hình process của BEAM","You process big data on the JVM and need static typing","You build realtime web apps and want BEAM's fault-tolerant processes"],
   "c/cpp": ["Kernel, firmware, thư viện cần ABI đơn giản để ngôn ngữ khác gọi vào","Game, engine, phần mềm lớn cần RAII, template và class","You write kernels, firmware or libraries whose simple ABI other languages call","You write games, engines or large software that needs RAII, templates and classes"],
   "c/rust": ["Vi điều khiển chỉ có compiler C, hoặc sửa codebase C sẵn có","Dự án mới cần memory safety mà không muốn có garbage collector","The microcontroller only has a C compiler, or you maintain existing C","A new project needs memory safety without a garbage collector"],
+  "javascript/wasm": ["Điều khiển trang, xử lý nút bấm, gọi API","Gánh phần tính toán nặng rồi trả kết quả","Control the page, handle clicks and call APIs","Do the heavy computation and return the result"],
+  "rust/wasm": ["Viết phần tính toán, kiểm tra lỗi lúc biên dịch","Chạy phần đó trong trình duyệt","Write the computation with compile-time checks","Run it inside the browser"],
+  "cpp/wasm": ["Giữ lại engine, thư viện đã có","Đưa chúng lên web mà không viết lại","Keep existing engines and libraries","Bring them to the web without a rewrite"],
   "c/zig": ["Cần chuẩn ổn định, mọi nền tảng đều hỗ trợ","Muốn thay C: có comptime, error union, cross-compile dễ, chấp nhận chưa có bản 1.0","You need a stable standard supported everywhere","You want a C replacement with comptime, error unions and easy cross-compiling, and accept pre-1.0 changes"],
   "cpp/rust": ["Dùng Unreal, thư viện C++ sẵn có, CUDA","Viết mới, muốn compiler chặn use-after-free và data race","You use Unreal, existing C++ libraries or CUDA","You start fresh and want the compiler to stop use-after-free and data races"],
   "cpp/zig": ["Dự án lớn cần thư viện và tooling trưởng thành","Muốn ngôn ngữ nhỏ, không có luồng điều khiển ẩn, gọi thư viện C trực tiếp","A large project needs mature libraries and tooling","You want a small language with no hidden control flow and direct calls to C libraries"],

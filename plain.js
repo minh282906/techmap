@@ -36,6 +36,7 @@ const PLAIN = {
   c: ["Ngôn ngữ sát phần cứng nhất mà vẫn dễ đọc, dùng để viết hệ điều hành và thiết bị nhỏ.", "A language very close to the hardware, used for operating systems and small devices."],
   cpp: ["Ngôn ngữ rất nhanh cho game lớn, trình duyệt và phần mềm nặng, đổi lại khó viết đúng.", "A very fast language for big games, browsers and heavy software, though hard to get right."],
   rust: ["Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.", "As fast as C++, but blocks most memory mistakes before the program ever runs."],
+  wasm: ["Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.", "A way to run software written in C++ or Rust right inside the browser."],
   zig: ["Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.", "A new language that aims to replace C: just as close to the hardware, with fewer traps."],
   swift: ["Ngôn ngữ của Apple để làm app iPhone, iPad và Mac.", "Apple's language for iPhone, iPad and Mac apps."],
   kotlin: ["Ngôn ngữ chính để làm app Android, gọn hơn Java.", "The main language for Android apps, shorter to write than Java."],
