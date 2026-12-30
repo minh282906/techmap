@@ -418,12 +418,30 @@ $("reader").addEventListener("click", async (e) => {
 document.addEventListener("error", (e) => { if (e.target.matches?.(".logo")) e.target.remove(); }, true);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") asked = null;
+  // Phím / nhảy tới ô tìm kiếm. Đang ở trang che mất bản đồ thì quay về bản đồ trước.
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.("input, textarea, select, [contenteditable]")) {
+    e.preventDefault();
+    const find = () => { $("search").focus({ preventScroll: true }); $("search").select(); };
+    if ($("search").offsetParent) return find();
+    addEventListener("hashchange", find, { once: true });
+    location.hash = small.matches ? "" : location.hash.replace("#doc-", "#").replace(/~.*/, "");
+    return;
+  }
   if (e.key === "Escape" && !$("tip").matches(":popover-open") && document.body.classList.contains("reading")) location.hash = location.hash.replace("#doc-", "#").replace(/~.*/, "");
 });
 // Nút lên đầu trang chỉ hiện khi đã cuộn quá một màn hình rưỡi.
-addEventListener("scroll", () => $("up").classList.toggle("on", scrollY > innerHeight * 1.5), { passive: true });
+const findTop = () => $("find").previousElementSibling.getBoundingClientRect().bottom + 8;
+addEventListener("scroll", () => {
+  $("up").classList.toggle("on", scrollY > innerHeight * 1.5);
+  $("find").classList.toggle("stuck", findTop() < 0);
+}, { passive: true });
 $("up").addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-$("search").addEventListener("input", filter);
+// Đang cuộn giữa chừng mà gõ: đưa về đầu danh sách để thấy kết quả.
+$("search").addEventListener("input", () => {
+  const top = findTop();
+  filter();
+  if (top < 0) scrollBy(0, top);
+});
 // Bấm tên trang: về trang đầu, bỏ luôn từ khóa đang lọc.
 $("home").addEventListener("click", () => { $("search").value = ""; filter(); });
 addEventListener("hashchange", () => show(true));
