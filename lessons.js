@@ -360,6 +360,7 @@ for event in stream:
         [[`gemini-4-carbon         strongest reasoning, paid only
 gemini-4-neon           hard work, finishes faster, paid only
 gemini-helium           everyday work, high volume
+gemini-4-hydrogen       still works, Google suggests moving to Helium
 gemini-3.5-flash-lite   lightest and cheapest
 gemini-4-argon          retired, calls go to Carbon since 15 Dec 2026`, "", "text"]]],
       ["Lời gọi đầu tiên", "Your first call",
