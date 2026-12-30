@@ -77,6 +77,7 @@ const HISTORY = {
   rocm: ["AMD phát hành năm 2016 để có nền tảng tính toán mở đối lại CUDA. Tên ban đầu là viết tắt của Radeon Open Compute, sau này AMD chỉ dùng ROCm như một cái tên riêng. Từ khi nhu cầu GPU cho AI tăng mạnh, PyTorch có bản build chính thức cho ROCm.", "AMD released it in 2016 as an open computing platform to answer CUDA. The name first stood for Radeon Open Compute; AMD now uses ROCm simply as a name. As demand for AI GPUs grew, PyTorch gained official ROCm builds."],
   openvino: ["Intel phát hành tháng 5/2018, ban đầu nhắm vào xử lý ảnh và camera. Tên ghép từ Open Visual Inference and Neural network Optimization. Về sau nó mở rộng sang LLM và NPU trên laptop đời mới.", "Intel released it in May 2018, first for computer vision and cameras. The name comes from Open Visual Inference and Neural network Optimization. It later expanded to LLMs and the NPUs in newer laptops."],
   tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
+  llamaindex: ["Jerry Liu bắt đầu dự án cuối năm 2022 với tên GPT Index, để LLM trả lời được từ dữ liệu riêng, rồi đổi tên thành LlamaIndex. Công ty thành lập năm 2023. Nay hãng tập trung vào LlamaParse, dịch vụ đọc và trích dữ liệu từ tài liệu, còn framework vẫn mở cho mọi người dùng.", "Jerry Liu started the project in late 2022 as GPT Index, so LLMs could answer from private data, and later renamed it LlamaIndex. A company followed in 2023. It now focuses on LlamaParse, a service for reading and extracting data from documents, while the framework stays open for anyone to use."],
   miniconda: ["Anaconda đầy đủ rất nặng, nên công ty làm thêm bản chỉ có conda và Python để người dùng tự chọn gói. Về sau cộng đồng conda-forge làm Miniforge theo cách tương tự, dùng kho gói của họ.", "Full Anaconda is very large, so the company also made a version with only conda and Python, leaving the packages to you. The conda-forge community later made Miniforge in the same way, using its own repository."],
   venv: ["Trước đó mọi người dùng virtualenv, một công cụ ngoài do Ian Bicking viết. PEP 405, đề xuất năm 2011, đưa ý tưởng này vào Python 3.3 thành module venv. Từ Python 3.4, môi trường mới có sẵn luôn pip.", "People used to rely on virtualenv, a separate tool by Ian Bicking. PEP 405, proposed in 2011, brought the idea into Python 3.3 as the venv module. Since Python 3.4, new environments include pip."],
   anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
@@ -94,6 +95,12 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const CONDAS = ["conda, Miniconda, Anaconda khác nhau thế nào", "How conda, Miniconda and Anaconda differ", [
+  ["conda", "Công cụ, tức lệnh bạn gõ: tạo environment, cài package. Mã nguồn mở. Không phải bộ cài, nên thường có được nhờ cài Miniconda, Miniforge hoặc Anaconda.", "The tool, the command you type: it creates environments and installs packages. Open source. It isn't an installer, so you usually get it through Miniconda, Miniforge or Anaconda."],
+  ["Miniconda", "Bộ cài nhỏ: conda và Python, cùng các gói chúng cần.", "A small installer: conda and Python, plus the packages they need."],
+  ["Anaconda", "Bộ cài lớn: conda, Python, hơn 600 gói và app Navigator. Đây cũng là tên công ty làm ra cả ba.", "A large installer: conda, Python, over 600 packages and the Navigator app. Also the name of the company behind all three."],
+  ["Điểm chung", "Cài bằng cách nào thì sau đó cũng gõ cùng một lệnh conda.", "Whichever you install, you type the same conda commands afterwards."]
+]];
 const ENVS = ["Chọn cách nào cho dự án Python", "Which setup for a Python project", [
   ["venv + pip", "Có sẵn trong Python, nhẹ nhất. Đủ cho phần lớn dự án.", "Comes with Python and is the lightest. Enough for most projects."],
   ["uv", "Tải thêm một công cụ nhỏ, được lockfile, cài nhanh và tự lo phiên bản Python.", "One small extra tool gives you a lockfile, fast installs and Python versions."],
@@ -486,8 +493,8 @@ const TABLES = {
   "alibaba-cloud": CLOUDS,
   "oracle-cloud": CLOUDS,
   "ibm-cloud": CLOUDS,
-  anaconda: [ENVS],
-  miniconda: [ENVS],
+  anaconda: [CONDAS, ENVS],
+  miniconda: [CONDAS, ENVS],
   venv: [ENVS],
   json: FORMATS,
   yaml: FORMATS,
@@ -539,6 +546,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Điểm chung": "In common",
   "Thị phần": "Market share", "Cloud Việt Nam": "Vietnamese clouds",
   "GPU NVIDIA": "NVIDIA GPU", "GPU AMD": "AMD GPU", "Chip Intel": "Intel chips", "Máy Mac chip Apple": "Macs with Apple chips", "Nhiều hãng cùng lúc": "Several makers at once",
   "Là gì": "What it is", "Viết bằng": "Written in", "Chạy được": "Runs", "Cổng mặc định": "Default port", "File cấu hình": "Configuration", "Vị trí thường gặp": "Usual position",

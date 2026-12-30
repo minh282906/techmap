@@ -66,6 +66,7 @@ const TERMS = {
   shadcn: ["Copy-in React component collection", "MIT", "Radix UI, Base UI, Tailwind CSS, CSS variables, registry, components.json"],
   expo: ["React Native framework and build tooling", "MIT", "Expo Go, Expo Router, EAS Build, EAS Update, prebuild, config plugin, development build"],
   aistudio: ["Model playground, API console", "Proprietary (free tier, paid API)", "Gemini API, API key, playground, system instruction, structured output, function calling, grounding, Build mode, google-genai"],
+  llamaindex: ["Data framework for LLM applications", "MIT", "RAG, index, node, embedding, vector store, query engine, retriever, LlamaParse, FunctionAgent"],
   langchain: ["LLM application framework", "MIT", "agent, tool calling, RAG, retriever, vector store, LangGraph, LangSmith"],
   onnx: ["Open model format and inference runtime", "Apache-2.0 (ONNX), MIT (ONNX Runtime)", "opset, operator, execution provider, quantization, graph optimization, Netron"],
   pytest: ["Python test framework", "MIT", "fixture, parametrize, conftest.py, marker, monkeypatch, coverage"],

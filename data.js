@@ -1008,7 +1008,7 @@ const STAGES = [
           "Grok Build: agent sửa code trong terminal. Grok API: để code của bạn gọi.")
       ]],
       ["Môi trường, quản lý gói", [
-        T("anaconda", "Anaconda", "Distribution và package manager cho data science", "conda cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment. Anaconda đóng gói sẵn bộ công cụ data science.",
+        T("anaconda", "Anaconda", "Distribution và package manager cho data science", "Bộ cài gồm conda, Python, hơn 600 package data science và app Navigator. conda là công cụ bên trong, cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment.",
           ["Quản lý được dependency ngoài Python", "Binary dựng sẵn cho Windows, macOS, Linux"],
           ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
           "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com"),
@@ -1022,7 +1022,12 @@ const STAGES = [
         T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
           ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
           ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
-          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com")
+          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
+        T("llamaindex", "LlamaIndex", "Framework cho LLM đọc dữ liệu của bạn", "Thư viện Python nạp tài liệu, cắt đoạn, tạo index rồi tìm đoạn liên quan đưa cho LLM trả lời (RAG). Có hơn 300 gói tích hợp cho model, vector store, nguồn dữ liệu. Làm được cả agent.",
+          ["Hỏi đáp trên tài liệu chỉ với vài dòng code", "Đọc được nhiều loại nguồn: PDF, web, database", "Câu trả lời kèm được đoạn nguồn"],
+          ["Hãng nay tập trung vào dịch vụ trả phí LlamaParse hơn framework", "API đổi nhiều, bài hướng dẫn cũ dễ sai", "Mặc định gọi OpenAI, muốn dùng model khác phải cấu hình"],
+          "Chatbot trả lời từ tài liệu nội bộ, tìm kiếm trong kho PDF.", "Agent nhiều bước, nhiều tool: LangChain. Tài liệu ngắn, đưa thẳng vào prompt được thì không cần.", "https://developers.llamaindex.ai/python/framework/",
+          "Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama.")
       ]]
     ]
   },
