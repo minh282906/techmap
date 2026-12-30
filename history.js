@@ -77,6 +77,63 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
   ["Trên iPhone, iPad", "Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.", "Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one."]
 ]];
 const TABLES = {
+  // Đời model AI, kể cả bản đã đóng: ngày lấy theo trang của từng hãng, tháng 12/2026.
+  "claude-api": [["Các đời model", "Model generations", [
+    ["Claude 3, 3.5 Haiku", "3.5 Haiku đóng 19/02/2026, 3 Haiku đóng 20/04/2026. Thay bằng dòng Haiku mới.", "3.5 Haiku closed on 19 Feb 2026, 3 Haiku on 20 Apr 2026. Use the current Haiku instead."],
+    ["Claude 3.7 Sonnet", "Ra 02/2025, đóng 19/02/2026.", "Out Feb 2025, closed on 19 Feb 2026."],
+    ["Sonnet 4, Opus 4", "Ra 05/2025, đóng 15/06/2026.", "Out May 2025, closed on 15 Jun 2026."],
+    ["Opus 4.1", "Ra 08/2025, đóng 05/08/2026.", "Out Aug 2025, closed on 5 Aug 2026."],
+    ["Sonnet 4.5", "Ra 09/2025, đóng 30/11/2026. Anthropic khuyên chuyển sang Sonnet 5.6.", "Out Sep 2025, closed on 30 Nov 2026. Anthropic suggests Sonnet 5.6."],
+    ["Opus 4.5", "Sắp đóng, 22/01/2027. Chuyển sang Opus 5.6 hoặc 5.5.", "Closing on 22 Jan 2027. Move to Opus 5.6 or 5.5."],
+    ["Các bản vẫn gọi được", "Opus 4.6 đến 5.5, Sonnet 4.6 đến 5.5, Haiku 4.5, Fable 5 và 5.1.", "Opus 4.6 to 5.5, Sonnet 4.6 to 5.5, Haiku 4.5, Fable 5 and 5.1."]
+  ]]],
+  "openai-api": [["Các đời model", "Model generations", [
+    ["GPT-3.5 Turbo, GPT-4", "GPT-3.5 Turbo, GPT-4 và GPT-4 Turbo đóng 23/10/2026. Rất nhiều bài hướng dẫn cũ còn dùng các tên này.", "GPT-3.5 Turbo, GPT-4 and GPT-4 Turbo closed on 23 Oct 2026. Many older tutorials still use these names."],
+    ["GPT-4.5 preview", "Đóng 14/07/2025.", "Closed on 14 Jul 2025."],
+    ["o1, o3, o4-mini", "o1, o3-mini và o4-mini đóng 23/10/2026, o3 đóng 11/12/2026.", "o1, o3-mini and o4-mini closed on 23 Oct 2026, o3 on 11 Dec 2026."],
+    ["GPT-5", "Ra 08/2025, đóng 11/12/2026, cùng các bản mini, nano và pro.", "Out Aug 2025, closed on 11 Dec 2026 along with mini, nano and pro."],
+    ["DALL-E, Sora 2", "DALL-E 2 và 3 đóng 12/05/2026, Sora 2 trên API đóng 24/09/2026.", "DALL-E 2 and 3 closed on 12 May 2026, Sora 2 on the API on 24 Sep 2026."],
+    ["GPT-4o, GPT-4.1", "Sắp đóng, 14/01/2027. Chuyển sang GPT-6 Luna.", "Closing on 14 Jan 2027. Move to GPT-6 Luna."],
+    ["GPT-5.1", "Sắp đóng, 01/04/2027. Chuyển sang GPT-6.2 Sol.", "Closing on 1 Apr 2027. Move to GPT-6.2 Sol."],
+    ["Các bản vẫn gọi được", "GPT-5.2, 5.4, 5.5, 5.6 và các bản GPT-6 trước đó.", "GPT-5.2, 5.4, 5.5, 5.6 and the earlier GPT-6 versions."]
+  ]]],
+  "gemini-api": [["Các đời model", "Model generations", [
+    ["Gemini 1.5", "Bản Pro và Flash đóng 09/2025.", "Pro and Flash closed in Sep 2025."],
+    ["Gemini 2.0 Flash", "Ra 02/2025, đóng 01/06/2026.", "Out Feb 2025, closed on 1 Jun 2026."],
+    ["Gemini 2.5 Pro, Flash", "Ra 06/2025. Từ 01/12/2026, lời gọi 2.5 Pro tự chuyển sang 3.8 Flash, 2.5 Flash sang 3.5 Flash-Lite.", "Out Jun 2025. Since 1 Dec 2026, calls to 2.5 Pro go to 3.8 Flash and 2.5 Flash to 3.5 Flash-Lite."],
+    ["Gemini 3.5, 3.7 Flash", "Ra 05 và 08/2026. Lời gọi tự chuyển sang 3.6 Flash và 3.8 Flash.", "Out May and Aug 2026. Calls now go to 3.6 Flash and 3.8 Flash."],
+    ["Gemini 4 Argon", "Ra 13/10/2026, ngừng 15/12/2026. Lời gọi từ dự án cũ tự chuyển sang Carbon, dự án mới không gọi được.", "Out 13 Oct 2026, retired 15 Dec 2026. Calls from existing projects go to Carbon, new projects can't use it."],
+    ["Các bản vẫn gọi được", "3.6 Flash, 3.8 Flash và 4 Hydrogen, ngoài các bản trong bài học.", "3.6 Flash, 3.8 Flash and 4 Hydrogen, besides those in the lesson."]
+  ]]],
+  "grok-api": [["Các đời model", "Model generations", [
+    ["Grok 2", "Có trên API từ 12/2024.", "On the API from Dec 2024."],
+    ["Grok 3", "Lên API 04/2025.", "On the API from Apr 2025."],
+    ["Grok 4, 4.1 Fast", "Ra 07/2025 và 11/2025.", "Out Jul 2025 and Nov 2025."],
+    ["Grok 4.20", "Ra 03/2026, vẫn gọi được.", "Out Mar 2026, still available."],
+    ["Grok 4.3 đến 4.6", "Vẫn gọi được. 4.5 ra 07/2026, 4.6 ra 08/2026.", "Still available. 4.5 came out in Jul 2026, 4.6 in Aug 2026."],
+    ["Grok Build 0.1", "Model chuyên code, đóng 19/11/2026.", "A coding model, closed on 19 Nov 2026."]
+  ]]],
+  "deepseek": [["Các đời model", "Model generations", [
+    ["DeepSeek-V2", "2024. Đời đầu dùng kiến trúc MoE cỡ lớn.", "2024. The first large MoE generation."],
+    ["DeepSeek-V3", "12/2024.", "Dec 2024."],
+    ["DeepSeek-R1", "01/2025. Model suy luận làm DeepSeek nổi tiếng khắp thế giới.", "Jan 2025. The reasoning model that made DeepSeek famous worldwide."],
+    ["V3.1, V3.2", "08/2025 và 12/2025. Gộp hai kiểu trả lời ngay và suy nghĩ trước vào một model.", "Aug and Dec 2025. One model for both quick answers and thinking first."],
+    ["V4 Pro, V4 Flash", "04/2026.", "Apr 2026."],
+    ["V4.1 Flash", "09/2026, cập nhật 12/2026. Đọc được ảnh.", "Sep 2026, updated Dec 2026. Reads images."]
+  ]]],
+  "qwen": [["Các đời model", "Model generations", [
+    ["Qwen", "08/2023, đời đầu.", "Aug 2023, the first generation."],
+    ["Qwen2, Qwen2.5", "06/2024 và 09/2024. Qwen2.5 còn gặp nhiều trong bài hướng dẫn fine-tune.", "Jun and Sep 2024. Qwen2.5 still shows up in many fine-tuning tutorials."],
+    ["Qwen3", "04/2025.", "Apr 2025."],
+    ["Qwen3.5, 3.6, 3.8", "02, 04 và 08/2026.", "Feb, Apr and Aug 2026."],
+    ["Qwen4", "12/2026, mới nhất.", "Dec 2026, the newest."]
+  ]]],
+  "gemma": [["Các đời model", "Model generations", [
+    ["Gemma", "02/2024, đời đầu.", "Feb 2024, the first generation."],
+    ["Gemma 2", "06/2024.", "Jun 2024."],
+    ["Gemma 3", "03/2025. Bắt đầu đọc được ảnh. Dùng giấy phép riêng của Google.", "Mar 2025. The first to read images. Under Google's own licence."],
+    ["Gemma 4", "2026. Đổi sang giấy phép Apache-2.0.", "2026. Moved to the Apache-2.0 licence."]
+  ]]],
   chrome: [ENGINES], safari: [ENGINES], firefox: [ENGINES],
   javascript: [
     ["Engine và runtime", "Engines and runtimes", [
@@ -314,6 +371,8 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Các bản vẫn gọi được": "Older, still available",
+  "Grok 4.3 đến 4.6": "Grok 4.3 to 4.6",
   "Trên iPhone, iPad": "On iPhone and iPad",
   "Giao diện web": "Web UI",
   "Đồ họa, game": "Graphics, games",

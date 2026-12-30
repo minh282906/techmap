@@ -800,7 +800,7 @@ const STAGES = [
   {
     id: "ai", name: "AI & Machine Learning", ask: "Dạy máy nhận biết và dự đoán bằng gì?",
     analogy: "Người nếm món, nếm đủ nhiều thì đoán được khách sẽ thích gì.",
-    what: "Các thư viện để xử lý dữ liệu, train và chạy model. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA.",
+    what: "Các thư viện để xử lý dữ liệu, train và chạy model. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA. Model gọi qua API còn gọi là cloud model vì chạy trên server của hãng, còn local model chạy trên máy bạn. Model open-weight dùng được cả hai cách.",
     need: "Cần khi sản phẩm có tính năng AI. Dùng model có sẵn thì chỉ cần nhánh Model qua API và tuyến Backend, các nhánh còn lại dành cho người tự train hoặc tự chạy model.",
     pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [

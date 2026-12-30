@@ -247,6 +247,8 @@ const GLOSSARY = {
   "fine-tune|fine-tuning": ["Dạy thêm một model có sẵn bằng dữ liệu riêng để nó hợp việc của bạn.", "Teaching an existing model with your own data so it fits your task."],
   "quantization|quantized": ["Giảm độ chính xác của các con số trong model để nó nhẹ hơn và chạy được trên máy yếu.", "Using less precise numbers in a model so it is smaller and runs on weaker machines."],
   "open-weight": ["Model cho tải về để tự chạy, nhưng không nhất thiết công khai dữ liệu và cách dạy.", "A model you can download and run yourself, though its training data and method may stay private."],
+  "cloud model|model cloud": ["Model chạy trên server của hãng, bạn gửi dữ liệu lên qua API và trả tiền theo lượng dùng.", "A model that runs on the vendor's servers. You send data through an API and pay for what you use."],
+  "local model|model local|local models": ["Model tải về và chạy trên máy của bạn: dữ liệu không gửi đi đâu, nhưng máy phải đủ mạnh.", "A model you download and run on your own machine. Your data stays put, but the machine has to be strong enough."],
   "VRAM": ["Bộ nhớ của card màn hình. Model phải nằm vừa trong đó thì mới chạy nhanh.", "A graphics card's own memory. A model has to fit in it to run fast."],
   "GGUF": ["Dạng file chứa model đã nén, dùng cho llama.cpp, Ollama và LM Studio.", "A file format for compressed models, used by llama.cpp, Ollama and LM Studio."],
   "tensor|tensors": ["Bảng số nhiều chiều, là dạng dữ liệu mà model AI tính toán.", "A grid of numbers with many dimensions, the kind of data AI models work on."],

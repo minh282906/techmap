@@ -43,7 +43,7 @@ const EN_STAGES = {
     "Needed when users create data. Fixed content can simply live in files.", "Not sure? Choose PostgreSQL. For a single-machine app with few simultaneous writers, SQLite is enough.",
     ["Relational (SQL)", "NoSQL, search", "Graph, analytics"]],
   "ai": ["AI & Machine Learning", "What do you teach machines to recognise and predict with?", "A taster who, after enough dishes, can guess what guests will like.",
-    "Libraries for preparing data, training and running models. Most are Python on the outside with C++ and CUDA inside.",
+    "Libraries for preparing data, training and running models. Most are Python on the outside with C++ and CUDA inside. A model called through an API is also known as a cloud model, since it runs on the vendor's servers, while a local model runs on your machine. Open-weight models work both ways.",
     "Needed when your product has an AI feature. To use an existing model, the Models via API branch and the Backend line are enough; the other branches are for training or running your own.", "For tabular data, start with scikit-learn. For deep learning or LLM fine-tuning, use PyTorch. To just run an LLM on your machine, start with Ollama.",
     ["Data", "Deep learning", "Machine learning, computer vision", "GPU, acceleration", "Running models locally", "Open-weight models for your machine", "Large open-weight models", "Models via API", "Environments, packages", "Building LLM apps"]],
   "kiem-thu": ["Build & Test", "How do you package code and know it really works?", "Plating the food, and the person who tastes it before it leaves the kitchen.",

@@ -279,8 +279,8 @@ function readerView(s, t, n) {
       ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : ""}
       ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(say(name, TABLE_EN[name] || name), escape(say(v, e)))).join("")}</dl>`)).join("")}
       ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
-      ${how ? part(ui.how, `<p>${escape(how)}</p>`) : ""}
-      ${practice ? part(ui.practice, `<p>${escape(practice)}</p>`) : ""}
+      ${how ? part(ui.how, `<p>${md(how)}</p>`) : ""}
+      ${practice ? part(ui.practice, `<p>${md(practice)}</p>`) : ""}
       ${deep && deep.code ? part(ui.sample, figure(deep.code[0], deep.code[1])) : ""}
       ${part(ui.when, `<dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
         <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>`)}
