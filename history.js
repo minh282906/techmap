@@ -84,6 +84,10 @@ const HISTORY = {
   llamaindex: ["Jerry Liu bắt đầu dự án cuối năm 2022 với tên GPT Index, để LLM trả lời được từ dữ liệu riêng, rồi đổi tên thành LlamaIndex. Công ty thành lập năm 2023. Nay hãng tập trung vào LlamaParse, dịch vụ đọc và trích dữ liệu từ tài liệu, còn framework vẫn mở cho mọi người dùng.", "Jerry Liu started the project in late 2022 as GPT Index, so LLMs could answer from private data, and later renamed it LlamaIndex. A company followed in 2023. It now focuses on LlamaParse, a service for reading and extracting data from documents, while the framework stays open for anyone to use."],
   miniconda: ["Anaconda đầy đủ rất nặng, nên công ty làm thêm bản chỉ có conda và Python để người dùng tự chọn gói. Về sau cộng đồng conda-forge làm Miniforge theo cách tương tự, dùng kho gói của họ.", "Full Anaconda is very large, so the company also made a version with only conda and Python, leaving the packages to you. The conda-forge community later made Miniforge in the same way, using its own repository."],
   conda: ["Công ty Continuum Analytics, nay là Anaconda, viết năm 2012 vì pip khi đó khó cài các gói khoa học có code C và Fortran. Sau này conda được tách thành dự án riêng, mã nguồn mở. Từ bản 23.10 năm 2023, nó dùng solver libmamba nên tìm phiên bản nhanh hơn nhiều.", "Continuum Analytics, now Anaconda, wrote it in 2012 because pip then struggled with scientific packages containing C and Fortran. conda later became a separate open source project. Since version 23.10 in 2023 it uses the libmamba solver, which resolves versions much faster."],
+  rest: ["Roy Fielding, một trong những người viết chuẩn HTTP, đặt ra tên REST trong luận án tiến sĩ năm 2000. Trước đó các hệ thống doanh nghiệp hay dùng SOAP với XML khá nặng. REST gọn hơn nên dần thành cách làm API phổ biến nhất trên web.", "Roy Fielding, one of the authors of the HTTP standard, named REST in his doctoral dissertation in 2000. Business systems then often used SOAP with heavy XML. REST was lighter and became the most common way to build web APIs."],
+  openapi: ["Bắt đầu với tên Swagger, do Tony Tam làm tại Wordnik. Cuối năm 2015 SmartBear trao bản đặc tả cho OpenAPI Initiative thuộc Linux Foundation, và nó đổi tên thành OpenAPI.", "It began as Swagger, made by Tony Tam at Wordnik. In late 2015 SmartBear gave the specification to the OpenAPI Initiative under the Linux Foundation, and it was renamed OpenAPI."],
+  grpc: ["Google dùng hệ thống nội bộ tên Stubby nhiều năm để các service gọi nhau. Năm 2015 hãng mở mã nguồn bản làm lại trên HTTP/2, gọi là gRPC, và ra bản 1.0 tháng 8/2016. Nay dự án thuộc CNCF, cùng nhà với Kubernetes.", "For years Google used an internal system named Stubby for services to call each other. In 2015 it open-sourced a rebuilt version on HTTP/2 named gRPC, reaching 1.0 in August 2016. The project now belongs to the CNCF, like Kubernetes."],
+  websocket: ["Trước đây muốn có tin mới, trang web phải hỏi server liên tục. Ý tưởng WebSocket ra đời năm 2008, Chrome 4 hỗ trợ đầu tiên cuối năm 2009, và IETF công bố thành chuẩn RFC 6455 tháng 12/2011.", "Web pages used to ask the server again and again for news. The WebSocket idea appeared in 2008, Chrome 4 was first to support it in late 2009, and the IETF published it as RFC 6455 in December 2011."],
   venv: ["Trước đó mọi người dùng virtualenv, một công cụ ngoài do Ian Bicking viết. PEP 405, đề xuất năm 2011, đưa ý tưởng này vào Python 3.3 thành module venv. Từ Python 3.4, môi trường mới có sẵn luôn pip.", "People used to rely on virtualenv, a separate tool by Ian Bicking. PEP 405, proposed in 2011, brought the idea into Python 3.3 as the venv module. Since Python 3.4, new environments include pip."],
   anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
 };
@@ -100,6 +104,23 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const APIS = ["Các kiểu API", "Kinds of API", [
+  ["REST", "Mỗi thứ một địa chỉ, dùng phương thức HTTP, thường trả JSON. Phổ biến nhất.", "One address per thing, HTTP methods, usually JSON. The most common."],
+  ["GraphQL", "Client viết câu truy vấn, nhận đúng field đã hỏi.", "Clients write a query and get exactly the fields they asked for."],
+  ["gRPC", "Gọi hàm từ xa, dữ liệu nhị phân. Hay dùng giữa các service.", "Remote function calls with binary data. Common between services."],
+  ["WebSocket", "Kết nối giữ mở, hai bên cùng gửi.", "An open connection where both sides send."],
+  ["Server-Sent Events", "Server gửi một chiều qua HTTP thường. Chữ hiện dần khi chat với AI hay dùng cách này.", "One-way updates from the server over plain HTTP. AI chats often stream text this way."],
+  ["Webhook", "Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.", "The other way round: when something happens, a service calls your address, for example to report a payment."],
+  ["tRPC", "Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.", "Client and server both in TypeScript, sharing types with no separate schema."],
+  ["SOAP", "Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.", "The older generation, with XML and strict standards. Still found in banks, insurers and government."]
+]];
+const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
+  ["Kích thước", "Thường nhỏ hơn. Một sản phẩm gồm id, tên, giá: JSON 32 byte, Protocol Buffers 9 byte.", "Usually smaller. A product with id, name and price takes 32 bytes in JSON and 9 in Protocol Buffers."],
+  ["Kết nối", "gRPC luôn dùng HTTP/2, gửi nhiều lời gọi trên một kết nối. REST cũng chạy được trên HTTP/2.", "gRPC always uses HTTP/2 and sends many calls over one connection. REST can run on HTTP/2 too."],
+  ["Khi nào thấy rõ", "Service gọi nhau hàng nghìn lần mỗi giây.", "When services call each other thousands of times a second."],
+  ["Khi nào không đáng kể", "Khi phần lớn thời gian nằm ở database. Thêm cache hay index lúc đó lợi hơn đổi sang gRPC.", "When most of the time goes to the database. Caching or an index then helps more than moving to gRPC."],
+  ["Cái giá", "Trình duyệt không gọi trực tiếp được, khó xem dữ liệu bằng mắt, phải sinh code.", "Browsers can't call it directly, data is hard to read by eye, and code must be generated."]
+]];
 const CONDAS = ["conda, Miniconda, Anaconda khác nhau thế nào", "How conda, Miniconda and Anaconda differ", [
   ["conda", "Công cụ dòng lệnh (CLI), tức lệnh bạn gõ: tạo environment, cài package. Mã nguồn mở. Không phải bộ cài, nên thường có được nhờ cài Miniconda, Miniforge hoặc Anaconda.", "The command-line tool (CLI), the command you type: it creates environments and installs packages. Open source. It isn't an installer, so you usually get it through Miniconda, Miniforge or Anaconda."],
   ["Miniconda", "Bộ cài nhỏ: conda và Python, cùng các gói chúng cần.", "A small installer: conda and Python, plus the packages they need."],
@@ -512,6 +533,10 @@ const TABLES = {
   anaconda: [CONDAS, NAVIGATOR, ENVS],
   miniconda: [CONDAS, NAVIGATOR, ENVS],
   venv: [ENVS],
+  rest: [APIS, GRPC_REST],
+  grpc: [GRPC_REST, APIS],
+  graphql: [APIS],
+  websocket: [APIS],
   conda: [CONDAS, ENVS],
   json: FORMATS,
   yaml: FORMATS,
@@ -563,6 +588,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Kích thước": "Size", "Kết nối": "Connection", "Khi nào thấy rõ": "When it shows", "Khi nào không đáng kể": "When it barely matters", "Cái giá": "The price",
   "Dùng chung với JavaScript": "Shared with JavaScript",
   "Điểm chung": "In common",
   "Thị phần": "Market share", "Cloud Việt Nam": "Vietnamese clouds",

@@ -22,11 +22,11 @@ const LOGO_NAMES = {
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
-  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash, ba nhân trình duyệt, Microsoft Store, Chrome Web Store, ROCm, IBM Cloud lấy từ Wikipedia, Wikimedia Commons.
+  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash, ba nhân trình duyệt, Microsoft Store, Chrome Web Store, ROCm, IBM Cloud, WebSocket lấy từ Wikipedia, Wikimedia Commons.
   flash: "icons/flash.svg", phaser: "icons/phaser.png", jax: "icons/jax.svg", pingora: "icons/pingora.png", jq: "icons/jq.svg", rscode: "icons/rscode.png", kiri: "icons/kiri.png", orbstack: "icons/orbstack.png", llamacpp: "icons/llamacpp.svg",
   chrome: "icons/chromium.svg", safari: "icons/webkit.svg", firefox: "icons/gecko.svg",
   "microsoft-store": "icons/microsoft-store.png", "chrome-web-store": "icons/chrome-web-store.svg", "f-droid": "si:fdroid",
-  pip: "pypi", venv: "", conda: "icons/conda.svg", miniconda: "icons/miniconda.webp", llamaindex: "icons/llamaindex.svg",
+  pip: "pypi", venv: "", rest: "", grpc: "icons/grpc.svg", websocket: "icons/websocket.svg", conda: "icons/conda.svg", miniconda: "icons/miniconda.webp", llamaindex: "icons/llamaindex.svg",
   // Không có logo riêng: tự vẽ.
   assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };

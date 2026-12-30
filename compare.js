@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib"
 ]);
 const VERSUS = {
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
@@ -135,6 +135,12 @@ const VERSUS = {
   "pip/venv": ["Tải và cài package","Tạo chỗ riêng cho từng dự án để cài vào","It downloads and installs packages","It creates a separate place per project to install into"],
   "conda/miniconda": ["Lệnh để tạo môi trường và cài package","Bộ cài nhỏ để có lệnh conda trên máy","The command that creates environments and installs packages","The small installer that puts conda on your machine"],
   "conda/anaconda": ["Lệnh để tạo môi trường và cài package","Bộ cài lớn, có conda kèm sẵn hơn 600 package và Navigator","The command that creates environments and installs packages","The large installer, with conda, over 600 packages and Navigator"],
+  "rest/openapi": ["Cách thiết kế và gọi API","File mô tả API đó để sinh tài liệu và code","The way the API is designed and called","The file describing that API, for docs and generated code"],
+  "rest/graphql": ["API công khai, cần cache, dữ liệu đơn giản","Nhiều màn hình cần dữ liệu khác nhau, muốn lấy đúng thứ cần","Your API is public, needs caching and has simple data","Many screens need different data and you want exactly what each needs"],
+  "rest/grpc": ["Trình duyệt hoặc bên ngoài gọi vào","Service nội bộ gọi nhau nhiều, cần nhanh và kiểu chặt","Browsers or outside developers call it","Internal services call each other a lot and need speed and strict types"],
+  "graphql/grpc": ["Web, app lấy dữ liệu từ server","Server gọi server","Web pages and apps fetch data from a server","Servers call other servers"],
+  "rest/websocket": ["Hỏi một lần, trả lời một lần","Server cần báo tin ngay, hai bên nói liên tục","One question gets one answer","The server must push news at once and both sides talk constantly"],
+  "grpc/websocket": ["Streaming giữa các service, có kiểu rõ ràng","Tin thời gian thực tới trình duyệt","You stream between services with clear types","You send real-time messages to browsers"],
   "venv/conda": ["Mọi thứ cần dùng đều cài được bằng pip","Cần thư viện ngoài Python hoặc phiên bản Python khác nhau","Everything you need installs with pip","You need non-Python libraries or different Python versions"],
   "pip/conda": ["Package có sẵn trên PyPI, cài vào môi trường có sẵn","Muốn một lệnh lo cả môi trường, Python và thư viện native","Your packages are on PyPI and you already have an environment","You want one command for environments, Python and native libraries"],
   "conda/uv": ["Cần CUDA, GDAL, R từ kho conda","Chỉ dùng package Python, cần nhanh và có lockfile","You need CUDA, GDAL or R from conda repositories","You only use Python packages and want speed and a lockfile"],
