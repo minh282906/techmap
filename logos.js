@@ -1,0 +1,28 @@
+// Logo lấy qua CDN từ hai bộ icon mở: Devicon (có màu) và Simple Icons (đen trắng, tiền tố "si:").
+// Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. null = không có logo.
+const LOGO_NAMES = {
+  cpp: "cplusplus", tailwind: "tailwindcss", vue: "vuejs", "react-native": "reactnative", swiftui: "swift",
+  "jetpack-compose": "jetpackcompose", unreal: "unrealengine", django: "django/django-plain", "spring-boot": "spring", aspnet: "dotnetcore",
+  "sql-server": "microsoftsqlserver", "github-actions": "githubactions", "github-pages": "github", aws: "amazonwebservices", gcp: "googlecloud",
+  linux: "ubuntu", windows: "windows11", macos: "apple", ios: "apple",
+  penpot: "si:penpot", gin: "si:gin", caddy: "si:caddy", traefik: "si:traefikproxy", "google-play": "si:googleplay", "app-store": "si:appstore",
+  steam: "si:steam", itch: "si:itchdotio", "uptime-kuma": "si:uptimekuma", "google-analytics": "si:googleanalytics",
+  bash: "bash", pwsh: "powershell", curl: "si:curl",
+  "visual-studio": "visualstudio", "android-studio": "androidstudio", "claude-code": "claudecode", copilot: "githubcopilot",
+  sublime: "si:sublimetext", lazyvim: "si:lazyvim", opencode: "si:opencode",
+  mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
+  huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
+  gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
+  // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
+  phaser: null, jax: null, pingora: null, vps: null, "html-css-js": null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null
+};
+
+function logoUrl(id) {
+  const name = id in LOGO_NAMES ? LOGO_NAMES[id] : id;
+  if (!name) return "";
+  if (name.startsWith("https:")) return name;
+  // Bản 16 đã bỏ icon OpenAI nên lấy từ bản 13.
+  if (name.startsWith("si13:")) return `https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${name.slice(5)}.svg`;
+  if (name.startsWith("si:")) return `https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/${name.slice(3)}.svg`;
+  return `https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/${name.includes("/") ? name : `${name}/${name}-original`}.svg`;
+}

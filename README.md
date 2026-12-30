@@ -1,0 +1,30 @@
+# Bản đồ công nghệ
+
+Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhật. Mỗi khâu làm ra một sản phẩm phần mềm là một tuyến, mỗi công nghệ là một ga.
+
+- 17 tuyến, 212 ga, có tiếng Việt và tiếng Anh
+- Mỗi ga có ưu nhược điểm, cách hoạt động, lưu ý khi dùng thật và so sánh với các ga thay thế được
+- 519 bài học cho 22 ngôn ngữ lập trình và 13 thư viện, công cụ AI
+- Bản đồ toàn mạng phóng to, thu nhỏ được
+
+## Chạy trên máy
+
+Web tĩnh, không có bước build. Mở `index.html`, hoặc chạy một server tĩnh:
+
+```sh
+python -m http.server 8765
+```
+
+## Các file
+
+| File | Nội dung |
+| --- | --- |
+| `data.js`, `data.en.js` | Tuyến, nhóm, ga và mô tả ngắn |
+| `terms.js`, `deep.js`, `history.js` | Từ khóa kỹ thuật, cách hoạt động, lịch sử |
+| `lessons.js` | Bài học và code mẫu |
+| `compare.js` | So sánh từng cặp ga |
+| `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
+| `app.js`, `style.css` | Trang chính và trang đọc |
+| `ban-do.html` | Bản đồ toàn mạng |
+
+Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và dự án GitBucket. Tên và logo thuộc về chủ sở hữu của chúng.

@@ -1,0 +1,352 @@
+// Đường dẫn: #khau-<mã khâu> mở một tuyến, #<mã công nghệ> mở một ga, #doc-<mã công nghệ> mở trang đọc kỹ, #doc-<mã công nghệ>~<số> mở một chương bài học.
+const UI = {
+  vi: {
+    title: "Bản đồ công nghệ", network: "Xem bản đồ toàn mạng",
+    intro: "Mỗi khâu làm ra sản phẩm là một tuyến, mỗi công nghệ là một ga. Bấm vào ga để xem ga đó nổi tiếng vì gì.",
+    search: "Tìm ga muốn đến", empty: "Không có ga nào khớp. Thử từ khác ngắn hơn.", back: "Trang đầu", path: "Đường dẫn", up: "Lên đầu trang",
+    famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Dễ nhầm với",
+    official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
+    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
+    other: "EN", switchTo: "Switch to English",
+    best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
+    where: "Bạn muốn đi đâu?", whereNote: "Không cần đi hết. Mỗi tuyến thường chỉ cần xuống một ga.",
+    trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày"]
+  },
+  en: {
+    title: "Tech map", network: "See the network map",
+    intro: "Each step in making a product is a line, and each technology is a station. Pick a station to see what it's famous for.",
+    search: "Find your station", empty: "No station matches. Try a shorter word.", back: "Home", path: "Breadcrumb", up: "Back to top",
+    famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Easily confused with",
+    official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
+    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
+    other: "VN", switchTo: "Chuyển sang tiếng Việt",
+    best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
+    where: "Where are you going?", whereNote: "You don't need to ride everything. One station per line is usually enough.",
+    trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit"]
+  }
+};
+const TRIPS = [
+  ["thiet-ke", "giao-dien-web", "backend", "database", "ha-tang"],
+  ["thiet-ke", "app", "backend", "database", "phat-hanh"],
+  ["thiet-ke", "app", "kiem-thu", "phat-hanh"],
+  ["thiet-ke", "ngon-ngu", "game", "phat-hanh"],
+  ["ngon-ngu", "ai", "backend", "database", "ha-tang"],
+  ["dong-goi", "ha-tang", "he-dieu-hanh", "cong-vao", "theo-doi"],
+  ["terminal", "editor", "kiem-thu", "dong-goi"]
+];
+
+const $ = (id) => document.getElementById(id);
+const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const items = (list) => `<ul>${list.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+
+// Ghép nội dung theo ngôn ngữ; thiếu bản dịch thì dùng tiếng Việt.
+function build(lang) {
+  return STAGES.map((s) => {
+    const e = lang === "en" && EN_STAGES[s.id];
+    const [name, ask, analogy, what, need, pick, titles] = e || [s.name, s.ask, s.analogy, s.what, s.need, s.pick, s.groups.map((g) => g[0])];
+    const [letter, color, jp, rail] = LINES[s.id];
+    let n = 0;
+    const groups = s.groups.map(([title, techs], i) => [titles[i] || title, techs.map((t) => {
+      const x = lang === "en" && EN_TECHS[t.id];
+      const own = x ? { what: x[0], pros: x[1], cons: x[2], use: x[3], avoid: x[4], confuse: x[5] } : {};
+      const [kind = t.kind, license = "", words = ""] = TERMS[t.id] || [];
+      return { ...t, ...own, name: lang === "en" ? t.name.replace("HTML, CSS, JS thuần", "Plain HTML, CSS, JS") : t.name,
+        kana: KANA[t.id] || "", kind: lang === "en" ? kind : t.kind, license, words, no: String(++n).padStart(2, "0"), find: plain([t.name, t.kind, kind, words, ...(FAMILY[t.id] || []).flat()].join(" ")) };
+    })]);
+    return { id: s.id, name, ask, analogy, what, need, pick, letter, color, jp, rail, groups,
+      short: name.replace(/ \(.*/, ""), find: plain(s.name + " " + name), techs: groups.flatMap((g) => g[1]) };
+  });
+}
+
+let lang = "vi", ui = UI.vi, lines = [];
+
+const code = (s, t) => `<span class="code" aria-hidden="true">${s.letter}<b>${t.no}</b></span>`;
+const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" width="54" height="54" referrerpolicy="no-referrer">` : "";
+const badge = (s) => `<span class="code big" aria-hidden="true">${s.letter}</span>`;
+
+function drawMap() {
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = ui[e.dataset.t]; });
+  $("network").title = ui.network;
+  $("network").setAttribute("aria-label", ui.network);
+  $("search").placeholder = ui.search;
+  $("search").setAttribute("aria-label", ui.search);
+  $("lines").innerHTML = lines.map((s) => `
+    <section class="line" style="--c:${s.color}">
+      <svg class="track" aria-hidden="true"><path/></svg>
+      ${badge(s)}
+      <div class="head"><h2><a href="#khau-${s.id}">${s.name}</a></h2><p>${s.ask}</p></div>
+      ${s.groups.map(([title, techs]) => `
+        <div class="group">
+          ${s.groups.length > 1 ? `<h3>${title}</h3>` : ""}
+          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span>${t.name}</span></a>`).join("")}</div>
+        </div>`).join("")}
+    </section>`).join("");
+  filter();
+}
+
+// Mỗi tuyến là một nét vẽ duy nhất đi qua tâm các vòng tròn, nên không có mối nối nào để lệch.
+function drawTracks() {
+  document.querySelectorAll(".line:not([hidden])").forEach((el) => {
+    const box = el.getBoundingClientRect();
+    const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; };
+    const [x, y] = mid(el.querySelector(".code.big")), curve = 26;
+    const rows = new Map();
+    el.querySelectorAll(".stop:not([hidden]) .code").forEach((c) => { const [cx, cy] = mid(c); rows.set(Math.round(cy), [cx, cy]); });
+    const d = [...rows.values()].map(([cx, cy]) => small.matches ? `M${x} ${y}V${cy}` : `M${x} ${y}V${cy - curve}Q${x} ${cy} ${x + curve} ${cy}H${cx}`);
+    el.querySelector(".track path").setAttribute("d", d.join(""));
+  });
+}
+
+// Ẩn ga không khớp, đánh dấu tuyến cuối còn hiện để đường chấm dừng đúng chỗ, rồi vẽ lại đường tàu.
+function filter() {
+  const q = plain($("search").value.trim());
+  const any = (els) => [...els].some((e) => !e.hidden);
+  const sections = [...document.querySelectorAll(".line")];
+  sections.forEach((el, i) => {
+    const s = lines[i], whole = s.find.includes(q);
+    el.querySelectorAll(".stop").forEach((a, j) => { a.hidden = !(whole || s.techs[j].find.includes(q)); });
+    const groups = el.querySelectorAll(".group");
+    groups.forEach((g) => { g.hidden = !any(g.querySelectorAll(".stop")); });
+    el.hidden = !any(groups);
+  });
+  const last = sections.findLast((e) => !e.hidden);
+  sections.forEach((e) => e.classList.toggle("last", e === last));
+  $("empty").hidden = !!last;
+  drawTracks();
+}
+
+const sign = (top, sides = "") => `<div class="sign"><div class="plate">${top}</div><div class="band"></div>${sides}</div>`;
+// Thanh trên cùng: đường về trang đầu, về tuyến, về ga, kèm nút đổi ngôn ngữ.
+const crumbs = (steps) => `<div class="crumbs"><nav aria-label="${ui.path}">${steps.map(([to, name]) => to ? `<a href="${to}">${name}</a>` : `<span aria-current="page">${name}</span>`).join("")}</nav>${langButton()}</div>`;
+const langButton = () => `<button type="button" class="lang" title="${ui.switchTo}" aria-label="${ui.switchTo}">${ui.other}</button>`;
+const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
+
+function stationView(s, t) {
+  const i = s.techs.indexOf(t);
+  const side = (o, label) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${o.name}<small>${s.letter}-${o.no}</small></a>` : "<span></span>";
+  return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
+    `<nav class="sides">${side(s.techs[i - 1], ui.prev)}${side(s.techs[i + 1], ui.next)}</nav>`) + `
+    <p class="famous"><span>${ui.famous}</span>${t.pros[0]}</p>
+    <p>${t.what}</p>
+    <p><a class="read-more" href="#doc-${t.id}">${ui.read} ${t.name}</a></p>
+    ${FAMILY[t.id] ? `<section class="family"><h3>${ui.family}</h3>${family(t)}</section>` : ""}
+    <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>
+    <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
+    <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official}</a></p>`;
+}
+
+// Bảng của cả tuyến: điểm mạnh và cái giá của từng ga.
+const compareTable = (s) => `
+    <table>
+      <thead><tr><td></td><th scope="col">${ui.best}</th><th scope="col">${ui.cost}</th></tr></thead>
+      <tbody>${s.techs.map((t) => `<tr><th scope="row"><a href="#${t.id}">${code(s, t)}<span>${t.name}</span></a></th>
+        <td data-l="${ui.best}">${t.pros[0]}</td><td data-l="${ui.cost}">${t.cons[0]}</td></tr>`).join("")}</tbody>
+    </table>`;
+// Bảng của một ga: so ga đang mở với từng ga thay thế được cho nó, ga cùng nhóm đứng trước.
+function versusTable(s, t) {
+  const at = lang === "en" ? 2 : 0, group = s.groups.find((g) => g[1].includes(t))[1], rows = [];
+  for (const line of lines) for (const o of line.techs) {
+    const straight = VERSUS[`${t.id}/${o.id}`], pair = straight || VERSUS[`${o.id}/${t.id}`];
+    if (pair) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);
+  }
+  rows.sort((a, b) => group.includes(b[1]) - group.includes(a[1]));
+  return rows.length ? `
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">${ui.pickWhen(t.name)}</th><th scope="col">${ui.pickOther}</th></tr></thead>
+      <tbody>${rows.map(([line, o, mine, theirs]) => `<tr><th scope="row"><a href="#doc-${o.id}">${line === s ? code(line, o) : code(line, o).replace("<span ", `<span style="--c:${line.color}" `)}<span>${o.name}</span></a></th>
+        <td data-l="${ui.pickWhen(t.name)}">${escape(mine)}</td><td data-l="${ui.pickWhen(o.name)}">${escape(theirs)}</td></tr>`).join("")}</tbody>
+    </table>` : "";
+}
+const family = (t) => `<dl>${FAMILY[t.id].map(([name, vi, en]) => row(name, lang === "en" ? en : vi)).join("")}</dl>`;
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const md = (text) => escape(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+// Tô màu cú pháp: chú thích, chuỗi, số, từ khóa, tên hàm, tên class. Không phân tích đầy đủ, chỉ đủ để dễ đọc.
+const WORDS = "and as assert async await break case catch class const continue def default del do elif else enum except export extends finally fn for foreach from func function if impl implements import in instanceof interface is keyof lambda let match mut namespace new not of or package pass private protected pub public raise readonly return satisfies static struct super switch throw try type typeof use using var void while with yield True False None true false null undefined nil this self SELECT FROM WHERE INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE JOIN ON GROUP ORDER BY LIMIT AND OR NOT PRIMARY KEY RUN COPY CMD WORKDIR EXPOSE ENV ENTRYPOINT".split(" ").join("|");
+// Từ khóa riêng của từng ngôn ngữ, thêm vào danh sách chung ở trên.
+const MORE = {
+  java: "abstract boolean byte char double extends final int long permits record sealed short synchronized throws when",
+  csharp: "abstract base bool decimal double foreach init int is long object out override params record ref required sealed string virtual when",
+  go: "any bool chan defer fallthrough float64 go goto int map range rune select string type",
+  c: "bool char double extern float goto int long short signed sizeof typedef union unsigned void",
+  cpp: "auto bool char concept constexpr double explicit friend inline int long mutable noexcept operator override requires sizeof template typename unsigned virtual",
+  rust: "bool crate dyn loop move self ref str trait unsafe where char i32 i64 u8 u16 u32 u64 f64 usize",
+  zig: "comptime errdefer orelse test union bool u8 u16 u32 i32 f32 f64 usize type",
+  php: "echo abstract final match require trait use unset isset empty string int float bool array callable",
+  ruby: "begin end elsif ensure include module next redo rescue retry then unless until undef",
+  lua: "do end elseif goto local repeat then until",
+  kotlin: "fun by companion data init inline internal is lateinit object open operator override sealed suspend val when where",
+  swift: "actor any associatedtype didSet extension fileprivate guard init inout internal lazy mutating nonisolated override protocol repeat some subscript throws where",
+  dart: "abstract base bool double external extension factory final get hide int late mixin num on operator part required rethrow sealed set show sync when dynamic",
+  scala: "abstract derives do end extension final given implicit lazy object override sealed then trait using val with",
+  elixir: "alias cond defimpl defmodule defp defprotocol defstruct do end fn import quote raise receive rescue require unless unquote use when",
+  haskell: "data deriving do infixl infixr instance module newtype of qualified then where",
+  r: "repeat next TRUE FALSE NULL NA Inf library",
+  julia: "abstract begin baremodule do end elseif global isa local macro module mutable nothing primitive quote using where",
+  solidity: "address anonymous bool bytes32 calldata constant constructor contract emit error event external immutable int256 internal is mapping memory modifier payable pragma pure returns revert solidity storage uint uint96 uint256 unchecked view virtual override"
+};
+const HASH = "(?<=^|\\s)#.*", DASH = "(?<=^|\\s)--.*";
+const NOTES = { python: "#.*", ruby: HASH, r: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH };
+for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt"]) NOTES[id] = NOTES.python;
+MORE.cuda = MORE.cpp + " " + MORE.c;
+const paint = (text, id) => {
+  const python = !id && /^\s*(def |import \w+( as|$)|from \w[\w.]* import)|print\(/m.test(text) && !/[{;]$/m.test(text);
+  const notes = NOTES[id] || (python ? "#.*" : "(?<![:\\w])\\/\\/.*|\\/\\*[^]*?\\*\\/|(?<=^|\\s)(?:#|--)(?= ).*|<!--[^]*?-->");
+  const words = MORE[id] ? WORDS + "|" + MORE[id].replaceAll(" ", "|") : WORDS;
+  const rule = new RegExp(`(${notes})|("""[^]*?"""|"(?:\\\\.|[^"\\\\\\n])*"|(?<![\\w&<])'(?:\\\\.|[^'\\\\\\n])*'|\`(?:\\\\.|[^\`\\\\])*\`)|\\b(\\d[\\d_.]*(?:e[+-]?\\d+)?n?)\\b|(?<![.\\w-])(${words})(?![\\w(=-]|(?<!\\b(?:else|try|finally|except|default|None|True|False)):)|(?<![\\w])([A-Za-z_]\\w*)(?=\\()|\\b([A-Z][a-z]\\w*)\\b`, "gm");
+  let at = 0, html = "";
+  for (const m of text.matchAll(rule)) {
+    html += escape(text.slice(at, m.index)) + `<i class="${"csnkft"[m.slice(1).findIndex((x) => x !== undefined)]}">${escape(m[0])}</i>`;
+    at = m.index + m[0].length;
+  }
+  return html + escape(text.slice(at));
+};
+const say = (vi, en) => lang === "en" ? en : vi;
+const figure = (title, text, out, kind, id) => `<figure><figcaption>${kind === "sh" ? "Shell" : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${paint(text, kind === "sh" ? "" : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
+
+function chapterView(t, n) {
+  const book = LESSONS[t.id], [vi, en, list] = book[n - 1];
+  const go = (i, label) => `<a href="#doc-${t.id}${i ? "~" + i : ""}">${label}<b>${i ? say(book[i - 1][0], book[i - 1][1]) : ui.overview}</b></a>`;
+  return `
+      <p class="kicker"><a href="#doc-${t.id}">${t.name}</a>, ${ui.chapter.toLowerCase()} ${n}/${book.length}</p>
+      <div class="name"><h1>${say(vi, en)}</h1>${logo(t)}</div>
+      ${list.map(([hv, he, tv, te, blocks]) => `<section class="lesson"><h2>${say(hv, he)}</h2><p>${md(say(tv, te))}</p>${blocks.map(([c, out, kind]) => figure(t.name, c, out, kind, t.id)).join("")}</section>`).join("")}
+      <nav class="turn">${go(n - 1, n > 1 ? `${ui.chapter} ${n - 1}` : t.name)}${n < book.length ? go(n + 1, `${ui.chapter} ${n + 1}`) : ""}</nav>`;
+}
+
+function readerView(s, t, n) {
+  const deep = DEEP[t.id], part = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t);
+  const chapters = (cls) => book.map(([vi, en], i) => `<a class="${cls}" href="#doc-${t.id}~${i + 1}"${i + 1 === n ? ' aria-current="page"' : ""}>${say(vi, en)}</a>`);
+  return `
+    ${crumbs([["#", ui.back], [`#khau-${s.id}`, s.short], [n && `#doc-${t.id}`, t.name]])}
+    <nav class="rail" aria-label="${ui.line} ${s.letter}">
+      <ol>${s.techs.map((o) => `<li><a href="#doc-${o.id}"${o === t ? ` aria-current="${n ? "true" : "page"}"` : ""}>${code(s, o)}<span>${o.name}</span></a>${o === t && book ? chapters("sub").join("") : ""}</li>`).join("")}</ol>
+    </nav>
+    <div class="text">${n ? chapterView(t, n) : `
+      <div class="name"><h1>${t.name}</h1>${logo(t)}</div>
+      <p class="kana" lang="ja">${t.kana}</p>
+      <p class="lead">${t.what}</p>
+      ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
+      ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : ""}
+      ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(name, escape(say(v, e)))).join("")}</dl>`)).join("")}
+      ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
+      ${how ? part(ui.how, `<p>${escape(how)}</p>`) : ""}
+      ${practice ? part(ui.practice, `<p>${escape(practice)}</p>`) : ""}
+      ${deep && deep.code ? part(ui.sample, figure(deep.code[0], deep.code[1])) : ""}
+      ${part(ui.when, `<dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
+        <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>`)}
+      ${part(ui.facts, `<dl>${row(ui.kind, t.kind)}${t.license ? row(ui.license, t.license) : ""}${t.words ? row(ui.terms, t.words) : ""}
+        ${row(ui.official, `<a href="${t.url}" target="_blank" rel="noopener">${t.url.replace("https://", "")}</a>`)}</dl>`)}
+      ${versus ? part(ui.compare, versus) : ""}`}
+    </div>`;
+}
+
+function lineView(s) {
+  return sign(`<h2>${s.short}</h2><p>${ui.line} ${s.letter}, ${s.techs.length} ${ui.stations}</p>`) + `
+    <p class="famous"><span>${ui.like}</span>${s.analogy}</p>
+    <p>${s.what}</p>
+    <dl>${row(ui.need, s.need)}${row(ui.pick, s.pick)}</dl>
+    ${compareTable(s)}
+    <p class="note">${ui.color} <span lang="ja">${s.jp}</span> (${s.rail})</p>`;
+}
+
+function homeView() {
+  return sign(`<h2>${ui.where}</h2><p>${ui.whereNote}</p>`) + TRIPS.map((ids, i) => `
+    <section class="trip"><h3>${ui.trips[i]}</h3><ol>${ids.map((id) => {
+      const s = lines.find((l) => l.id === id);
+      return `<li style="--c:${s.color}"><a href="#khau-${s.id}">${badge(s)}<span>${s.short}</span></a></li>`;
+    }).join("")}</ol></section>`).join("");
+}
+
+// Điện thoại: bản đồ bị ẩn khi xem chi tiết, nên nhớ vị trí cuộn để quay lại đúng chỗ.
+const small = matchMedia("(max-width: 1200px)");
+let mapScroll = 0;
+// Vẽ lại đường tàu khi bản đồ đổi kích thước, hiện lại, hoặc chữ đổi chiều cao do font vừa tải xong.
+new ResizeObserver(drawTracks).observe($("lines"));
+small.addEventListener("change", drawTracks);
+$("lines").addEventListener("click", () => { mapScroll = scrollY; });
+
+function show(moved) {
+  const hash = location.hash.slice(1), [key, chapter] = hash.replace(/^doc-/, "").split("~"), detail = $("detail"), reader = $("reader");
+  const s = lines.find((l) => key === `khau-${l.id}` || l.techs.some((t) => t.id === key));
+  const t = s && s.techs.find((x) => x.id === key);
+  const reading = !!t && hash.startsWith("doc-"), n = reading && LESSONS[key]?.[chapter - 1] ? +chapter : 0, was = document.body.classList.contains("reading");
+  if (reading && !was && !small.matches) mapScroll = scrollY;
+  document.body.classList.toggle("reading", reading);
+  reader.innerHTML = reading ? readerView(s, t, n) : "";
+  reader.style.setProperty("--c", s ? s.color : "");
+  document.body.style.setProperty("--line", s ? s.color : "");
+  detail.style.setProperty("--c", s ? s.color : "#ff9500");
+  detail.innerHTML = (s ? crumbs(t ? [["#", ui.back], [`#khau-${s.id}`, s.short]] : [["#", ui.back]]) : "") + (t ? stationView(s, t) : s ? lineView(s) : homeView());
+  document.body.classList.toggle("open", !!s);
+  drawTracks();
+  document.title = (n ? say(...LESSONS[key][n - 1]) + " | " : "") + (t ? t.name + " | " : s ? s.short + " | " : "") + ui.title;
+  document.querySelectorAll("#lines a").forEach((a) =>
+    a.getAttribute("href") === `#${key}` ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  // Cuộn thanh tuyến tới ga và chương đang đọc (điện thoại: thanh nằm ngang).
+  if (reading) { const rail = reader.querySelector(".rail"), now = rail.querySelector("[aria-current=page]"), li = rail.querySelector("[aria-current]").parentNode, ol = li.parentNode; rail.scrollTop += now.getBoundingClientRect().top - rail.getBoundingClientRect().top - rail.clientHeight / 2; ol.scrollLeft = li.offsetLeft - ol.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2; }
+  if (!moved) return;
+  detail.scrollTop = 0;
+  if (reading) {
+    reader.focus({ preventScroll: true });
+    return scrollTo(0, 0);
+  }
+  if (was && !small.matches) scrollTo(0, s ? mapScroll : 0);
+  if (s) detail.focus({ preventScroll: true });
+  if (small.matches) scrollTo(0, s ? 0 : mapScroll);
+}
+
+function setLang(next) {
+  lang = next in UI ? next : "vi";
+  ui = UI[lang];
+  lines = build(lang);
+  document.documentElement.lang = lang;
+  $("lang").innerHTML = langButton();
+  $("up").title = ui.up;
+  $("up").setAttribute("aria-label", ui.up);
+  try { localStorage.setItem("lang", lang); } catch { /* trình duyệt chặn lưu trữ: vẫn dùng được, chỉ không nhớ lựa chọn */ }
+  drawMap();
+  show(false);
+}
+
+// Đổi ngôn ngữ ở đâu cũng được, mục đang đọc vẫn đứng nguyên chỗ trên màn hình.
+document.addEventListener("click", (e) => {
+  const button = e.target.closest?.(".lang");
+  if (!button) return;
+  const box = ["reader", "detail", "lang"].find((id) => $(id).contains(button)), inner = $("detail").scrollTop;
+  const parts = () => [...$("reader").querySelectorAll(".text section")], top = (el) => el.getBoundingClientRect().top;
+  const i = parts().findLastIndex((el) => top(el) < innerHeight / 3), before = i < 0 ? 0 : top(parts()[i]);
+  setLang(lang === "vi" ? "en" : "vi");
+  if (i >= 0) scrollBy(0, top(parts()[i]) - before);
+  $("detail").scrollTop = inner;
+  $(box).querySelector(".lang").focus({ preventScroll: true });
+});
+$("reader").addEventListener("click", async (e) => {
+  if (!e.target.matches(".copy")) return;
+  let done = ui.copied;
+  try { await navigator.clipboard.writeText(e.target.closest("figure").querySelector("code").textContent); } catch { done = ui.copyFail; }
+  e.target.textContent = done;
+  setTimeout(() => { e.target.textContent = ui.copy; }, 1600);
+});
+// Logo tải lỗi (mất mạng, icon đổi tên) thì bỏ đi thay vì hiện khung ảnh hỏng.
+document.addEventListener("error", (e) => { if (e.target.matches?.(".logo")) e.target.remove(); }, true);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("reading")) location.hash = location.hash.replace("#doc-", "#").replace(/~.*/, "");
+});
+// Nút lên đầu trang chỉ hiện khi đã cuộn quá một màn hình rưỡi.
+addEventListener("scroll", () => $("up").classList.toggle("on", scrollY > innerHeight * 1.5), { passive: true });
+$("up").addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+$("search").addEventListener("input", filter);
+// Bấm tên trang: về trang đầu, bỏ luôn từ khóa đang lọc.
+$("home").addEventListener("click", () => { $("search").value = ""; filter(); });
+addEventListener("hashchange", () => show(true));
+// Quay lại từ bản đồ toàn mạng bằng nút Back: theo ngôn ngữ vừa chọn ở trang kia.
+addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  try { const now = localStorage.getItem("lang"); if (now && now !== lang) setLang(now); } catch { /* giữ nguyên ngôn ngữ */ }
+});
+
+let saved = "vi";
+try { saved = localStorage.getItem("lang") || "vi"; } catch { /* như trên */ }
+setLang(saved);

@@ -1,0 +1,296 @@
+// Lịch sử ngắn của từng ngôn ngữ và ga AI: mã ga: [tiếng Việt, tiếng Anh].
+const HISTORY = {
+  python: ["Guido van Rossum bắt đầu viết Python cuối năm 1989 tại viện CWI (Hà Lan) và công bố bản đầu năm 1991. Tên lấy từ nhóm hài Monty Python, không phải con trăn. Python 3 ra năm 2008, cố ý không tương thích với Python 2, và Python 2 ngừng hỗ trợ từ đầu năm 2020. Bản 3.15 phát hành tháng 10/2026. Bản mặc định, CPython, viết bằng C.",
+    "Guido van Rossum started Python in late 1989 at CWI in the Netherlands and released it in 1991. The name comes from Monty Python, not the snake. Python 3 arrived in 2008, deliberately incompatible with Python 2, whose support ended at the start of 2020. Version 3.15 came out in October 2026. The default implementation, CPython, is written in C."],
+  javascript: ["Brendan Eich viết bản đầu tiên trong khoảng 10 ngày vào tháng 5/1995 tại Netscape. Tên gọi ăn theo Java vì lý do tiếp thị, hai ngôn ngữ gần như không liên quan. Chuẩn hóa thành ECMAScript năm 1997, thay đổi lớn nhất là ES2015. Node.js (2009) đưa JavaScript ra ngoài trình duyệt. Engine phổ biến nhất, V8, viết bằng C++.",
+    "Brendan Eich wrote the first version in about 10 days in May 1995 at Netscape. The name borrowed from Java for marketing; the two are barely related. It was standardised as ECMAScript in 1997, with ES2015 the largest update. Node.js (2009) took it out of the browser. The most common engine, V8, is written in C++."],
+  typescript: ["Microsoft công bố năm 2012, do Anders Hejlsberg (cha đẻ C#) dẫn dắt, để viết ứng dụng JavaScript lớn dễ hơn. Compiler ban đầu viết bằng chính TypeScript. Tháng 7/2026, bản 7.0 ra mắt với compiler viết lại bằng Go, Microsoft cho biết build đầy đủ thường nhanh hơn 8 đến 12 lần.",
+    "Microsoft announced it in 2012, led by Anders Hejlsberg, the creator of C#, to make large JavaScript apps manageable. The compiler was first written in TypeScript itself. In 2025 Microsoft announced a rewrite in Go that compiles around 10 times faster."],
+  php: ["Rasmus Lerdorf viết một bộ công cụ bằng C năm 1994 để theo dõi lượt xem trang cá nhân, nên tên gốc là Personal Home Page. Zeev Suraski và Andi Gutmans viết lại phần lõi cho PHP 3 (1998). PHP 7 (2015) nhanh gấp đôi bản trước, PHP 8 (2020) thêm JIT.",
+    "Rasmus Lerdorf wrote a set of C tools in 1994 to track visits to his page, hence Personal Home Page. Zeev Suraski and Andi Gutmans rewrote the core for PHP 3 (1998). PHP 7 (2015) doubled the speed and PHP 8 (2020) added a JIT."],
+  ruby: ["Yukihiro Matsumoto (Matz) phát hành năm 1995 tại Nhật, với mục tiêu làm lập trình viên thấy vui khi viết code. Ruby nổi tiếng toàn cầu nhờ Ruby on Rails (2004). Bản chính, CRuby, viết bằng C.",
+    "Yukihiro Matsumoto (Matz) released it in Japan in 1995, aiming to make programmers happy. Ruby became known worldwide through Ruby on Rails (2004). The main implementation, CRuby, is written in C."],
+  lua: ["Ra đời năm 1993 tại đại học PUC-Rio, Brazil. Lua nghĩa là mặt trăng trong tiếng Bồ Đào Nha. Viết bằng ANSI C thuần để nhúng được ở mọi nơi, nên có mặt trong World of Warcraft, Redis, Nginx, Neovim.",
+    "Created in 1993 at PUC-Rio in Brazil. Lua means moon in Portuguese. It is written in plain ANSI C so it embeds anywhere, which put it in World of Warcraft, Redis, Nginx and Neovim."],
+  go: ["Robert Griesemer, Rob Pike và Ken Thompson (đồng tác giả Unix) bắt đầu tại Google năm 2007, vì chán cảnh chờ C++ biên dịch. Mở mã nguồn năm 2009, bản 1.0 năm 2012, thêm generics năm 2022. Compiler ban đầu viết bằng C, từ bản 1.5 viết bằng chính Go.",
+    "Robert Griesemer, Rob Pike and Ken Thompson, co-creator of Unix, started it at Google in 2007, tired of waiting for C++ builds. Open-sourced in 2009, 1.0 in 2012, generics in 2022. The compiler began in C and has been written in Go since version 1.5."],
+  java: ["James Gosling và nhóm tại Sun Microsystems bắt đầu năm 1991 với tên Oak, dành cho thiết bị điện tử gia dụng. Ra mắt năm 1995 cùng khẩu hiệu \"viết một lần, chạy mọi nơi\". Oracle mua Sun năm 2010. Từ 2018, mỗi sáu tháng có một bản mới. Máy ảo HotSpot viết bằng C++.",
+    "James Gosling's team at Sun Microsystems started it in 1991 as Oak, for consumer electronics. It launched in 1995 with the slogan \"write once, run anywhere\". Oracle bought Sun in 2010. Since 2018 there is a release every six months. The HotSpot virtual machine is written in C++."],
+  csharp: ["Microsoft giới thiệu năm 2000 cùng .NET, do Anders Hejlsberg thiết kế. Ban đầu chỉ chạy trên Windows, tới .NET Core (2016) mới đa nền tảng và mã nguồn mở. async/await xuất hiện ở C# 5 (2012), sau đó nhiều ngôn ngữ khác học theo. Compiler Roslyn viết bằng C#.",
+    "Microsoft introduced it in 2000 with .NET, designed by Anders Hejlsberg. It ran only on Windows until .NET Core (2016) made it cross-platform and open source. async/await arrived in C# 5 (2012) and was later adopted by many languages. The Roslyn compiler is written in C#."],
+  scala: ["Martin Odersky thiết kế tại EPFL (Thụy Sĩ) từ 2001, phát hành khoảng 2004. Tên ghép từ \"scalable language\". Phổ biến nhờ Twitter và Apache Spark, vốn viết bằng Scala. Scala 3 (2021) thay compiler và làm gọn cú pháp.",
+    "Martin Odersky designed it at EPFL in Switzerland from 2001 and released it around 2004. The name comes from \"scalable language\". Twitter and Apache Spark, itself written in Scala, made it popular. Scala 3 (2021) brought a new compiler and cleaner syntax."],
+  elixir: ["José Valim, từng ở nhóm phát triển Rails, bắt đầu năm 2011 và ra bản 1.0 năm 2014. Elixir chạy trên máy ảo của Erlang, thứ Ericsson làm từ thập niên 1980 cho tổng đài điện thoại, nên thừa hưởng khả năng chịu lỗi.",
+    "José Valim, a former Rails core member, started it in 2011 and shipped 1.0 in 2014. It runs on the virtual machine of Erlang, built by Ericsson in the 1980s for telephone switches, and inherits its fault tolerance."],
+  haskell: ["Một ủy ban học thuật lập ra năm 1987 để thống nhất các ngôn ngữ hàm lazy đang phân tán, bản đặc tả đầu tiên ra năm 1990. Tên theo nhà logic học Haskell Curry. Compiler chính, GHC, chủ yếu viết bằng Haskell. Ý tưởng của nó ảnh hưởng tới Rust, Swift, Scala.",
+    "An academic committee formed in 1987 to unify the scattered lazy functional languages, publishing the first report in 1990. It is named after the logician Haskell Curry. The main compiler, GHC, is mostly written in Haskell. Its ideas influenced Rust, Swift and Scala."],
+  c: ["Dennis Ritchie tạo ra tại Bell Labs khoảng 1972, phát triển từ ngôn ngữ B, để viết lại Unix. Cuốn sách của Kernighan và Ritchie (1978) là chuẩn không chính thức cho tới khi có ANSI C năm 1989. Bản chuẩn mới nhất là C23. Linux, CPython và SQLite đều viết bằng C.",
+    "Dennis Ritchie created it at Bell Labs around 1972, evolving the B language, to rewrite Unix. Kernighan and Ritchie's 1978 book was the informal standard until ANSI C in 1989. The latest standard is C23. Linux, CPython and SQLite are all written in C."],
+  cpp: ["Bjarne Stroustrup bắt đầu năm 1979 tại Bell Labs với tên \"C with Classes\", đổi tên thành C++ năm 1983. Chuẩn ISO đầu tiên năm 1998. C++11 thay đổi lớn cách viết với auto, lambda, smart pointer, và từ đó cứ ba năm có một chuẩn mới.",
+    "Bjarne Stroustrup started it in 1979 at Bell Labs as \"C with Classes\", renamed C++ in 1983. The first ISO standard came in 1998. C++11 changed the style with auto, lambdas and smart pointers, and a new standard has followed every three years."],
+  rust: ["Graydon Hoare bắt đầu như dự án cá nhân năm 2006, Mozilla tài trợ từ 2009, bản 1.0 ra tháng 5/2015. Compiler đầu tiên viết bằng OCaml, sau đó viết lại bằng chính Rust. Rust Foundation lập năm 2021, và nhân Linux bắt đầu nhận code Rust từ cuối 2022.",
+    "Graydon Hoare began it as a personal project in 2006, Mozilla sponsored it from 2009, and 1.0 shipped in May 2015. The first compiler was written in OCaml, then rewritten in Rust. The Rust Foundation formed in 2021, and the Linux kernel has accepted Rust code since late 2022."],
+  zig: ["Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. Bun và TigerBeetle là hai dự án nổi tiếng từng xây trên Zig.",
+    "Andrew Kelley announced it in 2016, wanting a replacement for C without macros or hidden behaviour. The nonprofit Zig Software Foundation formed in 2020. The compiler began in C++ and is now written in Zig. Bun and TigerBeetle are two well-known projects built with it."],
+  swift: ["Chris Lattner, tác giả LLVM, bắt đầu tại Apple năm 2010. Apple công bố ở WWDC 2014 để thay Objective-C và mở mã nguồn cuối năm 2015. Từ Swift 5 (2019) ABI đã ổn định. Compiler viết bằng C++ và Swift, dùng LLVM.",
+    "Chris Lattner, author of LLVM, started it at Apple in 2010. Apple announced it at WWDC 2014 to replace Objective-C and open-sourced it in late 2015. The ABI has been stable since Swift 5 (2019). The compiler is written in C++ and Swift on LLVM."],
+  kotlin: ["JetBrains công bố năm 2011 vì muốn một ngôn ngữ gọn hơn Java cho chính sản phẩm của họ. Tên theo đảo Kotlin gần Saint Petersburg. Bản 1.0 ra năm 2016, Google hỗ trợ chính thức trên Android từ 2017 và ưu tiên Kotlin từ 2019.",
+    "JetBrains announced it in 2011, wanting something more concise than Java for its own products. It is named after Kotlin Island near Saint Petersburg. Version 1.0 came in 2016; Google made it official for Android in 2017 and preferred it from 2019."],
+  dart: ["Lars Bak và Kasper Lund giới thiệu tại Google năm 2011 với tham vọng thay JavaScript trong trình duyệt. Mục tiêu đó không thành, nhưng Dart sống lại nhờ Flutter. Dart 3 (2023) bắt buộc null safety.",
+    "Lars Bak and Kasper Lund introduced it at Google in 2011, hoping to replace JavaScript in the browser. That failed, but Flutter gave Dart a second life. Dart 3 (2023) made null safety mandatory."],
+  r: ["Ross Ihaka và Robert Gentleman viết tại đại học Auckland (New Zealand) đầu thập niên 1990, dựa trên ngôn ngữ S của Bell Labs. Tên lấy từ chữ cái đầu tên hai tác giả và cũng chơi chữ với S. Bản 1.0 ra năm 2000. Lõi viết bằng C, Fortran và R.",
+    "Ross Ihaka and Robert Gentleman wrote it at the University of Auckland in the early 1990s, based on Bell Labs' S language. The name takes the authors' initials and plays on S. Version 1.0 came in 2000. The core is written in C, Fortran and R."],
+  julia: ["Jeff Bezanson, Stefan Karpinski, Viral Shah và Alan Edelman bắt đầu tại MIT năm 2009, công bố năm 2012, bản 1.0 năm 2018. Mục tiêu là bỏ cảnh viết thử bằng Python rồi viết lại bằng C++ cho nhanh. Chữ \"Ju\" trong tên Jupyter lấy từ Julia.",
+    "Jeff Bezanson, Stefan Karpinski, Viral Shah and Alan Edelman started it at MIT in 2009, announced it in 2012 and shipped 1.0 in 2018. The goal was to stop prototyping in Python and rewriting in C++ for speed. The \"Ju\" in Jupyter comes from Julia."],
+  solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
+    "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
+  numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
+  pandas: ["Wes McKinney bắt đầu viết năm 2008 khi làm ở quỹ đầu tư AQR, mở mã nguồn năm 2009. Tên lấy từ \"panel data\", thuật ngữ kinh tế lượng.", "Wes McKinney began it in 2008 at the investment firm AQR and open-sourced it in 2009. The name comes from \"panel data\", a term in econometrics."],
+  pytorch: ["Kế thừa Torch, thư viện viết bằng Lua. Nhóm AI của Facebook công bố bản Python đầu năm 2017 và nhanh chóng được giới nghiên cứu ưa chuộng vì viết như Python thường. Từ năm 2022 dự án thuộc PyTorch Foundation, trực thuộc Linux Foundation.", "The successor to Torch, a Lua library. Facebook's AI group released the Python version in early 2017, and researchers adopted it quickly because it reads like ordinary Python. Since 2022 it has belonged to the PyTorch Foundation, part of the Linux Foundation."],
+  tensorflow: ["Google Brain phát triển để thay hệ thống nội bộ DistBelief, mở mã nguồn tháng 11 năm 2015. Bản 1 bắt dựng graph trước rồi mới chạy; bản 2.0 năm 2019 chuyển sang chạy từng lệnh ngay và lấy Keras làm API chính.", "Built by Google Brain to replace its internal DistBelief system and open-sourced in November 2015. Version 1 required building a graph before running it; version 2.0 in 2019 switched to immediate execution with Keras as the main API."],
+  keras: ["François Chollet phát hành năm 2015, ban đầu chạy trên Theano. Sau đó Keras được đưa vào TensorFlow. Keras 3 cuối năm 2023 quay lại hướng nhiều backend: TensorFlow, JAX, PyTorch.", "Released by François Chollet in 2015, first running on Theano. It later became part of TensorFlow. Keras 3 in late 2023 returned to supporting several backends: TensorFlow, JAX and PyTorch."],
+  jax: ["Nhóm nghiên cứu ở Google phát hành năm 2018, nối tiếp Autograd, thư viện tính đạo hàm cho code NumPy. Google DeepMind dùng JAX cho nhiều nghiên cứu lớn.", "Released in 2018 by researchers at Google as a follow-up to Autograd, a library that differentiated NumPy code. Google DeepMind uses JAX for much of its research."],
+  huggingface: ["Thành lập năm 2016 để làm chatbot cho thiếu niên, tên lấy từ emoji ôm. Năm 2018 nhóm phát hành bản PyTorch của BERT, thứ sau này thành thư viện Transformers, rồi chuyển hẳn sang làm nền tảng chia sẻ model.", "Founded in 2016 to build a chatbot for teenagers and named after the hugging emoji. In 2018 the team released a PyTorch version of BERT that grew into the Transformers library, and the company turned to hosting models."],
+  sklearn: ["Khởi đầu là dự án Google Summer of Code của David Cournapeau năm 2007. Viện INRIA của Pháp tiếp quản và ra bản công khai đầu tiên năm 2010.", "It began as David Cournapeau's Google Summer of Code project in 2007. France's INRIA took it over and made the first public release in 2010."],
+  opencv: ["Gary Bradski khởi xướng tại Intel năm 1999, công bố năm 2000. Dự án do cộng đồng và tổ chức phi lợi nhuận OpenCV.org duy trì.", "Started by Gary Bradski at Intel in 1999 and made public in 2000. It is maintained by the community and the non-profit OpenCV.org."],
+  cuda: ["NVIDIA giới thiệu tháng 11 năm 2006 và phát hành bộ công cụ năm 2007, cho phép dùng GPU để tính toán thay vì chỉ vẽ hình. Năm 2012, AlexNet huấn luyện trên hai GPU GeForce thắng cuộc thi ImageNet và mở đầu làn sóng deep learning.", "NVIDIA introduced it in November 2006 and released the toolkit in 2007, opening GPUs to general computing rather than graphics alone. In 2012 AlexNet, trained on two GeForce GPUs, won the ImageNet contest and started the deep learning wave."],
+  cudnn: ["NVIDIA phát hành năm 2014 để các framework thời đó như Caffe không phải tự viết kernel cho từng đời GPU.", "NVIDIA released it in 2014 so that frameworks of the time, such as Caffe, needn't write kernels for each GPU generation."],
+  tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
+  anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
+};
+
+// Bảng thêm trong trang đọc kỹ: mã ga: [[tên bảng Việt, tên bảng Anh, [[mục, Việt, Anh]…]]…].
+const TABLES = {
+  javascript: [
+    ["Engine và runtime", "Engines and runtimes", [
+      ["V8", "Engine của Google, viết bằng C++. Chạy trong Chrome, Edge, Node.js, Deno.", "Google's engine, written in C++. Runs in Chrome, Edge, Node.js and Deno."],
+      ["SpiderMonkey", "Engine của Firefox, là engine JavaScript đầu tiên.", "Firefox's engine, and the first JavaScript engine ever."],
+      ["JavaScriptCore", "Engine của Safari, Bun cũng dùng.", "Safari's engine, also used by Bun."],
+      ["Node.js, Deno, Bun", "Runtime: engine cộng thêm API về file, mạng, process để chạy ngoài trình duyệt.", "Runtimes: an engine plus file, network and process APIs for running outside the browser."],
+      ["ECMAScript", "Tên bản đặc tả ngôn ngữ, ra bản mới mỗi năm (ES2015 còn gọi là ES6). JavaScript là hiện thực của nó.", "The language specification, updated yearly (ES2015 is also called ES6). JavaScript implements it."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Giao diện web", "React, Vue, Svelte, Angular, SolidJS. Có render phía server thì Next.js, Nuxt.", "React, Vue, Svelte, Angular and SolidJS. For server rendering, Next.js and Nuxt."],
+      ["Server, API", "Express, Fastify, Hono cho API gọn. NestJS cho dự án lớn có cấu trúc.", "Express, Fastify and Hono for lean APIs. NestJS for large structured projects."],
+      ["Database", "Prisma, Drizzle làm ORM có kiểu.", "Prisma and Drizzle as typed ORMs."],
+      ["App", "React Native cho điện thoại, Electron và Tauri cho máy tính.", "React Native for phones, Electron and Tauri for desktops."],
+      ["Đồ họa, game", "Three.js cho 3D, D3.js cho biểu đồ, Phaser cho game 2D.", "Three.js for 3D, D3.js for charts, Phaser for 2D games."],
+      ["Build, chất lượng code", "Vite để build, Vitest và Playwright để test, ESLint hoặc Biome để lint.", "Vite to build, Vitest and Playwright to test, ESLint or Biome to lint."]
+    ]]
+  ],
+  typescript: [
+    ["Công cụ xử lý TypeScript", "Tools that handle TypeScript", [
+      ["tsc", "Compiler chính thức, vừa kiểm tra kiểu vừa xuất JavaScript. Từ bản 7 viết bằng Go.", "The official compiler: checks types and emits JavaScript. Written in Go since version 7."],
+      ["esbuild, SWC, Oxc", "Chỉ xóa kiểu và chuyển đổi cú pháp, không kiểm tra kiểu. Các bundler dùng chúng bên dưới.", "Only strip types and transform syntax, with no checking. Bundlers use them underneath."],
+      ["Node.js, Bun, Deno", "Chạy thẳng file .ts, không cần bước build.", "Run .ts files directly with no build step."],
+      ["Zod, Valibot", "Kiểm tra dữ liệu lúc chạy và suy ra kiểu từ schema.", "Validate data at runtime and infer types from the schema."],
+      ["typescript-eslint", "Luật lint dựa trên kiểu, ví dụ phát hiện promise quên await.", "Lint rules that use types, such as finding promises that are never awaited."]
+    ]]
+  ],
+  python: [
+    ["Các bản hiện thực của Python", "Python implementations", [
+      ["CPython", "Bản mặc định, viết bằng C. Khi nói cài Python là cài bản này. Hầu hết thư viện như NumPy, PyTorch được làm cho nó.", "The default, written in C. Installing Python means installing this. Most libraries such as NumPy and PyTorch target it."],
+      ["PyPy", "Viết bằng RPython, một tập con bị giới hạn của Python, có JIT. Nhanh hơn CPython ở vòng lặp thuần Python chạy lâu, nhưng kém tương thích với extension viết bằng C.", "Written in RPython, a restricted subset of Python, with a JIT. Faster than CPython on long-running pure Python loops, but less compatible with C extensions."],
+      ["MicroPython", "Bản rút gọn chạy trên vi điều khiển như ESP32, Raspberry Pi Pico.", "A trimmed version for microcontrollers such as the ESP32 and Raspberry Pi Pico."],
+      ["Cython", "Không phải bản hiện thực mà là compiler: dịch code gần giống Python, có thêm kiểu, sang C để làm extension cho CPython.", "Not an implementation but a compiler: it turns Python-like code with added types into C, producing extensions for CPython."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Dữ liệu", "NumPy cho mảng số, pandas và Polars cho bảng, matplotlib và Plotly để vẽ, Jupyter để chạy từng ô.", "NumPy for numeric arrays, pandas and Polars for tables, matplotlib and Plotly for charts, Jupyter for running cell by cell."],
+      ["Machine learning", "scikit-learn và XGBoost cho dữ liệu bảng. PyTorch, TensorFlow, Keras, JAX cho deep learning.", "scikit-learn and XGBoost for tabular data. PyTorch, TensorFlow, Keras and JAX for deep learning."],
+      ["Dùng model có sẵn", "Hugging Face Transformers, Diffusers để tải model. vLLM, ONNX Runtime, TensorRT để chạy nhanh.", "Hugging Face Transformers and Diffusers to load models. vLLM, ONNX Runtime and TensorRT to serve them fast."],
+      ["Web, API", "FastAPI cho API, Django cho web trọn bộ, Flask cho app nhỏ.", "FastAPI for APIs, Django for full websites, Flask for small apps."],
+      ["Tự động hóa", "requests và httpx gọi HTTP, Playwright điều khiển trình duyệt, Typer viết CLI.", "requests and httpx for HTTP, Playwright for browsers, Typer for CLIs."],
+      ["Chất lượng code", "pytest để test, Ruff để lint và format, mypy hoặc pyright để kiểm tra kiểu.", "pytest for tests, Ruff for linting and formatting, mypy or pyright for types."]
+    ]]
+  ],
+  java: [
+    ["JVM và bản phân phối", "JVMs and distributions", [
+      ["OpenJDK", "Mã nguồn chính của Java. Hầu hết bản phân phối đều build từ đây.", "Java's main source code. Nearly every distribution is built from it."],
+      ["Eclipse Temurin, Amazon Corretto", "Bản build OpenJDK miễn phí, vá lỗi dài hạn, hay dùng trên server và Docker.", "Free OpenJDK builds with long-term patches, common on servers and in Docker."],
+      ["Oracle JDK", "Bản của Oracle, điều khoản dùng thương mại khác nhau theo phiên bản.", "Oracle's build, with commercial terms that vary by version."],
+      ["GraalVM", "Biên dịch trước ra file chạy độc lập, khởi động rất nhanh, đổi lại phải khai báo reflection.", "Compiles ahead of time to a standalone executable that starts very fast, but reflection must be declared."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web, API", "Spring Boot phổ biến nhất. Quarkus, Micronaut nhẹ và khởi động nhanh hơn.", "Spring Boot is the most common. Quarkus and Micronaut are lighter and start faster."],
+      ["Database", "Hibernate/JPA làm ORM, jOOQ viết SQL có kiểu, Flyway và Liquibase quản lý migration.", "Hibernate/JPA as an ORM, jOOQ for typed SQL, Flyway and Liquibase for migrations."],
+      ["Dữ liệu lớn, message", "Kafka, Spark, Flink, Elasticsearch đều chạy trên JVM.", "Kafka, Spark, Flink and Elasticsearch all run on the JVM."],
+      ["Test", "JUnit, AssertJ, Mockito, Testcontainers.", "JUnit, AssertJ, Mockito and Testcontainers."],
+      ["Build", "Maven, Gradle.", "Maven and Gradle."]
+    ]]
+  ],
+  csharp: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web, API", "ASP.NET Core cho API, Blazor viết giao diện web bằng C#, SignalR cho thời gian thực.", "ASP.NET Core for APIs, Blazor for web interfaces in C#, SignalR for real time."],
+      ["Database", "Entity Framework Core làm ORM, Dapper khi muốn tự viết SQL.", "Entity Framework Core as an ORM, Dapper when you write the SQL yourself."],
+      ["Desktop, mobile", "WPF và WinUI cho Windows, .NET MAUI và Avalonia cho đa nền tảng.", "WPF and WinUI for Windows, .NET MAUI and Avalonia across platforms."],
+      ["Game", "Unity, Godot bản .NET, MonoGame.", "Unity, the .NET build of Godot, and MonoGame."],
+      ["Test", "xUnit, NUnit, NSubstitute để giả lập phụ thuộc.", "xUnit, NUnit, and NSubstitute for fakes."]
+    ]]
+  ],
+  go: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web, API", "net/http có sẵn là đủ cho nhiều dự án. Gin, Echo, chi thêm router và middleware.", "The built-in net/http is enough for many projects. Gin, Echo and chi add routing and middleware."],
+      ["Database", "pgx cho PostgreSQL, sqlc sinh code từ SQL, GORM làm ORM.", "pgx for PostgreSQL, sqlc to generate code from SQL, GORM as an ORM."],
+      ["CLI", "Cobra để chia lệnh con, Bubble Tea làm giao diện trong terminal.", "Cobra for subcommands, Bubble Tea for terminal interfaces."],
+      ["Hạ tầng", "Docker, Kubernetes, Terraform, Prometheus đều viết bằng Go.", "Docker, Kubernetes, Terraform and Prometheus are all written in Go."],
+      ["Chất lượng code", "gofmt, go vet có sẵn; golangci-lint gom nhiều bộ kiểm tra.", "gofmt and go vet are built in; golangci-lint bundles many checkers."]
+    ]]
+  ],
+  c: [
+    ["Compiler", "Compilers", [
+      ["GCC", "Có sẵn trên hầu hết Linux, hỗ trợ nhiều kiến trúc nhất.", "Present on most Linux systems, with the widest architecture support."],
+      ["Clang", "Thông báo lỗi rõ, là nền của nhiều công cụ phân tích. Mặc định trên macOS.", "Clear error messages and the base of many analysis tools. The macOS default."],
+      ["MSVC", "Của Microsoft, đi kèm Visual Studio, dùng cho Windows.", "Microsoft's compiler, shipped with Visual Studio for Windows."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Build, thư viện", "CMake, Meson, Make. vcpkg và Conan tải thư viện.", "CMake, Meson and Make. vcpkg and Conan fetch libraries."],
+      ["Tìm lỗi", "GDB, LLDB, Valgrind, AddressSanitizer.", "GDB, LLDB, Valgrind and AddressSanitizer."],
+      ["Nhúng", "Arduino, ESP-IDF, Zephyr, FreeRTOS.", "Arduino, ESP-IDF, Zephyr and FreeRTOS."],
+      ["Thư viện hay gặp", "libcurl, OpenSSL, SQLite, SDL.", "libcurl, OpenSSL, SQLite and SDL."]
+    ]]
+  ],
+  cpp: [
+    ["Compiler", "Compilers", [
+      ["GCC", "Theo sát chuẩn mới, mặc định trên Linux.", "Follows new standards closely and is the Linux default."],
+      ["Clang", "Nền của clang-tidy, clang-format và clangd.", "The base of clang-tidy, clang-format and clangd."],
+      ["MSVC", "Dùng cho Windows, đi kèm Visual Studio.", "Used for Windows and shipped with Visual Studio."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Game, đồ họa", "Unreal Engine, Godot, Vulkan, OpenGL, SDL.", "Unreal Engine, Godot, Vulkan, OpenGL and SDL."],
+      ["Giao diện desktop", "Qt, wxWidgets, Dear ImGui cho công cụ nội bộ.", "Qt, wxWidgets, and Dear ImGui for internal tools."],
+      ["AI, tính toán", "CUDA, LibTorch, Eigen, OpenCV.", "CUDA, LibTorch, Eigen and OpenCV."],
+      ["Thư viện chung", "Boost, fmt, spdlog, nlohmann/json.", "Boost, fmt, spdlog and nlohmann/json."],
+      ["Test", "GoogleTest, Catch2.", "GoogleTest and Catch2."]
+    ]]
+  ],
+  rust: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web, API", "Axum, Actix Web. SQLx kiểm tra câu SQL lúc biên dịch.", "Axum and Actix Web. SQLx checks SQL at compile time."],
+      ["Bất đồng bộ", "Tokio là runtime phổ biến nhất.", "Tokio is the most common runtime."],
+      ["Dữ liệu", "serde chuyển đổi JSON và nhiều định dạng, Polars xử lý bảng, rayon chạy song song.", "serde for JSON and other formats, Polars for tables, rayon for parallelism."],
+      ["CLI, desktop", "clap đọc tham số, Ratatui làm giao diện terminal, Tauri làm app desktop.", "clap for arguments, Ratatui for terminal interfaces, Tauri for desktop apps."],
+      ["Lỗi", "anyhow cho ứng dụng, thiserror cho thư viện.", "anyhow for applications, thiserror for libraries."],
+      ["WebAssembly", "wasm-bindgen nối Rust với JavaScript.", "wasm-bindgen connects Rust and JavaScript."]
+    ]]
+  ],
+  zig: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Build", "zig build thay CMake và Make, biên dịch chéo có sẵn.", "zig build replaces CMake and Make, with cross-compilation included."],
+      ["Biên dịch C, C++", "zig cc dùng thay GCC, nhiều dự án dùng riêng phần này.", "zig cc stands in for GCC, and many projects use only that part."],
+      ["Dự án viết bằng Zig", "Ghostty, TigerBeetle, và một phần lớn của Bun.", "Ghostty, TigerBeetle, and much of Bun."],
+      ["Công cụ", "ZLS là language server, zig fmt để format.", "ZLS is the language server and zig fmt formats code."]
+    ]]
+  ],
+  php: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Framework", "Laravel phổ biến nhất, Symfony cho dự án lớn, Slim cho API nhỏ.", "Laravel is the most popular, Symfony suits large projects and Slim small APIs."],
+      ["CMS, bán hàng", "WordPress, WooCommerce, Drupal, Magento.", "WordPress, WooCommerce, Drupal and Magento."],
+      ["Chạy trên server", "PHP-FPM sau Nginx là cách quen thuộc. FrankenPHP và Swoole giữ ứng dụng trong bộ nhớ.", "PHP-FPM behind Nginx is the usual setup. FrankenPHP and Swoole keep the app in memory."],
+      ["Chất lượng code", "PHPUnit và Pest để test, PHPStan để kiểm tra kiểu.", "PHPUnit and Pest for tests, PHPStan for type checks."]
+    ]]
+  ],
+  ruby: [
+    ["Bản hiện thực", "Implementations", [
+      ["CRuby (MRI)", "Bản chính thức, có JIT tên YJIT.", "The official implementation, with a JIT called YJIT."],
+      ["JRuby", "Chạy trên JVM, nhiều thread chạy song song thật.", "Runs on the JVM with truly parallel threads."],
+      ["mruby", "Bản nhỏ để nhúng vào chương trình khác.", "A small version for embedding in other programs."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web", "Ruby on Rails trọn bộ, Sinatra cho ứng dụng nhỏ, Hotwire cho giao diện động.", "Ruby on Rails for full applications, Sinatra for small ones, Hotwire for dynamic pages."],
+      ["Việc chạy nền", "Sidekiq dùng Redis, Solid Queue dùng database.", "Sidekiq uses Redis and Solid Queue uses the database."],
+      ["Test", "RSpec, Minitest, Capybara để thử giao diện.", "RSpec, Minitest, and Capybara for interface tests."],
+      ["Công cụ viết bằng Ruby", "Homebrew, Jekyll, fastlane.", "Homebrew, Jekyll and fastlane."]
+    ]]
+  ],
+  lua: [
+    ["Bản hiện thực", "Implementations", [
+      ["Lua (PUC-Rio)", "Bản chính thức, viết bằng C.", "The official implementation, written in C."],
+      ["LuaJIT", "Rất nhanh, giữ gần cú pháp 5.1. Dùng trong Neovim và OpenResty.", "Very fast and close to 5.1 syntax. Used in Neovim and OpenResty."],
+      ["Luau", "Bản của Roblox, thêm kiểu dần dần.", "Roblox's version, with gradual types."]
+    ]],
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Game", "Roblox, LÖVE, Defold, và mod cho nhiều game.", "Roblox, LÖVE, Defold, and mods for many games."],
+      ["Editor", "Neovim cấu hình và viết plugin bằng Lua.", "Neovim uses Lua for configuration and plugins."],
+      ["Server", "OpenResty chạy Lua trong Nginx, Redis chạy script Lua.", "OpenResty runs Lua inside Nginx, and Redis runs Lua scripts."]
+    ]]
+  ],
+  kotlin: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Android", "Jetpack Compose cho giao diện, Room cho database, Hilt cho dependency injection.", "Jetpack Compose for interfaces, Room for the database, Hilt for dependency injection."],
+      ["Đa nền tảng", "Kotlin Multiplatform chia sẻ logic, Compose Multiplatform chia sẻ cả giao diện.", "Kotlin Multiplatform shares logic and Compose Multiplatform shares the interface too."],
+      ["Server", "Ktor, hoặc Spring Boot với Kotlin.", "Ktor, or Spring Boot with Kotlin."],
+      ["Thư viện chính", "kotlinx.coroutines, kotlinx.serialization.", "kotlinx.coroutines and kotlinx.serialization."],
+      ["Test", "kotlin.test, Kotest, MockK.", "kotlin.test, Kotest and MockK."]
+    ]]
+  ],
+  swift: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Giao diện Apple", "SwiftUI cho dự án mới, UIKit và AppKit khi cần kiểm soát sâu.", "SwiftUI for new projects, UIKit and AppKit for deeper control."],
+      ["Dữ liệu", "SwiftData, Core Data, GRDB cho SQLite.", "SwiftData, Core Data, and GRDB for SQLite."],
+      ["Server", "Vapor, Hummingbird.", "Vapor and Hummingbird."],
+      ["Test", "Swift Testing cho code mới, XCTest cho test giao diện.", "Swift Testing for new code, XCTest for interface tests."]
+    ]]
+  ],
+  dart: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["App", "Flutter cho mobile, web, desktop từ một bộ code.", "Flutter for mobile, web and desktop from one codebase."],
+      ["Quản lý state", "Riverpod, Bloc, Provider.", "Riverpod, Bloc and Provider."],
+      ["Mạng, dữ liệu", "http và Dio gọi API, Drift làm việc với SQLite.", "http and Dio for APIs, Drift for SQLite."],
+      ["Server", "shelf, Serverpod, Dart Frog.", "shelf, Serverpod and Dart Frog."],
+      ["Sinh code", "build_runner cùng json_serializable và freezed.", "build_runner with json_serializable and freezed."]
+    ]]
+  ],
+  scala: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Dữ liệu lớn", "Apache Spark, Flink.", "Apache Spark and Flink."],
+      ["Web, API", "Play, http4s, Tapir.", "Play, http4s and Tapir."],
+      ["Đồng thời", "Akka, Pekko theo mô hình actor. Cats Effect, ZIO theo hướng hàm.", "Akka and Pekko for actors. Cats Effect and ZIO for the functional style."],
+      ["Build, test", "sbt, Mill, Scala CLI. ScalaTest, MUnit.", "sbt, Mill and Scala CLI. ScalaTest and MUnit."]
+    ]]
+  ],
+  elixir: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web", "Phoenix, LiveView cho giao diện thời gian thực.", "Phoenix, with LiveView for real-time interfaces."],
+      ["Database", "Ecto viết truy vấn và kiểm tra dữ liệu đầu vào.", "Ecto for queries and input validation."],
+      ["Việc chạy nền", "Oban lưu hàng đợi trong database.", "Oban keeps its queue in the database."],
+      ["Dữ liệu, AI", "Nx cho mảng số, Livebook để viết notebook.", "Nx for numeric arrays, Livebook for notebooks."],
+      ["Thiết bị nhúng", "Nerves.", "Nerves."]
+    ]]
+  ],
+  haskell: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Web, API", "Servant mô tả API bằng kiểu, Yesod, IHP.", "Servant describes APIs as types; also Yesod and IHP."],
+      ["Thư viện nền", "text, bytestring, containers, vector.", "text, bytestring, containers and vector."],
+      ["Phân tích cú pháp", "Megaparsec, Parsec.", "Megaparsec and Parsec."],
+      ["Test", "QuickCheck tự sinh dữ liệu để thử tính chất, Hspec.", "QuickCheck generates data to test properties; also Hspec."],
+      ["Công cụ viết bằng Haskell", "Pandoc, ShellCheck, xmonad.", "Pandoc, ShellCheck and xmonad."]
+    ]]
+  ],
+  r: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Xử lý dữ liệu", "dplyr, tidyr, data.table khi dữ liệu lớn.", "dplyr, tidyr, and data.table for large data."],
+      ["Biểu đồ", "ggplot2, plotly cho biểu đồ tương tác.", "ggplot2, and plotly for interactive charts."],
+      ["Mô hình", "tidymodels, caret, lme4.", "tidymodels, caret and lme4."],
+      ["Báo cáo, app", "Quarto, R Markdown, Shiny.", "Quarto, R Markdown and Shiny."],
+      ["Sinh học", "Bioconductor.", "Bioconductor."]
+    ]]
+  ],
+  julia: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Dữ liệu, biểu đồ", "DataFrames, CSV, Plots, Makie.", "DataFrames, CSV, Plots and Makie."],
+      ["Khoa học", "DifferentialEquations cho phương trình vi phân, JuMP cho tối ưu hóa.", "DifferentialEquations, and JuMP for optimisation."],
+      ["Machine learning", "Flux, Lux, MLJ.", "Flux, Lux and MLJ."],
+      ["GPU", "CUDA.jl viết code chạy trên GPU bằng chính Julia.", "CUDA.jl runs plain Julia code on the GPU."],
+      ["Notebook", "Pluto tự chạy lại ô bị ảnh hưởng, Jupyter.", "Pluto reruns affected cells automatically; also Jupyter."]
+    ]]
+  ],
+  solidity: [
+    ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
+      ["Phát triển, test", "Foundry viết test bằng Solidity, Hardhat dùng TypeScript, Remix chạy trên trình duyệt.", "Foundry tests in Solidity, Hardhat in TypeScript, and Remix runs in the browser."],
+      ["Thư viện contract", "OpenZeppelin, Solady.", "OpenZeppelin and Solady."],
+      ["Kiểm tra bảo mật", "Slither phân tích tĩnh, Echidna thử dữ liệu ngẫu nhiên.", "Slither for static analysis, Echidna for fuzzing."],
+      ["Nối với web", "viem, wagmi, ethers.", "viem, wagmi and ethers."],
+      ["Dữ liệu ngoài chuỗi", "Chainlink cung cấp giá và số ngẫu nhiên, The Graph để truy vấn.", "Chainlink provides prices and randomness, and The Graph answers queries."]
+    ]]
+  ]
+};

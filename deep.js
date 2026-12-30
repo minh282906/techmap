@@ -1,0 +1,1482 @@
+// Nội dung của trang đọc kỹ.
+// D(cách hoạt động, lưu ý thực tế, how it works, in practice, [tên đoạn code, code]) - đoạn code có thể bỏ.
+const D = (howVi, noteVi, howEn, noteEn, code) => ({ vi: [howVi, noteVi], en: [howEn, noteEn], code });
+
+const DEEP = {
+  bash: D("Shell tách dòng lệnh thành từng từ, thay biến và wildcard, rồi tạo process con để chạy chương trình. Dấu | nối stdout của lệnh trước vào stdin của lệnh sau. Mỗi lệnh trả về exit code, 0 là thành công.",
+    "Luôn đặt biến trong dấu nháy kép, nếu không tên file có dấu cách sẽ bị tách. Mở đầu script bằng set -euo pipefail để dừng khi có lỗi, và kiểm tra bằng ShellCheck.",
+    "The shell splits a command line into words, expands variables and wildcards, then creates child processes to run programs. A | connects one command's stdout to the next one's stdin. Every command returns an exit code, where 0 means success.",
+    "Always put variables in double quotes, or file names with spaces will split. Start scripts with set -euo pipefail so they stop on errors, and check them with ShellCheck.",
+    ["backup.sh", `#!/usr/bin/env bash
+set -euo pipefail
+
+src="/srv/app1/data"
+dest="/backup/app1-$(date +%F).tar.gz"
+
+tar -czf "$dest" "$src"
+echo "Saved $dest"`]),
+  zsh: D("Khi mở, Zsh đọc .zshrc để nạp alias, plugin và prompt. Hệ thống completion biết tham số của từng lệnh. Khác Bash, biến không đặt trong nháy sẽ không bị tách theo dấu cách theo mặc định.",
+    "Script có shebang bash thì vẫn chạy bằng Bash dù bạn đang dùng Zsh. Trên macOS, thêm PATH vào .zshrc hoặc .zprofile, không phải .bashrc.",
+    "On startup Zsh reads .zshrc to load aliases, plugins and the prompt. Its completion system knows each command's arguments. Unlike Bash, unquoted variables aren't split on spaces by default.",
+    "A script with a bash shebang still runs in Bash even if you use Zsh. On macOS, add PATH entries to .zshrc or .zprofile, not .bashrc.",
+    ["~/.zshrc", `autoload -Uz compinit && compinit
+
+export PATH="$HOME/.local/bin:$PATH"
+alias gs="git status"
+setopt HIST_IGNORE_ALL_DUPS`]),
+  pwsh: D("PowerShell chạy trên .NET. Cmdlet đặt tên theo dạng Verb-Noun và đẩy object qua pipeline, nên lệnh sau đọc thẳng thuộc tính của lệnh trước. Kết quả chỉ được định dạng thành chữ khi in ra màn hình.",
+    "Dùng Get-Member để xem object có thuộc tính gì. Mặc định lỗi của cmdlet không dừng script, đặt $ErrorActionPreference = 'Stop' để dừng. Đừng tắt execution policy cho cả máy chỉ để chạy một script.",
+    "PowerShell runs on .NET. Cmdlets follow a Verb-Noun pattern and push objects through the pipeline, so the next command reads properties directly. Results become text only when displayed.",
+    "Use Get-Member to see an object's properties. Cmdlet errors don't stop a script by default; set $ErrorActionPreference = 'Stop'. Don't disable execution policy machine-wide just to run one script.",
+    ["PowerShell", `Get-Process |
+  Where-Object { $_.WorkingSet64 -gt 200MB } |
+  Sort-Object WorkingSet64 -Descending |
+  Select-Object -First 5 Name, Id`]),
+  curl: D("curl phân giải tên miền, mở kết nối TCP hoặc QUIC, bắt tay TLS rồi gửi request và ghi phần body ra stdout. Phần lõi libcurl được nhúng trong rất nhiều phần mềm khác.",
+    "Mặc định curl trả exit code 0 cả khi gặp HTTP 500, nên trong script hãy thêm --fail. Không dùng -k ở production vì nó bỏ kiểm tra chứng chỉ. Đọc script trước khi chạy kiểu curl | bash.",
+    "curl resolves the domain, opens a TCP or QUIC connection, performs the TLS handshake, sends the request and writes the body to stdout. Its core, libcurl, is embedded in many other programs.",
+    "By default curl exits 0 even on HTTP 500, so add --fail in scripts. Never use -k in production, since it skips certificate checks. Read a script before running it with curl | bash.",
+    ["Terminal", `curl -i https://api.example.com/health
+
+curl --fail --silent --show-error \\
+  -X POST https://api.example.com/items \\
+  -H "Content-Type: application/json" \\
+  -d '{"name":"ticket","price":170}'`]),
+  jq: D("jq là một ngôn ngữ nhỏ: mỗi filter nhận một giá trị JSON và cho ra không, một hoặc nhiều giá trị. Các filter nối với nhau bằng dấu | bên trong biểu thức.",
+    "Dùng -r khi cần chuỗi không có dấu nháy. Truyền biến shell bằng --arg thay vì ghép chuỗi. Dùng -e để exit code phản ánh kết quả null hoặc false.",
+    "jq is a small language: each filter takes a JSON value and produces zero, one or many values. Filters are chained with | inside the expression.",
+    "Use -r when you need strings without quotes. Pass shell variables with --arg instead of joining strings. Use -e so the exit code reflects null or false.",
+    ["Terminal", `curl -s https://api.example.com/users |
+  jq -r '.[] | select(.active) | .email'
+
+jq --arg v "1.4.0" '.version = $v' package.json`]),
+  ssh: D("Hai bên trao đổi khóa để tạo kênh mã hóa, client kiểm tra host key của server với known_hosts. Sau đó bạn chứng minh danh tính bằng private key, còn server chỉ giữ public key trong authorized_keys.",
+    "Private key không bao giờ rời máy và nên có passphrase. Khi đổi cấu hình sshd, giữ nguyên phiên cũ và thử đăng nhập bằng cửa sổ mới trước khi đóng. Thấy cảnh báo host key thay đổi thì kiểm tra lý do, đừng bỏ qua.",
+    "Both sides exchange keys to create an encrypted channel, and the client checks the server's host key against known_hosts. You then prove your identity with a private key; the server only holds the public key in authorized_keys.",
+    "A private key never leaves your machine and should have a passphrase. When changing sshd settings, keep the old session open and test a login in a new window first. Investigate host key change warnings rather than ignoring them.",
+    ["Terminal", `ssh-keygen -t ed25519
+ssh-copy-id deploy@server.example.com
+ssh deploy@server.example.com
+
+# reach a remote database through a tunnel
+ssh -L 5433:127.0.0.1:5432 deploy@server.example.com`]),
+  ripgrep: D("ripgrep duyệt thư mục song song trên nhiều luồng, dùng engine regex dạng automata nên thời gian tìm không bùng nổ. File nhị phân, file ẩn và file trong .gitignore được bỏ qua.",
+    "Không thấy kết quả thì thử -uuu để tắt mọi bộ lọc. Muốn tìm đúng nguyên văn thì dùng -F. Look-around và backreference cần cờ -P.",
+    "ripgrep walks directories in parallel and uses an automata-based regex engine, so search time doesn't explode. Binary, hidden and .gitignore files are skipped.",
+    "If you find nothing, try -uuu to disable all filters. Use -F for literal text. Look-around and backreferences need -P.",
+    ["Terminal", `rg "createUser" -t ts
+rg -F "price * 1.1" -C 2
+rg --files -g "*.sql"`]),
+  tmux: D("Một tmux server chạy nền giữ các session, terminal của bạn chỉ là client gắn vào. Khi client rời đi, shell bên trong vẫn chạy. Session chứa window, window chứa pane.",
+    "Phím mặc định là Ctrl+b rồi mới tới phím lệnh: d để rời ra, % và \" để chia ô. Session mất khi máy khởi động lại, nên không dùng tmux thay cho service.",
+    "A background tmux server holds sessions, and your terminal is only a client attached to it. When the client leaves, the shells keep running. Sessions contain windows, and windows contain panes.",
+    "The default prefix is Ctrl+b followed by a command key: d detaches, % and \" split panes. Sessions disappear on reboot, so tmux doesn't replace a service.",
+    ["Terminal", `tmux new -s deploy
+# Ctrl+b, then d  -> detach
+tmux ls
+tmux attach -t deploy`]),
+  pip: D("pip tìm phiên bản thỏa mọi ràng buộc, tải wheel (gói đã build sẵn) hoặc mã nguồn, rồi chép vào site-packages của Python đang chạy nó.",
+    "Gọi python -m pip để chắc chắn cài đúng Python. Luôn cài trong virtual environment, nhiều bản Linux chặn cài vào Python hệ thống. Kiểm tra kỹ tên gói vì có gói giả đặt tên gần giống.",
+    "pip finds versions that satisfy every constraint, downloads wheels (prebuilt packages) or source, and copies them into the site-packages of the Python running it.",
+    "Call python -m pip to be sure you target the right Python. Always install in a virtual environment; many Linux distributions block installs into the system Python. Check package names carefully, because look-alike malicious packages exist.",
+    ["Terminal", `python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip list --outdated`]),
+  uv: D("uv đọc pyproject.toml, giải phiên bản rồi ghi vào uv.lock. Gói được giữ trong một cache chung và liên kết vào .venv, nên lần cài sau gần như tức thì. uv run luôn đồng bộ môi trường trước khi chạy.",
+    "Commit uv.lock vào Git. Trong CI dùng uv sync --locked để báo lỗi nếu lockfile đã cũ. Dự án cũ có thể dùng uv pip install mà chưa cần đổi cấu trúc.",
+    "uv reads pyproject.toml, resolves versions and writes uv.lock. Packages live in a shared cache and are linked into .venv, so later installs are almost instant. uv run syncs the environment before running.",
+    "Commit uv.lock to Git. In CI use uv sync --locked to fail when the lockfile is stale. Existing projects can use uv pip install without restructuring.",
+    ["Terminal", `uv init my-api && cd my-api
+uv add fastapi uvicorn
+uv run uvicorn main:app --reload
+
+uvx ruff check .     # run a tool without installing it`]),
+  npm: D("npm đọc package.json, chọn phiên bản theo semver và ghi phiên bản chính xác vào package-lock.json. Các gói được trải phẳng trong node_modules. Mục scripts là nơi đặt lệnh dev, build, test.",
+    "Trong CI dùng npm ci thay cho npm install để cài đúng lockfile. Commit lockfile, không commit node_modules. Gói có thể chạy script lúc cài, nên cân nhắc trước khi thêm gói lạ.",
+    "npm reads package.json, picks versions by semver and records exact ones in package-lock.json. Packages are flattened into node_modules. The scripts section holds dev, build and test commands.",
+    "In CI use npm ci rather than npm install to follow the lockfile exactly. Commit the lockfile, not node_modules. Packages can run scripts on install, so think before adding unknown ones.",
+    ["Terminal", `npm init -y
+npm install express
+npm install -D typescript
+npm run dev
+
+npm ci        # clean install in CI`]),
+  pnpm: D("Mỗi file của gói chỉ lưu một lần trong store, rồi hard link vào node_modules. Symlink tạo đúng cây phụ thuộc, nên code chỉ import được gói đã khai báo trong package.json.",
+    "Lỗi không tìm thấy module sau khi chuyển từ npm thường do dùng gói chưa khai báo, hãy thêm nó vào package.json. Đừng để cả package-lock.json và pnpm-lock.yaml trong một dự án.",
+    "Each package file is stored once and hard-linked into node_modules. Symlinks build the true dependency tree, so code can only import packages declared in package.json.",
+    "A missing-module error after moving from npm usually means an undeclared dependency; add it to package.json. Don't keep both package-lock.json and pnpm-lock.yaml in one project.",
+    ["Terminal", `pnpm install
+pnpm add zod
+pnpm --filter web dev      # one package in a monorepo
+pnpm install --frozen-lockfile`]),
+  apt: D("apt update tải danh sách gói mới, apt upgrade mới thật sự nâng cấp. APT tính phụ thuộc rồi giao cho dpkg giải nén và cấu hình. Chữ ký GPG đảm bảo gói đến từ đúng kho.",
+    "Luôn chạy update trước install. Trong script dùng apt-get vì giao diện ổn định hơn apt. Bật unattended-upgrades trên server để tự vá bảo mật.",
+    "apt update downloads fresh package lists; apt upgrade does the actual upgrading. APT works out dependencies and hands packages to dpkg to unpack and configure. GPG signatures prove they come from the right repository.",
+    "Always run update before install. In scripts use apt-get, whose interface is more stable than apt. Enable unattended-upgrades on servers for automatic security patches.",
+    ["Terminal", `sudo apt update
+sudo apt install nginx
+apt list --upgradable
+sudo apt upgrade`]),
+  homebrew: D("Formula mô tả cách cài công cụ dòng lệnh, cask dành cho app. Bản build sẵn gọi là bottle, được đặt vào Cellar rồi symlink vào thư mục bin.",
+    "Trên Apple silicon, Homebrew nằm ở /opt/homebrew, trên máy Intel là /usr/local. Lệnh vừa cài mà không thấy thì kiểm tra PATH. Lưu danh sách vào Brewfile để dựng lại máy mới.",
+    "A formula describes how to install a command-line tool, while a cask is for apps. Prebuilt versions are called bottles, placed in the Cellar and symlinked into bin.",
+    "On Apple silicon Homebrew lives in /opt/homebrew, on Intel in /usr/local. If a new command isn't found, check PATH. Save your list in a Brewfile to rebuild a new machine.",
+    ["Terminal", `brew install git ripgrep jq
+brew install --cask visual-studio-code
+brew bundle dump        # write a Brewfile
+brew bundle install     # restore from it`]),
+  winget: D("WinGet tìm manifest trong kho cộng đồng, tải bộ cài từ địa chỉ của hãng, đối chiếu mã hash rồi chạy ở chế độ im lặng.",
+    "Dùng --id cùng -e để chọn đúng gói, vì tên có thể trùng. Cài xong mà chưa thấy lệnh thì mở terminal mới để nạp lại PATH.",
+    "WinGet looks up a manifest in the community repository, downloads the installer from the vendor, verifies its hash and runs it silently.",
+    "Use --id with -e to select the exact package, since names can clash. If a new command isn't found, open a new terminal to reload PATH.",
+    ["PowerShell", `winget search ripgrep
+winget install --id Git.Git -e
+winget upgrade --all
+winget export -o apps.json`]),
+  figma: D("Figma render canvas bằng engine riêng viết bằng C++ biên dịch sang WebAssembly, nên chạy được file lớn ngay trong trình duyệt. Mọi thay đổi được đồng bộ theo thời gian thực qua server. Component định nghĩa một lần rồi dùng lại qua instance, sửa bản gốc thì mọi instance cập nhật theo.",
+    "Dùng Auto Layout ngay từ đầu vì nó tương ứng gần như trực tiếp với Flexbox, dev đọc sang CSS rất nhanh. Đặt màu và khoảng cách thành variable để khớp với design token trong code.",
+    "Figma renders its canvas with a custom C++ engine compiled to WebAssembly, which is how large files run inside a browser. Changes sync in real time through a server. A component is defined once and reused through instances, so editing the original updates them all.",
+    "Use Auto Layout from the start: it maps almost directly to Flexbox, so developers can translate it to CSS quickly. Store colours and spacing as variables to match the design tokens in code."),
+  penpot: D("Penpot lưu thiết kế theo các chuẩn web như SVG và CSS thay vì định dạng riêng. Layout dùng đúng mô hình Flexbox và Grid, nên thuộc tính trong bản vẽ có thể chép sang code. Bản tự host chạy bằng Docker Compose với PostgreSQL phía sau.",
+    "Khi tự host cần tự lo backup database, thư mục asset và nâng cấp phiên bản. File rất lớn có thể chậm hơn Figma.",
+    "Penpot stores designs using web standards such as SVG and CSS rather than a private format. Layout follows the real Flexbox and Grid models, so properties can be copied into code. The self-hosted version runs on Docker Compose with PostgreSQL behind it.",
+    "Self-hosting means you handle database and asset backups and version upgrades. Very large files can be slower than in Figma."),
+  blender: D("Mô hình là mesh gồm đỉnh, cạnh và mặt. Modifier áp biến đổi không phá hủy lên mesh gốc. Khi render, Cycles mô phỏng đường đi của ánh sáng (path tracing), còn EEVEE dùng rasterization để có kết quả gần thời gian thực.",
+    "Làm asset cho game cần giữ số polygon thấp, bake chi tiết vào normal map và apply scale trước khi export glTF hoặc FBX. Sai trục hoặc scale là lỗi hay gặp nhất khi đưa sang engine.",
+    "Models are meshes made of vertices, edges and faces. Modifiers apply non-destructive changes to the base mesh. For rendering, Cycles simulates light paths (path tracing), while EEVEE uses rasterization for near real-time results.",
+    "Game assets need a low polygon count, detail baked into normal maps and scale applied before exporting glTF or FBX. Wrong axes or scale is the most common problem when importing into an engine."),
+  python: D("CPython biên dịch mã nguồn thành bytecode rồi chạy trên máy ảo. Ở bản build mặc định, GIL chỉ cho một thread chạy bytecode Python tại một thời điểm, nên multithreading không tăng tốc việc nặng CPU. NumPy hay PyTorch vẫn nhanh vì phần tính toán nằm ở C, C++ hoặc GPU.",
+    "Việc chờ I/O thì dùng asyncio hoặc thread, việc nặng CPU thì dùng multiprocessing hoặc thư viện native. Luôn tạo virtual environment cho từng dự án và khóa phiên bản thư viện.",
+    "CPython compiles source to bytecode and runs it on a virtual machine. In the default build, the GIL lets only one thread run Python bytecode at a time, so multithreading doesn't speed up CPU-heavy work. NumPy and PyTorch stay fast because their computation happens in C, C++ or on the GPU.",
+    "Use asyncio or threads for I/O waits, and multiprocessing or native libraries for CPU-heavy work. Always create a virtual environment per project and pin library versions.",
+    ["Terminal", `python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\\Scripts\\activate
+pip install fastapi uvicorn
+pip freeze > requirements.txt`]),
+  javascript: D("JavaScript chạy trên một thread chính với event loop. Tác vụ bất đồng bộ như network hay timer do môi trường xử lý, xong thì callback được đưa vào hàng đợi. Microtask (Promise) luôn chạy hết trước macrotask (setTimeout) kế tiếp.",
+    "Vòng lặp nặng sẽ khóa event loop: trên trình duyệt là đơ giao diện, trên Node.js là mọi request phải chờ. Đẩy việc nặng sang Web Worker hoặc worker thread. Dùng === thay cho ==.",
+    "JavaScript runs on one main thread with an event loop. Async work such as network calls and timers is handled by the environment, and its callback is queued when done. Microtasks (Promises) always drain before the next macrotask (setTimeout).",
+    "A heavy loop blocks the event loop: the page freezes in a browser, and every request waits in Node.js. Move heavy work to a Web Worker or worker thread. Prefer === over ==.",
+    ["event-loop.js", `console.log("1");
+setTimeout(() => console.log("4: macrotask"), 0);
+Promise.resolve().then(() => console.log("3: microtask"));
+console.log("2");`]),
+  typescript: D("Trình biên dịch kiểm tra kiểu rồi xóa toàn bộ kiểu (type erasure), đầu ra là JavaScript thường. Hệ thống kiểu theo cấu trúc: hai kiểu có cùng hình dạng thì tương thích, không cần khai báo quan hệ kế thừa.",
+    "Vì kiểu không tồn tại lúc chạy, dữ liệu từ API vẫn phải được validate, ví dụ bằng Zod. Bật strict ngay từ đầu và hạn chế any, dùng unknown khi chưa rõ kiểu.",
+    "The compiler checks types and then erases them, leaving plain JavaScript. The type system is structural: two types with the same shape are compatible without any declared inheritance.",
+    "Types don't exist at run time, so data from an API still needs validating, for example with Zod. Turn on strict from day one and avoid any; use unknown when a type isn't known yet.",
+    ["user.ts", `type User = { id: number; role: "admin" | "member" };
+
+function canDelete(user: User): boolean {
+  return user.role === "admin";
+}
+
+canDelete({ id: 1, role: "guest" }); // compile error`]),
+  php: D("Mô hình truyền thống là mỗi request bắt đầu với trạng thái sạch và giải phóng hết khi kết thúc. PHP-FPM giữ một nhóm worker, Nginx chuyển request vào qua FastCGI. OPcache lưu bytecode đã biên dịch để không phải parse lại.",
+    "Bật OPcache ở production và chỉnh pm.max_children theo RAM. Luôn dùng prepared statement để tránh SQL injection. Nhiều hướng dẫn cũ dùng hàm mysql_* đã bị gỡ bỏ, đừng làm theo.",
+    "In the traditional model each request starts with a clean state and frees everything at the end. PHP-FPM keeps a pool of workers, and Nginx passes requests in over FastCGI. OPcache stores compiled bytecode so files aren't parsed again.",
+    "Enable OPcache in production and size pm.max_children to your RAM. Always use prepared statements to prevent SQL injection. Many old tutorials use mysql_* functions, which have been removed.",
+    ["query.php", `$stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');
+$stmt->execute([$email]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);`]),
+  go: D("Goroutine là thread rất nhẹ do runtime của Go quản lý, stack ban đầu chỉ vài KB. Scheduler ghép nhiều goroutine lên ít thread hệ điều hành. Các goroutine trao đổi dữ liệu qua channel. GC chạy song song với chương trình nên thời gian dừng rất ngắn.",
+    "Lỗi hay gặp là goroutine leak: goroutine chờ mãi vì không ai đóng channel hoặc hủy context. Luôn truyền context.Context cho thao tác I/O và chạy test với cờ -race.",
+    "A goroutine is a very light thread managed by Go's runtime, starting with a stack of a few KB. The scheduler multiplexes many goroutines onto few OS threads. Goroutines exchange data through channels. The GC runs concurrently, so pauses are very short.",
+    "A common bug is a goroutine leak: one waits forever because nobody closes the channel or cancels the context. Pass context.Context to I/O operations and run tests with -race.",
+    ["main.go", `package main
+
+import "net/http"
+
+func main() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("hello"))
+	})
+	http.ListenAndServe("127.0.0.1:8080", nil)
+}`]),
+  rust: D("Mỗi giá trị có đúng một owner, ra khỏi scope thì được giải phóng. Borrow checker đảm bảo lúc biên dịch rằng chỉ có nhiều tham chiếu đọc, hoặc đúng một tham chiếu ghi. Nhờ vậy safe Rust loại được use-after-free và data race mà không cần GC.",
+    "Người mới hay lạm dụng clone() và Arc<Mutex<T>> để qua borrow checker, code chạy được nhưng mất lợi thế hiệu năng. Hãy đo ở bản release: bản debug chậm hơn rất nhiều.",
+    "Every value has exactly one owner and is freed when that owner leaves scope. The borrow checker enforces at compile time that you have many readers or exactly one writer. Safe Rust therefore rules out use-after-free and data races without a GC.",
+    "Beginners often lean on clone() and Arc<Mutex<T>> to satisfy the borrow checker; it works but gives away performance. Always measure release builds: debug builds are much slower.",
+    ["ownership.rs", `fn main() {
+    let a = String::from("ga");
+    let b = a;            // ownership moves to b
+    // println!("{a}");   // compile error: a was moved
+    println!("{b}");
+}`]),
+  java: D("javac tạo ra bytecode, JVM ban đầu thông dịch rồi JIT biên dịch các đoạn chạy nhiều (hot path) thành mã máy tối ưu. Vì vậy ứng dụng Java nhanh dần sau giai đoạn warm-up. GC như G1 hay ZGC cho phép đánh đổi giữa throughput và độ trễ.",
+    "Trong container hãy đặt giới hạn heap theo RAM, ví dụ bằng MaxRAMPercentage, để tránh bị OOM kill. Virtual thread (từ Java 21) giúp code blocking vẫn phục vụ được rất nhiều request.",
+    "javac produces bytecode. The JVM first interprets it, then the JIT compiles hot paths to optimised machine code, so Java apps speed up after a warm-up period. Collectors such as G1 and ZGC let you trade throughput against latency.",
+    "In containers, size the heap to the available RAM, for example with MaxRAMPercentage, to avoid OOM kills. Virtual threads (Java 21+) let blocking code serve very many requests.",
+    ["Terminal", `java -XX:MaxRAMPercentage=75 -XX:+UseZGC -jar app.jar`]),
+  csharp: D("C# biên dịch sang IL, CLR dùng JIT để tạo mã máy khi chạy, hoặc dùng Native AOT để biên dịch sẵn. async/await được trình biên dịch chuyển thành state machine, nên thread được trả lại pool trong lúc chờ I/O.",
+    "Đừng gọi .Result hoặc .Wait() trên Task vì có thể gây deadlock và cạn thread pool. Trong Unity, code chạy qua Mono hoặc IL2CPP nên không phải tính năng .NET mới nào cũng dùng được.",
+    "C# compiles to IL, and the CLR generates machine code at run time with a JIT, or ahead of time with Native AOT. The compiler turns async/await into a state machine, so the thread returns to the pool while waiting for I/O.",
+    "Don't call .Result or .Wait() on a Task: it can deadlock and starve the thread pool. Unity runs code through Mono or IL2CPP, so not every recent .NET feature is available there.",
+    ["Users.cs", `var adults = users
+    .Where(u => u.Age >= 18)
+    .OrderBy(u => u.Name)
+    .Select(u => u.Email);`]),
+  cpp: D("C++ biên dịch thẳng ra mã máy, không có runtime quản lý bộ nhớ. RAII gắn vòng đời tài nguyên với scope của đối tượng: constructor cấp phát, destructor giải phóng. Template được sinh code lúc biên dịch nên trừu tượng mà không tốn chi phí khi chạy.",
+    "Dùng unique_ptr và shared_ptr thay cho new/delete thủ công. Truy cập ngoài mảng hay dùng con trỏ đã giải phóng là undefined behavior: có thể chạy đúng trên máy bạn và sập ở nơi khác. Hãy test với AddressSanitizer.",
+    "C++ compiles straight to machine code with no runtime managing memory. RAII ties a resource's lifetime to an object's scope: the constructor acquires, the destructor releases. Templates generate code at compile time, giving abstraction at no run-time cost.",
+    "Prefer unique_ptr and shared_ptr to manual new/delete. Out-of-bounds access and dangling pointers are undefined behavior: fine on your machine, a crash elsewhere. Test with AddressSanitizer.",
+    ["Terminal", `g++ -std=c++20 -g -Wall -Wextra -fsanitize=address,undefined main.cpp -o app
+./app`]),
+  swift: D("Swift quản lý bộ nhớ bằng ARC: trình biên dịch chèn lệnh tăng giảm số tham chiếu, về 0 thì giải phóng ngay. struct và enum là value type, class là reference type. Optional buộc bạn xử lý trường hợp không có giá trị.",
+    "ARC không tự gỡ vòng tham chiếu, nên closure giữ self cần [weak self] để tránh leak. Hạn chế ép mở optional bằng dấu ! vì gặp nil là app crash.",
+    "Swift manages memory with ARC: the compiler inserts reference count updates, and an object is freed as soon as the count reaches zero. struct and enum are value types, class is a reference type. Optionals force you to handle a missing value.",
+    "ARC can't break reference cycles, so closures that capture self often need [weak self] to avoid leaks. Avoid force-unwrapping with ! because a nil crashes the app.",
+    ["Greeting.swift", `func greet(_ name: String?) -> String {
+    guard let name else { return "Xin chào" }
+    return "Xin chào, \\(name)"
+}`]),
+  kotlin: D("Kotlin biên dịch ra bytecode JVM nên gọi qua lại với Java dễ dàng. Hệ thống kiểu phân biệt String và String?, buộc kiểm tra null lúc biên dịch. Coroutine cho phép viết code bất đồng bộ theo kiểu tuần tự mà không chặn thread.",
+    "Chạy coroutine trong scope có vòng đời rõ ràng, ví dụ viewModelScope, để tự hủy khi màn hình đóng. Giá trị trả về từ Java không có thông tin null nên vẫn có thể gây NullPointerException.",
+    "Kotlin compiles to JVM bytecode, so it calls Java and back easily. The type system separates String from String?, forcing null checks at compile time. Coroutines let you write async code sequentially without blocking a thread.",
+    "Launch coroutines in a scope with a clear lifetime, such as viewModelScope, so they're cancelled when the screen closes. Values from Java carry no null information and can still cause a NullPointerException.",
+    ["Repo.kt", `suspend fun load(id: Int): User? = withContext(Dispatchers.IO) {
+    api.findUser(id)
+}
+
+val name = load(1)?.name ?: "Khách"`]),
+  dart: D("Khi phát triển, Dart chạy bằng JIT nên có hot reload. Khi phát hành, Dart biên dịch AOT ra mã máy để khởi động nhanh. Mỗi isolate có bộ nhớ và event loop riêng, trao đổi với nhau bằng message chứ không dùng chung bộ nhớ.",
+    "Parse JSON lớn trên main isolate sẽ làm giật UI, hãy chuyển sang isolate khác bằng Isolate.run. Đo hiệu năng ở profile mode, không đo ở debug mode.",
+    "During development Dart runs with a JIT, which enables hot reload. For release it compiles ahead of time to machine code for fast startup. Each isolate has its own memory and event loop, and isolates talk through messages instead of shared memory.",
+    "Parsing large JSON on the main isolate makes the UI stutter; move it with Isolate.run. Measure performance in profile mode, never in debug mode.",
+    ["parse.dart", `final data = await Isolate.run(() => jsonDecode(body));`]),
+  "html-css-js": D("Trình duyệt parse HTML thành DOM, CSS thành CSSOM, ghép thành render tree rồi qua các bước layout, paint và composite. JavaScript sửa DOM sẽ kích hoạt lại một phần chuỗi này. Thẻ script thường chặn việc parse HTML, còn defer thì không.",
+    "Đọc offsetHeight ngay sau khi ghi style trong vòng lặp gây layout thrashing. Animation nên dùng transform và opacity vì thường chỉ cần composite. Dùng thẻ semantic như button, nav để có sẵn bàn phím và accessibility.",
+    "The browser parses HTML into the DOM and CSS into the CSSOM, combines them into a render tree, then runs layout, paint and composite. Changing the DOM with JavaScript reruns part of that chain. A normal script tag blocks HTML parsing; defer doesn't.",
+    "Reading offsetHeight right after writing styles in a loop causes layout thrashing. Animate transform and opacity, which usually only need compositing. Semantic tags such as button and nav give you keyboard support and accessibility for free.",
+    ["index.html", `<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+
+<nav aria-label="Main">
+  <button type="button">Menu</button>
+</nav>`]),
+  tailwind: D("Tailwind quét mã nguồn để tìm tên class và chỉ sinh ra CSS cho những class thật sự được dùng, nên file CSS cuối thường nhỏ. Biến thể như md: hay hover: được sinh thành media query và pseudo-class.",
+    "Vì quét theo chuỗi, class ghép động kiểu \"bg-\" + color sẽ không được sinh ra, hãy viết đủ tên class. Lặp lại nhiều thì tách component, đừng vội gom bằng @apply.",
+    "Tailwind scans your source for class names and generates CSS only for the ones you use, so the final file is usually small. Variants such as md: and hover: become media queries and pseudo-classes.",
+    "Because it scans plain text, dynamically built names like \"bg-\" + color are never generated; write class names in full. When markup repeats, extract a component before reaching for @apply.",
+    ["card.html", `<article class="rounded-lg p-4 md:p-6 hover:shadow-lg dark:bg-neutral-900">
+  <h2 class="text-lg font-bold">Nginx</h2>
+</article>`]),
+  react: D("Khi state đổi, React gọi lại component để tạo cây element mới, so sánh với cây cũ (reconciliation) rồi chỉ cập nhật phần DOM khác biệt. Thuộc tính key giúp React nhận ra phần tử nào trong danh sách là phần tử nào.",
+    "Đừng dùng index làm key nếu danh sách có thể đổi thứ tự. Giá trị tính được từ state thì tính ngay khi render, đừng đồng bộ bằng useEffect. Dữ liệu từ server nên giao cho thư viện như TanStack Query.",
+    "When state changes, React calls the component again to build a new element tree, compares it with the old one (reconciliation) and updates only the differing DOM. The key attribute tells React which list item is which.",
+    "Don't use the index as key if a list can be reordered. Values that can be derived from state should be computed during render, not synced with useEffect. Leave server data to a library such as TanStack Query.",
+    ["Counter.jsx", `function Counter() {
+  const [n, setN] = useState(0);
+  return <button onClick={() => setN((x) => x + 1)}>{n}</button>;
+}`]),
+  vue: D("Hệ reactivity của Vue bọc dữ liệu bằng Proxy để biết component nào đọc giá trị nào. Khi giá trị đổi, chỉ component phụ thuộc mới render lại. Template được biên dịch thành render function kèm gợi ý tối ưu cho virtual DOM.",
+    "Destructure một object reactive() sẽ làm mất reactivity, hãy dùng toRefs hoặc ưu tiên ref(). Dự án mới nên dùng Composition API với script setup và Pinia để quản lý state.",
+    "Vue's reactivity wraps data in a Proxy to track which component reads which value. When a value changes, only dependent components re-render. Templates compile to render functions with optimisation hints for the virtual DOM.",
+    "Destructuring a reactive() object loses reactivity; use toRefs or prefer ref(). New projects should use the Composition API with script setup, and Pinia for state.",
+    ["Counter.vue", `<script setup>
+import { ref } from "vue";
+const n = ref(0);
+</script>
+
+<template>
+  <button @click="n++">{{ n }}</button>
+</template>`]),
+  angular: D("Angular có container dependency injection: class khai báo thứ mình cần, framework cung cấp instance. Template được biên dịch AOT thành lệnh cập nhật DOM. Signal giúp framework biết chính xác phần nào cần cập nhật.",
+    "Nhớ hủy subscription của RxJS, ví dụ bằng async pipe hoặc takeUntilDestroyed, để tránh leak. Dự án mới nên dùng standalone component và signal, nhiều tài liệu cũ vẫn viết theo NgModule.",
+    "Angular has a dependency injection container: a class declares what it needs and the framework supplies the instance. Templates compile ahead of time into DOM update instructions. Signals tell the framework exactly what must update.",
+    "Unsubscribe from RxJS, for example with the async pipe or takeUntilDestroyed, to avoid leaks. New projects should use standalone components and signals; many older guides still use NgModule.",
+    ["counter.component.ts", `@Component({
+  selector: "app-counter",
+  template: \`<button (click)="n.set(n() + 1)">{{ n() }}</button>\`,
+})
+export class CounterComponent {
+  n = signal(0);
+}`]),
+  svelte: D("Svelte là trình biên dịch: component được chuyển thành JavaScript cập nhật DOM trực tiếp, không cần virtual DOM. Từ Svelte 5, reactivity được khai báo bằng rune như $state và $derived.",
+    "Ví dụ trên mạng lẫn lộn cú pháp Svelte 4 (let, $:) và Svelte 5 (rune), hãy xem phiên bản trước khi chép. Cần định tuyến và SSR thì dùng SvelteKit.",
+    "Svelte is a compiler: components become JavaScript that updates the DOM directly, with no virtual DOM. Since Svelte 5, reactivity is declared with runes such as $state and $derived.",
+    "Examples online mix Svelte 4 syntax (let, $:) with Svelte 5 runes, so check the version before copying. For routing and SSR, use SvelteKit.",
+    ["Counter.svelte", `<script>
+  let n = $state(0);
+  let double = $derived(n * 2);
+</script>
+
+<button onclick={() => n++}>{n} x 2 = {double}</button>`]),
+  nextjs: D("Với App Router, component mặc định là Server Component: chạy trên server và không gửi JavaScript của nó xuống trình duyệt. Component có \"use client\" mới được hydrate. Mỗi route có thể dựng tĩnh lúc build, dựng theo request, hoặc làm mới định kỳ (ISR).",
+    "Đặt \"use client\" ở component lá, đừng đặt ở layout. Biến môi trường có tiền tố NEXT_PUBLIC_ sẽ lộ ra trình duyệt. Quy tắc cache khác nhau giữa các phiên bản lớn, hãy đọc đúng tài liệu phiên bản đang dùng.",
+    "With the App Router, components are Server Components by default: they run on the server and send none of their JavaScript to the browser. Only components marked \"use client\" are hydrated. Each route can be static at build time, rendered per request or refreshed periodically (ISR).",
+    "Put \"use client\" on leaf components, not on layouts. Environment variables prefixed NEXT_PUBLIC_ are exposed to the browser. Caching rules differ between major versions, so read the docs for the one you use.",
+    ["app/users/page.tsx", `export default async function Page() {
+  const users = await db.user.findMany(); // runs on the server
+  return <ul>{users.map((u) => <li key={u.id}>{u.name}</li>)}</ul>;
+}`]),
+  astro: D("Astro dựng trang thành HTML lúc build và bỏ JavaScript đi. Phần cần tương tác là một island: component React, Vue hay Svelte được hydrate độc lập theo chỉ thị như client:load hoặc client:visible.",
+    "Component framework không có chỉ thị client: sẽ chỉ là HTML tĩnh, bấm không có tác dụng. Ưu tiên client:visible cho phần nằm dưới màn hình đầu để giảm JavaScript ban đầu.",
+    "Astro renders pages to HTML at build time and strips the JavaScript. Interactive parts are islands: React, Vue or Svelte components hydrated independently through directives such as client:load or client:visible.",
+    "A framework component without a client: directive is just static HTML and won't respond to clicks. Prefer client:visible for content below the fold to cut initial JavaScript.",
+    ["index.astro", `---
+import Search from "../components/Search.jsx";
+const posts = await getCollection("blog");
+---
+<h1>Blog</h1>
+<Search client:visible />
+{posts.map((p) => <a href={p.id}>{p.data.title}</a>)}`]),
+  flutter: D("Flutter không dùng widget của hệ điều hành mà tự vẽ từng pixel bằng engine Impeller hoặc Skia. Giao diện là cây widget bất biến. Khi state đổi, Flutter dựng lại widget, so với cây element và chỉ vẽ lại phần thay đổi. Tính năng gốc được gọi qua platform channel.",
+    "Dùng const cho widget không đổi và chia nhỏ widget để giảm phạm vi build lại. Danh sách dài phải dùng ListView.builder. Đo độ mượt ở profile mode trên máy thật.",
+    "Flutter doesn't use the OS's widgets; it paints every pixel with its Impeller or Skia engine. The UI is a tree of immutable widgets. When state changes, Flutter rebuilds widgets, compares them with the element tree and repaints only what changed. Native features are called through platform channels.",
+    "Use const for widgets that never change, and split widgets to limit rebuilds. Long lists need ListView.builder. Measure smoothness in profile mode on a real device.",
+    ["counter.dart", `class _CounterState extends State<Counter> {
+  int n = 0;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+        onPressed: () => setState(() => n++),
+        child: Text('$n'),
+      );
+}`]),
+  "react-native": D("Code JavaScript chạy trên engine Hermes, React tạo cây component và renderer Fabric ánh xạ thành view gốc của Android và iOS. Kiến trúc mới dùng JSI để JavaScript gọi trực tiếp native, thay cho bridge gửi JSON như trước.",
+    "Nên bắt đầu bằng Expo. Kiểm tra thư viện có hỗ trợ New Architecture không trước khi cài. Danh sách dài dùng FlatList hoặc FlashList, đừng map trong ScrollView.",
+    "JavaScript runs on the Hermes engine, React builds the component tree and the Fabric renderer maps it to native Android and iOS views. The new architecture uses JSI so JavaScript can call native code directly, replacing the old bridge that passed JSON.",
+    "Start with Expo. Check that a library supports the New Architecture before installing it. Use FlatList or FlashList for long lists instead of mapping inside a ScrollView.",
+    ["Terminal", `npx create-expo-app@latest my-app
+cd my-app
+npx expo start`]),
+  swiftui: D("Bạn mô tả giao diện theo state, SwiftUI theo dõi phụ thuộc và cập nhật phần liên quan. View là struct rất nhẹ được tạo lại liên tục, còn state thật được framework giữ ngoài struct. @State sở hữu dữ liệu, @Binding cho view con sửa dữ liệu đó.",
+    "Đừng làm việc nặng trong body vì nó được gọi rất nhiều lần. API mới thường yêu cầu phiên bản iOS mới, hãy chốt deployment target sớm. Chỗ còn thiếu thì nhúng UIKit qua UIViewRepresentable.",
+    "You describe the UI as a function of state, and SwiftUI tracks dependencies and updates the relevant parts. Views are light structs recreated constantly, while real state is stored by the framework outside them. @State owns data; @Binding lets a child view edit it.",
+    "Never do heavy work in body, because it's called very often. New APIs usually need a recent iOS version, so fix your deployment target early. Fill gaps by embedding UIKit with UIViewRepresentable.",
+    ["Counter.swift", `struct Counter: View {
+    @State private var n = 0
+
+    var body: some View {
+        Button("\\(n)") { n += 1 }
+    }
+}`]),
+  "jetpack-compose": D("Hàm @Composable mô tả giao diện. Khi state được đọc bên trong thay đổi, Compose chạy lại những hàm đó (recomposition) và bỏ qua hàm có tham số không đổi. remember giữ giá trị qua các lần recomposition.",
+    "Đưa state lên component cha (state hoisting) để dễ test. Side effect phải nằm trong LaunchedEffect hoặc tương tự, không gọi trực tiếp trong composable. rememberSaveable giữ state khi xoay màn hình.",
+    "@Composable functions describe the UI. When state they read changes, Compose reruns those functions (recomposition) and skips ones whose parameters haven't changed. remember keeps values across recompositions.",
+    "Hoist state to the parent so components are easy to test. Side effects belong in LaunchedEffect or similar, never directly in a composable. rememberSaveable keeps state through screen rotation.",
+    ["Counter.kt", `@Composable
+fun Counter() {
+    var n by rememberSaveable { mutableIntStateOf(0) }
+    Button(onClick = { n++ }) { Text("$n") }
+}`]),
+  electron: D("Một main process chạy Node.js quản lý cửa sổ và truy cập hệ thống. Mỗi cửa sổ là một renderer process chạy Chromium. Hai bên liên lạc qua IPC, preload script là nơi mở ra một API nhỏ và an toàn cho giao diện.",
+    "Giữ contextIsolation bật và nodeIntegration tắt, nếu không một lỗi XSS có thể chiếm cả máy. Cập nhật Electron đều đặn vì nó kèm theo bản vá Chromium. Bản phát hành cần code signing.",
+    "A main process running Node.js manages windows and system access. Each window is a renderer process running Chromium. They communicate over IPC, and the preload script exposes a small, safe API to the UI.",
+    "Keep contextIsolation on and nodeIntegration off, or an XSS bug can take over the whole machine. Update Electron regularly because it carries Chromium's security fixes. Releases need code signing.",
+    ["preload.js", `const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("files", {
+  open: () => ipcRenderer.invoke("dialog:open"),
+});`]),
+  tauri: D("Tauri dùng WebView có sẵn của hệ điều hành: WebView2 trên Windows, WKWebView trên macOS, WebKitGTK trên Linux. Giao diện gọi các command viết bằng Rust qua IPC, và mỗi quyền truy cập hệ thống phải được khai báo trong capability.",
+    "Phải test giao diện trên từng hệ điều hành vì engine khác nhau. Build cho một hệ điều hành thường cần chạy trên chính hệ đó, hãy dùng CI với nhiều runner.",
+    "Tauri uses the operating system's own WebView: WebView2 on Windows, WKWebView on macOS and WebKitGTK on Linux. The UI calls commands written in Rust over IPC, and every system permission must be declared in a capability.",
+    "Test the UI on each operating system, since the engines differ. Building for an OS usually has to happen on that OS, so use CI with several runners.",
+    ["lib.rs", `#[tauri::command]
+fn greet(name: &str) -> String {
+    format!("Xin chào, {name}")
+}`]),
+  unity: D("Một scene chứa các GameObject, mỗi GameObject được gắn component như Transform, Rigidbody hay script MonoBehaviour. Unity gọi Update mỗi frame và FixedUpdate theo nhịp vật lý cố định. Khi build, IL2CPP chuyển C# thành C++ rồi biên dịch ra mã máy.",
+    "Nhân tốc độ với Time.deltaTime để không phụ thuộc FPS. Tránh Instantiate và Destroy liên tục, hãy dùng object pooling để không kích hoạt GC giữa lúc chơi. Nhớ commit cả file .meta vào Git.",
+    "A scene holds GameObjects, each carrying components such as Transform, Rigidbody or MonoBehaviour scripts. Unity calls Update every frame and FixedUpdate at a fixed physics rate. At build time IL2CPP converts C# to C++ and compiles it to machine code.",
+    "Multiply speeds by Time.deltaTime so they don't depend on FPS. Avoid constant Instantiate and Destroy; use object pooling to keep the GC quiet during play. Commit the .meta files to Git.",
+    ["Mover.cs", `public class Mover : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    private void Update()
+    {
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+    }
+}`]),
+  unreal: D("Mọi thứ trong level là Actor gắn các component. Logic viết bằng C++ hoặc Blueprint, thường kết hợp cả hai. Nanite tự chọn mức chi tiết hình học theo khoảng cách, Lumen tính ánh sáng gián tiếp động. Multiplayer dùng mô hình server có thẩm quyền và replication.",
+    "Con trỏ tới UObject phải có UPROPERTY, nếu không GC có thể thu hồi. Viết hệ thống lõi bằng C++ và để tinh chỉnh ở Blueprint. File .uasset là nhị phân, cần Git LFS hoặc Perforce.",
+    "Everything in a level is an Actor with components. Logic is written in C++, Blueprint or usually both. Nanite picks geometry detail by distance, and Lumen computes dynamic indirect light. Multiplayer uses an authoritative server with replication.",
+    "Pointers to UObjects need UPROPERTY, or the GC may collect them. Write core systems in C++ and leave tuning to Blueprint. .uasset files are binary, so use Git LFS or Perforce.",
+    ["Door.h", `UCLASS()
+class ADoor : public AActor
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    float OpenAngle = 90.f;
+};`]),
+  godot: D("Game là cây node: mỗi node làm một việc, scene là cây node lưu lại và lồng vào scene khác được. Node báo sự kiện bằng signal nên các phần ít phụ thuộc nhau. Logic viết bằng GDScript hoặc C#, phần cần tốc độ dùng GDExtension.",
+    "Nên \"gọi xuống, báo hiệu lên\": node cha gọi hàm của node con, node con phát signal cho cha. Khai báo kiểu trong GDScript giúp bắt lỗi sớm và chạy nhanh hơn. Ví dụ Godot 3 thường không chạy nguyên trên Godot 4.",
+    "A game is a tree of nodes. Each node does one job, and a scene is a saved node tree that can be nested in others. Nodes announce events through signals, keeping parts loosely coupled. Logic uses GDScript or C#, with GDExtension for speed-critical parts.",
+    "Follow \"call down, signal up\": parents call methods on children, children emit signals to parents. Static types in GDScript catch errors early and run faster. Godot 3 examples often don't run unchanged on Godot 4.",
+    ["player.gd", `extends CharacterBody2D
+
+@export var speed: float = 200.0
+
+func _physics_process(_delta: float) -> void:
+    velocity = Input.get_vector("left", "right", "up", "down") * speed
+    move_and_slide()`]),
+  phaser: D("Phaser chạy game loop dựa trên requestAnimationFrame và vẽ bằng WebGL hoặc Canvas. Mỗi scene có ba hàm chính: preload tải asset, create dựng đối tượng, update chạy mỗi frame.",
+    "Gộp ảnh thành texture atlas để giảm draw call. Trình duyệt chỉ cho phát âm thanh sau khi người dùng tương tác, nên cần màn hình bấm để bắt đầu.",
+    "Phaser runs a game loop on requestAnimationFrame and draws with WebGL or Canvas. Each scene has three main functions: preload loads assets, create builds objects and update runs every frame.",
+    "Pack images into a texture atlas to cut draw calls. Browsers only play audio after a user interaction, so add a tap-to-start screen.",
+    ["game.js", `new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 480,
+  height: 320,
+  physics: { default: "arcade" },
+  scene: {
+    preload() { this.load.image("hero", "hero.png"); },
+    create() { this.hero = this.physics.add.sprite(100, 100, "hero"); },
+  },
+});`]),
+  django: D("Request đi qua chuỗi middleware, URLconf chọn view, view dùng ORM lấy dữ liệu rồi render template hoặc trả JSON. ORM lazy: truy vấn chỉ chạy khi bạn thật sự dùng kết quả. Migration ghi lại thay đổi schema thành file.",
+    "Lỗi N+1 rất hay gặp, sửa bằng select_related và prefetch_related. Ở production phải tắt DEBUG, đặt ALLOWED_HOSTS và chạy bằng Gunicorn hoặc Uvicorn sau Nginx, không dùng runserver.",
+    "A request passes through middleware, the URLconf picks a view, and the view uses the ORM and renders a template or returns JSON. The ORM is lazy: a query runs only when you use its result. Migrations record schema changes as files.",
+    "The N+1 problem is very common; fix it with select_related and prefetch_related. In production turn DEBUG off, set ALLOWED_HOSTS and run Gunicorn or Uvicorn behind Nginx, never runserver.",
+    ["views.py", `def order_list(request):
+    orders = Order.objects.select_related("customer").filter(paid=True)
+    return render(request, "orders.html", {"orders": orders})`]),
+  fastapi: D("FastAPI đọc type hint của hàm để parse và validate dữ liệu bằng Pydantic, đồng thời sinh schema OpenAPI cho trang /docs. Phần HTTP dựa trên Starlette theo chuẩn ASGI. Hàm async def chạy trên event loop, còn def thường được đưa vào thread pool.",
+    "Gọi thư viện blocking bên trong async def sẽ chặn mọi request khác, hãy dùng def thường hoặc thư viện async. Production chạy nhiều worker và đặt sau Nginx hoặc Caddy.",
+    "FastAPI reads type hints to parse and validate data with Pydantic, and generates an OpenAPI schema for the /docs page. The HTTP layer is Starlette on the ASGI standard. async def functions run on the event loop; plain def functions go to a thread pool.",
+    "Calling a blocking library inside async def stalls every other request; use plain def or an async library. In production, run several workers behind Nginx or Caddy.",
+    ["main.py", `from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+@app.post("/items")
+def create(item: Item) -> Item:
+    return item
+
+# uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2`]),
+  express: D("Express là một chuỗi middleware. Mỗi hàm nhận (req, res, next), có thể trả response hoặc gọi next() để đi tiếp. Thứ tự khai báo quyết định thứ tự chạy. Middleware xử lý lỗi có bốn tham số và đặt cuối cùng.",
+    "Từ Express 5, lỗi trong handler async được tự chuyển tới middleware lỗi, còn Express 4 phải tự bắt và gọi next(err). Đứng sau proxy thì cấu hình trust proxy để lấy đúng IP của client.",
+    "Express is a chain of middleware. Each function receives (req, res, next) and either responds or calls next() to continue. Declaration order is execution order. Error-handling middleware takes four parameters and goes last.",
+    "From Express 5, errors in async handlers reach the error middleware automatically; in Express 4 you must catch them and call next(err). Behind a proxy, configure trust proxy to get the real client IP.",
+    ["server.js", `import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/users/:id", async (req, res) => {
+  res.json(await findUser(req.params.id));
+});
+
+app.use((err, req, res, next) => res.status(500).json({ error: "Internal error" }));
+app.listen(3000, "127.0.0.1");`]),
+  nestjs: D("Ứng dụng chia thành module. Controller nhận request, provider chứa nghiệp vụ và được inject qua constructor. Request đi qua middleware, guard, interceptor, pipe rồi mới tới handler. Bên dưới mặc định dùng Express, đổi sang Fastify được.",
+    "Bật ValidationPipe toàn cục để validate DTO. Circular dependency giữa các module thường là dấu hiệu nên tách lại ranh giới, thay vì dùng forwardRef.",
+    "The application is split into modules. Controllers receive requests; providers hold business logic and are injected through constructors. A request passes middleware, guards, interceptors and pipes before the handler. It runs on Express by default and can switch to Fastify.",
+    "Enable a global ValidationPipe to validate DTOs. Circular dependencies between modules usually mean the boundaries need rethinking rather than a forwardRef.",
+    ["users.controller.ts", `@Controller("users")
+export class UsersController {
+  constructor(private readonly users: UsersService) {}
+
+  @Get(":id")
+  @UseGuards(AuthGuard)
+  findOne(@Param("id", ParseIntPipe) id: number) {
+    return this.users.findOne(id);
+  }
+}`]),
+  "spring-boot": D("Spring tạo và nối các bean trong IoC container. Spring Boot thêm auto-configuration: thấy thư viện nào trên classpath thì cấu hình sẵn thứ tương ứng. Các tính năng như @Transactional hoạt động nhờ proxy bọc quanh bean.",
+    "Vì dùng proxy, gọi method @Transactional từ chính class đó sẽ không mở transaction. Cẩn thận N+1 query của JPA. Chỉ mở những endpoint Actuator cần thiết ra ngoài.",
+    "Spring creates and wires beans in an IoC container. Spring Boot adds auto-configuration: it sees a library on the classpath and configures it. Features such as @Transactional work through a proxy wrapped around the bean.",
+    "Because of that proxy, calling a @Transactional method from within the same class won't start a transaction. Watch for JPA's N+1 queries. Expose only the Actuator endpoints you need.",
+    ["UserController.java", `@RestController
+@RequestMapping("/users")
+class UserController {
+    private final UserRepository repo;
+
+    UserController(UserRepository repo) { this.repo = repo; }
+
+    @GetMapping("/{id}")
+    User one(@PathVariable Long id) {
+        return repo.findById(id).orElseThrow();
+    }
+}`]),
+  aspnet: D("Kestrel là web server tích hợp sẵn. Request đi qua pipeline middleware theo đúng thứ tự khai báo trong Program.cs. Dependency injection có sẵn với ba vòng đời: Singleton, Scoped (theo request) và Transient.",
+    "UseAuthentication phải đứng trước UseAuthorization. Đừng inject service Scoped như DbContext vào Singleton. Với EF Core, dùng AsNoTracking cho truy vấn chỉ đọc.",
+    "Kestrel is the built-in web server. Requests flow through a middleware pipeline in the order declared in Program.cs. Dependency injection is built in with three lifetimes: Singleton, Scoped (per request) and Transient.",
+    "UseAuthentication must come before UseAuthorization. Don't inject a Scoped service such as DbContext into a Singleton. In EF Core, use AsNoTracking for read-only queries.",
+    ["Program.cs", `var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDb>();
+var app = builder.Build();
+
+app.MapGet("/users/{id:int}", async (int id, AppDb db) =>
+    await db.Users.FindAsync(id) is { } user ? Results.Ok(user) : Results.NotFound());
+
+app.Run();`]),
+  laravel: D("Request vào public/index.php, qua middleware tới controller. Service container tự khởi tạo và inject phụ thuộc. Eloquent theo mẫu Active Record: mỗi model tương ứng một bảng. Việc nặng được đẩy vào queue cho worker xử lý.",
+    "Dùng with() để eager load và tránh N+1. Khi deploy chạy config:cache và route:cache, sau đó env() chỉ còn dùng được trong file config. Web root phải trỏ vào thư mục public, không phải gốc dự án.",
+    "A request enters public/index.php and passes middleware to a controller. The service container builds and injects dependencies. Eloquent follows Active Record: one model per table. Heavy work goes to a queue for workers.",
+    "Eager load with with() to avoid N+1. When deploying, run config:cache and route:cache; after that, env() only works inside config files. The web root must be the public folder, not the project root.",
+    ["OrderController.php", `public function index()
+{
+    return Order::with('customer')
+        ->where('status', 'paid')
+        ->latest()
+        ->paginate(20);
+}`]),
+  gin: D("Gin dùng router dạng radix tree để tìm handler nhanh, chạy trên net/http của Go. Mỗi request do một goroutine xử lý. gin.Context mang request, response và dữ liệu được middleware truyền theo chuỗi.",
+    "Không dùng gin.Context trong goroutine khác sau khi handler kết thúc, hãy gọi c.Copy(). Đặt GIN_MODE=release ở production và cấu hình timeout trên http.Server.",
+    "Gin uses a radix tree router to find handlers quickly, on top of Go's net/http. Each request is handled by a goroutine. gin.Context carries the request, the response and data passed along the middleware chain.",
+    "Don't use gin.Context in another goroutine after the handler returns; call c.Copy(). Set GIN_MODE=release in production and configure timeouts on http.Server.",
+    ["main.go", `r := gin.Default()
+
+r.GET("/users/:id", func(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{"id": c.Param("id")})
+})
+
+r.Run("127.0.0.1:8080")`]),
+  postgresql: D("Mỗi kết nối là một process riêng. MVCC giữ nhiều phiên bản của một dòng, nên đọc không chặn ghi và ngược lại. Thay đổi được ghi vào WAL trước khi vào file dữ liệu, nhờ đó phục hồi được sau sự cố và dùng cho replication.",
+    "Kết nối khá tốn tài nguyên, nhiều client thì dùng PgBouncer. VACUUM dọn phiên bản dòng cũ, transaction mở quá lâu sẽ cản việc này. Đọc kế hoạch thực thi bằng EXPLAIN ANALYZE trước khi thêm index.",
+    "Each connection is its own process. MVCC keeps several versions of a row, so reads don't block writes or the reverse. Changes go to the WAL before the data files, which enables crash recovery and replication.",
+    "Connections are fairly expensive; with many clients, use PgBouncer. VACUUM cleans up old row versions, and long-open transactions hold it back. Read the plan with EXPLAIN ANALYZE before adding an index.",
+    ["index.sql", `CREATE INDEX CONCURRENTLY idx_orders_customer
+    ON orders (customer_id, created_at DESC);
+
+EXPLAIN ANALYZE
+SELECT * FROM orders
+WHERE customer_id = 42
+ORDER BY created_at DESC
+LIMIT 20;`]),
+  mysql: D("Engine mặc định InnoDB lưu dòng dữ liệu ngay trong cây B+ của primary key (clustered index). Index phụ chứa giá trị primary key, nên tra qua index phụ thường cần thêm một lần tìm. Binlog ghi lại thay đổi để replication.",
+    "Dùng utf8mb4, vì utf8 trong MySQL chỉ có 3 byte và không lưu được emoji. Primary key nên ngắn và tăng dần. Bản sao đọc có độ trễ, đọc ngay sau khi ghi có thể thấy dữ liệu cũ.",
+    "The default InnoDB engine stores rows inside the primary key's B+ tree (a clustered index). Secondary indexes hold the primary key value, so using one usually needs another lookup. The binlog records changes for replication.",
+    "Use utf8mb4: MySQL's utf8 is only 3 bytes and can't store emoji. Keep primary keys short and increasing. Read replicas lag, so reading right after a write may return old data.",
+    ["schema.sql", `CREATE TABLE users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;`]),
+  "sql-server": D("Dữ liệu nằm trong các page 8 KB, bảng thường được sắp theo clustered index. Trình tối ưu chọn execution plan dựa trên thống kê và lưu lại để dùng tiếp. Mức cô lập mặc định dùng khóa, nên người đọc và người ghi có thể chờ nhau.",
+    "Cân nhắc bật READ_COMMITTED_SNAPSHOT để giảm chặn giữa đọc và ghi. Parameter sniffing có thể khiến một plan tốt với tham số này lại chậm với tham số khác. Query Store giúp tìm truy vấn bị chậm đi.",
+    "Data lives in 8 KB pages, and tables are usually ordered by a clustered index. The optimiser picks an execution plan from statistics and caches it. The default isolation level uses locks, so readers and writers can block each other.",
+    "Consider READ_COMMITTED_SNAPSHOT to reduce blocking between readers and writers. Parameter sniffing can make a plan that suits one parameter slow for another. Query Store helps you find queries that got slower.",
+    ["setup.sql", `ALTER DATABASE Shop SET READ_COMMITTED_SNAPSHOT ON;
+
+SELECT TOP (20) Id, Total
+FROM dbo.Orders
+WHERE CustomerId = @CustomerId
+ORDER BY CreatedAt DESC;`]),
+  sqlite: D("SQLite là thư viện chạy ngay trong process của app, không qua mạng. Toàn bộ dữ liệu nằm trong một file gồm các page B-tree. Ở chế độ WAL, nhiều kết nối đọc được trong khi một kết nối đang ghi, nhưng mỗi lúc chỉ có một người ghi.",
+    "Bật WAL và busy_timeout để tránh lỗi database is locked. Foreign key mặc định tắt, phải bật cho từng kết nối. Đừng đặt file trên ổ mạng. Backup bằng lệnh .backup, đừng chép file khi đang ghi.",
+    "SQLite is a library running inside your app's process, with no network involved. All data sits in one file of B-tree pages. In WAL mode many connections can read while one writes, but there is only one writer at a time.",
+    "Turn on WAL and busy_timeout to avoid \"database is locked\". Foreign keys are off by default and must be enabled per connection. Don't put the file on a network drive. Back up with .backup rather than copying the file mid-write.",
+    ["setup.sql", `PRAGMA journal_mode = WAL;
+PRAGMA busy_timeout = 5000;
+PRAGMA foreign_keys = ON;
+
+-- shell: sqlite3 app.db ".backup backup.db"`]),
+  mongodb: D("Dữ liệu là document BSON nằm trong collection. Replica set có một primary nhận ghi và các secondary sao chép, primary chết thì bầu node mới. Sharding chia collection ra nhiều cụm theo shard key.",
+    "Thiết kế theo cách truy vấn: dữ liệu hay đọc cùng nhau thì nhúng, dữ liệu tăng mãi thì tách và tham chiếu. Một document tối đa 16 MB. Luôn bật authentication và không mở cổng 27017 ra Internet.",
+    "Data is stored as BSON documents in collections. A replica set has one primary taking writes and secondaries that copy it; if the primary dies, a new one is elected. Sharding splits a collection across clusters by shard key.",
+    "Design around your queries: embed data that's read together, and reference data that grows without limit. A document is at most 16 MB. Always enable authentication and never expose port 27017 to the Internet.",
+    ["orders.js", `db.orders.createIndex({ customerId: 1, createdAt: -1 });
+
+db.orders.aggregate([
+  { $match: { status: "paid" } },
+  { $group: { _id: "$customerId", total: { $sum: "$amount" } } },
+  { $sort: { total: -1 } },
+]);`]),
+  redis: D("Dữ liệu nằm trong RAM và lệnh được thực thi tuần tự trên một thread chính, nên từng lệnh là atomic. Persistence có hai kiểu: RDB chụp snapshot định kỳ, AOF ghi lại từng lệnh. Key có TTL sẽ tự hết hạn.",
+    "Lệnh quét toàn bộ như KEYS sẽ chặn mọi client, dùng SCAN thay thế. Đặt maxmemory và chính sách eviction khi làm cache. Nhiều key hết hạn cùng lúc dễ gây cache stampede, nên cộng thêm TTL ngẫu nhiên.",
+    "Data lives in RAM and commands execute one after another on a main thread, so each command is atomic. There are two kinds of persistence: RDB takes periodic snapshots, AOF logs each command. Keys with a TTL expire by themselves.",
+    "Full scans such as KEYS block every client; use SCAN. Set maxmemory and an eviction policy when caching. Many keys expiring together can cause a cache stampede, so add a random offset to TTLs.",
+    ["redis-cli", `SET user:42 "{...}" EX 300
+GET user:42
+
+INCR rate:203.0.113.7
+EXPIRE rate:203.0.113.7 60 NX`]),
+  git: D("Mỗi commit là một snapshot của toàn bộ dự án, trỏ tới commit cha và được định danh bằng hash. Branch chỉ là con trỏ tới một commit nên tạo rất nhanh. Thay đổi đi qua ba vùng: working tree, staging area và repository.",
+    "Merge giữ nguyên lịch sử, rebase viết lại lịch sử, nên đừng rebase branch đã chia sẻ. Lỡ commit mật khẩu thì phải đổi mật khẩu ngay, xóa ở commit sau không đủ. git reflog cứu được phần lớn commit tưởng đã mất.",
+    "Each commit is a snapshot of the whole project, pointing to its parent and identified by a hash. A branch is just a pointer to a commit, so creating one is instant. Changes pass through three areas: working tree, staging area and repository.",
+    "Merge preserves history and rebase rewrites it, so don't rebase shared branches. If you commit a password, rotate it immediately; deleting it in a later commit isn't enough. git reflog recovers most commits you thought were lost.",
+    ["Terminal", `git switch -c feature/search
+git add -p
+git commit -m "Add station search"
+git push -u origin feature/search
+
+git reflog            # find lost commits`]),
+  github: D("GitHub lưu remote repository và thêm lớp cộng tác: pull request để review trước khi merge, branch protection để bắt buộc review và CI, webhook và Actions để tự động hóa theo sự kiện.",
+    "Bật 2FA và push protection để chặn lộ secret. Bảo vệ nhánh main, bắt buộc CI pass trước khi merge. Kho công khai thì ai cũng đọc được cả lịch sử commit, không chỉ phiên bản mới nhất.",
+    "GitHub stores remote repositories and adds collaboration: pull requests for review before merging, branch protection to require reviews and CI, and webhooks and Actions to automate on events.",
+    "Enable 2FA and push protection to block leaked secrets. Protect main and require CI to pass before merging. Anyone can read a public repository's full commit history, not just the latest version.",
+    ["Terminal", `gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch`]),
+  docker: D("Container là process bình thường trên máy chủ, được cô lập bằng namespaces và giới hạn tài nguyên bằng cgroups. Image gồm nhiều layer chỉ đọc, mỗi lệnh trong Dockerfile có thể tạo một layer và được cache. Trên Windows và Mac, container Linux chạy trong một máy ảo nhẹ.",
+    "Chép file khai báo thư viện trước, mã nguồn sau, để tận dụng cache. Dữ liệu ghi trong container sẽ mất khi xóa, phải dùng volume. Không chạy bằng root và không COPY secret vào image. Port publish bằng -p có thể vượt qua ufw.",
+    "A container is an ordinary process on the host, isolated by namespaces and limited by cgroups. An image is a stack of read-only layers, and Dockerfile instructions can each create a cached layer. On Windows and Mac, Linux containers run in a light virtual machine.",
+    "Copy dependency manifests before source code to benefit from caching. Data written inside a container vanishes when it's removed, so use volumes. Don't run as root or COPY secrets into an image. Ports published with -p can bypass ufw.",
+    ["Dockerfile", `FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd app
+USER app
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`]),
+  kubernetes: D("Bạn khai báo trạng thái mong muốn bằng YAML, control plane liên tục so sánh với thực tế và sửa cho khớp (reconciliation). Trạng thái cụm lưu trong etcd. Scheduler chọn node cho pod, kubelet trên node chạy container. Service cho pod một địa chỉ ổn định.",
+    "Luôn đặt requests và limits, cùng readiness probe, nếu không traffic có thể tới pod chưa sẵn sàng. Secret mặc định chỉ mã hóa base64. Dự án nhỏ nên thử Docker Compose hoặc k3s trước.",
+    "You declare the desired state in YAML, and the control plane keeps comparing it with reality and correcting it (reconciliation). Cluster state lives in etcd. The scheduler picks a node for each pod, and the kubelet there runs the containers. A Service gives pods a stable address.",
+    "Always set requests, limits and a readiness probe, or traffic may reach pods that aren't ready. Secrets are only base64-encoded by default. Small projects should try Docker Compose or k3s first.",
+    ["deployment.yaml", `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: example/web:1.4.0
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }`]),
+  "github-actions": D("Workflow là file YAML trong .github/workflows, được kích hoạt bởi event như push hay pull_request. Workflow gồm các job chạy song song trên runner riêng, mỗi job có các step chạy lần lượt. Runner của GitHub là máy ảo mới cho mỗi job.",
+    "Khai báo permissions tối thiểu cho token. Ghim action của bên thứ ba theo commit SHA. Dùng OIDC để vào cloud thay cho lưu key lâu dài. Cẩn thận với pull_request_target vì nó có quyền truy cập secret.",
+    "A workflow is a YAML file in .github/workflows triggered by events such as push or pull_request. Its jobs run in parallel on separate runners, and each job runs its steps in order. GitHub-hosted runners are fresh virtual machines per job.",
+    "Give the token minimal permissions. Pin third-party actions to a commit SHA. Use OIDC to reach your cloud instead of storing long-lived keys. Be careful with pull_request_target, which can access secrets.",
+    ["ci.yml", `name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: pytest`]),
+  jenkins: D("Controller giữ cấu hình và lập lịch, agent chạy build. Pipeline được mô tả trong Jenkinsfile lưu cùng mã nguồn. Webhook từ Git server kích hoạt build. Hầu hết tính năng đến từ plugin.",
+    "Không chạy build trên controller. Hạn chế số plugin và cập nhật thường xuyên vì đây là nguồn lỗ hổng chính. Không mở Jenkins thẳng ra Internet. Lưu secret trong Credentials, không viết trong Jenkinsfile.",
+    "The controller holds configuration and schedules work; agents run the builds. A Jenkinsfile stored with the source describes the pipeline. Webhooks from the Git server trigger builds. Most features come from plugins.",
+    "Don't run builds on the controller. Keep plugins few and updated, since they're the main source of vulnerabilities. Never expose Jenkins directly to the Internet. Keep secrets in Credentials, not in the Jenkinsfile.",
+    ["Jenkinsfile", `pipeline {
+  agent any
+  stages {
+    stage('Test')   { steps { sh 'make test' } }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps { sh './deploy.sh' }
+    }
+  }
+}`]),
+  "github-pages": D("GitHub lấy file từ một branch hoặc từ artifact do Actions tạo ra, rồi phục vụ qua CDN kèm HTTPS. Không có code nào chạy ở phía server, mọi logic phải nằm trong trình duyệt hoặc gọi API bên ngoài.",
+    "Trang dự án nằm ở /ten-repo/, nên đường dẫn bắt đầu bằng / sẽ sai, hãy dùng đường dẫn tương đối. SPA cần 404.html để xử lý route, hoặc dùng hash routing như trang này. Không đặt API key trong mã nguồn.",
+    "GitHub takes files from a branch or an artifact built by Actions and serves them through a CDN with HTTPS. No code runs on the server, so all logic lives in the browser or in external APIs.",
+    "Project sites live under /repo-name/, so paths starting with / break; use relative paths. SPAs need a 404.html for routing, or hash routing as this site uses. Never put API keys in the source.",
+    ["DNS", `; custom domain: www.example.com
+www   CNAME   username.github.io.`]),
+  vercel: D("Mỗi lần push tạo ra một deployment bất biến có URL riêng, nhánh chính được trỏ vào domain thật. File tĩnh nằm trên CDN, còn SSR và API chạy dưới dạng function. Rollback chỉ là trỏ domain về deployment cũ.",
+    "Function có giới hạn thời gian chạy và không giữ kết nối lâu, nên database cần connection pooling. Đặt giới hạn chi tiêu. Đặt region của function gần database để giảm độ trễ.",
+    "Each push creates an immutable deployment with its own URL, and the main branch is mapped to your real domain. Static files sit on the CDN while SSR and APIs run as functions. A rollback simply points the domain at an older deployment.",
+    "Functions have time limits and don't hold long connections, so databases need connection pooling. Set a spending limit. Place the function region near your database to cut latency.",
+    ["Terminal", `npm i -g vercel
+vercel            # preview deployment
+vercel --prod     # production`]),
+  cloudflare: D("Khi bật proxy cho DNS record, người dùng kết nối tới data center Cloudflare gần nhất nhờ anycast. Tại đó request qua WAF và cache, rồi mới tới server gốc. Workers chạy JavaScript trong V8 isolate ngay ở edge nên khởi động rất nhanh.",
+    "Đặt chế độ TLS là Full (strict), chế độ Flexible để đoạn tới server gốc không mã hóa và hay gây vòng lặp redirect. Server cần đọc CF-Connecting-IP để biết IP thật. Dùng Tunnel nếu không muốn mở cổng nào.",
+    "With proxying on for a DNS record, users connect to the nearest Cloudflare data centre through anycast. The request passes the WAF and cache there before reaching your origin. Workers run JavaScript in V8 isolates at the edge, so they start very quickly.",
+    "Set the TLS mode to Full (strict); Flexible leaves the hop to your origin unencrypted and often causes redirect loops. Your server must read CF-Connecting-IP for the real IP. Use Tunnel if you don't want to open any ports.",
+    ["worker.js", `export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    return new Response("Hello from " + url.pathname);
+  },
+};`]),
+  supabase: D("Mỗi dự án là một PostgreSQL thật. PostgREST tự sinh REST API từ schema. Người dùng đăng nhập nhận JWT, và Row Level Security trong database dùng JWT đó để quyết định dòng nào được đọc hoặc ghi.",
+    "Client gọi thẳng vào database, nên quên bật RLS là lộ toàn bộ bảng. Key service_role bỏ qua RLS, tuyệt đối không đưa vào frontend. Quản lý schema bằng migration, đừng chỉ bấm trên dashboard.",
+    "Each project is a real PostgreSQL database. PostgREST generates a REST API from the schema. Signed-in users receive a JWT, and Row Level Security in the database uses it to decide which rows they may read or write.",
+    "Clients talk to the database directly, so forgetting RLS exposes the whole table. The service_role key bypasses RLS and must never reach the frontend. Manage the schema with migrations, not only by clicking in the dashboard.",
+    ["policy.sql", `ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "own notes" ON notes
+  FOR ALL TO authenticated
+  USING ((SELECT auth.uid()) = user_id)
+  WITH CHECK ((SELECT auth.uid()) = user_id);`]),
+  firebase: D("Client dùng SDK nói chuyện trực tiếp với Firestore, server của Google kiểm tra security rules cho từng request. SDK giữ bản cache cục bộ nên app chạy được khi mất mạng và đồng bộ lại sau. FCM lo việc gửi push notification.",
+    "Rules để mở khi thử nghiệm mà quên siết lại là lỗi lộ dữ liệu kinh điển. Firestore tính tiền theo số document đọc, nên thiết kế để mỗi màn hình đọc ít. Đặt cảnh báo ngân sách.",
+    "Clients talk to Firestore directly through the SDK, and Google's servers check security rules on every request. The SDK keeps a local cache, so apps work offline and sync later. FCM delivers push notifications.",
+    "Leaving test-mode rules open is the classic data leak. Firestore bills per document read, so design screens to read few documents. Set a budget alert.",
+    ["firestore.rules", `rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /users/{uid}/{doc=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}`]),
+  vps: D("Hypervisor chia một máy vật lý thành nhiều máy ảo, mỗi máy có kernel, RAM và địa chỉ IP riêng. Bạn vào bằng SSH với quyền root. App chạy như một service của systemd, lắng nghe ở localhost và đứng sau Nginx hoặc Caddy.",
+    "Việc đầu tiên: tạo user thường, đăng nhập bằng SSH key, tắt đăng nhập bằng mật khẩu, bật firewall và cập nhật bảo mật tự động. Backup phải nằm ngoài VPS và phải thử khôi phục.",
+    "A hypervisor splits a physical machine into virtual ones, each with its own kernel, RAM and IP address. You log in over SSH with root access. Apps run as systemd services listening on localhost behind Nginx or Caddy.",
+    "First steps: create a normal user, log in with an SSH key, disable password login, turn on the firewall and automatic security updates. Keep backups off the VPS and test restoring them.",
+    ["/etc/systemd/system/app1.service", `[Unit]
+Description=App 1
+After=network.target
+
+[Service]
+User=app1
+WorkingDirectory=/srv/app1
+ExecStart=/srv/app1/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target`]),
+  aws: D("Tài nguyên nằm trong region, mỗi region có nhiều availability zone tách biệt. VPC là mạng riêng của bạn. IAM kiểm soát mọi lời gọi API: mặc định từ chối, chỉ làm được điều policy cho phép. Phần lớn dịch vụ lớn được ghép từ EC2, S3, IAM và VPC.",
+    "Không dùng tài khoản root hằng ngày, bật MFA. Ưu tiên IAM role thay cho access key. Tạo AWS Budgets ngay ngày đầu. NAT Gateway và phí truyền dữ liệu là hai khoản hay gây bất ngờ.",
+    "Resources live in regions, each with several isolated availability zones. A VPC is your private network. IAM controls every API call: denied by default, allowed only by policy. Most large services build on EC2, S3, IAM and VPC.",
+    "Don't use the root account day to day, and enable MFA. Prefer IAM roles to access keys. Create an AWS Budget on day one. NAT Gateways and data transfer are the usual surprise charges.",
+    ["Terminal", `aws s3 sync ./dist s3://my-site --delete
+aws cloudfront create-invalidation --distribution-id ID --paths "/*"`]),
+  gcp: D("Tài nguyên được gom theo project, mỗi project có quyền và hóa đơn riêng. Cloud Run chạy container theo request và có thể giảm về 0 khi không có khách. BigQuery tách lưu trữ khỏi tính toán, truy vấn được chia cho rất nhiều worker.",
+    "BigQuery theo nhu cầu tính tiền theo lượng dữ liệu quét, nên chọn đúng cột và partition bảng. Budget alert chỉ cảnh báo, không tự dừng dịch vụ. Cấp cho mỗi dịch vụ một service account với quyền tối thiểu.",
+    "Resources are grouped by project, each with its own permissions and billing. Cloud Run runs containers per request and can scale to zero. BigQuery separates storage from compute and spreads a query over many workers.",
+    "On-demand BigQuery bills by data scanned, so select only the columns you need and partition tables. Budget alerts only warn; they don't stop services. Give each service its own service account with minimal permissions.",
+    ["Terminal", `gcloud run deploy web --source . --region asia-southeast1`]),
+  azure: D("Tài nguyên nằm trong resource group, thuộc một subscription. Microsoft Entra ID quản lý danh tính cho cả người và ứng dụng. App Service chạy web không cần quản máy, AKS là Kubernetes có quản lý.",
+    "Dùng managed identity thay cho chuỗi kết nối có mật khẩu, và để secret trong Key Vault. Gom tài nguyên cùng vòng đời vào một resource group để xóa gọn sau khi thử.",
+    "Resources sit in resource groups that belong to a subscription. Microsoft Entra ID manages identity for people and applications. App Service runs web apps without managing machines, and AKS is managed Kubernetes.",
+    "Use managed identities instead of connection strings with passwords, and keep secrets in Key Vault. Group resources with the same lifetime so you can delete them cleanly after experiments.",
+    ["Terminal", `az group create --name demo --location southeastasia
+az webapp up --name my-app --resource-group demo --runtime "PYTHON:3.13"
+az group delete --name demo`]),
+  linux: D("Kernel quản lý process, bộ nhớ, thiết bị và mạng, chương trình ở user space gọi kernel qua system call. Nhiều thứ được biểu diễn như file, kể cả thiết bị và socket. Trên Ubuntu, systemd khởi động và giám sát service, journald gom log.",
+    "Máy chủ nên dùng bản LTS. Đọc log bằng journalctl trước khi đoán lỗi. Đừng sửa lỗi quyền bằng chmod 777, hãy xem lại owner. Ổ đĩa đầy là nguyên nhân sự cố rất hay gặp.",
+    "The kernel manages processes, memory, devices and networking; user-space programs reach it through system calls. Many things look like files, including devices and sockets. On Ubuntu, systemd starts and supervises services and journald collects logs.",
+    "Use an LTS release on servers. Read logs with journalctl before guessing. Don't fix permission errors with chmod 777; check the owner instead. A full disk is a very common cause of outages.",
+    ["Terminal", `systemctl status nginx
+journalctl -u nginx -n 50 --no-pager
+ss -tlnp            # listening ports
+df -h && free -h    # disk and memory`]),
+  windows: D("Windows dùng kernel NT, ứng dụng thường gọi qua Win32 API. Cấu hình hệ thống nằm trong registry. WSL2 chạy kernel Linux thật trong máy ảo nhẹ, nên Docker và công cụ Linux hoạt động gần như bản gốc.",
+    "Khi dùng WSL2, để mã nguồn trong hệ thống file của Linux vì truy cập /mnt/c chậm hơn nhiều. Khác biệt CRLF và LF hay làm hỏng script, hãy khai báo trong .gitattributes.",
+    "Windows uses the NT kernel, and applications usually go through the Win32 API. System settings live in the registry. WSL2 runs a real Linux kernel in a light virtual machine, so Docker and Linux tools behave almost natively.",
+    "With WSL2, keep source code in the Linux file system, because /mnt/c is much slower. CRLF versus LF differences often break scripts; declare them in .gitattributes.",
+    ["PowerShell", `wsl --install -d Ubuntu
+Get-NetTCPConnection -State Listen | Sort-Object LocalPort`]),
+  macos: D("macOS chạy trên kernel XNU với lớp Unix bên trên, nên phần lớn công cụ dòng lệnh quen thuộc đều có. App phát hành ngoài App Store cần ký bằng Developer ID và notarize để Gatekeeper cho mở.",
+    "Máy Apple silicon dùng ARM64: image Docker chỉ có bản amd64 phải giả lập và chậm. Các lệnh như sed, date là bản BSD, cú pháp khác bản GNU trên Linux.",
+    "macOS runs on the XNU kernel with a Unix layer above it, so most familiar command-line tools are present. Apps released outside the App Store must be signed with a Developer ID and notarized before Gatekeeper lets them open.",
+    "Apple silicon is ARM64: Docker images built only for amd64 must be emulated and run slowly. Commands such as sed and date are BSD versions whose syntax differs from GNU on Linux.",
+    ["Terminal", `brew install git node
+sed -i '' 's/old/new/' file.txt     # BSD sed needs ''`]),
+  android: D("Mỗi app chạy trong process và user Linux riêng để cô lập. ART thực thi bytecode DEX, kết hợp AOT và JIT. Hệ điều hành có thể hủy app nền bất cứ lúc nào để lấy RAM, nên app phải lưu và khôi phục trạng thái.",
+    "Đừng làm việc nặng trên main thread vì sẽ bị ANR. Công việc nền nên dùng WorkManager. Google Play yêu cầu target API level tương đối mới, cần nâng cấp hằng năm.",
+    "Each app runs in its own process under its own Linux user for isolation. ART executes DEX bytecode with a mix of AOT and JIT. The OS can kill background apps at any time to reclaim RAM, so apps must save and restore state.",
+    "Don't do heavy work on the main thread, or you'll get ANRs. Use WorkManager for background work. Google Play requires a fairly recent target API level, so plan a yearly update.",
+    ["Terminal", `adb devices
+adb install app-debug.apk
+adb logcat --pid=$(adb shell pidof -s com.example.app)`]),
+  ios: D("App chạy trong sandbox, chỉ truy cập được vùng dữ liệu của mình và phải xin quyền cho camera, vị trí. Mọi app phải được ký, provisioning profile quy định app nào chạy trên thiết bị nào. Hoạt động nền bị giới hạn rất chặt.",
+    "Lưu token trong Keychain, không lưu trong UserDefaults. Lỗi ký app thường do certificate hoặc profile hết hạn. Thiếu chuỗi giải thích quyền trong Info.plist sẽ làm app crash khi xin quyền.",
+    "Apps run in a sandbox with access only to their own data, and must ask for things like camera and location. Every app must be signed, and a provisioning profile says which app may run on which devices. Background work is tightly limited.",
+    "Store tokens in the Keychain, not UserDefaults. Signing errors usually come from expired certificates or profiles. A missing permission description in Info.plist crashes the app when it asks.",
+    ["Info.plist", `<key>NSCameraUsageDescription</key>
+<string>Quét mã QR để đăng nhập</string>`]),
+  nginx: D("Master process đọc cấu hình và quản lý worker. Mỗi worker chạy một event loop non-blocking (epoll trên Linux), nên phục vụ được hàng nghìn kết nối mà không cần một thread cho mỗi kết nối. Nginx chọn server block theo server_name, rồi chọn location khớp nhất.",
+    "Luôn chạy nginx -t trước khi reload. Dấu / cuối proxy_pass làm thay đổi đường dẫn gửi tới upstream. Nhớ truyền Host và X-Forwarded-*, và thêm header Upgrade cho WebSocket. Upload lớn bị lỗi 413 thì chỉnh client_max_body_size.",
+    "The master process reads configuration and manages workers. Each worker runs a non-blocking event loop (epoll on Linux), so it serves thousands of connections without a thread for each. Nginx picks a server block by server_name, then the best matching location.",
+    "Always run nginx -t before reloading. A trailing / on proxy_pass changes the path sent upstream. Forward Host and X-Forwarded-*, and add the Upgrade header for WebSocket. If uploads fail with 413, adjust client_max_body_size.",
+    ["/etc/nginx/sites-available/app1.example.com", `server {
+    listen 80;
+    server_name app1.example.com;
+
+    location /static/ {
+        alias /srv/app1/static/;
+        expires 30d;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# sudo ln -s /etc/nginx/sites-available/app1.example.com /etc/nginx/sites-enabled/
+# sudo nginx -t && sudo systemctl reload nginx
+# sudo certbot --nginx -d app1.example.com`]),
+  caddy: D("Caddy viết bằng Go, mỗi kết nối do goroutine xử lý. Khi thấy một tên miền trong cấu hình, Caddy dùng giao thức ACME xin chứng chỉ, tự gia hạn và tự chuyển HTTP sang HTTPS. Caddyfile được chuyển thành cấu hình JSON, nạp lại không làm rớt kết nối.",
+    "DNS phải trỏ đúng về server và cổng 80, 443 phải mở thì mới xin được chứng chỉ. Giữ lại thư mục dữ liệu của Caddy khi chạy bằng Docker, nếu không sẽ xin lại liên tục và chạm rate limit của Let's Encrypt.",
+    "Caddy is written in Go, with goroutines handling connections. When it sees a domain in its configuration, it obtains a certificate over ACME, renews it and redirects HTTP to HTTPS. The Caddyfile is converted to a JSON configuration, and reloads don't drop connections.",
+    "DNS must point to the server and ports 80 and 443 must be open before a certificate can be issued. Persist Caddy's data directory in Docker, or it will keep requesting certificates and hit Let's Encrypt's rate limits.",
+    ["/etc/caddy/Caddyfile", `app1.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}
+
+app2.example.com {
+	reverse_proxy 127.0.0.1:8001
+}
+
+# caddy validate --config /etc/caddy/Caddyfile
+# sudo systemctl reload caddy`]),
+  apache: D("Cách xử lý kết nối phụ thuộc MPM: prefork dùng một process cho mỗi kết nối, còn event dùng thread và xử lý keep-alive hiệu quả hơn. Tính năng đến từ module. File .htaccess được đọc lại theo thư mục ở mỗi request.",
+    "Dùng MPM event với PHP-FPM thay cho prefork với mod_php. Nếu có quyền sửa cấu hình chính thì đặt AllowOverride None để khỏi tốn công đọc .htaccess.",
+    "Connection handling depends on the MPM: prefork uses a process per connection, while event uses threads and handles keep-alive more efficiently. Features come from modules. .htaccess files are re-read per directory on each request.",
+    "Use the event MPM with PHP-FPM rather than prefork with mod_php. If you can edit the main configuration, set AllowOverride None to avoid the .htaccess lookups.",
+    ["app1.conf", `<VirtualHost *:80>
+    ServerName app1.example.com
+    ProxyPreserveHost On
+    ProxyPass        / http://127.0.0.1:8000/
+    ProxyPassReverse / http://127.0.0.1:8000/
+</VirtualHost>`]),
+  traefik: D("Provider theo dõi nguồn như Docker hay Kubernetes. Khi container xuất hiện, Traefik đọc label để tạo router (khớp domain), middleware (xử lý thêm) và service (đích đến), không cần khởi động lại. Chứng chỉ được xin tự động qua ACME.",
+    "Đặt exposedByDefault=false để không lộ nhầm container. Quyền truy cập Docker socket gần như quyền root trên máy, nên cân nhắc dùng socket proxy. Đừng mở dashboard ra ngoài khi chưa có xác thực.",
+    "Providers watch sources such as Docker or Kubernetes. When a container appears, Traefik reads its labels to create routers (matching a domain), middlewares (extra processing) and services (the target), with no restart. Certificates are obtained through ACME.",
+    "Set exposedByDefault=false so containers aren't exposed by accident. Access to the Docker socket is close to root on the host, so consider a socket proxy. Don't publish the dashboard without authentication.",
+    ["compose.yaml", `services:
+  app1:
+    image: example/app1
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.app1.rule=Host(\`app1.example.com\`)
+      - traefik.http.routers.app1.tls.certresolver=le
+      - traefik.http.services.app1.loadbalancer.server.port=8000`]),
+  haproxy: D("Frontend nhận kết nối, ACL quyết định gửi tới backend nào, backend chia tải theo thuật toán như roundrobin hoặc leastconn. Ở mode tcp, HAProxy chỉ chuyển byte (L4), ở mode http thì hiểu header và đường dẫn (L7). Health check loại server hỏng khỏi vòng.",
+    "Bản thân HAProxy cũng có thể là single point of failure, hệ thống quan trọng nên chạy hai máy với Keepalived. Health check nên gọi endpoint thật như /healthz thay vì chỉ kiểm tra cổng mở.",
+    "A frontend accepts connections, ACLs choose a backend, and the backend balances load with algorithms such as roundrobin or leastconn. In tcp mode HAProxy only passes bytes (L4); in http mode it understands headers and paths (L7). Health checks remove failed servers from rotation.",
+    "HAProxy itself can be a single point of failure, so important systems run two with Keepalived. Health checks should call a real endpoint such as /healthz, not just test an open port.",
+    ["haproxy.cfg", `frontend web
+    mode http
+    bind :80
+    default_backend app
+
+backend app
+    mode http
+    balance leastconn
+    option httpchk GET /healthz
+    server app1 10.0.0.11:8000 check
+    server app2 10.0.0.12:8000 check`]),
+  envoy: D("Listener nhận kết nối, chuỗi filter xử lý, route chọn cluster đích. Trong service mesh, mỗi service có một Envoy đứng cạnh làm sidecar, control plane như Istio đẩy cấu hình xuống qua xDS API. Nhờ vậy retry, mTLS và tracing không cần viết trong app.",
+    "Retry không giới hạn có thể làm sự cố nặng thêm, hãy đặt retry budget và timeout. Thường không viết cấu hình Envoy bằng tay mà dùng qua Istio hoặc Envoy Gateway.",
+    "A listener accepts connections, a filter chain processes them and a route selects the target cluster. In a service mesh each service has an Envoy beside it as a sidecar, and a control plane such as Istio pushes configuration through the xDS API. Retries, mTLS and tracing then need no app code.",
+    "Unlimited retries can worsen an outage; set retry budgets and timeouts. People rarely write Envoy configuration by hand and use Istio or Envoy Gateway instead."),
+  pingora: D("Bạn viết một struct cài đặt trait ProxyHttp. Mỗi request đi qua các giai đoạn, mỗi giai đoạn là một hàm có thể ghi đè: request_filter để chặn hoặc xác thực, upstream_peer để chọn server đích, response_filter để sửa phản hồi. Chỉ upstream_peer là bắt buộc. Pingora chạy đa luồng nên các thread dùng chung connection tới upstream, giảm số lần bắt tay TCP và TLS.",
+    "Pingora không tự cấp chứng chỉ HTTPS và không phục vụ file tĩnh như Caddy hay Nginx, những phần đó bạn phải tự lo. Theo dõi changelog khi nâng cấp vì API chưa ổn định.",
+    "You write a struct that implements the ProxyHttp trait. Each request passes through phases, and each phase is a function you can override: request_filter to block or authenticate, upstream_peer to choose the target server, response_filter to edit the response. Only upstream_peer is required. Pingora is multithreaded, so threads share upstream connections, which means fewer TCP and TLS handshakes.",
+    "Pingora doesn't issue HTTPS certificates or serve static files the way Caddy or Nginx do; those are up to you. Read the changelog when upgrading, since the API isn't stable yet.",
+    ["src/main.rs", `// Cargo.toml: async-trait = "0.1", pingora = { version = "0.9", features = ["proxy"] }
+use async_trait::async_trait;
+use pingora::prelude::*;
+
+struct Gateway;
+
+#[async_trait]
+impl ProxyHttp for Gateway {
+    type CTX = ();
+    fn new_ctx(&self) {}
+
+    async fn upstream_peer(&self, session: &mut Session, _ctx: &mut ()) -> Result<Box<HttpPeer>> {
+        // /api goes to one app, everything else to another
+        let path = session.req_header().uri.path();
+        let addr = if path.starts_with("/api") { "127.0.0.1:4000" } else { "127.0.0.1:3000" };
+        Ok(Box::new(HttpPeer::new(addr, false, String::new())))
+    }
+}
+
+fn main() {
+    let mut server = Server::new(None).unwrap();
+    server.bootstrap();
+    let mut proxy = http_proxy_service(&server.configuration, Gateway);
+    proxy.add_tcp("0.0.0.0:8080");
+    server.add_service(proxy);
+    server.run_forever();
+}`]),
+  "google-play": D("Bạn tải lên một AAB, Google Play tạo APK tối ưu cho từng thiết bị và ký bằng key do Play App Signing giữ. Bản phát hành đi qua các track: internal, closed, open rồi production, và có thể phát hành theo phần trăm.",
+    "Giữ kỹ upload key. Phát hành dần và theo dõi crash rate, ANR rate trong Android vitals trước khi lên 100%. Khai báo Data safety phải khớp với SDK bạn thật sự dùng.",
+    "You upload an AAB, and Google Play builds APKs optimised for each device and signs them with a key held by Play App Signing. Releases move through internal, closed, open and production tracks, and can roll out by percentage.",
+    "Keep your upload key safe. Roll out gradually and watch crash and ANR rates in Android vitals before reaching 100%. The Data safety form must match the SDKs you really use.",
+    ["Terminal", `./gradlew bundleRelease
+# app/build/outputs/bundle/release/app-release.aab`]),
+  "app-store": D("Bản build được ký và tải lên từ Xcode, qua kiểm tra tự động rồi phân phối bằng TestFlight. Khi nộp phát hành, Apple duyệt theo App Review Guidelines. Có thể phát hành theo giai đoạn trong bảy ngày.",
+    "Lý do bị từ chối hay gặp: app lỗi khi duyệt, thiếu tài khoản demo, không có chức năng xóa tài khoản, bán nội dung số mà không theo quy định thanh toán của Apple. Nên tính thời gian duyệt vào lịch ra mắt.",
+    "A signed build is uploaded from Xcode, checked automatically and distributed with TestFlight. On submission, Apple reviews it against the App Review Guidelines. Releases can be phased over seven days.",
+    "Common rejection reasons: crashes during review, no demo account, no way to delete an account, or selling digital content outside Apple's payment rules. Include review time in your launch plan."),
+  steam: D("Game được chia thành depot và tải lên bằng SteamPipe, chỉ phần thay đổi mới được truyền. Branch cho phép giữ bản beta song song bản chính. Steamworks SDK cung cấp achievement, lưu đám mây, matchmaking.",
+    "Mở trang cửa hàng sớm để gom wishlist trước ngày ra mắt. Trang cửa hàng và bản build đều phải được duyệt trước. Tham gia Next Fest với bản demo tốt là cách tiếp cận người chơi hiệu quả.",
+    "A game is divided into depots and uploaded with SteamPipe, which transfers only what changed. Branches let you keep a beta beside the main version. The Steamworks SDK provides achievements, cloud saves and matchmaking.",
+    "Open your store page early to collect wishlists before launch. Both the page and the build are reviewed beforehand. A good demo in Next Fest is an effective way to reach players."),
+  itch: D("Bạn tải file game lên hoặc dùng công cụ dòng lệnh butler, chỉ gửi phần khác biệt giữa hai phiên bản. Game HTML5 được nhúng chạy ngay trong trang. Người bán tự đặt giá và tỷ lệ chia cho itch.io.",
+    "Bản web phải có index.html ở gốc file zip. Bản Windows chưa ký số có thể bị SmartScreen cảnh báo. Dùng butler trong CI để tự đăng bản mới.",
+    "You upload game files or use the butler command-line tool, which sends only the difference between versions. HTML5 games are embedded and run on the page. Sellers set their own price and itch.io's share.",
+    "Web builds need index.html at the root of the zip. Unsigned Windows builds may trigger a SmartScreen warning. Use butler in CI to publish new versions automatically.",
+    ["Terminal", `butler push build/web username/my-game:html5
+butler push build/windows username/my-game:windows`]),
+  chrome: D("Chrome tách browser process, GPU process và các renderer process theo site để cô lập lỗi và bảo mật. Blink dựng trang, V8 biên dịch và chạy JavaScript. Trình duyệt áp dụng same-origin policy, và CORS là cơ chế để server nới lỏng nó.",
+    "Tab Performance và Lighthouse giúp tìm điểm chậm. Đo ở cửa sổ ẩn danh để extension không làm sai kết quả. Lỗi CORS phải sửa ở server, không sửa được ở frontend.",
+    "Chrome separates the browser process, GPU process and per-site renderer processes for fault isolation and security. Blink renders pages and V8 compiles and runs JavaScript. The browser enforces the same-origin policy, and CORS is how a server relaxes it.",
+    "The Performance tab and Lighthouse help find slow spots. Measure in an incognito window so extensions don't skew results. CORS errors must be fixed on the server, not in the frontend."),
+  safari: D("Safari dùng engine WebKit và JavaScriptCore. Trên iPhone, hầu hết trình duyệt khác cũng dùng WebKit bên dưới, nên lỗi ở Safari thường xuất hiện cả trên Chrome của iOS. Intelligent Tracking Prevention giới hạn cookie và bộ nhớ của bên thứ ba.",
+    "Dùng 100dvh thay cho 100vh vì thanh địa chỉ thay đổi chiều cao. Ô nhập có cỡ chữ dưới 16px sẽ bị tự phóng to. Để debug trên iPhone cần nối với Web Inspector trên máy Mac.",
+    "Safari uses the WebKit and JavaScriptCore engines. On iPhone, almost every other browser also runs WebKit underneath, so a Safari bug usually appears in Chrome for iOS too. Intelligent Tracking Prevention limits third-party cookies and storage.",
+    "Use 100dvh rather than 100vh, because the address bar changes the height. Inputs with text under 16px trigger auto-zoom. Debugging on an iPhone needs Web Inspector on a Mac.",
+    ["safari.css", `.screen { min-height: 100vh; min-height: 100dvh; }
+input   { font-size: 16px; }
+.bar    { padding-bottom: env(safe-area-inset-bottom); }`]),
+  firefox: D("Firefox dùng engine Gecko và SpiderMonkey, độc lập với Chromium và WebKit. Stylo, bộ xử lý CSS viết bằng Rust, tính style song song trên nhiều nhân. Trình theo dõi bên thứ ba bị chặn theo mặc định.",
+    "Trang chạy trên Chrome mà hỏng trên Firefox thường do dùng tính năng chưa thành chuẩn, hãy tra trên MDN hoặc caniuse. Công cụ xem Grid và Flexbox của Firefox rất đáng dùng khi làm layout.",
+    "Firefox uses the Gecko and SpiderMonkey engines, independent of Chromium and WebKit. Stylo, its CSS engine written in Rust, computes styles in parallel across cores. Third-party trackers are blocked by default.",
+    "A page that works in Chrome but breaks in Firefox often relies on a non-standard feature; check MDN or caniuse. Firefox's Grid and Flexbox inspectors are well worth using for layout work."),
+  sentry: D("SDK bắt exception chưa được xử lý, kèm stack trace, breadcrumb và phiên bản release, rồi gửi về server. Sentry gom các lỗi giống nhau thành một issue. Với frontend, source map giúp đổi stack trace đã nén về mã nguồn gốc.",
+    "Tải source map lên trong CI nhưng đừng công khai. Lọc dữ liệu cá nhân trước khi gửi. Đặt sample rate cho tracing để kiểm soát chi phí, và gắn release để biết bản nào gây lỗi.",
+    "The SDK catches unhandled exceptions with the stack trace, breadcrumbs and release version, and sends them to the server. Sentry groups similar errors into one issue. For frontends, source maps turn minified stack traces back into original code.",
+    "Upload source maps in CI but don't publish them. Strip personal data before sending. Set a tracing sample rate to control cost, and tag releases so you know which version caused an error.",
+    ["main.py", `import sentry_sdk
+
+sentry_sdk.init(
+    dsn="https://KEY@oXXX.ingest.sentry.io/YYY",
+    release="web@1.4.0",
+    traces_sample_rate=0.1,
+)`]),
+  "uptime-kuma": D("Uptime Kuma là app Node.js lưu cấu hình và lịch sử trong database, gửi kiểm tra HTTP, TCP hoặc ping theo chu kỳ. Khi thất bại quá số lần cho phép, nó gửi thông báo. Push monitor làm ngược lại: cron job của bạn phải gọi vào đúng hạn.",
+    "Đặt trên máy khác với hệ thống được theo dõi, nếu không cả hai cùng sập. Cho thử lại vài lần để tránh báo động giả. Dùng push monitor để biết backup có chạy thật không.",
+    "Uptime Kuma is a Node.js app that keeps settings and history in a database and runs HTTP, TCP or ping checks at intervals. After enough failures it sends a notification. Push monitors work in reverse: your cron job must call in on time.",
+    "Run it on a different machine from what it watches, or both go down together. Allow a few retries to avoid false alarms. Use a push monitor to confirm that backups really ran.",
+    ["Terminal", `docker run -d --restart=always \\
+  -p 127.0.0.1:3001:3001 \\
+  -v uptime-kuma:/app/data \\
+  --name uptime-kuma louislam/uptime-kuma:2`]),
+  "google-analytics": D("GA4 ghi mọi thứ dưới dạng event kèm tham số, kể cả lượt xem trang. gtag.js gửi event từ trình duyệt, Measurement Protocol gửi từ server. Dữ liệu được xử lý rồi hiện trong báo cáo, và có thể xuất sang BigQuery để tự truy vấn.",
+    "Số liệu thường thấp hơn thực tế vì ad blocker và người dùng từ chối theo dõi. Không gửi thông tin cá nhân như email trong event. Cần xin phép trước ở những nơi luật yêu cầu, như EU.",
+    "GA4 records everything as events with parameters, including page views. gtag.js sends events from the browser and the Measurement Protocol sends them from a server. Processed data appears in reports and can be exported to BigQuery.",
+    "Figures are usually below reality because of ad blockers and users who decline tracking. Never send personal data such as emails in events. Ask for consent first where the law requires it, as in the EU.",
+    ["events.js", `gtag("event", "sign_up", { method: "email" });`]),
+  vscode: D("Main process quản lý cửa sổ, renderer chạy Monaco, extension host là process riêng nên extension treo không kéo sập UI. Tính năng ngôn ngữ đi qua language server theo LSP. Với Remote SSH, VS Code Server chạy trên máy đích, còn UI vẫn ở local.",
+    "Commit .vscode/extensions.json và settings.json để cả đội dùng chung cấu hình. Khi editor chậm, chạy Developer: Show Running Extensions hoặc Extension Bisect. Workspace Trust chặn task tự chạy khi mở repo lạ, nên giữ bật.",
+    "The main process manages windows, the renderer runs Monaco, and the extension host is a separate process so a hung extension can't take down the UI. Language features go through language servers over LSP. With Remote SSH, VS Code Server runs on the target while the UI stays local.",
+    "Commit .vscode/extensions.json and settings.json so the team shares its configuration. When the editor slows down, run Developer: Show Running Extensions or Extension Bisect. Keep Workspace Trust on; it stops tasks from running automatically in unknown repos.",
+    [".vscode/settings.json", `{
+  "editor.formatOnSave": true,
+  "files.eol": "\\n",
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" }
+}`]),
+  rscode: D("Workbench của VS Code được port sang Rust và vẽ bằng GPUI, framework UI dùng GPU của Zed, nên không có Chromium hay DOM. Extension viết bằng JavaScript vẫn chạy trong extension host của VS Code trên runtime Bun. Extension cài từ Open VSX thay cho Marketplace của Microsoft.",
+    "Dự án rất mới, nên giữ VS Code song song khi thử. Kiểm tra extension bạn cần có trên Open VSX không, vì Pylance, Remote SSH và C/C++ của Microsoft không có ở đó. Số liệu tốc độ và bộ nhớ là do dự án tự công bố.",
+    "VS Code's workbench is ported to Rust and drawn with GPUI, Zed's GPU-based UI framework, so there is no Chromium or DOM. JavaScript extensions still run in VS Code's extension host on the Bun runtime. Extensions come from Open VSX instead of Microsoft's Marketplace.",
+    "The project is very new, so keep VS Code alongside while you try it. Check that your extensions exist on Open VSX: Microsoft's Pylance, Remote SSH and C/C++ don't. Speed and memory figures are published by the project itself."),
+  zed: D("GPUI dựng UI trực tiếp trên GPU qua Metal, Vulkan hoặc DirectX. Buffer là CRDT nên nhiều người sửa cùng lúc mà không cần khóa. Tree-sitter parse tăng dần để highlight và outline, còn phân tích ngữ nghĩa giao cho language server.",
+    "Extension chạy trong sandbox WebAssembly với API hẹp hơn VS Code, nên kiểm tra trước các extension bạn phụ thuộc. Trên Linux cần driver Vulkan hoạt động tốt. Cấu hình dự án đặt trong .zed/settings.json.",
+    "GPUI draws the UI directly on the GPU through Metal, Vulkan or DirectX. Buffers are CRDTs, so several people can edit without locks. Tree-sitter parses incrementally for highlighting and outlines, while semantic analysis goes to language servers.",
+    "Extensions run in a WebAssembly sandbox with a narrower API than VS Code, so check the ones you rely on first. Linux needs a working Vulkan driver. Project settings live in .zed/settings.json.",
+    [".zed/settings.json", `{
+  "format_on_save": "on",
+  "tab_size": 2,
+  "vim_mode": false
+}`]),
+  sublime: D("Core C++ dùng toolkit UI riêng, có thể render bằng GPU. File được nạp và tokenize theo cú pháp .sublime-syntax, không cần language server. Plugin Python chạy trong plugin host riêng.",
+    "Cài Package Control rồi thêm package LSP nếu cần go to definition và diagnostics. Bản dùng thử không giới hạn thời gian nhưng cần mua license để dùng lâu dài. Phối hợp tốt với Sublime Merge để xem diff.",
+    "The C++ core uses its own UI toolkit and can render on the GPU. Files are loaded and tokenised with .sublime-syntax grammars, with no language server needed. Python plugins run in a separate plugin host.",
+    "Install Package Control, then the LSP package if you want go to definition and diagnostics. The evaluation has no time limit, but continued use needs a licence. It pairs well with Sublime Merge for diffs."),
+  neovim: D("Core giữ buffer, window và state, UI kết nối qua msgpack-RPC nên terminal, GUI hay plugin VS Code đều dùng chung một core. LSP client gửi yêu cầu bất đồng bộ tới language server. Cấu hình là Lua thuần trong init.lua.",
+    "Đặt cấu hình trong Git và commit lockfile của plugin manager để rollback được. Chạy :checkhealth khi clipboard, LSP hoặc Tree-sitter lỗi. API thay đổi giữa các bản minor, nên đọc :help news trước khi nâng cấp.",
+    "The core holds buffers, windows and state, and UIs connect over msgpack-RPC, so a terminal, a GUI or a VS Code plugin can share it. The LSP client talks to language servers asynchronously. Configuration is plain Lua in init.lua.",
+    "Keep your config in Git and commit the plugin manager's lockfile so you can roll back. Run :checkhealth when the clipboard, LSP or Tree-sitter fails. APIs change between minor releases, so read :help news before upgrading.",
+    ["~/.config/nvim/init.lua", `vim.g.mapleader = " "
+vim.o.number = true
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
+
+vim.keymap.set("n", "<leader>w", "<cmd>write<cr>")`]),
+  lazyvim: D("lazy.nvim đọc các plugin spec, gộp spec của LazyVim với spec của bạn, rồi nạp plugin theo event, filetype, command hoặc phím. Extras là nhóm spec bật thêm cho từng ngôn ngữ. mason.nvim cài language server và formatter.",
+    "Bắt đầu từ repo starter rồi chỉ thêm file trong lua/plugins, không sửa bản gốc. Commit lazy-lock.json. Khi có lỗi, tắt bớt plugin bằng enabled = false để khoanh vùng.",
+    "lazy.nvim reads plugin specs, merges LazyVim's with yours, then loads plugins by event, filetype, command or key. Extras are optional spec groups per language. mason.nvim installs language servers and formatters.",
+    "Start from the starter repo and only add files under lua/plugins rather than editing the original. Commit lazy-lock.json. When something breaks, narrow it down with enabled = false.",
+    ["lua/plugins/editor.lua", `return {
+  { "folke/flash.nvim", enabled = false },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "go", "rust", "python" } },
+  },
+}`]),
+  jetbrains: D("IntelliJ Platform parse mã nguồn thành PSI tree và dựng index cho toàn dự án, gồm cả dependency. Refactor và inspection chạy trên PSI nên hiểu kiểu và phạm vi, thay vì so khớp chữ. Remote Development chạy backend trên server, client chỉ vẽ UI.",
+    "Đánh dấu thư mục build và node_modules là Excluded để giảm indexing. Tăng heap trong Help, Change Memory Settings với repo lớn. Commit .idea có chọn lọc, bỏ workspace.xml.",
+    "The IntelliJ Platform parses source into a PSI tree and indexes the whole project, dependencies included. Refactorings and inspections work on the PSI, so they understand types and scopes instead of matching text. Remote Development runs the backend on a server while the client draws the UI.",
+    "Mark build folders and node_modules as Excluded to cut indexing. Raise the heap under Help, Change Memory Settings for large repos. Commit .idea selectively and leave out workspace.xml."),
+  "visual-studio": D("Solution gom nhiều project, MSBuild build theo dependency graph. Roslyn cung cấp phân tích ngữ nghĩa và analyzer cho C#, còn MSVC lo C++. Debugger gắn được vào process managed, native hoặc cả hai cùng lúc.",
+    "Visual Studio Installer chọn theo workload, chỉ cài phần cần. Lưu file .vsconfig để máy khác cài giống hệt. Kiểm tra điều kiện license Community trước khi dùng trong công ty.",
+    "A solution groups projects, and MSBuild builds them by dependency graph. Roslyn provides semantic analysis and analyzers for C#, while MSVC handles C++. The debugger attaches to managed code, native code or both at once.",
+    "The Visual Studio Installer works by workload, so install only what you need. Save a .vsconfig file to reproduce the setup elsewhere. Check the Community licence terms before using it in a company.",
+    ["Developer PowerShell", `msbuild App.sln /m /p:Configuration=Release
+dotnet test --no-build -c Release`]),
+  xcode: D("Project gồm target và scheme, build system biên dịch Swift bằng swiftc và C, C++, Objective-C bằng Clang, rồi link và ký. Archive tạo gói để đẩy lên App Store Connect. Simulator chạy app dạng process trên macOS, không giả lập phần cứng.",
+    "Simulator không phản ánh hiệu năng, camera hay push thực tế, nên luôn test trên máy thật. Xóa DerivedData khi build lỗi khó hiểu. Trong CI dùng xcodebuild cùng xcode-select để cố định phiên bản.",
+    "A project holds targets and schemes. The build system compiles Swift with swiftc and C, C++ and Objective-C with Clang, then links and signs. Archiving produces the package for App Store Connect. The Simulator runs apps as macOS processes and doesn't emulate hardware.",
+    "The Simulator doesn't reflect real performance, camera or push behaviour, so always test on a device. Delete DerivedData when builds fail mysteriously. In CI, use xcodebuild with xcode-select to pin the version.",
+    ["Terminal", `xcodebuild test \\
+  -scheme MyApp \\
+  -destination 'platform=iOS Simulator,name=iPhone 17'`]),
+  "android-studio": D("Gradle sync đọc build script để dựng mô hình dự án, Android Gradle Plugin biên dịch Kotlin thành DEX và đóng gói APK hoặc AAB. adb nối IDE với thiết bị hoặc emulator để cài, debug và đọc Logcat.",
+    "Bật configuration cache và build cache của Gradle để giảm thời gian build. Emulator cần hardware acceleration. Đo hiệu năng Compose bằng bản release có R8, vì bản debug chậm hơn nhiều.",
+    "Gradle sync reads the build scripts to model the project, and the Android Gradle Plugin compiles Kotlin to DEX and packages an APK or AAB. adb links the IDE to a device or emulator for installing, debugging and Logcat.",
+    "Enable Gradle's configuration cache and build cache to cut build times. The emulator needs hardware acceleration. Measure Compose performance on a release build with R8, because debug builds are much slower.",
+    ["Terminal", `./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb logcat --pid=$(adb shell pidof com.example.app)`]),
+  "claude-code": D("Harness gửi ngữ cảnh và danh sách tool cho model, model trả về tool call, harness kiểm tra quyền rồi thực thi và đưa kết quả lại vào vòng lặp. CLAUDE.md được nạp vào context mỗi session. Subagent chạy trong context riêng để không làm đầy context chính.",
+    "Giữ CLAUDE.md ngắn và cụ thể: lệnh build, test, quy ước. Dùng hook cho việc bắt buộc phải chạy, vì hook là code chứ không phụ thuộc model. Làm việc trên branch riêng, xem diff trước khi merge.",
+    "The harness sends context and tool definitions to the model, the model returns tool calls, and the harness checks permissions, runs them and feeds results back into the loop. CLAUDE.md is loaded into context every session. Subagents use their own context so the main one doesn't fill up.",
+    "Keep CLAUDE.md short and specific: build and test commands, conventions. Use hooks for anything that must always run, since hooks are code and don't depend on the model. Work on a separate branch and review the diff before merging.",
+    ["Terminal", `claude "fix the failing tests in src/auth"
+
+# headless, for CI
+claude -p "summarize the changes in this branch" --output-format json`]),
+  codex: D("CLI chạy vòng lặp agent trên máy bạn. Sandbox của OS giới hạn file và mạng mà lệnh được chạm tới, còn approval policy quyết định khi nào phải hỏi bạn. Đây là hai lớp riêng, chỉnh độc lập được.",
+    "Ghi quy ước dự án vào AGENTS.md. Mặc định mạng bị chặn, nên cài dependency trước hoặc duyệt khi được hỏi. Chỉ tắt sandbox trong container hoặc VM dùng một lần.",
+    "The CLI runs the agent loop on your machine. An OS sandbox limits which files and network a command can touch, while the approval policy decides when to ask you. They are separate layers, configured independently.",
+    "Put project conventions in AGENTS.md. The network is blocked by default, so install dependencies beforehand or approve when asked. Disable the sandbox only inside a container or disposable VM.",
+    ["Terminal", `codex --sandbox workspace-write --ask-for-approval on-request
+
+# non-interactive
+codex exec "run the tests and explain the failures"`]),
+  antigravity: D("Bạn giao tác vụ cho agent, agent lập kế hoạch, sửa code, chạy terminal và trình duyệt, rồi trả về artifact như plan, diff và ảnh chụp để kiểm tra. Phần IDE là fork của VS Code, còn CLI viết bằng Go thay cho Gemini CLI với người dùng cá nhân.",
+    "Xem kỹ quyền chạy terminal và trình duyệt trước khi để agent tự động. Khi chạy nhiều agent song song, tách branch hoặc worktree để tránh ghi đè. Sản phẩm đổi nhanh, nên đối chiếu tài liệu theo đúng phiên bản.",
+    "You hand a task to an agent, which plans, edits code, drives a terminal and browser, and returns artifacts such as plans, diffs and screenshots to check. The IDE part is a VS Code fork, and the Go CLI replaces Gemini CLI for individual users.",
+    "Review terminal and browser permissions before letting agents run unattended. With several agents in parallel, give each its own branch or worktree to avoid overwrites. The product changes fast, so match the docs to your version."),
+  cursor: D("Codebase được chia đoạn và tạo embedding để tìm ngữ cảnh theo nghĩa. Mô hình Tab dự đoán chỉnh sửa tiếp theo dựa trên các sửa đổi gần nhất. Agent mode lập kế hoạch, sửa nhiều file, chạy lệnh và đưa diff để duyệt.",
+    "Thêm .cursorignore cho file nhạy cảm và file sinh tự động. Đặt rule trong .cursor/rules, chia theo phạm vi thư mục. Bật Privacy Mode nếu chính sách công ty yêu cầu.",
+    "The codebase is chunked and embedded for semantic context search. The Tab model predicts your next edit from recent changes. Agent mode plans, edits several files, runs commands and presents a diff for review.",
+    "Add a .cursorignore for sensitive and generated files. Keep rules in .cursor/rules, scoped by folder. Turn on Privacy Mode if company policy requires it."),
+  opencode: D("Server giữ session và gọi model, TUI chỉ là một client nên có thể gắn giao diện khác. Lớp provider trừu tượng hóa API của nhiều hãng và endpoint tương thích OpenAI. Diagnostics từ LSP được đưa lại cho model sau khi sửa file.",
+    "Khai báo quyền cho lệnh bash và sửa file trong opencode.json. Model local nhỏ thường gọi tool kém ổn định, nên thử trên tác vụ ngắn trước. Đặt hạn mức chi tiêu ở phía provider.",
+    "A server holds sessions and calls the model, and the TUI is just one client, so other front ends can attach. A provider layer abstracts many vendors' APIs and OpenAI-compatible endpoints. LSP diagnostics are fed back to the model after edits.",
+    "Declare permissions for bash and edits in opencode.json. Small local models often call tools unreliably, so try short tasks first. Set spending limits on the provider side.",
+    ["opencode.json", `{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": { "edit": "ask", "bash": "ask" }
+}`]),
+  copilot: D("Extension gửi đoạn code quanh con trỏ và file liên quan tới dịch vụ để nhận completion. Agent mode lặp việc sửa và chạy lệnh ngay trong IDE. Coding agent chạy trong môi trường GitHub Actions rồi mở pull request.",
+    "Đặt quy ước vào .github/copilot-instructions.md. Quản trị viên nên cấu hình content exclusion cho file nhạy cảm. Pull request do agent mở vẫn cần người review như mọi pull request khác.",
+    "The extension sends code around the cursor and related files to the service for completions. Agent mode iterates on edits and commands inside the IDE. The coding agent runs in a GitHub Actions environment and opens a pull request.",
+    "Put conventions in .github/copilot-instructions.md. Administrators should configure content exclusion for sensitive files. Agent pull requests need human review like any other.",
+    [".github/copilot-instructions.md", `- Use TypeScript strict mode, no "any".
+- Tests live next to the source file as *.test.ts.
+- Run "pnpm lint && pnpm test" before finishing.`]),
+  podman: D("Lệnh podman tự fork ra conmon rồi OCI runtime (crun), không đi qua daemon. Rootless ánh xạ UID 0 trong container thành UID thường ngoài host nhờ user namespace. Quadlet biến file .container thành unit systemd.",
+    "Rootless không bind được port dưới 1024 theo mặc định. Trên SELinux, thêm :Z khi mount volume. Bật podman.socket nếu công cụ khác cần Docker API.",
+    "The podman command forks conmon and then an OCI runtime (crun), with no daemon in between. Rootless mode maps UID 0 in the container to an ordinary host UID through user namespaces. Quadlet turns .container files into systemd units.",
+    "Rootless containers can't bind ports below 1024 by default. On SELinux, add :Z to volume mounts. Enable podman.socket if other tools need the Docker API.",
+    ["~/.config/containers/systemd/web.container", `[Container]
+Image=docker.io/library/nginx:alpine
+PublishPort=8080:80
+
+[Install]
+WantedBy=default.target`]),
+  kiri: D("Daemon của Kiri phục vụ Docker Engine API, nên Docker CLI và Compose chỉ cần trỏ sang context kiri. Phần build dùng engine riêng là Kiri Forge, gọi BuildKit khi cần. Linux chạy thẳng trên kernel của host, macOS dùng một Linux VM, Windows dùng WSL 2.",
+    "Phiên bản còn 0.x, chỉ nên dùng trên máy dev. Giữ Docker song song và đổi qua lại bằng docker context. Tự đo lại trên workload của bạn, vì con số nhanh hơn Docker Desktop do dự án tự công bố.",
+    "Kiri's daemon serves the Docker Engine API, so the Docker CLI and Compose only need to point at the kiri context. Builds use its own engine, Kiri Forge, which calls BuildKit when needed. Linux runs straight on the host kernel, macOS uses one Linux VM and Windows uses WSL 2.",
+    "It's still 0.x, so keep it to dev machines. Leave Docker installed and switch with docker context. Benchmark your own workload, since the faster-than-Docker-Desktop figures come from the project itself.",
+    ["Terminal", `kiri run --rm alpine echo hello
+
+# keep using the Docker CLI
+docker --context kiri ps`]),
+  orbstack: D("Mọi container và Linux machine dùng chung một VM nhẹ, bộ nhớ được cấp và trả lại động cho macOS. Docker engine bên trong là bản chuẩn, nên CLI và Compose dùng như cũ. Image x86 chạy qua Rosetta trên Apple silicon.",
+    "Đổi qua lại với Docker Desktop bằng docker context, dữ liệu không tự dùng chung. Đặt code trong volume hoặc filesystem Linux khi I/O nặng. Dùng trong công ty cần license trả phí.",
+    "All containers and Linux machines share one light VM whose memory is allocated and returned to macOS dynamically. The Docker engine inside is the standard one, so the CLI and Compose work unchanged. x86 images run through Rosetta on Apple silicon.",
+    "Switch between it and Docker Desktop with docker context; their data isn't shared automatically. Keep code in volumes or the Linux filesystem for heavy I/O. Company use needs a paid licence.",
+    ["Terminal", `docker context use orbstack
+docker compose up -d
+orb create ubuntu dev`]),
+  c: D("Preprocessor mở rộng macro và include, compiler sinh object file cho từng translation unit, linker ghép lại thành binary. Bộ nhớ heap cấp phát bằng malloc và phải tự free.",
+    "Bật -Wall -Wextra và chạy test với AddressSanitizer, UBSan. Compiler được phép tối ưu dựa trên giả định không có undefined behavior, nên lỗi có thể chỉ lộ ở bản release.",
+    "The preprocessor expands macros and includes, the compiler emits an object file per translation unit, and the linker combines them into a binary. Heap memory comes from malloc and must be freed by hand.",
+    "Turn on -Wall -Wextra and run tests under AddressSanitizer and UBSan. Compilers optimise assuming no undefined behavior, so a bug may appear only in release builds."),
+  ruby: D("CRuby biên dịch mã nguồn ra bytecode chạy trên máy ảo YARV, YJIT dịch phần nóng ra mã máy. GVL chỉ cho một thread chạy Ruby tại một thời điểm, nhưng được nhả khi chờ I/O.",
+    "Khóa dependency bằng Gemfile.lock và quản lý phiên bản bằng rbenv hoặc mise. Bật YJIT ở production vì thường giảm latency đáng kể, đổi lại tốn thêm bộ nhớ.",
+    "CRuby compiles source to bytecode for the YARV virtual machine, and YJIT turns hot paths into machine code. The GVL lets only one thread run Ruby at a time but is released while waiting on I/O.",
+    "Lock dependencies with Gemfile.lock and manage versions with rbenv or mise. Enable YJIT in production: it usually cuts latency noticeably for some extra memory."),
+  lua: D("Host tạo một lua_State, đẩy hàm C vào đó rồi chạy script. Dữ liệu qua lại giữa C và Lua bằng một stack ảo. Metatable cho phép định nghĩa lại toán tử và kế thừa.",
+    "Luôn khai báo local, vì quên là thành biến global. Khi cho người dùng chạy script, chỉ nạp các thư viện an toàn và giới hạn số lệnh bằng debug hook.",
+    "A host creates a lua_State, registers C functions in it and runs scripts. Data crosses between C and Lua on a virtual stack. Metatables redefine operators and implement inheritance.",
+    "Always declare local, or a variable becomes global. When running user scripts, load only safe libraries and cap instructions with a debug hook."),
+  r: D("Phép toán trên vector gọi thẳng xuống C hoặc Fortran nên nhanh hơn vòng lặp viết bằng R. Object có ngữ nghĩa copy-on-modify. Formula như y ~ x mô tả mô hình thống kê.",
+    "Dùng renv để khóa phiên bản package. Với dữ liệu lớn, chuyển sang data.table, Arrow hoặc DuckDB thay vì nạp hết vào data frame.",
+    "Vector operations call straight into C or Fortran, so they beat loops written in R. Objects have copy-on-modify semantics. Formulas such as y ~ x describe statistical models.",
+    "Pin package versions with renv. For large data, move to data.table, Arrow or DuckDB instead of loading everything into a data frame."),
+  julia: D("Khi gọi hàm, compiler suy luận kiểu của tham số rồi sinh một bản mã máy chuyên biệt cho tổ hợp kiểu đó. Multiple dispatch chọn method theo kiểu của mọi tham số, không chỉ tham số đầu.",
+    "Đặt code trong hàm, tránh biến global không có kiểu vì làm hỏng type inference. Kiểm tra bằng @code_warntype. Commit Project.toml và Manifest.toml để tái lập môi trường.",
+    "On a call, the compiler infers argument types and generates machine code specialised for that combination. Multiple dispatch picks a method from the types of all arguments, not just the first.",
+    "Put code in functions and avoid untyped globals, which break type inference. Check with @code_warntype. Commit Project.toml and Manifest.toml to reproduce the environment."),
+  scala: D("Compiler hạ trait, case class và closure xuống bytecode JVM. Tham số given được compiler tự tìm theo kiểu, làm nền cho type class. Effect system như ZIO, Cats Effect chạy fiber trên thread pool.",
+    "Thống nhất sớm phong cách của đội, vì cùng một việc có nhiều cách viết. Phiên bản Scala của Spark phải khớp với artifact, chú ý hậu tố _2.13.",
+    "The compiler lowers traits, case classes and closures to JVM bytecode. Given parameters are resolved by type, which underpins type classes. Effect systems such as ZIO and Cats Effect run fibers on thread pools.",
+    "Agree on a team style early, since there are many ways to write the same thing. Spark's Scala version must match your artifacts, so watch the _2.13 suffix."),
+  elixir: D("Mỗi process có heap và GC riêng, giao tiếp bằng message. Scheduler của BEAM chia lượt theo số reduction nên không process nào chiếm CPU quá lâu. Supervisor áp dụng chiến lược restart theo cây.",
+    "Đừng dồn mọi request qua một GenServer vì nó xử lý tuần tự và thành bottleneck. Việc nặng CPU nên giao cho NIF viết bằng Rust hoặc service khác.",
+    "Each process has its own heap and GC and communicates by messages. The BEAM scheduler preempts by reduction count, so no process hogs the CPU. Supervisors restart processes according to a tree.",
+    "Don't funnel every request through one GenServer: it runs sequentially and becomes a bottleneck. Hand CPU-heavy work to a Rust NIF or another service."),
+  haskell: D("Biểu thức chỉ được tính khi cần, phần chưa tính lưu thành thunk trên heap. Type class cung cấp đa hình theo kiểu. GHC dịch qua ngôn ngữ trung gian Core rồi tối ưu mạnh.",
+    "Dùng foldl' và strict field để tránh tích tụ thunk. Cài toolchain bằng GHCup. Chuỗi mặc định String chậm, nên dùng Text.",
+    "Expressions are evaluated only when needed, and pending ones sit on the heap as thunks. Type classes give ad hoc polymorphism. GHC compiles through the Core intermediate language with heavy optimisation.",
+    "Use foldl' and strict fields to avoid thunk build-up. Install the toolchain with GHCup. The default String is slow, so prefer Text."),
+  zig: D("Hàm nào cần cấp phát phải nhận allocator, nên chi phí bộ nhớ luôn lộ rõ. Lỗi là giá trị trong error union, xử lý bằng try và catch. Bản Debug và ReleaseSafe chèn kiểm tra bounds, overflow.",
+    "Cố định đúng phiên bản compiler cho dự án vì mỗi bản có thể đổi cú pháp và build API. Dùng testing.allocator để phát hiện leak trong unit test.",
+    "Functions that allocate must take an allocator, so memory costs are always visible. Errors are values in an error union, handled with try and catch. Debug and ReleaseSafe builds insert bounds and overflow checks.",
+    "Pin the exact compiler version, since releases can change syntax and the build API. Use testing.allocator to detect leaks in unit tests."),
+  solidity: D("Contract có storage bền vững theo slot 32 byte, đọc ghi storage là phần tốn gas nhất. Giao dịch lỗi sẽ revert toàn bộ thay đổi. ABI mô tả cách client mã hóa lời gọi hàm.",
+    "Theo mẫu checks-effects-interactions để tránh reentrancy. Chạy fuzz test, thử trên testnet và audit độc lập trước khi giữ tài sản thật.",
+    "A contract has persistent storage in 32-byte slots, and storage access is the main gas cost. A failing transaction reverts every change. The ABI defines how clients encode calls.",
+    "Follow checks-effects-interactions to avoid reentrancy. Fuzz test, try a testnet and get an independent audit before holding real assets."),
+  yarn: D("Yarn lưu package dạng zip trong cache, .pnp.cjs ánh xạ từng package tới đúng dependency được khai báo. Node.js nạp file này để resolve thay vì duyệt thư mục.",
+    "Cố định phiên bản qua trường packageManager và Corepack. Gặp tool không hiểu PnP thì đặt nodeLinker: node-modules.",
+    "Yarn keeps packages as zips in a cache, and .pnp.cjs maps each package to its declared dependencies. Node.js loads that file to resolve modules instead of walking folders.",
+    "Pin the version through the packageManager field and Corepack. If a tool doesn't understand PnP, set nodeLinker: node-modules."),
+  vscodium: D("Dự án chạy script CI lấy mã nguồn từng bản VS Code, vá product.json và build cho mọi nền tảng. Phần editor giữ nguyên nên setting và phím tắt tương thích.",
+    "Thư mục cấu hình tách riêng khỏi VS Code, nên phải tự chép setting sang. Extension bên thứ ba vẫn có thể gửi telemetry riêng.",
+    "CI scripts fetch each VS Code release, patch product.json and build for every platform. The editor itself is unchanged, so settings and shortcuts are compatible.",
+    "Its config folder is separate from VS Code's, so copy settings over yourself. Third-party extensions may still send their own telemetry."),
+  vim: D("Normal mode nhận lệnh, Insert mode gõ chữ, Visual mode chọn vùng. Lệnh ghép được: d2w xóa hai từ, ci\" đổi nội dung trong nháy. Register và macro ghi lại thao tác để lặp.",
+    "Học qua vimtutor. Thoát không lưu bằng :q!, lưu và thoát bằng :wq. Bật undofile để giữ lịch sử undo sau khi đóng file.",
+    "Normal mode takes commands, Insert mode types text and Visual mode selects. Commands compose: d2w deletes two words, ci\" changes text inside quotes. Registers and macros record actions to repeat.",
+    "Learn with vimtutor. Quit without saving using :q!, save and quit using :wq. Enable undofile to keep undo history after closing a file."),
+  emacs: D("Lõi C chạy trình thông dịch Emacs Lisp, mỗi phím gọi một hàm Lisp. Buffer có major mode theo loại file và nhiều minor mode. Native compilation dịch Lisp ra mã máy.",
+    "Chạy emacs --daemon rồi mở bằng emacsclient để khởi động tức thì. Người mới có thể bắt đầu với Doom Emacs, nhưng vẫn nên học phần lõi.",
+    "A C core runs the Emacs Lisp interpreter, and every key calls a Lisp function. Buffers have a major mode per file type plus minor modes. Native compilation turns Lisp into machine code.",
+    "Run emacs --daemon and open files with emacsclient for instant startup. Newcomers can start with Doom Emacs but should still learn the core."),
+  eclipse: D("JDT giữ mô hình Java của cả workspace và biên dịch lại phần đổi mỗi khi lưu. Mỗi tính năng là một bundle OSGi nên cài thêm qua update site.",
+    "Lỗi lạ thường do metadata workspace: chạy với -clean hoặc tạo workspace mới. Đừng commit thư mục .metadata.",
+    "JDT keeps a Java model of the whole workspace and recompiles changes on every save. Each feature is an OSGi bundle installed from an update site.",
+    "Odd errors often come from workspace metadata: start with -clean or create a new workspace. Never commit the .metadata folder."),
+  sass: D("Dart Sass parse SCSS, chạy các biểu thức lúc build và phát ra CSS. Biến Sass mất đi sau khi biên dịch, còn CSS custom property tồn tại lúc runtime nên đổi được bằng JavaScript.",
+    "Dùng @use thay cho @import vì @import đã deprecated. Tránh lồng selector quá ba cấp để giữ specificity thấp.",
+    "Dart Sass parses SCSS, evaluates expressions at build time and emits CSS. Sass variables vanish after compilation, while CSS custom properties exist at runtime and can be changed from JavaScript.",
+    "Use @use instead of the deprecated @import. Avoid nesting selectors more than three levels to keep specificity low."),
+  bootstrap: D("Class như row và col dựng layout Flexbox theo breakpoint. Phần JavaScript gắn hành vi qua thuộc tính data-bs-*, không cần jQuery từ bản 5.",
+    "Build từ Sass và chỉ import phần cần để giảm dung lượng. Đừng trộn JavaScript của Bootstrap với React, dùng react-bootstrap.",
+    "Classes such as row and col build Flexbox layouts per breakpoint. JavaScript behaviour attaches through data-bs-* attributes, with no jQuery since version 5.",
+    "Build from Sass and import only what you need to cut size. Don't mix Bootstrap's JavaScript with React; use react-bootstrap."),
+  mui: D("ThemeProvider đưa token qua React context, component đọc token và sinh CSS bằng Emotion. Prop sx nhận giá trị theo spacing và breakpoint của theme.",
+    "Import đúng cách để tree-shake được. Khi dùng SSR phải cấu hình cache của Emotion. Một phần tính năng của MUI X cần license trả phí.",
+    "ThemeProvider passes tokens through React context, and components read them to generate CSS with Emotion. The sx prop takes values from the theme's spacing and breakpoints.",
+    "Import so tree-shaking works. SSR needs an Emotion cache setup. Some MUI X features need a paid licence."),
+  solidjs: D("Compiler biến JSX thành lệnh tạo DOM kèm effect. Khi effect đọc một signal, nó tự đăng ký vào signal đó và chạy lại khi giá trị đổi.",
+    "Đọc props trực tiếp qua props.x, không destructure. Dùng component Show và For thay cho toán tử ba ngôi và map để tránh tạo lại DOM.",
+    "The compiler turns JSX into DOM creation plus effects. An effect that reads a signal subscribes to it and reruns when the value changes.",
+    "Read props as props.x rather than destructuring. Use the Show and For components instead of ternaries and map to avoid recreating DOM."),
+  alpinejs: D("Khi khởi động, Alpine quét DOM, tạo object reactive cho mỗi x-data và gắn effect cho từng directive. MutationObserver xử lý node thêm sau.",
+    "Tách logic dài sang Alpine.data. Bản chuẩn đánh giá biểu thức động nên cần bản CSP nếu chính sách cấm unsafe-eval.",
+    "On startup Alpine walks the DOM, creates a reactive object per x-data and attaches effects per directive. A MutationObserver handles nodes added later.",
+    "Move long logic into Alpine.data. The standard build evaluates expressions dynamically, so use the CSP build if your policy forbids unsafe-eval."),
+  htmx: D("Sự kiện trên phần tử kích hoạt request AJAX, server trả về một mảnh HTML, htmx chèn vào target theo kiểu swap. Header HX-Request cho server biết để chỉ render mảnh cần thiết.",
+    "Vẫn phải escape dữ liệu người dùng ở server vì HTML được chèn thẳng. Gửi kèm CSRF token qua hx-headers.",
+    "An event triggers an AJAX request, the server returns an HTML fragment, and htmx inserts it into the target using the swap style. The HX-Request header tells the server to render only the fragment.",
+    "Still escape user data on the server, because the HTML is inserted directly. Send the CSRF token through hx-headers."),
+  jquery: D("Hàm $() nhận selector và trả về một tập phần tử, các phương thức áp dụng cho cả tập và trả về chính nó để nối chuỗi. Event delegation gắn một listener ở phần tử cha.",
+    "Không truyền dữ liệu người dùng vào .html() vì gây XSS, dùng .text(). Khi nâng cấp bản lớn, chạy jQuery Migrate để tìm API đã bỏ.",
+    "$() takes a selector and returns a set of elements. Methods apply to the whole set and return it for chaining. Event delegation attaches one listener on a parent.",
+    "Never pass user data to .html(), which causes XSS; use .text(). When upgrading majors, run jQuery Migrate to find removed APIs."),
+  redux: D("dispatch gửi action qua chuỗi middleware tới reducer, reducer trả về state mới. useSelector chỉ render lại component khi phần state nó chọn đổi theo so sánh tham chiếu.",
+    "Dùng Redux Toolkit, Immer bên trong cho phép viết như đang sửa trực tiếp. Chuẩn hóa dữ liệu dạng danh sách bằng createEntityAdapter.",
+    "dispatch sends an action through middleware to the reducer, which returns new state. useSelector rerenders a component only when its selected slice changes by reference.",
+    "Use Redux Toolkit; Immer inside lets you write as if mutating. Normalise list data with createEntityAdapter."),
+  nuxt: D("Server render trang Vue ra HTML và đính kèm payload, client hydrate mà không gọi lại API. routeRules chọn SSR, SSG hay cache cho từng nhóm route.",
+    "Dùng useFetch hoặc useAsyncData để tránh gọi dữ liệu hai lần. Giá trị khác nhau giữa server và client, như ngày giờ, sẽ gây hydration mismatch.",
+    "The server renders the Vue page to HTML with a payload, and the client hydrates without calling the API again. routeRules choose SSR, SSG or caching per route group.",
+    "Use useFetch or useAsyncData to avoid fetching twice. Values that differ between server and client, such as dates, cause hydration mismatches."),
+  remix: D("Khi chuyển trang, router gọi loader của các route thay đổi cùng lúc rồi mới render. Sau mỗi action, các loader đang hiện tự chạy lại nên UI luôn khớp dữ liệu.",
+    "Phân biệt ba chế độ declarative, data và framework khi đọc tài liệu. Loader chạy ở server nhưng dữ liệu trả về lộ ra client, nên lọc trước.",
+    "On navigation the router calls the changed routes' loaders in parallel and then renders. After each action, visible loaders rerun so the UI matches the data.",
+    "Tell the declarative, data and framework modes apart when reading docs. Loaders run on the server, but what they return reaches the client, so filter it first."),
+  threejs: D("Renderer duyệt scene graph mỗi frame, tính ma trận, sắp xếp rồi phát draw call xuống GPU. Mesh gồm geometry (đỉnh) và material (shader).",
+    "Giảm draw call bằng InstancedMesh, nén model bằng Draco hoặc Meshopt. Phải gọi dispose cho geometry, texture vì GC không giải phóng bộ nhớ GPU.",
+    "The renderer walks the scene graph each frame, computes matrices, sorts and issues draw calls to the GPU. A mesh combines geometry (vertices) and a material (shader).",
+    "Cut draw calls with InstancedMesh and compress models with Draco or Meshopt. Call dispose on geometries and textures, since GC doesn't free GPU memory."),
+  d3: D("Scale ánh xạ miền dữ liệu sang pixel hoặc màu. Data join so dữ liệu với phần tử hiện có rồi chia thành enter, update, exit.",
+    "Trong React, để D3 tính toán còn React render SVG, tránh hai bên cùng sửa DOM. Dữ liệu lớn thì vẽ bằng Canvas.",
+    "Scales map a data domain to pixels or colours. A data join compares data with existing elements and splits them into enter, update and exit.",
+    "In React, let D3 compute and React render the SVG so they don't both edit the DOM. Draw large data on Canvas."),
+  wordpress: D("Mỗi request nạp core, plugin, theme rồi chọn template theo URL. Plugin móc vào action và filter để đổi hành vi mà không sửa core.",
+    "Bật tự cập nhật, xóa plugin không dùng, giới hạn đăng nhập. Tùy biến trong child theme, không sửa theme gốc vì sẽ mất khi cập nhật.",
+    "Each request loads core, plugins and the theme, then picks a template from the URL. Plugins hook into actions and filters to change behaviour without touching core.",
+    "Enable auto-updates, delete unused plugins and limit logins. Customise in a child theme; edits to the parent are lost on update."),
+  webflow: D("Editor thao tác trực tiếp trên box model, class và breakpoint. CMS collection là bảng dữ liệu gắn vào template để sinh trang.",
+    "Thống nhất cách đặt class từ đầu, ví dụ theo Client-First. Code xuất ra không kèm CMS và form, nên tính trước nếu định chuyển đi.",
+    "The editor works directly with the box model, classes and breakpoints. CMS collections are tables bound to templates that generate pages.",
+    "Agree on class naming early, for example Client-First. Exported code leaves out the CMS and forms, so plan ahead if you may migrate."),
+  qt: D("moc sinh thêm code C++ cho signal, slot và reflection. Event loop xử lý sự kiện UI, còn QML là ngôn ngữ declarative chạy trên scene graph dùng GPU.",
+    "Không chạy việc nặng ở main thread, chuyển sang QThread hoặc QtConcurrent. Dùng bản LGPL thì nên link động và cho người dùng thay thư viện.",
+    "moc generates extra C++ for signals, slots and reflection. An event loop handles UI events, and QML is a declarative language on a GPU scene graph.",
+    "Keep heavy work off the main thread with QThread or QtConcurrent. Under the LGPL, link dynamically and let users replace the library."),
+  bevy: D("Entity là ID, component là dữ liệu, system là hàm nhận query. Scheduler xem system nào đọc hay ghi component gì để chạy song song an toàn.",
+    "Bật dynamic_linking khi dev để compile nhanh hơn. Cố định phiên bản và đọc migration guide mỗi lần nâng cấp.",
+    "Entities are IDs, components are data and systems are functions taking queries. The scheduler sees what each system reads or writes and runs them safely in parallel.",
+    "Enable dynamic_linking in development for faster builds. Pin the version and read the migration guide on every upgrade."),
+  gamemaker: D("Mỗi object có các event như Create, Step, Draw chạy theo vòng lặp game. Room chứa instance của object theo layer.",
+    "Nhân tốc độ với delta_time để không phụ thuộc FPS. Đọc điều khoản license trước khi bán game hoặc xuất ra console.",
+    "Each object has events such as Create, Step and Draw run by the game loop. Rooms hold object instances on layers.",
+    "Multiply speeds by delta_time so they don't depend on FPS. Read the licence terms before selling or exporting to consoles."),
+  roblox: D("Script chạy ở server, LocalScript chạy ở client, hai bên giao tiếp bằng RemoteEvent. Object trong Workspace được tự đồng bộ tới client.",
+    "Không tin dữ liệu từ RemoteEvent, luôn kiểm tra lại ở server. Bọc DataStore trong pcall vì lời gọi có thể lỗi hoặc bị giới hạn tần suất.",
+    "Scripts run on the server and LocalScripts on the client, communicating through RemoteEvents. Objects in Workspace replicate to clients.",
+    "Never trust RemoteEvent data; validate it on the server. Wrap DataStore calls in pcall, since they can fail or be rate-limited."),
+  nodejs: D("JavaScript chạy trên một thread, libuv nhận sự kiện I/O từ OS và đẩy callback vào event loop. File system, DNS và crypto chạy trên thread pool của libuv.",
+    "Chỉ dùng bản LTS ở production. Theo dõi event loop lag, và luôn xử lý promise rejection vì mặc định nó làm process thoát.",
+    "JavaScript runs on one thread while libuv collects OS I/O events and queues callbacks on the event loop. File system, DNS and crypto work uses libuv's thread pool.",
+    "Use only LTS releases in production. Watch event loop lag, and handle promise rejections, which end the process by default."),
+  deno: D("Mỗi thao tác ra ngoài sandbox đi qua lớp kiểm tra quyền trong Rust. Module nạp từ JSR, npm hoặc URL và được cache. deno compile đóng gói thành một binary.",
+    "Cấp quyền hẹp, ví dụ --allow-net=api.example.com, tránh dùng -A. deno run không type-check, nên chạy deno check trong CI.",
+    "Every operation leaving the sandbox passes a permission check in Rust. Modules load from JSR, npm or URLs and are cached. deno compile packs an app into one binary.",
+    "Grant narrow permissions such as --allow-net=api.example.com and avoid -A. deno run doesn't type-check, so run deno check in CI."),
+  bun: D("Bun dùng JavaScriptCore của WebKit thay cho V8, transpile TypeScript ngay khi nạp file. bun install ghi lockfile dạng text và hard link từ cache.",
+    "Có thể chỉ dùng bun install hoặc bun test mà vẫn chạy production bằng Node.js. Kiểm tra kỹ native addon trước khi chuyển.",
+    "Bun uses WebKit's JavaScriptCore instead of V8 and transpiles TypeScript as files load. bun install writes a text lockfile and hard-links from its cache.",
+    "You can adopt only bun install or bun test and still run production on Node.js. Test native addons carefully before switching."),
+  flask: D("Mỗi request tạo application context và request context, nên biến request, g dùng được như toàn cục mà vẫn tách theo request. Blueprint chia app thành module.",
+    "Không dùng server debug ở production, chạy qua Gunicorn. Tạo app bằng hàm create_app để dễ test và tránh circular import.",
+    "Each request creates application and request contexts, so request and g look global yet stay per request. Blueprints split an app into modules.",
+    "Don't use the debug server in production; run Gunicorn. Build the app in a create_app function for testing and to avoid circular imports."),
+  rails: D("Router ánh xạ URL tới controller action, Active Record ánh xạ bảng thành class theo tên. Turbo thay từng phần trang bằng HTML từ server nên ít cần JavaScript.",
+    "Bắt N+1 bằng gem bullet hoặc strict_loading. Migration trên bảng lớn phải tránh khóa, dùng strong_migrations để cảnh báo.",
+    "The router maps URLs to controller actions, and Active Record maps tables to classes by name. Turbo swaps page parts with server HTML, so little JavaScript is needed.",
+    "Catch N+1 queries with the bullet gem or strict_loading. Migrations on big tables must avoid locks; strong_migrations warns you."),
+  symfony: D("HttpKernel biến Request thành Response qua chuỗi event. Container được compile ra PHP thuần nên autowiring không tốn chi phí lúc chạy. Doctrine dùng Unit of Work để gom thay đổi.",
+    "Ở production phải warm up cache và bật OPcache preload. Gọi flush một lần sau khi xử lý xong, không gọi trong vòng lặp.",
+    "HttpKernel turns a Request into a Response through events. The container compiles to plain PHP, so autowiring has no runtime cost. Doctrine batches changes with a Unit of Work.",
+    "Warm the cache and use OPcache preloading in production. Call flush once at the end, not inside loops."),
+  actix: D("Mỗi worker thread chạy một runtime đơn luồng, nên handler không cần Send. Extractor như Json, Path, Query deserialize bằng serde trước khi vào handler.",
+    "App factory chạy một lần cho mỗi worker, nên tạo state dùng chung bên ngoài bằng web::Data. Việc blocking phải đưa vào web::block.",
+    "Each worker thread runs a single-threaded runtime, so handlers needn't be Send. Extractors such as Json, Path and Query deserialise with serde before the handler.",
+    "The app factory runs once per worker, so create shared state outside with web::Data. Put blocking work in web::block."),
+  ktor: D("Request đi qua pipeline gồm nhiều phase, mỗi plugin như ContentNegotiation, Authentication chèn xử lý vào một phase. Engine thay được: Netty, CIO, Jetty.",
+    "Thao tác JDBC là blocking, bọc trong Dispatchers.IO. Test bằng testApplication, không cần mở cổng thật.",
+    "Requests pass through a pipeline of phases, and plugins such as ContentNegotiation and Authentication hook into them. Engines are swappable: Netty, CIO, Jetty.",
+    "JDBC calls block, so wrap them in Dispatchers.IO. Test with testApplication without opening a real port."),
+  graphql: D("Server validate query theo schema rồi gọi resolver cho từng field theo cây. Mỗi resolver chạy độc lập, nên danh sách lồng nhau dễ sinh N+1 truy vấn.",
+    "Gom truy vấn bằng DataLoader. Giới hạn depth và complexity, phân quyền ở tầng nghiệp vụ, và dùng persisted query cho client nội bộ.",
+    "The server validates a query against the schema and calls resolvers field by field down the tree. Resolvers run independently, so nested lists easily cause N+1 queries.",
+    "Batch with DataLoader. Limit depth and complexity, authorise in the business layer, and use persisted queries for your own clients."),
+  prisma: D("prisma generate đọc schema và sinh client. Lời gọi client được chuyển thành SQL, relation nạp bằng include hoặc select.",
+    "Dùng migrate dev khi phát triển và migrate deploy ở production. Trong serverless cần pooler, vì mỗi instance mở connection riêng.",
+    "prisma generate reads the schema and emits a client. Client calls become SQL, and relations load through include or select.",
+    "Use migrate dev in development and migrate deploy in production. Serverless needs a pooler, since each instance opens its own connections."),
+  hibernate: D("Session giữ snapshot của entity, khi flush so sánh rồi phát INSERT, UPDATE, DELETE. Quan hệ lazy là proxy, chỉ truy vấn khi được đọc trong session còn mở.",
+    "Bật log SQL khi dev. Dùng fetch join hoặc entity graph để tránh N+1, và trả DTO thay vì entity ra API.",
+    "The session keeps entity snapshots, compares them on flush and issues INSERT, UPDATE and DELETE. Lazy relations are proxies that query only when read in an open session.",
+    "Log SQL in development. Use fetch joins or entity graphs against N+1, and return DTOs rather than entities from APIs."),
+  kafka: D("Producer chọn partition theo key, thứ tự chỉ đảm bảo trong một partition. Broker sao chép partition sang replica. Consumer tự lưu offset nên đọc lại được từ bất kỳ điểm nào còn giữ.",
+    "Consumer phải idempotent vì mặc định là at-least-once. Chọn số partition cẩn thận, tăng sau này làm đổi ánh xạ key. Theo dõi consumer lag.",
+    "Producers pick a partition by key, and order holds only within a partition. Brokers copy partitions to replicas. Consumers store offsets, so they can reread any retained point.",
+    "Make consumers idempotent, since delivery is at-least-once by default. Choose partition counts carefully: raising them later changes key mapping. Watch consumer lag."),
+  rabbitmq: D("Producer gửi tới exchange, binding quyết định queue nào nhận. Broker đẩy message tới consumer, giữ ở trạng thái unacked cho tới khi có ack.",
+    "Đặt prefetch hợp lý để một consumer không ôm hết message. Bật durable queue, persistent message và publisher confirm nếu không được phép mất.",
+    "Producers send to an exchange, and bindings decide which queues receive it. The broker pushes to consumers and keeps messages unacked until acknowledged.",
+    "Set prefetch sensibly so one consumer doesn't hoard messages. Use durable queues, persistent messages and publisher confirms if loss isn't acceptable."),
+  cassandra: D("Write vào commit log và memtable rồi flush thành SSTable bất biến, compaction gộp dần. Node điều phối gửi tới các replica và chờ đủ số xác nhận theo consistency level.",
+    "Giữ partition dưới khoảng 100 MB. Tránh ALLOW FILTERING và xóa nhiều, vì tombstone làm chậm đọc.",
+    "Writes hit a commit log and memtable, flush to immutable SSTables and are merged by compaction. A coordinator contacts replicas and waits for enough replies for the consistency level.",
+    "Keep partitions under about 100 MB. Avoid ALLOW FILTERING and heavy deletes, since tombstones slow reads."),
+  dynamodb: D("Hash của partition key chọn phân vùng vật lý, item trong đó sắp theo sort key. Tính phí theo đơn vị đọc ghi, dựa trên kích thước item.",
+    "Chọn partition key có độ phân tán cao để tránh hot partition. Dùng Query thay cho Scan, và condition expression để chống ghi đè đồng thời.",
+    "A hash of the partition key picks the physical partition, where items sort by sort key. Billing is per read and write unit, based on item size.",
+    "Pick a high-cardinality partition key to avoid hot partitions. Use Query over Scan, and condition expressions against concurrent overwrites."),
+  elasticsearch: D("Analyzer tách văn bản thành token rồi ghi vào inverted index. Index chia thành shard, truy vấn chạy trên mọi shard rồi gộp kết quả. Document mới tìm được sau khi refresh, mặc định một giây.",
+    "Khai báo mapping rõ ràng, đừng để dynamic mapping sinh quá nhiều field. Không mở cổng 9200 ra Internet. Giữ database gốc để reindex được.",
+    "An analyzer splits text into tokens for the inverted index. Indices split into shards, and queries hit all shards and merge. New documents are searchable after a refresh, one second by default.",
+    "Declare mappings instead of letting dynamic mapping create too many fields. Never expose port 9200. Keep a source database so you can reindex."),
+  gitlab: D("Push kích hoạt pipeline gồm nhiều stage, runner nhận job và chạy trong container, VM hoặc shell. Từ khóa needs biến pipeline thành DAG.",
+    "Không dùng chung runner privileged cho repo không tin cậy. Đặt secret dạng masked và protected. Sao lưu cả file gitlab-secrets.json.",
+    "A push triggers a pipeline of stages, and runners execute jobs in containers, VMs or shells. The needs keyword turns a pipeline into a DAG.",
+    "Don't share privileged runners with untrusted repos. Mark secrets masked and protected. Back up gitlab-secrets.json too."),
+  bitbucket: D("Mã issue trong tên branch hoặc commit tự nối với Jira. Pipelines đọc bitbucket-pipelines.yml và chạy mỗi step trong một container.",
+    "Dùng access token theo repository thay cho mật khẩu cá nhân. Phút chạy Pipelines tính theo gói, nên cache dependency.",
+    "An issue key in a branch or commit links to Jira automatically. Pipelines reads bitbucket-pipelines.yml and runs each step in a container.",
+    "Use repository access tokens instead of personal passwords. Pipelines minutes are metered, so cache dependencies."),
+  gitbucket: D("Ứng dụng web Scala chạy bằng java -jar gitbucket.war, mặc định ở cổng 8080. Repository, cấu hình và database H2 nằm trong thư mục ~/.gitbucket.",
+    "Đổi ngay mật khẩu mặc định root/root. Backup thư mục ~/.gitbucket trước mỗi lần nâng cấp, vì có bản thay đổi lớn ở database. Bản hiện tại cần Java 17.",
+    "A Scala web app started with java -jar gitbucket.war, on port 8080 by default. Repositories, settings and the H2 database live in ~/.gitbucket.",
+    "Change the default root/root password at once. Back up ~/.gitbucket before every upgrade, since some releases migrate the database heavily. Current versions need Java 17."),
+  terraform: D("Terraform dựng dependency graph từ tham chiếu giữa các resource, refresh state từ API thật, rồi tính tập create, update, destroy và chạy song song theo graph.",
+    "Lưu state ở remote backend có lock và mã hóa vì nó chứa secret. Đọc kỹ plan khi thấy destroy hoặc replace. Commit .terraform.lock.hcl.",
+    "Terraform builds a dependency graph from resource references, refreshes state from real APIs, then computes creates, updates and destroys and runs them in parallel along the graph.",
+    "Keep state in a locked, encrypted remote backend, because it contains secrets. Read plans carefully when you see destroy or replace. Commit .terraform.lock.hcl."),
+  ansible: D("Với mỗi task, Ansible đẩy một module Python sang host qua SSH, chạy, nhận JSON kết quả rồi xóa. Handler chỉ chạy khi có task báo changed.",
+    "Thử bằng --check --diff trước. Mã hóa secret bằng ansible-vault. Tránh module shell khi đã có module chuyên dụng, vì mất tính idempotent.",
+    "For each task Ansible pushes a Python module over SSH, runs it, reads JSON back and removes it. Handlers run only when a task reports changed.",
+    "Try --check --diff first. Encrypt secrets with ansible-vault. Avoid the shell module when a dedicated one exists, or you lose idempotency."),
+  netlify: D("Mỗi commit tạo một deploy bất biến với URL riêng, publish chỉ là trỏ domain sang deploy đó nên rollback tức thì. File _redirects xử lý rewrite ở edge.",
+    "Với SPA, thêm rule /* /index.html 200. Đặt giới hạn chi tiêu và theo dõi hạn mức của gói.",
+    "Each commit creates an immutable deploy with its own URL, and publishing just points the domain at it, so rollback is instant. A _redirects file handles rewrites at the edge.",
+    "For SPAs add the rule /* /index.html 200. Set spending limits and watch your plan's quota."),
+  heroku: D("Buildpack nhận diện ngôn ngữ và đóng gói thành slug, Procfile khai báo process web, worker. Router phân request tới các dyno.",
+    "Filesystem của dyno là tạm thời, file upload phải đưa ra S3. Dyno khởi động lại hằng ngày, nên app phải tắt sạch khi nhận SIGTERM.",
+    "Buildpacks detect the language and package a slug, and the Procfile declares web and worker processes. A router spreads requests over dynos.",
+    "A dyno's filesystem is temporary, so store uploads in S3. Dynos restart daily, so shut down cleanly on SIGTERM."),
+  appwrite: D("Các dịch vụ chạy thành nhiều container sau một API chung. Quyền đặt trên collection hoặc document theo user, team, role.",
+    "Mặc định không ai có quyền, nên khai báo tối thiểu cần thiết. Khi self-host phải tự lo backup, SMTP và nâng cấp từng phiên bản.",
+    "Services run as several containers behind one API. Permissions attach to collections or documents by user, team or role.",
+    "Nobody has access by default, so grant the minimum. When self-hosting you handle backups, SMTP and stepwise upgrades."),
+  debian: D("Package đi từ unstable sang testing rồi đóng băng thành stable khoảng hai năm một lần. Bản vá bảo mật được backport thay vì nâng phiên bản.",
+    "Cần bản mới thì dùng backports, đừng trộn repo testing vào stable. Bật unattended-upgrades cho security.",
+    "Packages move from unstable to testing and freeze into stable about every two years. Security fixes are backported rather than bumping versions.",
+    "For newer versions use backports; don't mix testing into stable. Enable unattended-upgrades for security."),
+  redhat: D("Tính năng thử ở Fedora, qua CentOS Stream rồi vào RHEL. dnf quản lý gói RPM, Application Stream cho chọn phiên bản runtime.",
+    "Gặp permission denied khó hiểu thì xem SELinux bằng ausearch, sửa context thay vì tắt SELinux.",
+    "Features are tried in Fedora, pass through CentOS Stream and land in RHEL. dnf manages RPM packages, and Application Streams offer runtime versions.",
+    "For puzzling permission denied errors, check SELinux with ausearch and fix the context instead of disabling it."),
+  arch: D("pacman đồng bộ database và nâng cấp toàn hệ thống một lượt. PKGBUILD mô tả cách build, makepkg tạo package từ đó.",
+    "Luôn chạy pacman -Syu trọn vẹn, partial upgrade không được hỗ trợ. Đọc PKGBUILD trước khi cài từ AUR vì ai cũng đăng được.",
+    "pacman syncs its database and upgrades the whole system at once. A PKGBUILD describes a build, and makepkg turns it into a package.",
+    "Always run a full pacman -Syu; partial upgrades aren't supported. Read the PKGBUILD before installing from the AUR, since anyone can upload."),
+  nixos: D("Hash của mọi input quyết định đường dẫn trong /nix/store, nên build cùng input cho cùng kết quả hoặc tải từ binary cache. Mỗi lần đổi cấu hình tạo một generation mới.",
+    "Khóa nixpkgs bằng flake.lock. Chạy nix-collect-garbage định kỳ vì store phình nhanh. Bắt đầu với dev shell trước khi chuyển cả hệ điều hành.",
+    "A hash of all inputs sets the /nix/store path, so identical inputs give the same result or a binary cache hit. Every change creates a new generation.",
+    "Lock nixpkgs with flake.lock. Run nix-collect-garbage regularly, as the store grows fast. Start with dev shells before switching your OS."),
+  kali: D("Metapackage như kali-linux-default gom công cụ theo nhóm. Dịch vụ mạng tắt sẵn để tránh lộ máy khi khởi động.",
+    "Chỉ quét hệ thống của bạn hoặc có văn bản cho phép. Chạy trong VM và chụp snapshot trước mỗi đợt.",
+    "Metapackages such as kali-linux-default group tools. Network services are off by default so the machine isn't exposed at boot.",
+    "Scan only systems you own or have written permission for. Run it in a VM and take a snapshot before each engagement."),
+  vite: D("Ở dev, trình duyệt import từng module, Vite chỉ transform file được yêu cầu. Dependency được pre-bundle và cache. Khi sửa file, HMR chỉ thay module liên quan.",
+    "Chỉ biến có tiền tố VITE_ mới lộ ra client, đừng đặt secret vào đó. Vite không type-check, chạy tsc --noEmit riêng.",
+    "In dev the browser imports modules one by one and Vite transforms only what's requested. Dependencies are pre-bundled and cached. On edits, HMR swaps only affected modules.",
+    "Only variables prefixed VITE_ reach the client, so keep secrets out. Vite doesn't type-check; run tsc --noEmit separately."),
+  webpack: D("Loader biến file thành module JavaScript, plugin móc vào vòng đời compile. Kết quả chia thành chunk, runtime của webpack nạp chunk khi cần.",
+    "Đặt contenthash trong tên file để cache lâu dài. Dùng webpack-bundle-analyzer để tìm dependency nặng, bật cache filesystem cho build lại nhanh.",
+    "Loaders turn files into JavaScript modules, and plugins hook into the compile lifecycle. Output splits into chunks that webpack's runtime loads on demand.",
+    "Put contenthash in file names for long caching. Find heavy dependencies with webpack-bundle-analyzer and enable the filesystem cache."),
+  rollup: D("Rollup phân tích import và export tĩnh, loại phần không dùng rồi ghép module vào chung một scope. Package CommonJS cần plugin để chuyển sang ESM.",
+    "Khai báo external cho peer dependency để không gói React vào thư viện. Đặt sideEffects: false khi package thực sự không có side effect.",
+    "Rollup statically analyses imports and exports, drops unused code and joins modules in one scope. CommonJS packages need a plugin.",
+    "Mark peer dependencies external so React isn't bundled into your library. Set sideEffects: false only if that's true."),
+  gradle: D("Pha configuration dựng task graph, pha execution chạy task cần thiết. Mỗi task khai báo input, output, không đổi thì bỏ qua. Daemon giữ JVM sống giữa các lần build.",
+    "Luôn chạy qua ./gradlew để cố định phiên bản. Bật configuration cache và tránh làm việc nặng trong pha configuration.",
+    "Configuration builds the task graph, and execution runs what's needed. Tasks declare inputs and outputs and are skipped if unchanged. A daemon keeps the JVM alive between builds.",
+    "Always run ./gradlew to pin the version. Enable the configuration cache and avoid heavy work during configuration."),
+  maven: D("Gọi một phase như package sẽ chạy mọi phase trước nó, plugin gắn goal vào từng phase. Khi trùng dependency, phiên bản gần gốc nhất trong cây được chọn.",
+    "Dùng mvn dependency:tree khi xung đột phiên bản, quản lý tập trung bằng BOM. Commit Maven Wrapper để CI dùng đúng bản.",
+    "Calling a phase such as package runs every phase before it, with plugin goals bound to phases. On conflicts, the version nearest the root of the tree wins.",
+    "Use mvn dependency:tree for version conflicts and manage versions with a BOM. Commit the Maven Wrapper so CI matches."),
+  cmake: D("Bước configure dò compiler và thư viện, bước generate ghi file build. Target mang theo include, flag, dependency, và truyền sang target khác qua PUBLIC, INTERFACE.",
+    "Viết theo target (target_link_libraries), tránh lệnh toàn cục như include_directories. Chia sẻ cấu hình bằng CMakePresets.json.",
+    "Configure probes compilers and libraries, and generate writes build files. Targets carry includes, flags and dependencies, passing them on through PUBLIC and INTERFACE.",
+    "Write per target (target_link_libraries) and avoid global commands such as include_directories. Share configuration with CMakePresets.json."),
+  jest: D("Mỗi file test chạy trong một vm context riêng với module registry riêng. jest.mock được Babel đưa lên đầu file, trước các import.",
+    "Giữ snapshot nhỏ và review như code. Gọi restoreAllMocks sau mỗi test để tránh test ảnh hưởng nhau.",
+    "Each test file runs in its own vm context with its own module registry. Babel hoists jest.mock above the imports.",
+    "Keep snapshots small and review them like code. Call restoreAllMocks after each test so tests don't affect each other."),
+  vitest: D("Vitest dùng module graph của Vite để biết test nào bị ảnh hưởng khi một file đổi, rồi chỉ chạy lại các test đó trong worker.",
+    "Chuyển từ Jest thường chỉ cần đổi jest thành vi. Component phụ thuộc layout thật nên test bằng browser mode, vì jsdom không tính layout.",
+    "Vitest uses Vite's module graph to know which tests a changed file affects and reruns only those in workers.",
+    "Migrating from Jest often just means replacing jest with vi. Test layout-dependent components in browser mode, since jsdom has no layout."),
+  cypress: D("Lệnh cy.* được xếp hàng rồi chạy bất đồng bộ, truy vấn tự thử lại tới khi thỏa assertion hoặc hết giờ. Một process Node.js làm proxy cho network.",
+    "Không gán kết quả cy.get vào biến như code đồng bộ. Chọn phần tử bằng data-cy, và tránh cy.wait theo thời gian cố định.",
+    "cy.* commands queue and run asynchronously, and queries retry until assertions pass or time out. A Node.js process proxies the network.",
+    "Don't assign cy.get results to variables like synchronous code. Select with data-cy and avoid fixed cy.wait times."),
+  selenium: D("Binding gửi lệnh HTTP tới driver của từng trình duyệt như chromedriver, driver điều khiển trình duyệt. Selenium Manager tự tải driver phù hợp.",
+    "Dùng explicit wait thay cho sleep và không trộn với implicit wait. Gom selector theo Page Object để dễ bảo trì.",
+    "Bindings send HTTP commands to each browser's driver, such as chromedriver, which controls the browser. Selenium Manager fetches the right driver.",
+    "Use explicit waits instead of sleep and don't mix them with implicit waits. Group selectors in Page Objects."),
+  postman: D("Biến được thay theo thứ tự ưu tiên từ local, environment tới collection, global. Script chạy trước request và sau response trong sandbox JavaScript.",
+    "Đặt token vào biến không đồng bộ hoặc Vault, đừng ghi thẳng vào collection chia sẻ. Import file OpenAPI để khỏi tạo tay.",
+    "Variables resolve by precedence from local and environment to collection and global. Scripts run before requests and after responses in a JavaScript sandbox.",
+    "Keep tokens in unsynced variables or the Vault, never in shared collections. Import an OpenAPI file rather than building by hand."),
+  playwright: D("Test runner giữ kết nối liên tục tới trình duyệt. Mỗi test có một browser context riêng, cô lập cookie và storage mà không phải mở trình duyệt mới.",
+    "Chọn phần tử bằng getByRole, getByLabel thay cho CSS. Bật trace khi retry trong CI, và lưu storageState để khỏi đăng nhập lại.",
+    "The runner keeps a persistent connection to the browser. Each test gets its own browser context, isolating cookies and storage without launching a new browser.",
+    "Select with getByRole and getByLabel rather than CSS. Record traces on CI retries and save storageState to skip logins."),
+  pytorch: D("Mỗi phép toán ghi vào graph động, backward() đi ngược graph để tính gradient, optimizer cập nhật tham số. Vì graph dựng lại mỗi lần, vòng lặp và rẽ nhánh Python dùng thoải mái.",
+    "Nhớ zero_grad, model.eval() và torch.no_grad() khi suy luận. Chỉ nạp file model từ nguồn tin cậy, ưu tiên safetensors vì pickle chạy được code.",
+    "Operations record into a dynamic graph, backward() walks it for gradients and the optimiser updates parameters. Since the graph is rebuilt each time, Python loops and branches just work.",
+    "Remember zero_grad, plus model.eval() and torch.no_grad() for inference. Load models only from trusted sources and prefer safetensors, since pickle can run code."),
+  tensorflow: D("tf.function trace hàm Python thành graph theo shape và dtype của input, sau đó chạy graph đã tối ưu. SavedModel đóng gói graph kèm trọng số để deploy.",
+    "Code Python thuần trong tf.function chỉ chạy lúc trace, nên print không như mong đợi. Input đổi shape liên tục gây retrace và chậm.",
+    "tf.function traces Python into a graph per input shape and dtype, then runs the optimised graph. SavedModel packages graph and weights for deployment.",
+    "Plain Python inside tf.function runs only while tracing, so print misleads. Constantly changing shapes cause slow retracing."),
+  sklearn: D("Mọi thuật toán là estimator có fit, bộ biến đổi có thêm transform. Pipeline nối các bước nên cross-validation fit lại toàn bộ trên từng fold.",
+    "Đặt preprocessing trong Pipeline để tránh data leakage. Lưu model kèm phiên bản thư viện vì file pickle không tương thích giữa các bản.",
+    "Every algorithm is an estimator with fit, and transformers add transform. Pipelines chain steps so cross-validation refits everything per fold.",
+    "Keep preprocessing inside the Pipeline to avoid data leakage. Record the library version with saved models, since pickles aren't portable across versions."),
+  opencv: D("Ảnh là mảng NumPy height x width x channel ở Python, là cv::Mat ở C++. Hàm gọi xuống C++ nên nhanh hơn nhiều so với lặp từng pixel.",
+    "Kênh màu mặc định là BGR, phải đổi sang RGB trước khi đưa vào model hoặc matplotlib. Trên server dùng gói opencv-python-headless.",
+    "Images are NumPy arrays of height x width x channel in Python and cv::Mat in C++. Functions run in C++, far faster than per-pixel loops.",
+    "Channels default to BGR, so convert to RGB for models or matplotlib. On servers use the opencv-python-headless package."),
+  anaconda: D("Solver tìm tập phiên bản thỏa mọi ràng buộc, kể cả thư viện C, rồi hard link package từ cache vào environment riêng.",
+    "Dùng Miniforge với kênh conda-forge để tránh điều khoản thương mại. Cài hết bằng conda trước rồi mới pip, và không cài vào environment base.",
+    "A solver finds versions meeting every constraint, C libraries included, then hard-links packages from the cache into an environment.",
+    "Use Miniforge with conda-forge to avoid the commercial terms. Install everything with conda before pip, and never into base."),
+  "claude-desktop": D("App đóng vai trò MCP host: khởi động từng MCP server thành process con, lấy danh sách tool rồi đưa cho model. Tab Code dùng cùng engine và cấu hình với Claude Code CLI.",
+    "MCP server chạy với quyền của bạn, nên chỉ cài từ nguồn tin cậy và giới hạn thư mục được truy cập. Đọc kỹ yêu cầu duyệt trước khi cho agent sửa file.",
+    "The app is an MCP host: it starts each MCP server as a child process, lists its tools and offers them to the model. The Code tab shares its engine and configuration with the Claude Code CLI.",
+    "MCP servers run with your permissions, so install only trusted ones and limit their folders. Read approval prompts before letting an agent edit files."),
+  chatgpt: D("Chế độ Codex giao tác vụ cho agent làm việc trên repo, mỗi tác vụ có thể tách bằng worktree, rồi trả diff để bạn duyệt. Chế độ Work dành cho tài liệu và công việc ngoài code.",
+    "Kiểm tra cài đặt dùng dữ liệu để train trước khi dán code công ty. Tách branch cho từng tác vụ và chạy test trước khi merge.",
+    "Codex mode hands tasks to an agent working on your repo, isolated with worktrees if you like, and returns a diff to review. Work mode covers documents and non-code tasks.",
+    "Check the training-data setting before pasting company code. Keep a branch per task and run tests before merging."),
+  gemini: D("App là client của dịch vụ Gemini, model chạy trên cloud. Phím tắt mặc định là Option + Space trên macOS và Alt + Space trên Windows.",
+    "Bản macOS cần Apple silicon và macOS 15 trở lên. Alt + Space có thể trùng phím tắt của app khác trên Windows, đổi trong phần cài đặt.",
+    "The app is a client for the Gemini service, with models running in the cloud. The default shortcut is Option + Space on macOS and Alt + Space on Windows.",
+    "The macOS build needs Apple silicon and macOS 15 or later. Alt + Space may clash with other Windows apps; change it in settings."),
+  devin: D("Agent local làm việc trực tiếp trên repo của bạn, còn Devin cloud chạy trong máy ảo riêng, tự mở pull request. Command Center gom trạng thái, diff và ngữ cảnh của các agent.",
+    "Chia việc nhỏ, có tiêu chí nghiệm thu rõ. Cấp cho agent cloud quyền repo tối thiểu và luôn review pull request.",
+    "Local agents work directly on your repo, while cloud Devin runs in its own virtual machine and opens pull requests. The Command Center gathers agents' status, diffs and context.",
+    "Split work into small tasks with clear acceptance criteria. Give cloud agents minimal repo access and always review their pull requests."),
+  epic: D("Upload build qua BuildPatchTool, chỉ gửi phần thay đổi. Epic Online Services cung cấp matchmaking, achievement, cloud save qua SDK độc lập với engine.",
+    "Mức 100% tính theo từng năm dương lịch và từng sản phẩm. Đọc điều khoản First Run trước khi nhận độc quyền, vì trong thời gian đó không được bán ở store PC khác.",
+    "BuildPatchTool uploads builds and sends only changes. Epic Online Services offers matchmaking, achievements and cloud saves in an engine-independent SDK.",
+    "The 100% tier counts per calendar year and per product. Read the First Run terms before accepting exclusivity, since you can't sell on other PC stores during it."),
+  prometheus: D("Server gọi từng target theo chu kỳ và ghi mẫu vào TSDB dưới dạng chuỗi theo tên metric và label. Rule được đánh giá định kỳ, cảnh báo gửi sang Alertmanager để gom nhóm và định tuyến.",
+    "Không đưa user ID hay URL đầy đủ vào label vì mỗi giá trị tạo một series mới. Dùng rate() cho counter và cảnh báo theo triệu chứng người dùng gặp.",
+    "The server polls targets on an interval and stores samples in the TSDB as series keyed by metric name and labels. Rules are evaluated periodically, and alerts go to Alertmanager for grouping and routing.",
+    "Keep user IDs and full URLs out of labels, since each value creates a new series. Use rate() on counters and alert on symptoms users feel.",
+    ["PromQL", `# error rate over 5 minutes
+sum(rate(http_requests_total{status=~"5.."}[5m]))
+  / sum(rate(http_requests_total[5m]))
+
+# p95 latency
+histogram_quantile(0.95,
+  sum by (le) (rate(http_request_duration_seconds_bucket[5m])))`]),
+  grafana: D("Mỗi panel gửi truy vấn qua backend tới data source rồi biến đổi và vẽ kết quả. Dashboard là JSON, nên đưa vào Git và nạp tự động bằng provisioning.",
+    "Đổi mật khẩu admin mặc định trước khi mở ra ngoài. Quản lý dashboard bằng file thay vì sửa tay trên UI.",
+    "Each panel sends queries through the backend to a data source, then transforms and draws the result. Dashboards are JSON, so keep them in Git and load them with provisioning.",
+    "Change the default admin password before exposing it. Manage dashboards as files instead of editing in the UI."),
+  numpy: D("Mảng là một vùng nhớ liền kề kèm shape, stride và dtype. Transpose hay slice chỉ đổi stride nên không sao chép dữ liệu. Phép nhân ma trận gọi xuống BLAS như OpenBLAS hoặc MKL.",
+    "Slice là view, sửa nó là sửa mảng gốc, cần tách thì gọi copy(). Chú ý tràn số với dtype nhỏ như int8, uint8.",
+    "An array is a contiguous block with a shape, strides and a dtype. Transposing or slicing only changes strides, so no data is copied. Matrix products call BLAS libraries such as OpenBLAS or MKL.",
+    "A slice is a view and editing it edits the original, so call copy() to detach. Watch for overflow with small dtypes such as int8 and uint8."),
+  pandas: D("Mỗi cột lưu riêng bằng mảng NumPy hoặc Arrow. Phép tính tự căn theo index, nên cộng hai Series lệch index sẽ ra NaN. Từ bản 3, copy-on-write là mặc định.",
+    "Tránh apply theo từng dòng, hãy dùng phép tính trên cả cột. Khai báo dtype khi đọc file, và lưu Parquet thay cho CSV để giữ kiểu.",
+    "Each column is stored separately in NumPy or Arrow arrays. Operations align on the index, so adding Series with different indices gives NaN. Copy-on-write is the default since version 3.",
+    "Avoid row-wise apply and use whole-column operations. Declare dtypes when reading files, and save Parquet instead of CSV to keep types."),
+  keras: D("Layer gọi các phép trong keras.ops, lớp này chuyển sang backend đang chọn. fit lo việc chia batch, tính loss, cập nhật trọng số và gọi callback.",
+    "Đặt KERAS_BACKEND trước khi import keras. Dùng callback EarlyStopping và ModelCheckpoint để tránh overfit và giữ bản tốt nhất.",
+    "Layers call keras.ops, which dispatches to the chosen backend. fit handles batching, loss, weight updates and callbacks.",
+    "Set KERAS_BACKEND before importing keras. Use the EarlyStopping and ModelCheckpoint callbacks against overfitting and to keep the best model."),
+  jax: D("jit chạy hàm một lần với giá trị giả để ghi lại các phép tính, rồi XLA tối ưu và biên dịch. Bản đã biên dịch được dùng lại khi shape và dtype không đổi.",
+    "if và for phụ thuộc giá trị mảng phải viết bằng lax.cond, lax.scan khi dùng jit. Số ngẫu nhiên cần truyền key tường minh. Trên Windows, GPU chỉ chạy qua WSL2.",
+    "jit runs a function once with placeholder values to record operations, then XLA optimises and compiles them. The result is reused while shapes and dtypes stay the same.",
+    "Under jit, if and for on array values must use lax.cond and lax.scan. Random numbers need explicit keys. On Windows, GPUs work only through WSL2."),
+  huggingface: D("from_pretrained đọc file cấu hình để biết kiến trúc, tải trọng số về cache rồi dựng model. Từ Transformers v5, PyTorch là backend chính thức duy nhất.",
+    "Đọc model card và giấy phép trước. Cố định revision để kết quả không đổi. Tránh trust_remote_code với nguồn lạ vì nó chạy code của người đăng.",
+    "from_pretrained reads a config to learn the architecture, downloads weights to a cache and builds the model. Since Transformers v5, PyTorch is the only official backend.",
+    "Read the model card and licence first. Pin a revision for stable results. Avoid trust_remote_code from unknown sources, since it runs the uploader's code."),
+  cuda: D("CPU gửi kernel xuống GPU, kernel chạy trên hàng nghìn thread chia thành block. Dữ liệu phải chép từ RAM sang VRAM. Lệnh xếp vào stream và chạy bất đồng bộ.",
+    "Cài PyTorch bằng pip đã kèm thư viện CUDA, chỉ cần driver mới. Chỉ cài CUDA Toolkit khi tự biên dịch code. Đo thời gian phải gọi synchronize trước.",
+    "The CPU sends kernels to the GPU, where they run on thousands of threads grouped in blocks. Data must be copied from RAM to VRAM. Commands queue in streams and run asynchronously.",
+    "PyTorch wheels bundle CUDA libraries, so you need only a recent driver. Install the CUDA Toolkit only to compile code. Call synchronize before timing anything."),
+  cudnn: D("Với mỗi phép, cuDNN có nhiều thuật toán và chọn theo kích thước tensor cùng loại GPU. Framework gọi nó mỗi khi chạy layer tương ứng.",
+    "Đặt torch.backends.cudnn.benchmark = True khi kích thước đầu vào cố định để nó dò thuật toán nhanh nhất. Cần tái lập kết quả thì bật deterministic, đổi lại chậm hơn.",
+    "For each operation cuDNN has several algorithms and picks by tensor size and GPU. Frameworks call it whenever the matching layer runs.",
+    "Set torch.backends.cudnn.benchmark = True for fixed input sizes so it finds the fastest algorithm. For reproducible results enable deterministic mode, at some cost in speed."),
+  tensorrt: D("Lúc build, TensorRT gộp các layer, thử nhiều kernel ngay trên GPU rồi ghi cách nhanh nhất vào file engine. Lúc chạy chỉ nạp engine và đẩy kernel vào CUDA stream.",
+    "Build engine trên cùng loại GPU sẽ chạy thật. So lại độ chính xác sau khi lượng tử hóa INT8. Với PyTorch, thử Torch-TensorRT trước vì ít phải sửa code.",
+    "At build time TensorRT fuses layers, times kernels on the GPU and saves the fastest plan in an engine file. At runtime it loads the engine and queues kernels on a CUDA stream.",
+    "Build engines on the same GPU type you deploy to. Recheck accuracy after INT8 quantisation. With PyTorch, try Torch-TensorRT first because it needs few code changes.")
+};

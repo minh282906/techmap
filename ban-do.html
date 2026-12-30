@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ toàn mạng</title>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='white' stroke='%23ff9500' stroke-width='3.5'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body { display: flex; flex-direction: column; height: 100dvh; margin: 0; background: #0a0a0b; color: #e6e6e1; font-family: "M PLUS 1p", system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 24px; }
+h1 { margin: 0; font-size: 1.4rem; }
+header a { font-weight: 700; color: inherit; text-underline-offset: 4px; }
+header p { flex: 1 1 320px; margin: 0; color: #a9adb3; font-size: 0.9375rem; }
+.zoom { display: flex; gap: 6px; margin-left: auto; }
+button { min-width: 40px; height: 40px; border: 2px solid #4b5058; background: none; color: inherit; font: 700 1rem inherit; font-family: inherit; cursor: pointer; }
+button:hover, button[aria-pressed="true"] { border-color: #f1f1ec; }
+#lines { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 24px 14px; }
+#lines button { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 4px; border-color: transparent; font-size: 0.8125rem; font-weight: 500; }
+#lines button[aria-pressed="true"] { border-color: var(--c); }
+#lines b { display: grid; place-items: center; width: 24px; height: 24px; border: 4px solid var(--c); border-radius: 50%; background: #fff; color: #111; font-size: 0.6875rem; }
+#view { flex: 1; min-height: 0; overflow: auto; border-top: 2px solid #34373d; cursor: grab; touch-action: none; overscroll-behavior: none; }
+#view.drag { cursor: grabbing; user-select: none; }
+svg { display: block; margin: 0 auto; font-family: inherit; }
+svg a { cursor: pointer; }
+.rail, .halo { fill: none; stroke-linejoin: round; stroke-linecap: butt; transition: opacity 0.15s; }
+.rail, .halo { cursor: pointer; }
+.halo { stroke: #0a0a0b; stroke-width: 20; }
+.rail { stroke-width: 13; }
+.plate { fill: #5a5e66; stroke: #0b0c0d; stroke-width: 3; }
+.cell { fill: #fff; stroke-width: 5; }
+.st { transition: opacity 0.15s; }
+.st text { fill: #f1f1ec; font-size: 21px; font-weight: 700; paint-order: stroke; stroke: #0a0a0b; stroke-width: 6px; stroke-linejoin: round; }
+.st text.sub { fill: #b4b8be; font-size: 16px; font-weight: 500; }
+.st a text { fill: #111; stroke: none; font-size: 17px; font-weight: 800; }
+.st a:hover .cell, .st a:focus-visible .cell { fill: #ffe9a8; }
+.st a:focus { outline: none; }
+.dim { opacity: 0.13; }
+@media (max-width: 700px) {
+  header { padding: 12px 16px; }
+  header p { display: none; }
+  #lines { flex-wrap: nowrap; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
+  #lines button { flex: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" id="back"></a>
+  <h1 id="title"></h1>
+  <p id="hint"></p>
+  <div class="zoom"><button type="button" id="out">−</button><button type="button" id="fit"></button><button type="button" id="in">+</button><button type="button" id="lang"></button></div>
+</header>
+<div id="lines" role="group"></div>
+<div id="view"></div>
+<script src="data.js"></script>
+<script src="data.en.js"></script>
+<script src="rail.js"></script>
+<script>
+// Tọa độ tính theo ô lưới. Hướng đặt tên ga: a trên, ar trên lệch phải, al trên lệch trái, b dưới, l trái, r phải.
+const U = 84;
+const POS = {
+  kali: [-6.3, 5, "a"], nixos: [-4.3, 5, "a"], arch: [-2.3, 5, "a"], redhat: [-0.2, 5, "a"], debian: [1.9, 5, "a"], linux: [4, 5, "al"], homebrew: [4, 3, "l"],
+  windows: [9, 0, "a"], macos: [12, 0, "a"], android: [17, 0, "a"], ios: [21, 0, "a"], steam: [24.5, 0, "a"], epic: [26.8, 0, "a"], itch: [29, 0, "a"], chrome: [31, 0, "a"], safari: [33, 0, "a"], firefox: [35, 0, "a"],
+  webflow: [22, 3.6, "a"], wordpress: [24, 3.6, "a"], d3: [25.9, 3.6, "a"], threejs: [27.6, 3.6, "a"], jquery: [29.4, 3.6, "a"], htmx: [31.2, 3.6, "a"], alpinejs: [33, 3.6, "a"],
+  tailwind: [10, 7, "r"], sass: [12, 5.4, "a"], bootstrap: [13.7, 5.4, "a"], mui: [15.6, 5.4, "a"], react: [17.6, 5.4, "ar"], redux: [19.6, 5.4, "a"], vue: [20.9, 5.4, "a"], angular: [22.5, 5.4, "a"], svelte: [24.2, 5.4, "a"], solidjs: [26, 5.4, "a"], nextjs: [27.8, 5.4, "a"], nuxt: [29.4, 5.4, "a"], remix: [31.2, 5.4, "a"], astro: [33, 5.4, "a"],
+  electron: [21, 7, "a"], tauri: [23, 7, "a"], qt: [25, 7, "a"], swift: [44, 7, "r"], kotlin: [44, 4.8, "r"], dart: [44, 2, "r"],
+  uv: [7, 8.5, "b"], pnpm: [7.8, 7, "a"], yarn: [6.1, 7, "a"],
+  postman: [12.5, 8.3, "a"], selenium: [14.3, 8.3, "a"], cypress: [16, 8.3, "a"], playwright: [17.8, 8.3, "a"], vitest: [19.6, 8.3, "a"], jest: [21.1, 8.3, "a"], rollup: [22.6, 8.3, "a"], webpack: [24.3, 8.3, "a"], vite: [26, 8.3, "a"], maven: [28, 8.3, "a"], gradle: [29.8, 8.3, "a"], cmake: [31.7, 8.3, "a"],
+  solidity: [-3.9, 10, "a"], julia: [-1.9, 10, "a"], r: [-0.3, 10, "a"], python: [4, 10, "al"], javascript: [10, 10, "ar"], typescript: [17, 10, "a"], php: [19, 10, "a"], ruby: [20.4, 10, "a"], lua: [21.7, 10, "a"], go: [23, 10, "a"], rust: [24.3, 10, "a"], c: [25.6, 10, "a"], zig: [26.9, 10, "a"], java: [29.2, 10, "a"], scala: [31.2, 10, "a"], elixir: [32.7, 10, "a"], haskell: [34.4, 10, "a"], csharp: [37, 10, "a"], cpp: [40.4, 10, "a"],
+  numpy: [1.2, 11.5, "b"], pandas: [-0.7, 11.5, "b"], sklearn: [-2.7, 11.5, "b"], opencv: [-4.8, 11.5, "b"],
+  pytorch: [-5, 13.4, "b"], tensorflow: [-3.1, 13.4, "b"], keras: [-1.4, 13.4, "b"], jax: [-0.1, 13.4, "b"], huggingface: [1.6, 13.4, "b"], cuda: [1.2, 15.3, "b"], cudnn: [-0.6, 15.3, "b"], tensorrt: [-2.5, 15.3, "b"],
+  fastapi: [6.1, 11.5, "b"], flask: [7.8, 11.5, "b"], nodejs: [12.2, 11.5, "b"], deno: [13.7, 11.5, "b"], bun: [15, 11.5, "b"], graphql: [20, 11.5, "b"], prisma: [21.8, 11.5, "b"], gin: [23.4, 11.5, "b"], actix: [25.1, 11.5, "b"], ktor: [31.4, 11.5, "b"], hibernate: [33.2, 11.5, "b"],
+  laravel: [38.5, 12.3, "r"], symfony: [38.5, 13.3, "r"], rails: [38.5, 14.3, "r"], kafka: [38.5, 15.3, "r"], rabbitmq: [38.5, 16.3, "r"],
+  godot: [43, 12.3, "l"], gamemaker: [43, 13.3, "l"], roblox: [43, 14.3, "l"], phaser: [43, 15.3, "l"], bevy: [43, 16.3, "l"], blender: [45.5, 12.3, "r"], penpot: [45.5, 13.5, "r"], figma: [45.5, 14.7, "r"],
+  elasticsearch: [8.2, 13.7, "a"], dynamodb: [10.3, 13.7, "a"], cassandra: [12.3, 13.7, "a"], redis: [14.1, 13.7, "a"], mongodb: [15.9, 13.7, "a"], sqlite: [17.8, 13.7, "a"], "sql-server": [19.7, 13.7, "a"], mysql: [21.8, 13.7, "a"], postgresql: [25, 17.5, "b"],
+  bash: [31, 15.7, "a"], zsh: [29, 15.7, "a"], pwsh: [27, 15.7, "a"], curl: [21, 15.7, "a"], jq: [18.8, 15.7, "a"], vps: [13, 15.7, "a"], ripgrep: [8, 15.7, "a"], tmux: [4, 13.2, "l"],
+  github: [36, 17.5, "a"], vercel: [34, 17.5, "a"], netlify: [32.2, 17.5, "a"], cloudflare: [30.2, 17.5, "a"], heroku: [28.2, 17.5, "a"], firebase: [21.6, 17.5, "a"], appwrite: [19.4, 17.5, "a"], aws: [9.6, 17.5, "b"], gcp: [7.9, 17.5, "b"], azure: [6, 17.5, "b"],
+  gitbucket: [47.7, 18.5, "a"], bitbucket: [45.7, 18.5, "a"], gitlab: [43.9, 18.5, "a"], git: [42.3, 18.5, "a"], docker: [34, 19.8, "b"], podman: [32.3, 19.8, "b"], kiri: [30.8, 19.8, "b"], orbstack: [29.2, 19.8, "b"], kubernetes: [26.8, 19.8, "a"],
+  caddy: [13, 18.6, "l"], apache: [16, 19.8, "b"], traefik: [18.5, 19.8, "b"], haproxy: [21, 19.8, "b"], pingora: [23.3, 19.8, "b"],
+  "github-actions": [23.6, 22, "a"], jenkins: [21, 22, "a"], terraform: [18.8, 22, "a"], ansible: [16.8, 22, "a"],
+  "google-analytics": [36.6, 21.7, "b"], sentry: [34, 21.7, "b"], "uptime-kuma": [31.7, 21.7, "b"], grafana: [29.4, 21.7, "b"],
+  vscode: [2, 24.2, "b"], vscodium: [4, 24.2, "b"], rscode: [6, 24.2, "b"], zed: [7.7, 24.2, "b"], sublime: [9.6, 24.2, "b"], vim: [11.5, 24.2, "b"], neovim: [13.1, 24.2, "b"], lazyvim: [14.9, 24.2, "b"], emacs: [16.7, 24.2, "b"], jetbrains: [18.8, 24.2, "b"], "visual-studio": [21.1, 24.2, "b"], xcode: [23.2, 24.2, "b"], "android-studio": [25.4, 24.2, "b"], eclipse: [27.7, 24.2, "b"],
+  "claude-code": [30, 24.2, "b"], codex: [32.1, 24.2, "b"], opencode: [34, 24.2, "b"], cursor: [36, 24.2, "b"], antigravity: [38, 24.2, "b"], devin: [40.4, 24.2, "b"], "claude-desktop": [43, 24.2, "b"], chatgpt: [46.5, 22.4, "r"], gemini: [46.5, 21.2, "r"]
+};
+// Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
+const HUBS = {
+  python: ["django", "pip", "anaconda"], javascript: ["html-css-js", "express", "npm"], typescript: ["nestjs"], java: ["spring-boot"], csharp: ["aspnet", "unity"], cpp: ["unreal"],
+  swift: ["swiftui"], kotlin: ["jetpack-compose"], dart: ["flutter"], react: ["react-native"], linux: ["apt"], windows: ["winget"], android: ["google-play"], ios: ["app-store"],
+  postgresql: ["supabase"], github: ["github-pages", "copilot"], vps: ["ssh", "nginx"], kubernetes: ["envoy", "prometheus"]
+};
+for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o] = POS[main];
+// Đường đi: mã ga, [x, y] là điểm rẽ, [mã ga, dx, dy] là đi lệch một chút vì chạy song song tuyến khác.
+const s = 0.09;
+const ROUTES = {
+  "ngon-ngu": ["solidity", "julia", "r", "python", "javascript", "typescript", "php", "ruby", "lua", "go", "rust", "c", "zig", "java", "scala", "elixir", "haskell", [36.1, 10], [36.2, 10 - s], ["csharp", 0, -s], ["cpp", 0, -s], [42, 10 - s], [44 - s, 8], ["swift", -s, 0], ["kotlin", -s, 0], ["dart", -s, 0]],
+  "terminal": ["bash", "zsh", "pwsh", "curl", "jq", "ssh", "ripgrep", [5.5, 15.7], [4, 14.2], "tmux", "pip", [5.5, 8.5], "uv", [8.5, 8.5], "npm", [10 - s, 8.3], [8.7, 7], "pnpm", "yarn", [5.5, 7], [4, 5.7], "apt", "homebrew", [4, 1.2], [5.2, 0], "winget"],
+  "giao-dien-web": [["html-css-js", s, 0], ["tailwind", s, 0], [10 + s, 6.6], [11.2, 5.4], "sass", "bootstrap", "mui", "react", "redux", "vue", "angular", "svelte", "solidjs", "nextjs", "nuxt", "remix", "astro", [35, 5.4], [35, 3.6], "alpinejs", "htmx", "jquery", "threejs", "d3", "wordpress", "webflow"],
+  "app": ["flutter", [20, 2], [17.6, 4.4], "react-native", [17.6, 5.8], [18.8, 7], "electron", "tauri", "qt", "swiftui", [44 + s, 6.6], ["jetpack-compose", s, 0]],
+  "game": [["unity", 0, s], ["unreal", 0, s], [41.2, 10 + s], [43, 11.6], "godot", "gamemaker", "roblox", "phaser", "bevy"],
+  "backend": ["django", [5.5, 11.5], "fastapi", "flask", [8.5, 11.5], "express", [11.5, 11.5], "nodejs", "deno", "bun", [15.5, 11.5], "nestjs", [18.5, 11.5], "graphql", "prisma", "gin", "actix", [27.7, 11.5], "spring-boot", [30.7, 11.5], "ktor", "hibernate", [35.5, 11.5], "aspnet", [38.5, 11.5], "laravel", "symfony", "rails", "kafka", "rabbitmq"],
+  "thiet-ke": ["figma", "penpot", "blender"],
+  "database": ["postgresql", [25, 15.2], [23.5, 13.7], "mysql", "sql-server", "sqlite", "mongodb", "redis", "cassandra", "dynamodb", "elasticsearch"],
+  "ai": ["anaconda", [2.5, 11.5], "numpy", "pandas", "sklearn", "opencv", [-6.6, 11.5], [-6.6, 13.4], "pytorch", "tensorflow", "keras", "jax", "huggingface", [2.75, 13.4], [2.75, 15.3], "cuda", "cudnn", "tensorrt"],
+  "kiem-thu": ["postman", "selenium", "cypress", "playwright", "vitest", "jest", "rollup", "webpack", "vite", "maven", "gradle", "cmake"],
+  "dong-goi": ["gitbucket", "bitbucket", "gitlab", "git", [41, 18.5], [40, 17.5], "github", [36, 18.8], [35, 19.8], "docker", "podman", "kiri", "orbstack", "kubernetes", [26.8, 20.6], [25.4, 22], "github-actions", "jenkins", "terraform", "ansible"],
+  "ha-tang": ["github-pages", "vercel", "netlify", "cloudflare", "heroku", "supabase", "firebase", "appwrite", [14.8, 17.5], "vps", [11.2, 17.5], "aws", "gcp", "azure"],
+  "he-dieu-hanh": ["kali", "nixos", "arch", "redhat", "debian", "linux", [5.4, 5], [9, 1.4], "windows", "macos", [16.1, 0], [16.2, -s], ["android", 0, -s], ["ios", 0, -s]],
+  "cong-vao": ["nginx", "caddy", [13, 18.8], [14, 19.8], "apache", "traefik", "haproxy", "pingora", "envoy"],
+  "phat-hanh": [["google-play", 0, s], ["app-store", 0, s], [21.8, s], [21.9, 0], "steam", "epic", "itch", "chrome", "safari", "firefox"],
+  "editor": ["vscode", "vscodium", "rscode", "zed", "sublime", "vim", "neovim", "lazyvim", "emacs", "jetbrains", "visual-studio", "xcode", "android-studio", "eclipse", "claude-code", "codex", "opencode", "cursor", "antigravity", "devin", "claude-desktop", [45, 24.2], [46.5, 22.9], "chatgpt", "gemini", [46.5, 20.9], [45.5, 19.9], [38.4, 19.9], "copilot"],
+  "theo-doi": ["google-analytics", "sentry", "uptime-kuma", "grafana", [28.7, 21.7], "prometheus"]
+};
+// Hai ga khác tên nối với nhau bằng lối đi bộ.
+const WALKS = [["godot", "blender"]];
+
+const byId = {}, short = (n) => n.replace(/ \(.*/, "").replace("HTML, CSS, JS thuần", "HTML/CSS").replace("Microsoft Azure", "Azure");
+STAGES.forEach((st) => { let n = 0; st.groups.forEach(([, ts]) => ts.forEach((t) => { byId[t.id] = { ...t, stage: st.id, letter: LINES[st.id][0], color: LINES[st.id][1], no: String(++n).padStart(2, "0") }; })); });
+const at = (p) => typeof p === "string" ? POS[p] : typeof p[0] === "string" ? [POS[p[0]][0] + p[1], POS[p[0]][1] + p[2]] : p;
+
+// Nối các điểm, bo tròn chỗ rẽ.
+function path(points) {
+  const P = points.map(at).map(([x, y]) => [x * U, y * U]).filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.5);
+  let d = `M${P[0]}`;
+  for (let i = 1; i < P.length - 1; i++) {
+    const [a, b, c] = [P[i - 1], P[i], P[i + 1]], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(30, la / 2, lc / 2);
+    const toward = (q, l) => [b[0] + (q[0] - b[0]) * r / l, b[1] + (q[1] - b[1]) * r / l];
+    d += `L${toward(a, la)}Q${b} ${toward(c, lc)}`;
+  }
+  return d + `L${P.at(-1)}`;
+}
+
+const W = 40, H = 46, PAD = 6;
+function station(id) {
+  const [cx, cy, side] = POS[id], ids = [id, ...(HUBS[id] || [])], w = ids.length * W + PAD * 2, h = H + PAD * 2, x = cx * U - w / 2, y = cy * U - h / 2;
+  const cells = ids.map((i, k) => { const t = byId[i], X = x + PAD + k * W; return `<a href="index.html#${i}" aria-label="${t.name}"><title>${t.name}</title><rect class="cell" x="${X + 3.5}" y="${y + PAD + 1.5}" width="${W - 7}" height="${H - 3}" rx="9" stroke="${t.color}"/><text text-anchor="middle" x="${X + W / 2}" y="${y + PAD + 20}">${t.letter}</text><text text-anchor="middle" x="${X + W / 2}" y="${y + PAD + 37}">${t.no}</text></a>`; }).join("");
+  const sub = ids.slice(1).map((i) => short(byId[i].name)).filter((n) => n !== short(byId[id].name)).join(", ");
+  const [tx, ty, anchor] = { a: [cx * U, y - (sub ? 30 : 10), "middle"], ar: [cx * U + 24, y - 30, "start"], al: [cx * U - 24, y - 30, "end"], b: [cx * U, y + h + 24, "middle"], l: [x - 12, cy * U + (sub ? -3 : 7), "end"], r: [x + w + 12, cy * U + (sub ? -3 : 7), "start"] }[side];
+  return `<g class="st" data-s="${ids.map((i) => byId[i].stage).join(" ")}"><rect class="plate" x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/>${cells}<text class="lbl" text-anchor="${anchor}" x="${tx}" y="${ty}">${short(byId[id].name)}</text>${sub ? `<text class="sub lbl" text-anchor="${anchor}" x="${tx}" y="${ty + 20}">${sub}</text>` : ""}</g>`;
+}
+const others = new Set(Object.values(HUBS).flat()), box = [-7.4 * U, -1.3 * U, 56.4 * U, 26.8 * U], view = document.getElementById("view");
+view.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="group">
+  ${WALKS.map(([a, b]) => `<path data-s="${byId[a].stage} ${byId[b].stage}" d="${path([a, b])}" stroke="#5a5e66" stroke-width="22" fill="none"/>`).join("")}
+  ${Object.entries(ROUTES).map(([k, r]) => `<g data-s="${k}"><path class="halo" d="${path(r)}"/><path class="rail" d="${path(r)}" stroke="${LINES[k][1]}"/></g>`).join("")}
+  ${Object.keys(POS).filter((i) => !others.has(i)).map(station).join("")}</svg>`;
+
+const svg = view.firstElementChild;
+let zoom = 1;
+// Phóng to thu nhỏ quanh điểm (x, y) trên màn hình: chỗ đang nằm dưới ngón tay đứng yên. Không cho điểm thì lấy giữa khung.
+const whole = () => Math.min(view.offsetWidth / box[2], (view.offsetHeight - 4) / box[3]);
+function setZoom(z, x, y) {
+  const frame = view.getBoundingClientRect(), old = svg.getBoundingClientRect();
+  x ??= frame.left + frame.width / 2; y ??= frame.top + frame.height / 2;
+  const fx = (x - old.left) / old.width, fy = (y - old.top) / old.height;
+  zoom = Math.min(2.5, Math.max(Math.min(whole(), 0.45), z));
+  svg.setAttribute("width", box[2] * zoom); svg.setAttribute("height", box[3] * zoom);
+  const now = svg.getBoundingClientRect();
+  view.scrollBy(now.left + fx * now.width - x, now.top + fy * now.height - y);
+}
+// Lúc mở trang giữ chữ đủ đọc; bấm nút thì thu cho thấy trọn bản đồ.
+let own = false;   // người xem đã tự chỉnh thì đổi cỡ cửa sổ không kéo về mặc định
+const fit = (least = 0) => { own = false; setZoom(Math.max(least, whole())); };
+document.getElementById("in").onclick = () => { own = true; setZoom(zoom * 1.3); };
+document.getElementById("out").onclick = () => { own = true; setZoom(zoom / 1.3); };
+document.getElementById("fit").onclick = () => fit();
+new ResizeObserver(() => { if (!own) fit(0.45); }).observe(view, { box: "border-box" });
+
+// Một ngón hoặc chuột: kéo để di chuyển, thả tay thì trôi thêm một đoạn. Hai ngón: chụm để phóng to thu nhỏ.
+const fingers = new Map();
+let moved = false, speed = [0, 0], last = 0, glide = 0;
+const middle = () => { const p = [...fingers.values()], n = p.length; return [p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n, n > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0]; };
+view.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  cancelAnimationFrame(glide);
+  if (!fingers.size) { moved = false; speed = [0, 0]; }
+  if (fingers.size < 2) fingers.set(e.pointerId, [e.clientX, e.clientY, e.clientX, e.clientY]);
+});
+addEventListener("pointermove", (e) => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  if (!moved && fingers.size < 2 && Math.hypot(e.clientX - f[2], e.clientY - f[3]) < 5) return;
+  const [x0, y0, d0] = middle();
+  f[0] = e.clientX; f[1] = e.clientY;
+  const [x, y, d] = middle(), gap = Math.max(1, e.timeStamp - last);
+  moved = true; last = e.timeStamp;
+  view.classList.add("drag");
+  view.scrollBy(x0 - x, y0 - y);
+  if (d0 && d) { own = true; setZoom(zoom * d / d0, x, y); speed = [0, 0]; }
+  else speed = [speed[0] * 0.6 + (x0 - x) / gap * 0.4, speed[1] * 0.6 + (y0 - y) / gap * 0.4];
+});
+const lift = (e) => {
+  if (!fingers.delete(e.pointerId) || fingers.size) return;
+  view.classList.remove("drag");
+  if (e.pointerType === "mouse" || e.timeStamp - last > 60 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pace = Math.hypot(...speed);
+  if (pace > 3) speed = speed.map((v) => v * 3 / pace);
+  let then = performance.now();
+  const drift = (now) => {
+    const gap = Math.min(40, now - then); then = now;
+    view.scrollBy(speed[0] * gap, speed[1] * gap);
+    speed = speed.map((v) => v * 0.996 ** gap);
+    if (Math.hypot(...speed) > 0.03) glide = requestAnimationFrame(drift);
+  };
+  glide = requestAnimationFrame(drift);
+};
+addEventListener("pointerup", lift);
+addEventListener("pointercancel", lift);
+// Chụm trên touchpad được trình duyệt báo như Ctrl + lăn chuột; Safari trên Mac có sự kiện gesture riêng.
+view.addEventListener("wheel", (e) => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault(); own = true;
+  const step = e.deltaMode ? e.deltaY * 16 : e.deltaY;
+  setZoom(zoom * Math.exp(-Math.max(-40, Math.min(40, step)) * 0.01), e.clientX, e.clientY);
+}, { passive: false });
+let start = 1;
+view.addEventListener("gesturestart", (e) => { e.preventDefault(); start = zoom; });
+view.addEventListener("gesturechange", (e) => { e.preventDefault(); if (fingers.size) return; own = true; setZoom(start * e.scale, e.clientX, e.clientY); });
+view.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+view.addEventListener("dragstart", (e) => e.preventDefault());
+
+let picked = null;
+document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
+
+const TEXT = {
+  vi: { title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
+  en: { title: "Network map", back: "Home", hint: "A box with several codes is an interchange. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
+};
+let lang = "vi";
+function setLang(next) {
+  lang = next in TEXT ? next : "vi";
+  const t = TEXT[lang], $ = (id) => document.getElementById(id);
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  for (const k of ["title", "back", "hint", "fit"]) $(k).textContent = t[k];
+  for (const k of ["in", "out"]) $(k).setAttribute("aria-label", t[k]);
+  $("lines").setAttribute("aria-label", t.legend);
+  svg.setAttribute("aria-label", t.title);
+  $("lang").textContent = t.other; $("lang").title = t.switchTo; $("lang").setAttribute("aria-label", t.switchTo);
+  document.querySelectorAll("#lines button").forEach((b, i) => { b.lastElementChild.textContent = short(lang === "en" ? EN_STAGES[b.dataset.k][0] : STAGES[i].name); });
+  try { localStorage.setItem("lang", lang); } catch { /* không nhớ được lựa chọn, vẫn dùng bình thường */ }
+}
+const savedLang = () => { try { return localStorage.getItem("lang") || "vi"; } catch { return lang; } };
+document.getElementById("lang").onclick = () => setLang(lang === "vi" ? "en" : "vi");
+addEventListener("pageshow", (e) => { if (e.persisted) setLang(savedLang()); });
+setLang(savedLang());
+function pick(k) {
+  picked = picked === k ? null : k;
+  document.querySelectorAll("#lines button").forEach((o) => {
+    const on = o.dataset.k === picked;
+    o.setAttribute("aria-pressed", on);
+    if (on) o.parentNode.scrollTo({ left: o.offsetLeft - o.parentNode.offsetLeft - 16, behavior: "smooth" });
+  });
+  svg.querySelectorAll("[data-s]").forEach((g) => g.classList.toggle("dim", !!picked && !g.dataset.s.split(" ").includes(picked)));
+}
+document.getElementById("lines").onclick = (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
+svg.addEventListener("click", (e) => { if (e.target.matches(".rail, .halo")) pick(e.target.parentNode.dataset.s); });
+</script>
+</body>
+</html>
