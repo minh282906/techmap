@@ -2,7 +2,7 @@
 const UI = {
   vi: {
     title: "Bản đồ công nghệ", network: "Xem bản đồ toàn mạng",
-    intro: "Mỗi khâu làm ra sản phẩm là một tuyến, mỗi công nghệ là một ga. Bấm vào ga để xem ga đó nổi tiếng vì gì.",
+    intro: "Mỗi khâu làm ra sản phẩm là một tuyến, mỗi công nghệ là một ga. Bấm vào ga để xem ga đó nổi tiếng vì gì. Gặp chữ gạch chân chấm thì bấm vào để xem nghĩa.",
     search: "Tìm ga muốn đến", empty: "Không có ga nào khớp. Thử từ khác ngắn hơn.", back: "Trang đầu", path: "Đường dẫn", up: "Lên đầu trang",
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Dễ nhầm với",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
@@ -15,7 +15,7 @@ const UI = {
   },
   en: {
     title: "Tech map", network: "See the network map",
-    intro: "Each step in making a product is a line, and each technology is a station. Pick a station to see what it's famous for.",
+    intro: "Each step in making a product is a line, and each technology is a station. Pick a station to see what it's famous for. Words with a dotted underline explain themselves when you click them.",
     search: "Find your station", empty: "No station matches. Try a shorter word.", back: "Home", path: "Breadcrumb", up: "Back to top",
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Easily confused with",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
@@ -83,8 +83,49 @@ function drawMap() {
           <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span>${t.name}</span></a>`).join("")}</div>
         </div>`).join("")}
     </section>`).join("");
+  document.querySelectorAll("#lines .line").forEach((el, i) => explain(el, lines[i].id));
   filter();
 }
+
+// Thuật ngữ: gạch chân chấm lần xuất hiện đầu tiên trong mỗi khối, bấm vào thì hiện nghĩa. Từ viết hoa hết (API, DI) phải khớp đúng chữ hoa.
+const MEANING = new Map(Object.entries(GLOSSARY).flatMap(([keys, value]) => keys.split("|").map((k) => [k === k.toUpperCase() ? k : k.toLowerCase(), value])));
+const TERM = new RegExp(`(?<![\\p{L}\\p{N}_./@#$-])(${[...MEANING.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[+.]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_/+#-]|\\.\\p{L})`, "giu");
+const meaning = (word) => MEANING.get(word) || MEANING.get(word.toLowerCase());
+const fits = ([, , only], id) => !only || (only[0] === "-" ? !only.slice(1).split(" ").includes(id) : only.split(" ").includes(id));
+function explain(root, id) {
+  const seen = new Set(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest("a, button, code, pre, h1, h2, nav, .kana, .stops")) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    const parts = [];
+    let at = 0;
+    for (const m of node.data.matchAll(TERM)) {
+      const found = meaning(m[0]);
+      if (!found || seen.has(found) || !fits(found, id)) continue;
+      seen.add(found);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "term"; b.textContent = m[0];
+      parts.push(node.data.slice(at, m.index), b);
+      at = m.index + m[0].length;
+    }
+    if (at) node.replaceWith(...parts, node.data.slice(at));
+  }
+}
+let asked = null;
+const hideTip = () => { if ($("tip").matches(":popover-open")) $("tip").hidePopover(); };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.(".term"), tip = $("tip");
+  // Bấm lại đúng từ đang mở: popover đã tự đóng lúc nhấn chuột, nên chỉ cần không mở lại.
+  if (!b || b === asked) { asked = null; return hideTip(); }
+  const [vi, en] = meaning(b.textContent), r = b.getBoundingClientRect();
+  tip.innerHTML = `<b>${escape(b.textContent)}</b>${escape(say(vi, en))}`;
+  tip.showPopover();
+  const w = tip.offsetWidth, h = tip.offsetHeight, wide = document.documentElement.clientWidth;
+  tip.style.left = Math.max(12, Math.min(r.left, wide - w - 12)) + "px";
+  tip.style.top = (r.bottom + 8 + h > innerHeight && r.top - h - 8 > 0 ? r.top - h - 8 : r.bottom + 8) + "px";
+  asked = b;
+});
+document.addEventListener("pointerdown", (e) => { if (!$("tip").matches(":popover-open") || !e.target.closest?.(".term")) asked = null; }, true);
+addEventListener("scroll", () => { hideTip(); asked = null; }, { passive: true, capture: true });
 
 // Mỗi tuyến là một nét vẽ duy nhất đi qua tâm các vòng tròn, nên không có mối nối nào để lệch.
 function drawTracks() {
@@ -285,6 +326,8 @@ function show(moved) {
   document.body.style.setProperty("--line", s ? s.color : "");
   detail.style.setProperty("--c", s ? s.color : "#ff9500");
   detail.innerHTML = (s ? crumbs(t ? [["#", ui.back], [`#khau-${s.id}`, s.short]] : [["#", ui.back]]) : "") + (t ? stationView(s, t) : s ? lineView(s) : homeView());
+  if (s) { explain(detail, s.id); if (reading) explain(reader.querySelector(".text"), s.id); }
+  hideTip();
   document.body.classList.toggle("open", !!s);
   drawTracks();
   document.title = (n ? say(...LESSONS[key][n - 1]) + " | " : "") + (t ? t.name + " | " : s ? s.short + " | " : "") + ui.title;
@@ -338,7 +381,8 @@ $("reader").addEventListener("click", async (e) => {
 // Logo tải lỗi (mất mạng, icon đổi tên) thì bỏ đi thay vì hiện khung ảnh hỏng.
 document.addEventListener("error", (e) => { if (e.target.matches?.(".logo")) e.target.remove(); }, true);
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.body.classList.contains("reading")) location.hash = location.hash.replace("#doc-", "#").replace(/~.*/, "");
+  if (e.key === "Escape") asked = null;
+  if (e.key === "Escape" && !$("tip").matches(":popover-open") && document.body.classList.contains("reading")) location.hash = location.hash.replace("#doc-", "#").replace(/~.*/, "");
 });
 // Nút lên đầu trang chỉ hiện khi đã cuộn quá một màn hình rưỡi.
 addEventListener("scroll", () => $("up").classList.toggle("on", scrollY > innerHeight * 1.5), { passive: true });

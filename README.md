@@ -26,10 +26,12 @@ python -m http.server 8765
 | `terms.js`, `deep.js`, `history.js` | Từ khóa kỹ thuật, cách hoạt động, lịch sử |
 | `lessons.js` | Bài học và code mẫu |
 | `compare.js` | So sánh từng cặp ga |
+| `glossary.js` | Giải nghĩa thuật ngữ, hiện khi bấm |
 | `routes.js` | Lộ trình từng ga |
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
 | `ban-do.html` | Bản đồ toàn mạng |
-| `og.png` | Ảnh xem trước khi chia sẻ link |
+| `social-preview.png` | Ảnh xem trước khi chia sẻ link |
+| `favicon.svg`, `touch-icon.png` | Logo |
 
 Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và dự án GitBucket. Tên và logo thuộc về chủ sở hữu của chúng.
