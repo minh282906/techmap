@@ -1236,7 +1236,19 @@ const STAGES = [
         T("azure", "Microsoft Azure", "Public cloud tích hợp hệ sinh thái Microsoft", "Virtual Machines, App Service, AKS, Azure SQL, Functions. Danh tính qua Microsoft Entra ID, hybrid qua Azure Arc, khai báo bằng Bicep hoặc Terraform.",
           ["Entra ID và RBAC tích hợp Microsoft 365", "Mạnh về hybrid cloud", "Azure Hybrid Benefit giảm phí license"],
           ["Portal và tên dịch vụ thay đổi thường xuyên", "Chất lượng tài liệu không đồng đều"],
-          "Doanh nghiệp dùng .NET, Windows Server, Microsoft 365.", "Đội nhỏ không dùng hệ Microsoft.", "https://azure.microsoft.com")
+          "Doanh nghiệp dùng .NET, Windows Server, Microsoft 365.", "Đội nhỏ không dùng hệ Microsoft.", "https://azure.microsoft.com"),
+        T("alibaba-cloud", "Alibaba Cloud", "Public cloud lớn nhất Trung Quốc", "Còn gọi là Aliyun. ECS cho máy ảo, OSS lưu file, ACK là Kubernetes, ApsaraDB cho database, Model Studio chạy model Qwen. Có nhiều region ở Trung Quốc và Đông Nam Á.",
+          ["Phủ Trung Quốc đại lục tốt", "Nhiều region ở châu Á, gần Việt Nam", "Dịch vụ tương ứng gần đủ với AWS"],
+          ["Tài liệu tiếng Anh ít hơn bản tiếng Trung", "Web đặt ở Trung Quốc đại lục phải đăng ký ICP", "Cộng đồng ngoài châu Á nhỏ"],
+          "Sản phẩm có khách ở Trung Quốc, Đông Nam Á.", "Khách chủ yếu ở Mỹ, châu Âu, hoặc cần nhiều người đã quen dùng: AWS, Azure, Google Cloud.", "https://www.alibabacloud.com"),
+        T("oracle-cloud", "Oracle Cloud", "Public cloud mạnh về Oracle Database", "Tên đầy đủ là Oracle Cloud Infrastructure, viết tắt OCI. Có máy ảo, bare metal, OKE cho Kubernetes, Autonomous Database tự vận hành. Gói Always Free cho dùng máy ảo Arm nhỏ lâu dài.",
+          ["Chạy Oracle Database tốt nhất", "Gói miễn phí không hết hạn", "Phí egress thấp hơn ba hãng lớn"],
+          ["Ít dịch vụ và tài liệu cộng đồng hơn AWS", "Máy miễn phí để không có thể bị thu hồi", "Region đông khách hay hết máy Arm miễn phí"],
+          "Doanh nghiệp dùng Oracle Database, dự án cá nhân cần máy ảo miễn phí.", "Đội không dùng Oracle và cần hệ sinh thái rộng: AWS.", "https://www.oracle.com/cloud"),
+        T("ibm-cloud", "IBM Cloud", "Public cloud cho doanh nghiệp, hybrid cloud", "Tập trung vào ngân hàng, bảo hiểm và hệ thống chạy cả ở công ty lẫn trên cloud, dựa trên Red Hat OpenShift. Có Code Engine chạy container, watsonx cho AI, và máy chủ IBM Power.",
+          ["OpenShift có quản lý, chạy giống nhau ở nhiều nơi", "Nhiều chứng nhận cho ngành tài chính", "Nối được với mainframe, IBM Power"],
+          ["Thị phần nhỏ, ít người biết dùng", "Ít dịch vụ mới hơn ba hãng lớn"],
+          "Ngân hàng, công ty đang dùng IBM hoặc Red Hat.", "Startup, dự án cá nhân: PaaS, VPS hoặc ba cloud lớn.", "https://www.ibm.com/cloud")
       ]]
     ]
   },

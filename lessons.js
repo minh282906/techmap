@@ -15548,6 +15548,25 @@ gcloud run services update-traffic api --region asia-southeast1 --to-revisions a
   'SELECT country, COUNT(*) FROM shop.orders WHERE DATE(created_at) = "2026-05-01" GROUP BY country'`, "", "sh"]]]
     ]]
   ],
+  "alibaba-cloud": [
+    ["Dùng Alibaba Cloud", "Using Alibaba Cloud", [
+      ["Đăng nhập bằng CLI","Signing in with the CLI","Đăng nhập bằng OAuth thì không phải lưu AccessKey lâu dài trên máy. Tên lệnh theo đúng tên API, ví dụ `DescribeInstances`.","Signing in with OAuth avoids storing a long-lived AccessKey on your machine. Commands follow the API names, such as `DescribeInstances`.",[["aliyun configure --mode OAuth --profile default\naliyun ecs DescribeRegions\naliyun ecs DescribeInstances --RegionId ap-southeast-1","","sh"]]],
+      ["Lưu file trên OSS","Storing files in OSS","OSS tương đương S3: file nằm trong bucket, tên bucket không trùng ai. Để bucket ở chế độ riêng tư và phát file qua CDN.","OSS is the equivalent of S3: files live in buckets with globally unique names. Keep buckets private and serve files through a CDN.",[["aliyun oss mb oss://shop-assets\naliyun oss cp ./dist oss://shop-assets/ -r\naliyun oss ls oss://shop-assets","","sh"]]]
+    ]]
+  ],
+  "oracle-cloud": [
+    ["Dùng Oracle Cloud", "Using Oracle Cloud", [
+      ["Cài và cấu hình CLI","Setting up the CLI","`oci setup config` hỏi thông tin tài khoản rồi tạo cặp khóa. Tải khóa công khai lên trang tài khoản thì lệnh mới chạy được. Gần như lệnh nào cũng cần mã compartment.","`oci setup config` asks for account details and creates a key pair. Commands work once you upload the public key to your account page. Almost every command needs a compartment ID.",[["oci setup config\noci iam region list --output table\noci compute instance list --compartment-id \"$COMPARTMENT_ID\" --output table","","sh"]]],
+      ["Máy ảo miễn phí","The free virtual machine","Tính tới cuối 2026, Always Free cho máy Arm tổng cộng 2 OCPU và 12 GB RAM. Máy ít hoạt động suốt 7 ngày có thể bị thu hồi. Hạn mức từng thay đổi, nên xem trang chính thức trước khi dựa vào.","As of late 2026, Always Free covers Arm machines up to 2 OCPUs and 12 GB of RAM in total. A machine that sits idle for 7 days may be reclaimed. Limits have changed before, so check the official page before relying on them.",[["VM.Standard.A1.Flex       Arm, up to 2 OCPUs and 12 GB in total\nVM.Standard.E2.1.Micro    AMD, up to 2 small machines","","text"]]],
+      ["Mở cổng mà vẫn không vào được","Port open but still unreachable","Mở cổng ở security list mới là một nửa. Image Ubuntu của Oracle còn chặn bằng iptables trong máy, phải mở thêm ở đó.","Opening the port in the security list is only half the job. Oracle's Ubuntu images also block it with iptables inside the machine.",[["sudo iptables -I INPUT -p tcp --dport 80 -j ACCEPT\nsudo iptables -I INPUT -p tcp --dport 443 -j ACCEPT\nsudo netfilter-persistent save","","sh"]]]
+    ]]
+  ],
+  "ibm-cloud": [
+    ["Dùng IBM Cloud", "Using IBM Cloud", [
+      ["Chạy container bằng Code Engine","Running containers with Code Engine","Code Engine build thẳng từ thư mục code rồi cho một địa chỉ HTTPS. `--min-scale 0` nghĩa là không có khách thì không tốn tiền chạy máy.","Code Engine builds straight from your source folder and gives you an HTTPS address. `--min-scale 0` means no compute cost when nobody visits.",[["ibmcloud login --sso\nibmcloud target -r jp-tok -g Default\nibmcloud plugin install code-engine\n\nibmcloud ce project create --name shop\nibmcloud ce application create --name shop-api --build-source . --port 3000 --min-scale 0","","sh"]]],
+      ["Nối vào cluster OpenShift","Connecting to an OpenShift cluster","Lệnh `config` tải thông tin kết nối về máy, sau đó dùng `oc` như với OpenShift ở bất kỳ đâu. `oc` hiểu cả các lệnh của `kubectl`.","The `config` command downloads connection details, after which you use `oc` as with OpenShift anywhere. `oc` also understands `kubectl` commands.",[["ibmcloud plugin install container-service\nibmcloud ks cluster ls\nibmcloud ks cluster config --cluster shop --admin\noc get pods","","sh"]]]
+    ]]
+  ],
   "azure": [
     ["Dùng Azure", "Using Azure", [
       ["Resource group và danh tính", "Resource groups and identity",

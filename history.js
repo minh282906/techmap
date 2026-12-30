@@ -71,6 +71,9 @@ const HISTORY = {
   opencv: ["Gary Bradski khởi xướng tại Intel năm 1999, công bố năm 2000. Dự án do cộng đồng và tổ chức phi lợi nhuận OpenCV.org duy trì.", "Started by Gary Bradski at Intel in 1999 and made public in 2000. It is maintained by the community and the non-profit OpenCV.org."],
   cuda: ["NVIDIA giới thiệu tháng 11 năm 2006 và phát hành bộ công cụ năm 2007, cho phép dùng GPU để tính toán thay vì chỉ vẽ hình. Năm 2012, AlexNet huấn luyện trên hai GPU GeForce thắng cuộc thi ImageNet và mở đầu làn sóng deep learning.", "NVIDIA introduced it in November 2006 and released the toolkit in 2007, opening GPUs to general computing rather than graphics alone. In 2012 AlexNet, trained on two GeForce GPUs, won the ImageNet contest and started the deep learning wave."],
   cudnn: ["NVIDIA phát hành năm 2014 để các framework thời đó như Caffe không phải tự viết kernel cho từng đời GPU.", "NVIDIA released it in 2014 so that frameworks of the time, such as Caffe, needn't write kernels for each GPU generation."],
+  "alibaba-cloud": ["Alibaba lập ra tháng 9/2009, một phần để tự gánh lượng truy cập rất lớn của các trang mua sắm của mình. Từ giữa thập niên 2010 họ mở region ở nước ngoài. Nay đây là cloud lớn nhất Trung Quốc, và cũng là nơi phát triển họ model Qwen.", "Alibaba founded it in September 2009, partly to carry the huge traffic of its own shopping sites. It began opening regions abroad in the mid-2010s. It is now the largest cloud in China, and also develops the Qwen models."],
+  "oracle-cloud": ["Ra mắt tháng 10/2016 với tên Oracle Bare Metal Cloud Services, đổi thành Oracle Cloud Infrastructure năm 2018. Oracle vào cuộc muộn hơn AWS mười năm nên cạnh tranh bằng giá, database và máy vật lý. Gần đây họ tăng nhanh nhờ cho thuê GPU để train AI.", "Launched in October 2016 as Oracle Bare Metal Cloud Services and renamed Oracle Cloud Infrastructure in 2018. Arriving ten years after AWS, Oracle competed on price, databases and physical machines. It has grown quickly of late by renting out GPUs for AI training."],
+  "ibm-cloud": ["Bắt đầu từ việc IBM mua SoftLayer năm 2013, cùng nền tảng Bluemix cho lập trình viên. Năm 2017 tất cả gộp lại dưới tên IBM Cloud. IBM mua Red Hat năm 2019 với giá khoảng 34 tỷ đô la, rồi chuyển hướng sang hybrid cloud dựa trên OpenShift.", "It grew from IBM's purchase of SoftLayer in 2013, alongside the Bluemix platform for developers. In 2017 everything was brought together as IBM Cloud. IBM bought Red Hat in 2019 for about 34 billion dollars and turned towards hybrid cloud built on OpenShift."],
   rocm: ["AMD phát hành năm 2016 để có nền tảng tính toán mở đối lại CUDA. Tên ban đầu là viết tắt của Radeon Open Compute, sau này AMD chỉ dùng ROCm như một cái tên riêng. Từ khi nhu cầu GPU cho AI tăng mạnh, PyTorch có bản build chính thức cho ROCm.", "AMD released it in 2016 as an open computing platform to answer CUDA. The name first stood for Radeon Open Compute; AMD now uses ROCm simply as a name. As demand for AI GPUs grew, PyTorch gained official ROCm builds."],
   openvino: ["Intel phát hành tháng 5/2018, ban đầu nhắm vào xử lý ảnh và camera. Tên ghép từ Open Visual Inference and Neural network Optimization. Về sau nó mở rộng sang LLM và NPU trên laptop đời mới.", "Intel released it in May 2018, first for computer vision and cameras. The name comes from Open Visual Inference and Neural network Optimization. It later expanded to LLMs and the NPUs in newer laptops."],
   tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
@@ -89,6 +92,22 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const CLOUDS = [
+  ["Chọn cloud nào", "Which cloud to pick", [
+    ["AWS", "Nhiều dịch vụ nhất, dễ tìm người biết dùng.", "The most services, and the easiest to hire for."],
+    ["Microsoft Azure", "Công ty đã dùng Microsoft 365, Windows Server, .NET.", "Companies already on Microsoft 365, Windows Server and .NET."],
+    ["Google Cloud", "Phân tích dữ liệu, Kubernetes, AI.", "Data analysis, Kubernetes and AI."],
+    ["Alibaba Cloud", "Có khách ở Trung Quốc, Đông Nam Á.", "Users in China and Southeast Asia."],
+    ["Oracle Cloud", "Dùng Oracle Database, hoặc cần máy ảo miễn phí.", "Oracle Database, or a free virtual machine."],
+    ["IBM Cloud", "Ngân hàng, hệ thống IBM và OpenShift có sẵn.", "Banks, and existing IBM or OpenShift systems."],
+    ["Thị phần", "Quý 3/2026 theo Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba và Oracle mỗi hãng khoảng 4%.", "Q3 2026, by Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba and Oracle about 4% each."]
+  ]],
+  ["Các nhà cung cấp khác", "Other providers", [
+    ["Tencent Cloud", "Cloud lớn của Trung Quốc, mạnh về game và video.", "A large Chinese cloud, strong in games and video."],
+    ["DigitalOcean, Hetzner", "Máy ảo giá rẻ, dễ dùng, ít dịch vụ hơn. Hợp với ga VPS.", "Cheap, simple virtual machines with fewer services. See the VPS station."],
+    ["Cloud Việt Nam", "Viettel, VNG, FPT, VNPT. Dữ liệu nằm trong nước, thanh toán và hỗ trợ bằng tiếng Việt.", "Viettel, VNG, FPT, VNPT. Data stays in Vietnam, with local payment and support."]
+  ]]
+];
 const CHIPS = ["Chip hãng nào, dùng phần mềm nào", "Which software for which chip", [
   ["GPU NVIDIA", "CUDA để viết và train, cuDNN chạy phía dưới, TensorRT để chạy model nhanh nhất.", "CUDA for writing and training, cuDNN underneath, TensorRT for the fastest inference."],
   ["GPU AMD", "ROCm, viết code bằng HIP.", "ROCm, with code written in HIP."],
@@ -448,6 +467,12 @@ const TABLES = {
   cuda: [CHIPS],
   rocm: [CHIPS],
   openvino: [CHIPS],
+  aws: CLOUDS,
+  gcp: CLOUDS,
+  azure: CLOUDS,
+  "alibaba-cloud": CLOUDS,
+  "oracle-cloud": CLOUDS,
+  "ibm-cloud": CLOUDS,
   json: FORMATS,
   yaml: FORMATS,
   pascal: [
@@ -498,6 +523,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Thị phần": "Market share", "Cloud Việt Nam": "Vietnamese clouds",
   "GPU NVIDIA": "NVIDIA GPU", "GPU AMD": "AMD GPU", "Chip Intel": "Intel chips", "Máy Mac chip Apple": "Macs with Apple chips", "Nhiều hãng cùng lúc": "Several makers at once",
   "Là gì": "What it is", "Viết bằng": "Written in", "Chạy được": "Runs", "Cổng mặc định": "Default port", "File cấu hình": "Configuration", "Vị trí thường gặp": "Usual position",
   "Cú pháp": "Syntax", "Chú thích": "Comments", "Kiểu dữ liệu": "Types", "Hay gặp ở": "Found in", "Bẫy hay gặp": "Common trap", "Quan hệ": "Relationship",

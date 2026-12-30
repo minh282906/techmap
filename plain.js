@@ -244,6 +244,9 @@ const PLAIN = {
   appwrite: ["Giống Firebase nhưng tự cài lên server của mình được.", "Like Firebase, but you can run it on your own server."],
   vps: ["Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.", "Rent a computer on the internet that is always on, and install whatever you like."],
   aws: ["Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.", "Amazon's huge set of cloud services. Almost anything you need, paid by use."],
+  "alibaba-cloud": ["Cloud của Alibaba, lớn nhất Trung Quốc, có nhiều trung tâm dữ liệu ở châu Á.", "Alibaba's cloud, the largest in China, with many data centres in Asia."],
+  "oracle-cloud": ["Cloud của Oracle, nổi tiếng về database và gói máy ảo miễn phí lâu dài.", "Oracle's cloud, known for databases and a long-term free virtual machine."],
+  "ibm-cloud": ["Cloud của IBM, hợp với ngân hàng và công ty lớn có hệ thống riêng.", "IBM's cloud, a fit for banks and large companies with their own systems."],
   gcp: ["Cloud của Google, mạnh về phân tích dữ liệu.", "Google's cloud, strong at data analysis."],
   azure: ["Cloud của Microsoft, hợp với công ty đang dùng Windows và Office.", "Microsoft's cloud, a fit for companies using Windows and Office."],
 
