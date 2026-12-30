@@ -122,7 +122,7 @@ const langButton = () => `<button type="button" class="lang" title="${ui.switchT
 const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
 
 function stationView(s, t) {
-  const i = s.techs.indexOf(t);
+  const i = s.techs.indexOf(t), versus = versusTable(s, t, "");
   const side = (o, label) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${o.name}<small>${s.letter}-${o.no}</small></a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
     `<nav class="sides">${side(s.techs[i - 1], ui.prev)}${side(s.techs[i + 1], ui.next)}</nav>`) + `
@@ -132,6 +132,7 @@ function stationView(s, t) {
     ${FAMILY[t.id] ? `<section class="family"><h3>${ui.family}</h3>${family(t)}</section>` : ""}
     <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>
     <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
+    ${versus ? `<section class="against"><h3>${ui.compare}</h3>${versus}</section>` : ""}
     <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official}</a></p>`;
 }
 
@@ -143,7 +144,7 @@ const compareTable = (s) => `
         <td data-l="${ui.best}">${t.pros[0]}</td><td data-l="${ui.cost}">${t.cons[0]}</td></tr>`).join("")}</tbody>
     </table>`;
 // Bảng của một ga: so ga đang mở với từng ga thay thế được cho nó, ga cùng nhóm đứng trước.
-function versusTable(s, t) {
+function versusTable(s, t, to = "doc-") {
   const at = lang === "en" ? 2 : 0, group = s.groups.find((g) => g[1].includes(t))[1], rows = [];
   for (const line of lines) for (const o of line.techs) {
     const straight = VERSUS[`${t.id}/${o.id}`], pair = straight || VERSUS[`${o.id}/${t.id}`];
@@ -153,7 +154,7 @@ function versusTable(s, t) {
   return rows.length ? `
     <table class="versus">
       <thead><tr><td></td><th scope="col">${ui.pickWhen(t.name)}</th><th scope="col">${ui.pickOther}</th></tr></thead>
-      <tbody>${rows.map(([line, o, mine, theirs]) => `<tr><th scope="row"><a href="#doc-${o.id}">${line === s ? code(line, o) : code(line, o).replace("<span ", `<span style="--c:${line.color}" `)}<span>${o.name}</span></a></th>
+      <tbody>${rows.map(([line, o, mine, theirs]) => `<tr><th scope="row"><a href="#${to}${o.id}">${line === s ? code(line, o) : code(line, o).replace("<span ", `<span style="--c:${line.color}" `)}<span>${o.name}</span></a></th>
         <td data-l="${ui.pickWhen(t.name)}">${escape(mine)}</td><td data-l="${ui.pickWhen(o.name)}">${escape(theirs)}</td></tr>`).join("")}</tbody>
     </table>` : "";
 }

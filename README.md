@@ -1,5 +1,7 @@
 # Bản đồ công nghệ
 
+Xem tại https://minh282906.github.io/techstack/
+
 Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhật. Mỗi khâu làm ra một sản phẩm phần mềm là một tuyến, mỗi công nghệ là một ga.
 
 - 17 tuyến, 212 ga, có tiếng Việt và tiếng Anh
