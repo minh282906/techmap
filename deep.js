@@ -797,7 +797,7 @@ adb logcat --pid=$(adb shell pidof -s com.example.app)`]),
     "Apps run in a sandbox with access only to their own data, and must ask for things like camera and location. Every app must be signed, and a provisioning profile says which app may run on which devices. Background work is tightly limited.",
     "Store tokens in the Keychain, not UserDefaults. Signing errors usually come from expired certificates or profiles. A missing permission description in Info.plist crashes the app when it asks.",
     ["Info.plist", `<key>NSCameraUsageDescription</key>
-<string>Quét mã QR để đăng nhập</string>`]),
+<string>Scan the QR code to sign in</string>`]),
   nginx: D("Master process đọc cấu hình và quản lý worker. Mỗi worker chạy một event loop non-blocking (epoll trên Linux), nên phục vụ được hàng nghìn kết nối mà không cần một thread cho mỗi kết nối. Nginx chọn server block theo server_name, rồi chọn location khớp nhất.",
     "Luôn chạy nginx -t trước khi reload. Dấu / cuối proxy_pass làm thay đổi đường dẫn gửi tới upstream. Nhớ truyền Host và X-Forwarded-*, và thêm header Upgrade cho WebSocket. Upload lớn bị lỗi 413 thì chỉnh client_max_body_size.",
     "The master process reads configuration and manages workers. Each worker runs a non-blocking event loop (epoll on Linux), so it serves thousands of connections without a thread for each. Nginx picks a server block by server_name, then the best matching location.",

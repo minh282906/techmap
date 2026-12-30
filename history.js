@@ -68,7 +68,16 @@ const HISTORY = {
 };
 
 // Bảng thêm trong trang đọc kỹ: mã ga: [[tên bảng Việt, tên bảng Anh, [[mục, Việt, Anh]…]]…].
+// Ba ga trình duyệt dùng chung bảng này.
+const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the part that draws the page", [
+  ["Browser engine", "Đọc HTML, CSS rồi vẽ thành trang. Mỗi engine đi kèm một engine JavaScript riêng. Cùng một trang có thể hiện hơi khác nhau giữa các engine, nên phải thử trên cả ba.", "Reads HTML and CSS and draws the page. Each comes with its own JavaScript engine. The same page can look slightly different from one engine to another, so test on all three."],
+  ["Blink", "Google tách từ WebKit năm 2013. Chạy trong Chrome, Edge, Opera, Brave và các app Electron, đi cùng V8.", "Forked from WebKit by Google in 2013. Runs in Chrome, Edge, Opera, Brave and Electron apps, alongside V8."],
+  ["WebKit", "Của Apple, tách từ KHTML của dự án KDE. Chạy trong Safari, đi cùng JavaScriptCore.", "Apple's engine, forked from KHTML of the KDE project. Runs in Safari, alongside JavaScriptCore."],
+  ["Gecko", "Của Mozilla, không chung gốc với hai engine kia. Chạy trong Firefox, đi cùng SpiderMonkey.", "Mozilla's engine, with no shared origin with the other two. Runs in Firefox, alongside SpiderMonkey."],
+  ["Trên iPhone, iPad", "Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.", "Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one."]
+]];
 const TABLES = {
+  chrome: [ENGINES], safari: [ENGINES], firefox: [ENGINES],
   javascript: [
     ["Engine và runtime", "Engines and runtimes", [
       ["V8", "Engine của Google, viết bằng C++. Chạy trong Chrome, Edge, Node.js, Deno.", "Google's engine, written in C++. Runs in Chrome, Edge, Node.js and Deno."],
@@ -305,6 +314,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Trên iPhone, iPad": "On iPhone and iPad",
   "Giao diện web": "Web UI",
   "Đồ họa, game": "Graphics, games",
   "Build, chất lượng code": "Build, code quality",
