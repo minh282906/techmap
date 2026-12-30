@@ -28,7 +28,6 @@ python -m http.server 8765
 | `compare.js` | So sánh từng cặp ga |
 | `plain.js` | Mỗi ga một câu bằng lời thường |
 | `glossary.js` | Giải nghĩa thuật ngữ, hiện khi bấm |
-| `notes.js` | Ghi chú khi đọc, bật bằng `?ghi-chu` |
 | `routes.js` | Lộ trình từng ga |
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
