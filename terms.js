@@ -244,6 +244,7 @@ const TERMS = {
   ios: ["Mobile OS (XNU kernel)", "Proprietary", "app sandbox, provisioning profile, code signing, UIKit, APNs, IPA, App Review"],
   nginx: ["HTTP server, reverse proxy, load balancer", "BSD-2-Clause", "event-driven, non-blocking I/O, master/worker process, server block, upstream, proxy_pass, TLS termination, L4/L7 load balancing, rate limiting"],
   caddy: ["HTTP server, reverse proxy", "Apache-2.0", "automatic HTTPS, ACME, Let's Encrypt/ZeroSSL, Caddyfile, HTTP/3 (QUIC), TLS termination, admin API, goroutine-based"],
+  tomcat: ["Servlet container and Java web server", "Apache-2.0", "Servlet, JSP, WAR, webapps, server.xml, Catalina, Coyote, connector, embedded server, Jakarta EE, Tomcat Manager"],
   apache: ["HTTP server", "Apache-2.0", "MPM (prefork/worker/event), virtual host, .htaccess, mod_rewrite, mod_php, mod_proxy"],
   traefik: ["Cloud-native reverse proxy, ingress controller", "MIT", "service discovery, dynamic configuration, router, middleware, provider, Docker labels, ACME, Kubernetes ingress"],
   haproxy: ["L4/L7 load balancer", "GPLv2", "TCP/HTTP mode, frontend/backend, round robin, leastconn, health check, sticky session, TLS termination, high availability"],

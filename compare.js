@@ -2,7 +2,7 @@
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Hay dùng cùng" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
-  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
@@ -334,6 +334,9 @@ const VERSUS = {
   "windows/macos": ["Cần nhiều lựa chọn phần cứng, game, GPU NVIDIA","Phải build app iOS, macOS, muốn terminal Unix sẵn có","You want hardware choice, games or NVIDIA GPUs","You must build iOS or macOS apps and want a Unix terminal built in"],
   "android/ios": ["Cần nhiều phân khúc máy, phân phối ngoài store, phí đăng ký thấp","Người dùng sẵn sàng trả tiền, ít loại thiết bị phải test","You target many price ranges, want distribution outside the store and a low sign-up fee","Users pay more readily and there are fewer devices to test"],
   "nginx/caddy": ["Cần hiệu năng đã kiểm chứng, cấu hình chi tiết, tài liệu nhiều","Muốn HTTPS tự động và file cấu hình vài dòng","You need proven performance, detailed configuration and plenty of documentation","You want automatic HTTPS and a config of a few lines"],
+  "apache/tomcat": ["Nhận khách từ ngoài: HTTPS, file tĩnh, nhiều tên miền","Chạy code Java phía sau, ở cổng 8080","Face visitors: HTTPS, static files, several domains","Run the Java code behind it, on port 8080"],
+  "nginx/tomcat": ["Lo HTTPS, file tĩnh và chia tải","Chạy app Java phía sau","Handle HTTPS, static files and load balancing","Run the Java app behind it"],
+  "spring-boot/tomcat": ["Viết app: route, dữ liệu, bảo mật","Nhận request HTTP cho app, thường được nhúng sẵn","Write the app: routes, data, security","Accept HTTP requests for the app, usually embedded"],
   "nginx/apache": ["Nhiều kết nối đồng thời, reverse proxy, file tĩnh","Shared hosting cần .htaccess, app PHP cũ","You serve many concurrent connections, proxy requests and static files","You need .htaccess on shared hosting or run older PHP apps"],
   "caddy/apache": ["Dựng server mới, ít thời gian cấu hình","Phụ thuộc module và cấu hình Apache có sẵn","You set up a new server with little time for configuration","You depend on existing Apache modules and configuration"],
   "nginx/traefik": ["Cấu hình tĩnh, có phục vụ file","Container thêm bớt liên tục, muốn tự nhận route từ label","Configuration is static and you also serve files","Containers come and go and routes should come from labels"],

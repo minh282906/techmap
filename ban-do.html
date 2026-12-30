@@ -138,7 +138,7 @@ const POS = {
   bash: [31, 15.7, "a"], zsh: [27.4, 15.7, "a"], pwsh: [23.6, 15.7, "a"], curl: [20.2, 15.7, "a"], jq: [16.7, 15.7, "a"], vps: [13, 15.7, "a"], ripgrep: [8.6, 15.7, "a"], tmux: [4, 13.2, "l"],
   github: [36, 17.5, "a"], vercel: [34, 17.5, "a"], netlify: [32.2, 17.5, "a"], cloudflare: [30.2, 17.5, "a"], heroku: [28.2, 17.5, "a"], firebase: [21.8, 17.5, "a"], appwrite: [18.4, 17.5, "a"], aws: [9.6, 17.5, "b"], gcp: [7.9, 17.5, "b"], azure: [6, 17.5, "b"],
   gitbucket: [47.7, 18.5, "a"], bitbucket: [45.7, 18.5, "a"], gitlab: [43.9, 18.5, "a"], git: [42.3, 18.5, "a"], docker: [34, 19.8, "b"], podman: [32.3, 19.8, "b"], kiri: [30.8, 19.8, "b"], orbstack: [29.5, 19.8, "b"], kubernetes: [26.8, 19.8, "a"],
-  caddy: [13, 18.6, "l"], apache: [16, 19.8, "b"], traefik: [18.5, 19.8, "b"], haproxy: [21, 19.8, "b"], pingora: [23.3, 19.8, "b"],
+  caddy: [13, 18.6, "l"], apache: [15.3, 19.8, "b"], tomcat: [17.3, 19.8, "b"], traefik: [19.3, 19.8, "b"], haproxy: [21.3, 19.8, "b"], pingora: [23.3, 19.8, "b"],
   "github-actions": [23.6, 22, "a"], jenkins: [21, 22, "a"], terraform: [18.8, 22, "a"], ansible: [16.8, 22, "a"],
   "google-analytics": [36.6, 21.7, "b"], sentry: [34, 21.7, "b"], "uptime-kuma": [31.7, 21.7, "b"], grafana: [29.4, 21.7, "b"],
   "vscode": [-4.3, 22.2, "b"], "vscodium": [-2.3, 22.2, "b"], "rscode": [-0.3, 22.2, "b"], "zed": [1.4, 22.2, "b"], "sublime": [3.3, 22.2, "b"], "notepadpp": [5.3, 22.2, "b"], "vim": [7, 22.2, "b"], "neovim": [8.5, 22.2, "b"], "lazyvim": [10.1, 22.2, "b"], "emacs": [11.7, 22.2, "b"], "nano": [13.1, 22.2, "b"],
@@ -168,7 +168,7 @@ const ROUTES = {
   "dong-goi": ["gitbucket", "bitbucket", "gitlab", "git", [41, 18.5], [40, 17.5], "github", [36, 18.8], [35, 19.8], "docker", "podman", "kiri", "orbstack", "helm", "kubernetes", [26.8, 20.6], [25.4, 22], "github-actions", "jenkins", "terraform", "ansible"],
   "ha-tang": ["github-pages", "vercel", "netlify", "cloudflare", "heroku", "supabase", "firebase", "appwrite", [14.8, 17.5], "vps", [11.2, 17.5], "aws", "gcp", "azure"],
   "he-dieu-hanh": ["chrome", "safari", "firefox", [-7.15, 3], [-7.15, 5], "kali", "nixos", "arch", "redhat", "debian", "linux", [5.4, 5], [8, 2.4], "windows", "macos", [13.4, 0], [13.5, -s], ["android", 0, -s], ["ios", 0, -s]],
-  "cong-vao": ["nginx", "caddy", [13, 18.8], [14, 19.8], "apache", "traefik", "haproxy", "pingora", "envoy"],
+  "cong-vao": ["nginx", "caddy", [13, 18.8], [14, 19.8], "apache", "tomcat", "traefik", "haproxy", "pingora", "envoy"],
   "phat-hanh": [["google-play", 0, s], ["app-store", 0, s], [19.9, s], [20, 0], "microsoft-store", "chrome-web-store", "steam", "epic", "itch"],
   "editor": ["vscode", "vscodium", "rscode", "zed", "sublime", "notepadpp", "vim", "neovim", "lazyvim", "emacs", "nano", [14.7, 22.2], [14.7, 24.2], "jetbrains", "visual-studio", "xcode", "android-studio", "eclipse", "devcpp", "codeblocks", "rstudio", "jupyter"],
   "ai-code": ["claude-code", "codex", "opencode", "agy", "grok", "muse", "cursor", "antigravity", "devin", "claude-desktop", "chatgpt", [45.2, 24.2], [46.5, 22.9], "antigravity-app", [46.5, 20.9], [45.5, 19.9], "gemini", [38.4, 19.9], "copilot"],
@@ -197,7 +197,7 @@ function path(points) {
 }
 
 // Tên dài thì xuống dòng.
-const WRAP = { "sql-server": ["Microsoft", "SQL Server"] };
+const WRAP = { "sql-server": ["Microsoft", "SQL Server"], apache: ["Apache", "HTTP Server"], tomcat: ["Apache", "Tomcat"] };
 const W = 40, H = 46, PAD = 6;
 function station(id) {
   const [cx, cy, side] = POS[id], ids = [id, ...(HUBS[id] || [])], w = ids.length * W + PAD * 2, h = H + PAD * 2, x = cx * U - w / 2, y = cy * U - h / 2;

@@ -49,7 +49,7 @@ const KANA = {
   "github-pages": "ギットハブページズ", vercel: "バーセル", cloudflare: "クラウドフレア", supabase: "スーパベース",
   firebase: "ファイアベース", vps: "ブイピーエス", aws: "エーダブリューエス", gcp: "グーグルクラウド", azure: "アジュール",
   linux: "リナックス", windows: "ウィンドウズ", macos: "マックオーエス", android: "アンドロイド", ios: "アイオーエス",
-  nginx: "エンジンエックス", caddy: "キャディ", apache: "アパッチ", traefik: "トラフィック", haproxy: "エイチエープロキシ", envoy: "エンボイ", pingora: "ピンゴラ",
+  nginx: "エンジンエックス", caddy: "キャディ", apache: "アパッチ", tomcat: "トムキャット", traefik: "トラフィック", haproxy: "エイチエープロキシ", envoy: "エンボイ", pingora: "ピンゴラ",
   "google-play": "グーグルプレイ", "app-store": "アップストア", "microsoft-store": "マイクロソフトストア", "f-droid": "エフドロイド", "chrome-web-store": "クロームウェブストア", steam: "スチーム", itch: "イッチアイオー",
   chrome: "クロミウム", safari: "ウェブキット", firefox: "ゲッコー",
   sentry: "セントリー", "uptime-kuma": "アップタイムクマ", "google-analytics": "グーグルアナリティクス"

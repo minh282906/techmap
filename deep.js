@@ -911,6 +911,10 @@ app2.example.com {
 
 # caddy validate --config /etc/caddy/Caddyfile
 # sudo systemctl reload caddy`]),
+  tomcat: D("Tomcat gồm Coyote nhận kết nối HTTP và Catalina chạy servlet. Mỗi request lấy một thread trong pool, mặc định tối đa 200, hết thread thì request phải chờ. Với Java 21 trở lên có thể dùng virtual thread thay cho pool này.",
+    "Để Nginx hoặc Apache HTTP Server đứng trước lo HTTPS và file tĩnh. Xóa các app mẫu và khóa trang Manager trước khi đưa lên mạng. Dùng CATALINA_BASE riêng để nâng cấp Tomcat mà không đụng vào cấu hình.",
+    "Tomcat combines Coyote, which accepts HTTP connections, with Catalina, which runs servlets. Each request takes one thread from a pool, 200 by default at most; when none are free, requests wait. On Java 21 and later, virtual threads can replace the pool.",
+    "Put Nginx or Apache HTTP Server in front for HTTPS and static files. Remove the sample apps and lock down the Manager page before going public. Use a separate CATALINA_BASE so upgrading Tomcat leaves your configuration alone."),
   apache: D("Cách xử lý kết nối phụ thuộc MPM: prefork dùng một process cho mỗi kết nối, còn event dùng thread và xử lý keep-alive hiệu quả hơn. Tính năng đến từ module. File .htaccess được đọc lại theo thư mục ở mỗi request.",
     "Dùng MPM event với PHP-FPM thay cho prefork với mod_php. Nếu có quyền sửa cấu hình chính thì đặt AllowOverride None để khỏi tốn công đọc .htaccess.",
     "Connection handling depends on the MPM: prefork uses a process per connection, while event uses threads and handles keep-alive more efficiently. Features come from modules. .htaccess files are re-read per directory on each request.",

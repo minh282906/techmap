@@ -1305,7 +1305,7 @@ const STAGES = [
   {
     id: "cong-vao", name: "Web server & Reverse proxy", ask: "Ai đón khách và chỉ đường tới đúng app?",
     analogy: "Lễ tân: đồ có sẵn thì đưa ngay, món cần nấu thì chuyển vào bếp.",
-    what: "Web server tự lấy file (HTML, ảnh) trả về. Reverse proxy nhận yêu cầu rồi chuyển cho app phía sau. Nginx và Caddy làm được cả hai việc, nên hai khái niệm này hay bị lẫn.",
+    what: "Web server tự lấy file (HTML, ảnh) trả về. Reverse proxy nhận yêu cầu rồi chuyển cho app phía sau. Nginx và Caddy làm được cả hai việc, nên hai khái niệm này hay bị lẫn. Tomcat thì khác: nó chạy luôn code Java để tạo ra trang trả về.",
     need: "Cần khi tự chạy web trên VPS. Dùng GitHub Pages hay Vercel thì họ đã lo sẵn.",
     pick: "Một VPS, muốn nhanh gọn: Caddy. Muốn học thứ gặp nhiều nhất khi đi làm: Nginx.",
     groups: [
@@ -1319,10 +1319,18 @@ const STAGES = [
           ["Tự cấp và gia hạn HTTPS qua ACME", "Caddyfile ngắn, mặc định an toàn", "HTTP/2 và HTTP/3 sẵn"],
           ["Plugin phải build lại binary bằng xcaddy", "Rate limiting không có trong bản chuẩn", "Ít tài liệu tuning hơn Nginx"],
           "VPS nhiều app cần TLS không cấu hình tay, môi trường nội bộ.", "Cần module Nginx đặc thù hoặc tuning cache sâu.", "https://caddyserver.com"),
-        T("apache", "Apache", "HTTP server kiến trúc module", "HTTP server với MPM chọn được (event, worker, prefork), cấu hình theo thư mục qua .htaccess, module cho proxy, rewrite, auth.",
+        T("apache", "Apache HTTP Server", "HTTP server kiến trúc module", "HTTP server với MPM chọn được (event, worker, prefork), cấu hình theo thư mục qua .htaccess, module cho proxy, rewrite, auth.",
           [".htaccess cho phép cấu hình theo thư mục", "Module phong phú, trưởng thành"],
           ["Tốn RAM hơn Nginx khi nhiều connection đồng thời", ".htaccess thêm I/O cho mỗi request"],
-          "Shared hosting, ứng dụng PHP legacy, cần .htaccess.", "Dự án mới cần reverse proxy tải cao.", "https://httpd.apache.org")
+          "Shared hosting, ứng dụng PHP legacy, cần .htaccess.", "Dự án mới cần reverse proxy tải cao.", "https://httpd.apache.org",
+          "Apache Tomcat: phần mềm khác của cùng tổ chức, dùng để chạy ứng dụng Java. Chữ Apache nói trống thường là chỉ HTTP Server.")
+      ]],
+      ["Server chạy ứng dụng Java", [
+        T("tomcat", "Apache Tomcat", "Servlet container, web server cho Java", "Nhận request HTTP rồi gọi code Java (Servlet, JSP) xử lý và trả kết quả. Triển khai bằng file .war. Spring Boot nhúng sẵn Tomcat, nên nhiều app Java đang dùng nó mà không cần cài riêng.",
+          ["Nhẹ, ổn định, tài liệu nhiều", "Nhúng thẳng vào app, đi kèm Spring Boot", "Chạy được nhiều app .war trên một server"],
+          ["Chỉ chạy ứng dụng Java", "Không có đủ Jakarta EE như WildFly, GlassFish", "Từ bản 10 đổi javax sang jakarta, app cũ phải chuyển đổi"],
+          "Web app Java: Spring Boot, Spring MVC, Servlet, JSP.", "Chỉ có file tĩnh hoặc app không viết bằng Java: Nginx, Caddy.", "https://tomcat.apache.org",
+          "Apache HTTP Server: cùng tổ chức Apache nhưng là phần mềm khác, web server đa năng viết bằng C. Hai cái hay chạy chung, Apache HTTP Server đứng trước.")
       ]],
       ["Reverse proxy và cân bằng tải", [
         T("traefik", "Traefik", "Reverse proxy cloud-native, tự cập nhật cấu hình", "Provider theo dõi Docker, Kubernetes, Consul và sinh router, middleware, service theo label hoặc CRD, không cần reload. ACME tích hợp, có metrics và tracing.",

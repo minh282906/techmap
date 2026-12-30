@@ -258,6 +258,7 @@ const PLAIN = {
 
   nginx: ["Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.", "The doorkeeper of a website: it greets visitors, sends files or passes them to the app inside."],
   caddy: ["Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.", "The easiest doorkeeper to set up. It handles the HTTPS padlock for you."],
+  tomcat: ["Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.", "The place where Java websites run: it takes a request, runs the Java code and returns the result."],
   apache: ["Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.", "The long-standing doorkeeper found on most cheap web hosts."],
   traefik: ["Người gác cổng cho container, có app mới là tự nhận ra và mở đường.", "A doorkeeper for containers that notices new apps and opens the way."],
   haproxy: ["Chia khách đều ra nhiều server, rất nhanh và bền.", "Shares visitors among many servers, very fast and dependable."],

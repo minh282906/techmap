@@ -26,6 +26,8 @@ const HISTORY = {
     "Martin Odersky designed it at EPFL in Switzerland from 2001 and released it around 2004. The name comes from \"scalable language\". Twitter and Apache Spark, itself written in Scala, made it popular. Scala 3 (2021) brought a new compiler and cleaner syntax."],
   elixir: ["José Valim, từng ở nhóm phát triển Rails, bắt đầu năm 2011 và ra bản 1.0 năm 2014. Elixir chạy trên máy ảo của Erlang, thứ Ericsson làm từ thập niên 1980 cho tổng đài điện thoại, nên thừa hưởng khả năng chịu lỗi.",
     "José Valim, a former Rails core member, started it in 2011 and shipped 1.0 in 2014. It runs on the virtual machine of Erlang, built by Ericsson in the 1980s for telephone switches, and inherits its fault tolerance."],
+  apache: ["Ra đời năm 1995 từ các bản vá mà một nhóm quản trị web viết thêm cho NCSA HTTPd. Chỉ khoảng một năm sau, nó thành web server được dùng nhiều nhất và giữ vị trí đó rất lâu. Nhóm này lập ra Apache Software Foundation năm 1999, nay quản lý hàng trăm dự án như Tomcat, Kafka, Maven, nên chữ Apache đứng trước tên phần mềm chỉ cho biết nó thuộc tổ chức này.", "It began in 1995 as a set of patches that a group of webmasters wrote for NCSA HTTPd. Within about a year it was the most used web server, a place it held for a long time. The group founded the Apache Software Foundation in 1999, which now looks after hundreds of projects such as Tomcat, Kafka and Maven, so Apache in front of a name only tells you which organisation it belongs to."],
+  tomcat: ["James Duncan Davidson viết tại Sun Microsystems từ cuối năm 1998 làm bản mẫu cho chuẩn Servlet. Sun tặng code cho Apache Software Foundation năm 1999, bản Apache Tomcat đầu tiên mang số 3.0. Từ Tomcat 10, tên gói đổi từ javax sang jakarta vì Java EE được chuyển cho Eclipse Foundation và đổi tên thành Jakarta EE.", "James Duncan Davidson wrote it at Sun Microsystems from late 1998 as the reference implementation of the Servlet standard. Sun donated the code to the Apache Software Foundation in 1999, and the first Apache Tomcat release was 3.0. Tomcat 10 renamed packages from javax to jakarta after Java EE moved to the Eclipse Foundation and became Jakarta EE."],
   rstudio: ["Ra mắt tháng 2/2011, do công ty RStudio của J.J. Allaire làm, khi người dùng R phần lớn còn gõ lệnh trong cửa sổ console đơn giản. Năm 2022 công ty đổi tên thành Posit để nói rõ họ làm cả Python, còn IDE vẫn giữ tên RStudio. Cùng năm đó bản desktop chuyển từ Qt sang Electron.", "Released in February 2011 by J.J. Allaire's company RStudio, when most R users still typed into a plain console window. In 2022 the company renamed itself Posit to show that it also works on Python, while the IDE kept the name RStudio. That same year the desktop version moved from Qt to Electron."],
   pascal: ["Niklaus Wirth công bố năm 1970 tại Thụy Sĩ để dạy lập trình có cấu trúc, tên theo nhà toán học Blaise Pascal. Turbo Pascal của Borland (1983) đưa nó lên máy tính cá nhân, rồi Delphi (1995) thêm giao diện kéo thả. Ở Việt Nam, nó từng là ngôn ngữ trong sách Tin học phổ thông và các kỳ thi học sinh giỏi, nay phần lớn đã nhường chỗ cho Python và C++. Delphi và Free Pascal vẫn được phát triển.", "Niklaus Wirth published it in 1970 in Switzerland to teach structured programming, naming it after the mathematician Blaise Pascal. Borland's Turbo Pascal (1983) brought it to personal computers, and Delphi (1995) added drag-and-drop interfaces. In Vietnam it was long the language of school textbooks and programming contests, and has mostly given way to Python and C++. Delphi and Free Pascal are still developed."],
   haskell: ["Một ủy ban học thuật lập ra năm 1987 để thống nhất các ngôn ngữ hàm lazy đang phân tán, bản đặc tả đầu tiên ra năm 1990. Tên theo nhà logic học Haskell Curry. Compiler chính, GHC, chủ yếu viết bằng Haskell. Ý tưởng của nó ảnh hưởng tới Rust, Swift, Scala.",
@@ -85,6 +87,14 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const APACHES = ["Apache HTTP Server và Tomcat khác gì nhau", "Apache HTTP Server versus Tomcat", [
+  ["Là gì", "HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói \"Apache\", họ thường nói về HTTP Server.", "HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say \"Apache\", they usually mean HTTP Server."],
+  ["Viết bằng", "HTTP Server viết bằng C. Tomcat viết bằng Java, cần cài Java mới chạy.", "HTTP Server is written in C. Tomcat is written in Java and needs Java installed."],
+  ["Chạy được", "HTTP Server: file tĩnh, PHP qua module, chuyển tiếp cho app khác. Tomcat: Servlet, JSP, file .war, cũng trả được file tĩnh.", "HTTP Server: static files, PHP through modules, forwarding to other apps. Tomcat: Servlet, JSP and .war files, plus static files."],
+  ["Cổng mặc định", "HTTP Server dùng 80 và 443. Tomcat dùng 8080.", "HTTP Server uses 80 and 443. Tomcat uses 8080."],
+  ["File cấu hình", "HTTP Server: httpd.conf hoặc apache2.conf, .htaccess. Tomcat: server.xml, web.xml.", "HTTP Server: httpd.conf or apache2.conf, .htaccess. Tomcat: server.xml, web.xml."],
+  ["Vị trí thường gặp", "HTTP Server đứng ngoài nhận khách, Tomcat đứng sau chạy code Java.", "HTTP Server faces visitors, with Tomcat behind it running the Java code."]
+]];
 const FORMATS = [
   ["JSON và YAML khác gì nhau", "JSON versus YAML", [
     ["Cú pháp", "JSON dùng ngoặc và dấu phẩy. YAML dùng thụt lề và xuống dòng.", "JSON uses brackets and commas. YAML uses indentation and line breaks."],
@@ -417,6 +427,15 @@ const TABLES = {
       ["Thiết bị nhúng", "Nerves.", "Nerves."]
     ]]
   ],
+  apache: [APACHES],
+  tomcat: [
+    APACHES,
+    ["Các bản còn được hỗ trợ", "Supported versions", [
+      ["Tomcat 11", "Servlet 6.1, cần Java 17 trở lên. Bản đang phát triển chính.", "Servlet 6.1, needs Java 17 or later. The main development line."],
+      ["Tomcat 10.1", "Servlet 6.0, cần Java 11 trở lên. Dùng tên gói jakarta.*.", "Servlet 6.0, needs Java 11 or later. Uses jakarta.* package names."],
+      ["Tomcat 9", "Servlet 4.0, cần Java 8 trở lên. Bản cuối dùng javax.*, hỗ trợ tới 31/03/2027.", "Servlet 4.0, needs Java 8 or later. The last with javax.*, supported until 31 March 2027."]
+    ]]
+  ],
   json: FORMATS,
   yaml: FORMATS,
   pascal: [
@@ -467,6 +486,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Là gì": "What it is", "Viết bằng": "Written in", "Chạy được": "Runs", "Cổng mặc định": "Default port", "File cấu hình": "Configuration", "Vị trí thường gặp": "Usual position",
   "Cú pháp": "Syntax", "Chú thích": "Comments", "Kiểu dữ liệu": "Types", "Hay gặp ở": "Found in", "Bẫy hay gặp": "Common trap", "Quan hệ": "Relationship",
   "Bản chất": "What it is", "Chạy trên": "Runs on", "Mang sang máy khác": "Portability", "Cách tính": "How it computes", "Quyền": "Access", "Ai viết": "Who writes it",
   "Engine đã ngừng": "Discontinued engines", "Và nhiều trình duyệt khác": "And many others", "Chrome, Firefox, Edge trên iPhone": "Chrome, Firefox and Edge on iPhone",
