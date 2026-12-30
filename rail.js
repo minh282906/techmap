@@ -21,8 +21,6 @@ const LINES = {
   "phat-hanh": ["P", "#e86c4c", "山口線", "Yamaguchi, JR West"],
   "theo-doi": ["M", "#e5171f", "御堂筋線", "Midōsuji, Osaka Metro"]
 };
-// Tuyến vòng trên bản đồ: không có ga riêng, chỉ nối các ga sẵn có. Meijō ngoài đời cũng chạy vòng.
-const LOOP = ["#b074d6", "名城線", "Meijō, Nagoya Subway"];
 
 const KANA = {
   numpy: "ナンパイ", pandas: "パンダス", keras: "ケラス", jax: "ジャックス", huggingface: "ハギングフェイス", cuda: "クーダ", cudnn: "クーディーエヌエヌ", tensorrt: "テンソルアールティー",
