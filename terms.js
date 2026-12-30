@@ -1,5 +1,10 @@
 // mã công nghệ: [phân loại tiếng Anh, license, từ khóa kỹ thuật]
 const TERMS = {
+  "kimi": ["Open-weight LLM family", "Kimi licence (modified MIT)", "MoE, Kimi K3.1 Pro, 1M context, multimodal, agentic, reasoning effort, OpenAI-compatible API"],
+  "glm": ["Open-weight LLM family", "MIT or GLM licence, by model", "MoE, GLM-5.4, GLM-5.3-Flash, Z.ai, Loop Transformer, agentic coding, reasoning effort"],
+  "mistral": ["LLM family, mostly open-weight", "Apache-2.0 or Mistral licence, by model", "Mistral Large 4, Ministral 3, Mistral 5 Nano, Codestral, Mixtral, MoE, multilingual"],
+  "llama": ["Open-weight LLM family", "Llama Community License", "Llama 3.1, Llama 3.2, Llama 4, Muse Glimmer, fine-tuning, LoRA, GGUF, Built with Llama"],
+  "grok-api": ["API for xAI's Grok models", "Proprietary (pay per token)", "Grok 4.7, Responses API, xai-sdk, API key, token, image generation, voice, search tools"],
   "claude-api": ["API for Anthropic's Claude models", "Proprietary (pay per token), MIT (SDK)", "Messages API, API key, token, max_tokens, system prompt, streaming, tool use, prompt caching, stop_reason"],
   "openai-api": ["API for OpenAI's GPT models", "Proprietary (pay per token), Apache-2.0 (SDK)", "Responses API, API key, token, instructions, previous_response_id, streaming, function calling, structured outputs"],
   "gemini-api": ["API for Google's Gemini models", "Proprietary (free tier, paid API), Apache-2.0 (SDK)", "Interactions API, google-genai, API key, token, system_instruction, multimodal, streaming, function calling, free tier"],

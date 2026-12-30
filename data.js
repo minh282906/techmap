@@ -898,7 +898,26 @@ const STAGES = [
           ["Bản nhỏ chạy được trên laptop 8 GB VRAM","Đọc được ảnh, gọi được tool","Gemma 4 dùng Apache-2.0"],
           ["Bản nhỏ yếu hơn hẳn model lớn trên cloud","Các bản cũ dùng điều khoản riêng của Google"],
           "App chạy offline, máy cấu hình vừa phải.", "Việc khó cần suy luận nhiều bước: gọi model lớn qua API.", "https://ai.google.dev/gemma/docs",
-          "Gemini: dòng model đóng của Google, chỉ dùng qua app và API.")
+          "Gemini: dòng model đóng của Google, chỉ dùng qua app và API."),
+        T("kimi", "Kimi", "Dòng model open-weight rất lớn của Moonshot AI", "Dòng model của Moonshot AI. Kimi K3.1 Pro có 2.800 tỉ tham số, mỗi token dùng 104 tỉ, đọc được ảnh và nhớ tới 1 triệu token. Trọng số công khai nhưng cần cả cụm server, nên đa số gọi qua API.",
+          ["Mạnh về code và agent chạy nhiều bước", "Context 1 triệu token", "API dùng được với Claude Code, Codex"],
+          ["Quá lớn cho máy cá nhân, kể cả server nhỏ", "Giấy phép có điều kiện khi doanh thu lớn", "API đặt ở nước ngoài, cân nhắc dữ liệu nhạy cảm"],
+          "Agent viết code, đọc tài liệu rất dài, gọi qua API.", "Chạy trên máy mình: Gemma, Qwen bản nhỏ.", "https://huggingface.co/moonshotai",
+          "Kimi cũng là tên app chat của Moonshot. Ga này nói về model."),
+        T("glm", "GLM", "Dòng model open-weight của Z.ai, mạnh về code", "Dòng model của Z.ai, trước đây là Zhipu AI. GLM-5.4 là bản mạnh nhất, khoảng 750 tỉ tham số. GLM-5.3-Flash nhẹ hơn, 320 tỉ tham số nhưng mỗi token chỉ dùng 18 tỉ, đọc được ảnh và rẻ hơn nhiều.",
+          ["Mạnh về code và agent", "GLM-5.3-Flash dùng giấy phép MIT", "Chạy được bằng vLLM, SGLang"],
+          ["Bản mới vẫn cần server nhiều GPU", "GLM-5.4 dùng giấy phép riêng, không phải MIT", "API đặt ở nước ngoài, cân nhắc dữ liệu nhạy cảm"],
+          "Agent viết code qua API, hoặc công ty tự host trên server lớn.", "Chạy trên laptop: Gemma, Qwen bản nhỏ.", "https://huggingface.co/zai-org",
+          "LLM là tên chung cho model ngôn ngữ lớn. GLM là tên một dòng model."),
+        T("mistral", "Mistral", "Dòng model của hãng Pháp Mistral AI, nhiều cỡ", "Dòng model của Mistral AI, hãng Pháp. Ministral 3 có bản 3B, 8B và 14B cho máy cá nhân, còn Mistral Large 4 cỡ 1.000 tỉ tham số dành cho server. Thạo nhiều ngôn ngữ, nhất là các tiếng châu Âu.",
+          ["Hãng châu Âu, dễ hợp với yêu cầu dữ liệu của EU", "Có bản nhỏ chạy được trên laptop", "Nhiều bản cũ và nhỏ dùng Apache-2.0"],
+          ["Tên gọi nhiều và dễ rối", "Bản lớn dùng giấy phép riêng"],
+          "Sản phẩm phục vụ khách châu Âu, app đa ngôn ngữ, model nhỏ trên máy mình.", "Cần nhiều cỡ và cộng đồng fine-tune đông nhất: Qwen.", "https://docs.mistral.ai/getting-started/models/models_overview/"),
+        T("llama", "Llama", "Dòng model open-weight của Meta, mở đầu phong trào", "Dòng model của Meta, ra năm 2023 và kéo theo cả làn sóng chạy LLM trên máy cá nhân. Nhiều tài liệu và bản fine-tune vẫn dựa trên Llama 3. Đời gần nhất là Llama 4 năm 2025, model open-weight mới của Meta mang tên Muse Glimmer.",
+          ["Tài liệu, bản fine-tune nhiều", "Có bản 1B, 3B cho máy yếu", "Hầu hết công cụ đều hỗ trợ"],
+          ["Đã cũ, thua các dòng mới cùng cỡ", "Giấy phép riêng của Meta, có điều kiện"],
+          "Học theo tài liệu có sẵn, dự án cũ đang dùng Llama.", "Dự án mới: Qwen, Gemma hoặc Muse Glimmer.", "https://huggingface.co/meta-llama",
+          "llama.cpp là chương trình chạy model, Ollama là công cụ tải và chạy model. Llama là chính model.")
       ]],
       ["Model qua API", [
         T("claude-api", "Claude API", "API gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
@@ -915,7 +934,12 @@ const STAGES = [
           ["Có mức miễn phí với một số model", "Nhận cả video và âm thanh", "Thử prompt trên AI Studio rồi lấy code luôn"],
           ["Tên model và API đổi nhanh, bài hướng dẫn mau cũ", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Model mạnh nhất chỉ có ở mức trả phí"],
           "Làm thử với chi phí thấp, app cần hiểu video, âm thanh, tài liệu dài.", "Dữ liệu mật khi đang dùng miễn phí. Chỉ cần hỏi đáp cho mình: app Gemini.", "https://ai.google.dev/gemini-api/docs/models",
-          "Gemini: app để chat. AI Studio: trang để thử và lấy key. Gemini API: thứ code của bạn gọi.")
+          "Gemini: app để chat. AI Studio: trang để thử và lấy key. Gemini API: thứ code của bạn gọi."),
+        T("grok-api", "Grok API", "API gọi model Grok của xAI", "Code của bạn gọi model Grok qua HTTP hoặc SDK, tính tiền theo token. Hãng gợi ý dùng Grok 4.7 cho cả chat lẫn code, còn ảnh, video và giọng nói có model riêng. API nhận kiểu gọi của OpenAI.",
+          ["Dùng lại được thư viện OpenAI", "Có model tạo ảnh, video và giọng nói", "Giá token đầu ra thấp so với các model cùng hạng"],
+          ["Phải nạp tiền trước khi gọi", "Muốn có tin mới thì phải bật công cụ tìm kiếm", "Prompt dài trên 200 nghìn token tính giá gấp đôi"],
+          "App cần chat, code, hoặc tạo ảnh và video qua cùng một API.", "Muốn thử miễn phí: Gemini API. Dữ liệu không được ra khỏi máy: Ollama.", "https://docs.x.ai/docs/models",
+          "Grok Build: agent sửa code trong terminal. Grok API: để code của bạn gọi.")
       ]],
       ["Môi trường, quản lý gói", [
         T("anaconda", "Anaconda", "Distribution và package manager cho data science", "conda cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment. Anaconda đóng gói sẵn bộ công cụ data science.",

@@ -2,6 +2,167 @@
 // Trong nội dung, chữ nằm giữa hai dấu ` hiện thành code. Kết quả để trống nếu ví dụ chưa được chạy thử.
 // Loại: "sh" là lệnh terminal, "err" là ví dụ mà compiler báo lỗi.
 const LESSONS = {
+  "kimi": [
+    ["Dùng Kimi", "Using Kimi", [
+      ["Các đời Kimi", "Kimi versions",
+        "Đời cũ vẫn tải được, nên bài viết trên mạng nhắc nhiều tên khác nhau. Danh sách lấy tháng 12/2026.",
+        "Older versions can still be downloaded, so posts online mention many names. This list is from December 2026.",
+        [[`Kimi K2          Jul 2025   first large open release
+Kimi K2.5, K2.6  2026       steady updates
+Kimi K3          Jul 2026   2.8T parameters
+Kimi K3.1 Pro    Nov 2026   newest, stronger at code`, "", "text"]]],
+      ["Gọi API", "Calling the API",
+        "Dùng lại thư viện OpenAI, chỉ đổi địa chỉ và khóa. Khóa để trong biến môi trường.",
+        "Reuse the OpenAI library with a different address and key. Keep the key in an environment variable.",
+        [[`# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["MOONSHOT_API_KEY"],
+    base_url="https://api.moonshot.ai/v1",
+)
+reply = client.chat.completions.create(
+    model="kimi-k3.1-pro",
+    reasoning_effort="low",
+    messages=[{"role": "user", "content": "Explain a database index in one sentence."}],
+)
+print(reply.choices[0].message.content)`, "", "python"]]],
+      ["Thử qua Ollama", "Trying it through Ollama",
+        "Đuôi `:cloud` nghĩa là model chạy trên server của Ollama, máy bạn chỉ gửi câu hỏi. Dữ liệu vẫn đi ra ngoài.",
+        "The `:cloud` suffix means it runs on Ollama's servers and your machine only sends the question. Data still leaves your machine.",
+        [[`ollama run kimi-k3:cloud`, "", "sh"]]]
+    ]]
+  ],
+  "glm": [
+    ["Dùng GLM", "Using GLM", [
+      ["Chọn bản nào", "Which version",
+        "Danh sách lấy tháng 12/2026. Bản có chữ Flash nhỏ và rẻ hơn, hợp để thử trước.",
+        "This list is from December 2026. Flash versions are smaller and cheaper, so try those first.",
+        [[`GLM-5.2         Jun 2026   MIT
+GLM-5.3-Flash   Aug 2026   MIT, 320B total, 18B active, images
+GLM-5.3         Aug 2026   own licence
+GLM-5.4         Dec 2026   own licence, strongest`, "", "text"]]],
+      ["Gọi API", "Calling the API",
+        "Z.ai nhận kiểu gọi của OpenAI, nên chỉ cần đổi địa chỉ, khóa và tên model.",
+        "Z.ai accepts OpenAI-style calls, so change only the address, key and model name.",
+        [[`# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["ZAI_API_KEY"],
+    base_url="https://api.z.ai/api/paas/v4/",
+)
+reply = client.chat.completions.create(
+    model="glm-5.4",
+    messages=[{"role": "user", "content": "Write a SQL query for the 5 newest orders."}],
+)
+print(reply.choices[0].message.content)`, "", "python"]]],
+      ["Tự host", "Hosting it yourself",
+        "vLLM chia model ra nhiều GPU và mở API kiểu OpenAI. Số GPU phải khớp với máy của bạn. Đây là việc của server, không phải laptop.",
+        "vLLM splits the model across GPUs and opens an OpenAI-style API. Match the GPU count to your hardware. This is a server job, not a laptop one.",
+        [[`vllm serve zai-org/GLM-5.3-Flash --tensor-parallel-size 8`, "", "sh"]]]
+    ]]
+  ],
+  "mistral": [
+    ["Dùng Mistral", "Using Mistral", [
+      ["Đọc tên model", "Reading the names",
+        "Tên cho biết cỡ và việc. Danh sách lấy tháng 12/2026.",
+        "The name tells you size and purpose. This list is from December 2026.",
+        [[`Ministral 3          3B, 8B, 14B, for laptops
+Codestral, Devstral  made for code
+Mistral 5 Nano       95B, one server GPU (preview)
+Mistral Large 4      about 1T, multi-GPU servers
+Mixtral 8x7B         2023, older but still seen in tutorials`, "", "text"]]],
+      ["Chạy trên máy", "Running it locally",
+        "Bản 3B nặng khoảng 3 GB, bản 14B khoảng 9 GB. Chọn bản nằm gọn trong VRAM.",
+        "The 3B version is about 3 GB and the 14B about 9 GB. Pick one that fits in VRAM.",
+        [[`ollama run ministral-3:3b
+ollama run ministral-3:14b`, "", "sh"]]],
+      ["Gọi từ code", "Calling it from code",
+        "Ollama mở API ở cổng 11434 trên máy bạn, dữ liệu không ra ngoài.",
+        "Ollama opens an API on port 11434 on your machine, so data stays local.",
+        [[`# pip install ollama
+import ollama
+
+reply = ollama.chat(
+    model="ministral-3:8b",
+    messages=[{"role": "user", "content": "Translate to French: the train is late."}],
+)
+print(reply["message"]["content"])`, "", "python"]]]
+    ]]
+  ],
+  "llama": [
+    ["Dùng Llama", "Using Llama", [
+      ["Lịch sử các đời", "Version history",
+        "Biết đời nào giúp bạn đoán bài hướng dẫn còn dùng được không.",
+        "Knowing the generation helps you judge whether a tutorial still applies.",
+        [[`Llama 1            2023   research only
+Llama 2            2023   commercial use allowed
+Llama 3, 3.1, 3.2  2024   1B to 405B, still common in tutorials
+Llama 4            2025   MoE, needs a server
+Muse Glimmer 1.5   2026   Meta's newer line, 30B, Apache-2.0`, "", "text"]]],
+      ["Chạy trên máy", "Running it locally",
+        "Bản 1B nặng 1,3 GB, bản 3B nặng 2 GB, bản 8B nặng 4,9 GB. Máy có 24 GB VRAM thì thử được Muse Glimmer.",
+        "The 1B version is 1.3 GB, the 3B is 2 GB and the 8B is 4.9 GB. With 24 GB of VRAM you can try Muse Glimmer.",
+        [[`ollama run llama3.2:1b
+ollama run llama3.1:8b
+ollama run muse-glimmer-1.5:30b     # 19 GB`, "", "sh"]]],
+      ["Gọi từ code", "Calling it from code",
+        "Đổi model chỉ là đổi tên, nên bạn so được Llama với dòng khác bằng cùng một câu hỏi.",
+        "Switching models means changing a name, so you can compare Llama with others on the same question.",
+        [[`# pip install ollama
+import ollama
+
+for name in ["llama3.2:3b", "ministral-3:3b"]:
+    reply = ollama.chat(
+        model=name,
+        messages=[{"role": "user", "content": "Explain DNS in one sentence."}],
+    )
+    print(name, "->", reply["message"]["content"])`, "", "python"]]]
+    ]]
+  ],
+  "grok-api": [
+    ["Gọi Grok API", "Calling the Grok API", [
+      ["Chọn model", "Choosing a model",
+        "Danh sách lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất.",
+        "This list is from December 2026 and will age; the station's official link always has the latest.",
+        [[`grok-4.7                 chat and code, newest
+grok-4.6, grok-4.5       older, still available
+grok-imagine-image-2.0   images
+grok-imagine-video-1.5   video
+grok-voice-3.0           speech to speech`, "", "text"]]],
+      ["Lời gọi đầu tiên", "Your first call",
+        "Dùng thư viện OpenAI, đổi địa chỉ và khóa.",
+        "Use the OpenAI library with a different address and key.",
+        [[`# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["XAI_API_KEY"],
+    base_url="https://api.grok.com/v1",
+)
+response = client.responses.create(
+    model="grok-4.7",
+    input="Explain a database index in one sentence.",
+)
+print(response.output_text)`, "", "python"]]],
+      ["Tạo ảnh", "Making an image",
+        "SDK riêng của xAI cho JavaScript tự đọc `XAI_API_KEY`. Kết quả là một đường link tới ảnh.",
+        "xAI's own JavaScript SDK reads `XAI_API_KEY` itself. The result is a link to the image.",
+        [[`// npm install @grok/sdk
+import { Grok } from "@grok/sdk";
+
+const client = new Grok();
+const result = await client.images.generate({
+  model: "grok-imagine-image-2.0",
+  prompt: "A small train station at sunset",
+});
+console.log(result.data[0].url);`, "", "js"]]]
+    ]]
+  ],
   "claude-api": [
     ["Gọi Claude API", "Calling the Claude API", [
       ["Chọn dòng model", "Choosing a model",
@@ -84,12 +245,13 @@ for event in stream:
   "gemini-api": [
     ["Gọi Gemini API", "Calling the Gemini API", [
       ["Chọn dòng model", "Choosing a model",
-        "Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Google gợi ý bắt đầu với Helium.",
-        "This list is from December 2026 and will age; the station's official link always has the latest. Google suggests starting with Helium.",
+        "Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Google gợi ý bắt đầu với Helium. Argon đã ngừng, ghi lại để bạn nhận ra khi gặp trong bài cũ.",
+        "This list is from December 2026 and will age; the station's official link always has the latest. Google suggests starting with Helium. Argon is retired and kept here so you recognise it in older posts.",
         [[`gemini-4-carbon         strongest reasoning, paid only
 gemini-4-neon           hard work, finishes faster, paid only
 gemini-helium           everyday work, high volume
-gemini-3.5-flash-lite   lightest and cheapest`, "", "text"]]],
+gemini-3.5-flash-lite   lightest and cheapest
+gemini-4-argon          retired, calls go to Carbon since 15 Dec 2026`, "", "text"]]],
       ["Lời gọi đầu tiên", "Your first call",
         "Lấy key ở Google AI Studio, SDK tự đọc `GEMINI_API_KEY`. `output_text` là phần chữ của câu trả lời.",
         "Get a key in Google AI Studio; the SDK reads `GEMINI_API_KEY` itself. `output_text` is the text of the reply.",

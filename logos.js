@@ -1,6 +1,7 @@
 // Logo lấy qua CDN từ hai bộ icon mở: Devicon (có màu) và Simple Icons (đen trắng, tiền tố "si:").
 // Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. null = không có logo.
 const LOGO_NAMES = {
+  "kimi": "si:moonshotai", "glm": "si:zdotai", "mistral": "si:mistralai", "llama": "si:meta", "grok-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "grok": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "gemma": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg",
   "claude-api": "claude", "openai-api": "si13:openai", "gemini-api": "si:googlegemini",
   notepadpp: "si:notepadplusplus", nano: "si:nano", codeblocks: "si:codeblocks", devcpp: "https://cdn.jsdelivr.net/gh/Embarcadero/Dev-Cpp@v6.3/Help/logo.png",
   cpp: "cplusplus", html: "html5", css: "css3", tailwind: "tailwindcss", vue: "vuejs", "react-native": "reactnative", swiftui: "swift",
@@ -21,7 +22,7 @@ const LOGO_NAMES = {
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
   // Khái niệm, giao thức, công cụ không có logo riêng: để trống góc biển.
-  phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, grok: null, llamacpp: null, gemma: null
+  phaser: null, jax: null, pingora: null, vps: null, ssh: null, jq: null, ripgrep: null, pip: null, apt: null, winget: null, rscode: null, kiri: null, orbstack: null, llamacpp: null
 };
 
 function logoUrl(id) {

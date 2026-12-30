@@ -23,6 +23,7 @@ const LINES = {
 };
 
 const KANA = {
+  "kimi": "キミ", "glm": "ジーエルエム", "mistral": "ミストラル", "llama": "ラマ", "grok-api": "グロック・エーピーアイ",
   "claude-api": "クロード・エーピーアイ", "openai-api": "オープンエーアイ・エーピーアイ", "gemini-api": "ジェミニ・エーピーアイ",
   notepadpp: "ノートパッドプラスプラス", nano: "ナノ", devcpp: "デブシープラスプラス", codeblocks: "コードブロックス", jupyter: "ジュピター",
   numpy: "ナンパイ", pandas: "パンダス", keras: "ケラス", jax: "ジャックス", huggingface: "ハギングフェイス", cuda: "クーダ", cudnn: "クーディーエヌエヌ", tensorrt: "テンソルアールティー",

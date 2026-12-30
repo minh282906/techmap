@@ -5,9 +5,21 @@ const TOGETHER = new Set([
   "html/css", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp"
 ]);
 const VERSUS = {
+  "kimi/deepseek": ["Agent chạy dài, tài liệu tới 1 triệu token","Cần giá thấp, giấy phép MIT đơn giản","Long-running agents and inputs up to 1 million tokens","You want low prices and a simple MIT licence"],
+  "kimi/glm": ["Cần model mạnh nhất qua API, có đọc ảnh","Công ty muốn tự host bản nhẹ hơn, giấy phép MIT","You want the strongest model over an API, with images","You want to host a lighter, MIT-licensed version"],
+  "glm/deepseek": ["Ưu tiên agent viết code","Ưu tiên giá rẻ khi gọi nhiều","Coding agents come first","Low cost at high volume comes first"],
+  "mistral/qwen": ["Khách ở châu Âu, cần hãng trong EU","Cần nhiều cỡ, mạnh tiếng Việt, Nhật, Trung","European customers who want an EU vendor","You want many sizes and strong Vietnamese, Japanese and Chinese"],
+  "mistral/gemma": ["App nhiều ngôn ngữ châu Âu","Chạy trên điện thoại hoặc máy rất yếu","Apps in many European languages","Running on phones or very weak machines"],
+  "llama/qwen": ["Theo tài liệu cũ, dự án đang dùng Llama","Bắt đầu dự án mới","You follow older guides or already use Llama","You are starting something new"],
+  "llama/gemma": ["Cần bản fine-tune có sẵn dựa trên Llama","Bắt đầu dự án mới trên máy cấu hình vừa","You need an existing Llama fine-tune","You are starting something new on modest hardware"],
+  "llama/llamacpp": ["Chọn model để chạy","Chọn chương trình để chạy model","Choosing the model to run","Choosing the program that runs it"],
+  "grok-api/openai-api": ["Cần tạo ảnh, video cùng chỗ, giá đầu ra thấp","Cần cộng đồng lớn, nhiều dòng model để chọn","You want images and video in one place with cheap output","You want a large community and more tiers to choose from"],
+  "grok-api/claude-api": ["App cần cả ảnh, video, giọng nói","App thiên về code, agent làm việc nhiều bước","Your app also needs images, video or voice","Your app leans on code or multi-step agents"],
+  "grok-api/gemini-api": ["Muốn dùng lại code viết cho OpenAI","Muốn thử miễn phí, cần hiểu video và âm thanh","You want to reuse code written for OpenAI","You want a free tier, or need video and audio input"],
+  "grok-api/grok": ["Viết app có tính năng AI","Nhờ agent sửa code trong terminal","You are building an app with an AI feature","You want an agent to edit code in the terminal"],
   "claude-api/openai-api": ["App thiên về code, agent làm việc nhiều bước","Cần thêm giọng nói, tạo ảnh, hoặc thư viện chỉ hỗ trợ OpenAI","Your app leans on code or multi-step agents","You also need voice or image generation, or a library that only supports OpenAI"],
   "claude-api/gemini-api": ["App thiên về code, agent làm việc nhiều bước","Muốn thử miễn phí, hoặc cần hiểu video, âm thanh","Your app leans on code or multi-step agents","You want a free tier, or need video and audio input"],
   "openai-api/gemini-api": ["Cần cộng đồng lớn, nhiều ví dụ và thư viện","Muốn thử miễn phí, hoặc đang dùng Google Cloud","You want a large community with many examples and libraries","You want a free tier, or already use Google Cloud"],
