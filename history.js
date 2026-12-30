@@ -71,6 +71,8 @@ const HISTORY = {
   opencv: ["Gary Bradski khởi xướng tại Intel năm 1999, công bố năm 2000. Dự án do cộng đồng và tổ chức phi lợi nhuận OpenCV.org duy trì.", "Started by Gary Bradski at Intel in 1999 and made public in 2000. It is maintained by the community and the non-profit OpenCV.org."],
   cuda: ["NVIDIA giới thiệu tháng 11 năm 2006 và phát hành bộ công cụ năm 2007, cho phép dùng GPU để tính toán thay vì chỉ vẽ hình. Năm 2012, AlexNet huấn luyện trên hai GPU GeForce thắng cuộc thi ImageNet và mở đầu làn sóng deep learning.", "NVIDIA introduced it in November 2006 and released the toolkit in 2007, opening GPUs to general computing rather than graphics alone. In 2012 AlexNet, trained on two GeForce GPUs, won the ImageNet contest and started the deep learning wave."],
   cudnn: ["NVIDIA phát hành năm 2014 để các framework thời đó như Caffe không phải tự viết kernel cho từng đời GPU.", "NVIDIA released it in 2014 so that frameworks of the time, such as Caffe, needn't write kernels for each GPU generation."],
+  rocm: ["AMD phát hành năm 2016 để có nền tảng tính toán mở đối lại CUDA. Tên ban đầu là viết tắt của Radeon Open Compute, sau này AMD chỉ dùng ROCm như một cái tên riêng. Từ khi nhu cầu GPU cho AI tăng mạnh, PyTorch có bản build chính thức cho ROCm.", "AMD released it in 2016 as an open computing platform to answer CUDA. The name first stood for Radeon Open Compute; AMD now uses ROCm simply as a name. As demand for AI GPUs grew, PyTorch gained official ROCm builds."],
+  openvino: ["Intel phát hành tháng 5/2018, ban đầu nhắm vào xử lý ảnh và camera. Tên ghép từ Open Visual Inference and Neural network Optimization. Về sau nó mở rộng sang LLM và NPU trên laptop đời mới.", "Intel released it in May 2018, first for computer vision and cameras. The name comes from Open Visual Inference and Neural network Optimization. It later expanded to LLMs and the NPUs in newer laptops."],
   tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
   anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
 };
@@ -87,6 +89,13 @@ const ENGINES = ["Browser engine: phần dựng trang", "Browser engines: the pa
 ]];
 const BROWSERS = (rows) => ["Trình duyệt dùng nhân này", "Browsers on this engine", rows];
 // Assembly và WebAssembly dùng chung bảng này.
+const CHIPS = ["Chip hãng nào, dùng phần mềm nào", "Which software for which chip", [
+  ["GPU NVIDIA", "CUDA để viết và train, cuDNN chạy phía dưới, TensorRT để chạy model nhanh nhất.", "CUDA for writing and training, cuDNN underneath, TensorRT for the fastest inference."],
+  ["GPU AMD", "ROCm, viết code bằng HIP.", "ROCm, with code written in HIP."],
+  ["Chip Intel", "OpenVINO để chạy model trên CPU, GPU, NPU. oneAPI để viết code tính toán.", "OpenVINO to run models on CPU, GPU and NPU. oneAPI to write compute code."],
+  ["Máy Mac chip Apple", "Metal để viết code GPU, MLX và Core ML cho AI.", "Metal for GPU code, MLX and Core ML for AI."],
+  ["Nhiều hãng cùng lúc", "ONNX Runtime chạy một file trên nhiều chip. Vulkan và WebGPU cho đồ họa và tính toán chung.", "ONNX Runtime runs one file on many chips. Vulkan and WebGPU cover graphics and general compute."]
+]];
 const APACHES = ["Apache HTTP Server và Tomcat khác gì nhau", "Apache HTTP Server versus Tomcat", [
   ["Là gì", "HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói \"Apache\", họ thường nói về HTTP Server.", "HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say \"Apache\", they usually mean HTTP Server."],
   ["Viết bằng", "HTTP Server viết bằng C. Tomcat viết bằng Java, cần cài Java mới chạy.", "HTTP Server is written in C. Tomcat is written in Java and needs Java installed."],
@@ -436,6 +445,9 @@ const TABLES = {
       ["Tomcat 9", "Servlet 4.0, cần Java 8 trở lên. Bản cuối dùng javax.*, hỗ trợ tới 31/03/2027.", "Servlet 4.0, needs Java 8 or later. The last with javax.*, supported until 31 March 2027."]
     ]]
   ],
+  cuda: [CHIPS],
+  rocm: [CHIPS],
+  openvino: [CHIPS],
   json: FORMATS,
   yaml: FORMATS,
   pascal: [
@@ -486,6 +498,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "GPU NVIDIA": "NVIDIA GPU", "GPU AMD": "AMD GPU", "Chip Intel": "Intel chips", "Máy Mac chip Apple": "Macs with Apple chips", "Nhiều hãng cùng lúc": "Several makers at once",
   "Là gì": "What it is", "Viết bằng": "Written in", "Chạy được": "Runs", "Cổng mặc định": "Default port", "File cấu hình": "Configuration", "Vị trí thường gặp": "Usual position",
   "Cú pháp": "Syntax", "Chú thích": "Comments", "Kiểu dữ liệu": "Types", "Hay gặp ở": "Found in", "Bẫy hay gặp": "Common trap", "Quan hệ": "Relationship",
   "Bản chất": "What it is", "Chạy trên": "Runs on", "Mang sang máy khác": "Portability", "Cách tính": "How it computes", "Quyền": "Access", "Ai viết": "Who writes it",

@@ -187,6 +187,8 @@ const PLAIN = {
   opencv: ["Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.", "Lets programs work with images and video: crop, clean up, find shapes."],
   cuda: ["Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.", "Lets NVIDIA cards do calculations, not just run games."],
   cudnn: ["Phần chạy bên dưới giúp PyTorch và TensorFlow tính nhanh trên card NVIDIA.", "The hidden part that makes PyTorch and TensorFlow fast on NVIDIA cards."],
+  rocm: ["Cho phép dùng card AMD để tính toán và chạy AI, giống việc CUDA làm cho card NVIDIA.", "Lets AMD cards do calculations and run AI, as CUDA does for NVIDIA cards."],
+  openvino: ["Làm cho model đã dạy xong chạy nhanh hơn trên máy dùng chip Intel, kể cả laptop thường.", "Makes a finished model run faster on Intel machines, even ordinary laptops."],
   tensorrt: ["Làm cho model đã dạy xong chạy nhanh hơn trên card NVIDIA.", "Makes a finished model run faster on NVIDIA cards."],
   onnx: ["Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.", "Like a PDF for AI models: train anywhere, save one file and run it in many places."],
   ollama: ["Gõ một lệnh là tải và chat với AI ngay trên máy mình, không cần mạng.", "Download and chat with an AI on your own computer with one command, no internet needed."],

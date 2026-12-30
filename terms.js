@@ -25,6 +25,8 @@ const TERMS = {
   huggingface: ["Model hub and AI libraries", "Apache-2.0 (libraries), Proprietary (Hub)", "Transformers, Datasets, Diffusers, PEFT, Spaces, safetensors"],
   cuda: ["GPU computing platform by NVIDIA", "Proprietary (free)", "kernel, nvcc, VRAM, stream, CUDA Toolkit, driver, ROCm"],
   cudnn: ["GPU primitives for deep learning", "Proprietary (free)", "convolution, attention, normalization, RNN, benchmark mode"],
+  rocm: ["GPU computing platform by AMD", "Open source (mostly MIT)", "HIP, HIPIFY, hipcc, rocm-smi, amd-smi, Instinct, Radeon, VRAM, CUDA"],
+  openvino: ["Inference toolkit for Intel hardware", "Apache-2.0", "IR (.xml, .bin), compile_model, NNCF, INT8, NPU, AUTO, OpenVINO GenAI, Optimum Intel"],
   tensorrt: ["Inference optimiser for NVIDIA GPUs", "Proprietary (free), Apache-2.0 (TensorRT-LLM)", "inference, ONNX, quantization, FP16, INT8, engine, TensorRT-LLM"],
   figma: ["UI design, prototyping tool", "Proprietary (SaaS)", "vector editing, component, variant, auto layout, design token, Dev Mode, prototyping"],
   penpot: ["UI design, prototyping tool", "MPL-2.0", "self-hosted, SVG-native, Flex/Grid layout, component, design token"],

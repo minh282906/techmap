@@ -264,7 +264,7 @@ const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assemb
 for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt"]) NOTES[id] = NOTES.python;
 MORE.rstudio = MORE.r;
 MORE.tomcat = MORE.java;
-MORE.cuda = MORE.cpp + " " + MORE.c;
+MORE.cuda = MORE.rocm = MORE.cpp + " " + MORE.c;
 const paint = (text, id) => {
   const python = !id && /^\s*(def |import \w+( as|$)|from \w[\w.]* import)|print\(/m.test(text) && !/[{;]$/m.test(text);
   const notes = NOTES[id] || (python ? "#.*" : "(?<![:\\w])\\/\\/.*|\\/\\*[^]*?\\*\\/|(?<=^|\\s)(?:#|--)(?= ).*|<!--[^]*?-->");

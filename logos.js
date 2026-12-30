@@ -17,12 +17,12 @@ const LOGO_NAMES = {
   shadcn: "si:shadcnui",
   expo: "si:expo",
   langchain: "si:langchain", aistudio: "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/aistudio.svg",
-  onnx: "si:onnx",
+  onnx: "si:onnx", rocm: "icons/rocm.png", openvino: "icons/openvino.svg",
   prettier: "si:prettier",
   mui: "materialui", d3: "d3js", bevy: "bevyengine", gamemaker: "si:gamemaker", roblox: "si:robloxstudio", deno: "denojs", actix: "si:actix", kafka: "apachekafka", arch: "archlinux", kali: "kalilinux", vite: "vitejs", cypress: "cypressio", sklearn: "scikitlearn", "claude-desktop": "claude", chatgpt: "si13:openai", rails: "rails/rails-plain", graphql: "graphql/graphql-plain", jest: "jest/jest-plain", gemini: "si:googlegemini", devin: "si:windsurf", epic: "si:epicgames",
   huggingface: "si:huggingface", cuda: "si:nvidia", cudnn: "si:nvidia", tensorrt: "si:nvidia",
   gitbucket: "https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg",
-  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash, ba nhân trình duyệt, Microsoft Store, Chrome Web Store lấy từ Wikipedia, Wikimedia Commons.
+  // Logo không có trong kho icon: lấy từ repo hoặc trang chính thức, Flash, ba nhân trình duyệt, Microsoft Store, Chrome Web Store, ROCm lấy từ Wikipedia, Wikimedia Commons.
   flash: "icons/flash.svg", phaser: "icons/phaser.png", jax: "icons/jax.svg", pingora: "icons/pingora.png", jq: "icons/jq.svg", rscode: "icons/rscode.png", kiri: "icons/kiri.png", orbstack: "icons/orbstack.png", llamacpp: "icons/llamacpp.svg",
   chrome: "icons/chromium.svg", safari: "icons/webkit.svg", firefox: "icons/gecko.svg",
   "microsoft-store": "icons/microsoft-store.png", "chrome-web-store": "icons/chrome-web-store.svg", "f-droid": "si:fdroid",
