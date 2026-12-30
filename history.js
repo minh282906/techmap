@@ -83,6 +83,7 @@ const HISTORY = {
   tensorrt: ["NVIDIA công bố năm 2016, ban đầu mang tên GPU Inference Engine. Phần cho LLM tách thành dự án riêng TensorRT-LLM năm 2023.", "NVIDIA announced it in 2016, first as the GPU Inference Engine. The LLM part became a separate project, TensorRT-LLM, in 2023."],
   llamaindex: ["Jerry Liu bắt đầu dự án cuối năm 2022 với tên GPT Index, để LLM trả lời được từ dữ liệu riêng, rồi đổi tên thành LlamaIndex. Công ty thành lập năm 2023. Nay hãng tập trung vào LlamaParse, dịch vụ đọc và trích dữ liệu từ tài liệu, còn framework vẫn mở cho mọi người dùng.", "Jerry Liu started the project in late 2022 as GPT Index, so LLMs could answer from private data, and later renamed it LlamaIndex. A company followed in 2023. It now focuses on LlamaParse, a service for reading and extracting data from documents, while the framework stays open for anyone to use."],
   miniconda: ["Anaconda đầy đủ rất nặng, nên công ty làm thêm bản chỉ có conda và Python để người dùng tự chọn gói. Về sau cộng đồng conda-forge làm Miniforge theo cách tương tự, dùng kho gói của họ.", "Full Anaconda is very large, so the company also made a version with only conda and Python, leaving the packages to you. The conda-forge community later made Miniforge in the same way, using its own repository."],
+  conda: ["Công ty Continuum Analytics, nay là Anaconda, viết năm 2012 vì pip khi đó khó cài các gói khoa học có code C và Fortran. Sau này conda được tách thành dự án riêng, mã nguồn mở. Từ bản 23.10 năm 2023, nó dùng solver libmamba nên tìm phiên bản nhanh hơn nhiều.", "Continuum Analytics, now Anaconda, wrote it in 2012 because pip then struggled with scientific packages containing C and Fortran. conda later became a separate open source project. Since version 23.10 in 2023 it uses the libmamba solver, which resolves versions much faster."],
   venv: ["Trước đó mọi người dùng virtualenv, một công cụ ngoài do Ian Bicking viết. PEP 405, đề xuất năm 2011, đưa ý tưởng này vào Python 3.3 thành module venv. Từ Python 3.4, môi trường mới có sẵn luôn pip.", "People used to rely on virtualenv, a separate tool by Ian Bicking. PEP 405, proposed in 2011, brought the idea into Python 3.3 as the venv module. Since Python 3.4, new environments include pip."],
   anaconda: ["Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.", "Travis Oliphant and Peter Wang founded Continuum Analytics in 2012 to make scientific packages less painful to install, and renamed the company Anaconda in 2017."]
 };
@@ -511,6 +512,7 @@ const TABLES = {
   anaconda: [CONDAS, NAVIGATOR, ENVS],
   miniconda: [CONDAS, NAVIGATOR, ENVS],
   venv: [ENVS],
+  conda: [CONDAS, ENVS],
   json: FORMATS,
   yaml: FORMATS,
   pascal: [

@@ -64,6 +64,7 @@ const PLAIN = {
   ripgrep: ["Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.", "Find a word across thousands of code files almost instantly."],
   tmux: ["Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.", "Split one terminal into several, and keep work running even if you disconnect."],
   pip: ["Gõ một lệnh để tải thư viện Python về dùng.", "Download Python libraries with one command."],
+  conda: ["Lệnh tạo hộp đồ riêng cho từng dự án, chọn được cả phiên bản Python và thư viện ngoài Python.", "A command that gives each project its own toolbox, including the Python version and non-Python libraries."],
   venv: ["Cho mỗi dự án Python một hộp đồ riêng, thư viện của dự án này không đụng dự án kia.", "Gives each Python project its own toolbox, so libraries don't clash between projects."],
   uv: ["Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.", "Does pip's job much faster, and also handles which Python each project uses."],
   npm: ["Gõ một lệnh để tải thư viện JavaScript, có sẵn khi cài Node.js.", "Download JavaScript libraries with one command. It comes with Node.js."],

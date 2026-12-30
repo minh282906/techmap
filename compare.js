@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "numpy/scipy", "pandas/matplotlib"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib"
 ]);
 const VERSUS = {
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
@@ -133,6 +133,11 @@ const VERSUS = {
   "zsh/pwsh": ["Terminal trên macOS, Linux, quen cú pháp Unix","Máy Windows, hoặc cần một shell giống nhau trên cả ba hệ điều hành","You use macOS or Linux and know Unix syntax","You use Windows, or want the same shell on all three systems"],
   "pip/uv": ["Môi trường tối giản, chỉ có sẵn Python, không muốn cài thêm công cụ","Dự án mới: cần lockfile, cài nhanh, quản lý luôn phiên bản Python","The environment is minimal and you want nothing beyond Python itself","You start a new project and want a lockfile, fast installs and Python version management"],
   "pip/venv": ["Tải và cài package","Tạo chỗ riêng cho từng dự án để cài vào","It downloads and installs packages","It creates a separate place per project to install into"],
+  "conda/miniconda": ["Lệnh để tạo môi trường và cài package","Bộ cài nhỏ để có lệnh conda trên máy","The command that creates environments and installs packages","The small installer that puts conda on your machine"],
+  "conda/anaconda": ["Lệnh để tạo môi trường và cài package","Bộ cài lớn, có conda kèm sẵn hơn 600 package và Navigator","The command that creates environments and installs packages","The large installer, with conda, over 600 packages and Navigator"],
+  "venv/conda": ["Mọi thứ cần dùng đều cài được bằng pip","Cần thư viện ngoài Python hoặc phiên bản Python khác nhau","Everything you need installs with pip","You need non-Python libraries or different Python versions"],
+  "pip/conda": ["Package có sẵn trên PyPI, cài vào môi trường có sẵn","Muốn một lệnh lo cả môi trường, Python và thư viện native","Your packages are on PyPI and you already have an environment","You want one command for environments, Python and native libraries"],
+  "conda/uv": ["Cần CUDA, GDAL, R từ kho conda","Chỉ dùng package Python, cần nhanh và có lockfile","You need CUDA, GDAL or R from conda repositories","You only use Python packages and want speed and a lockfile"],
   "venv/uv": ["Muốn dùng thứ có sẵn trong Python, dự án nhỏ","Cần lockfile, cài nhanh, đổi được phiên bản Python","You want what already comes with Python, for a small project","You need a lockfile, fast installs and a choice of Python versions"],
   "venv/miniconda": ["Mọi thứ cần dùng đều cài được bằng pip","Cần thư viện ngoài Python hoặc phiên bản Python khác nhau","Everything you need installs with pip","You need non-Python libraries or different Python versions"],
   "anaconda/miniconda": ["Mới học data science, muốn có sẵn thư viện và giao diện","Đã biết cần gì, muốn nhẹ, chạy trên server hoặc Docker","You are new to data science and want libraries and a graphical app ready","You know what you need and want it light, on a server or in Docker"],

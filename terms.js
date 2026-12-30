@@ -87,6 +87,7 @@ const TERMS = {
   ripgrep: ["Recursive regex search tool", "MIT / Unlicense", "regex, recursive search, .gitignore, glob, grep alternative, Rust"],
   tmux: ["Terminal multiplexer", "ISC", "session, window, pane, detach/attach, prefix key, remote session"],
   pip: ["Package installer for Python", "MIT", "PyPI, wheel, requirements.txt, virtual environment, dependency resolver, editable install"],
+  conda: ["Cross-platform package and environment manager", "BSD-3-Clause", "channel, conda-forge, environment, environment.yml, libmamba, solver, base, mamba, Miniforge"],
   venv: ["Virtual environment tool (Python standard library)", "PSF License (part of Python)", ".venv, pyvenv.cfg, site-packages, activate, requirements.txt, ensurepip, virtualenv, PEP 405"],
   uv: ["Python package and project manager", "MIT / Apache-2.0", "uv.lock, pyproject.toml, uvx, Python version management, global cache, resolver"],
   npm: ["JavaScript package manager and registry", "Artistic-2.0", "package.json, package-lock.json, node_modules, semver, npx, scripts, registry"],

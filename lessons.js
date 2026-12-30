@@ -12968,6 +12968,14 @@ dev = ["pytest", "ruff"]`, ""],
       ["Dựng lại ở máy khác","Rebuilding on another machine","Đừng gửi thư mục `.venv`, chỉ gửi `requirements.txt`. Người nhận tạo môi trường mới rồi cài theo danh sách.","Don't share the `.venv` folder, only `requirements.txt`. The other person creates a new environment and installs from the list.",[["python -m pip freeze > requirements.txt\n\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt","","sh"]]]
     ]]
   ],
+  conda: [
+    ["Dùng conda", "Using conda", [
+      ["Tạo môi trường, tìm và cài package","Creating an environment, finding and installing packages","Chưa có lệnh `conda` thì cài Miniconda hoặc Miniforge trước. Tạo môi trường cho dự án, bật nó lên rồi mới cài.","If you don't have the `conda` command yet, install Miniconda or Miniforge first. Create an environment for the project and activate it before installing.",[["conda create -n shop python=3.12\nconda activate shop\nconda search 'numpy>=2'\nconda install numpy pandas\nconda list","","sh"]]],
+      ["Chọn channel","Choosing a channel","Channel là kho chứa package. `-c conda-forge` lấy từ kho cộng đồng, miễn phí cho mọi tổ chức. Trong một môi trường nên dùng một channel để các package hợp nhau.","A channel is a package repository. `-c conda-forge` uses the community one, free for every organisation. Stick to one channel per environment so packages fit together.",[["conda search conda-forge::gdal\nconda create -n maps -c conda-forge --override-channels python=3.12 gdal","","sh"]]],
+      ["Quay lại khi cài hỏng","Rolling back a bad install","conda ghi lại từng lần thay đổi môi trường. Xem số thứ tự rồi quay về số đó. Package cài bằng pip không được quay lại theo.","conda records every change to an environment. Look up the revision number, then go back to it. Packages installed with pip aren't rolled back.",[["conda list --revisions\nconda install --revision 1","","sh"]]],
+      ["Chạy trong script và CI","Running in scripts and CI","`conda run` chạy một lệnh trong môi trường mà không cần activate, hợp với cron, Docker và CI.","`conda run` runs one command inside an environment without activating it, which suits cron, Docker and CI.",[["conda env create -f environment.yml\nconda run -n shop python app.py","","sh"]]]
+    ]]
+  ],
   "uv": [
     ["Dùng uv", "Using uv", [
       ["Dự án", "Projects",
