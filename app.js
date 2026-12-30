@@ -10,7 +10,7 @@ const UI = {
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
-    where: "Bạn muốn đi đâu?", whereNote: "Không cần đi hết. Mỗi tuyến thường chỉ cần xuống một ga.",
+    where: "Bạn muốn đi đâu?", whereNote: "Không cần học hết. Mỗi khâu, như ngôn ngữ hay database, thường chỉ cần chọn một công nghệ.",
     trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày"]
   },
   en: {
@@ -23,7 +23,7 @@ const UI = {
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
-    where: "Where are you going?", whereNote: "You don't need to ride everything. One station per line is usually enough.",
+    where: "Where are you going?", whereNote: "You don't need to learn everything. For each part, such as the language or the database, one technology is usually enough.",
     trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit"]
   }
 };
