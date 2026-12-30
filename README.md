@@ -38,4 +38,4 @@ python -m http.server 8765
 | `icons/` | Logo không có trong kho icon, một số tự vẽ |
 | `favicon.svg`, `touch-icon.png` | Logo |
 
-Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và trang hoặc repo chính thức của từng dự án, riêng Flash Player lấy từ Wikimedia Commons. VPS, SSH, ripgrep, apt và WinGet dùng hình tự vẽ, không phải logo chính thức. Tên và logo thuộc về chủ sở hữu của chúng.
+Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và trang hoặc repo chính thức của từng dự án, riêng Flash Player lấy từ Wikimedia Commons, Pingora lấy từ bài của PythonHunter. VPS, SSH, ripgrep, apt và WinGet dùng hình tự vẽ, không phải logo chính thức. Tên và logo thuộc về chủ sở hữu của chúng.
