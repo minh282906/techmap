@@ -1,5 +1,5 @@
 // Lộ trình theo thứ muốn làm: tên, mô tả, rồi các ga theo thứ tự nên đi.
-// Mỗi ga: mã ga, 1 nếu tàu nhanh cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
+// Mỗi ga: mã ga, 1 nếu tàu tốc hành cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
 const JOURNEYS = {
   shop: ["Web bán hàng", "An online shop", "Có danh mục, giỏ hàng, đơn hàng và trang quản trị.", "A catalogue, cart, orders and an admin page.", [
     ["figma", 0, "Vẽ trước ba màn hình: danh sách, chi tiết, giỏ hàng.", "Sketch three screens first: list, detail and cart.", ["penpot"]],
