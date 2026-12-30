@@ -312,7 +312,12 @@ const STAGES = [
         T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Agent chạy trong terminal, giấy phép MIT, tách client và server. Kết nối nhiều nhà cung cấp model hoặc model local, tích hợp LSP và MCP.",
           ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
           ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
-          "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai")
+          "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
+        T("agy", "Antigravity CLI", "AI coding agent của Google trong terminal, lệnh là agy", "Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent và cấu hình với app desktop nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.",
+          ["Dùng chung agent, cấu hình với app Antigravity", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
+          ["Mã nguồn đóng, cần tài khoản Google", "Sản phẩm mới, lệnh và cờ đổi nhanh", "Hạn mức sử dụng theo gói"],
+          "Dùng gói Google hoặc model Gemini, làm việc chủ yếu trong terminal hoặc qua SSH.", "Muốn theo dõi nhiều agent bằng giao diện: app Antigravity.", "https://antigravity.google/docs/cli/overview/",
+          "Antigravity: app desktop và IDE cùng hãng. Gemini CLI: công cụ terminal đời trước của Google.")
       ]],
       ["AI IDE, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",

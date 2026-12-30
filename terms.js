@@ -66,6 +66,7 @@ const TERMS = {
   "claude-code": ["AI coding agent (CLI, IDE, web)", "Proprietary", "agent loop, tool use, CLAUDE.md, skill, hook, subagent, MCP, permission mode, headless mode"],
   codex: ["AI coding agent (CLI, IDE, cloud)", "Apache-2.0 (CLI)", "sandbox, approval policy, AGENTS.md, workspace-write, codex exec, MCP, Rust"],
   opencode: ["AI coding agent (open source)", "MIT", "TUI, client/server, provider-agnostic, LSP, MCP, AGENTS.md, local model"],
+  agy: ["AI coding agent (CLI)", "Proprietary", "agy, TUI, plan mode, headless mode, sandbox, permission rule, subagent, MCP, Gemini"],
   cursor: ["AI code editor (VS Code fork)", "Proprietary", "codebase indexing, Tab completion, agent mode, rules, MCP, background agent"],
   antigravity: ["Agentic development platform", "Proprietary", "agent-first IDE, multi-agent, artifact, Gemini, CLI, SDK, browser agent"],
   devin: ["AI IDE (formerly Windsurf)", "Proprietary", "Windsurf, Cognition, Agent Command Center, cloud agent, Devin Local"],

@@ -1064,6 +1064,14 @@ codex exec "run the tests and explain the failures"`]),
   "$schema": "https://opencode.ai/config.json",
   "permission": { "edit": "ask", "bash": "ask" }
 }`]),
+  agy: D("CLI và app desktop chạy cùng một agent engine, quyền và cấu hình được đồng bộ hai chiều. Lệnh cần quyền thì hỏi bạn, trừ khi khớp một rule đã cho phép. Chế độ headless không có ai để hỏi nên việc chưa được phép sẽ bị bỏ qua.",
+    "Đăng nhập một lần bằng phiên tương tác trước khi dùng headless. Trong CI, ghi rõ --mode và cấp quyền theo từng lệnh thay vì --dangerously-skip-permissions. Exit code 0 chưa chắc là xong việc: đọc cả stderr xem có tool nào bị từ chối.",
+    "The CLI and the desktop app run the same agent engine, and permissions and settings sync both ways. Actions that need permission ask you first unless they match an allow rule. Headless mode has nobody to ask, so anything not allowed is skipped.",
+    "Sign in once in an interactive session before going headless. In CI, set --mode explicitly and allow individual commands instead of using --dangerously-skip-permissions. Exit code 0 doesn't prove the job was done: check stderr for refused tools.",
+    ["Terminal", `agy --mode plan
+
+# headless, JSON output
+agy -p "explain the failing tests" --output-format json`]),
   copilot: D("Extension gửi đoạn code quanh con trỏ và file liên quan tới dịch vụ để nhận completion. Agent mode lặp việc sửa và chạy lệnh ngay trong IDE. Coding agent chạy trong môi trường GitHub Actions rồi mở pull request.",
     "Đặt quy ước vào .github/copilot-instructions.md. Quản trị viên nên cấu hình content exclusion cho file nhạy cảm. Pull request do agent mở vẫn cần người review như mọi pull request khác.",
     "The extension sends code around the cursor and related files to the service for completions. Agent mode iterates on edits and commands inside the IDE. The coding agent runs in a GitHub Actions environment and opens a pull request.",
