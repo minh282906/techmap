@@ -489,3 +489,12 @@ const LINKS = {
     "github-actions": "github", "github-pages": "github", "copilot": "github", "redux": "react", "zustand": "react", "tanstack-query": "react vue svelte solidjs angular", "prisma": "nodejs", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
   }
 };
+
+// Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
+const PEERS = [
+  ["python", "javascript", "typescript", "php", "ruby", "lua"],
+  ["go", "java", "csharp", "scala", "elixir", "haskell", "pascal"],
+  ["c", "cpp", "rust", "zig"],
+  ["r", "julia", "solidity"],
+  ["express", "nestjs"]
+];

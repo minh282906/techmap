@@ -216,7 +216,7 @@ const compareTable = (s) => `
     </table>`;
 // Bảng của một ga: so ga đang mở với từng ga thay thế được cho nó, ga cùng nhóm đứng trước.
 function versusTable(s, t, to = "doc-", together = false) {
-  const at = lang === "en" ? 2 : 0, group = s.groups.find((g) => g[1].includes(t))[1], rows = [];
+  const at = lang === "en" ? 2 : 0, peers = PEERS.find((p) => p.includes(t.id)), group = peers ? peers.map((id) => s.techs.find((x) => x.id === id)) : s.groups.find((g) => g[1].includes(t))[1], rows = [];
   for (const line of lines) for (const o of line.techs) {
     const straight = VERSUS[`${t.id}/${o.id}`], pair = straight || VERSUS[`${o.id}/${t.id}`];
     if (pair && together === TOGETHER.has(`${straight ? t.id : o.id}/${straight ? o.id : t.id}`)) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);

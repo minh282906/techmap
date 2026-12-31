@@ -90,16 +90,26 @@ const STAGES = [
   {
     id: "ngon-ngu", name: "Ngôn ngữ lập trình & định dạng", ask: "Viết code và ghi dữ liệu bằng gì?",
     analogy: "Ngôn ngữ mà cả bếp dùng để viết công thức.",
-    what: "Mọi phần mềm đều được viết bằng một ngôn ngữ nào đó. Bạn thường chọn theo thứ mình muốn làm, vì mỗi ngôn ngữ mạnh ở một mảng và kéo theo bộ công cụ riêng. Nhánh cuối là các định dạng: Markdown, LaTeX để viết tài liệu, JSON, YAML để ghi dữ liệu. Chúng đi cùng code nhưng không phải ngôn ngữ lập trình.",
+    what: "Mọi phần mềm đều được viết bằng một ngôn ngữ nào đó. Bạn thường chọn theo thứ mình muốn làm, vì mỗi ngôn ngữ mạnh ở một mảng và kéo theo bộ công cụ riêng. Tuyến này có thêm các định dạng: Markdown, LaTeX để viết tài liệu, JSON, YAML để ghi dữ liệu. Chúng đi cùng code nhưng không phải ngôn ngữ lập trình.",
     need: "Luôn cần. Một sản phẩm có thể dùng hai, ba ngôn ngữ cho các phần khác nhau.",
     pick: "Làm web thì học JavaScript rồi TypeScript. Làm dữ liệu, AI hoặc tự động hóa thì học Python.",
     groups: [
-      ["Ngôn ngữ kịch bản, web", [
+      ["Dữ liệu, tự động hóa", [
         T("python", "Python", "Ngôn ngữ thông dịch, dynamic typing", "Ngôn ngữ bậc cao, dynamic và strong typing, chạy bytecode trên CPython. Phần tính toán nặng thường giao cho extension C/C++/Rust như NumPy, PyTorch, Polars.",
           ["Cú pháp gọn, iteration nhanh", "Hệ sinh thái ML và data mạnh nhất", "Dễ gắn native extension qua C API, PyO3"],
           ["GIL ở build mặc định chặn CPU-bound multithreading", "Throughput thuần Python thấp hơn Go, Java, Rust", "Packaging phân mảnh"],
           "ML/AI, xử lý dữ liệu, tự động hóa, backend I/O-bound.", "Service CPU-bound độ trễ thấp, hoặc code chạy phía client.", "https://www.python.org",
           "CPython là implementation chuẩn, còn Python là đặc tả ngôn ngữ. Django và FastAPI là framework chạy trên đó."),
+        T("r", "R", "Ngôn ngữ cho thống kê", "Ngôn ngữ vectorized cho thống kê và trực quan hóa, data frame là kiểu cơ bản. CRAN và Bioconductor có package cho hầu hết phương pháp thống kê.",
+          ["Package thống kê đầy đủ nhất", "ggplot2, tidyverse mạnh", "Báo cáo reproducible bằng Quarto"],
+          ["Dữ liệu nằm trọn trong RAM", "Vòng lặp thuần R chậm", "Khó đưa vào hệ thống production"],
+          "Phân tích thống kê, sinh tin học, nghiên cứu.", "Backend, deep learning hoặc phần mềm đa dụng: dùng Python.", "https://www.r-project.org"),
+        T("julia", "Julia", "Ngôn ngữ cho tính toán khoa học", "Ngôn ngữ dynamic typing, JIT qua LLVM với multiple dispatch. Hướng tới cú pháp gần toán học nhưng tốc độ gần C cho numerical computing.",
+          ["Tốc độ gần C mà không cần viết extension", "Multiple dispatch giúp thư viện ghép nhau tốt", "SciML mạnh về phương trình vi phân"],
+          ["Độ trễ biên dịch ở lần chạy đầu", "Hệ sinh thái nhỏ hơn Python nhiều"],
+          "Mô phỏng, tối ưu hóa, phương trình vi phân, HPC.", "Deep learning phổ thông hoặc web: dùng Python.", "https://julialang.org")
+      ]],
+      ["Web, kịch bản", [
         T("javascript", "JavaScript", "Ngôn ngữ kịch bản, dynamic typing", "Hiện thực của chuẩn ECMAScript, single-threaded với event loop và non-blocking I/O. Chạy trong trình duyệt và trên runtime server như Node.js, Deno, Bun.",
           ["Ngôn ngữ native của trình duyệt", "Chia sẻ code giữa client và server", "Registry npm lớn nhất"],
           ["Weak typing, implicit coercion dễ sinh lỗi runtime", "Tác vụ CPU-bound chặn event loop", "Toolchain thay đổi nhanh"],
@@ -122,53 +132,27 @@ const STAGES = [
           ["Standard library tối giản", "Biến global theo mặc định, chỉ số bắt đầu từ 1", "Phân mảnh giữa Lua 5.x và LuaJIT"],
           "Script trong game, cấu hình Neovim, mở rộng Nginx, Redis.", "Ứng dụng độc lập cần nhiều thư viện.", "https://www.lua.org")
       ]],
-      ["Ngôn ngữ biên dịch: backend, desktop, lập trình hàm", [
+      ["Biên dịch ra mã máy", [
         T("go", "Go", "Ngôn ngữ biên dịch, static typing, có GC", "Biên dịch AOT ra static binary, concurrency theo CSP với goroutine và channel trên scheduler M:N. GC concurrent ưu tiên độ trễ thấp.",
           ["Goroutine nhẹ, concurrency có sẵn trong ngôn ngữ", "Static binary, cross-compile dễ", "Compile nhanh, tooling chuẩn sẵn"],
           ["Xử lý lỗi if err != nil lặp lại nhiều", "Type system đơn giản, không có sum type", "Overhead của GC"],
           "Network service, API tải cao, CLI, hạ tầng cloud-native.", "ML, GUI, hoặc hệ thống không chấp nhận GC.", "https://go.dev"),
-        T("java", "Java", "Ngôn ngữ OOP, static typing, chạy trên JVM", "Biên dịch ra bytecode chạy trên JVM, tối ưu bằng JIT nhiều tầng. Nhiều lựa chọn GC (G1, ZGC) và virtual thread từ Java 21.",
-          ["JVM trưởng thành, throughput cao sau warm-up", "Backward compatibility tốt, có LTS", "Profiling và observability mạnh (JFR)"],
-          ["Memory footprint và thời gian khởi động lớn", "Cú pháp dài dòng hơn Kotlin"],
-          "Backend enterprise, hệ thống giao dịch, big data (Spark, Kafka).", "Serverless nhạy với cold start mà không dùng GraalVM native image.", "https://dev.java"),
-        T("csharp", "C#", "Ngôn ngữ OOP, static typing, chạy trên .NET", "Biên dịch ra IL chạy trên CLR với JIT, hoặc Native AOT. Có LINQ, async/await, struct và Span để kiểm soát cấp phát bộ nhớ.",
-          ["async/await và LINQ tích hợp sâu", "Một stack cho web, desktop, Unity", "Span và struct giúp giảm cấp phát"],
-          ["Gắn với hệ sinh thái .NET", "UI desktop đa nền tảng phân mảnh"],
-          "Backend ASP.NET Core, ứng dụng Windows, game Unity.", "Đội không dùng .NET, hoặc workload ML.", "https://learn.microsoft.com/dotnet/csharp/"),
-        T("scala", "Scala", "Ngôn ngữ hàm kết hợp OOP trên JVM", "Static typing trên JVM, kết hợp functional programming với OOP. Type system mạnh: higher-kinded type, given/using, union type ở Scala 3.",
-          ["Type system biểu đạt cao", "Ngôn ngữ gốc của Apache Spark", "Dùng được mọi thư viện Java"],
-          ["Learning curve dốc", "Compile chậm", "Phân mảnh giữa Scala 2 và 3"],
-          "Data engineering với Spark, hệ thống phân tán, domain phức tạp.", "Đội JVM chỉ cần cú pháp gọn: Kotlin dễ tiếp cận hơn.", "https://www.scala-lang.org"),
-        T("elixir", "Elixir", "Ngôn ngữ hàm trên máy ảo Erlang", "Functional, dynamic typing, chạy trên BEAM. Concurrency theo actor model với process siêu nhẹ, OTP supervisor tự khởi động lại process lỗi.",
-          ["Hàng triệu process đồng thời, latency ổn định", "Fault tolerance nhờ OTP supervisor", "Phoenix LiveView cho UI realtime"],
-          ["Chậm với tính toán CPU-bound", "Cộng đồng và nhân sự ít"],
-          "Chat, realtime, IoT, hệ thống cần uptime cao.", "Tính toán số nặng hoặc đội khó tuyển người.", "https://elixir-lang.org"),
-        T("haskell", "Haskell", "Ngôn ngữ hàm thuần túy", "Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.",
-          ["Type system bắt được nhiều lỗi logic", "Purity giúp suy luận và test dễ"],
-          ["Learning curve rất dốc", "Lazy evaluation gây space leak khó đoán", "Ít thư viện, ít việc làm"],
-          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org"),
-        T("pascal", "Pascal", "Ngôn ngữ thủ tục, static typing, dùng để dạy học", "Cú pháp rõ ràng, gần tiếng Anh, thiết kế để dạy lập trình có cấu trúc. Bản hướng đối tượng gọi là Object Pascal, dùng trong Delphi và Free Pascal, biên dịch ra mã máy.",
-          ["Cú pháp rõ, kiểu chặt, hợp để học thuật toán", "Biên dịch rất nhanh, ra một file chạy độc lập", "Delphi và Lazarus kéo thả làm app desktop nhanh"],
-          ["Cộng đồng và thư viện nhỏ hơn nhiều so với trước", "Ít việc làm, chủ yếu bảo trì phần mềm cũ", "Delphi là phần mềm thương mại"],
-          "Học thuật toán, bảo trì phần mềm Delphi, app desktop nội bộ.", "Dự án mới cần thư viện web, AI hoặc dễ tuyển người.", "https://www.freepascal.org")
-      ]],
-      ["Ngôn ngữ hệ thống", [
-        T("c", "C", "Ngôn ngữ hệ thống mức thấp", "Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.",
-          ["ABI ổn định, gọi được từ mọi ngôn ngữ", "Runtime tối thiểu, chạy trên mọi vi điều khiển", "Kiểm soát chính xác memory layout"],
-          ["Không có memory safety, dễ buffer overflow", "Standard library rất nhỏ, không có generic đúng nghĩa"],
-          "Kernel, driver, embedded, thư viện cần C ABI.", "Ứng dụng nghiệp vụ, hoặc code mới xử lý input không tin cậy: cân nhắc Rust.", "https://www.c-language.org"),
-        T("cpp", "C++", "Ngôn ngữ hệ thống, quản lý bộ nhớ thủ công", "Biên dịch native, quản lý tài nguyên bằng RAII, template lập trình generic lúc compile. Kiểm soát trực tiếp memory layout, SIMD và phần cứng.",
-          ["Kiểm soát tối đa bộ nhớ và phần cứng", "Trừu tượng mà không tốn thêm hiệu năng", "Codebase có sẵn khổng lồ: engine, HPC, embedded"],
-          ["Undefined behavior, lỗi memory safety", "Build system và dependency phân mảnh", "Compile chậm"],
-          "Game engine, HPC, embedded, xử lý độ trễ cực thấp.", "Web backend hoặc CRUD, nơi memory safety quan trọng hơn hiệu năng.", "https://isocpp.org"),
         T("rust", "Rust", "Ngôn ngữ hệ thống, memory safety không GC", "Biên dịch qua LLVM, đảm bảo memory safety và thread safety bằng ownership, borrowing và lifetime lúc compile. Zero-cost abstraction, không có GC.",
           ["Memory safety lúc compile, không cần GC", "Hiệu năng ngang C/C++", "Enum, pattern matching và Cargo rất tốt"],
           ["Learning curve dốc vì borrow checker", "Compile chậm", "Async phân mảnh theo runtime"],
           "Hệ thống, CLI, WASM, service cần tail latency ổn định.", "Prototype cần iteration nhanh, CRUD thông thường.", "https://www.rust-lang.org"),
+        T("c", "C", "Ngôn ngữ hệ thống mức thấp", "Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.",
+          ["ABI ổn định, gọi được từ mọi ngôn ngữ", "Runtime tối thiểu, chạy trên mọi vi điều khiển", "Kiểm soát chính xác memory layout"],
+          ["Không có memory safety, dễ buffer overflow", "Standard library rất nhỏ, không có generic đúng nghĩa"],
+          "Kernel, driver, embedded, thư viện cần C ABI.", "Ứng dụng nghiệp vụ, hoặc code mới xử lý input không tin cậy: cân nhắc Rust.", "https://www.c-language.org"),
         T("zig", "Zig", "Ngôn ngữ hệ thống, thay thế C", "Quản lý bộ nhớ thủ công qua allocator truyền tường minh, không có control flow ẩn. comptime chạy code lúc compile thay cho macro và generic.",
           ["Interop trực tiếp với C, import được header", "comptime thay macro", "Cross-compile có sẵn, dùng làm C compiler"],
           ["Chưa tới 1.0, còn breaking change", "Không đảm bảo memory safety như Rust", "Hệ sinh thái nhỏ"],
-          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org")
+          "Thay C trong công cụ, thiết bị nhúng, cross-compile dự án C.", "Production cần API ổn định lâu dài.", "https://ziglang.org"),
+        T("pascal", "Pascal", "Ngôn ngữ thủ tục, static typing, dùng để dạy học", "Cú pháp rõ ràng, gần tiếng Anh, thiết kế để dạy lập trình có cấu trúc. Bản hướng đối tượng gọi là Object Pascal, dùng trong Delphi và Free Pascal, biên dịch ra mã máy.",
+          ["Cú pháp rõ, kiểu chặt, hợp để học thuật toán", "Biên dịch rất nhanh, ra một file chạy độc lập", "Delphi và Lazarus kéo thả làm app desktop nhanh"],
+          ["Cộng đồng và thư viện nhỏ hơn nhiều so với trước", "Ít việc làm, chủ yếu bảo trì phần mềm cũ", "Delphi là phần mềm thương mại"],
+          "Học thuật toán, bảo trì phần mềm Delphi, app desktop nội bộ.", "Dự án mới cần thư viện web, AI hoặc dễ tuyển người.", "https://www.freepascal.org")
       ]],
       ["Mã bậc thấp", [
         T("assembly", "Assembly", "Ngôn ngữ viết từng lệnh của CPU", "Hợp ngữ: mỗi dòng gần như ứng với một lệnh máy, assembler dịch sang mã máy. Mỗi kiến trúc CPU có bộ lệnh riêng: x86-64, ARM64, RISC-V. Cùng một CPU còn có nhiều cú pháp, như NASM và GNU as.",
@@ -180,29 +164,35 @@ const STAGES = [
           ["Không tự sửa được trang, phải gọi qua JavaScript", "Truyền chuỗi, mảng phải qua bộ nhớ chung", "Debug khó hơn JavaScript"],
           "Game, sửa ảnh và video, CAD, chạy model AI trong trình duyệt.", "Web form, blog, bán hàng: JavaScript là đủ.", "https://webassembly.org")
       ]],
-      ["Di động", [
-        T("swift", "Swift", "Ngôn ngữ biên dịch cho hệ Apple, dùng ARC", "Biên dịch qua LLVM, quản lý bộ nhớ bằng ARC. Ưu tiên value type, protocol-oriented, optional an toàn và structured concurrency với actor.",
-          ["Truy cập đầy đủ SDK của Apple", "Optional và strict concurrency bắt lỗi sớm", "Interop tốt với Objective-C, C"],
-          ["Hệ sinh thái ngoài Apple còn nhỏ", "Compile chậm khi type inference phức tạp"],
-          "Ứng dụng iOS, macOS, watchOS, visionOS native.", "Codebase đa nền tảng Android và web.", "https://www.swift.org"),
-        T("kotlin", "Kotlin", "Ngôn ngữ static typing trên JVM, null safety", "Chạy trên JVM, Native và JS/WASM. Có null safety trong type system, coroutine cho async và interop hai chiều với Java. Kotlin Multiplatform chia sẻ business logic.",
-          ["Null safety có sẵn trong hệ thống kiểu", "Coroutine và Flow", "Interop hoàn toàn với Java"],
-          ["Compile chậm hơn Java ở module lớn", "Debug coroutine khó hơn code tuần tự"],
-          "Android native, backend JVM, chia sẻ logic đa nền tảng.", "Đội Java thuần không có lý do chuyển đổi.", "https://kotlinlang.org"),
-        T("dart", "Dart", "Ngôn ngữ OOP, có null safety, tối ưu cho UI", "JIT khi phát triển để hot reload, AOT ra mã máy khi release. Concurrency bằng isolate không chia sẻ bộ nhớ. Null safety chặt chẽ: biến khai báo không null thì chắc chắn không bao giờ null.",
-          ["Hot reload khi viết, biên dịch AOT khi phát hành", "Null safety được bảo đảm cả lúc chạy", "Isolate tránh data race"],
-          ["Gần như chỉ dùng trong Flutter", "Hệ sinh thái server nhỏ"],
-          "Ứng dụng Flutter.", "Backend hoặc dự án không dùng Flutter.", "https://dart.dev")
+      ["Backend, lập trình hàm", [
+        T("java", "Java", "Ngôn ngữ OOP, static typing, chạy trên JVM", "Biên dịch ra bytecode chạy trên JVM, tối ưu bằng JIT nhiều tầng. Nhiều lựa chọn GC (G1, ZGC) và virtual thread từ Java 21.",
+          ["JVM trưởng thành, throughput cao sau warm-up", "Backward compatibility tốt, có LTS", "Profiling và observability mạnh (JFR)"],
+          ["Memory footprint và thời gian khởi động lớn", "Cú pháp dài dòng hơn Kotlin"],
+          "Backend enterprise, hệ thống giao dịch, big data (Spark, Kafka).", "Serverless nhạy với cold start mà không dùng GraalVM native image.", "https://dev.java"),
+        T("scala", "Scala", "Ngôn ngữ hàm kết hợp OOP trên JVM", "Static typing trên JVM, kết hợp functional programming với OOP. Type system mạnh: higher-kinded type, given/using, union type ở Scala 3.",
+          ["Type system biểu đạt cao", "Ngôn ngữ gốc của Apache Spark", "Dùng được mọi thư viện Java"],
+          ["Learning curve dốc", "Compile chậm", "Phân mảnh giữa Scala 2 và 3"],
+          "Data engineering với Spark, hệ thống phân tán, domain phức tạp.", "Đội JVM chỉ cần cú pháp gọn: Kotlin dễ tiếp cận hơn.", "https://www.scala-lang.org"),
+        T("elixir", "Elixir", "Ngôn ngữ hàm trên máy ảo Erlang", "Functional, dynamic typing, chạy trên BEAM. Concurrency theo actor model với process siêu nhẹ, OTP supervisor tự khởi động lại process lỗi.",
+          ["Hàng triệu process đồng thời, latency ổn định", "Fault tolerance nhờ OTP supervisor", "Phoenix LiveView cho UI realtime"],
+          ["Chậm với tính toán CPU-bound", "Cộng đồng và nhân sự ít"],
+          "Chat, realtime, IoT, hệ thống cần uptime cao.", "Tính toán số nặng hoặc đội khó tuyển người.", "https://elixir-lang.org"),
+        T("haskell", "Haskell", "Ngôn ngữ hàm thuần túy", "Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.",
+          ["Type system bắt được nhiều lỗi logic", "Purity giúp suy luận và test dễ"],
+          ["Learning curve rất dốc", "Lazy evaluation gây space leak khó đoán", "Ít thư viện, ít việc làm"],
+          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org")
       ]],
-      ["Dữ liệu, blockchain", [
-        T("r", "R", "Ngôn ngữ cho thống kê", "Ngôn ngữ vectorized cho thống kê và trực quan hóa, data frame là kiểu cơ bản. CRAN và Bioconductor có package cho hầu hết phương pháp thống kê.",
-          ["Package thống kê đầy đủ nhất", "ggplot2, tidyverse mạnh", "Báo cáo reproducible bằng Quarto"],
-          ["Dữ liệu nằm trọn trong RAM", "Vòng lặp thuần R chậm", "Khó đưa vào hệ thống production"],
-          "Phân tích thống kê, sinh tin học, nghiên cứu.", "Backend, deep learning hoặc phần mềm đa dụng: dùng Python.", "https://www.r-project.org"),
-        T("julia", "Julia", "Ngôn ngữ cho tính toán khoa học", "Ngôn ngữ dynamic typing, JIT qua LLVM với multiple dispatch. Hướng tới cú pháp gần toán học nhưng tốc độ gần C cho numerical computing.",
-          ["Tốc độ gần C mà không cần viết extension", "Multiple dispatch giúp thư viện ghép nhau tốt", "SciML mạnh về phương trình vi phân"],
-          ["Độ trễ biên dịch ở lần chạy đầu", "Hệ sinh thái nhỏ hơn Python nhiều"],
-          "Mô phỏng, tối ưu hóa, phương trình vi phân, HPC.", "Deep learning phổ thông hoặc web: dùng Python.", "https://julialang.org"),
+      ["Desktop, game", [
+        T("csharp", "C#", "Ngôn ngữ OOP, static typing, chạy trên .NET", "Biên dịch ra IL chạy trên CLR với JIT, hoặc Native AOT. Có LINQ, async/await, struct và Span để kiểm soát cấp phát bộ nhớ.",
+          ["async/await và LINQ tích hợp sâu", "Một stack cho web, desktop, Unity", "Span và struct giúp giảm cấp phát"],
+          ["Gắn với hệ sinh thái .NET", "UI desktop đa nền tảng phân mảnh"],
+          "Backend ASP.NET Core, ứng dụng Windows, game Unity.", "Đội không dùng .NET, hoặc workload ML.", "https://learn.microsoft.com/dotnet/csharp/"),
+        T("cpp", "C++", "Ngôn ngữ hệ thống, quản lý bộ nhớ thủ công", "Biên dịch native, quản lý tài nguyên bằng RAII, template lập trình generic lúc compile. Kiểm soát trực tiếp memory layout, SIMD và phần cứng.",
+          ["Kiểm soát tối đa bộ nhớ và phần cứng", "Trừu tượng mà không tốn thêm hiệu năng", "Codebase có sẵn khổng lồ: engine, HPC, embedded"],
+          ["Undefined behavior, lỗi memory safety", "Build system và dependency phân mảnh", "Compile chậm"],
+          "Game engine, HPC, embedded, xử lý độ trễ cực thấp.", "Web backend hoặc CRUD, nơi memory safety quan trọng hơn hiệu năng.", "https://isocpp.org")
+      ]],
+      ["Blockchain", [
         T("solidity", "Solidity", "Ngôn ngữ smart contract cho EVM", "Static typing, biên dịch ra bytecode EVM chạy trên Ethereum và các chain tương thích. Mỗi lệnh tốn gas, contract gần như bất biến sau khi deploy.",
           ["Chuẩn của hệ EVM", "Tooling tốt: Foundry, Hardhat", "Thư viện audit sẵn OpenZeppelin"],
           ["Lỗi sau deploy khó sửa, mất tiền thật", "Gas giới hạn cách thiết kế"],
@@ -225,6 +215,20 @@ const STAGES = [
           ["Dễ đọc, viết được comment", "Chuỗi nhiều dòng gọn, hợp để nhúng script", "Docker Compose, Kubernetes, GitHub Actions đều dùng"],
           ["Thụt lề sai là lỗi hoặc sai nghĩa", "Tự đoán kiểu: no có thể thành false", "Đặc tả dài, mỗi thư viện hiểu hơi khác nhau"],
           "Cấu hình CI/CD, container, hạ tầng, do người viết tay.", "Trao đổi dữ liệu giữa chương trình: JSON nhanh và chặt hơn.", "https://yaml.org")
+      ]],
+      ["Di động", [
+        T("swift", "Swift", "Ngôn ngữ biên dịch cho hệ Apple, dùng ARC", "Biên dịch qua LLVM, quản lý bộ nhớ bằng ARC. Ưu tiên value type, protocol-oriented, optional an toàn và structured concurrency với actor.",
+          ["Truy cập đầy đủ SDK của Apple", "Optional và strict concurrency bắt lỗi sớm", "Interop tốt với Objective-C, C"],
+          ["Hệ sinh thái ngoài Apple còn nhỏ", "Compile chậm khi type inference phức tạp"],
+          "Ứng dụng iOS, macOS, watchOS, visionOS native.", "Codebase đa nền tảng Android và web.", "https://www.swift.org"),
+        T("kotlin", "Kotlin", "Ngôn ngữ static typing trên JVM, null safety", "Chạy trên JVM, Native và JS/WASM. Có null safety trong type system, coroutine cho async và interop hai chiều với Java. Kotlin Multiplatform chia sẻ business logic.",
+          ["Null safety có sẵn trong hệ thống kiểu", "Coroutine và Flow", "Interop hoàn toàn với Java"],
+          ["Compile chậm hơn Java ở module lớn", "Debug coroutine khó hơn code tuần tự"],
+          "Android native, backend JVM, chia sẻ logic đa nền tảng.", "Đội Java thuần không có lý do chuyển đổi.", "https://kotlinlang.org"),
+        T("dart", "Dart", "Ngôn ngữ OOP, có null safety, tối ưu cho UI", "JIT khi phát triển để hot reload, AOT ra mã máy khi release. Concurrency bằng isolate không chia sẻ bộ nhớ. Null safety chặt chẽ: biến khai báo không null thì chắc chắn không bao giờ null.",
+          ["Hot reload khi viết, biên dịch AOT khi phát hành", "Null safety được bảo đảm cả lúc chạy", "Isolate tránh data race"],
+          ["Gần như chỉ dùng trong Flutter", "Hệ sinh thái server nhỏ"],
+          "Ứng dụng Flutter.", "Backend hoặc dự án không dùng Flutter.", "https://dart.dev")
       ]]
     ]
   },
@@ -414,6 +418,16 @@ const STAGES = [
           ["Miễn phí, mã nguồn mở", "Bản cài mingw có sẵn compiler", "Dùng được nhiều compiler khác nhau"],
           ["Giao diện cũ", "Nhiều năm mới có một bản phát hành", "Gợi ý code kém Visual Studio, CLion"],
           "Học C/C++, project nhỏ, cần cùng một IDE trên Windows và Linux.", "Dự án lớn dùng CMake: CLion, Visual Studio hoặc VS Code.", "https://www.codeblocks.org"),
+        T("colab", "Google Colab", "Notebook Jupyter chạy trên máy của Google", "Mở trình duyệt là viết Python được ngay, không cài gì. Code chạy trên máy ảo của Google, có lượt dùng GPU, TPU miễn phí. Notebook lưu trong Google Drive và chia sẻ như Google Docs.",
+          ["Không phải cài đặt", "Có GPU miễn phí để học AI", "Chia sẻ bằng một đường link"],
+          ["Máy ảo bị xóa khi để không hoặc hết giờ", "GPU miễn phí không phải lúc nào cũng có", "Cần Internet và tài khoản Google"],
+          "Học Python, học AI, thử model khi máy yếu, gửi bài cho người khác chạy.", "Dữ liệu nhạy cảm, việc chạy nhiều ngày: Jupyter trên máy hoặc server của mình.", "https://colab.research.google.com",
+          "File lưu trong máy ảo sẽ mất khi phiên kết thúc. Muốn giữ thì chép vào Google Drive hoặc tải về."),
+        T("jupyter", "Jupyter", "Notebook chạy code từng ô trong trình duyệt", "JupyterLab là giao diện web, code chạy trong một tiến trình riêng gọi là kernel. Notebook .ipynb gộp code, kết quả, biểu đồ và chữ Markdown. Hay dùng nhất với Python, có kernel cho R, Julia và nhiều ngôn ngữ khác.",
+          ["Thấy kết quả ngay dưới từng đoạn code", "Gộp code, biểu đồ và ghi chú trong một file", "Chạy được trên máy hoặc server từ xa"],
+          ["Chạy ô sai thứ tự dễ ra kết quả khó lặp lại", "File .ipynb khó xem diff trong Git"],
+          "Phân tích dữ liệu, thử model, làm báo cáo, dạy học.", "Viết app hoặc thư viện nhiều file: VS Code, PyCharm.", "https://jupyter.org",
+          "Jupyter Notebook là giao diện gọn, mỗi lần một file. JupyterLab là giao diện đầy đủ hơn của cùng dự án. Cả hai mở chung file .ipynb."),
         T("rstudio", "RStudio", "IDE dành cho R", "IDE của Posit cho ngôn ngữ R: khung code, console, danh sách biến và biểu đồ nằm chung một màn hình. Chạy được cả Python, viết báo cáo bằng Quarto hoặc R Markdown. Có bản cài trên máy và bản Server mở qua trình duyệt.",
           ["Xem bảng, biến và biểu đồ ngay cạnh code", "Xuất báo cáo HTML, PDF, Word từ code", "Bản mã nguồn mở miễn phí, chạy trên Windows, macOS, Linux"],
           ["Mạnh nhất với R, ngôn ngữ khác thì kém editor đa năng", "Phải cài R riêng", "Ít extension hơn VS Code nhiều"],
@@ -426,17 +440,7 @@ const STAGES = [
         T("thonny", "Thonny", "IDE Python cho người mới học", "Bản cài cho Windows và macOS có sẵn Python, mở lên là gõ được ngay. Chạy từng bước để thấy Python tính biểu thức và gọi hàm ra sao. Nạp được code MicroPython vào mạch như Raspberry Pi Pico, ESP32, micro:bit.",
           ["Cài một lần là có cả Python", "Chạy từng bước không cần đặt breakpoint", "Nạp code MicroPython vào mạch rất dễ"],
           ["Giao diện đơn sơ", "Không hợp dự án nhiều file", "Ít plugin, gợi ý code đơn giản"],
-          "Học Python từ đầu, dạy học, làm mạch với MicroPython.", "Đã quen Python, làm dự án thật: VS Code, PyCharm. Phân tích dữ liệu: Spyder, Jupyter.", "https://thonny.org"),
-        T("jupyter", "Jupyter", "Notebook chạy code từng ô trong trình duyệt", "JupyterLab là giao diện web, code chạy trong một tiến trình riêng gọi là kernel. Notebook .ipynb gộp code, kết quả, biểu đồ và chữ Markdown. Hay dùng nhất với Python, có kernel cho R, Julia và nhiều ngôn ngữ khác.",
-          ["Thấy kết quả ngay dưới từng đoạn code", "Gộp code, biểu đồ và ghi chú trong một file", "Chạy được trên máy hoặc server từ xa"],
-          ["Chạy ô sai thứ tự dễ ra kết quả khó lặp lại", "File .ipynb khó xem diff trong Git"],
-          "Phân tích dữ liệu, thử model, làm báo cáo, dạy học.", "Viết app hoặc thư viện nhiều file: VS Code, PyCharm.", "https://jupyter.org",
-          "Jupyter Notebook là giao diện gọn, mỗi lần một file. JupyterLab là giao diện đầy đủ hơn của cùng dự án. Cả hai mở chung file .ipynb."),
-        T("colab", "Google Colab", "Notebook Jupyter chạy trên máy của Google", "Mở trình duyệt là viết Python được ngay, không cài gì. Code chạy trên máy ảo của Google, có lượt dùng GPU, TPU miễn phí. Notebook lưu trong Google Drive và chia sẻ như Google Docs.",
-          ["Không phải cài đặt", "Có GPU miễn phí để học AI", "Chia sẻ bằng một đường link"],
-          ["Máy ảo bị xóa khi để không hoặc hết giờ", "GPU miễn phí không phải lúc nào cũng có", "Cần Internet và tài khoản Google"],
-          "Học Python, học AI, thử model khi máy yếu, gửi bài cho người khác chạy.", "Dữ liệu nhạy cảm, việc chạy nhiều ngày: Jupyter trên máy hoặc server của mình.", "https://colab.research.google.com",
-          "File lưu trong máy ảo sẽ mất khi phiên kết thúc. Muốn giữ thì chép vào Google Drive hoặc tải về.")
+          "Học Python từ đầu, dạy học, làm mạch với MicroPython.", "Đã quen Python, làm dự án thật: VS Code, PyCharm. Phân tích dữ liệu: Spyder, Jupyter.", "https://thonny.org")
       ]]
     ]
   },
@@ -477,25 +481,6 @@ const STAGES = [
           "Dùng model Muse, muốn có rào chắn sẵn mà không phải cấu hình.", "Muốn đổi qua lại giữa nhiều hãng model: OpenCode.", "https://dev.meta.ai/docs/muse-code",
           "Muse Spark: tên model. Muse Code: công cụ chạy model đó.")
       ]],
-      ["IDE có AI, extension", [
-        T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
-          ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
-          ["Mã nguồn đóng, giá theo mức dùng", "Extension Microsoft độc quyền không dùng được", "Cập nhật chậm hơn VS Code gốc"],
-          "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://cursor.com"),
-        T("antigravity", "Antigravity IDE", "AI IDE độc lập của Google", "Editor riêng có completion nhiều dòng, bảng agent bên cạnh và duyệt diff ngay trong file. Ra mắt tháng 11/2025, dùng chung agent với Antigravity App và CLI. Không muốn đổi editor thì cài extension cho VS Code, JetBrains, Xcode hay Zed.",
-          ["Agent và completion nằm sẵn trong editor", "Dùng chung agent với Antigravity App, CLI", "Tích hợp model Gemini"],
-          ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],
-          "Tự viết code là chính, có gói Google và muốn AI ngay cạnh con trỏ.", "Chủ yếu giao việc cho nhiều agent rồi duyệt kết quả: Antigravity App.", "https://antigravity.google/product/antigravity-ide/",
-          "Antigravity App: app để giao việc và theo dõi nhiều agent. Antigravity CLI: bản chạy trong terminal."),
-        T("devin", "Devin Desktop", "AI IDE của Cognition, trước là Windsurf", "Windsurf đổi tên thành Devin Desktop từ tháng 6/2026. Gồm IDE đầy đủ và Agent Command Center để quản lý agent chạy local lẫn trên cloud.",
-          ["Quản lý agent local và cloud một chỗ", "Giao việc dài cho Devin chạy nền"],
-          ["Mã nguồn đóng, chi phí theo mức dùng", "Vừa đổi tên nên tài liệu cũ dễ gây nhầm"],
-          "Đội muốn giao cả issue cho agent chạy nền.", "Chỉ cần completion trong VS Code: GitHub Copilot.", "https://devin.ai"),
-        T("copilot", "GitHub Copilot", "AI assistant tích hợp GitHub và IDE", "Completion, chat và agent mode trong VS Code, Visual Studio, JetBrains, Neovim. Coding agent nhận issue và mở pull request, code review tự động trên GitHub.",
-          ["Tích hợp sâu với issue, pull request", "Hỗ trợ nhiều IDE nhất", "Quản trị policy cho doanh nghiệp"],
-          ["Mã nguồn đóng phía dịch vụ", "Giới hạn premium request theo gói", "Tính năng khác nhau giữa các IDE"],
-          "Tổ chức dùng GitHub, cần completion và quản trị tập trung.", "Code không được rời hạ tầng nội bộ.", "https://github.com/features/copilot")
-      ]],
       ["App desktop", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
           ["Claude Code có UI xem diff, chạy nhiều session", "Kết nối công cụ local bằng MCP"],
@@ -514,6 +499,25 @@ const STAGES = [
           ["Gọi nhanh từ mọi nơi bằng phím tắt", "Gắn với hệ sinh thái Google"],
           ["Là trợ lý chat, không phải coding agent", "Bản Windows ít tính năng hơn macOS"],
           "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App.", "https://gemini.google/desktop/")
+      ]],
+      ["IDE có AI, extension", [
+        T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
+          ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
+          ["Mã nguồn đóng, giá theo mức dùng", "Extension Microsoft độc quyền không dùng được", "Cập nhật chậm hơn VS Code gốc"],
+          "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://cursor.com"),
+        T("antigravity", "Antigravity IDE", "AI IDE độc lập của Google", "Editor riêng có completion nhiều dòng, bảng agent bên cạnh và duyệt diff ngay trong file. Ra mắt tháng 11/2025, dùng chung agent với Antigravity App và CLI. Không muốn đổi editor thì cài extension cho VS Code, JetBrains, Xcode hay Zed.",
+          ["Agent và completion nằm sẵn trong editor", "Dùng chung agent với Antigravity App, CLI", "Tích hợp model Gemini"],
+          ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],
+          "Tự viết code là chính, có gói Google và muốn AI ngay cạnh con trỏ.", "Chủ yếu giao việc cho nhiều agent rồi duyệt kết quả: Antigravity App.", "https://antigravity.google/product/antigravity-ide/",
+          "Antigravity App: app để giao việc và theo dõi nhiều agent. Antigravity CLI: bản chạy trong terminal."),
+        T("devin", "Devin Desktop", "AI IDE của Cognition, trước là Windsurf", "Windsurf đổi tên thành Devin Desktop từ tháng 6/2026. Gồm IDE đầy đủ và Agent Command Center để quản lý agent chạy local lẫn trên cloud.",
+          ["Quản lý agent local và cloud một chỗ", "Giao việc dài cho Devin chạy nền"],
+          ["Mã nguồn đóng, chi phí theo mức dùng", "Vừa đổi tên nên tài liệu cũ dễ gây nhầm"],
+          "Đội muốn giao cả issue cho agent chạy nền.", "Chỉ cần completion trong VS Code: GitHub Copilot.", "https://devin.ai"),
+        T("copilot", "GitHub Copilot", "AI assistant tích hợp GitHub và IDE", "Completion, chat và agent mode trong VS Code, Visual Studio, JetBrains, Neovim. Coding agent nhận issue và mở pull request, code review tự động trên GitHub.",
+          ["Tích hợp sâu với issue, pull request", "Hỗ trợ nhiều IDE nhất", "Quản trị policy cho doanh nghiệp"],
+          ["Mã nguồn đóng phía dịch vụ", "Giới hạn premium request theo gói", "Tính năng khác nhau giữa các IDE"],
+          "Tổ chức dùng GitHub, cần completion và quản trị tập trung.", "Code không được rời hạ tầng nội bộ.", "https://github.com/features/copilot")
       ]]
     ]
   },
@@ -652,10 +656,6 @@ const STAGES = [
     pick: "Ít người mà cần cả Android và iOS: Flutter hoặc React Native.",
     groups: [
       ["Di động đa nền tảng", [
-        T("flutter", "Flutter", "UI toolkit đa nền tảng, tự render", "Widget tree bất biến render bằng engine riêng (Impeller, Skia) thay vì widget của OS. Gọi API native qua platform channel hoặc FFI.",
-          ["UI đồng nhất từng pixel giữa các nền tảng", "Hot reload giữ state", "Một codebase cho mobile, desktop, web"],
-          ["App size lớn hơn native", "Tính năng OS mới phải chờ plugin", "Bản web nặng, SEO kém"],
-          "App mobile đa nền tảng có UI tùy biến cao.", "App dựa nhiều vào API native mới, hoặc web cần SEO.", "https://flutter.dev"),
         T("react-native", "React Native", "Framework mobile đa nền tảng, render view native", "React chạy trên Hermes, renderer Fabric ánh xạ component sang native view. JSI cho phép gọi native đồng bộ, không qua bridge JSON. Expo lo build và module.",
           ["Dùng lại kỹ năng React, TypeScript", "Render bằng native view thật", "Cập nhật OTA phần JavaScript"],
           ["Nâng cấp phiên bản dễ vỡ native dependency", "Animation nặng cần worklet (Reanimated)"],
@@ -664,17 +664,21 @@ const STAGES = [
         T("expo", "Expo", "Framework và công cụ build cho React Native", "Bộ thư viện native, router theo file và CLI cho React Native, được chính tài liệu React Native khuyên dùng. EAS build app trên cloud, nên làm app iOS được cả khi không có máy Mac.",
           ["Không phải tự đụng tới Xcode, Gradle phần lớn thời gian", "Xem app trên điện thoại thật bằng QR", "Cập nhật phần JavaScript không cần chờ duyệt store"],
           ["Build cloud bản miễn phí phải xếp hàng, có giới hạn", "Nâng SDK phải nâng nhiều package cùng lúc"],
-          "App React Native mới, nhóm nhỏ, máy Windows cần ra app iOS.", "App thiên về code native riêng hoặc không dùng React.", "https://expo.dev")
+          "App React Native mới, nhóm nhỏ, máy Windows cần ra app iOS.", "App thiên về code native riêng hoặc không dùng React.", "https://expo.dev"),
+        T("flutter", "Flutter", "UI toolkit đa nền tảng, tự render", "Widget tree bất biến render bằng engine riêng (Impeller, Skia) thay vì widget của OS. Gọi API native qua platform channel hoặc FFI.",
+          ["UI đồng nhất từng pixel giữa các nền tảng", "Hot reload giữ state", "Một codebase cho mobile, desktop, web"],
+          ["App size lớn hơn native", "Tính năng OS mới phải chờ plugin", "Bản web nặng, SEO kém"],
+          "App mobile đa nền tảng có UI tùy biến cao.", "App dựa nhiều vào API native mới, hoặc web cần SEO.", "https://flutter.dev")
       ]],
       ["Di động native", [
-        T("swiftui", "SwiftUI", "Framework UI declarative của Apple", "View là value type, mô tả UI theo state. Framework theo dõi dependency qua Observation và diff view tree. Interop hai chiều với UIKit, AppKit.",
-          ["Declarative, dùng chung cho mọi nền tảng Apple", "Nhận tính năng OS mới sớm nhất"],
-          ["API mới yêu cầu deployment target cao", "Khó debug invalidation và hiệu năng list lớn"],
-          "App Apple mới, widget, watchOS, visionOS.", "Phải hỗ trợ iOS cũ hoặc cần kiểm soát layout ở mức thấp: dùng UIKit.", "https://developer.apple.com/swiftui/"),
         T("jetpack-compose", "Jetpack Compose", "Toolkit UI declarative của Android", "Hàm @Composable phát ra UI tree, compiler plugin theo dõi state để recompose đúng phạm vi. Interop với View cũ. Compose Multiplatform mở rộng sang nền tảng khác.",
           ["Recomposition theo phạm vi, bỏ qua input không đổi", "Bỏ XML, preview ngay trong IDE", "Material 3 chính thức"],
           ["Stability và recomposition thừa khó tối ưu", "Bản debug chậm hơn release rõ rệt"],
-          "App Android mới, chuyển dần từ View.", "Codebase View ổn định, không có nhu cầu thay đổi.", "https://developer.android.com/compose")
+          "App Android mới, chuyển dần từ View.", "Codebase View ổn định, không có nhu cầu thay đổi.", "https://developer.android.com/compose"),
+        T("swiftui", "SwiftUI", "Framework UI declarative của Apple", "View là value type, mô tả UI theo state. Framework theo dõi dependency qua Observation và diff view tree. Interop hai chiều với UIKit, AppKit.",
+          ["Declarative, dùng chung cho mọi nền tảng Apple", "Nhận tính năng OS mới sớm nhất"],
+          ["API mới yêu cầu deployment target cao", "Khó debug invalidation và hiệu năng list lớn"],
+          "App Apple mới, widget, watchOS, visionOS.", "Phải hỗ trợ iOS cũ hoặc cần kiểm soát layout ở mức thấp: dùng UIKit.", "https://developer.apple.com/swiftui/")
       ]],
       ["Máy tính", [
         T("electron", "Electron", "Framework desktop trên Chromium và Node.js", "Main process chạy Node.js, mỗi cửa sổ là renderer Chromium cô lập, giao tiếp qua IPC và preload. Mỗi app đóng gói riêng một Chromium.",
@@ -740,31 +744,6 @@ const STAGES = [
     need: "Cần khi có tài khoản, dữ liệu dùng chung hoặc thanh toán. Trang chỉ để đọc thì không cần.",
     pick: "Chọn theo ngôn ngữ bạn đã biết. Python cần trang quản trị sẵn: Django. Python chỉ cần API: FastAPI.",
     groups: [
-      ["JavaScript runtime", [
-        T("nodejs", "Node.js", "JavaScript runtime trên V8", "Runtime server cho JavaScript trên V8 và libuv, I/O non-blocking theo event loop. Có sẵn test runner, fetch và chạy trực tiếp TypeScript bằng cách bỏ kiểu.",
-          ["Tương thích npm đầy đủ, có bản LTS", "Mạnh với I/O-bound nhiều kết nối"],
-          ["CPU-bound chặn event loop", "CommonJS và ESM song song gây rối"],
-          "API, realtime, tooling web, BFF.", "Tính toán nặng: Go, Rust hoặc worker riêng.", "https://nodejs.org"),
-        T("deno", "Deno", "Runtime JavaScript, TypeScript có phân quyền", "Runtime trên V8 viết bằng Rust, chạy TypeScript trực tiếp. Mặc định chặn file, mạng, env cho tới khi được cấp quyền. Có sẵn formatter, linter, test.",
-          ["Bảo mật theo permission", "Toolchain trọn bộ, TypeScript sẵn", "Bám chuẩn web API"],
-          ["Hệ sinh thái và hosting ít hơn Node.js", "Một số package npm native chưa chạy tốt"],
-          "Script TypeScript, edge function, dự án mới gọn.", "Codebase Node.js lớn phụ thuộc native addon.", "https://deno.com"),
-        T("bun", "Bun", "Runtime JavaScript trọn bộ", "Runtime trên JavaScriptCore, gộp package manager, bundler, test runner. Tương thích phần lớn API Node.js. Anthropic mua lại cuối 2025, vẫn là MIT.",
-          ["Khởi động và cài package rất nhanh", "Một binary thay nhiều tool", "Chạy TypeScript, JSX trực tiếp"],
-          ["Tương thích Node.js chưa trọn vẹn", "Ít được kiểm chứng ở production hơn Node.js"],
-          "Script, CLI, CI cần nhanh, dự án mới.", "Hệ thống quan trọng phụ thuộc package Node.js đặc thù.", "https://bun.com")
-      ]],
-      ["JavaScript / TypeScript", [
-        T("express", "Express", "Web framework tối giản cho Node.js", "Router và chuỗi middleware mỏng trên module http của Node.js. Không áp đặt kiến trúc, validation, ORM do bạn chọn.",
-          ["Middleware ecosystem lớn", "API nhỏ, dễ hiểu"],
-          ["Không có quy ước chung, codebase lớn dễ rối", "Throughput thấp hơn Fastify", "Thiếu validation và type sẵn"],
-          "API nhỏ, BFF, prototype Node.js.", "Codebase lớn cần cấu trúc: NestJS.", "https://expressjs.com",
-          "Node.js: Node.js là runtime, Express là framework chạy trên runtime đó."),
-        T("nestjs", "NestJS", "Framework backend có cấu trúc cho Node.js", "Kiến trúc module, controller, provider với dependency injection và decorator TypeScript. Chạy trên Express hoặc Fastify. Hỗ trợ GraphQL, WebSocket, message broker.",
-          ["Dependency injection và module boundary rõ", "Guard, interceptor, pipe gom phần xử lý dùng chung", "Hỗ trợ microservice transport"],
-          ["Nhiều boilerplate, phụ thuộc decorator metadata", "Learning curve cao hơn Express"],
-          "Backend TypeScript lớn, nhiều đội.", "API vài endpoint hoặc serverless cần cold start thấp.", "https://nestjs.com")
-      ]],
       ["Python", [
         T("django", "Django", "Web framework cho Python, có sẵn gần đủ mọi thứ", "Kiến trúc MTV, có sẵn ORM, migration, admin, auth, form và bảo vệ CSRF, XSS, SQL injection. Hỗ trợ WSGI và ASGI. API thường dùng cùng DRF.",
           ["Admin, auth, ORM, migration có sẵn", "Bảo mật mặc định tốt", "Quy ước rõ ràng, trưởng thành"],
@@ -779,33 +758,32 @@ const STAGES = [
           ["WSGI đồng bộ, async hạn chế", "Phải tự ghép nhiều phần, thiếu quy ước chung"],
           "App nhỏ, dashboard nội bộ, demo ML.", "API mới cần validation, async: FastAPI. Cần trọn bộ: Django.", "https://flask.palletsprojects.com")
       ]],
-      ["JVM, .NET", [
-        T("spring-boot", "Spring Boot", "Framework backend enterprise trên JVM", "IoC container kèm auto-configuration, embedded server và starter dependency. Spring Data, Security, Cloud và Actuator phủ hầu hết nhu cầu enterprise.",
-          ["Hệ sinh thái enterprise đầy đủ nhất trên JVM", "Quản lý transaction, security trưởng thành", "Actuator và Micrometer cho observability"],
-          ["Khởi động chậm, footprint lớn nếu không dùng native image", "Auto-configuration khó lần vết"],
-          "Hệ thống giao dịch, microservice enterprise, tích hợp phức tạp.", "Service nhỏ cần khởi động tức thì.", "https://spring.io/projects/spring-boot"),
-        T("ktor", "Ktor", "Framework server và HTTP client cho Kotlin", "Framework nhẹ của JetBrains, dựng server bằng DSL và coroutine. HTTP client chạy đa nền tảng, dùng tốt với Kotlin Multiplatform.",
-          ["Coroutine xuyên suốt, nhẹ hơn Spring", "Client dùng chung Android, iOS, server"],
-          ["Hệ sinh thái nhỏ hơn Spring nhiều", "Phải tự ghép DI, ORM"],
-          "Microservice Kotlin, client cho app đa nền tảng.", "Hệ thống enterprise cần tích hợp sẵn: Spring Boot.", "https://ktor.io"),
-        T("aspnet", "ASP.NET Core", "Web framework đa nền tảng của .NET", "Middleware pipeline trên Kestrel, dependency injection có sẵn. Có Minimal API, MVC, SignalR, gRPC. EF Core làm ORM.",
-          ["Throughput cao với Kestrel", "DI, configuration, logging tích hợp sẵn", "SignalR và gRPC chính thức"],
-          ["Hệ sinh thái gắn với .NET", "Phiên bản STS vòng đời ngắn, phải nâng cấp đều"],
-          "Backend .NET, hệ thống dùng Azure hoặc Active Directory.", "Đội không có kinh nghiệm C#.", "https://dotnet.microsoft.com/apps/aspnet")
+      ["Framework JavaScript", [
+        T("express", "Express", "Web framework tối giản cho Node.js", "Router và chuỗi middleware mỏng trên module http của Node.js. Không áp đặt kiến trúc, validation, ORM do bạn chọn.",
+          ["Middleware ecosystem lớn", "API nhỏ, dễ hiểu"],
+          ["Không có quy ước chung, codebase lớn dễ rối", "Throughput thấp hơn Fastify", "Thiếu validation và type sẵn"],
+          "API nhỏ, BFF, prototype Node.js.", "Codebase lớn cần cấu trúc: NestJS.", "https://expressjs.com",
+          "Node.js: Node.js là runtime, Express là framework chạy trên runtime đó.")
       ]],
-      ["PHP, Ruby", [
-        T("laravel", "Laravel", "Web framework full-stack cho PHP", "Kiến trúc MVC với Eloquent (Active Record), service container, queue, scheduler, broadcasting và Blade. First-party package phủ auth, billing, search.",
-          ["Queue, scheduler, auth có package first-party", "Eloquent và migration năng suất cao"],
-          ["Eloquent dễ sinh N+1 query", "Facade và magic method làm khó static analysis"],
-          "SaaS, web app PHP, sản phẩm cần ra nhanh.", "Service độ trễ thấp hoặc realtime mật độ cao.", "https://laravel.com"),
-        T("symfony", "Symfony", "Framework PHP theo component", "Bộ component PHP tách rời được, ghép thành framework với service container, Doctrine ORM, Twig. Laravel và Drupal dùng lại nhiều component của nó.",
-          ["Kiến trúc rõ, dependency injection mạnh", "Có bản LTS, chính sách BC nghiêm"],
-          ["Nhiều cấu hình, học lâu hơn Laravel", "Doctrine phức tạp"],
-          "Hệ thống PHP enterprise dài hạn.", "MVP cần ra nhanh: Laravel.", "https://symfony.com"),
-        T("rails", "Rails", "Web framework full-stack cho Ruby", "MVC theo nguyên tắc convention over configuration. Active Record, migration, job, mailer, Hotwire có sẵn. Rails 8 thêm Solid Queue, Solid Cache và Kamal để deploy.",
-          ["Ra sản phẩm rất nhanh nhờ quy ước có sẵn", "Trọn bộ, đội nhỏ làm được nhiều"],
-          ["Throughput thấp, tốn RAM", "Nhiều phép màu ngầm khó lần vết"],
-          "MVP, SaaS, đội nhỏ cần full-stack.", "Service độ trễ thấp hoặc đội không biết Ruby.", "https://rubyonrails.org")
+      ["JavaScript runtime", [
+        T("nodejs", "Node.js", "JavaScript runtime trên V8", "Runtime server cho JavaScript trên V8 và libuv, I/O non-blocking theo event loop. Có sẵn test runner, fetch và chạy trực tiếp TypeScript bằng cách bỏ kiểu.",
+          ["Tương thích npm đầy đủ, có bản LTS", "Mạnh với I/O-bound nhiều kết nối"],
+          ["CPU-bound chặn event loop", "CommonJS và ESM song song gây rối"],
+          "API, realtime, tooling web, BFF.", "Tính toán nặng: Go, Rust hoặc worker riêng.", "https://nodejs.org"),
+        T("deno", "Deno", "Runtime JavaScript, TypeScript có phân quyền", "Runtime trên V8 viết bằng Rust, chạy TypeScript trực tiếp. Mặc định chặn file, mạng, env cho tới khi được cấp quyền. Có sẵn formatter, linter, test.",
+          ["Bảo mật theo permission", "Toolchain trọn bộ, TypeScript sẵn", "Bám chuẩn web API"],
+          ["Hệ sinh thái và hosting ít hơn Node.js", "Một số package npm native chưa chạy tốt"],
+          "Script TypeScript, edge function, dự án mới gọn.", "Codebase Node.js lớn phụ thuộc native addon.", "https://deno.com"),
+        T("bun", "Bun", "Runtime JavaScript trọn bộ", "Runtime trên JavaScriptCore, gộp package manager, bundler, test runner. Tương thích phần lớn API Node.js. Anthropic mua lại cuối 2025, vẫn là MIT.",
+          ["Khởi động và cài package rất nhanh", "Một binary thay nhiều tool", "Chạy TypeScript, JSX trực tiếp"],
+          ["Tương thích Node.js chưa trọn vẹn", "Ít được kiểm chứng ở production hơn Node.js"],
+          "Script, CLI, CI cần nhanh, dự án mới.", "Hệ thống quan trọng phụ thuộc package Node.js đặc thù.", "https://bun.com")
+      ]],
+      ["Framework TypeScript", [
+        T("nestjs", "NestJS", "Framework backend có cấu trúc cho Node.js", "Kiến trúc module, controller, provider với dependency injection và decorator TypeScript. Chạy trên Express hoặc Fastify. Hỗ trợ GraphQL, WebSocket, message broker.",
+          ["Dependency injection và module boundary rõ", "Guard, interceptor, pipe gom phần xử lý dùng chung", "Hỗ trợ microservice transport"],
+          ["Nhiều boilerplate, phụ thuộc decorator metadata", "Learning curve cao hơn Express"],
+          "Backend TypeScript lớn, nhiều đội.", "API vài endpoint hoặc serverless cần cold start thấp.", "https://nestjs.com")
       ]],
       ["Go, Rust", [
         T("gin", "Gin", "Web framework HTTP cho Go", "Router dạng radix tree trên net/http, có middleware, binding, validation và rendering JSON. gin.Context mang dữ liệu theo request.",
@@ -852,6 +830,34 @@ const STAGES = [
           ["Dirty checking, cache, hỗ trợ nhiều database", "Chuẩn JPA, tích hợp Spring"],
           ["LazyInitializationException, N+1 hay gặp", "Khó đoán SQL được sinh ra"],
           "Domain model phức tạp trên JVM.", "Truy vấn báo cáo nặng: jOOQ hoặc SQL thuần.", "https://hibernate.org")
+      ]],
+      ["JVM, .NET", [
+        T("spring-boot", "Spring Boot", "Framework backend enterprise trên JVM", "IoC container kèm auto-configuration, embedded server và starter dependency. Spring Data, Security, Cloud và Actuator phủ hầu hết nhu cầu enterprise.",
+          ["Hệ sinh thái enterprise đầy đủ nhất trên JVM", "Quản lý transaction, security trưởng thành", "Actuator và Micrometer cho observability"],
+          ["Khởi động chậm, footprint lớn nếu không dùng native image", "Auto-configuration khó lần vết"],
+          "Hệ thống giao dịch, microservice enterprise, tích hợp phức tạp.", "Service nhỏ cần khởi động tức thì.", "https://spring.io/projects/spring-boot"),
+        T("ktor", "Ktor", "Framework server và HTTP client cho Kotlin", "Framework nhẹ của JetBrains, dựng server bằng DSL và coroutine. HTTP client chạy đa nền tảng, dùng tốt với Kotlin Multiplatform.",
+          ["Coroutine xuyên suốt, nhẹ hơn Spring", "Client dùng chung Android, iOS, server"],
+          ["Hệ sinh thái nhỏ hơn Spring nhiều", "Phải tự ghép DI, ORM"],
+          "Microservice Kotlin, client cho app đa nền tảng.", "Hệ thống enterprise cần tích hợp sẵn: Spring Boot.", "https://ktor.io"),
+        T("aspnet", "ASP.NET Core", "Web framework đa nền tảng của .NET", "Middleware pipeline trên Kestrel, dependency injection có sẵn. Có Minimal API, MVC, SignalR, gRPC. EF Core làm ORM.",
+          ["Throughput cao với Kestrel", "DI, configuration, logging tích hợp sẵn", "SignalR và gRPC chính thức"],
+          ["Hệ sinh thái gắn với .NET", "Phiên bản STS vòng đời ngắn, phải nâng cấp đều"],
+          "Backend .NET, hệ thống dùng Azure hoặc Active Directory.", "Đội không có kinh nghiệm C#.", "https://dotnet.microsoft.com/apps/aspnet")
+      ]],
+      ["PHP, Ruby", [
+        T("laravel", "Laravel", "Web framework full-stack cho PHP", "Kiến trúc MVC với Eloquent (Active Record), service container, queue, scheduler, broadcasting và Blade. First-party package phủ auth, billing, search.",
+          ["Queue, scheduler, auth có package first-party", "Eloquent và migration năng suất cao"],
+          ["Eloquent dễ sinh N+1 query", "Facade và magic method làm khó static analysis"],
+          "SaaS, web app PHP, sản phẩm cần ra nhanh.", "Service độ trễ thấp hoặc realtime mật độ cao.", "https://laravel.com"),
+        T("symfony", "Symfony", "Framework PHP theo component", "Bộ component PHP tách rời được, ghép thành framework với service container, Doctrine ORM, Twig. Laravel và Drupal dùng lại nhiều component của nó.",
+          ["Kiến trúc rõ, dependency injection mạnh", "Có bản LTS, chính sách BC nghiêm"],
+          ["Nhiều cấu hình, học lâu hơn Laravel", "Doctrine phức tạp"],
+          "Hệ thống PHP enterprise dài hạn.", "MVP cần ra nhanh: Laravel.", "https://symfony.com"),
+        T("rails", "Rails", "Web framework full-stack cho Ruby", "MVC theo nguyên tắc convention over configuration. Active Record, migration, job, mailer, Hotwire có sẵn. Rails 8 thêm Solid Queue, Solid Cache và Kamal để deploy.",
+          ["Ra sản phẩm rất nhanh nhờ quy ước có sẵn", "Trọn bộ, đội nhỏ làm được nhiều"],
+          ["Throughput thấp, tốn RAM", "Nhiều phép màu ngầm khó lần vết"],
+          "MVP, SaaS, đội nhỏ cần full-stack.", "Service độ trễ thấp hoặc đội không biết Ruby.", "https://rubyonrails.org")
       ]],
       ["Message broker", [
         T("kafka", "Kafka", "Nền tảng event streaming phân tán", "Log phân tán append-only chia theo partition, lưu bền và đọc lại được. Consumer group chia tải theo partition. Từ bản 4 chỉ dùng KRaft, bỏ ZooKeeper.",
@@ -938,6 +944,17 @@ const STAGES = [
     need: "Cần khi sản phẩm có tính năng AI. Dùng model có sẵn thì chỉ cần nhánh Model qua API và tuyến Backend, các nhánh còn lại dành cho người tự train hoặc tự chạy model.",
     pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [
+      ["Môi trường, quản lý gói", [
+        T("anaconda", "Anaconda", "Distribution và package manager cho data science", "Bộ cài gồm conda, Python, hơn 600 package data science và app Navigator. conda là công cụ bên trong, cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment.",
+          ["Quản lý được dependency ngoài Python", "Binary dựng sẵn cho Windows, macOS, Linux"],
+          ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
+          "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com"),
+        T("miniconda", "Miniconda", "Bản cài gọn của conda", "Chỉ gồm conda, Python và vài gói đi kèm. Không có giao diện đồ họa, không có sẵn thư viện data science. Tốn khoảng 900 MB, còn Anaconda đầy đủ khoảng 9,7 GB. Cần gói nào thì tạo environment rồi cài gói đó.",
+          ["Nhẹ hơn Anaconda khoảng mười lần", "Lệnh conda và kho gói giống hệt Anaconda", "Hợp với server, Docker, CI"],
+          ["Phải tự biết cần cài gói nào", "Kho mặc định vẫn tính phí với tổ chức lớn", "Vẫn nặng hơn venv nhiều"],
+          "Cần conda nhưng không muốn cài cả bộ Anaconda.", "Chỉ dùng gói Python thông thường: venv hoặc uv.", "https://www.anaconda.com/docs/getting-started/miniconda/main",
+          "Miniforge: gần giống Miniconda, nhưng lấy gói từ conda-forge, miễn phí cho mọi tổ chức.")
+      ]],
       ["Tính toán, dữ liệu, biểu đồ", [
         T("numpy", "NumPy", "Mảng nhiều chiều và tính toán số", "Cung cấp ndarray và các phép tính vector hóa viết bằng C. Là nền cho pandas, scikit-learn, OpenCV và định hình API của PyTorch, JAX.",
           ["Nền tảng chung của hệ Python khoa học", "Nhanh hơn list nhiều lần, tốn ít bộ nhớ"],
@@ -961,6 +978,16 @@ const STAGES = [
           ["Chủ yếu chạy trên CPU", "Phải hiểu bài toán mới chọn đúng hàm", "Thống kê chuyên sâu thì R, statsmodels đủ hơn"],
           "Tính toán khoa học, kỹ thuật, kiểm định thống kê, xử lý tín hiệu.", "Machine learning: scikit-learn. Chỉ cần tính trên mảng: NumPy.", "https://scipy.org")
       ]],
+      ["Machine learning, thị giác máy tính", [
+        T("sklearn", "scikit-learn", "Thư viện machine learning cổ điển", "Thuật toán classification, regression, clustering, preprocessing với API fit, predict thống nhất. Chạy trên NumPy, SciPy.",
+          ["API nhất quán, tài liệu xuất sắc", "Pipeline, cross-validation sẵn"],
+          ["Không dành cho deep learning, GPU hạn chế", "Dữ liệu phải vừa RAM"],
+          "Dữ liệu bảng, baseline, học ML.", "Ảnh, ngôn ngữ, âm thanh: PyTorch.", "https://scikit-learn.org"),
+        T("opencv", "OpenCV", "Thư viện computer vision", "Hàng nghìn thuật toán xử lý ảnh và video viết bằng C++ tối ưu SIMD, có binding Python. Module DNN chạy model đã train.",
+          ["Nhanh, chạy trên cả thiết bị nhúng", "Đủ thuật toán: lọc, contour, calibration"],
+          ["API kiểu C++ cũ, tài liệu không đều", "Bài toán nhận dạng phức tạp cần deep learning"],
+          "Tiền xử lý ảnh, camera, đo đạc, robot.", "Train model nhận dạng: PyTorch.", "https://opencv.org")
+      ]],
       ["Deep learning", [
         T("pytorch", "PyTorch", "Framework deep learning, chạy từng lệnh ngay (eager)", "Tensor trên GPU với autograd, viết model như code Python thường. torch.compile tối ưu graph. Framework chính trong nghiên cứu và LLM.",
           ["Debug như Python thường", "Hầu hết paper và model mở dùng PyTorch"],
@@ -982,16 +1009,6 @@ const STAGES = [
           ["Kho model mở lớn nhất", "Thư viện thống nhất cho hàng trăm kiến trúc"],
           ["Chất lượng và giấy phép từng model khác nhau", "Model lớn tốn nhiều đĩa, VRAM"],
           "Dùng hoặc fine-tune model mở, chia sẻ model.", "Chỉ cần gọi một API trả lời có sẵn.", "https://huggingface.co")
-      ]],
-      ["Machine learning, thị giác máy tính", [
-        T("sklearn", "scikit-learn", "Thư viện machine learning cổ điển", "Thuật toán classification, regression, clustering, preprocessing với API fit, predict thống nhất. Chạy trên NumPy, SciPy.",
-          ["API nhất quán, tài liệu xuất sắc", "Pipeline, cross-validation sẵn"],
-          ["Không dành cho deep learning, GPU hạn chế", "Dữ liệu phải vừa RAM"],
-          "Dữ liệu bảng, baseline, học ML.", "Ảnh, ngôn ngữ, âm thanh: PyTorch.", "https://scikit-learn.org"),
-        T("opencv", "OpenCV", "Thư viện computer vision", "Hàng nghìn thuật toán xử lý ảnh và video viết bằng C++ tối ưu SIMD, có binding Python. Module DNN chạy model đã train.",
-          ["Nhanh, chạy trên cả thiết bị nhúng", "Đủ thuật toán: lọc, contour, calibration"],
-          ["API kiểu C++ cũ, tài liệu không đều", "Bài toán nhận dạng phức tạp cần deep learning"],
-          "Tiền xử lý ảnh, camera, đo đạc, robot.", "Train model nhận dạng: PyTorch.", "https://opencv.org")
       ]],
       ["GPU, tăng tốc", [
         T("cuda", "CUDA", "Nền tảng tính toán trên GPU NVIDIA", "Cho phép viết code C, C++, Fortran chạy song song trên GPU NVIDIA. Gồm compiler nvcc, runtime và các thư viện như cuBLAS, cuDNN. Ra mắt năm 2007.",
@@ -1095,12 +1112,18 @@ const STAGES = [
           "Gọi số lượng lớn với chi phí thấp, tự host trên server, dịch thuật với Hy-MT.", "Chạy trên laptop: Gemma, Qwen bản nhỏ.", "https://huggingface.co/tencent",
           "Hunyuan là tên cũ của Hy, bài trên mạng dùng cả hai.")
       ]],
+      ["Làm ứng dụng với LLM", [
+        T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
+          ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
+          ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
+          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
+        T("llamaindex", "LlamaIndex", "Framework cho LLM đọc dữ liệu của bạn", "Thư viện Python nạp tài liệu, cắt đoạn, tạo index rồi tìm đoạn liên quan đưa cho LLM trả lời (RAG). Có hơn 300 gói tích hợp cho model, vector store, nguồn dữ liệu. Làm được cả agent.",
+          ["Hỏi đáp trên tài liệu chỉ với vài dòng code", "Đọc được nhiều loại nguồn: PDF, web, database", "Câu trả lời kèm được đoạn nguồn"],
+          ["Hãng nay tập trung vào dịch vụ trả phí LlamaParse hơn framework", "API đổi nhiều, bài hướng dẫn cũ dễ sai", "Mặc định gọi OpenAI, muốn dùng model khác phải cấu hình"],
+          "Chatbot trả lời từ tài liệu nội bộ, tìm kiếm trong kho PDF.", "Agent nhiều bước, nhiều tool: LangChain. Tài liệu ngắn, đưa thẳng vào prompt được thì không cần.", "https://developers.llamaindex.ai/python/framework/",
+          "Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama.")
+      ]],
       ["Model qua API, trang thử model", [
-        T("claude-api", "Claude API", "API gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
-          ["Mạnh về code và việc nhiều bước", "Nhiều dòng model, đổi dòng chỉ cần đổi tên", "Có SDK chính thức cho nhiều ngôn ngữ"],
-          ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
-          "Chatbot, tóm tắt, trích dữ liệu, agent nằm trong app của bạn.", "Chỉ cần hỏi đáp cho mình: Claude Desktop. Dữ liệu không được ra khỏi máy: Ollama.", "https://platform.claude.com/docs/en/about-claude/models/overview",
-          "Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: để code của bạn gọi."),
         T("openai-api", "OpenAI API", "API gọi model GPT của OpenAI", "Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.",
           ["Cộng đồng lớn, ví dụ và thư viện rất nhiều", "Nhiều công cụ khác hỗ trợ API kiểu OpenAI", "Có cả model giọng nói, hình ảnh"],
           ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
@@ -1120,29 +1143,12 @@ const STAGES = [
           ["Dùng lại được thư viện OpenAI", "Có model tạo ảnh, video và giọng nói", "Giá token đầu ra thấp so với các model cùng hạng"],
           ["Phải nạp tiền trước khi gọi", "Muốn có tin mới thì phải bật công cụ tìm kiếm", "Prompt dài trên 200 nghìn token tính giá gấp đôi"],
           "App cần chat, code, hoặc tạo ảnh và video qua cùng một API.", "Muốn thử miễn phí: Gemini API. Dữ liệu không được ra khỏi máy: Ollama.", "https://docs.x.ai/docs/models",
-          "Grok Build: agent sửa code trong terminal. Grok API: để code của bạn gọi.")
-      ]],
-      ["Môi trường, quản lý gói", [
-        T("anaconda", "Anaconda", "Distribution và package manager cho data science", "Bộ cài gồm conda, Python, hơn 600 package data science và app Navigator. conda là công cụ bên trong, cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment.",
-          ["Quản lý được dependency ngoài Python", "Binary dựng sẵn cho Windows, macOS, Linux"],
-          ["Kho của Anaconda tính phí với tổ chức lớn", "Trộn pip và conda dễ hỏng environment"],
-          "Data science cần CUDA, thư viện native.", "Dự án Python thuần: uv nhẹ và nhanh hơn.", "https://www.anaconda.com"),
-        T("miniconda", "Miniconda", "Bản cài gọn của conda", "Chỉ gồm conda, Python và vài gói đi kèm. Không có giao diện đồ họa, không có sẵn thư viện data science. Tốn khoảng 900 MB, còn Anaconda đầy đủ khoảng 9,7 GB. Cần gói nào thì tạo environment rồi cài gói đó.",
-          ["Nhẹ hơn Anaconda khoảng mười lần", "Lệnh conda và kho gói giống hệt Anaconda", "Hợp với server, Docker, CI"],
-          ["Phải tự biết cần cài gói nào", "Kho mặc định vẫn tính phí với tổ chức lớn", "Vẫn nặng hơn venv nhiều"],
-          "Cần conda nhưng không muốn cài cả bộ Anaconda.", "Chỉ dùng gói Python thông thường: venv hoặc uv.", "https://www.anaconda.com/docs/getting-started/miniconda/main",
-          "Miniforge: gần giống Miniconda, nhưng lấy gói từ conda-forge, miễn phí cho mọi tổ chức.")
-      ]],
-      ["Làm ứng dụng với LLM", [
-        T("langchain", "LangChain", "Framework dựng ứng dụng LLM và agent", "Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.",
-          ["Đổi hãng model mà ít sửa code", "Nhiều tích hợp sẵn: vector store, loader, tool", "LangGraph lưu và chạy tiếp được agent dài hơi"],
-          ["Nhiều lớp trừu tượng, khó debug", "API đổi nhiều qua các phiên bản, tài liệu cũ dễ sai"],
-          "Agent nhiều bước, RAG, ứng dụng dùng nhiều hãng model.", "Chỉ gọi model một hai lần: dùng thẳng SDK của hãng.", "https://www.langchain.com"),
-        T("llamaindex", "LlamaIndex", "Framework cho LLM đọc dữ liệu của bạn", "Thư viện Python nạp tài liệu, cắt đoạn, tạo index rồi tìm đoạn liên quan đưa cho LLM trả lời (RAG). Có hơn 300 gói tích hợp cho model, vector store, nguồn dữ liệu. Làm được cả agent.",
-          ["Hỏi đáp trên tài liệu chỉ với vài dòng code", "Đọc được nhiều loại nguồn: PDF, web, database", "Câu trả lời kèm được đoạn nguồn"],
-          ["Hãng nay tập trung vào dịch vụ trả phí LlamaParse hơn framework", "API đổi nhiều, bài hướng dẫn cũ dễ sai", "Mặc định gọi OpenAI, muốn dùng model khác phải cấu hình"],
-          "Chatbot trả lời từ tài liệu nội bộ, tìm kiếm trong kho PDF.", "Agent nhiều bước, nhiều tool: LangChain. Tài liệu ngắn, đưa thẳng vào prompt được thì không cần.", "https://developers.llamaindex.ai/python/framework/",
-          "Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama.")
+          "Grok Build: agent sửa code trong terminal. Grok API: để code của bạn gọi."),
+        T("claude-api", "Claude API", "API gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
+          ["Mạnh về code và việc nhiều bước", "Nhiều dòng model, đổi dòng chỉ cần đổi tên", "Có SDK chính thức cho nhiều ngôn ngữ"],
+          ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
+          "Chatbot, tóm tắt, trích dữ liệu, agent nằm trong app của bạn.", "Chỉ cần hỏi đáp cho mình: Claude Desktop. Dữ liệu không được ra khỏi máy: Ollama.", "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: để code của bạn gọi.")
       ]]
     ]
   },
@@ -1153,11 +1159,31 @@ const STAGES = [
     need: "Build tool cần ngay khi có dependency hoặc bước biên dịch. Test nên có từ lúc có người dùng thật.",
     pick: "Web thì dùng Vite, Vitest và Playwright. Java thì dùng Maven hoặc Gradle. C++ thì dùng CMake.",
     groups: [
+      ["Build tool cho JVM, C++", [
+        T("maven", "Maven", "Build tool và quản lý dependency cho Java", "Build theo lifecycle cố định, khai báo bằng pom.xml. Đặt ra quy ước thư mục và repository Maven Central mà cả hệ JVM dùng.",
+          ["Quy ước chặt, dễ đoán", "Hỗ trợ IDE, CI ở mọi nơi"],
+          ["XML dài dòng", "Khó tùy biến, build chậm hơn Gradle"],
+          "Backend Java, thư viện, đội cần ổn định.", "Android hoặc build cần logic riêng: Gradle.", "https://maven.apache.org"),
+        T("gradle", "Gradle", "Build tool cho JVM và Android", "Build tool dùng Kotlin hoặc Groovy DSL, chạy theo task graph với incremental build, build cache. Chính thức cho Android.",
+          ["Incremental build và cache mạnh", "Linh hoạt, chuẩn của Android"],
+          ["Script khó hiểu khi phình to", "Nâng cấp hay vỡ plugin"],
+          "Android, Kotlin, monorepo JVM lớn.", "Dự án Java đơn giản cần dễ đoán: Maven.", "https://gradle.org"),
+        T("cmake", "CMake", "Công cụ sinh cấu hình build cho C, C++", "Đọc CMakeLists.txt rồi sinh file build cho Ninja, Make, Visual Studio, Xcode. Chuẩn de facto của C++ đa nền tảng.",
+          ["Hỗ trợ mọi compiler, IDE, nền tảng", "Hầu hết thư viện C++ đều dùng"],
+          ["Ngôn ngữ script kỳ quặc", "Nhiều hướng dẫn cũ sai cách"],
+          "Dự án C, C++ đa nền tảng.", "Dự án một nền tảng nhỏ, hoặc ngôn ngữ có build tool riêng.", "https://cmake.org")
+      ]],
+      ["Kiểm tra, định dạng code", [
+        T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file `eslint.config.js`.",
+          ["Bắt lỗi trước khi chạy", "Nhiều plugin, tự viết được rule", "`--fix` tự sửa nhiều lỗi"],
+          ["Cấu hình kèm nhiều plugin dễ rối", "Chậm hơn Biome, Oxlint trên repo lớn"],
+          "Mọi dự án JavaScript, TypeScript có nhiều người viết.", "Chỉ cần định dạng code: Prettier.", "https://eslint.org"),
+        T("prettier", "Prettier", "Công cụ tự định dạng code", "Đọc code rồi in lại theo một kiểu thống nhất: thụt lề, xuống dòng, dấu nháy. Hỗ trợ JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML. Cố tình có rất ít tùy chọn.",
+          ["Hết tranh cãi về cách trình bày code", "Diff chỉ còn thay đổi thật", "Tự chạy khi lưu file"],
+          ["Ít tùy chọn, có chỗ xuống dòng khó ưa", "Lần đầu chạy trên repo cũ tạo diff rất lớn"],
+          "Dự án web nhiều người cùng viết.", "Python dùng Ruff, Go có gofmt, Rust có rustfmt.", "https://prettier.io")
+      ]],
       ["Build tool cho web", [
-        T("vite", "Vite", "Dev server và build tool cho frontend", "Dev server phục vụ native ESM với HMR gần như tức thì, build production bằng bundler Rust Rolldown từ bản 8. Plugin tương thích phần lớn API của Rollup.",
-          ["Khởi động và HMR rất nhanh", "Ít cấu hình, nền của nhiều framework"],
-          ["Dev và production có thể khác nhau", "App rất nhiều module tải chậm lần đầu ở dev"],
-          "SPA, thư viện, hầu hết frontend mới.", "Dự án webpack lớn có plugin riêng.", "https://vite.dev"),
         T("webpack", "webpack", "Module bundler cấu hình sâu", "Bundler dựng dependency graph từ entry, xử lý mọi loại file bằng loader và mở rộng bằng plugin. Module Federation chia sẻ code giữa các app lúc runtime.",
           ["Tùy biến gần như mọi bước", "Module Federation cho micro-frontend"],
           ["Cấu hình phức tạp", "Build và HMR chậm hơn Vite, Rspack"],
@@ -1165,31 +1191,21 @@ const STAGES = [
         T("rollup", "Rollup", "Bundler ESM cho thư viện", "Bundler tập trung vào ES module, output phẳng gọn nhờ scope hoisting, tree shaking tốt. Xuất nhiều định dạng: ESM, CJS, UMD.",
           ["Output sạch, tree shaking tốt", "Plugin API đơn giản, thành chuẩn chung"],
           ["Không có dev server, HMR", "Chậm hơn bundler viết bằng Rust, Go"],
-          "Đóng gói thư viện npm.", "Ứng dụng web: Vite.", "https://rollupjs.org")
-      ]],
-      ["Build tool cho JVM, C++", [
-        T("gradle", "Gradle", "Build tool cho JVM và Android", "Build tool dùng Kotlin hoặc Groovy DSL, chạy theo task graph với incremental build, build cache. Chính thức cho Android.",
-          ["Incremental build và cache mạnh", "Linh hoạt, chuẩn của Android"],
-          ["Script khó hiểu khi phình to", "Nâng cấp hay vỡ plugin"],
-          "Android, Kotlin, monorepo JVM lớn.", "Dự án Java đơn giản cần dễ đoán: Maven.", "https://gradle.org"),
-        T("maven", "Maven", "Build tool và quản lý dependency cho Java", "Build theo lifecycle cố định, khai báo bằng pom.xml. Đặt ra quy ước thư mục và repository Maven Central mà cả hệ JVM dùng.",
-          ["Quy ước chặt, dễ đoán", "Hỗ trợ IDE, CI ở mọi nơi"],
-          ["XML dài dòng", "Khó tùy biến, build chậm hơn Gradle"],
-          "Backend Java, thư viện, đội cần ổn định.", "Android hoặc build cần logic riêng: Gradle.", "https://maven.apache.org"),
-        T("cmake", "CMake", "Công cụ sinh cấu hình build cho C, C++", "Đọc CMakeLists.txt rồi sinh file build cho Ninja, Make, Visual Studio, Xcode. Chuẩn de facto của C++ đa nền tảng.",
-          ["Hỗ trợ mọi compiler, IDE, nền tảng", "Hầu hết thư viện C++ đều dùng"],
-          ["Ngôn ngữ script kỳ quặc", "Nhiều hướng dẫn cũ sai cách"],
-          "Dự án C, C++ đa nền tảng.", "Dự án một nền tảng nhỏ, hoặc ngôn ngữ có build tool riêng.", "https://cmake.org")
+          "Đóng gói thư viện npm.", "Ứng dụng web: Vite.", "https://rollupjs.org"),
+        T("vite", "Vite", "Dev server và build tool cho frontend", "Dev server phục vụ native ESM với HMR gần như tức thì, build production bằng bundler Rust Rolldown từ bản 8. Plugin tương thích phần lớn API của Rollup.",
+          ["Khởi động và HMR rất nhanh", "Ít cấu hình, nền của nhiều framework"],
+          ["Dev và production có thể khác nhau", "App rất nhiều module tải chậm lần đầu ở dev"],
+          "SPA, thư viện, hầu hết frontend mới.", "Dự án webpack lớn có plugin riêng.", "https://vite.dev")
       ]],
       ["Unit test", [
-        T("jest", "Jest", "Framework test cho JavaScript", "Test runner trọn bộ: assertion, mock, snapshot, coverage. Chạy song song theo file trong môi trường cô lập.",
-          ["Trọn bộ, gần như không cần cấu hình", "Cộng đồng lớn, mặc định của React Native"],
-          ["Hỗ trợ ESM còn vướng", "Chậm hơn Vitest ở dự án Vite"],
-          "Codebase có sẵn, React Native, Node.js.", "Dự án dùng Vite: Vitest.", "https://jestjs.io"),
         T("vitest", "Vitest", "Framework test chạy trên Vite", "Dùng chung config, plugin, transform với Vite. API tương thích Jest, hỗ trợ ESM và TypeScript sẵn, có browser mode.",
           ["Watch mode rất nhanh", "ESM, TypeScript không cần cấu hình", "API giống Jest"],
           ["Gắn với Vite", "Một số plugin Jest chưa có bản tương đương"],
           "Dự án Vite, thư viện TypeScript hiện đại.", "React Native: Jest.", "https://vitest.dev"),
+        T("jest", "Jest", "Framework test cho JavaScript", "Test runner trọn bộ: assertion, mock, snapshot, coverage. Chạy song song theo file trong môi trường cô lập.",
+          ["Trọn bộ, gần như không cần cấu hình", "Cộng đồng lớn, mặc định của React Native"],
+          ["Hỗ trợ ESM còn vướng", "Chậm hơn Vitest ở dự án Vite"],
+          "Codebase có sẵn, React Native, Node.js.", "Dự án dùng Vite: Vitest.", "https://jestjs.io"),
         T("pytest", "pytest", "Framework test cho Python", "Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.",
           ["Cú pháp gọn, không cần class", "Thông báo lỗi chi tiết", "Plugin cho Django, asyncio, coverage"],
           ["Fixture nhiều tầng khó lần ra nguồn", "Là package ngoài, không có sẵn trong Python"],
@@ -1212,16 +1228,6 @@ const STAGES = [
           ["Collection, environment, test trong một chỗ", "Chia sẻ trong đội, sinh tài liệu"],
           ["Cần tài khoản, dữ liệu đồng bộ cloud", "Ngày càng nặng, tính năng nhóm trả phí"],
           "Khám phá và test API theo nhóm.", "Muốn lưu request trong Git, offline: Bruno.", "https://www.postman.com")
-      ]],
-      ["Kiểm tra, định dạng code", [
-        T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file `eslint.config.js`.",
-          ["Bắt lỗi trước khi chạy", "Nhiều plugin, tự viết được rule", "`--fix` tự sửa nhiều lỗi"],
-          ["Cấu hình kèm nhiều plugin dễ rối", "Chậm hơn Biome, Oxlint trên repo lớn"],
-          "Mọi dự án JavaScript, TypeScript có nhiều người viết.", "Chỉ cần định dạng code: Prettier.", "https://eslint.org"),
-        T("prettier", "Prettier", "Công cụ tự định dạng code", "Đọc code rồi in lại theo một kiểu thống nhất: thụt lề, xuống dòng, dấu nháy. Hỗ trợ JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML. Cố tình có rất ít tùy chọn.",
-          ["Hết tranh cãi về cách trình bày code", "Diff chỉ còn thay đổi thật", "Tự chạy khi lưu file"],
-          ["Ít tùy chọn, có chỗ xuống dòng khó ưa", "Lần đầu chạy trên repo cũ tạo diff rất lớn"],
-          "Dự án web nhiều người cùng viết.", "Python dùng Ruff, Go có gofmt, Rust có rustfmt.", "https://prettier.io")
       ]]
     ]
   },
@@ -1273,15 +1279,15 @@ const STAGES = [
           ["Khởi động nhanh, ít RAM và pin", "Tương thích Docker CLI, Compose", "Chạy cả Linux machine, Kubernetes"],
           ["Chỉ có trên macOS", "Mã nguồn đóng, trả phí khi dùng thương mại"],
           "Dev trên Mac cần Docker nhẹ hơn Docker Desktop.", "Linux, Windows, hoặc yêu cầu mã nguồn mở.", "https://orbstack.dev"),
+        T("helm", "Helm", "Package manager cho Kubernetes", "Gói các file YAML của Kubernetes thành chart có tham số, cài bằng một lệnh. Mỗi lần cài hoặc nâng cấp là một revision, quay lại bản trước được. Chart chia sẻ qua OCI registry hoặc repository.",
+          ["Cài phần mềm phức tạp bằng một lệnh", "Một chart dùng cho nhiều môi trường", "Rollback về revision cũ"],
+          ["Template Go trong YAML khó đọc, dễ sai thụt lề", "Chart của bên khác thường có quá nhiều tùy chọn"],
+          "Cài Prometheus, cert-manager, đóng gói app nội bộ cho nhiều môi trường.", "Vài file YAML ít khác nhau: Kustomize có sẵn trong kubectl.", "https://helm.sh"),
         T("kubernetes", "Kubernetes (K8s)", "Nền tảng điều phối container", "Control plane khai báo trạng thái mong muốn, controller reconcile liên tục. Tự lo scheduling, tự phục hồi, service discovery, rolling update và autoscaling. Mở rộng bằng CRD và operator.",
           ["Self-healing và rolling update tự động", "Tự tăng giảm số pod theo tải", "API chuẩn trên mọi cloud, mở rộng bằng CRD"],
           ["Độ phức tạp vận hành cao", "Overhead control plane và nhân lực", "Networking, RBAC, storage khó debug"],
           "Nhiều service, nhiều node, cần high availability và scale tự động.", "Vài container trên một VPS: Docker Compose đủ dùng.", "https://kubernetes.io",
-          "Docker Compose: Compose chạy nhiều container trên một host, Kubernetes điều phối trên cả cluster."),
-        T("helm", "Helm", "Package manager cho Kubernetes", "Gói các file YAML của Kubernetes thành chart có tham số, cài bằng một lệnh. Mỗi lần cài hoặc nâng cấp là một revision, quay lại bản trước được. Chart chia sẻ qua OCI registry hoặc repository.",
-          ["Cài phần mềm phức tạp bằng một lệnh", "Một chart dùng cho nhiều môi trường", "Rollback về revision cũ"],
-          ["Template Go trong YAML khó đọc, dễ sai thụt lề", "Chart của bên khác thường có quá nhiều tùy chọn"],
-          "Cài Prometheus, cert-manager, đóng gói app nội bộ cho nhiều môi trường.", "Vài file YAML ít khác nhau: Kustomize có sẵn trong kubectl.", "https://helm.sh")
+          "Docker Compose: Compose chạy nhiều container trên một host, Kubernetes điều phối trên cả cluster.")
       ]],
       ["CI/CD", [
         T("github-actions", "GitHub Actions", "CI/CD theo event, tích hợp GitHub", "Workflow YAML kích hoạt bởi event của repo, chạy job trên hosted hoặc self-hosted runner. Hỗ trợ matrix, cache, reusable workflow và OIDC tới cloud.",
@@ -1416,6 +1422,20 @@ const STAGES = [
           ["Không phù hợp làm máy hằng ngày, server", "Công cụ mạnh dễ gây hại nếu dùng sai"],
           "Pentest có ủy quyền, CTF, học bảo mật.", "Desktop thông thường hoặc server production.", "https://www.kali.org")
       ]],
+      ["Nhân trình duyệt (Browser engine)", [
+        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
+          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
+          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
+          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
+        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
+          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
+          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
+          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
+        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
+          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
+          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
+          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
+      ]],
       ["Máy tính", [
         T("windows", "Windows", "OS desktop và server của Microsoft, kernel NT", "Kernel NT với Win32, .NET, WinUI. WSL2 chạy kernel Linux thật trong VM nhẹ. Quản trị bằng PowerShell, Group Policy, Active Directory.",
           ["Thị phần desktop lớn nhất, nền tảng game chính", "WSL2 cho toolchain Linux", "Active Directory, Group Policy cho doanh nghiệp"],
@@ -1435,20 +1455,6 @@ const STAGES = [
           ["Ít phân mảnh phiên bản và thiết bị", "Bảo mật phần cứng: Keychain, Secure Enclave", "Doanh thu trên người dùng cao"],
           ["Cần macOS, Xcode và tài khoản developer trả phí năm", "App Review và chính sách chặt"],
           "App tiêu dùng, subscription, thị trường thu nhập cao.", "Prototype nội bộ cần phân phối tự do: cân nhắc PWA.", "https://www.apple.com/ios")
-      ]],
-      ["Nhân trình duyệt (Browser engine)", [
-        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
-          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
-          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
-          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
-        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
-          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
-          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
-          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
-        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
-          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
-          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
-          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
       ]]
     ]
   },
@@ -1491,15 +1497,15 @@ const STAGES = [
           ["Throughput rất cao, latency thấp", "Health check và thuật toán cân bằng tải chi tiết", "Có trang thống kê và Runtime API"],
           ["Không phục vụ static file", "Cú pháp cấu hình riêng", "Service discovery cần cấu hình thêm"],
           "Cân bằng tải cho cụm web, database, dịch vụ TCP.", "Một app trên một server.", "https://www.haproxy.org"),
-        T("envoy", "Envoy", "Proxy L7 cho service mesh, cấu hình qua xDS", "Proxy C++ với filter chain, HTTP/2, gRPC native, circuit breaking, retry, outlier detection. Control plane đẩy cấu hình động qua xDS. Data plane của Istio.",
-          ["Cấu hình động qua xDS, không reload", "Observability chi tiết: metrics, tracing", "gRPC và HTTP/2 hai chiều"],
-          ["Cấu hình thủ công dài, phức tạp", "Cần control plane để khai thác hết"],
-          "Service mesh, API gateway, microservice gRPC.", "Vài app trên một VPS.", "https://www.envoyproxy.io"),
         T("pingora", "Pingora", "Framework Rust để tự viết proxy", "Framework async Rust do Cloudflare viết để thay Nginx trong hệ thống của họ, mở mã nguồn năm 2024. Proxy HTTP/1, HTTP/2, gRPC, WebSocket. Logic xử lý viết bằng code Rust chứ không bằng file cấu hình.",
           ["Memory safe, hiệu năng cao, chia sẻ connection pool giữa các thread", "Can thiệp được mọi giai đoạn của request bằng code", "Graceful reload, load balancing và failover tùy chỉnh"],
           ["Không phải server cài xong là chạy, phải tự viết và build", "Chưa có bản 1.0, API còn đổi, phần cache còn thử nghiệm", "Ưu tiên Linux, Windows chỉ hỗ trợ sơ bộ"],
           "Tự xây CDN, API gateway, load balancer có logic riêng mà Nginx không đáp ứng.", "Chỉ cần reverse proxy cho vài app: Caddy hoặc Nginx.", "https://github.com/cloudflare/pingora",
-          "Cloudflare: Pingora là thư viện mã nguồn mở, chạy ở server nào cũng được, không cần tài khoản Cloudflare.")
+          "Cloudflare: Pingora là thư viện mã nguồn mở, chạy ở server nào cũng được, không cần tài khoản Cloudflare."),
+        T("envoy", "Envoy", "Proxy L7 cho service mesh, cấu hình qua xDS", "Proxy C++ với filter chain, HTTP/2, gRPC native, circuit breaking, retry, outlier detection. Control plane đẩy cấu hình động qua xDS. Data plane của Istio.",
+          ["Cấu hình động qua xDS, không reload", "Observability chi tiết: metrics, tracing", "gRPC và HTTP/2 hai chiều"],
+          ["Cấu hình thủ công dài, phức tạp", "Cần control plane để khai thác hết"],
+          "Service mesh, API gateway, microservice gRPC.", "Vài app trên một VPS.", "https://www.envoyproxy.io")
       ]]
     ]
   },
@@ -1555,16 +1561,6 @@ const STAGES = [
     need: "Dự án có người dùng thật thì nên có, bắt đầu từ báo lỗi.",
     pick: "Gắn Sentry để biết lỗi và Uptime Kuma để biết web có sập không. Chừng đó đủ cho dự án nhỏ.",
     groups: [
-      ["Lỗi, uptime", [
-        T("sentry", "Sentry", "Error tracking và application performance monitoring", "SDK bắt exception, stack trace, breadcrumb, release và trace phân tán. Fingerprinting gom event thành issue, source map khôi phục stack trace đã minify.",
-          ["Gom issue theo fingerprint, có context đầy đủ", "Source map, release health, distributed tracing", "SDK cho hầu hết ngôn ngữ"],
-          ["Chi phí theo event, cần sampling", "Self-host nặng, nhiều service", "Phải scrub PII"],
-          "Bắt lỗi production ở frontend, backend, mobile.", "Thay thế metrics hạ tầng: dùng Prometheus.", "https://sentry.io"),
-        T("uptime-kuma", "Uptime Kuma", "Uptime monitoring tự host", "Synthetic check qua HTTP(s), TCP, ping, DNS, keyword, push heartbeat. Hàng chục kênh thông báo, status page công khai, theo dõi hạn chứng chỉ TLS.",
-          ["Deploy một container, UI rõ", "Nhiều loại probe và kênh notification", "Status page, cảnh báo chứng chỉ sắp hết hạn"],
-          ["Probe từ một vị trí duy nhất", "Không có metrics nội bộ của app", "Không có high availability sẵn"],
-          "Theo dõi vài chục endpoint tự host, heartbeat cho cron job.", "Cần probe đa vùng hoặc metrics sâu.", "https://github.com/louislam/uptime-kuma")
-      ]],
       ["Metrics, phân tích", [
         T("prometheus", "Prometheus", "Time-series metrics và alerting", "Scrape endpoint /metrics theo mô hình pull, lưu vào TSDB, truy vấn bằng PromQL, cảnh báo qua Alertmanager. Chuẩn de facto trong Kubernetes.",
           ["PromQL và label đa chiều mạnh", "Exporter cho hầu hết hệ thống"],
@@ -1582,6 +1578,16 @@ const STAGES = [
           ["Đổi nơi xem dữ liệu mà không sửa ứng dụng", "Trace đi xuyên qua nhiều service", "Tự gắn vào nhiều framework phổ biến"],
           ["Nhiều khái niệm, mất công cài lần đầu", "Vẫn cần thêm nơi lưu và xem"],
           "Nhiều service gọi nhau, cần biết request chậm ở đâu.", "Web nhỏ chỉ cần báo lỗi: Sentry.", "https://opentelemetry.io")
+      ]],
+      ["Lỗi, uptime", [
+        T("sentry", "Sentry", "Error tracking và application performance monitoring", "SDK bắt exception, stack trace, breadcrumb, release và trace phân tán. Fingerprinting gom event thành issue, source map khôi phục stack trace đã minify.",
+          ["Gom issue theo fingerprint, có context đầy đủ", "Source map, release health, distributed tracing", "SDK cho hầu hết ngôn ngữ"],
+          ["Chi phí theo event, cần sampling", "Self-host nặng, nhiều service", "Phải scrub PII"],
+          "Bắt lỗi production ở frontend, backend, mobile.", "Thay thế metrics hạ tầng: dùng Prometheus.", "https://sentry.io"),
+        T("uptime-kuma", "Uptime Kuma", "Uptime monitoring tự host", "Synthetic check qua HTTP(s), TCP, ping, DNS, keyword, push heartbeat. Hàng chục kênh thông báo, status page công khai, theo dõi hạn chứng chỉ TLS.",
+          ["Deploy một container, UI rõ", "Nhiều loại probe và kênh notification", "Status page, cảnh báo chứng chỉ sắp hết hạn"],
+          ["Probe từ một vị trí duy nhất", "Không có metrics nội bộ của app", "Không có high availability sẵn"],
+          "Theo dõi vài chục endpoint tự host, heartbeat cho cron job.", "Cần probe đa vùng hoặc metrics sâu.", "https://github.com/louislam/uptime-kuma")
       ]]
     ]
   }
