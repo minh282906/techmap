@@ -1,7 +1,7 @@
 LESSONS["windows"] = [
     ["Windows cho dev", "Windows for developers", [
       ["WSL 2", "WSL 2",
-        "WSL chạy Linux thật trong máy ảo nhẹ. Để code trong ổ của Linux, vì đọc ghi qua `/mnt/c` chậm hơn nhiều. Giới hạn RAM trong `.wslconfig`.",
+        "WSL chạy Linux thật trong máy ảo nhẹ. Lưu code trong ổ của Linux, vì đọc ghi qua `/mnt/c` chậm hơn nhiều. Giới hạn RAM trong `.wslconfig`.",
         "WSL runs real Linux in a light VM. Keep code on the Linux disk, since access through `/mnt/c` is much slower. Cap memory in `.wslconfig`.",
         [[`wsl --install -d Ubuntu
 wsl --list --verbose

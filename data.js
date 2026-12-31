@@ -494,7 +494,7 @@ const STAGES = [
           ["Mã nguồn mở, Apache-2.0", "Có plan mode, sandbox, MCP và extension", "Headless xuất JSON cho script"],
           ["Tài khoản cá nhân không đăng nhập dùng được nữa", "Không tinh chỉnh cho Gemini 4 trở lên", "Google hướng người dùng mới sang Antigravity CLI"],
           "Công ty đã có license Gemini Code Assist Standard hoặc Enterprise.", "Dùng tài khoản Google cá nhân: Antigravity CLI.", "https://geminicli.com/docs/",
-          "Antigravity CLI: công cụ thay thế, lệnh là agy. Gemini: app trợ lý. Gemini API: để code của bạn gọi model."),
+          "Antigravity CLI: công cụ thay thế, lệnh là agy. Gemini: app trợ lý. Gemini API: cho code của bạn gọi model."),
         T("grok", "Grok Build", "AI coding agent của xAI trong terminal, lệnh là grok", "Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.",
           ["Mã nguồn công khai, Apache-2.0","Đọc sẵn AGENTS.md và CLAUDE.md","Nhúng được vào editor qua ACP"],
           ["Sandbox mặc định tắt","Không nhận đóng góp từ bên ngoài","Sản phẩm mới, đổi nhanh"],
@@ -587,7 +587,7 @@ const STAGES = [
         T("dots", "Dots", "Agent cá nhân của OpenAI, nằm trong ChatGPT", "Mỗi người có một dot với máy tính cloud riêng. Bạn giao mục tiêu, nó tự nghiên cứu, soạn tài liệu, viết code rồi báo lại. Gọi được từ ChatGPT, Slack, Teams, nối hơn 4.000 app qua plugin.",
           ["Có sẵn trong gói ChatGPT Plus", "Giao việc được cho ChatGPT Work và Codex", "Nối rất nhiều app qua plugin"],
           ["Chỉ dùng model của OpenAI", "Việc giao cho Work, Codex tính vào hạn mức chung", "Mỗi người chỉ có một dot cá nhân"],
-          "Đang dùng ChatGPT, muốn giao việc dài hơi vừa tài liệu vừa code.", "Chỉ cần viết code trong repo: Codex. Cần tự chọn model: OpenClaw, Hermes Agent.", "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot")
+          "Đang dùng ChatGPT, muốn giao việc dài hơi vừa làm tài liệu vừa viết code.", "Chỉ cần viết code trong repo: Codex. Cần tự chọn model: OpenClaw, Hermes Agent.", "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot")
       ]]
     ]
   },
@@ -708,7 +708,7 @@ const STAGES = [
       ]],
       ["CMS, dựng site trực quan", [
         T("wordpress", "WordPress", "CMS mã nguồn mở viết bằng PHP", "CMS trên PHP và MySQL, mở rộng bằng theme, plugin và hook. Block editor Gutenberg, REST API cho headless, WooCommerce cho bán hàng.",
-          ["Kho plugin, theme lớn nhất", "Người không biết code tự quản trị được", "Hosting rẻ, có ở mọi nơi"],
+          ["Kho plugin, theme lớn nhất", "Người không biết lập trình tự quản trị được", "Hosting rẻ, có ở mọi nơi"],
           ["Plugin là nguồn lỗ hổng bảo mật chính", "Hiệu năng cần cache", "Chất lượng code plugin không đều"],
           "Blog, site doanh nghiệp, shop nhỏ cần tự cập nhật nội dung.", "Ứng dụng nhiều logic riêng: Laravel, Django.", "https://wordpress.org"),
         T("webflow", "Webflow", "Site builder trực quan kèm CMS", "Dựng site bằng giao diện kéo thả sát mô hình CSS, có CMS collection, animation và hosting sẵn. Xuất được HTML, CSS tĩnh ở gói trả phí.",
@@ -945,7 +945,7 @@ const STAGES = [
           ["Tự cài thì tự lo cập nhật, backup, bảo mật", "Khó hơn Make, Zapier với người không viết code", "Giấy phép không cho bán lại thành dịch vụ"],
           "Dev muốn tự động hóa việc nội bộ, cần giữ dữ liệu ở chỗ mình.", "Logic chính của sản phẩm, cần test và review kỹ: viết code trong backend.", "https://docs.n8n.io", "Không hẳn là mã nguồn mở: code công khai, dùng nội bộ miễn phí, nhưng giấy phép hạn chế bán lại. n8n gọi kiểu này là fair-code."),
         T("make", "Make", "Tự động hóa quy trình bằng sơ đồ kéo thả", "Dịch vụ cloud, trước đây tên là Integromat. Mỗi quy trình là một sơ đồ gọi là scenario, nhìn thấy dữ liệu chạy qua từng bước. Rẽ nhánh, lặp danh sách, xử lý lỗi đều làm bằng chuột.",
-          ["Sơ đồ rõ, dễ thấy dữ liệu đi đâu", "Rẽ nhánh và lặp mạnh mà không cần code", "Không phải lo server"],
+          ["Sơ đồ rõ, dễ thấy dữ liệu đi đâu", "Rẽ nhánh và lặp mạnh mà không cần viết code", "Không phải lo server"],
           ["Chỉ có bản cloud, dữ liệu đi qua Make", "Trả theo credit: nhiều bước, nhiều bản ghi thì tốn", "Quy trình lớn thì sơ đồ rối"],
           "Quy trình nhiều nhánh cho người không viết code.", "Dữ liệu không được ra ngoài: n8n tự cài. Quy trình chỉ hai ba bước: Zapier.", "https://help.make.com", "GNU Make: công cụ build đọc Makefile, chỉ trùng tên."),
         T("zapier", "Zapier", "Tự động hóa quy trình đơn giản, nhiều app nhất", "Dịch vụ cloud nối hơn 10.000 app. Một quy trình gọi là Zap: một sự kiện kích hoạt, rồi các bước chạy lần lượt. AI agent cũng dùng được các app này qua MCP.",
@@ -1217,7 +1217,7 @@ const STAGES = [
           ["Cộng đồng lớn, ví dụ và thư viện rất nhiều", "Nhiều công cụ khác hỗ trợ API kiểu OpenAI", "Có cả model giọng nói, hình ảnh"],
           ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
           "Thêm chat, giọng nói, xử lý ảnh hoặc agent vào app của bạn.", "Chỉ cần hỏi đáp cho mình: ChatGPT. Dữ liệu không được ra khỏi máy: Ollama.", "https://developers.openai.com/api/docs/models",
-          "ChatGPT: app để chat, trả theo tháng. OpenAI API: để code gọi, trả theo token."),
+          "ChatGPT: app để chat, trả theo tháng. OpenAI API: cho code gọi, trả theo token."),
         T("gemini-api", "Gemini API", "Để app của bạn gọi model Gemini của Google", "Code của bạn gọi Interactions API qua HTTP hoặc SDK google-genai. Model đọc được chữ, ảnh, âm thanh, video và tài liệu. Google có dòng mạnh cho việc khó và dòng nhẹ, nhanh cho việc nhiều, tên đổi theo từng đợt ra mắt.",
           ["Có mức miễn phí với một số model", "Nhận cả video và âm thanh", "Thử prompt trên AI Studio rồi lấy code luôn"],
           ["Tên model và API đổi nhanh, bài hướng dẫn mau cũ", "Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm", "Model mạnh nhất chỉ có ở mức trả phí"],
@@ -1232,12 +1232,12 @@ const STAGES = [
           ["Dùng lại được thư viện OpenAI", "Có model tạo ảnh, video và giọng nói", "Giá token đầu ra thấp so với các model cùng hạng"],
           ["Phải nạp tiền trước khi gọi", "Muốn có tin mới thì phải bật công cụ tìm kiếm", "Prompt dài trên 200 nghìn token tính giá gấp đôi"],
           "App cần chat, code, hoặc tạo ảnh và video qua cùng một API.", "Muốn thử miễn phí: Gemini API. Dữ liệu không được ra khỏi máy: Ollama.", "https://docs.x.ai/docs/models",
-          "Grok Build: agent sửa code trong terminal. Grok API: để code của bạn gọi."),
+          "Grok Build: agent sửa code trong terminal. Grok API: cho code của bạn gọi."),
         T("claude-api", "Claude API", "Để app của bạn gọi model Claude của Anthropic", "Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.",
           ["Mạnh về code và việc nhiều bước", "Nhiều dòng model, đổi dòng chỉ cần đổi tên", "Có SDK chính thức cho nhiều ngôn ngữ"],
           ["Trả tiền theo lượng dùng, khó đoán khi nhiều khách", "Phải có mạng, dữ liệu gửi ra ngoài", "Phiên bản model đổi thường xuyên"],
           "Chatbot, tóm tắt, trích dữ liệu, agent nằm trong app của bạn.", "Chỉ cần hỏi đáp cho mình: Claude Desktop. Dữ liệu không được ra khỏi máy: Ollama.", "https://platform.claude.com/docs/en/about-claude/models/overview",
-          "Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: để code của bạn gọi.")
+          "Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: cho code của bạn gọi.")
       ]]
     ]
   },

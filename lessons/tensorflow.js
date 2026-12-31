@@ -55,7 +55,7 @@ data = (
 model.compile("adam", tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True), metrics=["accuracy"])
 model.fit(data, epochs=5)`, ""]]],
       ["SavedModel và TF Serving", "SavedModel and TF Serving",
-        "`export` tạo thư mục SavedModel chứa cả graph lẫn trọng số, chạy được mà không cần code Python gốc. TF Serving phục vụ nó qua REST và gRPC.",
+        "`export` tạo thư mục SavedModel chứa cả graph lẫn trọng số, chạy được mà không cần đến code Python gốc. TF Serving phục vụ nó qua REST và gRPC.",
         "`export` creates a SavedModel folder with graph and weights that runs without the original Python code. TF Serving exposes it over REST and gRPC.",
         [[`model.export("models/flowers/1")`, ""],
         [`docker run -p 8501:8501 -v "$PWD/models/flowers:/models/flowers" -e MODEL_NAME=flowers tensorflow/serving

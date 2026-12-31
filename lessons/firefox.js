@@ -6,7 +6,7 @@ LESSONS["firefox"] = [
         [[`Ctrl+Shift+C   pick an element     Ctrl+Shift+M   responsive mode
 Ctrl+Shift+K   console             about:debugging   extensions, workers, phones`, "", "text"]]],
       ["Kiểm tra tương thích", "Compatibility checks",
-        "Firefox dùng engine Gecko nên lộ ra chỗ code chỉ chạy trên Chromium. Kiểm tra tính năng thay vì kiểm tra tên trình duyệt.",
+        "Firefox dùng engine Gecko nên lộ ra những đoạn code chỉ chạy trên Chromium. Kiểm tra tính năng thay vì kiểm tra tên trình duyệt.",
         "Firefox runs on Gecko, so it exposes code that works only in Chromium. Detect features, not browser names.",
         [[`@supports (animation-timeline: scroll()) {
   .bar { animation: grow linear; animation-timeline: scroll(); }

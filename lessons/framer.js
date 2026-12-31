@@ -8,7 +8,7 @@ Width: Fit     ->  width: fit-content
 Gap 24         ->  gap: 24px
 Max width 1200 ->  max-width: 1200px`, "", "text"]]],
       ["Component viết bằng React", "Components written in React",
-        "Code component là component React thường. `addPropertyControls` biến prop thành ô chỉnh ở cột phải, nên người không biết code vẫn đổi được giá trị.",
+        "Code component là component React thường. `addPropertyControls` biến prop thành ô chỉnh ở cột phải, nên người không biết lập trình vẫn đổi được giá trị.",
         "A code component is an ordinary React component. `addPropertyControls` turns props into fields in the right panel, so people who don't code can still change them.",
         [[`import { addPropertyControls, ControlType } from "framer"
 
