@@ -1632,18 +1632,18 @@ const STAGES = [
           "Đăng extension cho Chrome, Edge, Brave.", "Extension cho Firefox: đăng ở addons.mozilla.org.", "https://developer.chrome.com/docs/webstore")
       ]],
       ["Kho game", [
-        T("steam", "Steam", "Nền tảng phân phối game PC", "SteamPipe truyền delta giữa các build theo depot và branch. Steamworks SDK cung cấp achievement, cloud save, matchmaking, Workshop, DRM tùy chọn.",
-          ["Lượng người chơi PC lớn nhất", "Chỉ tải phần thay đổi khi cập nhật, có nhánh beta", "Steamworks: matchmaking, cloud save, Workshop"],
-          ["Phí nộp cho mỗi game, chia doanh thu mặc định 30%", "Discoverability cạnh tranh gay gắt"],
-          "Game PC thương mại.", "Bản demo, game jam: itch.io nhanh hơn.", "https://partner.steamgames.com"),
+        T("itch", "itch.io", "Marketplace mở cho indie game", "Đăng được game HTML5, Windows, macOS, Linux, Android. CLI butler đẩy delta patch theo channel, dễ tích hợp CI. Tự chọn tỷ lệ chia doanh thu.",
+          ["Publish ngay, không qua quy trình duyệt dài", "butler CLI đẩy delta từ CI", "Tỷ lệ chia doanh thu tự chọn"],
+          ["Traffic tự nhiên thấp hơn Steam nhiều", "Không có SDK matchmaking, achievement"],
+          "Bản thử nghiệm, game jam, nhờ người chơi thử, game HTML5.", "Kênh doanh thu chính cho game thương mại lớn.", "https://itch.io"),
         T("epic", "Epic Games Store", "Kho game của Epic, chia doanh thu cao", "Store cho PC và mobile. Developer giữ 100% của 1 triệu USD đầu tiên mỗi app mỗi năm, sau đó chia 88/12. Epic Online Services dùng được cả khi bán ở store khác.",
           ["Chia doanh thu tốt nhất trong các store lớn", "Epic Online Services miễn phí, đa nền tảng"],
           ["Ít người mua hơn Steam", "Ít tính năng cộng đồng: review, workshop"],
           "Phát hành thêm kênh bên cạnh Steam, game Unreal Engine.", "Chỉ đủ sức làm một store: Steam có lượng người chơi lớn hơn.", "https://store.epicgames.com/en-US/distribution"),
-        T("itch", "itch.io", "Marketplace mở cho indie game", "Đăng được game HTML5, Windows, macOS, Linux, Android. CLI butler đẩy delta patch theo channel, dễ tích hợp CI. Tự chọn tỷ lệ chia doanh thu.",
-          ["Publish ngay, không qua quy trình duyệt dài", "butler CLI đẩy delta từ CI", "Tỷ lệ chia doanh thu tự chọn"],
-          ["Traffic tự nhiên thấp hơn Steam nhiều", "Không có SDK matchmaking, achievement"],
-          "Bản thử nghiệm, game jam, nhờ người chơi thử, game HTML5.", "Kênh doanh thu chính cho game thương mại lớn.", "https://itch.io")
+        T("steam", "Steam", "Nền tảng phân phối game PC", "SteamPipe truyền delta giữa các build theo depot và branch. Steamworks SDK cung cấp achievement, cloud save, matchmaking, Workshop, DRM tùy chọn.",
+          ["Lượng người chơi PC lớn nhất", "Chỉ tải phần thay đổi khi cập nhật, có nhánh beta", "Steamworks: matchmaking, cloud save, Workshop"],
+          ["Phí nộp cho mỗi game, chia doanh thu mặc định 30%", "Discoverability cạnh tranh gay gắt"],
+          "Game PC thương mại.", "Bản demo, game jam: itch.io nhanh hơn.", "https://partner.steamgames.com")
       ]]
     ]
   },
