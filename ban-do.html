@@ -393,12 +393,14 @@ function place(list, rails) {
   });
   for (const { ids, g, x, y, w, h, side } of lit) {
     const more = (ids.length - 1) * 25, spots = { a: [x, y - h / 2 - 9 - more, "middle"], b: [x, y + h / 2 + 23, "middle"], r: [x + w / 2 + 10, y + 7 - more / 2, "start"], l: [x - w / 2 - 10, y + 7 - more / 2, "end"] };
+    // Bốn góc, dùng khi bốn phía đều vướng ray.
+    for (const k of ["a", "b"]) { spots[k + "r"] = [x - w / 2 + 4, spots[k][1], "start"]; spots[k + "l"] = [x + w / 2 - 4, spots[k][1], "end"]; spots[k + "rr"] = [x + 14, spots[k][1], "start"]; spots[k + "ll"] = [x - 14, spots[k][1], "end"]; }
     g.insertAdjacentHTML("beforeend", ids.map(([id, n]) => `<text class="mark"><tspan>${n}</tspan> ${short(byId[id].name)}</text>`).join(""));
     const rows = [...g.querySelectorAll(".mark")], wide = Math.max(...rows.map((t) => t.getComputedTextLength())) * BIG;
     const area = (k) => { const [a, b, anchor] = spots[k], X = x + (a - x) * BIG, Y = y + (b - y) * BIG, left = X - wide * { start: 0, middle: 0.5, end: 1 }[anchor]; return [left - 8, Y - 21 * BIG, left + wide + 8, Y + (more + 6) * BIG]; };
     const free = ([a, b, c, d]) => placed.every((q) => a >= q[2] || q[0] >= c || b >= q[3] || q[1] >= d);
     const hits = (k) => { const [a, b, c, d] = area(k); return rails.filter(([p, q]) => p > a && p < c && q > b && q < d).length; };
-    const open = [side, "b", "a", "r", "l"].filter((k) => free(area(k))), least = Math.min(...open.map(hits));
+    const open = [side, "b", "a", "r", "l", "br", "bl", "ar", "al", "brr", "bll", "arr", "all"].filter((k) => free(area(k))), least = Math.min(...open.map(hits));
     const pickSide = open.find((k) => hits(k) === least) || side, [tx, ty, anchor] = spots[pickSide];
     rows.forEach((t, i) => { t.setAttribute("x", tx); t.setAttribute("y", ty + i * 25); t.setAttribute("text-anchor", anchor); });
     placed.push(area(pickSide));
