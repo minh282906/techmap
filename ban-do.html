@@ -79,6 +79,7 @@ svg a { cursor: pointer; }
 #stops p a { font-size: inherit; font-weight: 500; }
 .going .lbl, .going .sub { display: none; }
 .going .st.dim { visibility: hidden; }
+.idle { opacity: 0.4; }
 .way path { fill: none; stroke-width: 16; stroke-linejoin: round; }
 .way path:not([stroke]) { stroke: #0a0a0b; stroke-width: 28; }
 .way circle { fill: #fff; stroke: #5a5e66; stroke-width: 7; }
@@ -358,6 +359,10 @@ function lay(list) {
     const g = svg.querySelector(`a[href="index.html#${ids[0][0]}"]`).closest(".st"), p = g.querySelector(".plate"), num = (k) => +p.getAttribute(k);
     const [cx, cy, side] = POS[ids[0][0]], w = num("width"), h = num("height"), x = cx * U, y = cy * U;
     g.classList.remove("dim");
+    // Ga chung: làm mờ ô không thuộc lộ trình, ghi tên theo thứ tự ô từ trái sang phải.
+    const cells = [...g.querySelectorAll("a")], cell = (id) => cells.findIndex((a) => a.getAttribute("href") === `index.html#${id}`);
+    ids.sort((a, b) => cell(a[0]) - cell(b[0]));
+    cells.forEach((a, i) => a.classList.toggle("idle", !ids.some(([id]) => cell(id) === i)));
     g.setAttribute("transform", `translate(${x} ${y}) scale(${BIG}) translate(${-x} ${-y})`);
     placed.push([x - w / 2 * BIG, y - h / 2 * BIG, x + w / 2 * BIG, y + h / 2 * BIG]);
     return { ids, g, x, y, w, h, side: side[0] };
@@ -469,7 +474,7 @@ const BIG = 2.2;
 function clear() {
   svg.querySelectorAll(".mark, .way").forEach((m) => m.remove());
   svg.querySelectorAll(".st[transform]").forEach((g) => g.removeAttribute("transform"));
-  svg.querySelectorAll(".dim").forEach((g) => g.classList.remove("dim"));
+  svg.querySelectorAll(".dim, .idle").forEach((g) => g.classList.remove("dim", "idle"));
 }
 // Bật, đổi hoặc tắt lộ trình rồi ghi vào đường dẫn để bấm Back từ trang ga quay lại đúng chỗ.
 function travel(next, fast = express) {
