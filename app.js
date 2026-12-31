@@ -258,6 +258,8 @@ const MORE = {
   rust: "bool crate dyn loop move self ref str trait unsafe where char i32 i64 u8 u16 u32 u64 f64 usize",
   pascal: "program begin end var do to downto then of procedure function record array integer real string boolean char div mod repeat until uses unit type virtual override constructor destructor property public private read write nil",
   assembly: "mov add sub imul inc xor cmp jle jge jmp call ret push pop lea syscall ldr cbz b section global db dd equ int float char void",
+  blood: "assert catch fail fails is layer loop match move mut namespace needs provide pub race service str test u64 i64 u8 bool",
+  rattle: "ensures ghost loop match move mut pub ref requires trait unsafe u8 u32 u64 usize bool",
   zig: "comptime errdefer orelse test union bool u8 u16 u32 i32 f32 f64 usize type",
   php: "echo abstract final match require trait use unset isset empty string int float bool array callable",
   ruby: "begin end elsif ensure include module next redo rescue retry then unless until undef",

@@ -69,6 +69,8 @@ const TERMS = {
   rust: ["Compiled systems language", "MIT / Apache-2.0", "ownership, borrow checker, lifetime, zero-cost abstraction, no GC, trait, Cargo, async runtime (Tokio)"],
   assembly: ["Low-level programming language, one per CPU architecture", "No single standard (NASM: BSD-2-Clause)", "ASM, hợp ngữ, register, x86-64, ARM64, RISC-V, NASM, GNU as, syscall, calling convention, SIMD, stack"],
   wasm: ["Binary instruction format, compile target", "W3C open standard", "WASM, module, linear memory, import, export, WAT, WASI, Component Model, Emscripten, wasm-bindgen, sandbox"],
+  blood: ["Compiled general-purpose language", "MIT", "ownership, needs, provide, service, layer, property-based testing, model checking, structured concurrency, WebAssembly, pre-alpha"],
+  rattle: ["Verified systems language", "Apache-2.0", "contract, requires, ensures, proof, AnTT, dependent types, formal verification, borrow checker, x86-64 Linux, research preview"],
   zig: ["Systems language with manual memory", "MIT", "comptime, allocator, zig cc, cross-compile, error union"],
   swift: ["Compiled, statically typed language", "Apache-2.0", "ARC (automatic reference counting), optional, protocol-oriented, value type, actor, LLVM, Swift Package Manager"],
   kotlin: ["Statically typed language on the JVM", "Apache-2.0", "null safety, coroutine, extension function, data class, Java interop, Kotlin Multiplatform"],

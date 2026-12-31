@@ -57,6 +57,8 @@ const PLAIN = {
   rust: ["Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.", "As fast as C++, but blocks most memory mistakes before the program ever runs."],
   assembly: ["Ra lệnh thẳng cho CPU, từng bước nhỏ một.", "Giving the CPU orders directly, one tiny step at a time."],
   wasm: ["Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.", "A way to run software written in C++ or Rust right inside the browser."],
+  blood: ["Ngôn ngữ rất mới, chạy nhanh và dễ viết test. Hiện chỉ nên thử cho biết.", "A very new language that runs fast and is easy to test. For now, just for trying out."],
+  rattle: ["Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.", "A language where code comes with proof that it works. It is still a research project."],
   zig: ["Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.", "A new language that aims to replace C: just as close to the hardware, with fewer traps."],
   swift: ["Ngôn ngữ của Apple để làm app iPhone, iPad và Mac.", "Apple's language for iPhone, iPad and Mac apps."],
   kotlin: ["Ngôn ngữ chính để làm app Android, gọn hơn Java.", "The main language for Android apps, shorter to write than Java."],

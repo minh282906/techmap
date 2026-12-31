@@ -32,7 +32,7 @@ const LOGO_NAMES = {
   pip: "pypi", venv: "", rest: "", grpc: "icons/grpc.svg", websocket: "icons/websocket.svg", conda: "icons/conda.svg", miniconda: "icons/miniconda.webp", llamaindex: "icons/llamaindex.svg",
   // Các bản màu trong icons/ lấy từ trang chính thức, gilbarbara/logos và homarr-labs/dashboard-icons.
   // Không có logo riêng: tự vẽ.
-  assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
+  assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", blood: "icons/blood.svg", rattle: "", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };
 
 function logoUrl(id) {

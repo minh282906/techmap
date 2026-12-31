@@ -1469,6 +1469,14 @@ again:
     local.get 0
     local.get 1
     i32.add))`]),
+  blood: D("Chữ `needs` sau tên hàm liệt kê những thứ hàm được dùng, `provide` quyết định dùng bản thật hay bản giả. Compiler giữ kết quả lần trước, nên `blood check` và `blood test` chỉ làm lại phần bị ảnh hưởng.",
+    "Ghi đúng phiên bản compiler cho dự án vì chưa có cam kết tương thích trước 1.0. Cần mã hóa hay TLS thì dùng gói `crypto.awslc` và `tls.awslc`, không dùng bản tên `Unaudited`. Trên Windows vẫn là bản thử.",
+    "`needs` after a function's name lists what it may use, and `provide` decides whether that is the real thing or a fake. The compiler keeps earlier results, so `blood check` and `blood test` redo only what is affected.",
+    "Pin the exact compiler version, since nothing is promised to stay compatible before 1.0. For cryptography or TLS use the `crypto.awslc` and `tls.awslc` packages, not the ones named `Unaudited`. Windows support is still experimental."),
+  rattle: D("Điều kiện viết trong `requires` và `ensures` bằng AnTT, một ngôn ngữ chứng minh. Compiler tự lo phần lớn chứng minh về bộ nhớ, phần còn lại giao cho công cụ tự động hoặc người viết. Chỉ chứng minh được đúng điều đã ghi, ghi thiếu thì lỗi vẫn lọt.",
+    "Bắt đầu bằng `#![dialect(Rust)]` để viết gần như Rust, chưa cần điều kiện. Cờ `--unproved` build nhanh nhưng bỏ hết bảo đảm. Bộ công cụ còn lỗ hổng đã biết, nên đừng dùng để kiểm tra code lạ.",
+    "Conditions go in `requires` and `ensures`, written in AnTT, a proof language. The compiler handles most of the reasoning about memory and leaves the rest to automation or to you. Only what you state gets proved, so a missing condition still lets a bug through.",
+    "Start with `#![dialect(Rust)]` to write almost ordinary Rust without conditions. The `--unproved` flag builds fast but drops every guarantee. The toolchain has known holes, so don't use it to check untrusted code."),
   zig: D("Hàm nào cần cấp phát phải nhận allocator, nên chi phí bộ nhớ luôn lộ rõ. Lỗi là giá trị trong error union, xử lý bằng try và catch. Bản Debug và ReleaseSafe chèn kiểm tra bounds, overflow.",
     "Cố định đúng phiên bản compiler cho dự án vì mỗi bản có thể đổi cú pháp và build API. Dùng testing.allocator để phát hiện leak trong unit test.",
     "Functions that allocate must take an allocator, so memory costs are always visible. Errors are values in an error union, handled with try and catch. Debug and ReleaseSafe builds insert bounds and overflow checks.",
