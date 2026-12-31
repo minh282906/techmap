@@ -124,6 +124,8 @@ const PLAIN = {
   remix: ["Quyết định địa chỉ nào mở trang nào trong web React, kèm cả phần server nếu cần.", "Decides which address opens which page in a React site, with a server side if you want it."],
   astro: ["Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.", "Make blogs and landing pages that load fast because they send very little JavaScript."],
   redux: ["Gom dữ liệu dùng chung của web vào một chỗ để dễ theo dõi.", "Keeps an app's shared data in one place so it is easy to follow."],
+  zustand: ["Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.", "Keeps data that many screens share in one place, in just a few lines."],
+  "tanstack-query": ["Lo việc tải dữ liệu từ server về, nhớ tạm và tự làm mới.", "Loads data from a server, remembers it and keeps it fresh."],
   threejs: ["Hiện vật thể 3D xoay được ngay trên trang web.", "Show 3D objects you can turn around, right on a web page."],
   d3: ["Vẽ biểu đồ theo ý riêng trên web, tự quyết từng nét.", "Draw custom charts on the web, controlling every line."],
   wordpress: ["Dựng blog và web giới thiệu không cần viết code, chọn mẫu rồi đăng bài.", "Build blogs and business sites without code: pick a theme and start posting."],

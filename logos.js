@@ -2,6 +2,7 @@
 // Hãng có logo màu thì dùng bản màu; "si:" chỉ dành cho logo vốn một màu.
 // Mặc định dùng icon Devicon trùng mã công nghệ; bảng dưới chỉ ghi các trường hợp khác tên. "icons/..." là file trong repo.
 const LOGO_NAMES = {
+  "tanstack-query": "https://cdn.jsdelivr.net/gh/TanStack/query@3118b7f612f935f14092d6f42946c5ad9b6c2feb/media/emblem-light.svg",
   "muse-glimmer": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg", "gpt-oss": "si13:openai", "minimax": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/minimax-color.svg", "hy": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/hunyuan-color.svg",
   "kimi": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kimi-color.svg", "glm": "si:zdotai", "mistral": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/mistral-color.svg", "llama": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg", "grok-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "grok": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg", "gemma": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg",
   "claude-api": "claude", "openai-api": "si13:openai", "gemini-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg",

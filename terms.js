@@ -152,6 +152,8 @@ const TERMS = {
   remix: ["React router and full-stack framework", "MIT", "loader, action, nested route, progressive enhancement, framework mode"],
   astro: ["Content-focused web framework", "MIT", "SSG, islands architecture, partial hydration, zero JS by default, content collections, MDX"],
   redux: ["Predictable state container", "MIT", "store, reducer, action, Redux Toolkit, RTK Query, middleware"],
+  zustand: ["Small state management library for React", "MIT", "store, hook, selector, useShallow, persist, middleware"],
+  "tanstack-query": ["Server data fetching and caching library", "MIT", "React Query, query key, cache, staleTime, invalidate, mutation, stale-while-revalidate"],
   threejs: ["3D library for the web", "MIT", "WebGL, WebGPU, scene graph, mesh, shader, glTF, React Three Fiber"],
   d3: ["Data visualisation library", "ISC", "scale, axis, selection, data join, SVG, force layout"],
   wordpress: ["Open-source CMS (PHP)", "GPL-2.0-or-later", "theme, plugin, Gutenberg, hook, WooCommerce, REST API"],
