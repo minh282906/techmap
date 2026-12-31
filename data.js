@@ -11,13 +11,13 @@ const T = (id, name, kind, what, pros, cons, use, avoid, url, confuse) =>
 
 const STAGES = [
   {
-    id: "thiet-ke", name: "Thiết kế UI/UX", ask: "Sản phẩm trông ra sao, bấm vào đâu?",
+    id: "thiet-ke", name: "Thiết kế", ask: "Sản phẩm trông ra sao, bấm vào đâu?",
     analogy: "Bản vẽ của nhà hàng trước khi xây.",
-    what: "Vẽ màn hình và luồng bấm trước khi viết code. Sửa một bản vẽ mất vài phút, sửa code đã viết có thể mất vài ngày.",
+    what: "Vẽ màn hình và luồng bấm trước khi viết code: sửa bản vẽ mất vài phút, sửa code có thể mất vài ngày. Hai nhánh sau làm phần hình: ảnh, logo, tranh 2D và model 3D cho web, app, game.",
     need: "Web, app và game đều nên có, nhưng dự án nhỏ chỉ cần phác giấy.",
-    pick: "Phác ra giấy trước, rồi vẽ lại bằng Figma nếu cần rõ hơn.",
+    pick: "Màn hình thì phác giấy rồi vẽ bằng Figma. Sửa ảnh dùng Photoshop hoặc GIMP, vẽ logo dùng Illustrator hoặc Inkscape, làm 3D bắt đầu với Blender.",
     groups: [
-      ["Công cụ thiết kế", [
+      ["Giao diện app, web", [
         T("figma", "Figma", "Công cụ thiết kế UI và prototype", "Design tool dạng vector chạy trên trình duyệt, đồng bộ real-time. Component, variant, variable và Auto Layout ánh xạ gần như trực tiếp sang component, prop, design token và Flexbox.",
           ["Nhiều người sửa cùng lúc, bàn giao cho dev qua Dev Mode", "Hệ sinh thái plugin và UI kit lớn", "Có REST API và Plugin API để đồng bộ token"],
           ["SaaS độc quyền, phụ thuộc vendor", "Dev Mode và thư viện dùng chung cần gói trả phí"],
@@ -26,10 +26,60 @@ const STAGES = [
           ["Self-host được, giấy phép MPL-2.0", "Layout theo đúng CSS Flexbox và Grid", "Hỗ trợ design token"],
           ["Hiệu năng canvas kém Figma ở file lớn", "Hệ sinh thái plugin và UI kit nhỏ"],
           "Cần giữ dữ liệu thiết kế on-premise hoặc tránh vendor lock-in.", "Đội đã chuẩn hóa thư viện component trên Figma.", "https://penpot.app"),
+        T("sketch", "Sketch", "Công cụ thiết kế UI trên macOS", "Design tool vector viết riêng cho macOS, phổ biến khái niệm symbol và thư viện dùng chung trước khi có Figma. File lưu trên máy, có web app để xem, góp ý và bàn giao.",
+          ["App native nên nhẹ, mở được khi không có mạng","Có loại giấy phép mua một lần cho app Mac","Có CLI sketchtool và plugin viết bằng JavaScript"],
+          ["Chỉ soạn thảo được trên macOS","Hệ sinh thái và lượng người dùng đã nhỏ hơn Figma nhiều"],
+          "Cả đội dùng Mac, thích app native và muốn giữ file trên máy.", "Trong đội có người dùng Windows hoặc Linux cần sửa file.", "https://www.sketch.com"),
+        T("framer", "Framer", "Thiết kế rồi xuất bản thẳng thành website", "Canvas giống Figma nhưng bản vẽ chính là trang web: bấm Publish là chạy trên hosting của Framer. Có CMS, breakpoint, hiệu ứng, và chèn được component React tự viết.",
+          ["Từ bản vẽ tới website thật không cần bước code lại","Animation và hiệu ứng cuộn làm bằng chuột","Thêm được component React khi cần"],
+          ["Trang chạy trên hosting của Framer, không xuất ra source code để tự host","Không hợp làm app có đăng nhập và nghiệp vụ phức tạp"],
+          "Landing page, portfolio, trang giới thiệu cần đẹp và ra nhanh.", "Web app nhiều nghiệp vụ, hoặc bắt buộc tự host.", "https://www.framer.com",
+          "Framer Motion là thư viện animation cho React do Framer làm ra, nay tách thành dự án riêng tên Motion. Dùng Motion không cần dùng Framer."),
+        T("xd", "Adobe XD", "Công cụ thiết kế UI của Adobe, đã ngừng phát triển", "Design tool UI và prototype của Adobe, từng là đối thủ của Sketch và Figma. Nay ở chế độ bảo trì: Adobe chỉ sửa lỗi và vá bảo mật, không thêm tính năng.",
+          ["Repeat Grid nhân danh sách rất nhanh","Mở được file Photoshop và Illustrator"],
+          ["Không còn tính năng mới","Plugin và tài liệu ngày càng cũ"],
+          "Mở lại và sửa dự án cũ đang nằm trong file .xd.", "Bắt đầu dự án mới: chọn Figma hoặc Penpot.", "https://helpx.adobe.com/support/xd.html",
+          "XD chưa đóng hẳn, người đang có vẫn dùng được. Ga này giữ lại để lưu lịch sử và cho ai còn file cũ.")
+      ]],
+      ["Ảnh và đồ họa 2D", [
+        T("photoshop", "Photoshop", "Chỉnh sửa ảnh và vẽ raster", "Phần mềm chỉnh ảnh raster chuẩn của ngành: layer, mask, smart object, adjustment layer, công cụ chọn vùng và AI tạo sinh. Dân làm sản phẩm dùng cho ảnh, banner, texture và concept art.",
+          ["Bộ công cụ chỉnh ảnh đầy đủ nhất","PSD là định dạng trao đổi quen thuộc trong ngành","Tự động hóa bằng Action và script JavaScript"],
+          ["Thuê bao trả theo tháng hoặc năm","Không có bản cho Linux","Nặng máy với file nhiều layer"],
+          "Chỉnh ảnh, ghép ảnh, vẽ concept, sửa texture cho game.", "Vẽ logo, icon cần phóng to không vỡ (dùng Illustrator), hoặc thiết kế màn hình (dùng Figma).", "https://www.adobe.com/products/photoshop.html"),
+        T("illustrator", "Illustrator", "Vẽ vector: logo, icon, minh họa", "Phần mềm vẽ vector chuẩn của ngành, dựng hình bằng path Bézier nên phóng to bao nhiêu cũng nét. Dùng cho logo, icon, minh họa và bản in, xuất SVG, PDF, EPS.",
+          ["Công cụ path và chữ rất sâu","Quản lý màu CMYK, spot color cho in ấn","Nhiều artboard trong một file"],
+          ["Thuê bao trả theo tháng hoặc năm","SVG xuất ra thường cần dọn lại cho web","Không có bản cho Linux"],
+          "Logo, bộ icon, minh họa vector, ấn phẩm in.", "Chỉnh ảnh chụp, hoặc thiết kế luồng màn hình app.", "https://www.adobe.com/products/illustrator.html"),
+        T("gimp", "GIMP", "Chỉnh ảnh raster mã nguồn mở", "Phần mềm chỉnh ảnh raster miễn phí cho Linux, Windows và macOS. Có layer, mask, đường path, bộ lọc chỉnh không phá ảnh gốc từ bản 3, và viết plugin bằng Python hoặc Script-Fu.",
+          ["Miễn phí, mã nguồn mở, có trên Linux","Tự động hóa bằng Python và Script-Fu","Mở được phần lớn file PSD"],
+          ["Cách bố trí khác Photoshop, cần làm quen lại","PSD phức tạp mở ra có thể sai lệch"],
+          "Chỉnh ảnh cho web và game mà không muốn trả phí, hoặc dùng Linux.", "Đội trao đổi file PSD phức tạp hằng ngày.", "https://www.gimp.org"),
+        T("inkscape", "Inkscape", "Vẽ vector mã nguồn mở, lưu thẳng SVG", "Phần mềm vẽ vector miễn phí, dùng SVG làm định dạng gốc. Sửa được cả cây XML của file và xuất hàng loạt bằng dòng lệnh, nên hợp với việc làm icon cho web.",
+          ["SVG là định dạng gốc, không phải bản xuất","Chạy bằng dòng lệnh để đưa vào script build","Miễn phí trên Linux, Windows, macOS"],
+          ["Chậm với bản vẽ rất nhiều đối tượng","Hỗ trợ CMYK cho in ấn còn hạn chế"],
+          "Icon, logo, sơ đồ SVG cho web và tài liệu.", "Ấn phẩm in cần quản lý màu CMYK chặt.", "https://inkscape.org"),
+        T("krita", "Krita", "Vẽ tranh số mã nguồn mở", "Phần mềm vẽ tranh số miễn phí, tập trung vào cọ và bảng vẽ thay vì chỉnh ảnh. Có nhiều loại brush engine, chế độ vẽ texture lặp liền mạch, hoạt hình 2D theo khung và script Python.",
+          ["Bộ cọ phong phú, chỉnh sâu được","Chế độ lặp để vẽ texture liền mạch cho game","Có timeline làm hoạt hình 2D"],
+          ["Công cụ chỉnh ảnh và chữ kém Photoshop","Canvas lớn, nhiều layer thì tốn RAM"],
+          "Vẽ concept, minh họa, sprite và texture bằng bảng vẽ.", "Chỉnh ảnh chụp, thiết kế banner nhiều chữ.", "https://krita.org"),
+        T("canva", "Canva", "Thiết kế nhanh bằng mẫu có sẵn", "Công cụ thiết kế trên trình duyệt cho người không chuyên: chọn mẫu, kéo thả chữ và ảnh rồi tải về. Dùng cho bài đăng mạng xã hội, slide, poster. Có API để tạo và xuất thiết kế tự động.",
+          ["Học vài phút là dùng được","Kho mẫu, ảnh, icon lớn","Có gói miễn phí, sửa chung theo thời gian thực"],
+          ["Kiểm soát chi tiết kém phần mềm chuyên nghiệp","Nhiều mẫu và tính năng nằm ở gói trả phí","Dùng mẫu nguyên bản thì dễ trùng với người khác"],
+          "Ảnh bìa, bài đăng, slide, poster cần xong trong ngày.", "Design system cho app, hoặc logo cần độc nhất.", "https://www.canva.com")
+      ]],
+      ["3D", [
         T("blender", "Blender", "Bộ công cụ 3D: modeling, animation, rendering", "Pipeline 3D trọn gói: mesh modeling, UV unwrapping, rigging, animation, render bằng Cycles (path tracing) hoặc EEVEE (rasterization). Tự động hóa bằng Python API.",
           ["Trọn pipeline 3D, giấy phép GPL", "Có Python API và chạy headless để render hàng loạt", "Xuất glTF, FBX, USD cho game engine"],
           ["Learning curve dốc", "Render Cycles cần GPU mạnh"],
-          "Làm asset 3D cho game, motion graphics hoặc render tự động.", "Thiết kế UI 2D, hoặc CAD cần độ chính xác tham số.", "https://www.blender.org")
+          "Làm asset 3D cho game, motion graphics hoặc render tự động.", "Thiết kế UI 2D, hoặc CAD cần độ chính xác tham số.", "https://www.blender.org"),
+        T("maya", "Maya", "Phần mềm 3D mạnh về animation, rigging", "Phần mềm 3D của Autodesk, quen thuộc ở các studio phim và game lớn nhờ rigging và animation nhân vật. Tự động hóa sâu bằng Python và MEL, kèm renderer Arnold.",
+          ["Công cụ rigging và animation rất sâu","Dễ gắn vào pipeline studio bằng Python, C++","Chạy trên Windows, macOS và Linux"],
+          ["Giá thuê bao cao","Khó học, giao diện nhiều menu"],
+          "Làm animation nhân vật, xin việc vào studio phim hoặc game lớn.", "Tự học hoặc làm game cá nhân: Blender miễn phí và đủ dùng.", "https://www.autodesk.com/products/maya"),
+        T("3dsmax", "3ds Max", "Phần mềm 3D mạnh về dựng hình, kiến trúc", "Phần mềm 3D của Autodesk cho Windows, mạnh ở dựng hình bằng modifier và phối cảnh kiến trúc. Nhiều studio game dùng để làm vật thể, bối cảnh. Tự động hóa bằng MAXScript hoặc Python.",
+          ["Modifier stack giúp quay lại sửa từng bước","Kho model, plugin cho kiến trúc, nội thất rất lớn","MAXScript dễ viết, có Python"],
+          ["Chỉ chạy trên Windows","Giá thuê bao cao"],
+          "Phối cảnh kiến trúc, nội thất, dựng vật thể và bối cảnh game.", "Dùng macOS, Linux, hoặc chuyên animation nhân vật.", "https://www.autodesk.com/products/3ds-max")
       ]]
     ]
   },

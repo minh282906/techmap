@@ -11,6 +11,7 @@ const LOGO_NAMES = {
   "jetpack-compose": "jetpackcompose", unreal: "unrealengine", django: "django/django-plain", "spring-boot": "spring", aspnet: "dotnetcore",
   "sql-server": "microsoftsqlserver", "github-actions": "githubactions", "github-pages": "github", aws: "amazonwebservices", gcp: "googlecloud",
   linux: "ubuntu", windows: "windows11", macos: "apple", ios: "apple",
+  sketch: "sketch", framer: "si:framer", illustrator: "illustrator/illustrator-plain", krita: "https://cdn.jsdelivr.net/gh/KDE/krita@v6.0.5.1/krita/pics/branding/default/256-apps-krita.png", "3dsmax": "threedsmax",
   penpot: "si:penpot", gin: "icons/gin.svg", caddy: "icons/caddy.svg", traefik: "traefikproxy", "google-play": "icons/google-play.svg", "app-store": "icons/app-store.svg",
   steam: "icons/steam.svg", itch: "icons/itch.svg", "uptime-kuma": "icons/uptime-kuma.svg", "google-analytics": "icons/google-analytics.svg",
   bash: "bash", pwsh: "powershell", curl: "icons/curl.svg",
