@@ -362,6 +362,15 @@ const VERSUS = {
   "gin/fastapi": ["Cần thông lượng cao, deploy một binary","Logic nằm gần model AI, cần tài liệu API tự sinh","You need high throughput and a single binary","The logic sits close to AI models and API docs should generate themselves"],
   "prisma/hibernate": ["Backend TypeScript","Backend Java, Kotlin theo chuẩn JPA","Your backend is TypeScript","Your backend is Java or Kotlin with JPA"],
   "kafka/rabbitmq": ["Luồng event lớn, cần lưu lại và đọc lại từ đầu","Hàng đợi tác vụ, routing linh hoạt, ack từng message","You stream large volumes of events and need to retain and replay them","You queue tasks with flexible routing and per-message acknowledgement"],
+  "openclaw/hermes": ["Cần nối nhiều app nhắn tin, có app cho điện thoại","Muốn agent tự viết skill, chạy lệnh trong Docker hoặc qua SSH","You need many chat apps and phone apps","You want an agent that writes its own skills and runs commands in Docker or over SSH"],
+  "openclaw/n8n": ["Việc mỗi lần một khác, cần AI tự quyết các bước","Các bước cố định, cần chạy giống nhau mọi lần","The task varies and AI should decide the steps","The steps are fixed and must run the same way every time"],
+  "openclaw/muse-agent": ["Muốn tự giữ dữ liệu, chọn model, chịu khó cài","Muốn dùng ngay, không cài gì","You want your own data and model, and don't mind setup","You want to start now with nothing to install"],
+  "grok-bot/muse-agent": ["Công việc nhiều vai, vài bot chạy cùng lúc","Việc đời thường, nhắn qua WhatsApp, dùng miễn phí","Work with several roles and bots running at once","Everyday tasks, WhatsApp, free to use"],
+  "grok-bot/dots": ["Cần nhiều bot chia vai","Một agent lo cả dự án, đang có gói ChatGPT","You need several bots with roles","One agent for a whole project, and you have ChatGPT"],
+  "muse-agent/dots": ["Đặt chỗ, mua sắm, việc gia đình","Dự án có tài liệu và code, làm trong Slack, Teams","Booking, shopping and family tasks","Projects with documents and code, in Slack or Teams"],
+  "claude-duet/dots": ["Đang có skill, connector trong Claude, nhiều email và lịch","Đang dùng ChatGPT, muốn giao cả phần code cho Codex","You have skills and connectors in Claude, and lots of email and meetings","You use ChatGPT and want to pass code work to Codex"],
+  "muse-agent/claude-duet": ["Việc cá nhân, muốn dùng miễn phí","Việc văn phòng, đang có gói Claude trả phí","Personal tasks, free to use","Office work, and you have a paid Claude plan"],
+  "claude-desktop/claude-duet": ["Ngồi làm cùng AI, sửa file trên máy","Để AI tự theo dõi email, lịch khi bạn không mở máy","You work alongside the AI on local files","You want AI to watch email and calendars while you're away"],
   "n8n/make": ["Cần tự cài trên server, chèn code, giữ dữ liệu ở chỗ mình","Không muốn lo server, thích dựng bằng sơ đồ","You need self-hosting, custom code and data kept in-house","You don't want to run a server and like building with diagrams"],
   "n8n/zapier": ["Có người viết code, chạy nhiều, muốn kiểm soát chi phí","Không ai viết code, cần nối nhanh vài app","You have a developer, run a lot and want to control costs","Nobody writes code and you need a few apps connected fast"],
   "make/zapier": ["Quy trình có rẽ nhánh, lặp danh sách","Quy trình thẳng hai ba bước, cần app hiếm gặp","The workflow branches and loops over lists","It is two or three steps in a row, or needs a rare app"],
@@ -504,7 +513,7 @@ const LINKS = {
     "nodejs": "javascript typescript", "deno": "javascript typescript", "bun": "javascript typescript", "express": "javascript typescript", "nestjs": "javascript typescript", "django": "python", "fastapi": "python", "flask": "python", "spring-boot": "java kotlin", "ktor": "kotlin", "aspnet": "csharp", "laravel": "php", "symfony": "php", "rails": "ruby", "gin": "go", "actix": "rust", "prisma": "javascript typescript", "hibernate": "java", "tomcat": "java", "pingora": "rust",
     "numpy": "python", "pandas": "python", "matplotlib": "python", "seaborn": "python", "scipy": "python", "pytorch": "python", "tensorflow": "python", "keras": "python", "jax": "python", "huggingface": "python", "sklearn": "python", "opencv": "python cpp", "cuda": "c cpp", "rocm": "cpp", "openvino": "python cpp", "onnx": "python", "langchain": "python javascript typescript", "ai-sdk": "javascript typescript", "llamaindex": "python",
     "pytest": "python", "jest": "javascript typescript", "vitest": "javascript typescript", "cypress": "javascript typescript", "playwright": "javascript typescript python java csharp", "selenium": "python java csharp javascript ruby",
-    "n8n": "javascript python", "neovim": "lua", "lazyvim": "lua"
+    "openclaw": "typescript", "hermes": "python", "n8n": "javascript python", "neovim": "lua", "lazyvim": "lua"
   },
   // Định dạng của file cấu hình hay file dự án.
   format: {

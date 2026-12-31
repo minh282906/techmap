@@ -555,6 +555,43 @@ const STAGES = [
     ]
   },
   {
+    id: "ai-agent", name: "AI Agent cá nhân", ask: "Giao việc hằng ngày cho AI tự làm bằng gì?",
+    analogy: "Người trợ lý cầm chìa khóa nhà: giúp được nhiều, nên phải chọn kỹ.",
+    what: "Chatbot đợi bạn hỏi rồi trả lời. Agent cá nhân chạy liên tục trên một máy riêng, đọc email, lịch, mở trình duyệt, tự làm tiếp và chỉ hỏi khi cần. Có loại mã nguồn mở tự cài, có loại là dịch vụ của hãng.",
+    need: "Tùy chọn. Nhưng làm web hay app thì nên hiểu, vì khách của bạn có thể sẽ là agent thay cho người.",
+    pick: "Muốn dùng ngay thì chọn dịch vụ của hãng bạn đang dùng. Muốn giữ dữ liệu và tự chọn model thì cài OpenClaw hoặc Hermes Agent. Bài học ở ga OpenClaw có chương về rủi ro và cách làm app cho agent gọi vào.",
+    groups: [
+      ["Tự cài, mã nguồn mở", [
+        T("openclaw", "OpenClaw", "Agent cá nhân mã nguồn mở, chạy trên máy của bạn", "Bạn nhắn cho nó qua Telegram, WhatsApp, Slack, Discord như nhắn cho một người. Một tiến trình tên Gateway chạy trên máy bạn, giữ bộ nhớ, mật khẩu và nối tới model bạn chọn: Claude, GPT hoặc model local.",
+          ["Bộ nhớ và mật khẩu nằm trên máy của bạn", "Đổi model tùy ý, có cả model chạy local", "Nối hơn 20 app nhắn tin"],
+          ["Tự lo cài đặt, cập nhật, bảo mật", "Sandbox tắt sẵn, phải tự bật", "Skill của người lạ có thể chứa mã độc"],
+          "Dev muốn agent riêng, giữ dữ liệu và tự chọn model.", "Chưa quen dòng lệnh, hoặc máy đang chứa dữ liệu quan trọng: dùng dịch vụ có sẵn.", "https://docs.openclaw.ai"),
+        T("hermes", "Hermes Agent", "Agent cá nhân mã nguồn mở, tự rút kinh nghiệm thành skill", "Agent của Nous Research. Làm xong một việc khó, nó ghi cách làm thành skill để lần sau dùng lại. Chạy trên laptop, VPS hoặc trong Docker, nhắn việc qua terminal, Telegram, Discord, Slack.",
+          ["Tự viết skill từ việc đã làm", "Đổi model bằng một lệnh, không khóa vào hãng nào", "Có sẵn lịch chạy định kỳ và agent phụ"],
+          ["Tự lo server và bảo mật", "Skill tự viết có thể sai, cần xem lại", "Tốn token khi chạy nền thường xuyên"],
+          "Việc lặp lại hằng ngày trên server, thử nhiều model khác nhau.", "Chỉ cần tự động hóa các bước cố định: n8n rẻ và chắc hơn.", "https://hermesagent.com/docs/", "Hermes còn là tên engine JavaScript của React Native và tên dòng model của chính Nous Research.")
+      ]],
+      ["Dịch vụ của hãng", [
+        T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền file và việc cho nhau được, tắt laptop vẫn chạy.",
+          ["Nhiều bot làm song song, tự phối hợp", "Có app cho cả máy tính và điện thoại", "Đặt được luật: việc nào phải hỏi trước"],
+          ["Các bot dùng chung file và đăng nhập", "Cần gói trả phí của xAI, X hoặc Cursor", "Nhiều trang web chặn máy tính trên cloud"],
+          "Công việc nhiều vai, cần vài bot chạy cùng lúc.", "Cần tách hẳn dữ liệu giữa các bot: tự cài OpenClaw trên các máy riêng.", "https://docs.x.ai/grok-bot/overview", "Grok Build: agent viết code trong terminal. Grok: app chat."),
+        T("muse-agent", "Muse", "Agent cá nhân của Meta, dùng miễn phí, có trên WhatsApp", "Lo việc đời thường: gửi email, đặt chỗ, mua sắm, theo dõi mục tiêu. Mỗi người có một máy ảo riêng gọi là Muse Secure VM, bên trong có trình duyệt mà bạn vào xem được.",
+          ["Dùng miễn phí, muốn dùng nhiều mới trả tiền", "Nhắn thẳng trong WhatsApp", "Mua hàng bằng thẻ dùng một lần, giấu số thẻ thật"],
+          ["Chỉ dùng model Muse Spark của Meta", "Chưa có ở mọi nước", "Dữ liệu nằm trên hạ tầng của Meta"],
+          "Việc cá nhân hằng ngày, người không rành kỹ thuật.", "Việc cần model khác hoặc giữ dữ liệu trên máy mình: OpenClaw, Hermes Agent.", "https://ai.meta.com/muse/", "Muse Code: agent viết code trong terminal. Muse Glimmer: model tải về tự chạy."),
+        T("claude-duet", "Claude Duet", "Agent cá nhân của Anthropic, tự lo email, lịch, việc dở dang", "Mỗi sáng gửi bản tóm tắt ngày mới, vài giờ kiểm tra app đã nối một lần, soạn sẵn thư trả lời và nhắc những việc đang bị bỏ quên. Dùng chung bộ nhớ, skill, connector với tài khoản Claude.",
+          ["Chủ động làm trước khi bạn hỏi", "Dùng lại skill, connector đã có trong Claude", "Hỏi trước khi gửi thư hay thanh toán"],
+          ["Cần gói Claude trả phí", "Chưa có ở Anh, Thụy Sĩ, EEA (tính đến 12/2026)", "Chưa có app riêng cho Windows, dùng bản web"],
+          "Công việc văn phòng nhiều email, lịch họp, tài liệu.", "Viết code trong repo: Claude Code. Muốn chọn model khác: OpenClaw, Hermes Agent.", "https://claude.com/product/claude-duet", "Claude Code: viết code. Claude Desktop: app chat, làm việc với file trên máy."),
+        T("dots", "Dots", "Agent cá nhân của OpenAI, nằm trong ChatGPT", "Mỗi người có một dot với máy tính cloud riêng. Bạn giao mục tiêu, nó tự nghiên cứu, soạn tài liệu, viết code rồi báo lại. Gọi được từ ChatGPT, Slack, Teams, nối hơn 4.000 app qua plugin.",
+          ["Có sẵn trong gói ChatGPT Plus", "Giao việc được cho ChatGPT Work và Codex", "Nối rất nhiều app qua plugin"],
+          ["Chỉ dùng model của OpenAI", "Việc giao cho Work, Codex tính vào hạn mức chung", "Mỗi người chỉ có một dot cá nhân"],
+          "Đang dùng ChatGPT, muốn giao việc dài hơi vừa tài liệu vừa code.", "Chỉ cần viết code trong repo: Codex. Cần tự chọn model: OpenClaw, Hermes Agent.", "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot")
+      ]]
+    ]
+  },
+  {
     id: "giao-dien-web", name: "Frontend", ask: "Người dùng nhìn thấy và bấm vào gì trên web?",
     analogy: "Khu bàn ăn và thực đơn, phần khách nhìn thấy.",
     what: "Phần chạy trong trình duyệt. Nền móng luôn là HTML, CSS và JavaScript. Framework chỉ giúp tổ chức code khi giao diện phức tạp lên.",

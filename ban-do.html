@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đồ toàn mạng</title>
-<meta name="description" content="Toàn bộ 18 tuyến trên một bản đồ. Chọn thứ muốn làm để xem cần dùng công nghệ nào, theo thứ tự nào.">
+<meta name="description" content="Toàn bộ 19 tuyến trên một bản đồ. Chọn thứ muốn làm để xem cần dùng công nghệ nào, theo thứ tự nào.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bản đồ công nghệ">
 <meta property="og:title" content="Bản đồ toàn mạng">
-<meta property="og:description" content="Toàn bộ 18 tuyến trên một bản đồ. Chọn thứ muốn làm để xem cần dùng công nghệ nào, theo thứ tự nào.">
+<meta property="og:description" content="Toàn bộ 19 tuyến trên một bản đồ. Chọn thứ muốn làm để xem cần dùng công nghệ nào, theo thứ tự nào.">
 <meta property="og:url" content="https://minh282906.github.io/techmap/ban-do.html">
 <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=10">
 <meta property="og:image:width" content="1200">
@@ -143,13 +143,14 @@ const POS = {
   "google-analytics": [29.75, 21.7, "b"], sentry: [33.7, 21.7, "b"], "uptime-kuma": [35.2, 21.7, "b"], grafana: [27.9, 21.7, "b"],
   "vscode": [11.5, 22.6, "b"], "vscodium": [9.6, 22.6, "b"], "rscode": [7.9, 22.6, "b"], "zed": [6.5, 22.6, "b"], "sublime": [5, 22.6, "b"], "notepadpp": [3.1, 22.6, "b"], "vim": [1.5, 22.6, "b"], "neovim": [0.1, 22.6, "b"], "lazyvim": [-1.5, 22.6, "b"], "emacs": [-3.1, 22.6, "b"], "nano": [-4.5, 22.6, "b"],
   "jetbrains": [-8, 20.4, "l"], "visual-studio": [-8, 18.8, "l"], "xcode": [-8, 17.2, "l"], "android-studio": [-8, 15.6, "l"], "eclipse": [-8, 14, "l"], "devcpp": [-8, 12.4, "l"], "codeblocks": [-8, 10.8, "l"], "rstudio": [0, 8, "a"], "spyder": [2.1, 8, "a"], "thonny": [4, 8, "a"], "jupyter": [-2.2, 8, "a"], "colab": [-4.4, 8, "a"],
-  "claude-code": [26, 24.2, "b"], codex: [27.3, 24.2, "b"], opencode: [28.5, 24.2, "b"], pi: [29.5, 24.2, "b"], agy: [30.8, 24.2, "b"], "gemini-cli": [32.55, 24.2, "b"], grok: [34, 24.2, "b"], muse: [35.4, 24.2, "b"], cursor: [46.5, 21.85, "r"], "cherry-studio": [44.6, 22.9, "b"], cline: [39.7, 19.9, "b"], antigravity: [46.5, 20.95, "r"], devin: [41.6, 19.9, "b"], "claude-desktop": [38, 22.9, "b"], chatgpt: [39.7, 22.9, "b"], "antigravity-app": [41.45, 22.9, "b"], gemini: [43.05, 22.9, "b"]
+  "claude-duet": [41.6, 24.8, "b"], "muse-agent": [42.85, 24.8, "b"], "grok-bot": [44, 24.8, "b"], hermes: [45.6, 24.8, "b"], openclaw: [47.2, 24.8, "b"],
+  "claude-code": [26, 24.2, "b"], codex: [27.3, 24.2, "b"], opencode: [28.5, 24.2, "b"], pi: [29.5, 24.2, "b"], agy: [30.8, 24.2, "b"], "gemini-cli": [32.55, 24.2, "b"], grok: [34, 24.2, "b"], muse: [35.4, 24.2, "b"], cursor: [46.5, 21.85, "r"], "cherry-studio": [44.6, 22.9, "b"], cline: [39.7, 19.9, "b"], antigravity: [46.5, 20.95, "r"], devin: [41.6, 19.9, "b"], "claude-desktop": [38, 22.9, "b"], chatgpt: [39.7, 22.9, "a"], "antigravity-app": [41.45, 22.9, "b"], gemini: [43.05, 22.9, "b"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
   python: ["django", "pip", "anaconda"], javascript: ["html", "express", "npm"], typescript: ["nestjs"], java: ["spring-boot"], csharp: ["aspnet", "unity"], cpp: ["unreal"],
   swift: ["swiftui"], kotlin: ["jetpack-compose"], dart: ["flutter"], react: ["react-native"], linux: ["apt"], windows: ["winget"], android: ["google-play"], ios: ["app-store"],
-  postgresql: ["supabase"], github: ["github-pages", "copilot"], vps: ["ssh", "nginx"], kubernetes: ["envoy", "prometheus"]
+  postgresql: ["supabase"], github: ["github-pages", "copilot"], vps: ["ssh", "nginx"], kubernetes: ["envoy", "prometheus"], chatgpt: ["dots"]
 };
 for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o] = POS[main];
 // Đường đi: mã ga, [x, y] là điểm rẽ, [mã ga, dx, dy] là đi lệch một chút vì chạy song song tuyến khác.
@@ -172,6 +173,7 @@ const ROUTES = {
   "phat-hanh": [["google-play", 0, s], ["app-store", 0, s], [19.9, s], [20, 0], "f-droid", "microsoft-store", "chrome-web-store", "steam", "epic", "itch"],
   "editor": ["vscode","vscodium","rscode","zed","sublime","notepadpp","vim","neovim","lazyvim","emacs","nano",[-7,22.6],[-8,21.6],"jetbrains","visual-studio","xcode","android-studio","eclipse","devcpp","codeblocks",[-8,9],[-7,8],"colab","jupyter","rstudio","spyder","thonny"],
   "ai-code": ["claude-code","codex","opencode","pi","agy","gemini-cli","grok","muse",[35.95,24.2],[37.25,22.9],"claude-desktop","chatgpt","antigravity-app","gemini","cherry-studio",[45.6,22.9],[46.5,22],"cursor","antigravity",[46.5,20.8],[45.6,19.9],"devin","cline",[37.98,19.9],[36.476,18.4],["copilot",0.476,0]],
+  "ai-agent": ["openclaw","hermes","grok-bot","muse-agent","claude-duet",[40.638,24.8],[39.938,24.1],["dots",0.238,0]],
   "theo-doi": [["prometheus",0.476,0],[25.776,20.6],[26.876,21.7],"grafana","google-analytics","opentelemetry","sentry","uptime-kuma"]
 };
 // Ga đã đóng: tọa độ và đoạn ray bỏ hoang nối từ ga đang chạy tới nó.
