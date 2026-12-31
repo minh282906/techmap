@@ -6,9 +6,11 @@ const TOGETHER = new Set([
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
-  "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot"
+  "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot", "wordpress/mysql", "wordpress/mariadb"
 ]);
 const VERSUS = {
+  "wordpress/mysql": ["Soạn bài và hiển thị trang","Lưu bài viết, tài khoản, cài đặt","Write posts and show the site","Store posts, accounts and settings"],
+  "wordpress/mariadb": ["Soạn bài và hiển thị trang","Lưu bài viết, tài khoản, cài đặt","Write posts and show the site","Store posts, accounts and settings"],
   "prometheus/grafana": ["Thu thập, lưu số liệu và báo động","Vẽ số liệu đó thành dashboard","Collect and store metrics, and raise alerts","Turn those metrics into dashboards"],
   "opentelemetry/grafana": ["Gắn vào app để phát trace, metric, log","Xem các dữ liệu đó trên dashboard","Emit traces, metrics and logs from your app","View that data on dashboards"],
   "curl/jq": ["Gọi API từ terminal","Lọc JSON mà API trả về","Call an API from the terminal","Filter the JSON it returns"],
@@ -236,7 +238,7 @@ const VERSUS = {
   "chatgpt/gemini": ["Cần coding agent đi kèm app chat","Làm việc chủ yếu trong Gmail, Docs, Drive","You want a coding agent alongside chat","You mostly work in Gmail, Docs and Drive"],
   "html/css": ["Viết nội dung: chữ, ảnh, link, form","Trình bày nội dung đó: màu, khoảng cách, bố cục","Write the content: text, images, links, forms","Style that content: colour, spacing, layout"],
   "html/markdown": ["Trang web cần form, bố cục, tương tác","README, ghi chú, bài viết chủ yếu là chữ","You need forms, layout or interaction on a web page","You write a README, notes or mostly text"],
-  "javascript/react": ["Trang nội dung, ít state, không muốn có dependency","Giao diện nhiều state, nhiều component dùng lại","You build content pages with little state and want no dependencies","The UI has lots of state and reusable components"],
+  "javascript/react": ["Không cần React: trang nội dung, ít state, không muốn có dependency","Giao diện nhiều state, nhiều component dùng lại","You can do without React: content pages, little state, no dependencies","The UI has lots of state and reusable components"],
   "tailwind/sass": ["Viết style ngay trong markup, dùng design token có sẵn","Muốn tách file CSS riêng, cần mixin, function, vòng lặp","You style directly in markup with ready-made design tokens","You keep separate stylesheets and need mixins, functions and loops"],
   "tailwind/bootstrap": ["Thiết kế riêng, không muốn trang trông giống mẫu có sẵn","Cần navbar, modal, form dùng ngay, không có designer","You have a custom design and don't want a stock look","You need a navbar, modals and forms right away without a designer"],
   "tailwind/mui": ["Tự dựng component, dùng với framework nào cũng được","App React cần DataGrid, date picker có sẵn accessibility","You build your own components on any framework","A React app needs a data grid and date pickers with accessibility built in"],
@@ -418,7 +420,7 @@ const VERSUS = {
   "vscodium/zed": ["Cần kho extension và thao tác của VS Code","Muốn editor native nhanh, có AI và collaboration sẵn","You need VS Code's extensions and workflow","You want a fast native editor with AI and collaboration built in"],
   "vim/lazyvim": ["Chỉ cần sửa file, muốn cấu hình tối thiểu","Muốn LSP, fuzzy finder, formatter bật sẵn","You just edit files with minimal configuration","You want LSP, a fuzzy finder and formatting enabled from the start"],
   "css/sass": ["Trình duyệt đọc trực tiếp, đã có biến và nesting","Cần mixin, vòng lặp, chia nhiều file rồi gộp lại","The browser reads it directly, with variables and nesting built in","You need mixins, loops and many files merged into one"],
-  "css/tailwind": ["Trang ít, muốn nắm chắc CSS, không cần bước build","Nhiều màn hình, cần khoảng cách và màu đồng nhất","You have a few pages, want solid CSS skills and no build step","You have many screens and need consistent spacing and colours"],
+  "css/tailwind": ["Không cần Tailwind: trang ít, muốn nắm chắc CSS, không muốn bước build","Nhiều màn hình, cần khoảng cách và màu đồng nhất","You can do without Tailwind: few pages, solid CSS skills, no build step","You have many screens and need consistent spacing and colours"],
   "angular/svelte": ["Đội lớn cần khung đầy đủ, quy ước cố định","Đội nhỏ muốn ít code và bundle nhỏ","A large team needs a complete framework with fixed conventions","A small team wants less code and small bundles"],
   "symfony/rails": ["Đội PHP, dự án dài hạn cần component tách rời","Đội Ruby, muốn có bản chạy được thật nhanh","A PHP team needs decoupled components for a long-lived project","A Ruby team wants a working version very quickly"],
   "tensorflow/keras": ["Cần viết op, training loop hoặc pipeline deploy ở mức thấp","Muốn API gọn, đổi được backend giữa TensorFlow, JAX, PyTorch","You need low-level ops, training loops or deployment pipelines","You want a compact API that can switch between TensorFlow, JAX and PyTorch"],
@@ -442,16 +444,16 @@ const LINKS = {
     "github-actions": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "neovim": "lua", "lazyvim": "lua"
   },
   base: {
-    "nextjs": "react", "remix": "react", "redux": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "nestjs": "nodejs express", "prisma": "nodejs", "vitest": "vite",
+    "nextjs": "react", "remix": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "nestjs": "nodejs express", "vitest": "vite",
     "seaborn": "matplotlib", "matplotlib": "numpy", "sklearn": "numpy scipy", "keras": "tensorflow pytorch jax", "cudnn": "cuda", "tensorrt": "cuda", "vllm": "pytorch", "ollama": "llamacpp", "lmstudio": "llamacpp", "colab": "jupyter",
     "vscodium": "vscode", "cursor": "vscode", "antigravity": "vscode", "devin": "vscode", "lazyvim": "neovim", "android-studio": "jetbrains",
-    "github": "git", "gitlab": "git", "bitbucket": "git", "gitbucket": "git", "helm": "kubernetes", "orbstack": "docker", "supabase": "postgresql", "firebase": "gcp", "heroku": "aws", "wordpress": "mysql mariadb",
+    "github": "git", "gitlab": "git", "bitbucket": "git", "gitbucket": "git", "helm": "kubernetes", "orbstack": "docker", "supabase": "postgresql", "firebase": "gcp", "heroku": "aws",
     "debian": "linux", "redhat": "linux", "arch": "linux", "nixos": "linux", "kali": "debian", "android": "linux"
   },
   tool: {
     "pip": "python", "venv": "python", "uv": "python", "conda": "python r", "jupyter": "python r julia", "spyder": "python", "thonny": "python", "npm": "javascript typescript", "pnpm": "javascript typescript", "yarn": "javascript typescript", "vite": "javascript typescript", "webpack": "javascript typescript", "rollup": "javascript typescript", "eslint": "javascript typescript", "prettier": "javascript typescript html css", "gradle": "java kotlin android", "maven": "java", "cmake": "c cpp",
     "rstudio": "r python", "visual-studio": "csharp cpp", "eclipse": "java", "devcpp": "c cpp", "codeblocks": "c cpp", "xcode": "swift ios macos", "android-studio": "kotlin java android",
     "swiftui": "ios macos", "jetpack-compose": "android", "flutter": "android ios windows macos linux", "electron": "windows macos linux", "tauri": "windows macos linux android ios", "qt": "windows macos linux", "react-native": "android ios", "expo": "android ios", "google-play": "android", "f-droid": "android", "app-store": "ios macos", "microsoft-store": "windows", "chrome-web-store": "chrome", "apt": "debian", "winget": "windows", "homebrew": "macos linux",
-    "github-actions": "github", "github-pages": "github", "copilot": "github", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
+    "github-actions": "github", "github-pages": "github", "copilot": "github", "redux": "react", "prisma": "nodejs", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
   }
 };
