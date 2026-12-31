@@ -476,11 +476,13 @@ function way(list, blocks, only) {
     }
   });
   const color = (k) => k ? LINES[k][1] : "#8a8f98", draw = (d, k) => `<path d="${d}"/><path d="${d}" stroke="${color(k)}"/>`;
+  // Ray vào ga chung ở ô riêng của tuyến. Kéo thêm tới giữa ga, để khi hộp ga ẩn đi thì ray vẫn liền với chấm nối tuyến.
+  const mid = (p) => Array.isArray(p) && typeof p[0] === "string" ? [p[0]] : [], whole = (r) => path([...mid(r[0]), ...r, ...mid(r.at(-1))]);
   let out = "";
   for (const [k, set] of runs) {
-    if (!k) { for (const i of set) out += draw(path(WALKS[i].slice(0, 2)), k); continue; }
+    if (!k) { for (const i of set) out += draw(whole(WALKS[i].slice(0, 2)), k); continue; }
     const steps = [...set].sort((a, b) => a - b);
-    for (let a = 0; a < steps.length; a++) { let b = a; while (steps[b + 1] === steps[b] + 1) b++; out += draw(path(ROUTES[k].slice(steps[a] - 1, steps[b] + 1)), k); a = b; }
+    for (let a = 0; a < steps.length; a++) { let b = a; while (steps[b + 1] === steps[b] + 1) b++; out += draw(whole(ROUTES[k].slice(steps[a] - 1, steps[b] + 1)), k); a = b; }
   }
   for (const [k, then, points, area] of rounds) {
     const [front, back] = skirt(points, area, blocks).map((half) => path(half.map(([x, y]) => [x / U, y / U])));
