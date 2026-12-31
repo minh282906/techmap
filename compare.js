@@ -5,9 +5,23 @@ const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn"
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
+  "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot"
 ]);
 const VERSUS = {
+  "prometheus/grafana": ["Thu thập, lưu số liệu và báo động","Vẽ số liệu đó thành dashboard","Collect and store metrics, and raise alerts","Turn those metrics into dashboards"],
+  "opentelemetry/grafana": ["Gắn vào app để phát trace, metric, log","Xem các dữ liệu đó trên dashboard","Emit traces, metrics and logs from your app","View that data on dashboards"],
+  "curl/jq": ["Gọi API từ terminal","Lọc JSON mà API trả về","Call an API from the terminal","Filter the JSON it returns"],
+  "ssh/vps": ["Đăng nhập, gõ lệnh và chép file từ xa","Có máy chủ riêng để chạy app","Log in, run commands and copy files remotely","Have your own server to run the app"],
+  "nginx/nodejs": ["Nhận HTTPS, trả file tĩnh, chuyển request vào app","Chạy code của app","Handle HTTPS, serve static files and pass requests to the app","Run the app's code"],
+  "docker/github-actions": ["Đóng gói app thành image","Tự build và đẩy image mỗi lần push","Package the app as an image","Build and push that image on every commit"],
+  "html/javascript": ["Dựng khung và nội dung trang","Xử lý bấm, gọi API, đổi nội dung","Build the page's structure and content","Handle clicks, call APIs and change the content"],
+  "pytorch/cuda": ["Viết và train model","Chạy phép tính trên GPU NVIDIA","Write and train the model","Run the maths on an NVIDIA GPU"],
+  "pytorch/huggingface": ["Viết, train, fine-tune model","Tải model và dataset có sẵn","Write, train and fine-tune models","Download ready-made models and datasets"],
+  "postgresql/redis": ["Lưu dữ liệu chính, bền lâu","Lưu tạm dữ liệu hay đọc cho nhanh","Keep the main data safely","Cache data that is read often"],
+  "blender/unity": ["Dựng model 3D và animation","Ghép chúng thành game chạy được","Make 3D models and animations","Turn them into a playable game"],
+  "blender/unreal": ["Dựng model 3D và animation","Ghép chúng thành game chạy được","Make 3D models and animations","Turn them into a playable game"],
+  "blender/godot": ["Dựng model 3D và animation","Ghép chúng thành game chạy được","Make 3D models and animations","Turn them into a playable game"],
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
   "muse-glimmer/qwen": ["Agent viết code, cần đọc cả video","Cần nhiều cỡ, mạnh tiếng Việt, Nhật, Trung","Coding agents that also read video","You want many sizes and strong Vietnamese, Japanese and Chinese"],
   "muse-glimmer/muse": ["Tải model về tự chạy","Cần agent có sẵn trong terminal","You want a model to download and run","You want a ready-made agent in the terminal"],
@@ -413,4 +427,31 @@ const VERSUS = {
   "github/gitbucket": ["Không muốn tự vận hành server, cần cộng đồng và Actions","Code phải nằm trên server nội bộ mà vẫn muốn API kiểu GitHub","You don't want to run a server and need the community and Actions","Code must stay on an internal server but you still want a GitHub-style API"],
   "gitlab/gitbucket": ["Cần CI/CD, registry, phân quyền chi tiết, có server đủ mạnh","Server nhỏ, chỉ cần Git, pull request và issue","You need CI/CD, a registry and fine-grained permissions on a capable server","You have a small server and only need Git, pull requests and issues"],
   "bitbucket/gitbucket": ["Đội dùng Jira, cần hỗ trợ thương mại","Muốn miễn phí, mã nguồn mở và tự host","Your team uses Jira and needs commercial support","You want something free, open source and self-hosted"]
+};
+
+// Quan hệ một chiều giữa các ga, khai báo một lần ở ga bên trái, hiện ở cả hai ga trong mục "Hay dùng cùng".
+// lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. tool: phục vụ cho cái gì.
+const LINKS = {
+  lang: {
+    "angular": "typescript", "vue": "javascript typescript", "react": "javascript typescript", "svelte": "javascript typescript", "solidjs": "javascript typescript", "astro": "javascript typescript", "alpinejs": "html javascript", "htmx": "html", "jquery": "javascript", "nextjs": "javascript typescript", "nuxt": "javascript typescript", "remix": "javascript typescript", "redux": "javascript typescript", "threejs": "javascript typescript", "d3": "javascript typescript", "tailwind": "html css", "sass": "css", "bootstrap": "html css", "mui": "javascript typescript", "shadcn": "typescript", "wordpress": "php",
+    "flutter": "dart", "react-native": "javascript typescript", "expo": "javascript typescript", "swiftui": "swift", "jetpack-compose": "kotlin", "electron": "html css javascript typescript", "tauri": "html css javascript typescript rust", "qt": "cpp python",
+    "unity": "csharp", "unreal": "cpp", "godot": "csharp", "roblox": "lua", "phaser": "javascript typescript", "bevy": "rust",
+    "nodejs": "javascript typescript", "deno": "javascript typescript", "bun": "javascript typescript", "express": "javascript typescript", "nestjs": "javascript typescript", "django": "python", "fastapi": "python", "flask": "python", "spring-boot": "java kotlin", "ktor": "kotlin", "aspnet": "csharp", "laravel": "php", "symfony": "php", "rails": "ruby", "gin": "go", "actix": "rust", "openapi": "yaml json", "prisma": "javascript typescript", "hibernate": "java", "tomcat": "java", "pingora": "rust",
+    "numpy": "python", "pandas": "python", "matplotlib": "python", "seaborn": "python", "scipy": "python", "pytorch": "python", "tensorflow": "python", "keras": "python", "jax": "python", "huggingface": "python", "sklearn": "python", "opencv": "python cpp", "cuda": "c cpp", "rocm": "cpp", "openvino": "python cpp", "onnx": "python", "langchain": "python javascript typescript", "llamaindex": "python",
+    "pytest": "python", "jest": "javascript typescript", "vitest": "javascript typescript", "cypress": "javascript typescript", "playwright": "javascript typescript python java csharp", "selenium": "python java csharp javascript ruby",
+    "github-actions": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "neovim": "lua", "lazyvim": "lua"
+  },
+  base: {
+    "nextjs": "react", "remix": "react", "redux": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "nestjs": "nodejs express", "prisma": "nodejs", "vitest": "vite",
+    "seaborn": "matplotlib", "matplotlib": "numpy", "sklearn": "numpy scipy", "keras": "tensorflow pytorch jax", "cudnn": "cuda", "tensorrt": "cuda", "vllm": "pytorch", "ollama": "llamacpp", "lmstudio": "llamacpp", "colab": "jupyter",
+    "vscodium": "vscode", "cursor": "vscode", "antigravity": "vscode", "devin": "vscode", "lazyvim": "neovim", "android-studio": "jetbrains",
+    "github": "git", "gitlab": "git", "bitbucket": "git", "gitbucket": "git", "helm": "kubernetes", "orbstack": "docker", "supabase": "postgresql", "firebase": "gcp", "heroku": "aws", "wordpress": "mysql mariadb",
+    "debian": "linux", "redhat": "linux", "arch": "linux", "nixos": "linux", "kali": "debian", "android": "linux"
+  },
+  tool: {
+    "pip": "python", "venv": "python", "uv": "python", "conda": "python r", "jupyter": "python r julia", "spyder": "python", "thonny": "python", "npm": "javascript typescript", "pnpm": "javascript typescript", "yarn": "javascript typescript", "vite": "javascript typescript", "webpack": "javascript typescript", "rollup": "javascript typescript", "eslint": "javascript typescript", "prettier": "javascript typescript html css", "gradle": "java kotlin android", "maven": "java", "cmake": "c cpp",
+    "rstudio": "r python", "visual-studio": "csharp cpp", "eclipse": "java", "devcpp": "c cpp", "codeblocks": "c cpp", "xcode": "swift ios macos", "android-studio": "kotlin java android",
+    "swiftui": "ios macos", "jetpack-compose": "android", "flutter": "android ios windows macos linux", "electron": "windows macos linux", "tauri": "windows macos linux android ios", "qt": "windows macos linux", "react-native": "android ios", "expo": "android ios", "google-play": "android", "f-droid": "android", "app-store": "ios macos", "microsoft-store": "windows", "chrome-web-store": "chrome", "apt": "debian", "winget": "windows", "homebrew": "macos linux",
+    "github-actions": "github", "github-pages": "github", "copilot": "github", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
+  }
 };

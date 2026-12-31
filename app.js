@@ -7,7 +7,7 @@ const UI = {
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Lưu ý",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
     shut: "Ga đã đóng", shutOn: "Đóng cửa", why: "Vì sao đóng", legacy: "Để lại gì", instead: "Nên xuống ga nào thay", source: "Nguồn",
-    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
+    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Hay dùng cùng", links: { lang: ["Ngôn ngữ", "Dùng trong"], base: ["Xây trên", "Làm nền cho"], tool: ["Dành cho", "Công cụ, dịch vụ"] }, useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi",
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
@@ -21,7 +21,7 @@ const UI = {
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Note",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
     shut: "Closed stations", shutOn: "Closed", why: "Why it closed", legacy: "What it left behind", instead: "Get off here instead", source: "Source",
-    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
+    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Often used together", links: { lang: ["Language", "Used in"], base: ["Built on", "Foundation for"], tool: ["Made for", "Tools and services"] }, useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when",
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
@@ -179,7 +179,7 @@ const langButton = () => `<button type="button" class="lang" title="${ui.switchT
 const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
 
 function stationView(s, t) {
-  const i = s.techs.indexOf(t), versus = versusTable(s, t, ""), pairs = versusTable(s, t, "", true);
+  const i = s.techs.indexOf(t), versus = versusTable(s, t, ""), pairs = linkRows(t, "") + versusTable(s, t, "", true);
   const arrow = (d) => `<svg viewBox="0 0 10 16" aria-hidden="true"><path d="${d}"/></svg>`;
   const side = (o, label, before, after) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${before}<span>${o.name}<small>${s.letter}-${o.no}</small></span>${after}</a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
@@ -229,6 +229,14 @@ function versusTable(s, t, to = "doc-", together = false) {
       <tbody>${rows.map(([line, o, mine, theirs]) => `<tr><th scope="row"><a href="#${to}${o.id}">${line === s ? code(line, o) : code(line, o).replace("<span ", `<span style="--c:${line.color}" `)}<span>${o.name}</span></a></th>
         <td data-l="${mineIs}">${escape(mine)}</td><td data-l="${theirsIs(o.name)}">${escape(theirs)}</td></tr>`).join("")}</tbody>
     </table>` : "";
+}
+// Các ga có quan hệ một chiều với ga đang mở: ngôn ngữ và framework, nền và thứ xây trên nó, công cụ và nơi dùng.
+function linkRows(t, to) {
+  const all = lines.flatMap((l) => l.techs), rows = Object.entries(LINKS).flatMap(([kind, map]) => {
+    const has = (a, b) => (map[a.id] || "").split(" ").includes(b.id);
+    return [all.filter((o) => has(t, o)), all.filter((o) => has(o, t))].map((list, i) => list.length ? row(ui.links[kind][i], list.map((o) => `<a href="#${to}${o.id}">${o.name}</a>`).join("")) : "");
+  }).join("");
+  return rows && `<dl class="near">${rows}</dl>`;
 }
 const family = (t) => `<dl>${FAMILY[t.id].map(([name, vi, en]) => row(name, lang === "en" ? en : vi)).join("")}</dl>`;
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -313,7 +321,7 @@ function chapterView(t, n) {
 
 function readerView(s, t, n) {
   const deep = DEEP[t.id], part = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
-  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t), pairs = n ? "" : versusTable(s, t, "doc-", true);
+  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t), pairs = n ? "" : linkRows(t, "doc-") + versusTable(s, t, "doc-", true);
   const chapters = (cls) => book.map(([vi, en], i) => `<a class="${cls}" href="#doc-${t.id}~${i + 1}"${i + 1 === n ? ' aria-current="page"' : ""}>${say(vi, en)}</a>`);
   return `
     ${crumbs([["#", ui.back], [`#khau-${s.id}`, s.short], [n && `#doc-${t.id}`, t.name]])}
