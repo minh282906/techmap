@@ -42,6 +42,7 @@ const HISTORY = {
     "Robert Griesemer, Rob Pike and Ken Thompson, co-creator of Unix, started it at Google in 2007, tired of waiting for C++ builds. Open-sourced in 2009, 1.0 in 2012, generics in 2022. The compiler began in C and has been written in Go since version 1.5."],
   java: ["James Gosling và nhóm tại Sun Microsystems bắt đầu năm 1991 với tên Oak, dành cho thiết bị điện tử gia dụng. Ra mắt năm 1995 cùng khẩu hiệu \"viết một lần, chạy mọi nơi\". Oracle mua Sun năm 2010. Từ 2018, mỗi sáu tháng có một bản mới. Máy ảo HotSpot viết bằng C++.",
     "James Gosling's team at Sun Microsystems started it in 1991 as Oak, for consumer electronics. It launched in 1995 with the slogan \"write once, run anywhere\". Oracle bought Sun in 2010. Since 2018 there is a release every six months. The HotSpot virtual machine is written in C++."],
+  dotnet: ["Microsoft ra mắt .NET Framework 1.0 năm 2002, chỉ chạy trên Windows. Năm 2016 có .NET Core, viết lại để chạy cả trên Linux và macOS, mã nguồn mở. Năm 2020, bản 5 bỏ chữ Core, từ đó chỉ còn gọi là .NET và mỗi tháng 11 có một bản mới.", "Microsoft released .NET Framework 1.0 in 2002, for Windows only. .NET Core followed in 2016, rebuilt to run on Linux and macOS too, and open source. In 2020 version 5 dropped the word Core; since then it is just .NET, with a new version every November."],
   csharp: ["Microsoft giới thiệu năm 2000 cùng .NET, do Anders Hejlsberg thiết kế. Ban đầu chỉ chạy trên Windows, tới .NET Core (2016) mới đa nền tảng và mã nguồn mở. async/await xuất hiện ở C# 5 (2012), sau đó nhiều ngôn ngữ khác học theo. Compiler Roslyn viết bằng C#.",
     "Microsoft introduced it in 2000 with .NET, designed by Anders Hejlsberg. It ran only on Windows until .NET Core (2016) made it cross-platform and open source. async/await arrived in C# 5 (2012) and was later adopted by many languages. The Roslyn compiler is written in C#."],
   scala: ["Martin Odersky thiết kế tại EPFL (Thụy Sĩ) từ 2001, phát hành khoảng 2004. Tên ghép từ \"scalable language\". Phổ biến nhờ Twitter và Apache Spark, vốn viết bằng Scala. Scala 3 (2021) thay compiler và làm gọn cú pháp.",
@@ -399,6 +400,16 @@ const TABLES = {
       ["Build", "Maven, Gradle.", "Maven and Gradle."]
     ]]
   ],
+  dotnet: [
+    ["Các tên .NET dễ nhầm", "The confusing .NET names", [
+      [".NET Framework", "Bản cũ, chỉ chạy trên Windows. Dừng ở 4.8.1, vẫn được vá lỗi nhưng không thêm tính năng.", "The old one, Windows only. It stops at 4.8.1: still patched, with no new features."],
+      [".NET Core", "Tên của bản đa nền tảng từ 1.0 đến 3.1, năm 2016 đến 2019.", "The name of the cross-platform version from 1.0 to 3.1, 2016 to 2019."],
+      [".NET 5 trở đi", "Chính là .NET Core đổi tên. Dự án mới dùng bản này.", "The same thing as .NET Core, renamed. New projects use this."],
+      ["ASP.NET Core", "Framework làm web chạy trên .NET. Tên vẫn giữ chữ Core.", "The web framework on .NET. It kept the word Core."],
+      [".NET MAUI", "Bộ làm app điện thoại và desktop bằng C#.", "A kit for phone and desktop apps in C#."],
+      ["Mono", "Bản .NET mã nguồn mở làm riêng từ trước, Unity và Xamarin từng dựa vào.", "An earlier separate open-source .NET that Unity and Xamarin relied on."]
+    ]]
+  ],
   csharp: [
     ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
       ["Web, API", "ASP.NET Core cho API, Blazor viết giao diện web bằng C#, SignalR cho thời gian thực.", "ASP.NET Core for APIs, Blazor for web interfaces in C#, SignalR for real time."],
@@ -641,7 +652,7 @@ const TABLES = {
 const TABLE_EN = {
   "Kích thước": "Size", "Kết nối": "Connection", "Khi nào thấy rõ": "When it shows", "Khi nào không đáng kể": "When it barely matters", "Cái giá": "The price",
   "Dùng chung với JavaScript": "Shared with JavaScript",
-  "Điểm chung": "In common",
+  "Điểm chung": "In common", ".NET 5 trở đi": ".NET 5 and later",
   "Thị phần": "Market share", "Cloud Việt Nam": "Vietnamese clouds",
   "GPU NVIDIA": "NVIDIA GPU", "GPU AMD": "AMD GPU", "Chip Intel": "Intel chips", "Máy Mac chip Apple": "Macs with Apple chips", "Nhiều hãng cùng lúc": "Several makers at once",
   "Là gì": "What it is", "Viết bằng": "Written in", "Chạy được": "Runs", "Cổng mặc định": "Default port", "File cấu hình": "Configuration", "Vị trí thường gặp": "Usual position",

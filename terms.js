@@ -213,6 +213,7 @@ const TERMS = {
   flask: ["Python WSGI microframework", "BSD-3-Clause", "WSGI, Werkzeug, Jinja, blueprint, extension, Gunicorn"],
   "spring-boot": ["Application framework (Java)", "Apache-2.0", "IoC container, dependency injection, auto-configuration, Spring MVC/WebFlux, JPA/Hibernate, Actuator, AOP"],
   ktor: ["Kotlin async server and client framework", "Apache-2.0", "coroutine, plugin, DSL, Netty, multiplatform client"],
+  dotnet: ["Development platform and runtime", "MIT", "CLR, runtime, SDK, dotnet CLI, NuGet, MSBuild, C#, F#, .NET Framework, .NET Core, JIT, Native AOT, LTS, STS"],
   aspnet: ["Web framework (.NET)", "MIT", "Kestrel, middleware pipeline, Minimal API, MVC, Razor, Blazor, SignalR, Entity Framework Core"],
   laravel: ["Full-stack web framework (PHP)", "MIT", "MVC, Eloquent ORM, Blade, Artisan, migrations, queue, service container, middleware"],
   symfony: ["PHP framework and components", "MIT", "bundle, service container, Doctrine, Twig, Messenger, autowiring"],

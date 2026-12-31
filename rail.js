@@ -43,7 +43,7 @@ const KANA = {
   electron: "エレクトロン", tauri: "タウリ",
   unity: "ユニティ", unreal: "アンリアルエンジン", godot: "ゴドー", phaser: "フェイザー",
   django: "ジャンゴ", fastapi: "ファストエーピーアイ", express: "エクスプレス", nestjs: "ネストジェイエス",
-  "spring-boot": "スプリングブート", aspnet: "エーエスピードットネット", laravel: "ララベル", gin: "ジン",
+  "spring-boot": "スプリングブート", aspnet: "エーエスピードットネット", dotnet: "ドットネット", laravel: "ララベル", gin: "ジン",
   postgresql: "ポストグレスキューエル", mysql: "マイエスキューエル", "sql-server": "エスキューエルサーバー", sqlite: "エスキューライト",
   mongodb: "モンゴディービー", redis: "レディス",
   git: "ギット", github: "ギットハブ", docker: "ドッカー", kubernetes: "クバネティス",

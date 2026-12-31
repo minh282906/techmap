@@ -44,6 +44,8 @@ const GLOSSARY = {
   "bytecode": ["Dạng trung gian giữa code bạn viết và lệnh của máy, được một máy ảo đọc và chạy.", "A halfway form between your code and machine instructions, run by a virtual machine."],
   "JIT": ["Just-In-Time: dịch code sang lệnh máy ngay trong lúc chạy, tập trung vào đoạn chạy nhiều.", "Just-in-time: translating code to machine instructions while it runs, focusing on the busiest parts."],
   "AOT|Native AOT": ["Ahead-Of-Time: dịch hết sang lệnh máy từ trước, nên mở nhanh và không cần dịch lúc chạy.", "Ahead-of-time: translating everything to machine instructions beforehand, so programs start fast."],
+  ".NET": ["Nền tảng của Microsoft để viết và chạy app, chủ yếu bằng C#. Đọc là \"đót nét\".", "Microsoft's platform for writing and running apps, mostly in C#. Pronounced \"dot net\"."],
+  ".NET Framework": ["Bản .NET cũ, chỉ chạy trên Windows và không còn thêm tính năng.", "The old .NET, for Windows only and no longer getting new features."],
   "JVM": ["Java Virtual Machine: máy ảo chạy bytecode của Java, Kotlin, Scala. Nhờ nó một bản build chạy được trên nhiều hệ điều hành.", "Java Virtual Machine: runs bytecode from Java, Kotlin and Scala, so one build works on many systems."],
   "garbage collector|garbage collection": ["Bộ phận tự dọn vùng nhớ không còn ai dùng, để lập trình viên không phải tự giải phóng.", "The part that clears memory nobody uses any more, so programmers don't have to free it by hand."],
   "static typing|statically typed": ["Kiểu dữ liệu được kiểm tra trước khi chạy, nên nhầm chữ với số là bị báo lỗi sớm.", "Types are checked before running, so mixing up text and numbers is caught early."],

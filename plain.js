@@ -188,6 +188,7 @@ const PLAIN = {
   flask: ["Bộ khung Python rất nhỏ, cần gì thì tự gắn thêm.", "A very small Python base where you add only what you need."],
   "spring-boot": ["Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.", "The Java base for large systems at companies and banks."],
   ktor: ["Bộ khung nhẹ để viết server bằng Kotlin.", "A light base for writing servers in Kotlin."],
+  dotnet: ["Bộ nền của Microsoft, cài vào máy để viết và chạy phần mềm C#.", "Microsoft's foundation: you install it to write and run C# software."],
   aspnet: ["Bộ khung của Microsoft để làm web và API bằng C#.", "Microsoft's base for websites and APIs in C#."],
   laravel: ["Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.", "Build websites in PHP with most things included and friendly docs."],
   symfony: ["Bộ khung PHP chặt chẽ cho dự án lớn, nhiều phần được Laravel dùng lại.", "A strict PHP base for large projects. Laravel reuses many of its parts."],

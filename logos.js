@@ -8,7 +8,7 @@ const LOGO_NAMES = {
   "openrouter": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openrouter.svg", "model-studio": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bailian-color.svg", "claude-api": "claude", "openai-api": "si13:openai", "gemini-api": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg",
   notepadpp: "icons/notepadpp.svg", nano: "icons/nano.svg", codeblocks: "icons/codeblocks.png", devcpp: "https://cdn.jsdelivr.net/gh/Embarcadero/Dev-Cpp@v6.3/Help/logo.png",
   cpp: "cplusplus", html: "html5", css: "css3", tailwind: "tailwindcss", vue: "vuejs", "react-native": "reactnative", swiftui: "swift",
-  "jetpack-compose": "jetpackcompose", unreal: "unrealengine", django: "django/django-plain", "spring-boot": "spring", aspnet: "dotnetcore",
+  "jetpack-compose": "jetpackcompose", unreal: "unrealengine", django: "django/django-plain", "spring-boot": "spring", aspnet: "dotnetcore", dotnet: "https://cdn.jsdelivr.net/gh/dotnet/brand@91845f6ddf2123b3bb1bfd1b6a386d9ce02b43aa/logo/dotnet-logo.svg",
   "sql-server": "microsoftsqlserver", "github-actions": "githubactions", "github-pages": "github", aws: "amazonwebservices", gcp: "googlecloud",
   linux: "ubuntu", windows: "windows11", macos: "apple", ios: "apple",
   photopea: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/svg/photopea.svg", sketch: "sketch", framer: "si:framer", illustrator: "illustrator/illustrator-plain", krita: "https://cdn.jsdelivr.net/gh/KDE/krita@v6.0.5.1/krita/pics/branding/default/256-apps-krita.png", "3dsmax": "threedsmax",

@@ -656,6 +656,10 @@ class UserController {
         return repo.findById(id).orElseThrow();
     }
 }`]),
+  dotnet: D("Compiler dịch C# hoặc F# thành IL, một dạng mã trung gian. Lúc chạy, phần CLR trong runtime dịch IL thành mã máy và tự dọn bộ nhớ. Muốn mở app nhanh hơn thì dùng Native AOT để dịch sẵn ra mã máy.",
+    "Máy viết code cần SDK, máy chỉ chạy app thì cần runtime là đủ. Bản số chẵn là LTS, hỗ trợ 3 năm, bản số lẻ hỗ trợ 2 năm. Dùng file `global.json` để cả nhóm chạy cùng một bản SDK.",
+    "The compiler turns C# or F# into IL, an intermediate code. At run time the CLR inside the runtime turns IL into machine code and cleans up memory. For faster startup, Native AOT compiles to machine code ahead of time.",
+    "A development machine needs the SDK; a machine that only runs the app needs just the runtime. Even-numbered versions are LTS with 3 years of support, odd-numbered ones get 2. Use a `global.json` file to keep the whole team on one SDK version."),
   aspnet: D("Kestrel là web server tích hợp sẵn. Request đi qua pipeline middleware theo đúng thứ tự khai báo trong Program.cs. Dependency injection có sẵn với ba vòng đời: Singleton, Scoped (theo request) và Transient.",
     "UseAuthentication phải đứng trước UseAuthorization. Đừng inject service Scoped như DbContext vào Singleton. Với EF Core, dùng AsNoTracking cho truy vấn chỉ đọc.",
     "Kestrel is the built-in web server. Requests flow through a middleware pipeline in the order declared in Program.cs. Dependency injection is built in with three lifetimes: Singleton, Scoped (per request) and Transient.",
