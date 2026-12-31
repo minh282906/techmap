@@ -80,6 +80,10 @@ svg a { cursor: pointer; }
 .going .lbl, .going .sub { display: none; }
 .going .st.dim { visibility: hidden; }
 .idle { opacity: 0.4; }
+.way { transition: opacity 0.15s; }
+.way.back { opacity: 0.15; }
+#stops li { cursor: default; }
+#stops li.on b { background: #ffd84a; }
 .way path { fill: none; stroke-width: 16; stroke-linejoin: round; }
 .way path:not([stroke]) { stroke: #0a0a0b; stroke-width: 28; }
 .way circle { fill: #fff; stroke: #5a5e66; stroke-width: 7; }
@@ -320,9 +324,9 @@ let picked = null;
 document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
 
 const TEXT = {
-  vi: { walk: "Lối đi bộ", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
+  vi: { walk: "Lối đi bộ", leg: "Rê chuột hoặc bấm vào số ga để xem riêng chặng tới ga đó.", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
     title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung, hộp 廃 là ga đã đóng. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
-  en: { walk: "Walkway", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
+  en: { walk: "Walkway", leg: "Hover over or tap a stop number to see just the leg that leads there.", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
     title: "Network map", back: "Home", hint: "A box with several codes is an interchange; 廃 marks a closed station. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
@@ -332,13 +336,13 @@ function draw() {
   const t = TEXT[lang], $ = (id) => document.getElementById(id), [, , vi, en] = JOURNEYS[goal], list = stops();
   $("goal").value = goal;
   $("express").setAttribute("aria-pressed", express); $("local").setAttribute("aria-pressed", !express);
-  $("about").textContent = `${say(vi, en)} ${(express ? t.few : t.all)(list.length)}`;
+  $("about").textContent = `${say(vi, en)} ${(express ? t.few : t.all)(list.length)} ${t.leg}`;
   $("stops").innerHTML = list.map(([id, , why, whyEn, swap], i) => `<li style="--c:${byId[id].color}"><b>${i + 1}</b><small>${lineName(byId[id].stage)}</small><a href="index.html#${id}">${short(byId[id].name)}</a>
     <p>${say(why, whyEn)}${swap ? ` ${t.swap} ${swap.map((o) => `<a href="index.html#${o}">${short(byId[o].name)}</a>`).join(t.or)}.` : ""}</p></li>`).join("");
   // Khung nhìn tính theo cả hai loại tàu, nên đổi qua lại bản đồ đứng yên.
   const all = JOURNEYS[goal][4], placed = [];
   for (const show of [express ? all : all.filter((x) => x[1]), list]) {
-    const blocks = lay(show);
+    const blocks = blocksNow = lay(show);
     svg.querySelector(".st").insertAdjacentHTML("beforebegin", `<g class="way">${way(show, blocks)}</g>`);
     const { x, y, width, height } = svg.querySelector(".way").getBBox();
     placed.push(...blocks, [x, y, x + width, y + height]);
@@ -401,8 +405,8 @@ function ride(from, to, later, lit) {
   }
   return [];
 }
-// Tô sáng ray thật nối các ga theo đúng thứ tự. Gặp ga chưa tới lượt thì đường vòng sát bên ngoài, không chạm vào ga.
-function way(list, blocks) {
+// Tô sáng ray thật nối các ga theo đúng thứ tự. Gặp ga chưa tới lượt thì đường vòng sát bên ngoài, không chạm vào ga. Có only thì chỉ vẽ chặng dẫn tới ga thứ only.
+function way(list, blocks, only) {
   const trail = list.map(([id]) => POS[id].slice(0, 2).join()), halts = [...new Set(trail)], runs = new Map(), rounds = [], swaps = new Set(), lit = new Set();
   const keep = (k, i) => runs.set(k, (runs.get(k) || new Set()).add(i));
   trail.slice(1).forEach((to, n) => {
@@ -410,6 +414,7 @@ function way(list, blocks) {
     if (from === to) return;
     const legs = ride(from, to, later, lit);
     legs.forEach(([, line, i]) => lit.add(line + i));
+    if (only !== undefined && only !== n + 1) return;
     legs.forEach(([, line], i) => { if (i && legs[i - 1][1] !== line && !halts.includes(legs[i - 1][0])) swaps.add(legs[i - 1][0]); });
     // Mỗi cụm ga phải bỏ qua: bỏ hết đoạn ray nằm trong khung quanh cụm, thay bằng đoạn uốn theo mép khung.
     const stops = [from, ...legs.map(([m]) => m)], dots = stops.map((m) => at(spot[m]).slice(0, 2).map((v) => v * U)), pass = stops.map((m) => later.has(m) && m !== to), gone = new Set();
@@ -465,6 +470,27 @@ function skirt(points, area, blocks) {
   const other = ccw.slice().reverse(), mid = one + hits(cw) * 40 <= two + hits(other) * 40 ? cw : other;
   return [[...points.slice(0, first || 1), p, ...mid, q], [q, ...points.slice(Math.min(last + 1, points.length - 1))]];
 }
+// Rê chuột hoặc bấm vào một ga: chỉ để sáng chặng từ ga trước tới ga đó. Không truyền số thì sáng lại cả lộ trình.
+let shown = -1;
+function leg(n = -1) {
+  if (n === shown) return;
+  shown = n;
+  svg.querySelector(".way.one")?.remove();
+  const base = svg.querySelector(".way"), list = goal ? stops() : [], d = n > 0 && base ? way(list, blocksNow, n) : "";
+  if (base) base.classList.toggle("back", !!d);
+  if (d) base.insertAdjacentHTML("afterend", `<g class="way one">${d}</g>`);
+  document.querySelectorAll("#stops li").forEach((li, i) => li.classList.toggle("on", i === n));
+}
+let blocksNow = [];
+{
+  const panel = document.getElementById("stops"), row = (e) => { const li = e.target.closest("li"); return li ? [...panel.children].indexOf(li) : -1; };
+  const stop = (e) => { const a = goal && e.target.closest(".st a"); return a ? stops().findIndex(([id]) => a.getAttribute("href") === `index.html#${id}`) : -1; };
+  panel.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") leg(row(e)); });
+  panel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leg(); });
+  panel.addEventListener("click", (e) => { if (!e.target.closest("a")) { const n = row(e); leg(e.pointerType !== "mouse" && n === shown ? -1 : n); } });
+  svg.addEventListener("pointerover", (e) => { if (goal && e.pointerType === "mouse") leg(stop(e)); });
+  svg.addEventListener("pointerleave", () => leg());
+}
 function resize(next) {
   box.splice(0, 4, ...next);
   svg.setAttribute("viewBox", box.join(" "));
@@ -472,6 +498,7 @@ function resize(next) {
 }
 const BIG = 2.2;
 function clear() {
+  shown = -1;
   svg.querySelectorAll(".mark, .way").forEach((m) => m.remove());
   svg.querySelectorAll(".st[transform]").forEach((g) => g.removeAttribute("transform"));
   svg.querySelectorAll(".dim, .idle").forEach((g) => g.classList.remove("dim", "idle"));

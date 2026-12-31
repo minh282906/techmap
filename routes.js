@@ -2,10 +2,10 @@
 // Mỗi ga: mã ga, 1 nếu tàu tốc hành cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
 const JOURNEYS = {
   cv: ["Web giới thiệu cá nhân", "A personal website", "Vài trang tĩnh về bạn và dự án đã làm, không tốn tiền server.", "A few static pages about you and your projects, with no server to pay for.", [
-    ["figma", 0, "Vẽ nháp một trang trước, đỡ phải sửa code nhiều lần.", "Sketch one page first and you'll rewrite less code.", ["penpot"]],
     ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change."],
     ["github", 1, "Nơi lưu code. Nhà tuyển dụng cũng hay xem ở đây.", "Holds the code, and recruiters often look here too."],
     ["vscode", 1, "Nơi viết code, bấm lưu là xem lại được trên trình duyệt.", "Where you write the code, then check it in the browser."],
+    ["figma", 0, "Vẽ nháp một trang trước, đỡ phải sửa code nhiều lần.", "Sketch one page first and you'll rewrite less code.", ["penpot"]],
     ["html", 1, "Dựng nội dung: tên, giới thiệu, dự án, cách liên hệ.", "Builds the content: name, introduction, projects and contact details."],
     ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
     ["github-pages", 1, "Biến repo thành trang web miễn phí, có sẵn HTTPS.", "Turns the repo into a free website with HTTPS included.", ["netlify", "cloudflare", "vercel"]],
