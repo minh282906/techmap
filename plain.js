@@ -10,6 +10,7 @@ const PLAIN = {
   "llama": ["Model AI của Meta, từng mở đường cho việc tải AI về máy tự chạy.","Meta's AI model, which opened the way for running AI on your own machine."],
   "grok-api": ["Cho code của bạn gọi AI Grok của xAI.","Lets your code call xAI's Grok."],
   "model-studio": ["Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.","Alibaba Cloud's service for adding Qwen AI to your own software without a powerful machine."],
+  "openrouter": ["Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.","One account for adding AI from many companies to your software, without signing up at each one."],
   "claude-api": ["Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.","Lets your code call Claude, for example so a shop site can answer customers."],
   "openai-api": ["Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.","Lets your code call GPT models, the ones behind ChatGPT."],
   "gemini-api": ["Cho code của bạn gọi AI Gemini của Google, có mức dùng miễn phí để thử.","Lets your code call Google's Gemini AI, with a free tier to try it."],

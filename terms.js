@@ -10,6 +10,7 @@ const TERMS = {
   "llama": ["Open-weight LLM family", "Llama Community License", "Llama 3.1, Llama 3.2, Llama 4, Muse Glimmer, fine-tuning, LoRA, GGUF, Built with Llama"],
   "grok-api": ["API for xAI's Grok models", "Proprietary (pay per token)", "Grok 4.7, Responses API, xai-sdk, API key, token, image generation, voice, search tools"],
   "model-studio": ["AI model platform, API console", "Proprietary (pay per token)", "Qwen, API key, workspace ID, region, OpenAI-compatible API, Responses API, fine-tuning, model evaluation, dedicated deployment, batch inference"],
+  "openrouter": ["AI model gateway, unified API", "Proprietary (prepaid credits, some free models)", "API key, OpenAI-compatible API, Responses API, provider routing, fallback, BYOK, zero data retention, free models, embeddings"],
   "claude-api": ["API for Anthropic's Claude models", "Proprietary (pay per token), MIT (SDK)", "Messages API, API key, token, max_tokens, system prompt, streaming, tool use, prompt caching, stop_reason"],
   "openai-api": ["API for OpenAI's GPT models", "Proprietary (pay per token), Apache-2.0 (SDK)", "Responses API, API key, token, instructions, previous_response_id, streaming, function calling, structured outputs, GPT-4o, DALL-E, Sora"],
   "gemini-api": ["API for Google's Gemini models", "Proprietary (free tier, paid API), Apache-2.0 (SDK)", "Interactions API, google-genai, API key, token, system_instruction, multimodal, streaming, function calling, free tier"],
