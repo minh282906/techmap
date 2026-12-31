@@ -231,6 +231,7 @@ const PLAIN = {
   aistudio: ["Trang web của Google để thử AI làm chữ, ảnh, video, nhạc rồi gắn vào phần mềm của bạn.", "Google's website for trying AI that makes text, images, video and music, then adding it to your own software."],
   llamaindex: ["Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.", "Helps AI read your documents and answer from them."],
   langchain: ["Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.", "A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app."],
+  "ai-sdk": ["Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.", "Ready-made code for adding AI like ChatGPT or Claude to your website."],
   miniconda: ["Bản nhỏ gọn của Anaconda: chỉ có phần lõi, cần gì thì tự cài thêm.", "A small version of Anaconda: just the core, and you add what you need."],
   anaconda: ["Cài một lần có sẵn Python và nhiều thư viện dữ liệu.", "One install that gives you Python and many data libraries."],
 

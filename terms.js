@@ -86,6 +86,7 @@ const TERMS = {
   aistudio: ["Model playground, API console", "Proprietary (free tier, paid API)", "Gemini API, API key, playground, system instruction, structured output, function calling, grounding, Build mode, google-genai, Imagen, Veo"],
   llamaindex: ["Data framework for LLM applications", "MIT", "RAG, index, node, embedding, vector store, query engine, retriever, LlamaParse, FunctionAgent"],
   langchain: ["LLM application framework", "MIT", "agent, tool calling, RAG, retriever, vector store, LangGraph, LangSmith"],
+  "ai-sdk": ["TypeScript AI library", "Apache-2.0", "Vercel AI SDK, generateText, streamText, Output.object, tool, ToolLoopAgent, stopWhen, toolApproval, useChat, AI Gateway"],
   onnx: ["Open model format and inference runtime", "Apache-2.0 (ONNX), MIT (ONNX Runtime)", "opset, operator, execution provider, quantization, graph optimization, Netron"],
   pytest: ["Python test framework", "MIT", "fixture, parametrize, conftest.py, marker, monkeypatch, coverage"],
   eslint: ["Linter for JavaScript and TypeScript", "MIT", "lint, rule, AST, flat config, plugin, autofix, typescript-eslint"],

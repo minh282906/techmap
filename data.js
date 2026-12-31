@@ -1138,7 +1138,12 @@ const STAGES = [
           ["Hỏi đáp trên tài liệu chỉ với vài dòng code", "Đọc được nhiều loại nguồn: PDF, web, database", "Câu trả lời kèm được đoạn nguồn"],
           ["Hãng nay tập trung vào dịch vụ trả phí LlamaParse hơn framework", "API đổi nhiều, bài hướng dẫn cũ dễ sai", "Mặc định gọi OpenAI, muốn dùng model khác phải cấu hình"],
           "Chatbot trả lời từ tài liệu nội bộ, tìm kiếm trong kho PDF.", "Agent nhiều bước, nhiều tool: LangChain. Tài liệu ngắn, đưa thẳng vào prompt được thì không cần.", "https://developers.llamaindex.ai/python/framework/",
-          "Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama.")
+          "Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama."),
+        T("ai-sdk", "AI SDK", "Thư viện TypeScript của Vercel để gắn AI vào app", "Một cách viết chung để gọi model của nhiều hãng: sinh chữ, trả JSON đúng schema, gọi tool, chạy agent. Có sẵn phần hiện câu trả lời dần ra màn hình cho React, Vue, Svelte, Angular.",
+          ["Đổi hãng model chỉ cần sửa một dòng", "Stream câu trả lời ra giao diện rất gọn", "Kiểu TypeScript chặt cho tool và kết quả JSON"],
+          ["Chỉ có cho JavaScript, TypeScript", "API đổi qua từng bản lớn, bài cũ dễ sai", "Ghi tên model dạng chuỗi thì mặc định đi qua Vercel AI Gateway"],
+          "Web hoặc backend TypeScript cần chat, sinh nội dung, agent có tool.", "Viết bằng Python: LangChain. Chỉ dùng một hãng và cần tính năng riêng của hãng đó: SDK của hãng.", "https://ai-sdk.dev/docs/introduction",
+          "Hay được gọi là Vercel AI SDK. Vercel: dịch vụ hosting cùng công ty, không cần có để dùng thư viện này.")
       ]],
       ["Gắn AI của hãng vào app của bạn", [
         T("openai-api", "OpenAI API", "Để app của bạn gọi model GPT của OpenAI", "Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.",
