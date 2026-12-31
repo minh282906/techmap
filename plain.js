@@ -27,6 +27,7 @@ const PLAIN = {
   photoshop: ["Sửa ảnh, ghép ảnh và vẽ tranh trên máy tính.","Edit photos, combine images and paint on a computer."],
   illustrator: ["Vẽ logo và icon phóng to cỡ nào cũng không vỡ.","Draw logos and icons that stay sharp at any size."],
   gimp: ["Sửa ảnh giống Photoshop nhưng miễn phí.","Edit photos like in Photoshop, but free."],
+  photopea: ["Mở trình duyệt là sửa được ảnh và file PSD, khỏi cài Photoshop.", "Edit images and PSD files in the browser, with no Photoshop to install."],
   inkscape: ["Vẽ logo và icon phóng to không vỡ, miễn phí.","Draw logos and icons that never blur, for free."],
   krita: ["Vẽ tranh bằng bút và bảng vẽ, miễn phí.","Paint with a pen and tablet, for free."],
   canva: ["Chọn mẫu có sẵn, thay chữ và ảnh là có poster, slide.","Pick a template, swap the text and images, and you have a poster or slides."],

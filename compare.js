@@ -10,6 +10,9 @@ const TOGETHER = new Set([
   "figma/blender", "figma/framer", "figma/illustrator", "photoshop/illustrator", "gimp/inkscape", "blender/photoshop", "blender/krita", "maya/unreal", "maya/unity", "3dsmax/unreal", "3dsmax/unity"
 ]);
 const VERSUS = {
+  "photoshop/photopea": ["Làm hằng ngày, file nặng, cần AI tạo sinh và plugin","Chỉ thỉnh thoảng mở PSD hay sửa nhanh, không muốn cài và trả phí","You edit daily, with heavy files, generative AI and plug-ins","You only open a PSD or make quick edits now and then, with nothing to install or pay"],
+  "gimp/photopea": ["Cần mã nguồn mở, làm ngoại tuyến lâu dài, viết plugin Python","Quen tay với Photoshop, cần mở PSD ngay trên trình duyệt","You want open source, long-term offline work and Python plug-ins","You are used to Photoshop and need to open PSDs right in the browser"],
+  "photopea/canva": ["Sửa ảnh theo layer, mở file PSD","Ghép poster, bài đăng từ mẫu có sẵn","You edit images layer by layer or open PSDs","You assemble posters and posts from templates"],
   "figma/framer": ["Thiết kế app, design system, bàn giao cho dev","Dựng và xuất bản trang giới thiệu, landing page","Design apps and design systems, and hand off to developers","Build and publish marketing sites and landing pages"],
   "figma/illustrator": ["Ghép icon, logo vào màn hình và làm prototype","Vẽ logo, icon, minh họa vector chi tiết","Place icons and logos into screens and prototype them","Draw detailed logos, icons and vector illustrations"],
   "photoshop/illustrator": ["Chỉnh ảnh chụp, vẽ tranh, làm texture","Vẽ logo, icon, chữ cần phóng to không vỡ","Edit photos, paint and make textures","Draw logos, icons and lettering that must scale"],

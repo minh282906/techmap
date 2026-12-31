@@ -10,6 +10,8 @@ const HISTORY = {
     "Adobe released Illustrator for the Mac in 1987, before Photoshop. It grew out of in-house tools for making graphics in PostScript, Adobe's own page description language."],
   gimp: ["Spencer Kimball và Peter Mattis viết GIMP khi còn là sinh viên Đại học California, Berkeley, công bố năm 1996. Bộ thư viện giao diện GTK ra đời từ chính dự án này, sau thành nền của môi trường desktop GNOME. Bản 3.0 phát hành tháng 3/2025.",
     "Spencer Kimball and Peter Mattis wrote GIMP as students at the University of California, Berkeley, and released it in 1996. The GTK interface toolkit was born in this project and later became the base of the GNOME desktop. Version 3.0 arrived in March 2025."],
+  photopea: ["Ivan Kuckir, một lập trình viên ở Cộng hòa Séc, ra mắt Photopea năm 2013 và tự phát triển gần như một mình trong nhiều năm. Trang sống nhờ quảng cáo và gói Premium.",
+    "Ivan Kuckir, a developer based in Czechia, launched Photopea in 2013 and built it almost alone for many years. The site is funded by ads and a Premium plan."],
   inkscape: ["Bốn lập trình viên tách Inkscape ra từ dự án Sodipodi năm 2003, đặt mục tiêu theo sát chuẩn SVG. Phải tới tháng 5/2020 bản 1.0 mới ra mắt.",
     "Four developers forked Inkscape from the Sodipodi project in 2003, aiming to follow the SVG standard closely. Version 1.0 didn't arrive until May 2020."],
   krita: ["Krita bắt đầu năm 1999 trong bộ ứng dụng văn phòng của KDE, ban đầu định làm phần mềm chỉnh ảnh. Tới năm 2009 nhóm phát triển chuyển hẳn sang phục vụ người vẽ. Tên lấy từ tiếng Thụy Điển, nghĩa là phấn, sáp màu.",

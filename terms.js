@@ -40,6 +40,7 @@ const TERMS = {
   photoshop: ["Raster image editor","Proprietary (subscription)","raster editing, layer, mask, smart object, adjustment layer, PSD, UXP scripting"],
   illustrator: ["Vector drawing: logos, icons, illustration","Proprietary (subscription)","vector drawing, Bézier path, shape builder, artboard, SVG/PDF export, CMYK"],
   gimp: ["Open-source raster image editor","GPL-3.0","raster editing, layer, non-destructive filter, XCF, Python-Fu, Script-Fu, GEGL"],
+  photopea: ["Photoshop-style image editor in the browser", "Proprietary (free with ads, Premium)", "raster editing, PSD in browser, layer, smart object, postMessage API, iframe embed"],
   inkscape: ["Open-source vector editor, SVG-native","GPL","vector drawing, SVG-native, path operation, XML editor, command-line export"],
   krita: ["Open-source digital painting","GPL-3.0","digital painting, brush engine, pen pressure, wrap-around mode, frame animation, Python scripting"],
   canva: ["Template-based design in the browser","Proprietary (SaaS)","template, brand kit, drag-and-drop editor, presentation, social media graphics, Connect API"],
