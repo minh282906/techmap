@@ -137,7 +137,7 @@ const STAGES = [
           "Android native, backend JVM, chia sẻ logic đa nền tảng.", "Đội Java thuần không có lý do chuyển đổi.", "https://kotlinlang.org"),
         T("dart", "Dart", "Ngôn ngữ OOP, có null safety, tối ưu cho UI", "JIT khi phát triển để hot reload, AOT ra mã máy khi release. Concurrency bằng isolate không chia sẻ bộ nhớ. Null safety chặt chẽ: biến khai báo không null thì chắc chắn không bao giờ null.",
           ["Hot reload khi viết, biên dịch AOT khi phát hành", "Null safety được bảo đảm cả lúc chạy", "Isolate tránh data race"],
-          ["Gần như chỉ dùng cùng Flutter", "Hệ sinh thái server nhỏ"],
+          ["Gần như chỉ dùng trong Flutter", "Hệ sinh thái server nhỏ"],
           "Ứng dụng Flutter.", "Backend hoặc dự án không dùng Flutter.", "https://dart.dev")
       ]],
       ["Dữ liệu, blockchain", [

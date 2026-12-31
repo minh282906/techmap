@@ -1,6 +1,6 @@
 // So từng cặp ga thay thế được cho nhau, mỗi cặp viết một lần. Khóa "a/b": [chọn a khi, chọn b khi, pick a when, pick b when].
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
-// Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Hay dùng cùng" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
+// Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Ga liên quan" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
   "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
@@ -429,7 +429,7 @@ const VERSUS = {
   "bitbucket/gitbucket": ["Đội dùng Jira, cần hỗ trợ thương mại","Muốn miễn phí, mã nguồn mở và tự host","Your team uses Jira and needs commercial support","You want something free, open source and self-hosted"]
 };
 
-// Quan hệ một chiều giữa các ga, khai báo một lần ở ga bên trái, hiện ở cả hai ga trong mục "Hay dùng cùng".
+// Quan hệ một chiều giữa các ga, khai báo một lần ở ga bên trái, hiện ở cả hai ga trong mục "Ga liên quan".
 // lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. tool: phục vụ cho cái gì.
 const LINKS = {
   lang: {

@@ -26,7 +26,7 @@ python -m http.server 8765
 | `data.js`, `data.en.js` | Tuyến, nhóm, ga và mô tả ngắn |
 | `terms.js`, `deep.js`, `history.js` | Từ khóa kỹ thuật, cách hoạt động, lịch sử |
 | `lessons/` | Bài học và code mẫu, mỗi ga một file, chỉ tải khi mở trang đọc |
-| `compare.js` | So sánh từng cặp ga, các ga hay dùng cùng nhau |
+| `compare.js` | So sánh từng cặp ga, các ga liên quan |
 | `plain.js` | Mỗi ga một câu bằng lời thường |
 | `glossary.js` | Giải nghĩa thuật ngữ, hiện khi bấm |
 | `closed.js` | Ga đã đóng |
