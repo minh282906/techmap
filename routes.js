@@ -1,6 +1,17 @@
 // Lộ trình theo thứ muốn làm: tên, mô tả, rồi các ga theo thứ tự nên đi.
 // Mỗi ga: mã ga, 1 nếu tàu tốc hành cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
 const JOURNEYS = {
+  cv: ["Web giới thiệu cá nhân", "A personal website", "Vài trang tĩnh về bạn và dự án đã làm, không tốn tiền server.", "A few static pages about you and your projects, with no server to pay for.", [
+    ["figma", 0, "Vẽ nháp một trang trước, đỡ phải sửa code nhiều lần.", "Sketch one page first and you'll rewrite less code.", ["penpot"]],
+    ["vscode", 1, "Nơi viết code, bấm lưu là xem lại được trên trình duyệt.", "Where you write the code, then check it in the browser."],
+    ["html", 1, "Dựng nội dung: tên, giới thiệu, dự án, cách liên hệ.", "Builds the content: name, introduction, projects and contact details."],
+    ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
+    ["javascript", 0, "Chỉ cần khi muốn thêm menu, đổi màu sáng tối.", "Only needed for extras such as a menu or a dark mode switch."],
+    ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change."],
+    ["github", 1, "Nơi để code. Nhà tuyển dụng cũng hay xem ở đây.", "Holds the code, and recruiters often look here too."],
+    ["github-pages", 1, "Biến repo thành trang web miễn phí, có sẵn HTTPS.", "Turns the repo into a free website with HTTPS included.", ["netlify", "cloudflare", "vercel"]],
+    ["astro", 0, "Khi có nhiều bài viết, khỏi chép lại phần đầu và chân trang.", "Once you have many posts, saves copying the header and footer around."]
+  ]],
   shop: ["Web bán hàng", "An online shop", "Có danh mục, giỏ hàng, đơn hàng và trang quản trị.", "A catalogue, cart, orders and an admin page.", [
     ["figma", 0, "Vẽ trước ba màn hình: danh sách, chi tiết, giỏ hàng.", "Sketch three screens first: list, detail and cart.", ["penpot"]],
     ["html", 1, "Dựng nội dung trang, biết trước khi học framework.", "Builds the page content. Know it before any framework."],
@@ -31,6 +42,31 @@ const JOURNEYS = {
     ["vps", 1, "Nơi web chạy thật, dữ liệu nằm trên server của mình.", "Where the site runs, with the data on your own server."],
     ["caddy", 1, "Nhận tên miền và tự lo HTTPS.", "Answers on your domain and handles HTTPS by itself.", ["nginx"]],
     ["uptime-kuma", 0, "Báo khi web sập.", "Alerts you when the site goes down."]
+  ]],
+  bizai: ["Trợ lý AI cho doanh nghiệp", "An AI assistant for a business", "Trả lời theo tài liệu công ty qua AI API, có dẫn nguồn.", "Answers from company documents through an AI API, with sources.", [
+    ["python", 1, "Đọc file PDF, Word và gọi AI API đều có sẵn thư viện.", "Has libraries for reading PDF and Word files and for calling AI APIs."],
+    ["git", 1, "Tạo repo trước khi viết code. API key để ngoài repo.", "Create the repo before coding, and keep API keys out of it."],
+    ["claude-api", 1, "Thử vài câu hỏi thật trước khi dựng app. Đặt hạn mức chi tiêu và chốt dữ liệu nào không được gửi đi.", "Try a few real questions before building. Set a spending limit and decide which data must never be sent.", ["openai-api", "gemini-api"]],
+    ["postgresql", 1, "Lưu tài liệu đã chia đoạn và quyền xem. Thêm extension pgvector để tìm đoạn có nghĩa gần với câu hỏi.", "Stores documents in pieces, along with who may see them. The pgvector extension finds pieces close in meaning to the question."],
+    ["llamaindex", 0, "Khi nhiều loại tài liệu, đỡ phải tự viết phần đọc và chia đoạn.", "For many document types, saves writing the reading and splitting yourself.", ["langchain"]],
+    ["fastapi", 1, "Server giữ API key, kiểm tra quyền rồi mới gọi AI. Đừng gọi thẳng từ trình duyệt.", "The server holds the API key and checks permissions before calling the AI. Never call it straight from the browser.", ["django"]],
+    ["pytest", 1, "Chạy lại một bộ câu hỏi mẫu mỗi lần đổi prompt hoặc model, xem có trả lời sai đi không.", "Reruns a set of sample questions whenever the prompt or model changes, to catch worse answers."],
+    ["react", 0, "Khi cần khung chat hiện chữ dần. Bản đầu dùng HTML thường cũng đủ.", "For a chat box that shows text as it arrives. Plain HTML is enough for a first version.", ["vue", "htmx"]],
+    ["docker", 0, "Máy bạn và server chạy giống nhau.", "Your machine and the server behave the same."],
+    ["vps", 1, "Nơi app chạy thật.", "Where the app really runs.", ["aws", "gcp", "azure"]],
+    ["caddy", 1, "Nhận tên miền và tự lo HTTPS.", "Answers on your domain and handles HTTPS by itself.", ["nginx"]],
+    ["sentry", 0, "Báo khi gọi AI bị lỗi hoặc quá chậm.", "Tells you when AI calls fail or take too long."]
+  ]],
+  auto: ["Tự động hóa việc văn phòng", "Office work on autopilot", "Có đơn mới thì ghi bảng, nhờ AI tóm tắt rồi báo vào nhóm chat.", "A new order is logged, summarised by AI and posted to the team chat.", [
+    ["rest", 1, "Các app nói chuyện với nhau qua API, nên cần hiểu GET, POST và mã lỗi.", "Apps talk through APIs, so learn GET, POST and error codes."],
+    ["json", 1, "Dữ liệu đi giữa các bước đều ở dạng này.", "The format data takes between steps."],
+    ["docker", 1, "Cài n8n trên máy mình để thử bằng vài lệnh.", "Installs n8n on your own machine with a few commands.", ["podman"]],
+    ["n8n", 1, "Nối các bước lại. Thử bằng dữ liệu giả trước khi bật thật.", "Connects the steps. Test with fake data before switching it on.", ["make", "zapier"]],
+    ["gemini-api", 1, "Tóm tắt hoặc phân loại nội dung. Việc gửi cho khách thì để người duyệt.", "Summarises or sorts text. Let a person approve anything sent to customers.", ["openai-api", "claude-api"]],
+    ["postgresql", 0, "Khi chạy nhiều, thay cho SQLite mặc định của n8n.", "Replaces n8n's default SQLite once it runs a lot."],
+    ["vps", 1, "Chạy cả ngày lẫn đêm mà không cần mở máy mình.", "Runs day and night without your own computer."],
+    ["caddy", 1, "Cho n8n địa chỉ HTTPS để nhận webhook từ app khác.", "Gives n8n an HTTPS address so other apps can send webhooks.", ["nginx"]],
+    ["uptime-kuma", 0, "Báo khi quy trình ngừng chạy, vì hỏng thường không ai để ý.", "Alerts you when it stops, since nobody notices a silent failure."]
   ]],
   app: ["App điện thoại chạy offline", "An offline mobile app", "Một bộ code cho Android và iOS, dữ liệu nằm trên máy.", "One codebase for Android and iOS, with data on the device.", [
     ["figma", 0, "Vẽ các màn hình và luồng bấm.", "Sketch the screens and how they connect.", ["penpot"]],
