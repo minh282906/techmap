@@ -1261,6 +1261,13 @@ codex exec "run the tests and explain the failures"`]),
   "$schema": "https://opencode.ai/config.json",
   "permission": { "edit": "ask", "bash": "ask" }
 }`]),
+  "pi": D("Pi gửi hội thoại và danh sách tool cho model, chạy tool model yêu cầu rồi gửi kết quả lại. Tool chạy bằng đúng quyền của tài khoản đang mở Pi. Project trust chỉ quyết định có nạp cấu hình của thư mục hay không, chứ không chặn lệnh.",
+    "Chạy Pi trong container hoặc máy ảo khi làm với code lạ hay để chạy một mình. Chỉ đưa vào đó file và key thật sự cần. Muốn chỉ đọc thì giới hạn bằng --tools.",
+    "Pi sends the conversation and its tool list to the model, runs the tools the model asks for, and returns the results. Tools run with the full permissions of the account that started Pi. Project trust only decides whether a folder's settings load; it doesn't block commands.",
+    "Run Pi in a container or virtual machine for unfamiliar code or unattended work, with only the files and keys the task needs. For read-only work, limit it with --tools.",
+    ["Terminal", `pi --tools read,grep,find,ls --print "Review this project"
+
+git diff | pi --print "Review this change"`]),
   agy: D("CLI và Antigravity App chạy cùng một agent, nhưng quyền lưu riêng ở mỗi bên. Lệnh cần quyền thì hỏi bạn, trừ khi khớp một rule đã cho phép. Chế độ headless không có ai để hỏi nên việc chưa được phép sẽ bị bỏ qua.",
     "Đăng nhập một lần bằng phiên tương tác trước khi dùng headless. Trong CI, ghi rõ --mode và cấp quyền theo từng lệnh thay vì --dangerously-skip-permissions. Exit code 0 chưa chắc là xong việc: đọc cả stderr xem có tool nào bị từ chối.",
     "The CLI and the Antigravity App run the same agent, but each stores its own permissions. Actions that need permission ask you first unless they match an allow rule. Headless mode has nobody to ask, so anything not allowed is skipped.",
@@ -1329,6 +1336,12 @@ client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.de
     "QAT versions are trained with 4-bit compression in mind, so they lose less quality than compressing afterwards. The E in E2B is the effective parameter count that has to sit in fast memory.",
     "Prefer tags with qat when running a compressed version. Small versions make things up, so put the source text in the prompt instead of asking for facts. Measure on the weakest machine you plan to support.",
     ["Terminal", `ollama run gemma4:e2b-it-qat`]),
+  "cline": D("Extension, CLI và app desktop dùng chung một lõi agent. Lõi đọc cấu trúc dự án, đề xuất từng thay đổi, chờ bạn duyệt rồi mới làm, sau đó theo dõi lỗi linter và compiler để sửa tiếp. Checkpoint lưu trạng thái file để quay lại.",
+    "Bàn cách làm ở Plan mode trước. Ghi quy ước dự án vào .clinerules. Chỉ bật tự duyệt trên nhánh git sạch, và đặt giới hạn chi tiêu ở phía nhà cung cấp model.",
+    "The extension, CLI and desktop app share one agent core. It reads the project structure, proposes each change, waits for approval, then watches linter and compiler errors and keeps fixing. Checkpoints save file state so you can go back.",
+    "Work out the approach in Plan mode first. Put project conventions in .clinerules. Turn on auto-approve only on a clean git branch, and set a spending limit with your model provider.",
+    ["Terminal", `cline -p "design the migration plan"
+git diff | cline "review these changes"`]),
   copilot: D("Extension gửi đoạn code quanh con trỏ và file liên quan tới dịch vụ để nhận completion. Agent mode lặp việc sửa và chạy lệnh ngay trong IDE. Coding agent chạy trong môi trường GitHub Actions rồi mở pull request.",
     "Đặt quy ước vào .github/copilot-instructions.md. Quản trị viên nên cấu hình content exclusion cho file nhạy cảm. Pull request do agent mở vẫn cần người review như mọi pull request khác.",
     "The extension sends code around the cursor and related files to the service for completions. Agent mode iterates on edits and commands inside the IDE. The coding agent runs in a GitHub Actions environment and opens a pull request.",
@@ -1812,6 +1825,13 @@ again:
     "Kiểm tra cài đặt dùng dữ liệu để train trước khi dán code công ty. Tách branch cho từng tác vụ và chạy test trước khi merge.",
     "Codex mode hands tasks to an agent working on your repo, isolated with worktrees if you like, and returns a diff to review. Work mode covers documents and non-code tasks.",
     "Check the training-data setting before pasting company code. Keep a branch per task and run tests before merging."),
+  "cherry-studio": D("App giữ API key và lịch sử trên máy, gửi câu hỏi thẳng tới hãng model bạn chọn, hoặc tới Ollama đang chạy trên máy. Kho tài liệu được lập chỉ mục trước, khi hỏi thì đoạn liên quan được gửi kèm.",
+    "Hỏi model cloud thì câu hỏi và đoạn tài liệu vẫn ra khỏi máy. Tài liệu mật thì dùng model local. Tạo API key riêng cho app này và đặt hạn mức chi tiêu.",
+    "The app keeps API keys and history on your device and sends questions straight to the vendor you picked, or to Ollama running locally. Documents are indexed first, then relevant passages are sent along with each question.",
+    "With a cloud model, your question and the matching passages still leave your machine. Use a local model for confidential files. Create a separate API key for this app with a spending limit.",
+    ["Terminal", `# local models for Cherry Studio to use
+ollama pull gemma3
+ollama serve`]),
   gemini: D("App là client của dịch vụ Gemini, model chạy trên cloud. Phím tắt mặc định là Option + Space trên macOS và Alt + Space trên Windows.",
     "Bản macOS cần Apple silicon và macOS 15 trở lên. Alt + Space có thể trùng phím tắt của app khác trên Windows, đổi trong phần cài đặt.",
     "The app is a client for the Gemini service, with models running in the cloud. The default shortcut is Option + Space on macOS and Alt + Space on Windows.",

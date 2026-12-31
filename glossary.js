@@ -240,6 +240,7 @@ const GLOSSARY = {
   "LLM|LLMs": ["Large Language Model: AI học từ lượng chữ khổng lồ để đọc và viết, như Claude hay GPT.", "Large language model: AI trained on huge amounts of text to read and write, such as Claude or GPT."],
   "agent|agents": ["AI tự làm nhiều bước để xong việc: đọc file, sửa code, chạy lệnh, xem kết quả rồi làm tiếp.", "AI that takes many steps on its own: reading files, editing code, running commands and checking the result.", "editor ai-code ai"],
   "subagent|subagents": ["Agent phụ được giao một phần việc riêng rồi báo lại cho agent chính.", "A helper agent given one part of the work, which reports back to the main one."],
+  "harness|agent harness": ["Phần bao quanh model để nó thành agent: tool, quyền, sandbox, bộ nhớ và vòng lặp chạy rồi kiểm tra.", "Everything around a model that turns it into an agent: tools, permissions, sandbox, memory and the run-and-check loop."],
   "MCP": ["Model Context Protocol: chuẩn để AI kết nối với công cụ và dữ liệu bên ngoài.", "Model Context Protocol: a standard for connecting AI to outside tools and data."],
   "context window": ["Lượng chữ tối đa AI đọc được trong một lần.", "The most text an AI can take in at once."],
   "token|tokens": ["Trong AI là mẩu chữ, khoảng vài ký tự, dùng để đếm và tính tiền. Trong đăng nhập là chuỗi chứng minh bạn đã được phép.", "In AI, a small chunk of text used for counting and pricing. In sign-in, a string that proves you are allowed in.", "-thiet-ke giao-dien-web"],

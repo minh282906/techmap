@@ -447,7 +447,7 @@ const STAGES = [
   {
     id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
     analogy: "Người phụ bếp biết tự làm theo lời dặn.",
-    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng.",
+    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model.",
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [
@@ -461,10 +461,14 @@ const STAGES = [
           ["Tối ưu cho model của OpenAI", "Sandbox chặn mạng gây vướng khi cài dependency", "Kết quả vẫn cần review"],
           "Đội dùng ChatGPT, OpenAI; cần agent CLI có sandbox chặt.", "Muốn tự do đổi nhiều nhà cung cấp model: OpenCode.", "https://developers.openai.com/codex",
           "Model Codex năm 2021 của OpenAI: cùng tên, nhưng Codex hiện nay là coding agent."),
-        T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Agent chạy trong terminal, giấy phép MIT, tách client và server. Kết nối nhiều nhà cung cấp model hoặc model local, tích hợp LSP và MCP.",
+        T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.",
           ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
           ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
           "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
+        T("pi", "Pi", "Harness tối giản, tự ghép thêm phần mình cần", "Agent terminal mã nguồn mở, gõ lệnh pi. Lõi giữ thật gọn, cố ý không có sẵn subagent và plan mode. Cần gì thì thêm bằng extension, skill, prompt template, hoặc nhờ chính Pi viết. Dùng được model của nhiều hãng.",
+          ["Lõi nhỏ, dễ đọc và dễ sửa theo ý mình", "Có SDK TypeScript và RPC để nhúng vào app", "Mã nguồn mở, giấy phép MIT"],
+          ["Không hỏi duyệt trước mỗi lệnh, phải tự chạy trong sandbox", "Không có sẵn plan mode, subagent", "Phải tự ghép và bảo trì phần mở rộng"],
+          "Muốn hiểu và tự chỉnh harness, hoặc dựng agent riêng trên nền có sẵn.", "Muốn cài xong là đủ tính năng, có bước duyệt lệnh: Claude Code, Codex.", "https://pi.dev/docs/latest", "OpenClaw: sản phẩm khác, dùng Pi làm nền. Raspberry Pi: máy tính nhỏ, không liên quan."),
         T("agy", "Antigravity CLI", "AI coding agent của Google trong terminal, lệnh là agy", "Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent với Antigravity App nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.",
           ["Dùng chung agent, skill và đăng nhập với App", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
           ["Mã nguồn đóng, cần tài khoản Google", "Sản phẩm mới, lệnh và cờ đổi nhanh", "Hạn mức sử dụng theo gói"],
@@ -484,7 +488,7 @@ const STAGES = [
           ["Duyệt lệnh và sandbox bật sẵn","Chạy được trên macOS, Linux, Windows","Có SDK TypeScript và chế độ headless"],
           ["Gắn với model Muse của Meta","Một số tính năng chưa có trên Windows","Sản phẩm mới, đổi nhanh"],
           "Dùng model Muse, muốn có rào chắn sẵn mà không phải cấu hình.", "Muốn đổi qua lại giữa nhiều hãng model: OpenCode.", "https://dev.meta.ai/docs/muse-code",
-          "Muse Spark: tên model. Muse Code: công cụ chạy model đó.")
+          "Muse: agent cá nhân của Meta để đặt lịch, mua sắm, xử lý email, không dùng để viết code. Muse Spark: tên model.")
       ]],
       ["App desktop", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
@@ -503,7 +507,11 @@ const STAGES = [
         T("gemini", "Gemini", "App desktop của Google, thiên về trợ lý", "App native cho macOS (từ tháng 4/2026) và Windows, gọi nhanh bằng phím tắt toàn cục. Đồng bộ lịch sử chat qua tài khoản Google.",
           ["Gọi nhanh từ mọi nơi bằng phím tắt", "Gắn với hệ sinh thái Google"],
           ["Là trợ lý chat, không phải coding agent", "Bản Windows ít tính năng hơn macOS"],
-          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App.", "https://gemini.google/desktop/")
+          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App.", "https://gemini.google/desktop/"),
+        T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
+          ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
+          ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
+          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model.")
       ]],
       ["IDE có AI, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
@@ -519,6 +527,10 @@ const STAGES = [
           ["Quản lý agent local và cloud một chỗ", "Giao việc dài cho Devin chạy nền"],
           ["Mã nguồn đóng, chi phí theo mức dùng", "Vừa đổi tên nên tài liệu cũ dễ gây nhầm"],
           "Đội muốn giao cả issue cho agent chạy nền.", "Chỉ cần completion trong VS Code: GitHub Copilot.", "https://devin.ai"),
+        T("cline", "Cline", "Coding agent mã nguồn mở, bắt đầu từ VS Code", "Extension cho VS Code và JetBrains, có thêm CLI, app desktop và SDK. Plan mode để bàn cách làm, Act mode để sửa. Mặc định mỗi lần sửa file hay chạy lệnh đều hỏi bạn. Chọn model của nhiều hãng hoặc model trên máy.",
+          ["Tự chọn hãng model, kể cả model local", "Hỏi duyệt từng bước, xem diff trong editor", "Có checkpoint để quay lại trước khi sửa"],
+          ["Trả tiền theo token nên việc dài dễ tốn", "Duyệt từng bước thì chậm, tự duyệt thì rủi ro", "Bản cho JetBrains không mở mã nguồn"],
+          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Cursor.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Cursor: một editor riêng."),
         T("copilot", "GitHub Copilot", "AI assistant tích hợp GitHub và IDE", "Completion, chat và agent mode trong VS Code, Visual Studio, JetBrains, Neovim. Coding agent nhận issue và mở pull request, code review tự động trên GitHub.",
           ["Tích hợp sâu với issue, pull request", "Hỗ trợ nhiều IDE nhất", "Quản trị policy cho doanh nghiệp"],
           ["Mã nguồn đóng phía dịch vụ", "Giới hạn premium request theo gói", "Tính năng khác nhau giữa các IDE"],
