@@ -193,6 +193,9 @@ const PLAIN = {
   hibernate: ["Đọc và ghi database trong Java mà ít phải viết SQL.", "Read and write a database in Java with little SQL."],
   kafka: ["Băng chuyền chở hàng triệu sự kiện giữa các hệ thống và giữ lại để xem lại được.", "A conveyor belt carrying millions of events between systems, kept so they can be replayed."],
   rabbitmq: ["Hàng đợi việc: chỗ này gửi việc vào, chỗ khác lấy ra làm dần.", "A queue for work: one part drops jobs in, another picks them up."],
+  n8n: ["Kéo thả để các app tự làm việc với nhau, cài được trên máy chủ của bạn.", "Drag and drop to make apps work together by themselves, on your own server if you like."],
+  make: ["Vẽ sơ đồ để các app tự chuyển dữ liệu cho nhau, không cần viết code.", "Draw a diagram and apps pass data to each other, no code needed."],
+  zapier: ["Đặt quy tắc kiểu: có email mới thì tự ghi vào bảng tính.", "Set rules such as: when an email arrives, add it to a spreadsheet."],
 
   postgresql: ["Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.", "Stores data in tables, free and very capable. A safe first choice."],
   mysql: ["Nơi lưu dữ liệu dạng bảng, có mặt ở hầu hết hosting và WordPress.", "Stores data in tables, found on most web hosts and behind WordPress."],
@@ -245,6 +248,7 @@ const PLAIN = {
   gradle: ["Biến code Android, Java thành app hoàn chỉnh.", "Turns Android and Java code into a finished app."],
   maven: ["Tải thư viện và đóng gói dự án Java theo một khuôn chung.", "Fetches libraries and packs Java projects in one standard way."],
   cmake: ["Viết một bản hướng dẫn build cho C++, dùng được trên Windows, Mac và Linux.", "One set of build instructions for C++ that works on Windows, Mac and Linux."],
+  "gnu-make": ["Ghi sẵn các lệnh build vào một file, gõ make là chạy.", "Write your build commands in one file, then type make to run them."],
   jest: ["Tự kiểm tra code JavaScript có chạy đúng không.", "Checks automatically that JavaScript code works."],
   vitest: ["Giống Jest nhưng nhanh hơn trong dự án dùng Vite.", "Like Jest, but faster in projects that use Vite."],
   pytest: ["Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.", "Checks automatically that Python code works, and shows exactly where it doesn't."],

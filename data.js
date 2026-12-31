@@ -901,6 +901,20 @@ const STAGES = [
           ["Routing linh hoạt: direct, topic, fanout", "Ack từng message, dead letter exchange", "Có sẵn giao diện quản lý"],
           ["Message mất sau khi tiêu thụ, khó replay", "Throughput thấp hơn Kafka"],
           "Background job, RPC, tích hợp giữa service.", "Cần lưu và đọc lại luồng event lớn: Kafka.", "https://www.rabbitmq.com")
+      ]],
+      ["Tự động hóa quy trình", [
+        T("n8n", "n8n", "Tự động hóa quy trình, tự cài được trên server", "Nối các app, API và model AI thành quy trình bằng cách kéo thả từng bước, chỗ nào khó thì viết JavaScript hoặc Python. Tự cài bằng Docker hoặc dùng bản cloud. Có hơn 1.500 tích hợp sẵn.",
+          ["Dữ liệu và mật khẩu nằm trên server của bạn", "Chèn được code vào giữa quy trình", "Dựng được agent AI có tool và bước chờ duyệt"],
+          ["Tự cài thì tự lo cập nhật, backup, bảo mật", "Khó hơn Make, Zapier với người không viết code", "Giấy phép không cho bán lại thành dịch vụ"],
+          "Dev muốn tự động hóa việc nội bộ, cần giữ dữ liệu ở chỗ mình.", "Logic chính của sản phẩm, cần test và review kỹ: viết code trong backend.", "https://docs.n8n.io", "Không hẳn là mã nguồn mở: code công khai, dùng nội bộ miễn phí, nhưng giấy phép hạn chế bán lại. n8n gọi kiểu này là fair-code."),
+        T("make", "Make", "Tự động hóa quy trình bằng sơ đồ kéo thả", "Dịch vụ cloud, trước đây tên là Integromat. Mỗi quy trình là một sơ đồ gọi là scenario, nhìn thấy dữ liệu chạy qua từng bước. Rẽ nhánh, lặp danh sách, xử lý lỗi đều làm bằng chuột.",
+          ["Sơ đồ rõ, dễ thấy dữ liệu đi đâu", "Rẽ nhánh và lặp mạnh mà không cần code", "Không phải lo server"],
+          ["Chỉ có bản cloud, dữ liệu đi qua Make", "Trả theo credit: nhiều bước, nhiều bản ghi thì tốn", "Quy trình lớn thì sơ đồ rối"],
+          "Quy trình nhiều nhánh cho người không viết code.", "Dữ liệu không được ra ngoài: n8n tự cài. Quy trình chỉ hai ba bước: Zapier.", "https://help.make.com", "GNU Make: công cụ build đọc Makefile, chỉ trùng tên."),
+        T("zapier", "Zapier", "Tự động hóa quy trình đơn giản, nhiều app nhất", "Dịch vụ cloud nối hơn 10.000 app. Một quy trình gọi là Zap: một sự kiện kích hoạt, rồi các bước chạy lần lượt. AI agent cũng dùng được các app này qua MCP.",
+          ["Dựng xong quy trình đầu tiên trong vài phút", "Nhiều app nhất trong ba công cụ", "Không phải lo server"],
+          ["Trả theo task nên chạy nhiều thì đắt", "Rẽ nhánh, lặp phức tạp kém linh hoạt hơn", "Chỉ có bản cloud"],
+          "Nối nhanh hai ba app phổ biến, người không viết code.", "Khối lượng lớn, nhiều nhánh: Make hoặc n8n.", "https://help.zapier.com")
       ]]
     ]
   },
@@ -1209,7 +1223,11 @@ const STAGES = [
         T("cmake", "CMake", "Công cụ sinh cấu hình build cho C, C++", "Đọc CMakeLists.txt rồi sinh file build cho Ninja, Make, Visual Studio, Xcode. Chuẩn de facto của C++ đa nền tảng.",
           ["Hỗ trợ mọi compiler, IDE, nền tảng", "Hầu hết thư viện C++ đều dùng"],
           ["Ngôn ngữ script kỳ quặc", "Nhiều hướng dẫn cũ sai cách"],
-          "Dự án C, C++ đa nền tảng.", "Dự án một nền tảng nhỏ, hoặc ngôn ngữ có build tool riêng.", "https://cmake.org")
+          "Dự án C, C++ đa nền tảng.", "Dự án một nền tảng nhỏ, hoặc ngôn ngữ có build tool riêng.", "https://cmake.org"),
+        T("gnu-make", "GNU Make", "Build tool chạy theo Makefile", "Bạn khai báo file nào tạo từ file nào và bằng lệnh gì, make chỉ chạy lại phần đã đổi. Có từ lâu đời trên Linux, Unix, hợp nhất với C và cũng hay dùng để gom các lệnh của dự án.",
+          ["Gần như máy Linux nào cũng cài được ngay", "Chỉ build lại phần thay đổi", "Gom lệnh dài thành make test, make run"],
+          ["Bắt buộc thụt lề bằng tab, sai là lỗi", "Lệnh thường chỉ chạy đúng trên Linux, macOS", "Phải tự khai báo phụ thuộc, thiếu thì build sai"],
+          "Dự án C nhỏ trên Linux, gom lệnh hay dùng của dự án.", "C++ chạy trên nhiều hệ điều hành: CMake. JavaScript: script trong package.json.", "https://www.gnu.org/software/make/manual/", "Make (make.com): dịch vụ tự động hóa quy trình, chỉ trùng tên. CMake: sinh ra Makefile hoặc file build khác.")
       ]],
       ["Kiểm tra, định dạng code", [
         T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file `eslint.config.js`.",
