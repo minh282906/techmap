@@ -2,7 +2,7 @@
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Ga liên quan" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
-  "html/css", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "html/css", "html/svg", "inkscape/svg", "csv/pandas", "maven/xml", "rust/toml", "uv/toml", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
@@ -140,6 +140,18 @@ const VERSUS = {
   "assembly/wasm": ["Cần đúng từng lệnh của một loại CPU","Cần chạy trong trình duyệt hoặc trên nhiều loại máy","You need exact instructions on one CPU family","You need to run in a browser or on many kinds of machine"],
   "c/assembly": ["Gần như mọi việc bậc thấp, muốn chạy được trên nhiều CPU","Đoạn rất ngắn cần lệnh CPU mà C không gọi được","Almost any low-level work that should run on many CPUs","A very short section needs CPU instructions C can't reach"],
   "json/yaml": ["Máy gửi cho máy: API, lưu dữ liệu, cần chặt và nhanh","Người viết và đọc: file cấu hình cần comment, chuỗi nhiều dòng","Machine to machine: APIs and stored data that must be strict and fast","Written and read by people: settings that need comments and multi-line strings"],
+  "json/toml": ["Máy gửi cho máy, dữ liệu lồng nhau","Người viết tay file cấu hình, cần comment","Machine to machine, with nested data","People write the settings by hand and need comments"],
+  "yaml/toml": ["Công cụ bắt dùng YAML, hoặc dữ liệu lồng nhiều tầng","Cấu hình ít tầng, muốn khỏi lo thụt lề và đoán kiểu","The tool requires YAML, or the data is deeply nested","Settings are fairly flat and you want no indentation or type-guessing traps"],
+  "json/xml": ["Làm web API mới, dữ liệu là object và danh sách","Phải theo định dạng có sẵn, hoặc nội dung trộn chữ với thẻ","You build a new web API with objects and lists","You must follow an existing format, or content mixes text with tags"],
+  "json/csv": ["Dữ liệu lồng nhau, cần phân biệt số với chữ","Một bảng phẳng, cần mở bằng Excel hoặc pandas","Data is nested and must keep numbers and text apart","It is one flat table to open in Excel or pandas"],
+  "html/xml": ["Làm trang web cho trình duyệt","Cần tự đặt thẻ để chứa dữ liệu","You make web pages for a browser","You need your own tags to hold data"],
+  "csv/sqlite": ["Gửi một bảng cho người hoặc phần mềm khác","Cần sửa, lọc, nối bảng nhiều lần","You send one table to another person or program","You edit, filter and join tables repeatedly"],
+  "html/svg": ["dựng trang và đặt hình vào","vẽ icon, sơ đồ nét ở mọi cỡ","build the page and place the image","draw icons and diagrams that are sharp at any size"],
+  "inkscape/svg": ["vẽ và chỉnh hình bằng chuột","đưa hình đó lên web mà vẫn nét","draw and adjust shapes by hand","put that drawing on the web and keep it sharp"],
+  "csv/pandas": ["lưu và chuyển bảng dữ liệu","đọc, lọc, tính toán trên bảng đó","store and pass on the table","read, filter and calculate with it"],
+  "maven/xml": ["build dự án Java","khai báo dự án trong pom.xml","build the Java project","describe the project in pom.xml"],
+  "rust/toml": ["viết chương trình","khai báo gói và thư viện trong Cargo.toml","write the program","list the package and its libraries in Cargo.toml"],
+  "uv/toml": ["cài thư viện và chạy dự án Python","khai báo dự án trong pyproject.toml","install packages and run the Python project","describe the project in pyproject.toml"],
   "markdown/yaml": ["Viết phần nội dung cho người đọc","Ghi thông tin kèm theo ở đầu file: tiêu đề, ngày, tag","Write the content people read","Record details at the top of the file: title, date, tags"],
   "python/pascal": ["Học để đi làm: dữ liệu, AI, web, tự động hóa","Lớp học hoặc kỳ thi vẫn dùng Pascal, hoặc bảo trì phần mềm Delphi","You are learning for work: data, AI, web, automation","Your class or contest still uses Pascal, or you maintain Delphi software"],
   "c/pascal": ["Kernel, thiết bị nhúng, thư viện cho ngôn ngữ khác gọi","Học thuật toán với cú pháp rõ, ít bẫy con trỏ hơn","Kernels, embedded devices, or libraries other languages call","Learning algorithms with clear syntax and fewer pointer traps"],
@@ -493,6 +505,7 @@ const LINKS = {
     "github-actions": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "neovim": "lua", "lazyvim": "lua"
   },
   base: {
+    "svg": "xml",
     "framer": "react",
     "nextjs": "react", "remix": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "nestjs": "nodejs express", "vitest": "vite",
     "seaborn": "matplotlib", "matplotlib": "numpy", "sklearn": "numpy scipy", "keras": "tensorflow pytorch jax", "cudnn": "cuda", "tensorrt": "cuda", "vllm": "pytorch", "ollama": "llamacpp", "lmstudio": "llamacpp", "colab": "jupyter",
@@ -514,5 +527,8 @@ const PEERS = [
   ["go", "java", "csharp", "scala", "elixir", "haskell", "pascal"],
   ["c", "cpp", "rust", "zig"],
   ["r", "julia", "solidity"],
-  ["express", "nestjs"]
+  ["express", "nestjs"],
+  ["json", "yaml", "toml", "csv", "xml"],
+  ["svg", "xml"],
+  ["markdown", "latex"]
 ];

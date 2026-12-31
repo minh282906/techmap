@@ -65,7 +65,11 @@ const PLAIN = {
 
   markdown: ["Viết tài liệu bằng vài ký hiệu đơn giản như # và *, GitHub tự hiện thành trang đẹp.", "Write documents with a few simple symbols like # and *, and GitHub shows them as a neat page."],
   json: ["Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.", "A way to write data as text so programs can send it to each other."],
+  xml: ["Cách ghi dữ liệu bằng các thẻ tự đặt tên, giống HTML.", "A way to write data with tags you name yourself, similar to HTML."],
+  svg: ["Loại ảnh phóng to bao nhiêu cũng không vỡ, hay dùng cho icon và logo.", "A kind of image that never blurs when enlarged, common for icons and logos."],
   yaml: ["Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.", "A way to write settings as indented lines that people can read too."],
+  toml: ["Cách ghi cấu hình thành từng dòng tên = giá trị, dễ đọc, ít nhầm.", "A way to write settings as name = value lines, easy to read and hard to get wrong."],
+  csv: ["Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.", "A table saved as text that opens in Excel or even Notepad."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
