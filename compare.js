@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
   "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot", "wordpress/mysql", "wordpress/mariadb", "ai-sdk/nextjs", "redux/tanstack-query", "zustand/tanstack-query",
   "figma/blender", "figma/framer", "figma/illustrator", "photoshop/illustrator", "gimp/inkscape", "blender/photoshop", "blender/krita", "maya/unreal", "maya/unity", "3dsmax/unreal", "3dsmax/unity"
 ]);
@@ -73,6 +73,11 @@ const VERSUS = {
   "llama/qwen": ["Theo tài liệu cũ, dự án đang dùng Llama","Bắt đầu dự án mới","You follow older guides or already use Llama","You are starting something new"],
   "llama/gemma": ["Cần bản fine-tune có sẵn dựa trên Llama","Bắt đầu dự án mới trên máy cấu hình vừa","You need an existing Llama fine-tune","You are starting something new on modest hardware"],
   "llama/llamacpp": ["Chọn model để chạy","Chọn chương trình để chạy model","Choosing the model to run","Choosing the program that runs it"],
+  "qwen/model-studio": ["Tải model về chạy trên máy mình","Gọi các bản Qwen lớn qua API, không cần máy mạnh","Download a model and run it yourself","Call the large Qwen models through an API, no powerful machine needed"],
+  "alibaba-cloud/model-studio": ["Thuê máy ảo, database, chỗ lưu file","Dùng model AI trong cùng tài khoản đó","Rent virtual machines, databases and file storage","Use AI models from the same account"],
+  "model-studio/aistudio": ["Cần Qwen, muốn tinh chỉnh và chạy model riêng","Cần Gemini, muốn thử ngay trên trình duyệt","You need Qwen, or want to fine-tune and run your own model","You need Gemini and want to try it in the browser right away"],
+  "model-studio/openai-api": ["Muốn dùng Qwen mà ít phải sửa code đang gọi OpenAI","Cần cộng đồng lớn, nhiều bài hướng dẫn","You want Qwen with few changes to code that calls OpenAI","You want a large community and many guides"],
+  "model-studio/claude-api": ["Đang dùng Alibaba Cloud, cần Qwen","Ưu tiên code và việc nhiều bước","You are on Alibaba Cloud and need Qwen","You prioritise code and multi-step work"],
   "grok-api/openai-api": ["Cần tạo ảnh, video cùng chỗ, giá đầu ra thấp","Cần cộng đồng lớn, nhiều dòng model để chọn","You want images and video in one place with cheap output","You want a large community and more tiers to choose from"],
   "grok-api/claude-api": ["App cần cả ảnh, video, giọng nói","App thiên về code, agent làm việc nhiều bước","Your app also needs images, video or voice","Your app leans on code or multi-step agents"],
   "grok-api/gemini-api": ["Muốn dùng lại code viết cho OpenAI","Muốn thử miễn phí, cần hiểu video và âm thanh","You want to reuse code written for OpenAI","You want a free tier, or need video and audio input"],

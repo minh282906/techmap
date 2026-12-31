@@ -98,10 +98,12 @@ function drawMap() {
 }
 
 // Thuật ngữ: gạch chân chấm lần xuất hiện đầu tiên trong mỗi khối, bấm vào thì hiện nghĩa. Từ viết hoa hết (API, DI) phải khớp đúng chữ hoa.
-const MEANING = new Map(Object.entries(GLOSSARY).flatMap(([keys, value]) => keys.split("|").map((k) => [k === k.toUpperCase() ? k : k.toLowerCase(), value])));
+// Một từ có thể có nhiều nghĩa, mỗi nghĩa cho một nhóm tuyến.
+const MEANING = new Map();
+for (const [keys, value] of Object.entries(GLOSSARY)) for (const k of keys.split("|")) { const word = k === k.toUpperCase() ? k : k.toLowerCase(); MEANING.set(word, [...(MEANING.get(word) || []), value]); }
 const TERM = new RegExp(`(?<![\\p{L}\\p{N}_./@#$-])(${[...MEANING.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[+.]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_/+#-]|\\.\\p{L})`, "giu");
-const meaning = (word) => MEANING.get(word) || MEANING.get(word.toLowerCase());
 const fits = ([, , only], id) => !only || (only[0] === "-" ? !only.slice(1).split(" ").includes(id) : only.split(" ").includes(id));
+const meaning = (word, id) => (MEANING.get(word) || MEANING.get(word.toLowerCase()) || []).find((m) => fits(m, id) && say(m[0], m[1]));
 function explain(root, id) {
   const seen = new Set(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
   while (walk.nextNode()) if (!walk.currentNode.parentElement.closest("a, button, code, pre, h1, h2, nav, .kana, .stops")) nodes.push(walk.currentNode);
@@ -109,11 +111,11 @@ function explain(root, id) {
     const parts = [];
     let at = 0;
     for (const m of node.data.matchAll(TERM)) {
-      const found = meaning(m[0]);
-      if (!found || seen.has(found) || !fits(found, id)) continue;
+      const found = meaning(m[0], id);
+      if (!found || seen.has(found)) continue;
       seen.add(found);
       const b = document.createElement("button");
-      b.type = "button"; b.className = "term"; b.textContent = m[0];
+      b.type = "button"; b.className = "term"; b.textContent = m[0]; b.meaning = found;
       parts.push(node.data.slice(at, m.index), b);
       at = m.index + m[0].length;
     }
@@ -126,7 +128,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest?.(".term"), tip = $("tip");
   // Bấm lại đúng từ đang mở: popover đã tự đóng lúc nhấn chuột, nên chỉ cần không mở lại.
   if (!b || b === asked) { asked = null; return hideTip(); }
-  const [vi, en] = meaning(b.textContent), r = b.getBoundingClientRect();
+  const [vi, en] = b.meaning, r = b.getBoundingClientRect();
   tip.innerHTML = `<b>${escape(b.textContent)}</b>${escape(say(vi, en))}`;
   tip.showPopover();
   const w = tip.offsetWidth, h = tip.offsetHeight, wide = document.documentElement.clientWidth;
