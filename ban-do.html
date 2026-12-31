@@ -82,6 +82,12 @@ svg a { cursor: pointer; }
 .idle { opacity: 0.4; }
 .way { transition: opacity 0.15s; }
 .way.back { opacity: 0.15; }
+.st.away { opacity: 0.3; }
+.train rect { fill: #fff; stroke: #0a0a0b; stroke-width: 6; }
+.step { position: sticky; top: -18px; z-index: 1; display: flex; align-items: center; margin: 0 0 18px; border: 2px solid #4b5058; background: #0a0a0b; }
+.step button { flex: 0 0 48px; height: 48px; border: 0; font-size: 1.5rem; }
+.step p { flex: 1; margin: 0; text-align: center; font-size: 0.9375rem; line-height: 1.3; }
+.step b { color: #ffd84a; }
 #stops li { cursor: default; }
 #stops li.on b { background: #ffd84a; }
 .way path { fill: none; stroke-width: 16; stroke-linejoin: round; }
@@ -115,6 +121,7 @@ svg a { cursor: pointer; }
     <select id="goal"></select>
     <div class="speed" role="group"><button type="button" id="express"></button><button type="button" id="local"></button></div>
     <p id="about" role="status"></p>
+    <div class="step"><button type="button" id="prev">‹</button><p id="now" aria-live="polite"></p><button type="button" id="next">›</button></div>
     <ol id="stops"></ol>
   </section>
   <div id="view"></div>
@@ -324,9 +331,9 @@ let picked = null;
 document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
 
 const TEXT = {
-  vi: { walk: "Lối đi bộ", leg: "Rê chuột hoặc bấm vào số ga để xem riêng chặng tới ga đó.", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
+  vi: { walk: "Lối đi bộ", leg: "Tàu trên bản đồ chạy đúng thứ tự các ga. Bấm › để xem lần lượt từng chặng.", whole: "Cả lộ trình", same: "cùng một ga", prev: "Chặng trước", next: "Chặng sau", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
     title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung, hộp 廃 là ga đã đóng. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
-  en: { walk: "Walkway", leg: "Hover over or tap a stop number to see just the leg that leads there.", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
+  en: { walk: "Walkway", leg: "The train on the map visits the stops in order. Press › to go leg by leg.", whole: "Whole route", same: "same station", prev: "Previous leg", next: "Next leg", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
     title: "Network map", back: "Home", hint: "A box with several codes is an interchange; 廃 marks a closed station. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
@@ -339,6 +346,7 @@ function draw() {
   $("about").textContent = `${say(vi, en)} ${(express ? t.few : t.all)(list.length)} ${t.leg}`;
   $("stops").innerHTML = list.map(([id, , why, whyEn, swap], i) => `<li style="--c:${byId[id].color}"><b>${i + 1}</b><small>${lineName(byId[id].stage)}</small><a href="index.html#${id}">${short(byId[id].name)}</a>
     <p>${say(why, whyEn)}${swap ? ` ${t.swap} ${swap.map((o) => `<a href="index.html#${o}">${short(byId[o].name)}</a>`).join(t.or)}.` : ""}</p></li>`).join("");
+  $("now").textContent = t.whole; $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
   // Khung nhìn tính theo cả hai loại tàu, nên đổi qua lại bản đồ đứng yên.
   const all = JOURNEYS[goal][4], placed = [];
   for (const show of [express ? all : all.filter((x) => x[1]), list]) {
@@ -347,13 +355,26 @@ function draw() {
     const { x, y, width, height } = svg.querySelector(".way").getBBox();
     placed.push(...blocks, [x, y, x + width, y + height]);
   }
+  train();
   around = [0, 1, 2, 3].map((k) => (k < 2 ? Math.min : Math.max)(...placed.map((q) => q[k])) + (k < 2 ? -40 : 40));
   // Nới khung vẽ để tên ga sát mép không bị cắt.
   const [l, u] = [Math.min(HOME[0], around[0]), Math.min(HOME[1], around[1])];
   resize([l, u, Math.max(HOME[0] + HOME[2], around[2]) - l, Math.max(HOME[1] + HOME[3], around[3]) - u]);
 }
 // Làm sáng các ga trong danh sách, trả về những ô mà ga và tên ga chiếm chỗ.
+// Xếp ga và tên ga. Xếp thử một lượt để biết ray sáng chạy đâu, rồi xếp lại cho tên né ray.
 function lay(list) {
+  const rails = [...way(list, place(list, [])).matchAll(/d="([^"]+)" stroke/g)].flatMap(([, d]) => {
+    const n = d.match(/-?[\d.]+(?:e-?\d+)?/g).map(Number), out = [];
+    for (let i = 2; i < n.length; i += 2) {
+      const [a, b, c, e] = n.slice(i - 2, i + 2), parts = Math.ceil(Math.hypot(c - a, e - b) / 12) || 1;
+      for (let v = 0; v <= parts; v++) out.push([a + (c - a) * v / parts, b + (e - b) * v / parts]);
+    }
+    return out;
+  });
+  return place(list, rails);
+}
+function place(list, rails) {
   clear();
   svg.querySelectorAll("[data-s]").forEach((g) => g.classList.add("dim"));
   // Gộp các điểm dừng nằm chung một ga, phóng to ga đó và ghi "số, tên" ở phía còn trống.
@@ -363,22 +384,23 @@ function lay(list) {
     const g = svg.querySelector(`a[href="index.html#${ids[0][0]}"]`).closest(".st"), p = g.querySelector(".plate"), num = (k) => +p.getAttribute(k);
     const [cx, cy, side] = POS[ids[0][0]], w = num("width"), h = num("height"), x = cx * U, y = cy * U;
     g.classList.remove("dim");
-    // Ga chung: làm mờ ô không thuộc lộ trình, ghi tên theo thứ tự ô từ trái sang phải.
+    // Ga chung: làm mờ ô không thuộc lộ trình, mỗi tên một dòng theo số thứ tự.
     const cells = [...g.querySelectorAll("a")], cell = (id) => cells.findIndex((a) => a.getAttribute("href") === `index.html#${id}`);
-    ids.sort((a, b) => cell(a[0]) - cell(b[0]));
     cells.forEach((a, i) => a.classList.toggle("idle", !ids.some(([id]) => cell(id) === i)));
     g.setAttribute("transform", `translate(${x} ${y}) scale(${BIG}) translate(${-x} ${-y})`);
     placed.push([x - w / 2 * BIG, y - h / 2 * BIG, x + w / 2 * BIG, y + h / 2 * BIG]);
     return { ids, g, x, y, w, h, side: side[0] };
   });
   for (const { ids, g, x, y, w, h, side } of lit) {
-    const spots = { a: [x, y - h / 2 - 9, "middle"], b: [x, y + h / 2 + 23, "middle"], r: [x + w / 2 + 10, y + 7, "start"], l: [x - w / 2 - 10, y + 7, "end"] };
-    g.insertAdjacentHTML("beforeend", `<text class="mark">${ids.map(([id, n]) => `<tspan>${n}</tspan> ${short(byId[id].name)}`).join(", ")}</text>`);
-    const text = g.lastElementChild, wide = text.getComputedTextLength() * BIG;
-    const area = (k) => { const [a, b, anchor] = spots[k], X = x + (a - x) * BIG, Y = y + (b - y) * BIG, left = X - wide * { start: 0, middle: 0.5, end: 1 }[anchor]; return [left - 8, Y - 21 * BIG, left + wide + 8, Y + 6 * BIG]; };
+    const more = (ids.length - 1) * 25, spots = { a: [x, y - h / 2 - 9 - more, "middle"], b: [x, y + h / 2 + 23, "middle"], r: [x + w / 2 + 10, y + 7 - more / 2, "start"], l: [x - w / 2 - 10, y + 7 - more / 2, "end"] };
+    g.insertAdjacentHTML("beforeend", ids.map(([id, n]) => `<text class="mark"><tspan>${n}</tspan> ${short(byId[id].name)}</text>`).join(""));
+    const rows = [...g.querySelectorAll(".mark")], wide = Math.max(...rows.map((t) => t.getComputedTextLength())) * BIG;
+    const area = (k) => { const [a, b, anchor] = spots[k], X = x + (a - x) * BIG, Y = y + (b - y) * BIG, left = X - wide * { start: 0, middle: 0.5, end: 1 }[anchor]; return [left - 8, Y - 21 * BIG, left + wide + 8, Y + (more + 6) * BIG]; };
     const free = ([a, b, c, d]) => placed.every((q) => a >= q[2] || q[0] >= c || b >= q[3] || q[1] >= d);
-    const pickSide = [side, "b", "a", "r", "l"].find((k) => free(area(k))) || side, [tx, ty, anchor] = spots[pickSide];
-    text.setAttribute("x", tx); text.setAttribute("y", ty); text.setAttribute("text-anchor", anchor);
+    const hits = (k) => { const [a, b, c, d] = area(k); return rails.filter(([p, q]) => p > a && p < c && q > b && q < d).length; };
+    const open = [side, "b", "a", "r", "l"].filter((k) => free(area(k))), least = Math.min(...open.map(hits));
+    const pickSide = open.find((k) => hits(k) === least) || side, [tx, ty, anchor] = spots[pickSide];
+    rows.forEach((t, i) => { t.setAttribute("x", tx); t.setAttribute("y", ty + i * 25); t.setAttribute("text-anchor", anchor); });
     placed.push(area(pickSide));
   }
   return placed;
@@ -406,8 +428,10 @@ function ride(from, to, later, lit) {
   return [];
 }
 // Tô sáng ray thật nối các ga theo đúng thứ tự. Gặp ga chưa tới lượt thì đường vòng sát bên ngoài, không chạm vào ga. Có only thì chỉ vẽ chặng dẫn tới ga thứ only.
+let track = [];
 function way(list, blocks, only) {
   const trail = list.map(([id]) => POS[id].slice(0, 2).join()), halts = [...new Set(trail)], runs = new Map(), rounds = [], swaps = new Set(), lit = new Set();
+  track = [];
   const keep = (k, i) => runs.set(k, (runs.get(k) || new Set()).add(i));
   trail.slice(1).forEach((to, n) => {
     const from = trail[n], seen = new Set(trail.slice(0, n + 1)), later = new Set(halts.filter((h) => !seen.has(h)));
@@ -417,7 +441,7 @@ function way(list, blocks, only) {
     if (only !== undefined && only !== n + 1) return;
     legs.forEach(([, line], i) => { if (i && legs[i - 1][1] !== line && !halts.includes(legs[i - 1][0])) swaps.add(legs[i - 1][0]); });
     // Mỗi cụm ga phải bỏ qua: bỏ hết đoạn ray nằm trong khung quanh cụm, thay bằng đoạn uốn theo mép khung.
-    const stops = [from, ...legs.map(([m]) => m)], dots = stops.map((m) => at(spot[m]).slice(0, 2).map((v) => v * U)), pass = stops.map((m) => later.has(m) && m !== to), gone = new Set();
+    const stops = [from, ...legs.map(([m]) => m)], dots = stops.map((m) => at(spot[m]).slice(0, 2).map((v) => v * U)), pass = stops.map((m) => later.has(m) && m !== to), gone = new Set(), bends = [];
     for (let a = 1; a < stops.length; a++) if (pass[a]) {
       let first = a, last = a, area = frameOf([blocks[halts.indexOf(stops[a])]]);
       const boxes = [blocks[halts.indexOf(stops[a])]];
@@ -431,13 +455,23 @@ function way(list, blocks, only) {
         for (const n of [first, last]) if (pass[n] && !boxes.includes(blocks[halts.indexOf(stops[n])])) boxes.push(blocks[halts.indexOf(stops[n])]);
         area = frameOf(boxes);
       }
+      // Vòng rộng ra để ôm cả tên ga, nếu không vướng ga khác.
+      const roomy = frameOf(boxes.flatMap((q) => [q, blocks[halts.length + blocks.indexOf(q)] || q]));
+      const clash = halts.some((h, i) => { const q = blocks[i]; return !boxes.includes(q) && q[0] < roomy[2] && q[2] > roomy[0] && q[1] < roomy[3] && q[3] > roomy[1]; });
+      if (!clash && !dots.some((d, i) => (i < first || i > last) && within(d, roomy))) area = roomy;
       const p = Math.max(0, first - 1), q = Math.min(stops.length - 1, last + 1);
       for (let n = p; n < q; n++) gone.add(n);
       rounds.push([legs[p][1], legs[q - 1][1], dots.slice(p, q + 1), area]);
+      bends[p] = [q, skirt(dots.slice(p, q + 1), area, blocks).flat()];
       for (let n = first; n <= last; n++) swaps.delete(stops[n]);
       a = last;
     }
     legs.forEach(([, line, i], n) => { if (!gone.has(n)) keep(line, i); });
+    for (let n = 0; n < legs.length; n++) {
+      if (bends[n]) { track.push(...bends[n][1]); n = bends[n][0] - 1; continue; }
+      const [, line, i] = legs[n], ends = (line ? ROUTES[line].slice(i - 1, i + 1) : WALKS[i].slice(0, 2)).map((p) => at(p).slice(0, 2).map((v) => v * U)), away = (p) => Math.hypot(p[0] - dots[n][0], p[1] - dots[n][1]);
+      track.push(...(away(ends[0]) <= away(ends[1]) ? ends : ends.reverse()));
+    }
   });
   const color = (k) => k ? LINES[k][1] : "#8a8f98", draw = (d, k) => `<path d="${d}"/><path d="${d}" stroke="${color(k)}"/>`;
   let out = "";
@@ -470,26 +504,47 @@ function skirt(points, area, blocks) {
   const other = ccw.slice().reverse(), mid = one + hits(cw) * 40 <= two + hits(other) * 40 ? cw : other;
   return [[...points.slice(0, first || 1), p, ...mid, q], [q, ...points.slice(Math.min(last + 1, points.length - 1))]];
 }
-// Rê chuột hoặc bấm vào một ga: chỉ để sáng chặng từ ga trước tới ga đó. Không truyền số thì sáng lại cả lộ trình.
-let shown = -1;
-function leg(n = -1) {
-  if (n === shown) return;
+// Tàu chạy theo đúng thứ tự các ga, để thấy đường đi từ ga nào tới ga nào.
+function train() {
+  svg.querySelector(".train")?.remove();
+  if (track.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const d = path(track.map(([x, y]) => [x / U, y / U])), long = track.reduce((sum, p, i) => i ? sum + Math.hypot(p[0] - track[i - 1][0], p[1] - track[i - 1][1]) : 0, 0);
+  svg.querySelector(".st").insertAdjacentHTML("beforebegin", `<g class="train"><rect x="-34" y="-15" width="68" height="30" rx="13"/><animateMotion dur="${Math.max(1.5, long / 1300).toFixed(1)}s" begin="indefinite" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`);
+  svg.querySelector(".train animateMotion").beginElement();
+}
+// Chỉ để sáng chặng từ ga trước tới ga thứ n. Không truyền số thì sáng lại cả lộ trình.
+// held là chặng đang giữ bằng nút hoặc bằng cách bấm; rê chuột chỉ xem tạm.
+let shown = -1, held = -1, blocksNow = [];
+function leg(n = held) {
+  if (n < 1) n = -1;
+  if (!goal || n === shown) return;
   shown = n;
   svg.querySelector(".way.one")?.remove();
-  const base = svg.querySelector(".way"), list = goal ? stops() : [], d = n > 0 && base ? way(list, blocksNow, n) : "";
-  if (base) base.classList.toggle("back", !!d);
-  if (d) base.insertAdjacentHTML("afterend", `<g class="way one">${d}</g>`);
-  document.querySelectorAll("#stops li").forEach((li, i) => li.classList.toggle("on", i === n));
+  const base = svg.querySelector(".way"), list = stops(), d = way(list, blocksNow, n < 0 ? undefined : n), pair = n < 0 ? [] : [list[n - 1][0], list[n][0]];
+  base.classList.toggle("back", n > 0);
+  if (n > 0) base.insertAdjacentHTML("afterend", `<g class="way one">${d}</g>`);
+  svg.querySelectorAll(".st:not(.dim)").forEach((g) => g.classList.toggle("away", n > 0 && !pair.some((id) => g.querySelector(`a[href="index.html#${id}"]`))));
+  document.querySelectorAll("#stops li").forEach((li, i) => li.classList.toggle("on", n > 0 && (i === n || i === n - 1)));
+  const name = (id) => short(byId[id].name), same = n > 0 && POS[pair[0]].join() === POS[pair[1]].join();
+  document.getElementById("now").innerHTML = n < 0 ? TEXT[lang].whole : `<b>${n} → ${n + 1}</b> ${name(pair[0])} → ${name(pair[1])}${same ? ` (${TEXT[lang].same})` : ""}`;
+  train();
 }
-let blocksNow = [];
+function step(by) {
+  const n = stops().length, at = held < 1 ? 0 : held;
+  held = (at + by + n) % n || -1;
+  leg();
+}
 {
   const panel = document.getElementById("stops"), row = (e) => { const li = e.target.closest("li"); return li ? [...panel.children].indexOf(li) : -1; };
   const stop = (e) => { const a = goal && e.target.closest(".st a"); return a ? stops().findIndex(([id]) => a.getAttribute("href") === `index.html#${id}`) : -1; };
-  panel.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") leg(row(e)); });
+  const peek = (n) => leg(n > 0 ? n : held);
+  panel.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") peek(row(e)); });
   panel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leg(); });
-  panel.addEventListener("click", (e) => { if (!e.target.closest("a")) { const n = row(e); leg(e.pointerType !== "mouse" && n === shown ? -1 : n); } });
-  svg.addEventListener("pointerover", (e) => { if (goal && e.pointerType === "mouse") leg(stop(e)); });
+  panel.addEventListener("click", (e) => { if (!e.target.closest("a")) { const n = row(e); held = n === held ? -1 : n; leg(); } });
+  svg.addEventListener("pointerover", (e) => { if (goal && e.pointerType === "mouse") peek(stop(e)); });
   svg.addEventListener("pointerleave", () => leg());
+  document.getElementById("prev").onclick = () => step(-1);
+  document.getElementById("next").onclick = () => step(1);
 }
 function resize(next) {
   box.splice(0, 4, ...next);
@@ -498,10 +553,10 @@ function resize(next) {
 }
 const BIG = 2.2;
 function clear() {
-  shown = -1;
-  svg.querySelectorAll(".mark, .way").forEach((m) => m.remove());
+  shown = held = -1;
+  svg.querySelectorAll(".mark, .way, .train").forEach((m) => m.remove());
   svg.querySelectorAll(".st[transform]").forEach((g) => g.removeAttribute("transform"));
-  svg.querySelectorAll(".dim, .idle").forEach((g) => g.classList.remove("dim", "idle"));
+  svg.querySelectorAll(".dim, .idle, .away").forEach((g) => g.classList.remove("dim", "idle", "away"));
 }
 // Bật, đổi hoặc tắt lộ trình rồi ghi vào đường dẫn để bấm Back từ trang ga quay lại đúng chỗ.
 function travel(next, fast = express) {
