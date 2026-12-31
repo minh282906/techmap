@@ -8,6 +8,7 @@ const JOURNEYS = {
     ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
     ["javascript", 0, "Chỉ cần khi muốn thêm menu, đổi màu sáng tối.", "Only needed for extras such as a menu or a dark mode switch."],
     ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change."],
+    ["claude-code", 0, "Nhờ AI viết và sửa code cùng bạn. Đọc lại từng thay đổi, mở web xem thử rồi mới commit.", "Have AI write and edit code with you. Read each change and try the site before you commit.", ["codex", "copilot", "cursor"]],
     ["github", 1, "Nơi lưu code. Nhà tuyển dụng cũng hay xem ở đây.", "Holds the code, and recruiters often look here too."],
     ["github-pages", 1, "Biến repo thành trang web miễn phí, có sẵn HTTPS.", "Turns the repo into a free website with HTTPS included.", ["netlify", "cloudflare", "vercel"]],
     ["astro", 0, "Khi có nhiều bài viết, khỏi chép lại phần đầu và chân trang.", "Once you have many posts, saves copying the header and footer around."]

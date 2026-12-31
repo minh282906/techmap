@@ -330,6 +330,15 @@ function draw() {
   $("about").textContent = `${say(vi, en)} ${(express ? t.few : t.all)(list.length)}`;
   $("stops").innerHTML = list.map(([id, , why, whyEn, swap], i) => `<li style="--c:${byId[id].color}"><b>${i + 1}</b><small>${lineName(byId[id].stage)}</small><a href="index.html#${id}">${short(byId[id].name)}</a>
     <p>${say(why, whyEn)}${swap ? ` ${t.swap} ${swap.map((o) => `<a href="index.html#${o}">${short(byId[o].name)}</a>`).join(t.or)}.` : ""}</p></li>`).join("");
+  // Khung nhìn tính theo cả hai loại tàu, nên đổi qua lại bản đồ đứng yên.
+  const all = JOURNEYS[goal][4], placed = [...lay(express ? all : all.filter((x) => x[1])), ...lay(list)];
+  around = [0, 1, 2, 3].map((k) => (k < 2 ? Math.min : Math.max)(...placed.map((q) => q[k])) + (k < 2 ? -40 : 40));
+  // Nới khung vẽ để tên ga sát mép không bị cắt.
+  const [l, u] = [Math.min(HOME[0], around[0]), Math.min(HOME[1], around[1])];
+  resize([l, u, Math.max(HOME[0] + HOME[2], around[2]) - l, Math.max(HOME[1] + HOME[3], around[3]) - u]);
+}
+// Làm sáng các ga trong danh sách, trả về những ô mà ga và tên ga chiếm chỗ.
+function lay(list) {
   clear();
   svg.querySelectorAll("[data-s]").forEach((g) => g.classList.add("dim"));
   // Gộp các điểm dừng nằm chung một ga, phóng to ga đó và ghi "số, tên" ở phía còn trống.
@@ -353,10 +362,7 @@ function draw() {
     text.setAttribute("x", tx); text.setAttribute("y", ty); text.setAttribute("text-anchor", anchor);
     placed.push(area(pickSide));
   }
-  around = [0, 1, 2, 3].map((k) => (k < 2 ? Math.min : Math.max)(...placed.map((q) => q[k])) + (k < 2 ? -40 : 40));
-  // Nới khung vẽ để tên ga sát mép không bị cắt.
-  const [l, u] = [Math.min(HOME[0], around[0]), Math.min(HOME[1], around[1])];
-  resize([l, u, Math.max(HOME[0] + HOME[2], around[2]) - l, Math.max(HOME[1] + HOME[3], around[3]) - u]);
+  return placed;
 }
 function resize(next) {
   box.splice(0, 4, ...next);
@@ -372,13 +378,14 @@ function clear() {
 // Bật, đổi hoặc tắt lộ trình rồi ghi vào đường dẫn để bấm Back từ trang ga quay lại đúng chỗ.
 function travel(next, fast = express) {
   if (picked) pick(picked);
+  const same = !!goal && goal === next;   // chỉ đổi loại tàu: giữ nguyên chỗ đang xem
   goal = next; express = fast;
   document.body.classList.toggle("going", !!goal);
   document.getElementById("trip").hidden = !goal;
   document.getElementById("go").setAttribute("aria-pressed", !!goal);
   history.replaceState(null, "", goal ? `#lo-trinh-${goal}${express ? "" : "-du"}` : location.pathname);
-  own = false;
-  if (goal) { draw(); frame(); }
+  if (!same) own = false;
+  if (goal) { draw(); if (!same) frame(); }
   else {
     clear();
     resize(HOME);
