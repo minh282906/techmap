@@ -4,8 +4,8 @@ const JOURNEYS = {
   cv: ["Web giới thiệu cá nhân", "A personal website", "Vài trang tĩnh về bạn và dự án đã làm, không tốn tiền server.", "A few static pages about you and your projects, with no server to pay for.", [
     ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change."],
     ["github", 1, "Nơi lưu code. Nhà tuyển dụng cũng hay xem ở đây.", "Holds the code, and recruiters often look here too."],
-    ["vscode", 1, "Nơi viết code, bấm lưu là xem lại được trên trình duyệt.", "Where you write the code, then check it in the browser."],
     ["figma", 0, "Vẽ nháp một trang trước, đỡ phải sửa code nhiều lần.", "Sketch one page first and you'll rewrite less code.", ["penpot"]],
+    ["vscode", 1, "Nơi viết code, bấm lưu là xem lại được trên trình duyệt.", "Where you write the code, then check it in the browser."],
     ["html", 1, "Dựng nội dung: tên, giới thiệu, dự án, cách liên hệ.", "Builds the content: name, introduction, projects and contact details."],
     ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
     ["github-pages", 1, "Biến repo thành trang web miễn phí, có sẵn HTTPS.", "Turns the repo into a free website with HTTPS included.", ["netlify", "cloudflare", "vercel"]],
@@ -14,11 +14,11 @@ const JOURNEYS = {
     ["astro", 0, "Khi có nhiều bài viết, khỏi chép lại phần đầu và chân trang.", "Once you have many posts, saves copying the header and footer around."]
   ]],
   shop: ["Web bán hàng", "An online shop", "Có danh mục, giỏ hàng, đơn hàng và trang quản trị.", "A catalogue, cart, orders and an admin page.", [
+    ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
     ["figma", 0, "Vẽ trước ba màn hình: danh sách, chi tiết, giỏ hàng.", "Sketch three screens first: list, detail and cart.", ["penpot"]],
     ["html", 1, "Dựng nội dung trang, biết trước khi học framework.", "Builds the page content. Know it before any framework."],
     ["css", 1, "Cho trang có màu, bố cục và vừa với điện thoại.", "Gives the page colour and layout, and makes it fit phones."],
     ["python", 1, "Ngôn ngữ viết phần server.", "The language for the server side."],
-    ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
     ["django", 1, "Có sẵn trang quản trị, đăng nhập và form nên hợp với web bán hàng.", "Comes with an admin page, sign-in and forms, which suits a shop.", ["laravel", "nextjs"]],
     ["docker", 0, "Máy bạn và server chạy giống nhau.", "Your machine and the server behave the same."],
     ["postgresql", 1, "Lưu sản phẩm, đơn hàng, tồn kho.", "Stores products, orders and stock.", ["mysql"]],
@@ -71,10 +71,10 @@ const JOURNEYS = {
   ]],
   app: ["App điện thoại chạy offline", "An offline mobile app", "Một bộ code cho Android và iOS, dữ liệu nằm trên máy.", "One codebase for Android and iOS, with data on the device.", [
     ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
-    ["android-studio", 1, "Cài trước để có máy ảo và bộ công cụ Android.", "Install it first for the emulator and Android tools."],
     ["figma", 0, "Vẽ các màn hình và luồng bấm.", "Sketch the screens and how they connect.", ["penpot"]],
     ["dart", 1, "Ngôn ngữ của Flutter.", "The language Flutter uses."],
     ["flutter", 1, "Dựng giao diện cho cả hai hệ máy.", "Builds the interface for both systems.", ["react-native"]],
+    ["android-studio", 1, "Có máy ảo để chạy thử app và bộ công cụ Android.", "Gives you an emulator to try the app and the Android tools."],
     ["sqlite", 1, "Lưu dữ liệu ngay trên điện thoại.", "Keeps data on the phone itself."],
     ["github-actions", 0, "Tự chạy test mỗi lần push.", "Runs the tests on every push."],
     ["sentry", 0, "Gom lỗi từ máy người dùng.", "Collects errors from users' phones."],
@@ -88,8 +88,8 @@ const JOURNEYS = {
     ["uv", 1, "Cài đúng bản thư viện, máy nào cũng giống nhau.", "Installs exact library versions on every machine.", ["pip"]],
     ["numpy", 1, "Ảnh và kết quả của model đều là mảng số.", "Images and model outputs are all arrays of numbers."],
     ["opencv", 1, "Cắt, xoay, làm sạch ảnh trước khi đưa vào model.", "Crops, rotates and cleans images before the model sees them."],
-    ["huggingface", 1, "Tìm model có sẵn thay vì tự train.", "Find a ready model instead of training one."],
     ["pytorch", 0, "Chỉ cần khi muốn train hoặc chỉnh model.", "Only needed to train or tune a model."],
+    ["huggingface", 1, "Tìm model có sẵn thay vì tự train.", "Find a ready model instead of training one."],
     ["cuda", 0, "Chạy nhanh hơn trên card NVIDIA.", "Runs faster on NVIDIA cards."],
     ["llamacpp", 0, "Khi app cần thêm model ngôn ngữ chạy offline.", "When the app also needs an offline language model.", ["ollama"]],
     ["windows", 1, "Đóng gói thành file cài và thử trên máy sạch.", "Package an installer and test it on a clean machine."]

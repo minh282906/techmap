@@ -17,7 +17,7 @@ const EN_STAGES = {
   "editor": ["Editors & IDEs", "What do you write and edit code with?", "The main stove, where the cook stands.",
     "An editor is a light code editor extended with plugins. An IDE bundles a debugger, refactoring and builds for one language family.",
     "You always need an editor or IDE, even when AI writes most of the code, because you still have to read and fix it.", "If unsure, use VS Code. For Java, Kotlin or C#, consider JetBrains. Apple apps require Xcode. Learning C/C++? Dev-C++ will do. For data work, add Jupyter.",
-    ["Code editors", "Terminal editors", "IDEs", "Learning IDEs, notebooks"]],
+    ["Code editors", "IDEs", "Learning IDEs, notebooks", "Terminal editors"]],
   "ai-code": ["AI Coding", "What do you hand coding work to AI with?", "The assistant who can cook from your instructions.",
     "An AI coding agent reads the repo, edits files and runs commands at your request. Some run in the terminal, some live inside an IDE and some are separate apps. Most stations here are harnesses: Claude Code and Codex come with their vendor's models, while OpenCode, Pi and Cline let you choose.",
     "Optional, and works alongside any editor. You still need to read and run what the AI writes.", "If you use VS Code, try GitHub Copilot first. For long tasks across many files, use Claude Code or Codex.",
