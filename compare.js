@@ -2,7 +2,7 @@
 // Ga nào không có cặp thì trang đọc kỹ không hiện mục này. Thêm ga mới chỉ cần viết cặp với vài ga cùng nhóm.
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Ga liên quan" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
-  "html/css", "html/svg", "inkscape/svg", "csv/pandas", "maven/xml", "rust/toml", "uv/toml", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
@@ -149,9 +149,6 @@ const VERSUS = {
   "html/svg": ["dựng trang và đặt hình vào","vẽ icon, sơ đồ nét ở mọi cỡ","build the page and place the image","draw icons and diagrams that are sharp at any size"],
   "inkscape/svg": ["vẽ và chỉnh hình bằng chuột","đưa hình đó lên web mà vẫn nét","draw and adjust shapes by hand","put that drawing on the web and keep it sharp"],
   "csv/pandas": ["lưu và chuyển bảng dữ liệu","đọc, lọc, tính toán trên bảng đó","store and pass on the table","read, filter and calculate with it"],
-  "maven/xml": ["build dự án Java","khai báo dự án trong pom.xml","build the Java project","describe the project in pom.xml"],
-  "rust/toml": ["viết chương trình","khai báo gói và thư viện trong Cargo.toml","write the program","list the package and its libraries in Cargo.toml"],
-  "uv/toml": ["cài thư viện và chạy dự án Python","khai báo dự án trong pyproject.toml","install packages and run the Python project","describe the project in pyproject.toml"],
   "markdown/yaml": ["Viết phần nội dung cho người đọc","Ghi thông tin kèm theo ở đầu file: tiêu đề, ngày, tag","Write the content people read","Record details at the top of the file: title, date, tags"],
   "python/pascal": ["Học để đi làm: dữ liệu, AI, web, tự động hóa","Lớp học hoặc kỳ thi vẫn dùng Pascal, hoặc bảo trì phần mềm Delphi","You are learning for work: data, AI, web, automation","Your class or contest still uses Pascal, or you maintain Delphi software"],
   "c/pascal": ["Kernel, thiết bị nhúng, thư viện cho ngôn ngữ khác gọi","Học thuật toán với cú pháp rõ, ít bẫy con trỏ hơn","Kernels, embedded devices, or libraries other languages call","Learning algorithms with clear syntax and fewer pointer traps"],
@@ -499,10 +496,17 @@ const LINKS = {
     "angular": "typescript", "vue": "javascript typescript", "react": "javascript typescript", "svelte": "javascript typescript", "solidjs": "javascript typescript", "astro": "javascript typescript", "alpinejs": "html javascript", "htmx": "html", "jquery": "javascript", "nextjs": "javascript typescript", "nuxt": "javascript typescript", "remix": "javascript typescript", "redux": "javascript typescript", "zustand": "javascript typescript", "tanstack-query": "javascript typescript", "threejs": "javascript typescript", "d3": "javascript typescript", "tailwind": "html css", "sass": "css", "bootstrap": "html css", "mui": "javascript typescript", "shadcn": "typescript", "wordpress": "php",
     "flutter": "dart", "react-native": "javascript typescript", "expo": "javascript typescript", "swiftui": "swift", "jetpack-compose": "kotlin", "electron": "html css javascript typescript", "tauri": "html css javascript typescript rust", "qt": "cpp python",
     "unity": "csharp", "unreal": "cpp", "godot": "csharp", "roblox": "lua", "phaser": "javascript typescript", "bevy": "rust",
-    "nodejs": "javascript typescript", "deno": "javascript typescript", "bun": "javascript typescript", "express": "javascript typescript", "nestjs": "javascript typescript", "django": "python", "fastapi": "python", "flask": "python", "spring-boot": "java kotlin", "ktor": "kotlin", "aspnet": "csharp", "laravel": "php", "symfony": "php", "rails": "ruby", "gin": "go", "actix": "rust", "openapi": "yaml json", "prisma": "javascript typescript", "hibernate": "java", "tomcat": "java", "pingora": "rust",
+    "nodejs": "javascript typescript", "deno": "javascript typescript", "bun": "javascript typescript", "express": "javascript typescript", "nestjs": "javascript typescript", "django": "python", "fastapi": "python", "flask": "python", "spring-boot": "java kotlin", "ktor": "kotlin", "aspnet": "csharp", "laravel": "php", "symfony": "php", "rails": "ruby", "gin": "go", "actix": "rust", "prisma": "javascript typescript", "hibernate": "java", "tomcat": "java", "pingora": "rust",
     "numpy": "python", "pandas": "python", "matplotlib": "python", "seaborn": "python", "scipy": "python", "pytorch": "python", "tensorflow": "python", "keras": "python", "jax": "python", "huggingface": "python", "sklearn": "python", "opencv": "python cpp", "cuda": "c cpp", "rocm": "cpp", "openvino": "python cpp", "onnx": "python", "langchain": "python javascript typescript", "ai-sdk": "javascript typescript", "llamaindex": "python",
     "pytest": "python", "jest": "javascript typescript", "vitest": "javascript typescript", "cypress": "javascript typescript", "playwright": "javascript typescript python java csharp", "selenium": "python java csharp javascript ruby",
-    "github-actions": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "neovim": "lua", "lazyvim": "lua"
+    "neovim": "lua", "lazyvim": "lua"
+  },
+  // Định dạng của file cấu hình hay file dự án.
+  format: {
+    "maven": "xml", "tomcat": "xml", "android-studio": "xml",
+    "rust": "toml", "julia": "toml", "uv": "toml", "pip": "toml", "codex": "toml", "netlify": "toml",
+    "github-actions": "yaml", "gitlab": "yaml", "docker": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "prometheus": "yaml",
+    "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
   base: {
     "svg": "xml",
