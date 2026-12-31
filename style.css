@@ -86,7 +86,7 @@ body.reading #up { right: 24px; }
 .group { position: relative; padding-top: 18px; }
 .group h3 { margin-bottom: 8px; color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
 .stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-.stop { position: relative; padding: 46px 4px 6px; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; }
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; padding: 46px 4px 6px; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; }
 .stop .code { position: absolute; left: calc(50% - 19px); top: 0; transition: transform 0.15s; }
 .stop:hover .code { transform: scale(1.15); }
 .stop:hover > span:last-child { text-decoration: underline; }
@@ -304,8 +304,8 @@ figcaption { display: flex; align-items: center; justify-content: space-between;
 .copy:hover, .retry:hover { background: #30363d; }
 pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; padding: 12px 20px 20px; overflow-x: auto; font: 400 0.9375rem/1.75 "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-variant-ligatures: none; tab-size: 4; }
 
-@media (max-width: 1560px) { .stop { padding: 46px 2px 6px; font-size: 0.8125rem; } }
-@media (max-width: 1330px) { .stop { padding: 46px 5px 6px; font-size: 0.75rem; } }
+@media (max-width: 1760px) { .stop { padding: 46px 4px 6px; font-size: 0.8125rem; } }
+@media (max-width: 1440px) { .stop { padding: 46px 4px 6px; font-size: 0.75rem; } }
 
 @media (max-width: 1200px) {
   #plan { display: inline-block; }
@@ -319,7 +319,7 @@ pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent
   .line { padding: 0 0 36px 64px; }
   .group { padding-top: 12px; }
   .stops { display: block; }
-  .stop { display: flex; align-items: center; min-height: 48px; padding: 0; font-size: 1.0625rem; text-align: left; }
+  .stop { flex-direction: row; min-height: 48px; padding: 0; font-size: 1.0625rem; text-align: left; }
   .stop .code { left: -60px; top: 5px; }
   .stop[aria-current] > span:last-child::after { left: 0; }
   #detail { position: static; height: auto; min-height: 100dvh; padding: 0 20px 28px; }
