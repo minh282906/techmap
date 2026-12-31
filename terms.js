@@ -128,6 +128,7 @@ const TERMS = {
   codex: ["AI coding agent (CLI, IDE, cloud)", "Apache-2.0 (CLI)", "sandbox, approval policy, AGENTS.md, workspace-write, codex exec, MCP, Rust"],
   opencode: ["AI coding agent (open source)", "MIT", "TUI, client/server, provider-agnostic, LSP, MCP, AGENTS.md, local model"],
   agy: ["AI coding agent (CLI)", "Proprietary", "agy, TUI, plan mode, headless mode, sandbox, permission rule, subagent, MCP, Gemini"],
+  "gemini-cli": ["AI coding agent (CLI)", "Apache-2.0", "gemini, GEMINI.md, plan mode, headless mode, sandbox, policy engine, extension, MCP, Gemini Code Assist"],
   grok: ["AI coding agent (CLI)","Apache-2.0 (CLI source)","grok, TUI, plan mode, headless, ACP, AGENTS.md, sandbox profile, permission rule, Rust"],
   muse: ["AI coding agent (CLI)","Proprietary","muse, muse exec, approval mode, auto-review, OS sandbox, workspace trust, Muse Spark, SDK"],
   ollama: ["Local LLM runner","MIT","ollama run, Modelfile, GGUF, quantization, VRAM, context length, OpenAI-compatible API"],

@@ -105,6 +105,7 @@ const PLAIN = {
   codex: ["Trợ lý viết code của OpenAI, bạn giao việc và nó tự sửa file.", "OpenAI's coding helper: give it a task and it edits the files."],
   opencode: ["Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.", "A free AI coding helper that lets you choose whose AI to use."],
   agy: ["Trợ lý viết code của Google dùng ngay trong terminal.", "Google's coding helper, used inside the terminal."],
+  "gemini-cli": ["Trợ lý viết code đời trước của Google trong terminal, nay chủ yếu cho doanh nghiệp.", "Google's earlier terminal coding helper, now mainly for businesses."],
   grok: ["Trợ lý viết code của xAI dùng trong terminal.", "xAI's coding helper for the terminal."],
   muse: ["Trợ lý viết code của Meta, hỏi ý bạn trước khi chạy lệnh.", "Meta's coding helper, which asks you before running commands."],
   cursor: ["Trông giống VS Code, nhưng có AI viết và sửa code cùng bạn.", "Looks like VS Code, with AI that writes and edits code alongside you."],

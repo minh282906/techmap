@@ -1269,6 +1269,14 @@ codex exec "run the tests and explain the failures"`]),
 
 # headless, JSON output
 agy -p "explain the failing tests" --output-format json`]),
+  "gemini-cli": D("CLI gửi câu hỏi kèm nội dung các file GEMINI.md tới model Gemini, rồi chạy tool mà model yêu cầu. Policy engine quyết định từng lệnh được chạy, bị chặn hay phải hỏi bạn. Ở chế độ headless không có ai để hỏi nên lệnh cần hỏi sẽ bị từ chối.",
+    "Bắt đầu việc lớn bằng plan mode, vì chế độ này chỉ đọc. Bật --sandbox khi chạy trên code lạ, vì mặc định nó tắt. Tránh --approval-mode=yolo trên máy làm việc.",
+    "The CLI sends your prompt and the contents of your GEMINI.md files to a Gemini model, then runs the tools the model asks for. A policy engine decides whether each call runs, is blocked, or needs your approval. Headless mode has nobody to ask, so calls that need approval are denied.",
+    "Start big jobs in plan mode, which is read-only. Turn on --sandbox for unfamiliar code, since it is off by default. Avoid --approval-mode=yolo on your work machine.",
+    ["Terminal", `gemini --approval-mode=plan
+
+# headless, JSON output
+gemini -p "explain the failing tests" --output-format json`]),
   grok: D("Mỗi lệnh đi qua hai lớp. Permission quyết định lệnh có được chạy không, còn sandbox giới hạn lệnh đó chạm tới file nào. Ở chế độ auto, một bộ phân loại tự duyệt các tool an toàn, lệnh nguy hiểm vẫn có thể hỏi lại.",
     "Bật sandbox trước khi dùng always-approve, vì mặc định nó tắt. Rule deny luôn thắng allow. Trong CI, đăng nhập bằng XAI_API_KEY và thêm --no-auto-update.",
     "Every command passes two layers. Permissions decide whether it may run, and the sandbox limits which files it can touch. In auto mode a classifier approves safe tools, while dangerous ones may still ask.",
