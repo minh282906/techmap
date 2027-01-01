@@ -293,6 +293,23 @@ const TABLES = {
     ["OpenAI Platform", "Có Playground để thử model GPT, lấy key cho OpenAI API.", "Has a Playground for GPT models, and keys for the OpenAI API."],
     ["xAI Console", "Lấy key và thử model Grok.", "Keys and a place to try Grok models."]
   ]]],
+  // Giấy phép lấy theo trang model trên Hugging Face, phần còn lại theo trang của hãng, tháng 1/2027.
+  comfyui: [["Model tạo ảnh, video tải về chạy trên máy được", "Image and video models you can run yourself", [
+    ["FLUX", "Ảnh. Của Black Forest Labs. FLUX.2 klein 4B giấy phép Apache-2.0; bản dev và klein 9B không cho dùng thương mại nếu chưa mua phép. Cũng có API.", "Images, by Black Forest Labs. FLUX.2 klein 4B is Apache-2.0; dev and klein 9B need a paid licence for commercial use. Also has an API."],
+    ["Qwen-Image, Z-Image", "Ảnh. Của Alibaba. Qwen-Image-2512 và Z-Image Turbo dùng Apache-2.0, bán sản phẩm được.", "Images, by Alibaba. Qwen-Image-2512 and Z-Image Turbo are Apache-2.0, so commercial use is fine."],
+    ["Stable Diffusion", "Ảnh. Của Stability AI, đời cũ nhưng nhiều LoRA, hướng dẫn nhất. SDXL vẫn được dùng rộng rãi.", "Images, by Stability AI. Older, but with the most LoRAs and tutorials. SDXL is still widely used."],
+    ["Wan", "Video. Của Alibaba. Wan 2.2 dùng Apache-2.0, bản 5B nhẹ hơn nên hợp máy cá nhân.", "Video, by Alibaba. Wan 2.2 is Apache-2.0, and its 5B version is light enough to suit personal machines."],
+    ["LTX", "Video kèm tiếng. Của Lightricks. Có giấy phép riêng, công ty doanh thu lớn phải trả phí. Cũng có API.", "Video with sound, by Lightricks. It has its own licence, and companies with large revenue must pay. Also has an API."],
+    ["MiniMax H3", "Video kèm tiếng. Của MiniMax, hãng làm Hailuo. Giấy phép riêng, đọc trước khi dùng để bán. Cũng có API.", "Video with sound, by MiniMax, the maker of Hailuo. It has its own licence; read it before commercial use. Also has an API."]
+  ]], ["Model tạo ảnh, video chỉ dùng online", "Image and video models that are online only", [
+    ["Kling", "Video kèm tiếng, mạnh về người và chuyển động. Của Kuaishou. Bản 4.0 mở cho mọi người từ 15/10/2026, làm đoạn 3 đến 30 giây. Có API.", "Video with sound, strong on people and movement, by Kuaishou. Version 4.0 opened to everyone on 15 Oct 2026 and makes clips of 3 to 30 seconds. Has an API."],
+    ["Seedance", "Video. Của ByteDance, công ty làm TikTok. Có API trên BytePlus ModelArk.", "Video, by ByteDance, the company behind TikTok. Has an API on BytePlus ModelArk."],
+    ["Runway", "Video, có cả công cụ sửa phim. Có API.", "Video, with film editing tools as well. Has an API."],
+    ["Nano Banana, Omni Flash", "Của Google: Nano Banana làm ảnh, Omni Flash làm video kèm tiếng. Gọi qua Gemini API. Google Flow là web làm phim dùng các model này.", "By Google: Nano Banana makes images, Omni Flash makes video with sound. Called through the Gemini API. Google Flow is a film-making website built on these models."],
+    ["GPT Image", "Ảnh. Của OpenAI. Có trong ChatGPT và OpenAI API.", "Images, by OpenAI. Available in ChatGPT and the OpenAI API."],
+    ["Midjourney", "Ảnh, nổi tiếng về phong cách nghệ thuật, có thêm video ngắn. Chưa thấy API chính thức mở rộng rãi.", "Images known for their artistic style, plus short videos. No widely available official API found."],
+    ["Sora", "Video. Của OpenAI. API của Sora 2 đóng 24/09/2026.", "Video, by OpenAI. The Sora 2 API closed on 24 Sep 2026."]
+  ]]],
   // Đời model AI, kể cả bản đã đóng: ngày lấy theo trang của từng hãng, tháng 12/2026.
   "claude-api": [["Các đời model", "Model generations", [
     ["Claude 3, 3.5 Haiku", "3.5 Haiku đóng 19/02/2026, 3 Haiku đóng 20/04/2026. Thay bằng dòng Haiku mới.", "3.5 Haiku closed on 19 Feb 2026, 3 Haiku on 20 Apr 2026. Use the current Haiku instead."],

@@ -121,7 +121,7 @@ const TERMS = {
   mlflow: ["ML experiment tracking platform", "Apache-2.0", "run, experiment, param, metric, artifact, autolog, model registry, tracing, evaluation"],
   streamlit: ["Python web app framework for data", "Apache-2.0", "widget, rerun, session_state, cache_data, cache_resource, fragment, st.dataframe, Community Cloud"],
   gradio: ["Web UI library for ML demos", "Apache-2.0", "Interface, Blocks, ChatInterface, component, event, queue, share link, Spaces, gradio_client"],
-  comfyui: ["Node-based generative AI interface", "GPL-3.0", "node, workflow, checkpoint, LoRA, VAE, sampler, ControlNet, custom node, latent, prompt"],
+  comfyui: ["Node-based generative AI interface", "GPL-3.0", "node, workflow, checkpoint, LoRA, VAE, sampler, ControlNet, custom node, latent, prompt, Stable Diffusion, FLUX, Qwen-Image, Wan, LTX, Kling, Seedance, Runway, Midjourney, Google Flow, Sora"],
   mcp: ["Open protocol for AI tools", "Mã nguồn mở", "server, client, host, tool, resource, prompt, stdio, Streamable HTTP, JSON-RPC, OAuth, Inspector"],
   "qwen-code": ["Terminal AI coding agent", "Apache-2.0", "qwen, QWEN.md, settings.json, approval mode, headless, subagent, skill, MCP"],
   goose: ["Open-source AI agent", "Apache-2.0", "session, extension, recipe, provider, MCP, .goosehints, subagent, goose run"],
