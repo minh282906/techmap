@@ -89,10 +89,10 @@ function drawMap() {
       ${s.groups.map(([title, techs]) => `
         <div class="group">
           ${s.groups.length > 1 ? `<h3>${title}</h3>` : ""}
-          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span>${t.name}</span></a>`).join("")}</div>
+          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span data-name="${t.name}">${t.name}</span></a>`).join("")}</div>
         </div>`).join("")}
       ${s.closed.length ? `<div class="group shut"><h3>${ui.shut} <span lang="ja">廃駅</span></h3>
-          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${s.closed.map((t) => `<a class="stop" href="#${t.id}">${shutCode}<span>${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
+          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${s.closed.map((t) => `<a class="stop" href="#${t.id}">${shutCode}<span data-name="${t.name}">${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
         </div>` : ""}
     </section>`).join("");
   board = [...document.querySelectorAll("#lines .line")].map((el, i) => ({ el, s: lines[i], stops: [...el.querySelectorAll(".stop")], groups: [...el.querySelectorAll(".group")] }));

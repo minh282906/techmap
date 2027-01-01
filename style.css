@@ -85,14 +85,16 @@ body.reading #up { right: 24px; }
 .head p { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
 .group { position: relative; padding-top: 18px; }
 .group h3 { margin-bottom: 8px; color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
-.stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-.stop { position: relative; display: flex; flex-direction: column; align-items: center; padding: 46px 4px 6px; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; }
+.stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(min-content, 1fr)); }
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; padding: 46px 6px 6px; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; }
 .stop .code { position: absolute; left: calc(50% - 19px); top: 0; transition: transform 0.15s; }
 .stop:hover .code { transform: scale(1.15); }
 .stop:hover > span:last-child { text-decoration: underline; }
 /* Ga đang chọn: vòng tròn to hơn, ruột ngả màu tuyến, dưới tên có một vạch màu tuyến */
 .stop[aria-current] .code { transform: scale(1.15); background: color-mix(in srgb, var(--c) 45%, #fff); }
 .stop > span:last-child { position: relative; display: inline-block; }
+/* Cột có tên dài tự rộng thêm để hai tên không sát nhau. Giữ sẵn chỗ cho chữ đậm để chọn ga thì hàng không xê dịch */
+.stop > span:last-child::before { content: attr(data-name); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .stop[aria-current] > span:last-child { font-weight: 700; text-decoration: none; }
 .stop[aria-current] > span:last-child::after { content: ""; position: absolute; left: calc(50% - 16px); bottom: -7px; width: 32px; height: 3px; background: var(--c); }
 
@@ -316,8 +318,9 @@ figcaption { display: flex; align-items: center; justify-content: space-between;
 .copy:hover, .retry:hover { background: #30363d; }
 pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; padding: 12px 20px 20px; overflow-x: auto; font: 400 0.9375rem/1.75 "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-variant-ligatures: none; tab-size: 4; }
 
-@media (max-width: 1760px) { .stop { padding: 46px 4px 6px; font-size: 0.8125rem; } }
-@media (max-width: 1440px) { .stop { padding: 46px 4px 6px; font-size: 0.75rem; } }
+@media (max-width: 1760px) { .stop { font-size: 0.8125rem; } }
+@media (max-width: 1440px) { .stop { font-size: 0.75rem; } }
+@media (max-width: 1320px) { .stop { padding: 46px 3px 6px; font-size: 0.6875rem; } }
 
 @media (max-width: 1200px) {
   #plan { display: inline-block; }
