@@ -181,6 +181,8 @@ const PLAIN = {
   "hyper-v": ["Máy ảo có sẵn trong Windows, bật lên là dùng.", "Virtual machines built into Windows. Just turn them on."],
   qemu: ["Chạy máy ảo trên Linux, cũng là nền của nhiều dịch vụ thuê server.", "Runs virtual machines on Linux, and sits under many server rental services."],
   parallels: ["Mở app Windows ngay trên máy Mac.", "Opens Windows apps right on a Mac."],
+  "copilot-cli": ["Giao việc cho Copilot ngay trong terminal.", "Hand work to Copilot right in the terminal."],
+  "ms-copilot": ["Trợ lý AI có sẵn trong Windows, bấm Windows + C là mở.", "The AI assistant built into Windows. Press Windows + C to open it."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
@@ -234,7 +236,7 @@ const PLAIN = {
   antigravity: ["Phần mềm viết code của Google, có trợ lý AI ngay bên cạnh.", "Google's code editor with an AI helper at your side."],
   "antigravity-app": ["App của Google để giao việc cho nhiều trợ lý AI làm cùng lúc.", "Google's app for giving work to several AI helpers at once."],
   devin: ["Phần mềm viết code có AI làm trọn từng việc, trước đây tên là Windsurf.", "A code editor whose AI finishes whole tasks. It used to be called Windsurf."],
-  copilot: ["AI gợi ý đoạn code tiếp theo khi bạn đang gõ.", "AI that suggests the next lines of code as you type."],
+  copilot: ["Giao issue cho AI, duyệt xong là có pull request.", "Hand an issue to AI, review it, and the pull request is ready."],
   cline: ["AI sửa code trong VS Code, hỏi bạn trước mỗi bước.", "AI that edits code in VS Code and asks before each step."],
   "claude-desktop": ["App Claude trên máy tính, để hỏi đáp và giao việc với file của bạn.", "The Claude app for your computer, for questions and for work on your files."],
   chatgpt: ["App ChatGPT trên máy tính, để hỏi đáp và nhờ viết code.", "The ChatGPT app for your computer, for questions and coding help."],

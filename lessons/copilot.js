@@ -1,5 +1,12 @@
 LESSONS["copilot"] = [
     ["Dùng GitHub Copilot", "Using GitHub Copilot", [
+      ["Giao việc trong app", "Delegating in the app",
+        "Chọn repo, mở phiên mới ở chế độ Plan trước. Nêu kết quả cần có và cách kiểm tra, duyệt kế hoạch xong mới cho agent sửa.",
+        "Choose a repository and start a session in Plan mode. State the result you need and how to check it, and approve the plan before the agent edits anything.",
+        [[`Mode: Plan
+Fix issue 42: the cart total ignores discounts.
+Add a failing test first, then fix it.
+Done when npm test passes. Stop after the plan for review.`, "", "text"]]],
       ["Gợi ý khi gõ", "Completions",
         "Copilot dựa vào code xung quanh và các tab đang mở. Tên hàm, kiểu và một dòng chú thích rõ ràng cho gợi ý tốt hơn.",
         "Copilot uses the surrounding code and open tabs. A clear name, types and a one-line comment give better suggestions.",

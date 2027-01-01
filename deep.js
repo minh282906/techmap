@@ -1384,9 +1384,9 @@ client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.de
     "Work out the approach in Plan mode first. Put project conventions in .clinerules. Turn on auto-approve only on a clean git branch, and set a spending limit with your model provider.",
     ["Terminal", `cline -p "design the migration plan"
 git diff | cline "review these changes"`]),
-  copilot: D("Extension gửi đoạn code quanh con trỏ và file liên quan tới dịch vụ để nhận completion. Agent mode lặp việc sửa và chạy lệnh ngay trong IDE. Coding agent chạy trong môi trường GitHub Actions rồi mở pull request.",
+  copilot: D("App dựng trên GitHub Copilot CLI. Mỗi phiên có worktree và nhánh riêng nên nhiều agent chạy cùng lúc không giẫm lên nhau, chạy trên máy bạn hoặc trong sandbox trên cloud. Ba chế độ: Interactive làm từng bước cùng bạn, Plan lên kế hoạch cho bạn duyệt, Autopilot tự làm hết. Trong IDE, extension gửi đoạn code quanh con trỏ để lấy gợi ý khi gõ.",
     "Đặt quy ước vào .github/copilot-instructions.md. Quản trị viên nên cấu hình content exclusion cho file nhạy cảm. Pull request do agent mở vẫn cần người review như mọi pull request khác.",
-    "The extension sends code around the cursor and related files to the service for completions. Agent mode iterates on edits and commands inside the IDE. The coding agent runs in a GitHub Actions environment and opens a pull request.",
+    "The app is built on GitHub Copilot CLI. Each session has its own worktree and branch, so several agents can run without getting in each other's way, on your machine or in a cloud sandbox. There are three modes: Interactive works step by step with you, Plan writes a plan for approval, and Autopilot does it all. In IDEs, the extension sends code around the cursor to get completions.",
     "Put conventions in .github/copilot-instructions.md. Administrators should configure content exclusion for sensitive files. Agent pull requests need human review like any other.",
     [".github/copilot-instructions.md", `- Use TypeScript strict mode, no "any".
 - Tests live next to the source file as *.test.ts.
@@ -1951,6 +1951,14 @@ again:
     "Driver và phần mềm chống gian lận của game viết cho x86 thường không chạy. Kiểm tra app quan trọng bằng bản dùng thử trước khi mua.",
     "On Apple silicon the guest must be the Arm version of Windows or Linux, because the CPU runs its instructions directly. Windows apps built for x86 still open, as Windows 11 translates them.",
     "Drivers and game anti-cheat software built for x86 usually fail. Check your important apps with the trial before buying."),
+  "copilot-cli": D("Gõ copilot để vào phiên tương tác, Shift+Tab để đổi giữa ba chế độ: làm từng bước, lên kế hoạch, tự làm hết (Autopilot). Mỗi công cụ đều hỏi trước khi chạy, trừ khi bạn cho phép sẵn. Gần hết chỗ nhớ thì nó tự tóm tắt phần cũ.",
+    "Chỉ cho phép sẵn đúng lệnh cần, đừng dùng --allow-all-tools trên máy thật vì agent có quyền như bạn. Việc rủi ro thì bật /sandbox enable hoặc chạy copilot --cloud.",
+    "Type copilot for an interactive session and press Shift+Tab to switch between three modes: step by step, planning, and doing it all (Autopilot). Every tool asks before running unless you allow it in advance. When context runs low, it summarises the older part itself.",
+    "Pre-approve only the commands you need, and avoid --allow-all-tools on a real machine, as the agent gets the same access as you. For risky work, use /sandbox enable or run copilot --cloud."),
+  "ms-copilot": D("App gửi câu hỏi lên model chạy trên cloud của Microsoft, cần thì tìm thêm trên web. Với Microsoft 365, nó tìm trong email, file, lịch mà chính bạn có quyền xem rồi trả lời dựa trên đó. Dữ liệu tài khoản cá nhân và tài khoản công ty tách riêng.",
+    "Kiểm tra đang đăng nhập tài khoản nào trước khi đưa file công việc vào. Dán lỗi kèm đoạn code liên quan và phiên bản đang dùng thì câu trả lời sát hơn.",
+    "The app sends questions to models in Microsoft's cloud and searches the web when needed. With Microsoft 365, it looks through the email, files and calendar you already have access to and answers from them. Personal and work account data stay separate.",
+    "Check which account you are signed in with before adding work files. For better answers, paste the error along with the related code and the version you use."),
   neo4j: D("Mỗi node trỏ thẳng tới các relationship của nó, nên thời gian đi một bước phụ thuộc số quan hệ của node đó chứ không phụ thuộc kích thước cả graph. Index chỉ dùng để tìm node xuất phát.",
     "Tạo constraint unique trước khi nạp dữ liệu, thiếu nó thì `MERGE` chậm và dễ sinh node trùng. Đặt giới hạn số bước khi duyệt đường dài. Tránh node có hàng triệu quan hệ. Luôn truyền tham số, đừng ghép chuỗi Cypher.",
     "Each node points straight at its relationships, so one step costs as much as that node has relationships, not the size of the graph. Indexes are only used to find the starting nodes.",

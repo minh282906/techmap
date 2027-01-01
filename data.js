@@ -639,6 +639,10 @@ const STAGES = [
           ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
           ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
           "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
+        T("copilot-cli", "GitHub Copilot CLI", "Coding agent của GitHub trong terminal, lệnh là copilot", "Đọc, sửa code và chạy lệnh trong thư mục dự án, làm thẳng được với issue và pull request trên GitHub. Chọn model của nhiều hãng hoặc nối API key riêng. App GitHub Copilot cũng dựng trên bản này.",
+          ["Làm việc với issue, pull request không cần cấu hình", "Đổi được model của nhiều hãng", "Chạy được trong script, CI"],
+          ["Cần gói Copilot, trừ khi tự nối hãng model", "Công ty có thể tắt qua policy"],
+          "Dự án nằm trên GitHub, quen làm trong terminal.", "Muốn giao diện, chạy nhiều phiên cạnh nhau: GitHub Copilot. Cần agent mã nguồn mở: OpenCode, Pi.", "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli", "GitHub CLI (lệnh gh): công cụ thao tác với GitHub, không phải AI."),
         T("pi", "Pi", "Harness tối giản, tự ghép thêm phần mình cần", "Agent terminal mã nguồn mở, gõ lệnh pi. Lõi giữ thật gọn, cố ý không có sẵn subagent và plan mode. Cần gì thì thêm bằng extension, skill, prompt template, hoặc nhờ chính Pi viết. Dùng được model của nhiều hãng.",
           ["Lõi nhỏ, dễ đọc và dễ sửa theo ý mình", "Có SDK TypeScript và RPC để nhúng vào app", "Mã nguồn mở, giấy phép MIT"],
           ["Không hỏi duyệt trước mỗi lệnh, phải tự chạy trong sandbox", "Không có sẵn plan mode, subagent", "Phải tự ghép và bảo trì phần mở rộng"],
@@ -648,7 +652,7 @@ const STAGES = [
           ["Phải tự lo API key và chi phí", "Kết quả tùy model"],
           "Tự động hóa việc trên máy, muốn công cụ trung lập.", "Đã có gói Claude, ChatGPT: dùng agent của hãng đó.", "https://goose-docs.ai")
       ]],
-      ["App chat, app desktop", [
+      ["App desktop có agent viết code", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
           ["Claude Code có UI xem diff, chạy nhiều session", "Kết nối công cụ local bằng MCP"],
           ["Cowork và Code cần gói trả phí", "Chỉ dùng model Claude"],
@@ -662,10 +666,24 @@ const STAGES = [
           ["Mã nguồn đóng, cần tài khoản Google", "Gói miễn phí bị giới hạn theo tuần, ít model hơn", "Sản phẩm mới, thay đổi nhanh"],
           "Giao việc lớn cho nhiều agent rồi duyệt plan và diff bằng giao diện.", "Tự gõ code là chính: Antigravity IDE. Chạy trong script hoặc CI: Antigravity CLI.", "https://antigravity.google/product/antigravity-2/",
           "Antigravity IDE: editor để tự viết code. Gemini: trợ lý chat, không sửa code trong repo."),
+        T("copilot", "GitHub Copilot", "App của GitHub để giao việc viết code cho nhiều agent", "App desktop cho Windows, macOS, Linux. Mỗi phiên làm trên một nhánh Git riêng: mở issue, giao agent sửa, duyệt diff rồi gộp pull request ngay trong app. Cùng tài khoản đó dùng được cả trong IDE, terminal và trên GitHub.com.",
+          ["Gắn sẵn với issue, pull request, CI của GitHub", "Chọn model của nhiều hãng, hoặc nối API key riêng", "Một gói dùng ở app, IDE, terminal và web"],
+          ["Mã nguồn đóng phía dịch vụ", "Dùng nhiều thì chạm giới hạn của gói", "Tính năng khác nhau giữa app và từng IDE"],
+          "Code nằm trên GitHub, muốn đi từ issue tới pull request ở một chỗ.", "Code không được rời hạ tầng nội bộ.", "https://docs.github.com/en/copilot/concepts/agents/github-copilot-app", "Microsoft Copilot: trợ lý chat có sẵn trong Windows, là sản phẩm khác. GitHub Desktop: app dùng Git, không phải AI."),
+        T("pi-roam", "Pi Roam", "Chỗ làm việc chung của nhiều người với AI agent", "Của Earendil, nhóm làm ra Pi, đang là bản alpha. Một server chạy trên máy của bạn, mở bằng app hoặc trình duyệt, cả trên điện thoại. Mời người khác vào cùng làm với agent. Mở ra là viết code được, thêm plugin thì làm được việc khác.",
+          ["Nhiều người cùng xem và làm trong một phiên", "Hội thoại, tài liệu, mật khẩu nằm trên máy của bạn", "Mã nguồn mở, agent tự viết được plugin cho nó"],
+          ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
+          "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi.")
+      ]],
+      ["App chat, hỏi đáp tài liệu", [
         T("gemini", "Gemini", "Trợ lý AI của Google, dùng ngay trên web", "Mở gemini.google.com là dùng, có cả app điện thoại và app desktop cho macOS, Windows. Hỏi đáp, đọc ảnh và file, tra cứu sâu, viết và xem thử trang web nhỏ trong Canvas. Lịch sử chat đồng bộ qua tài khoản Google.",
           ["Không cần cài, có bản miễn phí", "Gắn với Gmail, Drive, Docs", "Mở được notebook của Gemini Notebook"],
           ["Là trợ lý chat, không sửa code trong repo", "App desktop bản Windows ít tính năng hơn macOS"],
           "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App. Gọi model từ app của mình: Gemini API.", "https://gemini.google.com"),
+        T("ms-copilot", "Microsoft Copilot", "Trợ lý AI của Microsoft, có sẵn trong Windows 11", "Mở bằng phím Copilot hoặc Windows + C, hay vào web, điện thoại, macOS. Hỏi đáp, tạo ảnh, đọc file, nói chuyện bằng giọng. Đăng nhập tài khoản Microsoft thì nối được với Word, Excel, Outlook, OneDrive.",
+          ["Máy Windows 11 mới đã cài sẵn", "Chat miễn phí", "Nối với email, lịch, file của Microsoft 365"],
+          ["Là trợ lý chat, không sửa code trong repo", "Bản miễn phí có giới hạn, tính năng sâu cần Microsoft 365"],
+          "Hỏi nhanh trên Windows, làm việc với file Microsoft 365.", "Viết code trong repo: GitHub Copilot. Dùng Gmail, Google Docs: Gemini.", "https://support.microsoft.com/topic/675708af-8c16-4675-afeb-85a5a476ccb0", "GitHub Copilot: agent viết code của GitHub, tài khoản và gói riêng."),
         T("gemini-notebook", "Gemini Notebook", "Hỏi đáp trên chính tài liệu của bạn, tên cũ là NotebookLM", "Web của Google: đưa PDF, Google Docs, trang web, video YouTube vào rồi hỏi. Câu trả lời dẫn về đúng đoạn trong nguồn. Từ tháng 7/2026, mỗi notebook có một máy tính trên cloud để viết và chạy code phân tích dữ liệu.",
           ["Trả lời có dẫn nguồn, dễ kiểm lại", "Đọc được nhiều tài liệu dài cùng lúc", "Biến tài liệu thành audio, video tóm tắt"],
           ["Phần chạy code mở cho gói trả phí trước", "Không tự viết từng ô code như Jupyter, Colab", "Tài liệu phải đưa lên Google"],
@@ -673,11 +691,7 @@ const STAGES = [
         T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
           ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
           ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
-          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model."),
-        T("pi-roam", "Pi Roam", "Chỗ làm việc chung của nhiều người với AI agent", "Của Earendil, nhóm làm ra Pi, đang là bản alpha. Một server chạy trên máy của bạn, mở bằng app hoặc trình duyệt, cả trên điện thoại. Mời người khác vào cùng làm với agent. Mở ra là viết code được, thêm plugin thì làm được việc khác.",
-          ["Nhiều người cùng xem và làm trong một phiên", "Hội thoại, tài liệu, mật khẩu nằm trên máy của bạn", "Mã nguồn mở, agent tự viết được plugin cho nó"],
-          ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
-          "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi.")
+          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model.")
       ]],
       ["Dựng app bằng cách mô tả", [
         T("v0", "v0", "Tả giao diện, nhận code React của Vercel", "Gõ mô tả hoặc đưa ảnh, v0 dựng trang bằng Next.js, Tailwind CSS, shadcn/ui, cho xem ngay và đăng lên Vercel. Code lấy về dự án của bạn được.",
@@ -717,12 +731,8 @@ const STAGES = [
           "Đội muốn giao cả issue cho agent chạy nền.", "Chỉ cần completion trong VS Code: GitHub Copilot.", "https://devin.ai"),
         T("cline", "Cline", "Coding agent mã nguồn mở, bắt đầu từ VS Code", "Extension cho VS Code và JetBrains, có thêm CLI, app desktop và SDK. Plan mode để bàn cách làm, Act mode để sửa. Mặc định mỗi lần sửa file hay chạy lệnh đều hỏi bạn. Chọn model của nhiều hãng hoặc model trên máy.",
           ["Tự chọn hãng model, kể cả model local", "Hỏi duyệt từng bước, xem diff trong editor", "Có checkpoint để quay lại trước khi sửa"],
-          ["Trả tiền theo token nên việc dài dễ tốn", "Duyệt từng bước thì chậm, tự duyệt thì rủi ro", "Bản cho JetBrains không mở mã nguồn"],
-          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Cursor.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Cursor: một editor riêng."),
-        T("copilot", "GitHub Copilot", "AI assistant tích hợp GitHub và IDE", "Completion, chat và agent mode trong VS Code, Visual Studio, JetBrains, Neovim. Coding agent nhận issue và mở pull request, code review tự động trên GitHub.",
-          ["Tích hợp sâu với issue, pull request", "Hỗ trợ nhiều IDE nhất", "Quản trị policy cho doanh nghiệp"],
-          ["Mã nguồn đóng phía dịch vụ", "Giới hạn premium request theo gói", "Tính năng khác nhau giữa các IDE"],
-          "Tổ chức dùng GitHub, cần completion và quản trị tập trung.", "Code không được rời hạ tầng nội bộ.", "https://github.com/features/copilot")
+          ["Trả tiền theo token nên việc dài dễ tốn", "Duyệt từng bước thì chậm, tự duyệt thì rủi ro", "Credit và gói ClinePass dừng ngày 15/1/2027, phải nối hãng model khác"],
+          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Cursor.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Cursor: một editor riêng.")
       ]]
     ]
   },
