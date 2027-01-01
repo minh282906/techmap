@@ -257,7 +257,8 @@ const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Per
   ["Gemini Agent", "Việc trên web chạy trong máy ảo của Google, model cố định là Gemini 4 Hydrogen. Miễn phí, nhưng mới có ở Mỹ, Canada, Úc, Hàn Quốc.", "Web tasks run on a virtual machine from Google, always with Gemini 4 Hydrogen. Free, but only in the US, Canada, Australia and South Korea so far."],
   ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
   ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
-  ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."]
+  ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."],
+  ["Mở ở đâu trên máy tính", "Dots: ngay trong app ChatGPT. Gemini Agent: trong app Gemini, không phải Antigravity. Claude Duet: app riêng cho Mac hoặc bản web, không nằm trong Claude Desktop.", "Dots: inside the ChatGPT app. Gemini Agent: inside the Gemini app, not Antigravity. Claude Duet: its own Mac app or the web, not inside Claude Desktop."]
 ]];
 const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
   ["Kích thước", "Thường nhỏ hơn. Một sản phẩm gồm id, tên, giá: JSON 32 byte, Protocol Buffers 9 byte.", "Usually smaller. A product with id, name and price takes 32 bytes in JSON and 9 in Protocol Buffers."],
@@ -949,6 +950,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Mở ở đâu trên máy tính": "Where to open it on a computer",
   "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",
