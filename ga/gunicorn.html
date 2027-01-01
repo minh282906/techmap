@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gunicorn | Bản đồ công nghệ</title>
+  <meta name="description" content="Người đứng cửa nhận khách cho app Python.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gunicorn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Gunicorn">
+  <meta property="og:description" content="Người đứng cửa nhận khách cho app Python.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gunicorn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Gunicorn</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gunicorn</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/gunicorn.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ガニコーン</p>
+      <p class="lead">Người đứng cửa nhận khách cho app Python.</p>
+<p class="open-app"><a href="../#doc-gunicorn">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Flask, Django chỉ là code, Gunicorn mới là thứ nhận request rồi gọi code đó, chia cho nhiều tiến trình. Thường đứng sau Nginx.</p>
+      <section><h2>Lịch sử</h2><p>Benoît Chesneau viết năm 2010, lấy ý tưởng từ Unicorn của Ruby. Tên là viết tắt của Green Unicorn.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gunicorn</a><p>Chạy app; Chạy cùng máy, tự bật lại; Đặt sau Nginx</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Tiến trình chính nạp cấu hình rồi sinh ra nhiều worker, mỗi worker tự nhận request. Worker treo quá timeout thì bị tắt và thay bằng cái mới.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu với số worker bằng 2 lần số nhân CPU cộng 1, rồi đo. Chỉ nghe ở 127.0.0.1 hoặc socket, để Nginx đón khách. Đừng dùng server có sẵn của Flask cho bản thật.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đưa Django, Flask lên server thật.</dd></div><div><dt>Không nên dùng khi</dt><dd>App async như FastAPI: Uvicorn.</dd></div><div><dt>Lưu ý</dt><dd>WSGI là chuẩn nối server với app Python. ASGI là bản cho code async, Uvicorn thuộc loại này.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cấu hình ít, chạy ổn định</li><li>Chạy được mọi app WSGI</li><li>Tiến trình chết thì tự mở lại</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không chạy trên Windows</li><li>Cần thêm Nginx để phục vụ file, HTTPS</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Server chạy app Python trên Linux</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WSGI, worker, pre-fork, sync, gthread, timeout, bind, graceful reload, systemd, Uvicorn</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://gunicorn.org" target="_blank" rel="noopener">gunicorn.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Gunicorn khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Chọn Gunicorn khi">App Python</td><td data-l="Chọn Apache Tomcat khi">App Java</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn Gunicorn khi">Chạy code Python</td><td data-l="Chọn Nginx khi">Đón khách, phục vụ file, HTTPS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Gunicorn</h2>
+<section class="lesson"><h2>Chạy app</h2><p><code>app:app</code> nghĩa là file <code>app.py</code>, biến <code>app</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install gunicorn
+gunicorn app:app --workers <i class="n">3</i> --bind <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+<i class="c"># Django</i>
+gunicorn mysite.wsgi:application --workers <i class="n">3</i></code></pre></figure></section><section class="lesson"><h2>Chạy cùng máy, tự bật lại</h2><p>Dùng systemd. Server khởi động lại thì app tự chạy.</p><figure><figcaption>Gunicorn</figcaption><pre tabindex="0"><code># /etc/systemd/system/shop.service
+[Unit]
+Description=Shop
+After=network.target
+[Service]
+User=deploy
+WorkingDirectory=/srv/shop
+EnvironmentFile=/srv/shop/.env
+ExecStart=/srv/shop/.venv/bin/gunicorn app:app --workers 3 --bind 127.0.0.1:8000
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo systemctl daemon-reload
+sudo systemctl enable --now shop
+journalctl -u shop -f</code></pre></figure></section><section class="lesson"><h2>Đặt sau Nginx</h2><p>Nginx lo file tĩnh và HTTPS, còn lại chuyển cho Gunicorn.</p><figure><figcaption>Gunicorn</figcaption><pre tabindex="0"><code>server {
+    listen 80;
+    server_name shop.example.com;
+    location /static/ { alias /srv/shop/static/; }
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="tomcat.html">Ga trước<b>Apache Tomcat</b></a><a href="traefik.html">Ga sau<b>Traefik</b></a></nav></div>
+</article>
+</body>
+</html>

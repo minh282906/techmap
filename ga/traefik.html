@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traefik | Bản đồ công nghệ</title>
+  <meta name="description" content="Người gác cổng cho container, có app mới là tự nhận ra và mở đường.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/traefik.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Traefik">
+  <meta property="og:description" content="Người gác cổng cho container, có app mới là tự nhận ra và mở đường.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/traefik.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Traefik</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Traefik</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/traefikproxy/traefikproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トラフィック</p>
+      <p class="lead">Người gác cổng cho container, có app mới là tự nhận ra và mở đường.</p>
+<p class="open-app"><a href="../#doc-traefik">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Provider theo dõi Docker, Kubernetes, Consul và sinh router, middleware, service theo label hoặc CRD, không cần reload. ACME tích hợp, có metrics và tracing.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Traefik</a><p>Tự nhận container; Middleware; Khi route không chạy</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Provider theo dõi nguồn như Docker hay Kubernetes. Khi container xuất hiện, Traefik đọc label để tạo router (khớp domain), middleware (xử lý thêm) và service (đích đến), không cần khởi động lại. Chứng chỉ được xin tự động qua ACME.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt exposedByDefault=false để không lộ nhầm container. Quyền truy cập Docker socket gần như quyền root trên máy, nên cân nhắc dùng socket proxy. Đừng mở dashboard ra ngoài khi chưa có xác thực.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>compose.yaml</figcaption><pre tabindex="0"><code>services:
+  app1:
+    image: example/app1
+    labels:
+      - traefik.enable=<i class="k">true</i>
+      - traefik.http.routers.app1.rule=<i class="f">Host</i>(<i class="s">`app1.example.com`</i>)
+      - traefik.http.routers.app1.tls.certresolver=le
+      - traefik.http.services.app1.loadbalancer.server.port=<i class="n">8000</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Docker Compose, Swarm, Kubernetes ingress có service thay đổi liên tục.</dd></div><div><dt>Không nên dùng khi</dt><dd>Server tĩnh vài site cố định.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Service discovery tự động từ Docker, Kubernetes</li><li>ACME tích hợp</li><li>Middleware khai báo bằng label</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không phục vụ static file</li><li>Cần truy cập Docker socket</li><li>Throughput thấp hơn HAProxy, Nginx</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Reverse proxy cloud-native, tự cập nhật cấu hình</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>service discovery, dynamic configuration, router, middleware, provider, Docker labels, ACME, Kubernetes ingress</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://traefik.io" target="_blank" rel="noopener">traefik.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Traefik khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="haproxy.html"><span class="code" aria-hidden="true">W<b>08</b></span><span>HAProxy</span></a></th>
+        <td data-l="Chọn Traefik khi">Môi trường container đổi liên tục</td><td data-l="Chọn HAProxy khi">Backend cố định, cần thông lượng cao và độ trễ thấp</td></tr><tr><th scope="row"><a href="kong.html"><span class="code" aria-hidden="true">W<b>10</b></span><span>Kong</span></a></th>
+        <td data-l="Chọn Traefik khi">Nối container, tự lấy chứng chỉ</td><td data-l="Chọn Kong khi">Quản lý API, nhiều plugin</td></tr><tr><th scope="row"><a href="envoy.html"><span class="code" aria-hidden="true">W<b>11</b></span><span>Envoy</span></a></th>
+        <td data-l="Chọn Traefik khi">Muốn dễ dựng, có dashboard và HTTPS tự động</td><td data-l="Chọn Envoy khi">Service mesh, gRPC, cần điều khiển động qua xDS</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn Traefik khi">Container thêm bớt liên tục, muốn tự nhận route từ label</td><td data-l="Chọn Nginx khi">Cấu hình tĩnh, có phục vụ file</td></tr><tr><th scope="row"><a href="caddy.html"><span class="code" aria-hidden="true">W<b>02</b></span><span>Caddy</span></a></th>
+        <td data-l="Chọn Traefik khi">Docker hoặc Kubernetes nhiều service, cần service discovery</td><td data-l="Chọn Caddy khi">Vài app trên một server, cấu hình bằng file</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Traefik</h2>
+<section class="lesson"><h2>Tự nhận container</h2><p>Traefik đọc label của container để tạo route, thêm service mới không cần sửa cấu hình proxy. Để <code>exposedbydefault=false</code> cho chắc.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>services:
+  traefik:
+    image: traefik:v3
+    command:
+      - --providers.docker=<i class="k">true</i>
+      - --providers.docker.exposedbydefault=<i class="k">false</i>
+      - --entrypoints.websecure.address=:<i class="n">443</i>
+      - --certificatesresolvers.le.acme.tlschallenge=<i class="k">true</i>
+      - --certificatesresolvers.le.acme.email=admin@example.com
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+    ports: [<i class="s">"443:443"</i>]
+    volumes: [<i class="s">"/var/run/docker.sock:/var/run/docker.sock:ro"</i>, <i class="s">"acme:/acme"</i>]
+  api:
+    image: ghcr.io/an/shop:<i class="n">1.2.0</i>
+    labels:
+      - traefik.enable=<i class="k">true</i>
+      - traefik.http.routers.api.rule=<i class="f">Host</i>(<i class="s">`shop.example.com`</i>)
+      - traefik.http.routers.api.tls.certresolver=le
+      - traefik.http.services.api.loadbalancer.server.port=<i class="n">3000</i>
+volumes:
+  acme:</code></pre></figure></section><section class="lesson"><h2>Middleware</h2><p>Middleware đứng giữa router và service: cắt tiền tố, giới hạn tần suất, đăng nhập. Khai một lần rồi gắn vào nhiều router.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>labels:
+  - traefik.http.middlewares.api-strip.stripprefix.prefixes=/api
+  - traefik.http.middlewares.api-limit.ratelimit.average=<i class="n">50</i>
+  - traefik.http.routers.api.middlewares=api-strip,api-limit</code></pre></figure></section><section class="lesson"><h2>Khi route không chạy</h2><p>Xem dashboard hoặc log để biết router có được nhận không. Lỗi hay gặp: container khác mạng Docker, hoặc sai cổng. Không mở dashboard và Docker socket ra ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose logs traefik | grep -i error
+docker network inspect shop_default
+curl -kI --resolve shop.example.com:<i class="n">443</i>:<i class="n">127.0.0.1</i> https://shop.example.com</code></pre></figure></section>
+      <nav class="turn"><a href="gunicorn.html">Ga trước<b>Gunicorn</b></a><a href="haproxy.html">Ga sau<b>HAProxy</b></a></nav></div>
+</article>
+</body>
+</html>

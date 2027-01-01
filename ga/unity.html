@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần mềm làm game 2D và 3D cho gần như mọi máy, nhiều bài hướng dẫn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/unity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Unity">
+  <meta property="og:description" content="Phần mềm làm game 2D và 3D cho gần như mọi máy, nhiều bài hướng dẫn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/unity.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-game">Game engine</a><span aria-current="page">Unity</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Unity</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/unity/unity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ユニティ</p>
+      <p class="lead">Phần mềm làm game 2D và 3D cho gần như mọi máy, nhiều bài hướng dẫn.</p>
+<p class="open-app"><a href="../#doc-unity">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Kiến trúc GameObject-Component, scripting C# qua Mono hoặc IL2CPP. Render pipeline URP và HDRP, thêm DOTS/ECS cho mô phỏng số lượng lớn.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Unity</a><p>MonoBehaviour; Prefab và ScriptableObject; Hiệu năng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một scene chứa các GameObject, mỗi GameObject được gắn component như Transform, Rigidbody hay script MonoBehaviour. Unity gọi Update mỗi frame và FixedUpdate theo nhịp vật lý cố định. Khi build, IL2CPP chuyển C# thành C++ rồi biên dịch ra mã máy.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Nhân tốc độ với Time.deltaTime để không phụ thuộc FPS. Tránh Instantiate và Destroy liên tục, hãy dùng object pooling để không kích hoạt GC giữa lúc chơi. Nhớ commit cả file .meta vào Git.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Mover.cs</figcaption><pre tabindex="0"><code><i class="k">public</i> <i class="k">class</i> <i class="t">Mover</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] <i class="k">private</i> float speed = 5f;
+    <i class="k">private</i> <i class="k">void</i> <i class="f">Update</i>()
+    {
+        transform.<i class="f">Translate</i>(<i class="t">Vector3</i>.forward * speed * <i class="t">Time</i>.deltaTime);
+    }
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game mobile, 2D, 3D tầm trung, XR.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đồ họa AAA hoặc cần sửa source engine.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Xuất game cho điện thoại, console, PC, XR</li><li>Asset Store và cộng đồng lớn</li><li>Mạnh ở mobile và 2D</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>GC spike nếu cấp phát mỗi frame</li><li>Giấy phép độc quyền, điều khoản từng thay đổi</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Game engine đa nền tảng, scripting C#</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>GameObject, component, prefab, MonoBehaviour, scene, URP/HDRP, ECS/DOTS, IL2CPP, asset pipeline</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://unity.com" target="_blank" rel="noopener">unity.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Unity để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="blender.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>13</b></span><span>Blender</span></a></th>
+        <td data-l="Dùng Unity để">Ghép chúng thành game chạy được</td><td data-l="Dùng Blender để">Dựng model 3D và animation</td></tr><tr><th scope="row"><a href="maya.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>14</b></span><span>Maya</span></a></th>
+        <td data-l="Dùng Unity để">Ghép nhân vật vào game chạy được</td><td data-l="Dùng Maya để">Làm rig và animation nhân vật</td></tr><tr><th scope="row"><a href="3dsmax.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>15</b></span><span>3ds Max</span></a></th>
+        <td data-l="Dùng Unity để">Ghép thành game hoặc ứng dụng 3D</td><td data-l="Dùng 3ds Max để">Dựng nhà cửa, vật thể, bối cảnh</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Unity khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unreal.html"><span class="code" aria-hidden="true">G<b>02</b></span><span>Unreal Engine</span></a></th>
+        <td data-l="Chọn Unity khi">Game mobile, 2D, indie, thích C#</td><td data-l="Chọn Unreal Engine khi">Game 3D đồ họa cao, cần Nanite, Lumen, Blueprint</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Chọn Unity khi">Cần Asset Store, xuất bản console, nhiều việc làm</td><td data-l="Chọn Godot khi">Muốn engine MIT, nhẹ, không phí bản quyền</td></tr><tr><th scope="row"><a href="gamemaker.html"><span class="code" aria-hidden="true">G<b>04</b></span><span>GameMaker</span></a></th>
+        <td data-l="Chọn Unity khi">Có 3D hoặc cần nhiều SDK di động</td><td data-l="Chọn GameMaker khi">Chỉ làm 2D, muốn ra prototype nhanh</td></tr><tr><th scope="row"><a href="roblox.html"><span class="code" aria-hidden="true">G<b>05</b></span><span>Roblox Studio</span></a></th>
+        <td data-l="Chọn Unity khi">Muốn phát hành độc lập trên Steam, console, mobile</td><td data-l="Chọn Roblox Studio khi">Muốn có sẵn người chơi, server và multiplayer</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Unity</h2>
+<section class="lesson"><h2>MonoBehaviour</h2><p>Script gắn vào GameObject. <code>Update</code> chạy mỗi khung hình, <code>FixedUpdate</code> chạy theo nhịp vật lý. Nhân với <code>Time.deltaTime</code> để tốc độ không phụ thuộc FPS.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">UnityEngine</i>;
+<i class="k">using</i> <i class="t">UnityEngine</i>.<i class="t">InputSystem</i>;
+[<i class="f">RequireComponent</i>(<i class="f">typeof</i>(<i class="t">Rigidbody</i>))]
+<i class="k">public</i> <i class="k">class</i> <i class="t">Player</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] float speed = 5f;
+    [<i class="t">SerializeField</i>] <i class="t">InputActionReference</i> move;
+    <i class="t">Rigidbody</i> body;
+    <i class="k">void</i> <i class="f">Awake</i>() => body = <i class="t">GetComponent</i>&lt;<i class="t">Rigidbody</i>>();
+    <i class="k">void</i> <i class="f">OnEnable</i>() => move.action.<i class="f">Enable</i>();
+    <i class="k">void</i> <i class="f">FixedUpdate</i>()
+    {
+        <i class="t">Vector2</i> input = move.action.<i class="t">ReadValue</i>&lt;<i class="t">Vector2</i>>();
+        body.<i class="f">MovePosition</i>(body.position + <i class="k">new</i> <i class="f">Vector3</i>(input.x, <i class="n">0</i>, input.y) * speed * <i class="t">Time</i>.fixedDeltaTime);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Prefab và ScriptableObject</h2><p>Prefab là bản mẫu để tạo nhiều bản sao. ScriptableObject giữ dữ liệu cấu hình như chỉ số vũ khí, tách khỏi scene để designer sửa mà không đụng code.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code>[<i class="f">CreateAssetMenu</i>(menuName = <i class="s">"Game/Weapon"</i>)]
+<i class="k">public</i> <i class="k">class</i> <i class="t">Weapon</i> : <i class="t">ScriptableObject</i> { <i class="k">public</i> int damage; <i class="k">public</i> <i class="t">GameObject</i> bullet; }
+<i class="k">public</i> <i class="k">class</i> <i class="t">Gun</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] <i class="t">Weapon</i> weapon;
+    <i class="k">void</i> <i class="f">Fire</i>() => <i class="f">Instantiate</i>(weapon.bullet, transform.position, transform.rotation);
+}</code></pre></figure></section><section class="lesson"><h2>Hiệu năng</h2><p>Tạo và hủy object liên tục gây khựng vì garbage collector, nên dùng pool. Không gọi <code>Find</code> hay <code>GetComponent</code> trong <code>Update</code>. Luôn đo bằng Profiler trên máy đích.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code><i class="t">ObjectPool</i>&lt;<i class="t">GameObject</i>> pool;
+<i class="k">void</i> <i class="f">Awake</i>() => pool = <i class="k">new</i> <i class="t">ObjectPool</i>&lt;<i class="t">GameObject</i>>(
+    createFunc: () => <i class="f">Instantiate</i>(bullet),
+    actionOnGet: b => b.<i class="f">SetActive</i>(<i class="k">true</i>),
+    actionOnRelease: b => b.<i class="f">SetActive</i>(<i class="k">false</i>));</code></pre></figure></section>
+      <nav class="turn"><a href="unreal.html">Ga sau<b>Unreal Engine</b></a></nav></div>
+</article>
+</body>
+</html>

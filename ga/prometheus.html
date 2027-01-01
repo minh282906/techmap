@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prometheus | Bản đồ công nghệ</title>
+  <meta name="description" content="Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/prometheus.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Prometheus">
+  <meta property="og:description" content="Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/prometheus.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Prometheus</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Prometheus</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/prometheus/prometheus-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プロメテウス</p>
+      <p class="lead">Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.</p>
+<p class="open-app"><a href="../#doc-prometheus">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Scrape endpoint /metrics theo mô hình pull, lưu vào TSDB, truy vấn bằng PromQL, cảnh báo qua Alertmanager. Chuẩn chung trên thực tế trong Kubernetes.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Prometheus</a><p>Thu thập số liệu; PromQL; Cảnh báo</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Server gọi từng target theo chu kỳ và ghi mẫu vào TSDB dưới dạng chuỗi theo tên metric và label. Rule được đánh giá định kỳ, cảnh báo gửi sang Alertmanager để gom nhóm và định tuyến.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Không đưa user ID hay URL đầy đủ vào label vì mỗi giá trị tạo một series mới. Dùng rate() cho counter và cảnh báo theo triệu chứng người dùng gặp.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>PromQL</figcaption><pre tabindex="0"><code><i class="c"># error rate over 5 minutes</i>
+<i class="f">sum</i>(<i class="f">rate</i>(http_requests_total{status=~<i class="s">"5.."</i>}[5m]))
+  / <i class="f">sum</i>(<i class="f">rate</i>(http_requests_total[5m]))
+<i class="c"># p95 latency</i>
+<i class="f">histogram_quantile</i>(<i class="n">0.95</i>,
+  sum by (le) (<i class="f">rate</i>(http_request_duration_seconds_bucket[5m])))</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Metrics hạ tầng và app, SLO, Kubernetes.</dd></div><div><dt>Không nên dùng khi</dt><dd>Log hoặc error tracking: Loki, Sentry.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>PromQL và label đa chiều mạnh</li><li>Exporter cho hầu hết hệ thống</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>High cardinality làm cạn RAM</li><li>Lưu trữ dài hạn cần Thanos hoặc Mimir</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Time-series metrics và alerting</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>PromQL, exporter, scrape, label, Alertmanager, TSDB</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://prometheus.io" target="_blank" rel="noopener">prometheus.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Prometheus để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="grafana.html"><span class="code" aria-hidden="true">M<b>02</b></span><span>Grafana</span></a></th>
+        <td data-l="Dùng Prometheus để">Thu thập, lưu số liệu và báo động</td><td data-l="Dùng Grafana để">Vẽ số liệu đó thành dashboard</td></tr><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Dùng Prometheus để">Lưu metric và cảnh báo theo ngưỡng</td><td data-l="Dùng OpenTelemetry để">Thu thập dữ liệu từ ứng dụng, nhất là trace</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Dùng Prometheus để">Theo dõi số liệu tổng hợp: CPU, RAM, tỉ lệ lỗi</td><td data-l="Dùng Sentry để">Theo dõi từng lỗi và từng request chậm</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Prometheus khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="loki.html"><span class="code" aria-hidden="true">M<b>03</b></span><span>Grafana Loki</span></a></th>
+        <td data-l="Chọn Prometheus khi">Lưu con số theo thời gian</td><td data-l="Chọn Grafana Loki khi">Lưu dòng log</td></tr><tr><th scope="row"><a href="influxdb.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>12</b></span><span>InfluxDB</span></a></th>
+        <td data-l="Chọn Prometheus khi">Giám sát server và cảnh báo</td><td data-l="Chọn InfluxDB khi">Lưu lâu dài số đo từ cảm biến, máy móc</td></tr><tr><th scope="row"><a href="uptime-kuma.html"><span class="code" aria-hidden="true">M<b>10</b></span><span>Uptime Kuma</span></a></th>
+        <td data-l="Chọn Prometheus khi">Nhiều server, cần truy vấn và cảnh báo theo metrics</td><td data-l="Chọn Uptime Kuma khi">Vài endpoint, dựng xong trong vài phút</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Prometheus</h2>
+<section class="lesson"><h2>Thu thập số liệu</h2><p>Prometheus tự kéo số liệu từ <code>/metrics</code>. Counter chỉ tăng, gauge lên xuống, histogram đo phân bố. Không dùng id người dùng làm label vì mỗi giá trị tạo một chuỗi dữ liệu mới.</p><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code><i class="k">import</i> client <i class="k">from</i> <i class="s">"prom-client"</i>;
+client.<i class="f">collectDefaultMetrics</i>();
+<i class="k">const</i> seconds = <i class="k">new</i> client.<i class="f">Histogram</i>({
+  name: <i class="s">"http_request_duration_seconds"</i>, help: <i class="s">"Request time"</i>,
+  labelNames: [<i class="s">"method"</i>, <i class="s">"route"</i>, <i class="s">"status"</i>], buckets: [<i class="n">0.05</i>, <i class="n">0.1</i>, <i class="n">0.3</i>, <i class="n">1</i>, <i class="n">3</i>]
+});
+app.<i class="f">get</i>(<i class="s">"/metrics"</i>, <i class="k">async</i> (_, res) => res.<i class="f">type</i>(client.register.contentType).<i class="f">send</i>(<i class="k">await</i> client.register.<i class="f">metrics</i>()));</code></pre></figure><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code>scrape_configs:
+  - job_name: api
+    scrape_interval: 15s
+    static_configs: [{ targets: [<i class="s">"api:3000"</i>] }]</code></pre></figure></section><section class="lesson"><h2>PromQL</h2><p>Counter phải đi qua <code>rate</code> trước khi <code>sum</code>. Xem phần trăm người dùng chậm bằng quantile, không xem trung bình.</p><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code>sum by (route) (<i class="f">rate</i>(http_request_duration_seconds_count[5m]))
+<i class="f">sum</i>(<i class="f">rate</i>(http_request_duration_seconds_count{status=~<i class="s">"5.."</i>}[5m]))
+  / <i class="f">sum</i>(<i class="f">rate</i>(http_request_duration_seconds_count[5m]))
+<i class="f">histogram_quantile</i>(<i class="n">0.95</i>, sum by (le) (<i class="f">rate</i>(http_request_duration_seconds_bucket[5m])))</code></pre></figure></section><section class="lesson"><h2>Cảnh báo</h2><p>Báo theo điều người dùng cảm nhận được, như tỉ lệ lỗi, thay vì CPU cao. <code>for</code> tránh báo động vì một cú nhảy ngắn. Alertmanager lo gom nhóm và gửi đi.</p><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code>groups:
+  - name: api
+    rules:
+      - alert: <i class="t">HighErrorRate</i>
+        expr: |
+          <i class="f">sum</i>(<i class="f">rate</i>(http_request_duration_seconds_count{status=~<i class="s">"5.."</i>}[5m]))
+            / <i class="f">sum</i>(<i class="f">rate</i>(http_request_duration_seconds_count[5m])) > <i class="n">0.05</i>
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: <i class="s">"More than 5% of requests fail"</i> }</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>promtool check config prometheus.yml
+promtool check rules alerts.yml</code></pre></figure></section>
+      <nav class="turn"><a href="grafana.html">Ga sau<b>Grafana</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/spring-boot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Spring Boot">
+  <meta property="og:description" content="Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/spring-boot.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Spring Boot</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Spring Boot</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/spring/spring-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スプリングブート</p>
+      <p class="lead">Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.</p>
+<p class="open-app"><a href="../#doc-spring-boot">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">IoC container kèm auto-configuration, embedded server và starter dependency. Spring Data, Security, Cloud và Actuator phủ hầu hết nhu cầu enterprise.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Spring Boot</a><p>REST và constructor injection; Data và transaction; Cấu hình và Actuator</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Spring tạo và nối các bean trong IoC container. Spring Boot thêm auto-configuration: thấy thư viện nào trên classpath thì cấu hình sẵn thứ tương ứng. Các tính năng như @Transactional hoạt động nhờ proxy bọc quanh bean.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Vì dùng proxy, gọi method @Transactional từ chính class đó sẽ không mở transaction. Cẩn thận N+1 query của JPA. Chỉ mở những endpoint Actuator cần thiết ra ngoài.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>UserController.java</figcaption><pre tabindex="0"><code>@<i class="t">RestController</i>
+@<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
+<i class="k">class</i> <i class="t">UserController</i> {
+    <i class="k">private</i> final <i class="t">UserRepository</i> repo;
+    <i class="f">UserController</i>(<i class="t">UserRepository</i> repo) { <i class="k">this</i>.repo = repo; }
+    @<i class="f">GetMapping</i>(<i class="s">"/{id}"</i>)
+    <i class="t">User</i> <i class="f">one</i>(@<i class="t">PathVariable</i> <i class="t">Long</i> id) {
+        <i class="k">return</i> repo.<i class="f">findById</i>(id).<i class="f">orElseThrow</i>();
+    }
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Hệ thống giao dịch, microservice enterprise, tích hợp phức tạp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Service nhỏ cần khởi động tức thì.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hệ sinh thái enterprise đầy đủ nhất trên JVM</li><li>Quản lý transaction, security trưởng thành</li><li>Actuator và Micrometer cho observability</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khởi động chậm, tốn bộ nhớ nếu không dùng native image</li><li>Auto-configuration khó lần vết</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework backend enterprise trên JVM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>IoC container, dependency injection, auto-configuration, Spring MVC/WebFlux, JPA/Hibernate, Actuator, AOP</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">spring.io/projects/spring-boot</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Spring Boot để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Dùng Spring Boot để">Viết app: route, dữ liệu, bảo mật</td><td data-l="Dùng Apache Tomcat để">Nhận request HTTP cho app, thường được nhúng sẵn</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Spring Boot khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ktor.html"><span class="code" aria-hidden="true">B<b>23</b></span><span>Ktor</span></a></th>
+        <td data-l="Chọn Spring Boot khi">Cần tích hợp sẵn security, data, messaging</td><td data-l="Chọn Ktor khi">Service Kotlin nhỏ, dùng coroutine, ít cấu hình ẩn</td></tr><tr><th scope="row"><a href="dotnet.html"><span class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Chọn Spring Boot khi">Viết bằng Java hoặc Kotlin, làm server cho doanh nghiệp</td><td data-l="Chọn .NET khi">Viết bằng C#, làm cả web, desktop, mobile</td></tr><tr><th scope="row"><a href="aspnet.html"><span class="code" aria-hidden="true">B<b>25</b></span><span>ASP.NET Core</span></a></th>
+        <td data-l="Chọn Spring Boot khi">Đội Java, Kotlin, hạ tầng JVM</td><td data-l="Chọn ASP.NET Core khi">Đội C#, Azure, dùng Entity Framework Core</td></tr><tr><th scope="row"><a href="nestjs.html"><span class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></th>
+        <td data-l="Chọn Spring Boot khi">Cần hệ sinh thái JVM, transaction phức tạp, xử lý đa luồng</td><td data-l="Chọn NestJS khi">Đội TypeScript, muốn kiến trúc giống Spring</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Spring Boot</h2>
+<section class="lesson"><h2>REST và constructor injection</h2><p>Khai dependency qua constructor để dễ test và để trường là <code>final</code>. <code>@Valid</code> kiểm tra body theo annotation.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>record <i class="f">NewUser</i>(@<i class="t">Email</i> <i class="t">String</i> email, @<i class="f">Min</i>(<i class="n">13</i>) int age) {}
+@<i class="t">RestController</i>
+@<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
+<i class="k">class</i> <i class="t">UserController</i> {
+    <i class="k">private</i> final <i class="t">UserService</i> users;
+    <i class="f">UserController</i>(<i class="t">UserService</i> users) { <i class="k">this</i>.users = users; }
+    @<i class="f">GetMapping</i>(<i class="s">"/{id}"</i>)
+    <i class="t">User</i> <i class="f">find</i>(@<i class="t">PathVariable</i> long id) {
+        <i class="k">return</i> users.<i class="f">find</i>(id).<i class="f">orElseThrow</i>(() -> <i class="k">new</i> <i class="f">ResponseStatusException</i>(<i class="t">HttpStatus</i>.NOT_FOUND));
+    }
+    @<i class="t">PostMapping</i>
+    @<i class="f">ResponseStatus</i>(<i class="t">HttpStatus</i>.CREATED)
+    <i class="t">User</i> <i class="f">create</i>(@<i class="t">Valid</i> @<i class="t">RequestBody</i> <i class="t">NewUser</i> body) { <i class="k">return</i> users.<i class="f">create</i>(body); }
+}</code></pre></figure></section><section class="lesson"><h2>Data và transaction</h2><p>Spring Data sinh truy vấn từ tên hàm. <code>@Transactional</code> hoạt động qua proxy, nên gọi hàm đó từ trong cùng class sẽ không mở transaction.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">UserRepository</i> <i class="k">extends</i> <i class="t">JpaRepository</i>&lt;<i class="t">User</i>, <i class="t">Long</i>> {
+    <i class="t">Optional</i>&lt;<i class="t">User</i>> <i class="f">findByEmail</i>(<i class="t">String</i> email);
+    @<i class="f">Query</i>(<i class="s">"select u from User u join fetch u.orders where u.id = :id"</i>)
+    <i class="t">Optional</i>&lt;<i class="t">User</i>> <i class="f">withOrders</i>(long id);
+}
+@<i class="t">Service</i>
+<i class="k">class</i> <i class="t">TransferService</i> {
+    @<i class="t">Transactional</i>
+    <i class="k">public</i> <i class="k">void</i> <i class="f">transfer</i>(long <i class="k">from</i>, long to, <i class="t">BigDecimal</i> amount) { <i class="c">/* both or neither */</i> }
+}</code></pre></figure></section><section class="lesson"><h2>Cấu hình và Actuator</h2><p>Giá trị trong <code>application.yml</code> bị biến môi trường ghi đè. Actuator cho health check và metrics, chỉ mở endpoint cần thiết.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>spring:
+  datasource:
+    url: ${DATABASE_URL}
+  threads:
+    virtual:
+      enabled: <i class="k">true</i>
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus</code></pre></figure></section>
+      <nav class="turn"><a href="sqlalchemy.html">Ga trước<b>SQLAlchemy</b></a><a href="ktor.html">Ga sau<b>Ktor</b></a></nav></div>
+</article>
+</body>
+</html>

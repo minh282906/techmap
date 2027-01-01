@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinGet | Bản đồ công nghệ</title>
+  <meta name="description" content="Gõ một lệnh là cài được phần mềm trên Windows, khỏi lên từng trang tải về.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/winget.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WinGet">
+  <meta property="og:description" content="Gõ một lệnh là cài được phần mềm trên Windows, khỏi lên từng trang tải về.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/winget.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">WinGet</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WinGet</h1><img class="logo" src="../icons/winget.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウィンゲット</p>
+      <p class="lead">Gõ một lệnh là cài được phần mềm trên Windows, khỏi lên từng trang tải về.</p>
+<p class="open-app"><a href="../#doc-winget">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">CLI tải installer gốc của vendor theo manifest, đối chiếu SHA-256 rồi cài silent. Hỗ trợ export, import và cấu hình declarative.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng WinGet</a><p>Cài và cập nhật; Chuyển máy; Cấu hình máy dev</p></li></ol></section>
+      <section><h2>APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">APT</th><th scope="col">Homebrew</th><th scope="col" class="mine">WinGet</th><th scope="col">Chocolatey</th></tr></thead>
+      <tbody><tr><th scope="row">Chạy trên</th><td data-l="APT">Debian, Ubuntu</td><td data-l="Homebrew">macOS, Linux</td><td data-l="WinGet" class="mine">Windows</td><td data-l="Chocolatey">Windows</td></tr><tr><th scope="row">Tìm phần mềm</th><td data-l="APT"><code><span>apt</span> <span>search</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>search</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>search</span> <span>git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>search</span> <span>git</span></code></td></tr><tr><th scope="row">Cài</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>install</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>install</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>install</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật một phần mềm</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>--only-upgrade</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>upgrade</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật tất cả</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>update</span></code>, rồi <code><span>sudo</span> <span>apt</span> <span>upgrade</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>upgrade</span> <span>--all</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>all</span></code></td></tr><tr><th scope="row">Gỡ</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>remove</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>uninstall</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>uninstall</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>uninstall</span> <span>git</span></code></td></tr><tr><th scope="row">Xem đã cài gì</th><td data-l="APT"><code><span>apt</span> <span>list</span> <span>--installed</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>list</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>list</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>list</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>Cách hoạt động</h2><p>WinGet tìm manifest trong kho cộng đồng, tải bộ cài từ địa chỉ của hãng, đối chiếu mã hash rồi chạy ở chế độ im lặng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng --id cùng -e để chọn đúng gói, vì tên có thể trùng. Cài xong mà chưa thấy lệnh thì mở terminal mới để nạp lại PATH.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>winget search ripgrep
+winget install --id <i class="t">Git</i>.<i class="t">Git</i> -e
+winget upgrade --all
+winget <i class="k">export</i> -o apps.json</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Provision máy Windows, cập nhật app hàng loạt.</dd></div><div><dt>Không nên dùng khi</dt><dd>Quản lý toolchain theo từng dự án.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn trên Windows 11, manifest cộng đồng lớn</li><li>Export và import danh sách app</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hành vi tùy thuộc installer của từng vendor</li><li>Ít CLI tool hơn Scoop, Homebrew</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package manager chính thức của Windows</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>package manifest, community repository, silent install, upgrade, export/import</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://learn.microsoft.com/windows/package-manager/winget/" target="_blank" rel="noopener">learn.microsoft.com/windows/package-manager/winget/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WinGet khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="apt.html"><span class="code" aria-hidden="true">S<b>16</b></span><span>APT</span></a></th>
+        <td data-l="Chọn WinGet khi">App và công cụ chạy trực tiếp trên Windows</td><td data-l="Chọn APT khi">Linux, WSL, container</td></tr><tr><th scope="row"><a href="homebrew.html"><span class="code" aria-hidden="true">S<b>17</b></span><span>Homebrew</span></a></th>
+        <td data-l="Chọn WinGet khi">Máy Windows, cài cả app desktop lẫn công cụ dòng lệnh</td><td data-l="Chọn Homebrew khi">Máy macOS, hoặc Linux muốn cài công cụ dev không cần root</td></tr><tr><th scope="row"><a href="chocolatey.html"><span class="code" aria-hidden="true">S<b>19</b></span><span>Chocolatey</span></a></th>
+        <td data-l="Chọn WinGet khi">Máy cá nhân, muốn có sẵn</td><td data-l="Chọn Chocolatey khi">Công ty cần gói riêng, cài hàng loạt</td></tr><tr><th scope="row"><a href="microsoft-store.html"><span style="--c:#e86c4c" class="code" aria-hidden="true">P<b>04</b></span><span>Microsoft Store</span></a></th>
+        <td data-l="Chọn WinGet khi">Dev cài bằng một dòng lệnh</td><td data-l="Chọn Microsoft Store khi">Người dùng phổ thông tìm và cài bằng chuột</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng WinGet</h2>
+<section class="lesson"><h2>Cài và cập nhật</h2><p>Cài theo <code>--id</code> cùng <code>-e</code> để khớp chính xác, tránh nhầm gói trùng tên.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget search vscode
+winget install -e --id <i class="t">Microsoft</i>.<i class="t">VisualStudioCode</i>
+winget list --upgrade-available
+winget upgrade --all
+winget uninstall -e --id <i class="t">Microsoft</i>.<i class="t">VisualStudioCode</i></code></pre></figure></section><section class="lesson"><h2>Chuyển máy</h2><p>Xuất danh sách ứng dụng ra JSON rồi nhập lại ở máy mới. App không có trong kho sẽ được báo khi xuất.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget <i class="k">export</i> -o apps.json
+winget <i class="k">import</i> -i apps.json --accept-package-agreements --accept-source-agreements</code></pre></figure></section><section class="lesson"><h2>Cấu hình máy dev</h2><p><code>winget configure</code> đọc file YAML mô tả cả phần mềm lẫn thiết lập Windows. Đọc kỹ file từ người khác trước khi chạy vì nó có quyền sửa hệ thống.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget configure show dev.winget
+winget configure -f dev.winget
+winget pin add --id <i class="t">OpenJS</i>.<i class="t">NodeJS</i>.LTS</code></pre></figure></section>
+      <nav class="turn"><a href="homebrew.html">Ga trước<b>Homebrew</b></a><a href="chocolatey.html">Ga sau<b>Chocolatey</b></a></nav></div>
+</article>
+</body>
+</html>

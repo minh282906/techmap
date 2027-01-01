@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zustand | Bản đồ công nghệ</title>
+  <meta name="description" content="Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/zustand.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Zustand">
+  <meta property="og:description" content="Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/zustand.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Zustand</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zustand</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zustand/zustand-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ズスタンド</p>
+      <p class="lead">Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.</p>
+<p class="open-app"><a href="../#doc-zustand">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Store là một hook tạo bằng create, không cần Provider hay reducer. Component chọn phần state cần đọc qua selector và chỉ render lại khi phần đó đổi. Middleware có sẵn: persist, devtools, immer.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Zustand</a><p>Tạo store và đọc; Lấy nhiều trường cùng lúc; Gọi API trong store</p></li><li><a class="" href="#chuong-2">Ngoài component</a><p>Đọc, sửa và theo dõi store; Lưu lại sau khi tải trang</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Store nằm ngoài cây component. <code>set</code> gộp phần mới vào state rồi báo cho mọi nơi đang đăng ký, mỗi component chạy lại selector và so kết quả bằng <code>Object.is</code> để quyết định có render hay không.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Mỗi lần gọi hook chỉ lấy đúng phần cần, cần nhiều trường thì bọc selector bằng <code>useShallow</code>. Khi render phía server, tạo store riêng cho từng request để dữ liệu người này không lọt sang người khác.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App React cần state dùng chung mà không muốn nhiều boilerplate.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu lấy từ server: TanStack Query. Đội lớn cần quy ước chặt: Redux.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Vài dòng là có store dùng chung</li><li>Không cần Provider, đọc ghi được cả ngoài component</li><li>Bundle rất nhỏ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Ít quy ước, đội lớn phải tự đặt cách tổ chức</li><li>Selector trả về object mới mỗi lần sẽ gây render lặp</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện quản lý state gọn nhẹ cho React</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>store, hook, selector, useShallow, persist, middleware</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://zustand.docs.pmnd.rs" target="_blank" rel="noopener">zustand.docs.pmnd.rs</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Zustand để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tanstack-query.html"><span class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></th>
+        <td data-l="Dùng Zustand để">Giữ state của giao diện: giỏ hàng, bộ lọc, theme</td><td data-l="Dùng TanStack Query để">Tải, cache và làm mới dữ liệu từ server</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Zustand khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redux.html"><span class="code" aria-hidden="true">F<b>21</b></span><span>Redux</span></a></th>
+        <td data-l="Chọn Zustand khi">App vừa và nhỏ, muốn ít code, không cần Provider</td><td data-l="Chọn Redux khi">Đội lớn, luồng state phức tạp, cần quy ước chặt và xem lại từng action</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Zustand</h2>
+<section class="lesson"><h2>Tạo store và đọc</h2><p><code>create</code> trả về một hook. State và hàm sửa state nằm chung một chỗ, sửa bằng <code>set</code>. Component truyền selector để chỉ lấy phần mình cần, phần khác đổi thì nó không render lại.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+<i class="k">const</i> useCart = <i class="f">create</i>((set) => ({
+  items: [],
+  add: (item) => <i class="f">set</i>((s) => ({ items: [...s.items, item] })),
+  clear: () => <i class="f">set</i>({ items: [] })
+}));
+<i class="k">function</i> <i class="f">CartButton</i>() {
+  <i class="k">const</i> count = <i class="f">useCart</i>((s) => s.items.length);
+  <i class="k">const</i> add = <i class="f">useCart</i>((s) => s.add);
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">add</i>({ id: <i class="n">1</i>, price: <i class="n">50</i> })}><i class="t">Gi</i>ỏ hàng: {count}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Lấy nhiều trường cùng lúc</h2><p>Selector tạo object hoặc mảng mới mỗi lần thì Zustand luôn thấy là đã đổi. Từ bản 5, lỗi này làm React báo <code>Maximum update depth exceeded</code>. Bọc bằng <code>useShallow</code> để so từng trường.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+<i class="k">import</i> { useShallow } <i class="k">from</i> <i class="s">"zustand/react/shallow"</i>;
+<i class="k">const</i> useUser = <i class="f">create</i>(() => ({ name: <i class="s">"An"</i>, city: <i class="s">"Huế"</i>, visits: <i class="n">3</i> }));
+<i class="k">function</i> <i class="f">Profile</i>() {
+  <i class="c">// Sai: useUser((s) => ({ name: s.name, city: s.city }))</i>
+  <i class="k">const</i> { name, city } = <i class="f">useUser</i>(<i class="f">useShallow</i>((s) => ({ name: s.name, city: s.city })));
+  <i class="k">return</i> &lt;p>{name}, {city}&lt;/p>;
+}</code></pre></figure></section><section class="lesson"><h2>Gọi API trong store</h2><p>Hàm trong store viết <code>async</code> được ngay, không cần middleware. Có kết quả thì gọi <code>set</code>. <code>get</code> đọc state hiện tại, ở đây dùng để không tải hai lần. Dữ liệu server nhiều thì nên giao cho TanStack Query.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+<i class="k">const</i> usePosts = <i class="f">create</i>((set, get) => ({
+  posts: [],
+  status: <i class="s">"idle"</i>,
+  load: <i class="k">async</i> () => {
+    <i class="k">if</i> (<i class="f">get</i>().status === <i class="s">"loading"</i>) <i class="k">return</i>;
+    <i class="f">set</i>({ status: <i class="s">"loading"</i> });
+    <i class="k">try</i> {
+      <i class="k">const</i> res = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">"/api/posts"</i>);
+      <i class="k">if</i> (!res.ok) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(res.status);
+      <i class="f">set</i>({ posts: <i class="k">await</i> res.<i class="f">json</i>(), status: <i class="s">"done"</i> });
+    } <i class="k">catch</i> {
+      <i class="f">set</i>({ status: <i class="s">"error"</i> });
+    }
+  }
+}));</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Ngoài component</h2>
+<section class="lesson"><h2>Đọc, sửa và theo dõi store</h2><p>Store dùng được ở bất cứ đâu, không chỉ trong component: <code>getState</code> đọc, <code>setState</code> sửa, <code>subscribe</code> nghe thay đổi và trả về hàm để ngừng nghe. Tiện cho WebSocket, hàm gọi API và test.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+<i class="k">const</i> useCounter = <i class="f">create</i>((set) => ({
+  count: <i class="n">0</i>,
+  inc: () => <i class="f">set</i>((s) => ({ count: s.count + <i class="n">1</i> }))
+}));
+<i class="k">const</i> stop = useCounter.<i class="f">subscribe</i>((now, before) => console.<i class="f">log</i>(before.count, <i class="s">"->"</i>, now.count));
+useCounter.<i class="f">getState</i>().<i class="f">inc</i>();
+useCounter.<i class="f">setState</i>({ count: <i class="n">10</i> });
+<i class="f">stop</i>();
+useCounter.<i class="f">getState</i>().<i class="f">inc</i>();
+console.<i class="f">log</i>(useCounter.<i class="f">getState</i>().count);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>0 -> 1
+1 -> 10
+11</samp></pre></figure></section><section class="lesson"><h2>Lưu lại sau khi tải trang</h2><p>Middleware <code>persist</code> ghi state vào localStorage và đọc lại khi mở trang. <code>partialize</code> chọn phần cần lưu. Không lưu token hay mật khẩu ở đây, vì script nào chạy trên trang cũng đọc được localStorage.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+<i class="k">import</i> { persist } <i class="k">from</i> <i class="s">"zustand/middleware"</i>;
+<i class="k">const</i> useSettings = <i class="f">create</i>(<i class="f">persist</i>(
+  (set) => ({
+    theme: <i class="s">"dark"</i>,
+    menuOpen: <i class="k">false</i>,
+    setTheme: (theme) => <i class="f">set</i>({ theme })
+  }),
+  { name: <i class="s">"settings"</i>, partialize: (s) => ({ theme: s.theme }) }
+));
+useSettings.<i class="f">getState</i>().<i class="f">setTheme</i>(<i class="s">"light"</i>);
+console.<i class="f">log</i>(localStorage.<i class="f">getItem</i>(<i class="s">"settings"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{"state":{"theme":"light"},"version":0}</samp></pre></figure></section>
+      <nav class="turn"><a href="redux.html">Ga trước<b>Redux</b></a><a href="tanstack-query.html">Ga sau<b>TanStack Query</b></a></nav></div>
+</article>
+</body>
+</html>

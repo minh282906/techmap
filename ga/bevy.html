@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bevy | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm game bằng code Rust, không có cửa sổ kéo thả.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/bevy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Bevy">
+  <meta property="og:description" content="Làm game bằng code Rust, không có cửa sổ kéo thả.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/bevy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-game">Game engine</a><span aria-current="page">Bevy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bevy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bevyengine/bevyengine-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ベヴィ</p>
+      <p class="lead">Làm game bằng code Rust, không có cửa sổ kéo thả.</p>
+<p class="open-app"><a href="../#doc-bevy">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Engine viết bằng Rust, kiến trúc ECS xuyên suốt, render qua wgpu. Toàn bộ bằng code, mọi tính năng là plugin.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Bevy</a><p>Entity, component, system; Resource và bộ lọc; Biên dịch nhanh hơn</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Entity là ID, component là dữ liệu, system là hàm nhận query. Scheduler xem system nào đọc hay ghi component gì để chạy song song an toàn.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật dynamic_linking khi dev để compile nhanh hơn. Cố định phiên bản và đọc migration guide mỗi lần nâng cấp.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game mô phỏng nhiều entity, người thích Rust.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần editor trực quan hoặc phát hành sớm: Godot, Unity.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>ECS tự chạy song song các system</li><li>Mã nguồn mở, không royalty</li><li>Memory safety của Rust</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>API đổi mạnh giữa các bản 0.x</li><li>Chưa có editor hoàn chỉnh</li><li>Compile lâu</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Game engine ECS viết bằng Rust</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ECS, Rust, wgpu, system, component, plugin</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://bevyengine.org" target="_blank" rel="noopener">bevyengine.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Bevy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="phaser.html"><span class="code" aria-hidden="true">G<b>06</b></span><span>Phaser</span></a></th>
+        <td data-l="Chọn Bevy khi">Mô phỏng nhiều entity, cần hiệu năng native</td><td data-l="Chọn Phaser khi">Viết bằng JavaScript, chạy ngay trên trình duyệt</td></tr><tr><th scope="row"><a href="raylib.html"><span class="code" aria-hidden="true">G<b>09</b></span><span>raylib</span></a></th>
+        <td data-l="Chọn Bevy khi">Rust, chia dữ liệu theo ECS</td><td data-l="Chọn raylib khi">C, gọi hàm đơn giản</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Chọn Bevy khi">Thích Rust, ECS, viết mọi thứ bằng code</td><td data-l="Chọn Godot khi">Cần editor trực quan và engine ổn định</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Bevy</h2>
+<section class="lesson"><h2>Entity, component, system</h2><p>Component là struct dữ liệu, entity là tập component, system là hàm chạy trên các entity khớp truy vấn. API còn đổi giữa các bản, nên khóa phiên bản trong <code>Cargo.toml</code>.</p><figure><figcaption>Bevy</figcaption><pre tabindex="0"><code><i class="k">use</i> bevy::prelude::*;
+#[<i class="f">derive</i>(<i class="t">Component</i>)]
+<i class="k">struct</i> <i class="f">Velocity</i>(<i class="t">Vec3</i>);
+<i class="k">fn</i> <i class="f">main</i>() {
+    <i class="t">App</i>::<i class="f">new</i>()
+        .<i class="f">add_plugins</i>(<i class="t">DefaultPlugins</i>)
+        .<i class="f">add_systems</i>(<i class="t">Startup</i>, setup)
+        .<i class="f">add_systems</i>(<i class="t">Update</i>, movement)
+        .<i class="f">run</i>();
+}
+<i class="k">fn</i> <i class="f">setup</i>(<i class="k">mut</i> commands: <i class="t">Commands</i>) {
+    commands.<i class="f">spawn</i>(<i class="t">Camera2d</i>);
+    commands.<i class="f">spawn</i>((<i class="t">Sprite</i>::<i class="f">from_color</i>(<i class="t">Color</i>::WHITE, <i class="t">Vec2</i>::<i class="f">splat</i>(<i class="n">40.0</i>)), <i class="f">Velocity</i>(<i class="t">Vec3</i>::X * <i class="n">50.0</i>)));
+}
+<i class="k">fn</i> <i class="f">movement</i>(time: <i class="t">Res</i>&lt;<i class="t">Time</i>>, <i class="k">mut</i> query: <i class="t">Query</i>&lt;(&amp;<i class="k">mut</i> <i class="t">Transform</i>, &amp;<i class="t">Velocity</i>)>) {
+    <i class="k">for</i> (<i class="k">mut</i> transform, velocity) <i class="k">in</i> &amp;<i class="k">mut</i> query {
+        transform.translation += velocity.<i class="n">0</i> * time.<i class="f">delta_secs</i>();
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Resource và bộ lọc</h2><p>Resource là dữ liệu chỉ có một bản, như điểm số. <code>With</code>, <code>Without</code> lọc entity mà không đọc dữ liệu của component đó.</p><figure><figcaption>Bevy</figcaption><pre tabindex="0"><code>#[<i class="f">derive</i>(<i class="t">Resource</i>, <i class="t">Default</i>)]
+<i class="k">struct</i> <i class="f">Score</i>(u32);
+<i class="k">fn</i> <i class="f">collect</i>(
+    <i class="k">mut</i> commands: <i class="t">Commands</i>,
+    <i class="k">mut</i> score: <i class="t">ResMut</i>&lt;<i class="t">Score</i>>,
+    player: <i class="t">Single</i>&lt;&amp;<i class="t">Transform</i>, <i class="t">With</i>&lt;<i class="t">Player</i>>>,
+    coins: <i class="t">Query</i>&lt;(<i class="t">Entity</i>, &amp;<i class="t">Transform</i>), <i class="t">With</i>&lt;<i class="t">Coin</i>>>,
+) {
+    <i class="k">for</i> (entity, at) <i class="k">in</i> &amp;coins {
+        <i class="k">if</i> at.translation.<i class="f">distance</i>(player.translation) &lt; <i class="n">30.0</i> {
+            commands.<i class="f">entity</i>(entity).<i class="f">despawn</i>();
+            score.<i class="n">0</i> += <i class="n">1</i>;
+        }
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Biên dịch nhanh hơn</h2><p>Bật <code>dynamic_linking</code> khi phát triển để build lại nhanh, và tối ưu dependency ở profile dev vì Bevy chạy debug rất chậm. Bỏ <code>dynamic_linking</code> khi phát hành.</p><figure><figcaption>Bevy</figcaption><pre tabindex="0"><code>[profile.dev]
+opt-level = <i class="n">1</i>
+[profile.dev.package.<i class="s">"*"</i>]
+opt-level = <i class="n">3</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cargo run --features bevy/dynamic_linking</code></pre></figure></section>
+      <nav class="turn"><a href="phaser.html">Ga trước<b>Phaser</b></a><a href="pygame.html">Ga sau<b>pygame</b></a></nav></div>
+</article>
+</body>
+</html>

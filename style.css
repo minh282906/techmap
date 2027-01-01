@@ -396,3 +396,13 @@ pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent
 }
 
 @media (prefers-reduced-motion: reduce) { .stop .code, .near .code { transition: none; } }
+
+/* Bản chữ: danh sách ga trong index.html (chỉ hiện khi không có JavaScript) và các trang ga/ do tao-trang.cjs tạo. */
+@media (scripting: enabled) { .no-js { display: none; } }
+.no-js h2, .no-js h3 { margin: 28px 0 8px; }
+.no-js a, .open-app a { color: var(--text); }
+body.reading #reader.plain-page { display: block; max-width: 784px; }
+.open-app { margin-top: 20px; }
+.plain-page h2.name { margin: 72px 0 0; scroll-margin-top: 76px; }
+.plain-page p.plain { margin-top: 20px; }
+.plain-page h2.name + .lesson { padding-top: 44px; }

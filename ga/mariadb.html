@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MariaDB | Bản đồ công nghệ</title>
+  <meta name="description" content="Bản anh em của MySQL, miễn phí, do chính người làm ra MySQL tách ra làm tiếp.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mariadb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="MariaDB">
+  <meta property="og:description" content="Bản anh em của MySQL, miễn phí, do chính người làm ra MySQL tách ra làm tiếp.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mariadb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">MariaDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MariaDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mariadb/mariadb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マリアディービー</p>
+      <p class="lead">Bản anh em của MySQL, miễn phí, do chính người làm ra MySQL tách ra làm tiếp.</p>
+<p class="open-app"><a href="../#doc-mariadb">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Tách ra từ MySQL và giữ phần lớn cú pháp, giao thức kết nối. Dùng InnoDB, có thêm engine Aria, ColumnStore, bảng lưu lịch sử theo thời gian và sequence. Là bản mặc định thay MySQL trên nhiều distro Linux.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MariaDB</a><p>Tạo database và user; Bảng lưu lịch sử; Backup</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong B+tree của InnoDB, sắp theo primary key. Galera Cluster đồng bộ write set giữa các node khi commit, nên node nào cũng ghi được nhưng có thể gặp xung đột.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng <code>utf8mb4</code> cho mọi bảng. Backup bằng <code>mariadb-backup</code> hoặc <code>mariadb-dump</code> và thử restore. Dùng đúng driver và phiên bản mà ứng dụng hỗ trợ, đừng mặc định là giống MySQL.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web PHP, WordPress, hosting tự quản lý.</dd></div><div><dt>Không nên dùng khi</dt><dd>Phần mềm đòi đúng tính năng MySQL mới, hoặc dự án mới tự do chọn: PostgreSQL.</dd></div><div><dt>Lưu ý</dt><dd>MySQL: hai database từng thay thế cho nhau được, nay đã khác nhau, nên thử kỹ trước khi chuyển.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn mở do foundation quản lý</li><li>Phần lớn ứng dụng MySQL chạy được</li><li>Có sẵn trong kho của Debian, Fedora</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Ngày càng khác MySQL 8 trở đi: JSON, replication</li><li>Ít dịch vụ cloud quản lý sẵn hơn MySQL</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>RDBMS mã nguồn mở, fork từ MySQL</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>InnoDB, Aria, Galera Cluster, binlog, system-versioned table, mariadb-dump</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://mariadb.org" target="_blank" rel="noopener">mariadb.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng MariaDB để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wordpress.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Dùng MariaDB để">Lưu bài viết, tài khoản, cài đặt</td><td data-l="Dùng WordPress để">Soạn bài và hiển thị trang</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn MariaDB khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Chọn MariaDB khi">Ứng dụng viết sẵn cho MySQL, như WordPress</td><td data-l="Chọn PostgreSQL khi">Dự án mới, cần nhiều kiểu dữ liệu, extension</td></tr><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Chọn MariaDB khi">Tự cài trên Linux, muốn database hoàn toàn mã nguồn mở</td><td data-l="Chọn MySQL khi">Dùng dịch vụ cloud quản lý, hoặc phần mềm ghi rõ cần MySQL 8</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng MariaDB</h2>
+<section class="lesson"><h2>Tạo database và user</h2><p>Mỗi ứng dụng nên có user riêng, chỉ có quyền trên database của nó. Đừng để ứng dụng đăng nhập bằng root.</p><figure><figcaption>MariaDB</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> DATABASE shop CHARACTER <i class="k">SET</i> utf8mb4;
+<i class="k">CREATE</i> USER <i class="s">'shop'</i>@<i class="s">'localhost'</i> IDENTIFIED <i class="k">BY</i> <i class="s">'change-me'</i>;
+GRANT <i class="k">SELECT</i>, <i class="k">INSERT</i>, <i class="k">UPDATE</i>, <i class="k">DELETE</i> <i class="k">ON</i> shop.* TO <i class="s">'shop'</i>@<i class="s">'localhost'</i>;</code></pre></figure></section><section class="lesson"><h2>Bảng lưu lịch sử</h2><p>Thêm <code>WITH SYSTEM VERSIONING</code> thì mọi bản cũ của dòng được giữ lại, xem được dữ liệu tại một thời điểm trong quá khứ. MySQL không có tính năng này.</p><figure><figcaption>MariaDB</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> prices (
+    product_id INT <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+    price <i class="f">DECIMAL</i>(<i class="n">10</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL
+) WITH SYSTEM VERSIONING;
+<i class="k">SELECT</i> * <i class="k">FROM</i> prices
+FOR SYSTEM_TIME AS OF TIMESTAMP <i class="s">'2026-12-01 00:00:00'</i>;</code></pre></figure></section><section class="lesson"><h2>Backup</h2><p><code>--single-transaction</code> giúp dump nhất quán mà không khóa bảng InnoDB. Một bản backup chưa từng restore thử thì chưa thể tin.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mariadb-dump --single-transaction shop > shop.sql
+mariadb -e <i class="s">"CREATE DATABASE shop_test"</i>
+mariadb shop_test &lt; shop.sql</code></pre></figure></section>
+      <nav class="turn"><a href="mysql.html">Ga trước<b>MySQL</b></a><a href="sql-server.html">Ga sau<b>Microsoft SQL Server</b></a></nav></div>
+</article>
+</body>
+</html>

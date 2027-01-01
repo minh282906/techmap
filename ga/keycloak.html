@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keycloak | Bản đồ công nghệ</title>
+  <meta name="description" content="Quầy lễ tân kiểm tra thẻ cho mọi app trong công ty.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/keycloak.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Keycloak">
+  <meta property="og:description" content="Quầy lễ tân kiểm tra thẻ cho mọi app trong công ty.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/keycloak.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Keycloak</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Keycloak</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/keycloak.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キークローク</p>
+      <p class="lead">Quầy lễ tân kiểm tra thẻ cho mọi app trong công ty.</p>
+<p class="open-app"><a href="../#doc-keycloak">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Lo đăng ký, đăng nhập, quên mật khẩu, xác thực hai lớp, đăng nhập bằng Google cho mọi app của bạn. Một lần đăng nhập dùng cho nhiều app (SSO). Theo chuẩn OpenID Connect, SAML.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Keycloak</a><p>Chạy thử; Đường đi của một lần đăng nhập; API kiểm tra token</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>App chuyển người dùng sang trang đăng nhập của Keycloak, xong nhận về một mã rồi đổi lấy token có chữ ký. App chỉ cần kiểm tra chữ ký, không bao giờ thấy mật khẩu.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chế độ start-dev chỉ để thử. Dùng Authorization Code kèm PKCE cho web và mobile. Ghi redirect URI chính xác, đừng để dấu sao. Cập nhật bản vá ngay vì đây là cửa vào của mọi app.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Công ty nhiều app nội bộ, không muốn để tài khoản ở bên thứ ba.</dd></div><div><dt>Không nên dùng khi</dt><dd>App nhỏ: đăng nhập có sẵn của framework hoặc Supabase.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Miễn phí, dữ liệu người dùng nằm ở máy bạn</li><li>Đủ tính năng cho doanh nghiệp</li><li>Nối được LDAP, Active Directory</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải tự vận hành, cập nhật</li><li>Nhiều khái niệm, màn hình cài đặt dày đặc</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Hệ thống đăng nhập tự dựng, mã nguồn mở</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>realm, client, role, SSO, OpenID Connect, OAuth 2.0, SAML, access token, JWT, LDAP, passkey</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.keycloak.org/documentation" target="_blank" rel="noopener">www.keycloak.org/documentation</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Keycloak khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="auth0.html"><span class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></th>
+        <td data-l="Chọn Keycloak khi">Tự vận hành, không trả theo người dùng</td><td data-l="Chọn Auth0 khi">Muốn chạy ngay, có người lo hộ</td></tr><tr><th scope="row"><a href="vault.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>19</b></span><span>HashiCorp Vault</span></a></th>
+        <td data-l="Chọn Keycloak khi">Tài khoản cho người dùng</td><td data-l="Chọn HashiCorp Vault khi">Secret cho máy, cho app</td></tr><tr><th scope="row"><a href="supabase.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Chọn Keycloak khi">Nhiều app, chuẩn doanh nghiệp</td><td data-l="Chọn Supabase khi">Một app, cần cả database</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Keycloak</h2>
+<section class="lesson"><h2>Chạy thử</h2><p>Mở <code>http://localhost:8080</code>, tạo một realm riêng, đừng dùng realm <code>master</code> cho app.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">8080</i>:<i class="n">8080</i> \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=change-me \
+  quay.io/keycloak/keycloak:latest start-dev</code></pre></figure></section><section class="lesson"><h2>Đường đi của một lần đăng nhập</h2><p>App không bao giờ chạm tới mật khẩu.</p><figure><figcaption>Keycloak</figcaption><pre tabindex="0"><code>1. App sends the browser to Keycloak, with a random state and a PKCE challenge
+2. The user signs in on Keycloak's page
+3. Keycloak sends the browser back with a short-lived code
+4. The app swaps the code for an ID token and an access token
+5. The app calls the API with the access token
+6. The API checks signature, issuer, audience and expiry</code></pre></figure></section><section class="lesson"><h2>API kiểm tra token</h2><p>Khóa công khai lấy từ Keycloak. Phải kiểm tra cả <code>issuer</code> và <code>audience</code>, không chỉ chữ ký.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> jwt
+ISSUER = <i class="s">"http://localhost:8080/realms/shop"</i>
+keys = jwt.<i class="f">PyJWKClient</i>(f<i class="s">"{ISSUER}/protocol/openid-connect/certs"</i>)
+<i class="k">def</i> <i class="f">read_token</i>(token):
+    key = keys.<i class="f">get_signing_key_from_jwt</i>(token).key
+    <i class="k">return</i> jwt.<i class="f">decode</i>(
+        token, key, algorithms=[<i class="s">"RS256"</i>], audience=<i class="s">"shop-api"</i>, issuer=ISSUER
+    )</code></pre></figure></section>
+      <nav class="turn"><a href="zapier.html">Ga trước<b>Zapier</b></a><a href="auth0.html">Ga sau<b>Auth0</b></a></nav></div>
+</article>
+</body>
+</html>

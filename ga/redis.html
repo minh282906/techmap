@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redis | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/redis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Redis">
+  <meta property="og:description" content="Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/redis.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Redis</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Redis</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redis/redis-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レディス</p>
+      <p class="lead">Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.</p>
+<p class="open-app"><a href="../#doc-redis">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Key-value in-memory với string, hash, list, set, sorted set, stream. Lệnh thực thi tuần tự nên atomic. Persistence bằng RDB, AOF; scale bằng Sentinel, Cluster.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Redis</a><p>Cache có hạn; Kiểu dữ liệu; Giới hạn tần suất và khóa; Bộ nhớ và lưu xuống đĩa</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong RAM và lệnh được thực thi tuần tự trên một thread chính, nên từng lệnh là atomic. Persistence có hai kiểu: RDB chụp snapshot định kỳ, AOF ghi lại từng lệnh. Key có TTL sẽ tự hết hạn.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Lệnh quét toàn bộ như KEYS sẽ chặn mọi client, dùng SCAN thay thế. Đặt maxmemory và chính sách eviction khi làm cache. Nhiều key hết hạn cùng lúc dễ gây cache stampede, nên cộng thêm TTL ngẫu nhiên.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>redis-cli</figcaption><pre tabindex="0"><code><i class="k">SET</i> user:<i class="n">42</i> <i class="s">"{...}"</i> EX <i class="n">300</i>
+GET user:<i class="n">42</i>
+INCR rate:<i class="n">203.0.113.7</i>
+EXPIRE rate:<i class="n">203.0.113.7</i> <i class="n">60</i> NX</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cache, session, rate limiting, hàng đợi, bảng xếp hạng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Primary database cần durability và truy vấn quan hệ.</dd></div><div><dt>Lưu ý</dt><dd>Valkey: fork mã nguồn mở của Redis sau khi Redis đổi giấy phép năm 2024.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Latency dưới mili giây</li><li>Cấu trúc dữ liệu phong phú, lệnh atomic</li><li>TTL, pub/sub, stream có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dung lượng giới hạn bởi RAM</li><li>Lệnh O(N) chặn toàn bộ client</li><li>Có thể mất write gần nhất khi crash</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Kho dữ liệu trong RAM, nhiều kiểu cấu trúc</dd></div><div><dt>License</dt><dd>RSALv2 / SSPLv1 / AGPLv3 (Redis 8+)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>cache-aside, TTL, eviction policy (LRU/LFU), RDB/AOF persistence, pub/sub, streams, sorted set, Redis Cluster</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://redis.io" target="_blank" rel="noopener">redis.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Redis</dt><dd><a href="valkey.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Redis để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Dùng Redis để">Giữ cache, session, hàng đợi trong RAM</td><td data-l="Dùng MongoDB để">Lưu dữ liệu lâu dài, lớn hơn RAM</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Dùng Redis để">Lưu tạm dữ liệu hay đọc cho nhanh</td><td data-l="Dùng PostgreSQL để">Lưu dữ liệu chính, bền lâu</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Redis khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="valkey.html"><span class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></th>
+        <td data-l="Chọn Redis khi">Cần tính năng mới nhất và hỗ trợ từ hãng Redis</td><td data-l="Chọn Valkey khi">Cần giấy phép BSD, dùng dịch vụ của AWS, Google Cloud</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Chọn Redis khi">Dữ liệu tạm trong RAM, cấu trúc như sorted set, stream</td><td data-l="Chọn DynamoDB khi">Cần lưu bền, tự mở rộng trên AWS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Redis</h2>
+<section class="lesson"><h2>Cache có hạn</h2><p>Luôn đặt thời gian hết hạn cho cache. Quy trình cache-aside: đọc Redis, không có thì đọc database rồi ghi lại vào Redis.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">function</i> <i class="f">getUser</i>(id) {
+  <i class="k">const</i> key = <i class="s">`user:${id}`</i>;
+  <i class="k">const</i> hit = <i class="k">await</i> redis.<i class="f">get</i>(key);
+  <i class="k">if</i> (hit) <i class="k">return</i> JSON.<i class="f">parse</i>(hit);
+  <i class="k">const</i> user = <i class="k">await</i> db.users.<i class="f">find</i>(id);
+  <i class="k">await</i> redis.<i class="f">set</i>(key, JSON.<i class="f">stringify</i>(user), { EX: <i class="n">300</i> });
+  <i class="k">return</i> user;
+}</code></pre></figure></section><section class="lesson"><h2>Kiểu dữ liệu</h2><p>Hash cho object, list cho hàng đợi, set cho tập không trùng, sorted set cho bảng xếp hạng. Mỗi lệnh là atomic nên đếm không bị sai khi nhiều nơi cùng ghi.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>redis-cli HSET user:<i class="n">1</i> name <i class="t">An</i> city <i class="t">Hue</i>
+redis-cli INCR page:home:views
+redis-cli ZADD scores <i class="n">120</i> an <i class="n">95</i> binh
+redis-cli ZRANGE scores <i class="n">0</i> <i class="n">9</i> REV WITHSCORES</code></pre></figure></section><section class="lesson"><h2>Giới hạn tần suất và khóa</h2><p>Đếm theo khung thời gian để giới hạn request. Khóa bằng <code>SET NX</code> cần thời hạn và giá trị ngẫu nhiên, để chỉ người giữ khóa mới mở được.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">const</i> key = <i class="s">`rate:${ip}:${Math.floor(Date.now() / 60000)}`</i>;
+<i class="k">const</i> [count] = <i class="k">await</i> redis.<i class="f">multi</i>().<i class="f">incr</i>(key).<i class="f">expire</i>(key, <i class="n">60</i>).<i class="f">exec</i>();
+<i class="k">if</i> (count > <i class="n">100</i>) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">429</i>).<i class="f">end</i>();
+<i class="k">const</i> token = crypto.<i class="f">randomUUID</i>();
+<i class="k">const</i> locked = <i class="k">await</i> redis.<i class="f">set</i>(<i class="s">"lock:report"</i>, token, { NX: <i class="k">true</i>, PX: <i class="n">30000</i> });</code></pre></figure></section><section class="lesson"><h2>Bộ nhớ và lưu xuống đĩa</h2><p>Đặt <code>maxmemory</code> cùng chính sách xóa, nếu không Redis sẽ báo lỗi hoặc bị hệ điều hành tắt khi hết RAM. AOF giữ dữ liệu tốt hơn snapshot RDB. Không chạy <code>KEYS *</code> trên production, dùng <code>SCAN</code>.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code>maxmemory 512mb
+maxmemory-policy allkeys-lru
+appendonly yes
+appendfsync everysec</code></pre></figure></section>
+      <nav class="turn"><a href="mongodb.html">Ga trước<b>MongoDB</b></a><a href="valkey.html">Ga sau<b>Valkey</b></a></nav></div>
+</article>
+</body>
+</html>

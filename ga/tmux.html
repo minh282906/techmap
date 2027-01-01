@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmux | Bản đồ công nghệ</title>
+  <meta name="description" content="Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tmux.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="tmux">
+  <meta property="og:description" content="Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tmux.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">tmux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>tmux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tmux/tmux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ティーマックス</p>
+      <p class="lead">Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.</p>
+<p class="open-app"><a href="../#doc-tmux">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Kiến trúc client-server: server giữ session, window, pane, client attach và detach tùy ý. Process bên trong sống tiếp khi SSH đứt.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng tmux</a><p>Session; Cửa sổ và pane; Cấu hình và tự động</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một tmux server chạy nền giữ các session, terminal của bạn chỉ là client gắn vào. Khi client rời đi, shell bên trong vẫn chạy. Session chứa window, window chứa pane.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Phím mặc định là Ctrl+b rồi mới tới phím lệnh: d để rời ra, % và " để chia ô. Session mất khi máy khởi động lại, nên không dùng tmux thay cho service.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s deploy
+<i class="c"># Ctrl+b, then d  -> detach</i>
+tmux ls
+tmux attach -t deploy</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Job dài qua SSH, pair programming, layout terminal cố định.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chạy daemon production: dùng systemd hoặc container.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Session tồn tại độc lập với kết nối SSH</li><li>Script được layout, pane và phím tắt</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không sống qua reboot</li><li>Cần cấu hình thêm cho clipboard và true color</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chia và giữ nhiều phiên terminal (multiplexer)</dd></div><div><dt>License</dt><dd>ISC</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>session, window, pane, detach/attach, prefix key, remote session</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/tmux/tmux" target="_blank" rel="noopener">github.com/tmux/tmux</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn tmux khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="windows-terminal.html"><span class="code" aria-hidden="true">S<b>25</b></span><span>Windows Terminal</span></a></th>
+        <td data-l="Chọn tmux khi">Giữ phiên chạy trên server khi mất mạng</td><td data-l="Chọn Windows Terminal khi">Chia tab, chia ô trên máy mình</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng tmux</h2>
+<section class="lesson"><h2>Session</h2><p>Session chạy tiếp khi bạn thoát hoặc rớt mạng, rất hợp với việc dài qua SSH. Bấm <code>Ctrl+b</code> rồi <code>d</code> để rời ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s work
+tmux ls
+tmux attach -t work
+tmux kill-session -t work</code></pre></figure></section><section class="lesson"><h2>Cửa sổ và pane</h2><p>Mọi phím tắt bắt đầu bằng prefix <code>Ctrl+b</code>.</p><figure><figcaption>tmux</figcaption><pre tabindex="0"><code>c        new window          n / p    next / previous window
+%        split left-right    "        split top-bottom
+arrows   move between panes  z        zoom the pane
+[        scroll mode         q        leave scroll mode</code></pre></figure></section><section class="lesson"><h2>Cấu hình và tự động</h2><p>Bật chuột, đánh số từ 1, lưu nhiều dòng hơn. Script dưới đây dựng sẵn môi trường làm việc.</p><figure><figcaption>tmux</figcaption><pre tabindex="0"><code><i class="c"># ~/.tmux.conf</i>
+set -g mouse on
+set -g base-index <i class="n">1</i>
+set -g history-limit <i class="n">50000</i>
+bind r source-file ~/.tmux.conf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -d -s dev <i class="s">'npm run dev'</i>
+tmux split-window -h -t dev <i class="s">'npm test -- --watch'</i>
+tmux attach -t dev</code></pre></figure></section>
+      <nav class="turn"><a href="ripgrep.html">Ga trước<b>ripgrep (rg)</b></a><a href="pip.html">Ga sau<b>pip</b></a></nav></div>
+</article>
+</body>
+</html>

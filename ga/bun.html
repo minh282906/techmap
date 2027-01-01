@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bun | Bản đồ công nghệ</title>
+  <meta name="description" content="Cùng việc với Node.js nhưng nhanh hơn, có sẵn công cụ cài thư viện và test.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/bun.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Bun">
+  <meta property="og:description" content="Cùng việc với Node.js nhưng nhanh hơn, có sẵn công cụ cài thư viện và test.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/bun.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Bun</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bun</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bun/bun-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">バン</p>
+      <p class="lead">Cùng việc với Node.js nhưng nhanh hơn, có sẵn công cụ cài thư viện và test.</p>
+<p class="open-app"><a href="../#doc-bun">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Runtime trên JavaScriptCore, gộp package manager, bundler, test runner. Từ bản 1.5 có thêm kiểm tra kiểu, linter, formatter. Tương thích phần lớn API Node.js. Anthropic mua lại cuối 2025, vẫn là MIT.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Bun</a><p>Server và file; SQLite và shell; Cài gói, test, build</p></li></ol></section>
+      <section><h2>Node.js, Deno, Bun: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">Node.js</th><th scope="col">Deno</th><th scope="col" class="mine">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Engine</th><td data-l="Node.js">V8</td><td data-l="Deno">V8</td><td data-l="Bun" class="mine">JavaScriptCore</td></tr><tr><th scope="row">Ra đời</th><td data-l="Node.js">2009</td><td data-l="Deno">Bản 1.0 năm 2020</td><td data-l="Bun" class="mine">Bản 1.0 năm 2023</td></tr><tr><th scope="row">Chạy file</th><td data-l="Node.js"><code><span>node</span> <span>demo.js</span></code></td><td data-l="Deno"><code><span>deno</span> <span>run</span> <span>demo.js</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>demo.js</span></code></td></tr><tr><th scope="row">Chạy file .ts</th><td data-l="Node.js">Được, trừ vài cú pháp như <code><span>enum</span></code></td><td data-l="Deno">Được</td><td data-l="Bun" class="mine">Được</td></tr><tr><th scope="row">Đọc file, vào mạng</th><td data-l="Node.js">Được sẵn</td><td data-l="Deno">Phải cho phép, như <code><span>--allow-read</span></code>, <code><span>--allow-net</span></code></td><td data-l="Bun" class="mine">Được sẵn</td></tr><tr><th scope="row">Chạy script của dự án</th><td data-l="Node.js"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="Deno"><code><span>deno</span> <span>task</span> <span>dev</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Thêm thư viện</th><td data-l="Node.js"><code><span>npm</span> <span>install</span> <span>express</span></code></td><td data-l="Deno"><code><span>deno</span> <span>add</span> <span>npm:express</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>add</span> <span>express</span></code></td></tr><tr><th scope="row">Chạy test</th><td data-l="Node.js"><code><span>node</span> <span>--test</span></code></td><td data-l="Deno"><code><span>deno</span> <span>test</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>test</span></code></td></tr><tr><th scope="row">Kiểm tra kiểu</th><td data-l="Node.js">Cài TypeScript, chạy <code><span>tsc</span></code></td><td data-l="Deno"><code><span>deno</span> <span>check</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>check</span></code></td></tr><tr><th scope="row">Định dạng, tìm lỗi</th><td data-l="Node.js">Cài thêm, như Prettier, ESLint</td><td data-l="Deno"><code><span>deno</span> <span>fmt</span></code>, <code><span>deno</span> <span>lint</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>fmt</span></code>, <code><span>bun</span> <span>lint</span></code></td></tr><tr><th scope="row">Đóng thành một file chạy</th><td data-l="Node.js">Có, còn đang hoàn thiện</td><td data-l="Deno"><code><span>deno</span> <span>compile</span> <span>demo.js</span></code></td><td data-l="Bun" class="mine"><code><span>bun</span> <span>build</span> <span>--compile</span> <span>demo.js</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>Cách hoạt động</h2><p>Bun dùng JavaScriptCore của WebKit thay cho V8, transpile TypeScript ngay khi nạp file. bun install ghi lockfile dạng text và hard link từ cache.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Có thể chỉ dùng bun install hoặc bun test mà vẫn chạy production bằng Node.js. Kiểm tra kỹ native addon trước khi chuyển.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Script, CLI, CI cần nhanh, dự án mới.</dd></div><div><dt>Không nên dùng khi</dt><dd>Hệ thống quan trọng phụ thuộc package Node.js đặc thù.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Khởi động và cài package rất nhanh</li><li>Một binary thay nhiều tool</li><li>Chạy TypeScript, JSX trực tiếp</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tương thích Node.js chưa trọn vẹn</li><li>Ít được kiểm chứng ở production hơn Node.js</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Runtime JavaScript trọn bộ</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>JavaScriptCore, bundler, test runner, bun install, Bun.serve</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://bun.com" target="_blank" rel="noopener">bun.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Bun khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nodejs.html"><span class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></th>
+        <td data-l="Chọn Bun khi">Cần khởi động nhanh, cài package nhanh, bundler và test runner trong một binary</td><td data-l="Chọn Node.js khi">Production cần ổn định, có bản LTS</td></tr><tr><th scope="row"><a href="deno.html"><span class="code" aria-hidden="true">B<b>08</b></span><span>Deno</span></a></th>
+        <td data-l="Chọn Bun khi">Ưu tiên tốc độ và thay thế trực tiếp cho Node.js</td><td data-l="Chọn Deno khi">Ưu tiên bảo mật và chuẩn web API</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Bun</h2>
+<section class="lesson"><h2>Server và file</h2><p><code>Bun.serve</code> có sẵn router, <code>Bun.file</code> đọc file theo kiểu lười. Phần lớn API của Node.js cũng dùng được.</p><figure><figcaption>Bun</figcaption><pre tabindex="0"><code><i class="t">Bun</i>.<i class="f">serve</i>({
+  port: <i class="n">3000</i>,
+  routes: {
+    <i class="s">"/"</i>: () => <i class="k">new</i> <i class="f">Response</i>(<i class="t">Bun</i>.<i class="f">file</i>(<i class="s">"index.html"</i>)),
+    <i class="s">"/api/users/:id"</i>: (req) => <i class="t">Response</i>.<i class="f">json</i>({ id: req.params.id })
+  },
+  fetch: () => <i class="k">new</i> <i class="f">Response</i>(<i class="s">"Not found"</i>, { status: <i class="n">404</i> })
+});</code></pre></figure></section><section class="lesson"><h2>SQLite và shell</h2><p>Bun có sẵn SQLite và cú pháp chạy lệnh shell, giá trị chèn vào được escape tự động.</p><figure><figcaption>Bun</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Database</i> } <i class="k">from</i> <i class="s">"bun:sqlite"</i>;
+<i class="k">import</i> { $ } <i class="k">from</i> <i class="s">"bun"</i>;
+<i class="k">const</i> db = <i class="k">new</i> <i class="f">Database</i>(<i class="s">"app.db"</i>);
+db.<i class="f">run</i>(<i class="s">"CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT)"</i>);
+db.<i class="f">query</i>(<i class="s">"INSERT INTO notes (body) VALUES (?)"</i>).<i class="f">run</i>(<i class="s">"hello"</i>);
+console.<i class="f">log</i>(db.<i class="f">query</i>(<i class="s">"SELECT * FROM notes"</i>).<i class="f">all</i>());
+<i class="k">const</i> branch = <i class="k">await</i> $<i class="s">`git branch --show-current`</i>.<i class="f">text</i>();</code></pre></figure></section><section class="lesson"><h2>Cài gói, test, build</h2><p>Có thể chỉ dùng từng phần, ví dụ <code>bun install</code> cho dự án vẫn chạy bằng Node.js.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bun install
+bun test --watch
+bun build ./src/index.ts --outdir dist --minify
+bun build ./cli.ts --compile --outfile mycli</code></pre></figure></section>
+      <nav class="turn"><a href="deno.html">Ga trước<b>Deno</b></a><a href="nestjs.html">Ga sau<b>NestJS</b></a></nav></div>
+</article>
+</body>
+</html>

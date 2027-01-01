@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTofu | Bản đồ công nghệ</title>
+  <meta name="description" content="Terraform phiên bản của cộng đồng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opentofu.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenTofu">
+  <meta property="og:description" content="Terraform phiên bản của cộng đồng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opentofu.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">OpenTofu</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenTofu</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opentofu.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープントーフ</p>
+      <p class="lead">Terraform phiên bản của cộng đồng.</p>
+<p class="open-app"><a href="../#doc-opentofu">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Dùng cùng ngôn ngữ HCL, cùng provider, đổi lệnh terraform thành tofu là chạy. Có thêm mã hóa file state. Do Linux Foundation quản lý.</p>
+      <section><h2>Lịch sử</h2><p>Tháng 8/2023 HashiCorp đổi giấy phép Terraform từ MPL sang BSL. Cộng đồng tách ra làm OpenTofu, vào Linux Foundation tháng 9 cùng năm.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenTofu</a><p>Ba lệnh chính; Khai báo hạ tầng; Chuyển từ Terraform</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>OpenTofu đọc file .tf, so với state và hạ tầng thật rồi lập kế hoạch thay đổi, giống Terraform vì cùng gốc mã nguồn trước bản 1.6.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chuyển từ Terraform thì sao lưu state trước, chạy tofu plan phải thấy không có thay đổi. Khóa phiên bản provider. Không commit file state vì có thể chứa mật khẩu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án hạ tầng mới, muốn tránh giấy phép BSL.</dd></div><div><dt>Không nên dùng khi</dt><dd>Công ty đã trả tiền cho HCP Terraform.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn mở thật sự</li><li>Gần như thay thẳng Terraform</li><li>Mã hóa state có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tính năng mới hai bên bắt đầu khác nhau</li><li>Không dùng được HCP Terraform</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bản mã nguồn mở tách ra từ Terraform</dd></div><div><dt>License</dt><dd>MPL-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>HCL, provider, resource, state, plan, apply, module, backend, state encryption, drift</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://opentofu.org/docs/" target="_blank" rel="noopener">opentofu.org/docs/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="terraform.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OpenTofu khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="terraform.html"><span class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></th>
+        <td data-l="Chọn OpenTofu khi">Cần giấy phép mở, mã hóa state</td><td data-l="Chọn Terraform khi">Dùng HCP Terraform, được HashiCorp hỗ trợ</td></tr><tr><th scope="row"><a href="ansible.html"><span class="code" aria-hidden="true">C<b>18</b></span><span>Ansible</span></a></th>
+        <td data-l="Chọn OpenTofu khi">Tạo máy, mạng, database</td><td data-l="Chọn Ansible khi">Cài đặt bên trong máy</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng OpenTofu</h2>
+<section class="lesson"><h2>Ba lệnh chính</h2><p>Luôn đọc <code>plan</code> trước khi <code>apply</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tofu init
+tofu plan -out=tfplan
+tofu apply tfplan</code></pre></figure></section><section class="lesson"><h2>Khai báo hạ tầng</h2><p>Ví dụ chạy Nginx bằng Docker, thử được ngay trên máy.</p><figure><figcaption>OpenTofu</figcaption><pre tabindex="0"><code>terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0"
+    }
+  }
+}
+resource "docker_image" "nginx" {
+  name = "nginx:alpine"
+}
+resource "docker_container" "web" {
+  name  = "web"
+  image = docker_image.nginx.image_id
+  ports {
+    internal = 80
+    external = 8080
+    ip       = "127.0.0.1"
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Chuyển từ Terraform</h2><p>Kế hoạch phải báo không có gì thay đổi. Nếu có thì dừng lại xem.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cp terraform.tfstate terraform.tfstate.backup
+tofu init
+tofu plan        <i class="c"># expect: No changes</i></code></pre></figure></section>
+      <nav class="turn"><a href="terraform.html">Ga trước<b>Terraform</b></a><a href="ansible.html">Ga sau<b>Ansible</b></a></nav></div>
+</article>
+</body>
+</html>

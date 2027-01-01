@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datadog | Bản đồ công nghệ</title>
+  <meta name="description" content="Phòng điều khiển thuê ngoài cho cả hệ thống.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/datadog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Datadog">
+  <meta property="og:description" content="Phòng điều khiển thuê ngoài cho cả hệ thống.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/datadog.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Datadog</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Datadog</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/datadog/datadog-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">データドッグ</p>
+      <p class="lead">Phòng điều khiển thuê ngoài cho cả hệ thống.</p>
+<p class="open-app"><a href="../#doc-datadog">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Gom số liệu, log, trace, lỗi trình duyệt, bảo mật vào một trang. Cài agent lên máy là có dữ liệu. Nối sẵn hàng trăm dịch vụ.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Datadog</a><p>Chạy agent bằng Docker; Gửi số liệu riêng; Theo dõi app Node.js</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Agent trên mỗi máy thu số liệu, log, trace rồi gửi về Datadog. Mọi dữ liệu mang chung các tag như service, env, version nên từ một biểu đồ bấm sang đúng log lúc đó.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thống nhất ba tag service, env, version từ đầu. Số liệu tự tạo có nhiều giá trị tag là nguồn gây tốn tiền nhất. Lọc bớt log trước khi lưu, đặt cảnh báo chi phí.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Công ty không muốn tự vận hành hệ thống giám sát.</dd></div><div><dt>Không nên dùng khi</dt><dd>Muốn tiết kiệm, tự dựng: Prometheus, Grafana, Loki.</dd></div><div><dt>Lưu ý</dt><dd>Cùng loại: New Relic, Dynatrace, Grafana Cloud.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đủ hết trong một nơi</li><li>Cài nhanh, có sẵn dashboard</li><li>Cảnh báo thông minh</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Rất đắt khi hệ thống lớn</li><li>Giá nhiều khoản, khó đoán</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Theo dõi mọi thứ trong một dịch vụ trả phí</dd></div><div><dt>License</dt><dd>Dịch vụ trả phí</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Agent, APM, tag, monitor, dashboard, RUM, custom metric, SLO, DogStatsD, log indexing</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.datadoghq.com" target="_blank" rel="noopener">docs.datadoghq.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Datadog khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="grafana.html"><span class="code" aria-hidden="true">M<b>02</b></span><span>Grafana</span></a></th>
+        <td data-l="Chọn Datadog khi">Trả tiền, có người lo hộ</td><td data-l="Chọn Grafana khi">Tự dựng, chi phí thấp</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Chọn Datadog khi">Cả hệ thống</td><td data-l="Chọn Sentry khi">Lỗi trong app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Datadog</h2>
+<section class="lesson"><h2>Chạy agent bằng Docker</h2><p>Khóa lấy từ biến môi trường. <code>DD_SITE</code> tùy vùng bạn đăng ký.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name dd-agent \
+  -e DD_API_KEY -e DD_SITE=datadoghq.com \
+  -v /<i class="k">var</i>/run/docker.sock:/<i class="k">var</i>/run/docker.sock:ro \
+  -v /proc/:/host/proc/:ro \
+  -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro \
+  -p <i class="n">127.0.0.1</i>:<i class="n">8125</i>:<i class="n">8125</i>/udp \
+  -e DD_DOGSTATSD_NON_LOCAL_TRAFFIC=<i class="k">true</i> \
+  gcr.io/datadoghq/agent:<i class="n">7</i></code></pre></figure></section><section class="lesson"><h2>Gửi số liệu riêng</h2><p>Tag chỉ nên có ít giá trị. Đừng đưa mã người dùng vào tag.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> datadog <i class="k">import</i> initialize, statsd
+<i class="f">initialize</i>(statsd_host=<i class="s">"127.0.0.1"</i>, statsd_port=<i class="n">8125</i>)
+statsd.<i class="f">increment</i>(<i class="s">"shop.orders"</i>, tags=[<i class="s">"env:dev"</i>, <i class="s">"payment:card"</i>])
+statsd.<i class="f">histogram</i>(<i class="s">"shop.order_value"</i>, <i class="n">250</i>, tags=[<i class="s">"env:dev"</i>])</code></pre></figure></section><section class="lesson"><h2>Theo dõi app Node.js</h2><p>Nạp <code>dd-trace</code> trước mọi thứ khác, không cần sửa code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install dd-trace
+DD_SERVICE=shop DD_ENV=dev DD_VERSION=<i class="n">1.4.0</i> \
+  node --import dd-trace/initialize.mjs server.js</code></pre></figure></section>
+      <nav class="turn"><a href="jaeger.html">Ga trước<b>Jaeger</b></a><a href="google-analytics.html">Ga sau<b>Google Analytics</b></a></nav></div>
+</article>
+</body>
+</html>

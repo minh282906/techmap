@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matplotlib | Bản đồ công nghệ</title>
+  <meta name="description" content="Vẽ biểu đồ đường, cột, tròn từ số liệu bằng code Python.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/matplotlib.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Matplotlib">
+  <meta property="og:description" content="Vẽ biểu đồ đường, cột, tròn từ số liệu bằng code Python.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/matplotlib.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Matplotlib</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Matplotlib</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/matplotlib/matplotlib-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マットプロットリブ</p>
+      <p class="lead">Vẽ biểu đồ đường, cột, tròn từ số liệu bằng code Python.</p>
+<p class="open-app"><a href="../#doc-matplotlib">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Vẽ đường, cột, điểm, histogram, bản đồ nhiệt và xuất ra PNG, SVG, PDF. Chỉnh được từng chi tiết trên hình. pandas và Seaborn dùng nó để vẽ bên dưới.</p>
+      <section><h2>Lịch sử</h2><p>John D. Hunter viết năm 2003 khi phân tích tín hiệu não (EEG), vì muốn vẽ được như MATLAB mà lập trình bằng Python. Bộ lệnh pyplot giống MATLAB là do vậy. Ông mất năm 2012, cộng đồng tiếp tục phát triển.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Matplotlib</a><p>Biểu đồ đầu tiên; Nhiều biểu đồ trong một hình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một hình là một Figure, chứa một hay nhiều Axes, mỗi Axes là một khung biểu đồ có trục riêng. Mọi thứ thấy trên hình đều là object gọi là Artist. Backend lo phần xuất: ra cửa sổ, ra notebook hoặc ra file.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu bằng fig, ax = plt.subplots() rồi gọi hàm trên ax, đừng trộn với kiểu plt.plot. Đặt tên trục kèm đơn vị. Vẽ nhiều hình trong vòng lặp thì gọi plt.close để khỏi tốn RAM. Dùng SVG hoặc PDF khi cần phóng to.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Biểu đồ cho phân tích dữ liệu, báo cáo, bài báo.</dd></div><div><dt>Không nên dùng khi</dt><dd>Biểu đồ tương tác trên web: Plotly, D3.js. Biểu đồ thống kê đẹp sẵn: Seaborn.</dd></div><div><dt>Lưu ý</dt><dd>Code trên mạng hay trộn hai kiểu plt.plot và ax.plot. Kiểu ax rõ ràng hơn khi có nhiều biểu đồ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Vẽ được gần như mọi loại biểu đồ 2D</li><li>Xuất hình đủ nét cho báo cáo, bài báo khoa học</li><li>Nhiều thư viện khác vẽ dựa trên nó</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Muốn đẹp phải chỉnh nhiều dòng</li><li>Có hai kiểu viết, dễ lẫn khi chép code</li><li>Hình tĩnh, tương tác hạn chế</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện vẽ biểu đồ nền tảng của Python</dd></div><div><dt>License</dt><dd>Matplotlib License (BSD-style)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Figure, Axes, Artist, pyplot, backend, colormap, SVG</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://matplotlib.org" target="_blank" rel="noopener">matplotlib.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="numpy.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></dd></div><div><dt>Các ga dựa trên Matplotlib</dt><dd><a href="seaborn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>06</b></span><span>Seaborn</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Matplotlib để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Dùng Matplotlib để">Vẽ kết quả thành hình</td><td data-l="Dùng pandas để">Đọc, lọc, tính bảng số liệu</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Matplotlib khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="seaborn.html"><span class="code" aria-hidden="true">L<b>06</b></span><span>Seaborn</span></a></th>
+        <td data-l="Chọn Matplotlib khi">Cần kiểm soát từng chi tiết trên hình</td><td data-l="Chọn Seaborn khi">Muốn biểu đồ thống kê đẹp nhanh từ bảng pandas</td></tr><tr><th scope="row"><a href="plotly.html"><span class="code" aria-hidden="true">L<b>09</b></span><span>Plotly</span></a></th>
+        <td data-l="Chọn Matplotlib khi">Hình tĩnh, cần chỉnh từng chi tiết</td><td data-l="Chọn Plotly khi">Biểu đồ tương tác trên web</td></tr><tr><th scope="row"><a href="d3.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>25</b></span><span>D3.js</span></a></th>
+        <td data-l="Chọn Matplotlib khi">Vẽ bằng Python, xuất ra file ảnh cho báo cáo</td><td data-l="Chọn D3.js khi">Biểu đồ tương tác, chạy động trên trang web</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Matplotlib</h2>
+<section class="lesson"><h2>Biểu đồ đầu tiên</h2><p><code>fig</code> là cả hình, <code>ax</code> là khung biểu đồ. Đặt tiêu đề, tên trục, chú thích rồi lưu. Trong file .py thì gọi thêm <code>plt.show()</code> để mở cửa sổ xem.</p><figure><figcaption>Matplotlib</figcaption><pre tabindex="0"><code><i class="k">import</i> matplotlib.pyplot <i class="k">as</i> plt
+months = [<i class="s">"Jan"</i>, <i class="s">"Feb"</i>, <i class="s">"Mar"</i>, <i class="s">"Apr"</i>]
+sales = [<i class="n">120</i>, <i class="n">150</i>, <i class="n">90</i>, <i class="n">180</i>]
+fig, ax = plt.<i class="f">subplots</i>(figsize=(<i class="n">6</i>, <i class="n">4</i>), layout=<i class="s">"constrained"</i>)
+ax.<i class="f">plot</i>(months, sales, marker=<i class="s">"o"</i>, label=<i class="s">"Shop A"</i>)
+ax.<i class="f">set</i>(title=<i class="s">"Sales"</i>, xlabel=<i class="s">"Month"</i>, ylabel=<i class="s">"Orders"</i>)
+ax.<i class="f">legend</i>()
+fig.<i class="f">savefig</i>(<i class="s">"sales.png"</i>, dpi=<i class="n">200</i>)</code></pre></figure></section><section class="lesson"><h2>Nhiều biểu đồ trong một hình</h2><p><code>subplots(1, 2)</code> tạo một hàng hai khung. Histogram cho thấy dữ liệu phân bố ra sao, scatter cho thấy hai đại lượng có liên quan không.</p><figure><figcaption>Matplotlib</figcaption><pre tabindex="0"><code><i class="k">import</i> matplotlib.pyplot <i class="k">as</i> plt
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">0</i>)
+data = rng.<i class="f">normal</i>(size=<i class="n">500</i>)
+fig, (left, right) = plt.<i class="f">subplots</i>(<i class="n">1</i>, <i class="n">2</i>, figsize=(<i class="n">8</i>, <i class="n">3</i>), layout=<i class="s">"constrained"</i>)
+left.<i class="f">hist</i>(data, bins=<i class="n">30</i>)
+right.<i class="f">scatter</i>(data[:-<i class="n">1</i>], data[<i class="n">1</i>:], s=<i class="n">8</i>, alpha=<i class="n">0.5</i>)
+fig.<i class="f">savefig</i>(<i class="s">"two.svg"</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="pandas.html">Ga trước<b>pandas</b></a><a href="seaborn.html">Ga sau<b>Seaborn</b></a></nav></div>
+</article>
+</body>
+</html>

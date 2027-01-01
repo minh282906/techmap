@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAX | Bản đồ công nghệ</title>
+  <meta name="description" content="Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jax.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="JAX">
+  <meta property="og:description" content="Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jax.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">JAX</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JAX</h1><img class="logo" src="../icons/jax.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジャックス</p>
+      <p class="lead">Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.</p>
+<p class="open-app"><a href="../#doc-jax">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">API kiểu NumPy cộng các phép biến đổi hàm: grad, jit, vmap. Biên dịch bằng XLA cho CPU, GPU, TPU. Google DeepMind dùng nhiều.</p>
+      <section><h2>Lịch sử</h2><p>Nhóm nghiên cứu ở Google phát hành năm 2018, nối tiếp Autograd, thư viện tính đạo hàm cho code NumPy. Google DeepMind dùng JAX cho nhiều nghiên cứu lớn.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Biến đổi hàm</a><p>NumPy trên GPU và TPU; grad; jit; vmap</p></li><li><a class="" href="#chuong-2">Dùng thật</a><p>Số ngẫu nhiên; Mạng nơ-ron với Flax và Optax; Nhiều thiết bị</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>jit chạy hàm một lần với giá trị giả để ghi lại các phép tính, rồi XLA tối ưu và biên dịch. Bản đã biên dịch được dùng lại khi shape và dtype không đổi.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>if và for phụ thuộc giá trị mảng phải viết bằng lax.cond, lax.scan khi dùng jit. Số ngẫu nhiên cần truyền key tường minh. Trên Windows, GPU chỉ chạy qua WSL2.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nghiên cứu, mô phỏng khoa học, train trên TPU.</dd></div><div><dt>Không nên dùng khi</dt><dd>Người mới hoặc cần nhiều model có sẵn: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất nhanh trên TPU và cụm máy lớn</li><li>Biến đổi hàm ghép được với nhau</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải viết hàm thuần, mảng bất biến</li><li>Ít model sẵn hơn PyTorch</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Tính toán số với autograd và XLA</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>grad, jit, vmap, XLA, TPU, Flax, Optax</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.jax.dev" target="_blank" rel="noopener">docs.jax.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Các ga dựa trên JAX</dt><dd><a href="keras.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn JAX khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Chọn JAX khi">Huấn luyện trên TPU, thích viết hàm thuần, cần biến đổi như vmap</td><td data-l="Chọn PyTorch khi">Cần nhiều model có sẵn, dễ debug</td></tr><tr><th scope="row"><a href="tensorflow.html"><span class="code" aria-hidden="true">L<b>15</b></span><span>TensorFlow</span></a></th>
+        <td data-l="Chọn JAX khi">Nghiên cứu, tính toán khoa học, thích code kiểu NumPy</td><td data-l="Chọn TensorFlow khi">Cần pipeline deploy trưởng thành, chạy trên mobile</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Chọn JAX khi">Muốn tự viết phép tính và kiểm soát việc biên dịch</td><td data-l="Chọn Keras khi">Muốn layer, optimizer, callback có sẵn</td></tr><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Chọn JAX khi">Cần gradient, vmap, biên dịch XLA cho GPU, TPU</td><td data-l="Chọn NumPy khi">Code đơn giản, sửa mảng tại chỗ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Biến đổi hàm</h2>
+<section class="lesson"><h2>NumPy trên GPU và TPU</h2><p><code>jax.numpy</code> gần giống NumPy nhưng mảng không sửa được: thay <code>x[0] = 1</code> bằng <code>x.at[0].set(1)</code>. Số thực mặc định là <code>float32</code>. JAX không có GPU trên Windows, phải dùng WSL2 hoặc Linux.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> jax
+<i class="k">import</i> jax.numpy <i class="k">as</i> jnp
+x = jnp.<i class="f">arange</i>(<i class="n">5.0</i>)
+y = x.at[<i class="n">0</i>].<i class="f">set</i>(<i class="n">10.0</i>)
+<i class="f">print</i>(x, y, jax.<i class="f">devices</i>())</code></pre></figure></section><section class="lesson"><h2>grad</h2><p>Biến một hàm thành hàm tính đạo hàm của nó. Hàm phải thuần: chỉ phụ thuộc tham số, không sửa gì bên ngoài. <code>value_and_grad</code> trả về cả hai.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">loss</i>(w, x, y):
+    <i class="k">return</i> jnp.<i class="f">mean</i>((x @ w - y) ** <i class="n">2</i>)
+gradient = jax.<i class="f">grad</i>(loss)              <i class="c"># with respect to the first argument</i>
+value, g = jax.<i class="f">value_and_grad</i>(loss)(w, x, y)</code></pre></figure></section><section class="lesson"><h2>jit</h2><p>Biên dịch hàm bằng XLA. Lần đầu chậm vì phải biên dịch, và biên dịch lại khi hình dạng đầu vào đổi. Không rẽ nhánh <code>if</code> theo giá trị của mảng được, dùng <code>jnp.where</code> hoặc <code>lax.cond</code>. Đo thời gian phải gọi <code>block_until_ready</code>.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>@jax.jit
+<i class="k">def</i> <i class="f">step</i>(w, x, y):
+    <i class="k">return</i> w - <i class="n">0.1</i> * jax.<i class="f">grad</i>(loss)(w, x, y)
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">100</i>):
+    w = <i class="f">step</i>(w, x, y)
+w.<i class="f">block_until_ready</i>()</code></pre></figure></section><section class="lesson"><h2>vmap</h2><p>Viết hàm cho một mẫu, <code>vmap</code> cho phiên bản chạy cả batch. <code>in_axes</code> nói tham số nào có chiều batch.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">predict</i>(w, sample):
+    <i class="k">return</i> jnp.<i class="f">dot</i>(w, sample)
+batch_predict = jax.<i class="f">vmap</i>(predict, in_axes=(<i class="k">None</i>, <i class="n">0</i>))
+per_sample_grads = jax.<i class="f">vmap</i>(jax.<i class="f">grad</i>(loss_one), in_axes=(<i class="k">None</i>, <i class="n">0</i>, <i class="n">0</i>))(w, xs, ys)</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Dùng thật</h2>
+<section class="lesson"><h2>Số ngẫu nhiên</h2><p>Không có seed toàn cục. Bạn cầm một <code>key</code> và tách ra cho mỗi lần dùng; dùng lại key cũ sẽ ra đúng số cũ.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>key = jax.random.<i class="f">key</i>(<i class="n">42</i>)
+key, sub = jax.random.<i class="f">split</i>(key)
+w = jax.random.<i class="f">normal</i>(sub, (<i class="n">3</i>,))</code></pre></figure></section><section class="lesson"><h2>Mạng nơ-ron với Flax và Optax</h2><p>JAX chỉ lo phần tính toán. Flax NNX cho layer, Optax cho optimizer, Orbax để lưu.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> optax
+<i class="k">from</i> flax <i class="k">import</i> nnx
+<i class="k">class</i> <i class="f">MLP</i>(nnx.<i class="t">Module</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, rngs: nnx.<i class="t">Rngs</i>):
+        <i class="k">self</i>.a = nnx.<i class="f">Linear</i>(<i class="n">784</i>, <i class="n">128</i>, rngs=rngs)
+        <i class="k">self</i>.b = nnx.<i class="f">Linear</i>(<i class="n">128</i>, <i class="n">10</i>, rngs=rngs)
+    <i class="k">def</i> <i class="f">__call__</i>(<i class="k">self</i>, x):
+        <i class="k">return</i> <i class="k">self</i>.<i class="f">b</i>(nnx.<i class="f">relu</i>(<i class="k">self</i>.<i class="f">a</i>(x)))
+model = <i class="f">MLP</i>(nnx.<i class="f">Rngs</i>(<i class="n">0</i>))
+optimizer = nnx.<i class="f">Optimizer</i>(model, optax.<i class="f">adamw</i>(<i class="n">1e-3</i>), wrt=nnx.<i class="t">Param</i>)
+@nnx.jit
+<i class="k">def</i> <i class="f">train_step</i>(model, optimizer, x, y):
+    <i class="k">def</i> <i class="f">loss_fn</i>(m):
+        <i class="k">return</i> optax.<i class="f">softmax_cross_entropy_with_integer_labels</i>(<i class="f">m</i>(x), y).<i class="f">mean</i>()
+    loss, grads = nnx.<i class="f">value_and_grad</i>(loss_fn)(model)
+    optimizer.<i class="f">update</i>(model, grads)
+    <i class="k">return</i> loss</code></pre></figure></section><section class="lesson"><h2>Nhiều thiết bị</h2><p>Khai báo cách chia mảng trên các GPU hoặc TPU, <code>jit</code> tự sinh phần trao đổi dữ liệu.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">from</i> jax.sharding <i class="k">import</i> <i class="t">NamedSharding</i>, <i class="t">PartitionSpec</i>
+mesh = jax.<i class="f">make_mesh</i>((jax.<i class="f">device_count</i>(),), (<i class="s">"batch"</i>,))
+x = jax.<i class="f">device_put</i>(x, <i class="f">NamedSharding</i>(mesh, <i class="f">PartitionSpec</i>(<i class="s">"batch"</i>)))
+w = <i class="f">step</i>(w, x, y)</code></pre></figure></section>
+      <nav class="turn"><a href="keras.html">Ga trước<b>Keras</b></a><a href="huggingface.html">Ga sau<b>Hugging Face</b></a></nav></div>
+</article>
+</body>
+</html>

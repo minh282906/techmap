@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaeger | Bản đồ công nghệ</title>
+  <meta name="description" content="Camera hành trình cho một request.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jaeger.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Jaeger">
+  <meta property="og:description" content="Camera hành trình cho một request.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jaeger.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Jaeger</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jaeger</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jaegertracing/jaegertracing-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イェーガー</p>
+      <p class="lead">Camera hành trình cho một request.</p>
+<p class="open-app"><a href="../#doc-jaeger">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Hiện từng chặng của request dưới dạng thanh thời gian: service nào chậm, lỗi bắt đầu từ đâu. Nhận dữ liệu từ OpenTelemetry.</p>
+      <section><h2>Lịch sử</h2><p>Uber viết năm 2015, đặt theo từ tiếng Đức nghĩa là thợ săn. Vào CNCF năm 2017. Bản 2 dựng lại trên OpenTelemetry Collector.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jaeger</a><p>Chạy thử; Gửi trace từ Python; Đọc một trace</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi request mang một trace ID đi qua mọi service. Mỗi việc làm ra một span có giờ bắt đầu, kết thúc, span cha. Jaeger ghép các span cùng mã thành một cây.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Hệ thống lớn chỉ nên lấy mẫu một phần, nhưng giữ hết các request lỗi, chậm. Ghi trace ID vào log để nhảy qua lại. Đừng đưa dữ liệu cá nhân vào span.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Hệ thống nhiều service gọi nhau.</dd></div><div><dt>Không nên dùng khi</dt><dd>Một app duy nhất: log và Sentry là đủ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thấy ngay chỗ chậm</li><li>Vẽ được sơ đồ service gọi nhau</li><li>Miễn phí, tự chạy được</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải gắn OpenTelemetry vào từng service</li><li>Cần nơi lưu riêng khi chạy thật</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Theo dấu một request qua nhiều service</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>trace, span, parent span, trace ID, sampling, OTLP, context propagation, service graph, latency</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.jaegertracing.io/docs/latest/" target="_blank" rel="noopener">www.jaegertracing.io/docs/latest/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Jaeger khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Chọn Jaeger khi">Lưu, xem trace</td><td data-l="Chọn OpenTelemetry khi">Tạo, gửi trace từ app</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Chọn Jaeger khi">Chỗ chậm giữa các service</td><td data-l="Chọn Sentry khi">Lỗi trong code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Jaeger</h2>
+<section class="lesson"><h2>Chạy thử</h2><p>Mở <code>http://localhost:16686</code>. Cổng 4318 nhận dữ liệu OpenTelemetry.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name jaeger \
+  -p <i class="n">127.0.0.1</i>:<i class="n">16686</i>:<i class="n">16686</i> \
+  -p <i class="n">127.0.0.1</i>:<i class="n">4318</i>:<i class="n">4318</i> \
+  cr.jaegertracing.io/jaegertracing/jaeger:<i class="n">2.23.0</i></code></pre></figure></section><section class="lesson"><h2>Gửi trace từ Python</h2><p>Hai span lồng nhau, trong Jaeger hiện thành hai thanh.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install opentelemetry-sdk opentelemetry-exporter-otlp-proto-http</i>
+<i class="k">import</i> time
+<i class="k">from</i> opentelemetry <i class="k">import</i> trace
+<i class="k">from</i> opentelemetry.exporter.otlp.proto.http.trace_exporter <i class="k">import</i> OTLPSpanExporter
+<i class="k">from</i> opentelemetry.sdk.resources <i class="k">import</i> <i class="t">Resource</i>
+<i class="k">from</i> opentelemetry.sdk.trace <i class="k">import</i> <i class="t">TracerProvider</i>
+<i class="k">from</i> opentelemetry.sdk.trace.export <i class="k">import</i> <i class="t">BatchSpanProcessor</i>
+provider = <i class="f">TracerProvider</i>(resource=<i class="t">Resource</i>.<i class="f">create</i>({<i class="s">"service.name"</i>: <i class="s">"shop"</i>}))
+provider.<i class="f">add_span_processor</i>(<i class="f">BatchSpanProcessor</i>(<i class="f">OTLPSpanExporter</i>()))
+trace.<i class="f">set_tracer_provider</i>(provider)
+tracer = trace.<i class="f">get_tracer</i>(<i class="s">"shop"</i>)
+<i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"checkout"</i>):
+    <i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"query-database"</i>):
+        time.<i class="f">sleep</i>(<i class="n">0.2</i>)
+provider.<i class="f">shutdown</i>()  <i class="c"># send what is left</i></code></pre></figure></section><section class="lesson"><h2>Đọc một trace</h2><p>Ba hình dạng hay gặp.</p><figure><figcaption>Jaeger</figcaption><pre tabindex="0"><code>One long bar            that step itself is slow
+Many short bars in a row  N+1 queries: fetch them together
+Gap between bars        waiting for a queue, a lock or the network</code></pre></figure></section>
+      <nav class="turn"><a href="loki.html">Ga trước<b>Grafana Loki</b></a><a href="datadog.html">Ga sau<b>Datadog</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caddy | Bản đồ công nghệ</title>
+  <meta name="description" content="Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/caddy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Caddy">
+  <meta property="og:description" content="Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/caddy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Caddy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Caddy</h1><img class="logo" src="../icons/caddy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キャディ</p>
+      <p class="lead">Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.</p>
+<p class="open-app"><a href="../#doc-caddy">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Viết bằng Go, tích hợp ACME client để cấp và gia hạn chứng chỉ. Caddyfile chuyển thành JSON config, cập nhật qua admin API không downtime. Có HTTP/3.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Caddy</a><p>Caddyfile; Chia route và header; Chạy và kiểm tra</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đọc từng dòng; Đường dẫn không khớp</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Caddy viết bằng Go, mỗi kết nối do goroutine xử lý. Khi thấy một tên miền trong cấu hình, Caddy dùng giao thức ACME xin chứng chỉ, tự gia hạn và tự chuyển HTTP sang HTTPS. Caddyfile được chuyển thành cấu hình JSON, nạp lại không làm rớt kết nối.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>DNS phải trỏ đúng về server và cổng 80, 443 phải mở thì mới xin được chứng chỉ. Giữ lại thư mục dữ liệu của Caddy khi chạy bằng Docker, nếu không sẽ xin lại liên tục và chạm rate limit của Let's Encrypt.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>/etc/caddy/Caddyfile</figcaption><pre tabindex="0"><code>app1.example.com {
+	encode zstd gzip
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+}
+app2.example.com {
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8001</i>
+}
+<i class="c"># caddy validate --config /etc/caddy/Caddyfile</i>
+<i class="c"># sudo systemctl reload caddy</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>VPS nhiều app cần TLS không cấu hình tay, môi trường nội bộ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần module Nginx đặc thù hoặc tuning cache sâu.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tự cấp và gia hạn HTTPS qua ACME</li><li>Caddyfile ngắn, mặc định an toàn</li><li>HTTP/2 và HTTP/3 sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Plugin phải build lại binary bằng xcaddy</li><li>Rate limiting không có trong bản chuẩn</li><li>Ít tài liệu tuning hơn Nginx</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web server và reverse proxy, automatic HTTPS</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>automatic HTTPS, ACME, Let's Encrypt/ZeroSSL, Caddyfile, HTTP/3 (QUIC), TLS termination, admin API, goroutine-based</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://caddyserver.com" target="_blank" rel="noopener">caddyserver.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Caddy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn Caddy khi">Muốn HTTPS tự động và file cấu hình vài dòng</td><td data-l="Chọn Nginx khi">Cần hiệu năng đã kiểm chứng, cấu hình chi tiết, tài liệu nhiều</td></tr><tr><th scope="row"><a href="apache.html"><span class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></th>
+        <td data-l="Chọn Caddy khi">Dựng server mới, ít thời gian cấu hình</td><td data-l="Chọn Apache HTTP Server khi">Phụ thuộc module và cấu hình Apache có sẵn</td></tr><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Chọn Caddy khi">Vài app trên một server, cấu hình bằng file</td><td data-l="Chọn Traefik khi">Docker hoặc Kubernetes nhiều service, cần service discovery</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Caddy</h2>
+<section class="lesson"><h2>Caddyfile</h2><p>Ghi tên miền là Caddy tự xin và gia hạn chứng chỉ. DNS phải trỏ đúng, cổng 80 và 443 phải mở.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+	encode zstd gzip
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">3000</i>
+}
+docs.example.com {
+	root * /srv/docs
+	file_server
+}</code></pre></figure></section><section class="lesson"><h2>Chia route và header</h2><p><code>handle_path</code> cắt tiền tố trước khi chuyển tiếp, <code>handle</code> thì giữ nguyên. App một trang dùng <code>try_files</code>.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>example.com {
+	header <i class="t">Strict</i>-<i class="t">Transport</i>-<i class="t">Security</i> max-age=<i class="n">31536000</i>
+	handle_path /api/* {
+		reverse_proxy api1:<i class="n">3000</i> api2:<i class="n">3000</i> {
+			health_uri /health
+		}
+	}
+	handle {
+		root * /srv/app
+		try_files {path} /index.html
+		file_server
+	}
+}</code></pre></figure></section><section class="lesson"><h2>Chạy và kiểm tra</h2><p>Reload không làm rớt kết nối. Giữ thư mục dữ liệu của Caddy khi chạy bằng Docker, nếu mất thì phải xin lại chứng chỉ và dễ chạm giới hạn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>caddy validate --config /etc/caddy/<i class="t">Caddyfile</i>
+caddy fmt --overwrite /etc/caddy/<i class="t">Caddyfile</i>
+sudo systemctl reload caddy
+caddy reverse-proxy --from localhost:<i class="n">8443</i> --to localhost:<i class="n">3000</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+<section class="lesson"><h2>Đọc từng dòng</h2><p>Cấu hình này chặn trang quản trị từ Internet, giới hạn dung lượng tải lên rồi chuyển vào app. Lưu ý: chặn ở Caddy chỉ có tác dụng khi app nghe ở <code>127.0.0.1</code>. Nếu app nghe ở <code>0.0.0.0:8000</code> thì ai cũng vào thẳng được.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+	respond /admin/* <i class="n">404</i>
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -I https://shop.example.com/admin/
+sudo ss -tlnp | grep <i class="n">8000</i></code></pre></figure></section><section class="lesson"><h2>Đường dẫn không khớp</h2><p><code>/admin/*</code> không khớp <code>/admin</code> không có dấu gạch chéo cuối, nên khai cả hai. App chạy sau proxy còn phải tin header <code>X-Forwarded-Proto</code>, nếu không sẽ tạo link <code>http</code>. Với Django là hai dòng dưới.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>@admin path /admin /admin/*
+respond @admin <i class="n">404</i></code></pre></figure><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>SECURE_PROXY_SSL_HEADER = (<i class="s">"HTTP_X_FORWARDED_PROTO"</i>, <i class="s">"https"</i>)
+CSRF_TRUSTED_ORIGINS = [<i class="s">"https://shop.example.com"</i>]</code></pre></figure></section>
+      <nav class="turn"><a href="nginx.html">Ga trước<b>Nginx</b></a><a href="apache.html">Ga sau<b>Apache HTTP Server</b></a></nav></div>
+</article>
+</body>
+</html>

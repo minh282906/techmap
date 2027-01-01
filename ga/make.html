@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make | Bản đồ công nghệ</title>
+  <meta name="description" content="Vẽ sơ đồ để các app tự chuyển dữ liệu cho nhau, không cần viết code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/make.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Make">
+  <meta property="og:description" content="Vẽ sơ đồ để các app tự chuyển dữ liệu cho nhau, không cần viết code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/make.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Make</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Make</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/make-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メイク</p>
+      <p class="lead">Vẽ sơ đồ để các app tự chuyển dữ liệu cho nhau, không cần viết code.</p>
+<p class="open-app"><a href="../#doc-make">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Dịch vụ cloud, trước đây tên là Integromat. Mỗi quy trình là một sơ đồ gọi là scenario, nhìn thấy dữ liệu chạy qua từng bước. Rẽ nhánh, lặp danh sách, xử lý lỗi đều làm bằng chuột.</p>
+      <section><h2>Lịch sử</h2><p>Ra đời ở Cộng hòa Séc với tên Integromat. Công ty Celonis mua lại năm 2020 và đổi tên thành Make năm 2022, nên bài hướng dẫn cũ vẫn gọi là Integromat.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Make</a><p>Scenario đầu tiên; Lọc sớm cho đỡ tốn; Rẽ nhánh và lặp; Khi một bước bị lỗi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Module đầu tiên nhận hoặc đi hỏi dữ liệu mới, mỗi bản ghi thành một bundle rồi chạy qua các module sau. Router chia nhánh, iterator tách danh sách thành từng bản ghi, aggregator gộp lại.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt filter thật sớm để bản ghi không cần xử lý khỏi tốn credit. Ưu tiên webhook hơn là cứ vài phút đi hỏi một lần. Gắn error handler cho bước gọi API ngoài. Chỉ cấp quyền tối thiểu khi nối tài khoản.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Scenario</figcaption><pre tabindex="0"><code><i class="t">Webhook</i>: <i class="k">new</i> order
+  > <i class="t">Filter</i>: total over <i class="n">1</i>,<i class="n">000</i>,<i class="n">000</i>
+  > <i class="t">Google</i> <i class="t">Sheets</i>: add a row
+  > <i class="t">Router</i>
+      > <i class="t">Slack</i>: tell the sales team
+      > <i class="t">Gmail</i>: thank the customer</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quy trình nhiều nhánh cho người không viết code.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu không được ra ngoài: n8n tự cài. Quy trình chỉ hai ba bước: Zapier.</dd></div><div><dt>Lưu ý</dt><dd>GNU Make: công cụ build đọc Makefile, chỉ trùng tên.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Sơ đồ rõ, dễ thấy dữ liệu đi đâu</li><li>Rẽ nhánh và lặp mạnh mà không cần viết code</li><li>Không phải lo server</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ có bản cloud, dữ liệu đi qua Make</li><li>Trả theo credit: nhiều bước, nhiều bản ghi thì tốn</li><li>Quy trình lớn thì sơ đồ rối</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Tự động hóa quy trình bằng sơ đồ kéo thả</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>make.com, Integromat, scenario, module, bundle, router, iterator, aggregator, credit, no-code</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://help.make.com" target="_blank" rel="noopener">help.make.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Make khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="n8n.html"><span class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Chọn Make khi">Không muốn lo server, thích dựng bằng sơ đồ</td><td data-l="Chọn n8n khi">Cần tự cài trên server, chèn code, giữ dữ liệu ở chỗ mình</td></tr><tr><th scope="row"><a href="zapier.html"><span class="code" aria-hidden="true">B<b>35</b></span><span>Zapier</span></a></th>
+        <td data-l="Chọn Make khi">Quy trình có rẽ nhánh, lặp danh sách</td><td data-l="Chọn Zapier khi">Quy trình thẳng hai ba bước, cần app hiếm gặp</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Make</h2>
+<section class="lesson"><h2>Scenario đầu tiên</h2><p>Chọn module kích hoạt, nối tới module tiếp theo, rồi kéo dữ liệu từ bước trước vào ô của bước sau. Bấm Run once để xem dữ liệu thật chạy qua.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code><i class="t">Google</i> <i class="t">Forms</i>: watch responses
+  > <i class="t">Google</i> <i class="t">Sheets</i>: add a row
+      <i class="t">Name</i>   = <i class="n">1</i>. <i class="t">Name</i>
+      <i class="t">Email</i>  = <i class="n">1</i>. <i class="t">Email</i>
+      <i class="t">Date</i>   = {{<i class="f">formatDate</i>(now; <i class="s">"YYYY-MM-DD"</i>)}}</code></pre></figure></section><section class="lesson"><h2>Lọc sớm cho đỡ tốn</h2><p>Các bước sau trigger thường tốn một credit cho mỗi bản ghi. 1.000 bản ghi qua 4 bước là khoảng 4.000 credit, còn lọc xuống 100 bản ghi ngay từ đầu thì chỉ khoảng 400.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code>without a filter   <i class="n">1</i>,<i class="n">000</i> records x <i class="n">4</i> steps = <i class="n">4</i>,<i class="n">000</i>
+<i class="k">with</i> a filter        <i class="n">100</i> records x <i class="n">4</i> steps =   <i class="n">400</i></code></pre></figure></section><section class="lesson"><h2>Rẽ nhánh và lặp</h2><p>Router chia dữ liệu theo điều kiện. Iterator tách một đơn hàng thành từng món, aggregator gộp kết quả lại thành một tin nhắn.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code><i class="t">Webhook</i>: <i class="k">new</i> order
+  > <i class="t">Iterator</i>: order.items
+  > <i class="t">Inventory</i>: check stock <i class="k">for</i> each item
+  > <i class="t">Text</i> aggregator: one line per item
+  > <i class="t">Slack</i>: send a single message</code></pre></figure></section><section class="lesson"><h2>Khi một bước bị lỗi</h2><p>Gắn error handler vào bước gọi API ngoài. Break cất lần chạy lại để thử sau, Ignore bỏ qua bản ghi lỗi, Resume đi tiếp với giá trị thay thế.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code>API <i class="k">is</i> briefly down        <i class="t">Break</i>, then retry
+<i class="t">One</i> record has bad data    <i class="t">Ignore</i>, <i class="k">and</i> log it
+<i class="t">Optional</i> value <i class="k">is</i> missing  <i class="t">Resume</i> <i class="k">with</i> a <i class="k">default</i></code></pre></figure></section>
+      <nav class="turn"><a href="n8n.html">Ga trước<b>n8n</b></a><a href="zapier.html">Ga sau<b>Zapier</b></a></nav></div>
+</article>
+</body>
+</html>

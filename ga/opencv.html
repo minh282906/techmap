@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCV | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opencv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenCV">
+  <meta property="og:description" content="Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opencv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenCV</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenCV</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opencv/opencv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンシーブイ</p>
+      <p class="lead">Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.</p>
+<p class="open-app"><a href="../#doc-opencv">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Hàng nghìn thuật toán xử lý ảnh và video viết bằng C++ tối ưu SIMD, có binding Python. Module DNN chạy model đã train.</p>
+      <section><h2>Lịch sử</h2><p>Gary Bradski khởi xướng tại Intel năm 1999, công bố năm 2000. Dự án do cộng đồng và tổ chức phi lợi nhuận OpenCV.org duy trì.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Ảnh</a><p>Ảnh là mảng NumPy; Đọc, ghi, đổi kích thước; Không gian màu</p></li><li><a class="" href="#chuong-2">Xử lý ảnh</a><p>Lọc và phân ngưỡng; Cạnh và đường bao; Phép hình thái; Xoay và nắn phối cảnh</p></li><li><a class="" href="#chuong-3">Video và nhận diện</a><p>Webcam và video; So khớp đặc trưng; Chạy model deep learning</p></li><li><a class="" href="#chuong-4">Đọc code AI viết</a><p>BGR và RGB; Phép cộng bị tràn; imread không báo lỗi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Ảnh là mảng NumPy height x width x channel ở Python, là cv::Mat ở C++. Hàm gọi xuống C++ nên nhanh hơn nhiều so với lặp từng pixel.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Kênh màu mặc định là BGR, phải đổi sang RGB trước khi đưa vào model hoặc matplotlib. Trên server dùng gói opencv-python-headless.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tiền xử lý ảnh, camera, đo đạc, robot.</dd></div><div><dt>Không nên dùng khi</dt><dd>Train model nhận dạng: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh, chạy trên cả thiết bị nhúng</li><li>Đủ thuật toán: lọc, contour, calibration</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>API kiểu C++ cũ, tài liệu không đều</li><li>Bài toán nhận dạng phức tạp cần deep learning</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện computer vision</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>image processing, cv2, contour, calibration, DNN module, SIMD</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://opencv.org" target="_blank" rel="noopener">opencv.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OpenCV khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="yolo.html"><span class="code" aria-hidden="true">L<b>13</b></span><span>YOLO (Ultralytics)</span></a></th>
+        <td data-l="Chọn OpenCV khi">Cắt, lọc, biến đổi ảnh, đọc camera</td><td data-l="Chọn YOLO (Ultralytics) khi">Nhận ra vật là gì, ở đâu</td></tr><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Chọn OpenCV khi">Xử lý ảnh bằng thuật toán: lọc, calibration, đọc camera</td><td data-l="Chọn PyTorch khi">Nhận diện, segmentation bằng model học được</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Ảnh</h2>
+<section class="lesson"><h2>Ảnh là mảng NumPy</h2><p>Ảnh màu là mảng <code>(cao, rộng, 3)</code> kiểu <code>uint8</code>. OpenCV xếp kênh theo thứ tự BGR, còn matplotlib, PIL và model thường dùng RGB, quên đổi là màu bị sai. Tọa độ mảng là <code>[y, x]</code> nhưng hàm vẽ nhận <code>(x, y)</code>.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">100</i>, <i class="n">200</i>, <i class="n">3</i>), dtype=np.uint8)
+cv2.<i class="f">rectangle</i>(img, (<i class="n">20</i>, <i class="n">30</i>), (<i class="n">80</i>, <i class="n">70</i>), (<i class="n">0</i>, <i class="n">0</i>, <i class="n">255</i>), thickness=-<i class="n">1</i>)
+<i class="f">print</i>(img.shape, img[<i class="n">50</i>, <i class="n">40</i>], img[<i class="n">5</i>, <i class="n">5</i>])
+<i class="f">print</i>(cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2RGB)[<i class="n">50</i>, <i class="n">40</i>])
+<i class="f">print</i>(cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2GRAY)[<i class="n">50</i>, <i class="n">40</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(100, 200, 3) [  0   0 255] [0 0 0]
+[255   0   0]
+76</samp></pre></figure></section><section class="lesson"><h2>Đọc, ghi, đổi kích thước</h2><p><code>imread</code> trả về <code>None</code> khi sai đường dẫn chứ không báo lỗi, nên phải kiểm tra. Thu nhỏ dùng <code>INTER_AREA</code>, phóng to dùng <code>INTER_CUBIC</code>. Trên Windows, đường dẫn có dấu có thể đọc không được.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2, os, tempfile
+<i class="k">import</i> numpy <i class="k">as</i> np
+path = os.path.<i class="f">join</i>(tempfile.<i class="f">mkdtemp</i>(), <i class="s">"a.png"</i>)
+cv2.<i class="f">imwrite</i>(path, np.<i class="f">full</i>((<i class="n">60</i>, <i class="n">120</i>, <i class="n">3</i>), <i class="n">200</i>, np.uint8))
+img = cv2.<i class="f">imread</i>(path)
+<i class="k">if</i> img <i class="k">is</i> <i class="k">None</i>:
+    <i class="k">raise</i> <i class="f">FileNotFoundError</i>(path)
+small = cv2.<i class="f">resize</i>(img, (<i class="n">60</i>, <i class="n">30</i>), interpolation=cv2.INTER_AREA)   <i class="c"># (width, height)</i>
+<i class="f">print</i>(img.shape, small.shape, img[<i class="n">10</i>:<i class="n">20</i>, <i class="n">30</i>:<i class="n">50</i>].shape)
+ok, data = cv2.<i class="f">imencode</i>(<i class="s">".jpg"</i>, img)
+<i class="f">print</i>(ok, data.dtype)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(60, 120, 3) (30, 60, 3) (10, 20, 3)
+True uint8</samp></pre></figure></section><section class="lesson"><h2>Không gian màu</h2><p>Muốn tìm theo màu thì đổi sang HSV, vì tông màu (H) tách khỏi độ sáng. Trong OpenCV, H chạy từ 0 đến 179. Màu đỏ nằm ở cả hai đầu thang.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">50</i>, <i class="n">100</i>, <i class="n">3</i>), np.uint8)
+img[:, :<i class="n">50</i>] = (<i class="n">0</i>, <i class="n">200</i>, <i class="n">0</i>)
+img[:, <i class="n">50</i>:] = (<i class="n">200</i>, <i class="n">0</i>, <i class="n">0</i>)
+hsv = cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2HSV)
+mask = cv2.<i class="f">inRange</i>(hsv, (<i class="n">40</i>, <i class="n">80</i>, <i class="n">80</i>), (<i class="n">80</i>, <i class="n">255</i>, <i class="n">255</i>))
+<i class="f">print</i>(hsv[<i class="n">0</i>, <i class="n">0</i>], cv2.<i class="f">countNonZero</i>(mask))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[ 60 255 200] 2500</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Xử lý ảnh</h2>
+<section class="lesson"><h2>Lọc và phân ngưỡng</h2><p>Làm mờ để giảm nhiễu trước khi phân ngưỡng. Otsu tự chọn ngưỡng, <code>adaptiveThreshold</code> hợp khi ánh sáng không đều.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">0</i>)
+gray = np.<i class="f">full</i>((<i class="n">100</i>, <i class="n">100</i>), <i class="n">60</i>, np.uint8)
+gray[<i class="n">30</i>:<i class="n">70</i>, <i class="n">30</i>:<i class="n">70</i>] = <i class="n">180</i>
+noisy = cv2.<i class="f">add</i>(gray, rng.<i class="f">integers</i>(<i class="n">0</i>, <i class="n">40</i>, gray.shape, dtype=np.uint8))
+blur = cv2.<i class="f">GaussianBlur</i>(noisy, (<i class="n">5</i>, <i class="n">5</i>), <i class="n">0</i>)
+level, binary = cv2.<i class="f">threshold</i>(blur, <i class="n">0</i>, <i class="n">255</i>, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+<i class="f">print</i>(<i class="n">80</i> &lt; level &lt; <i class="n">200</i>, np.<i class="f">unique</i>(binary), binary[<i class="n">50</i>, <i class="n">50</i>], binary[<i class="n">5</i>, <i class="n">5</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>True [  0 255] 255 0</samp></pre></figure></section><section class="lesson"><h2>Cạnh và đường bao</h2><p><code>Canny</code> tìm cạnh. <code>findContours</code> lấy đường bao của vùng trắng trên ảnh nhị phân, từ đó có diện tích, khung bao và hình dạng.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">200</i>, <i class="n">300</i>), np.uint8)
+cv2.<i class="f">rectangle</i>(img, (<i class="n">20</i>, <i class="n">20</i>), (<i class="n">80</i>, <i class="n">100</i>), <i class="n">255</i>, -<i class="n">1</i>)
+cv2.<i class="f">circle</i>(img, (<i class="n">200</i>, <i class="n">100</i>), <i class="n">40</i>, <i class="n">255</i>, -<i class="n">1</i>)
+contours, _ = cv2.<i class="f">findContours</i>(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+<i class="k">for</i> c <i class="k">in</i> <i class="f">sorted</i>(contours, key=<i class="k">lambda</i> c: cv2.<i class="f">boundingRect</i>(c)[<i class="n">0</i>]):
+    corners = cv2.<i class="f">approxPolyDP</i>(c, <i class="n">0.03</i> * cv2.<i class="f">arcLength</i>(c, <i class="k">True</i>), <i class="k">True</i>)
+    <i class="f">print</i>(cv2.<i class="f">boundingRect</i>(c), <i class="s">"rectangle"</i> <i class="k">if</i> <i class="f">len</i>(corners) == <i class="n">4</i> <i class="k">else</i> <i class="s">"round"</i>)
+<i class="f">print</i>(cv2.<i class="f">Canny</i>(img, <i class="n">50</i>, <i class="n">150</i>).<i class="f">any</i>())</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(20, 20, 61, 81) rectangle
+(160, 60, 81, 81) round
+True</samp></pre></figure></section><section class="lesson"><h2>Phép hình thái</h2><p>Làm việc trên ảnh nhị phân: <code>OPEN</code> xóa đốm nhỏ, <code>CLOSE</code> lấp lỗ nhỏ.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+m = np.<i class="f">zeros</i>((<i class="n">60</i>, <i class="n">60</i>), np.uint8)
+m[<i class="n">15</i>:<i class="n">45</i>, <i class="n">15</i>:<i class="n">45</i>] = <i class="n">255</i>
+m[<i class="n">30</i>, <i class="n">30</i>] = <i class="n">0</i>
+m[<i class="n">5</i>, <i class="n">5</i>] = <i class="n">255</i>
+k = np.<i class="f">ones</i>((<i class="n">3</i>, <i class="n">3</i>), np.uint8)
+clean = cv2.<i class="f">morphologyEx</i>(cv2.<i class="f">morphologyEx</i>(m, cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
+<i class="f">print</i>(m[<i class="n">30</i>, <i class="n">30</i>], m[<i class="n">5</i>, <i class="n">5</i>], <i class="s">"->"</i>, clean[<i class="n">30</i>, <i class="n">30</i>], clean[<i class="n">5</i>, <i class="n">5</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>0 255 -> 255 0</samp></pre></figure></section><section class="lesson"><h2>Xoay và nắn phối cảnh</h2><p>Phép affine giữ các đường song song. Phép phối cảnh cần bốn cặp điểm, dùng để nắn thẳng ảnh chụp tài liệu.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">200</i>, <i class="n">200</i>), np.uint8)
+cv2.<i class="f">fillPoly</i>(img, [np.<i class="f">array</i>([[<i class="n">60</i>, <i class="n">40</i>], [<i class="n">150</i>, <i class="n">50</i>], [<i class="n">170</i>, <i class="n">170</i>], [<i class="n">30</i>, <i class="n">160</i>]])], <i class="n">255</i>)
+src = np.<i class="f">float32</i>([[<i class="n">60</i>, <i class="n">40</i>], [<i class="n">150</i>, <i class="n">50</i>], [<i class="n">170</i>, <i class="n">170</i>], [<i class="n">30</i>, <i class="n">160</i>]])
+dst = np.<i class="f">float32</i>([[<i class="n">0</i>, <i class="n">0</i>], [<i class="n">100</i>, <i class="n">0</i>], [<i class="n">100</i>, <i class="n">140</i>], [<i class="n">0</i>, <i class="n">140</i>]])
+flat = cv2.<i class="f">warpPerspective</i>(img, cv2.<i class="f">getPerspectiveTransform</i>(src, dst), (<i class="n">100</i>, <i class="n">140</i>))
+<i class="f">print</i>(flat.shape, (flat > <i class="n">0</i>).<i class="f">mean</i>() > <i class="n">0.95</i>)
+M = cv2.<i class="f">getRotationMatrix2D</i>((<i class="n">100</i>, <i class="n">100</i>), <i class="n">90</i>, <i class="n">1.0</i>)
+<i class="f">print</i>(cv2.<i class="f">warpAffine</i>(img, M, (<i class="n">200</i>, <i class="n">200</i>)).shape)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(140, 100) True
+(200, 200)</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Video và nhận diện</h2>
+<section class="lesson"><h2>Webcam và video</h2><p><code>VideoCapture</code> nhận số camera, file hoặc địa chỉ RTSP. Luôn kiểm tra <code>ok</code>, và <code>release</code> khi xong. Bản <code>opencv-python-headless</code> không có <code>imshow</code>, hợp với server.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+cap = cv2.<i class="f">VideoCapture</i>(<i class="n">0</i>)
+<i class="k">while</i> <i class="k">True</i>:
+    ok, frame = cap.<i class="f">read</i>()
+    <i class="k">if</i> <i class="k">not</i> ok:
+        <i class="k">break</i>
+    gray = cv2.<i class="f">cvtColor</i>(frame, cv2.COLOR_BGR2GRAY)
+    cv2.<i class="f">imshow</i>(<i class="s">"camera"</i>, gray)
+    <i class="k">if</i> cv2.<i class="f">waitKey</i>(<i class="n">1</i>) == <i class="f">ord</i>(<i class="s">"q"</i>):
+        <i class="k">break</i>
+cap.<i class="f">release</i>()
+cv2.<i class="f">destroyAllWindows</i>()</code></pre></figure></section><section class="lesson"><h2>So khớp đặc trưng</h2><p>ORB tìm các điểm nổi bật và mô tả chúng, nên nhận ra cùng một vật dù bị xoay hay đổi cỡ. Dùng để ghép ảnh toàn cảnh, định vị vật.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">1</i>)
+img = cv2.<i class="f">resize</i>(rng.<i class="f">integers</i>(<i class="n">0</i>, <i class="n">255</i>, (<i class="n">30</i>, <i class="n">30</i>), np.uint8), (<i class="n">300</i>, <i class="n">300</i>), interpolation=cv2.INTER_NEAREST)
+turned = cv2.<i class="f">rotate</i>(img, cv2.ROTATE_90_CLOCKWISE)
+orb = cv2.<i class="f">ORB_create</i>(<i class="n">500</i>)
+k1, d1 = orb.<i class="f">detectAndCompute</i>(img, <i class="k">None</i>)
+k2, d2 = orb.<i class="f">detectAndCompute</i>(turned, <i class="k">None</i>)
+matches = cv2.<i class="f">BFMatcher</i>(cv2.NORM_HAMMING, crossCheck=<i class="k">True</i>).<i class="f">match</i>(d1, d2)
+<i class="f">print</i>(<i class="f">len</i>(matches) > <i class="n">100</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>True</samp></pre></figure></section><section class="lesson"><h2>Chạy model deep learning</h2><p>Module <code>dnn</code> chạy model ONNX mà không cần cài PyTorch. Ảnh phải được đổi kích thước, chia tỉ lệ và đổi sang RGB đúng như lúc huấn luyện. Nhận diện vật thể hiện nay thường dùng họ YOLO.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+net = cv2.dnn.<i class="f">readNetFromONNX</i>(<i class="s">"classifier.onnx"</i>)
+img = cv2.<i class="f">imread</i>(<i class="s">"cat.jpg"</i>)
+blob = cv2.dnn.<i class="f">blobFromImage</i>(img, scalefactor=<i class="n">1</i> / <i class="n">255</i>, size=(<i class="n">224</i>, <i class="n">224</i>), swapRB=<i class="k">True</i>)
+net.<i class="f">setInput</i>(blob)
+scores = net.<i class="f">forward</i>()[<i class="n">0</i>]
+<i class="f">print</i>(scores.<i class="f">argmax</i>())</code></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Đọc code AI viết</h2>
+<section class="lesson"><h2>BGR và RGB</h2><p>OpenCV đọc ảnh theo thứ tự xanh dương, xanh lá, đỏ. Đưa thẳng vào Pillow, matplotlib hay model thì đỏ thành xanh, model đoán kém đi mà không báo lỗi.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+red = np.<i class="f">zeros</i>((<i class="n">1</i>, <i class="n">1</i>, <i class="n">3</i>), np.uint8)
+red[..., <i class="n">2</i>] = <i class="n">255</i>
+<i class="f">print</i>(<i class="s">"OpenCV:"</i>, red[<i class="n">0</i>, <i class="n">0</i>].<i class="f">tolist</i>())
+<i class="f">print</i>(<i class="s">"RGB:   "</i>, cv2.<i class="f">cvtColor</i>(red, cv2.COLOR_BGR2RGB)[<i class="n">0</i>, <i class="n">0</i>].<i class="f">tolist</i>())</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>OpenCV: [0, 0, 255]
+RGB:    [255, 0, 0]</samp></pre></figure></section><section class="lesson"><h2>Phép cộng bị tràn</h2><p>Ảnh là số 8 bit. Cộng bằng NumPy thì quá 255 sẽ quay về 0, vùng sáng hóa đen. <code>cv2.add</code> dừng ở 255.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+pixel = np.<i class="f">array</i>([[<i class="n">200</i>]], np.uint8)
+extra = np.<i class="f">array</i>([[<i class="n">100</i>]], np.uint8)
+<i class="f">print</i>(<i class="s">"numpy:"</i>, (pixel + extra)[<i class="n">0</i>, <i class="n">0</i>], <i class="s">" cv2.add:"</i>, cv2.<i class="f">add</i>(pixel, extra)[<i class="n">0</i>, <i class="n">0</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>numpy: 44  cv2.add: 255</samp></pre></figure></section><section class="lesson"><h2>imread không báo lỗi</h2><p>Sai đường dẫn thì <code>imread</code> trả về <code>None</code>, lỗi hiện ra ở dòng khác nên khó tìm. Kiểm tra ngay sau khi đọc. Với đường dẫn có chữ Nhật hay chữ Việt trên Windows, đọc byte bằng Python rồi giải mã là cách chắc chắn.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">def</i> <i class="f">read</i>(path):
+    <i class="k">try</i>:
+        data = np.<i class="f">fromfile</i>(path, np.uint8)
+    <i class="k">except</i> <i class="t">FileNotFoundError</i>:
+        <i class="k">raise</i> <i class="f">SystemExit</i>(f<i class="s">"no such image: {path}"</i>)
+    <i class="k">return</i> cv2.<i class="f">imdecode</i>(data, cv2.IMREAD_COLOR)
+<i class="f">print</i>(cv2.<i class="f">imread</i>(<i class="s">"missing.png"</i>))
+<i class="f">read</i>(<i class="s">"missing.png"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>None
+no such image: missing.png</samp></pre></figure></section>
+      <nav class="turn"><a href="xgboost.html">Ga trước<b>XGBoost</b></a><a href="yolo.html">Ga sau<b>YOLO (Ultralytics)</b></a></nav></div>
+</article>
+</body>
+</html>

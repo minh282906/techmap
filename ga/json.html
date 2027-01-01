@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/json.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="JSON">
+  <meta property="og:description" content="Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/json.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">JSON</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JSON</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/json/json-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェイソン</p>
+      <p class="lead">Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.</p>
+<p class="open-app"><a href="../#doc-json">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Không phải ngôn ngữ lập trình: chỉ chứa dữ liệu, không có lệnh. Gồm object, array, chuỗi, số, true, false và null. Cú pháp lấy từ JavaScript nhưng ngôn ngữ nào cũng đọc được.</p>
+      <section><h2>Lịch sử</h2><p>Douglas Crockford đặt tên và mô tả JSON đầu những năm 2000, lấy từ cách viết object có sẵn trong JavaScript. Nó dần thay XML trong web API vì gọn hơn. Hiện có hai chuẩn cùng mô tả một cú pháp: ECMA-404 và RFC 8259 (2017).</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết JSON đúng</a><p>Sáu kiểu giá trị; Lỗi hay gặp; Số lớn và khóa trùng</p></li><li><a class="" href="#chuong-2">Dùng JSON</a><p>Đọc và ghi bằng Python; Mỗi dòng một JSON; Kiểm tra bằng JSON Schema</p></li></ol></section>
+      <section><h2>JSON và YAML khác gì nhau</h2><dl><div><dt>Cú pháp</dt><dd>JSON dùng ngoặc và dấu phẩy. YAML dùng thụt lề và xuống dòng.</dd></div><div><dt>Chú thích</dt><dd>JSON không có. YAML viết sau dấu #.</dd></div><div><dt>Kiểu dữ liệu</dt><dd>JSON ghi rõ: có ngoặc kép là chuỗi. YAML tự đoán khi không có ngoặc kép.</dd></div><div><dt>Hay gặp ở</dt><dd>JSON: web API, package.json, dữ liệu máy gửi cho máy. YAML: Docker Compose, Kubernetes, GitHub Actions.</dd></div><div><dt>Bẫy hay gặp</dt><dd>JSON: dấu phẩy thừa ở cuối. YAML: no thành false, 3.10 thành 3.1.</dd></div><div><dt>Quan hệ</dt><dd>YAML 1.2 được thiết kế để đọc được cả JSON, chiều ngược lại thì không.</dd></div></dl></section><section><h2>Các định dạng dữ liệu khác</h2><dl><div><dt>XML</dt><dd>Dùng thẻ như HTML. Còn nhiều trong Android, Maven, file Office, hệ thống ngân hàng.</dd></div><div><dt>TOML</dt><dd>Cấu hình dạng tên = giá trị, có kiểu ngày giờ. Cargo.toml, pyproject.toml.</dd></div><div><dt>CSV</dt><dd>Bảng dạng chữ, mỗi dòng một hàng. Mở được bằng Excel, không ghi kiểu dữ liệu.</dd></div><div><dt>Protocol Buffers</dt><dd>Dạng nhị phân có khai báo kiểu trước, nhỏ và nhanh hơn JSON. gRPC dùng cái này.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Bên gửi đổi object trong bộ nhớ thành chuỗi (serialize), bên nhận đọc chuỗi thành object của ngôn ngữ mình (parse). Chuỗi và tên khóa luôn trong ngoặc kép. File trao đổi giữa các hệ thống phải là UTF-8.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>ID lớn hơn 2^53 nên gửi dạng chuỗi, vì JavaScript sẽ làm tròn. Ngày giờ ghi theo ISO 8601. Dữ liệu từ ngoài vào phải kiểm tra bằng JSON Schema hoặc thư viện như Zod, Pydantic. Đừng tự ghép chuỗi để tạo JSON.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>user.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"id"</i>: <i class="n">7</i>,
+  <i class="s">"name"</i>: <i class="s">"An"</i>,
+  <i class="s">"active"</i>: <i class="k">true</i>,
+  <i class="s">"tags"</i>: [<i class="s">"admin"</i>, <i class="s">"dev"</i>],
+  <i class="s">"address"</i>: <i class="k">null</i>
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web API, trao đổi dữ liệu giữa chương trình, package.json.</dd></div><div><dt>Không nên dùng khi</dt><dd>File cấu hình dài do người viết tay: YAML hoặc TOML dễ đọc hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Ngôn ngữ nào cũng có thư viện đọc, ghi</li><li>Cú pháp nhỏ, chặt, mỗi thứ chỉ viết một kiểu</li><li>Là định dạng mặc định của hầu hết web API</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không viết được comment</li><li>Không có kiểu ngày giờ hay dữ liệu nhị phân</li><li>Thừa một dấu phẩy là lỗi cả file</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Định dạng dữ liệu dạng văn bản</dd></div><div><dt>License</dt><dd>Open standard (ECMA-404, RFC 8259)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>object, array, key, parse, serialize, JSON Schema, JSON Lines, JSONC, application/json, CSV, Protocol Buffers</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.json.org" target="_blank" rel="noopener">www.json.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="npm.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a><a href="openapi.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>14</b></span><span>OpenAPI (Swagger)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn JSON khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="xml.html"><span class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></th>
+        <td data-l="Chọn JSON khi">Làm web API mới, dữ liệu là object và danh sách</td><td data-l="Chọn XML khi">Phải theo định dạng có sẵn, hoặc nội dung trộn chữ với thẻ</td></tr><tr><th scope="row"><a href="yaml.html"><span class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></th>
+        <td data-l="Chọn JSON khi">Máy gửi cho máy: API, lưu dữ liệu, cần chặt và nhanh</td><td data-l="Chọn YAML khi">Người viết và đọc: file cấu hình cần comment, chuỗi nhiều dòng</td></tr><tr><th scope="row"><a href="toml.html"><span class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></th>
+        <td data-l="Chọn JSON khi">Máy gửi cho máy, dữ liệu lồng nhau</td><td data-l="Chọn TOML khi">Người viết tay file cấu hình, cần comment</td></tr><tr><th scope="row"><a href="csv.html"><span class="code" aria-hidden="true">N<b>40</b></span><span>CSV</span></a></th>
+        <td data-l="Chọn JSON khi">Dữ liệu lồng nhau, cần phân biệt số với chữ</td><td data-l="Chọn CSV khi">Một bảng phẳng, cần mở bằng Excel hoặc pandas</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Viết JSON đúng</h2>
+<section class="lesson"><h2>Sáu kiểu giá trị</h2><p>Chỉ có object, array, chuỗi, số, boolean và <code>null</code>, lồng nhau tùy ý. Tên khóa và chuỗi luôn dùng ngoặc kép. Ngày giờ phải ghi thành chuỗi.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"id"</i>: <i class="n">7</i>,
+  <i class="s">"name"</i>: <i class="s">"An"</i>,
+  <i class="s">"score"</i>: <i class="n">8.5</i>,
+  <i class="s">"active"</i>: <i class="k">true</i>,
+  <i class="s">"tags"</i>: [<i class="s">"admin"</i>, <i class="s">"dev"</i>],
+  <i class="s">"manager"</i>: <i class="k">null</i>,
+  <i class="s">"joined"</i>: <i class="s">"2026-01-15T09:00:00Z"</i>
+}</code></pre></figure></section><section class="lesson"><h2>Lỗi hay gặp</h2><p>JSON chặt hơn object của JavaScript: không comment, không dấu phẩy cuối, không ngoặc đơn, không <code>NaN</code>. File <code>tsconfig.json</code> viết được comment vì nó là JSONC, một biến thể riêng.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">for</i> (<i class="k">const</i> text <i class="k">of</i> [<i class="s">'{"a":1,}'</i>, <i class="s">"{a:1}"</i>, <i class="s">'{"a":NaN}'</i>, <i class="s">'{"a":1}'</i>]) {
+  <i class="k">try</i> {
+    JSON.<i class="f">parse</i>(text);
+    console.<i class="f">log</i>(<i class="s">"ok   "</i>, text);
+  } <i class="k">catch</i> {
+    console.<i class="f">log</i>(<i class="s">"error"</i>, text);
+  }
+}</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>error {"a":1,}
+error {a:1}
+error {"a":NaN}
+ok    {"a":1}</samp></pre></figure></section><section class="lesson"><h2>Số lớn và khóa trùng</h2><p>JSON không giới hạn độ lớn của số, nhưng JavaScript làm tròn số nguyên trên 2^53. ID dài nên gửi dạng chuỗi. Khóa trùng thì phần lớn thư viện lấy cái sau, đừng dựa vào điều đó.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(JSON.<i class="f">parse</i>(<i class="s">"9007199254740993"</i>));
+console.<i class="f">log</i>(JSON.<i class="f">parse</i>(<i class="s">'{"a":1,"a":2}'</i>).a);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>9007199254740992
+2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Dùng JSON</h2>
+<section class="lesson"><h2>Đọc và ghi bằng Python</h2><p><code>json.loads</code> đọc chuỗi thành dict, <code>json.dumps</code> làm ngược lại. Đặt <code>ensure_ascii=False</code> để giữ nguyên tiếng Việt.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+user = json.<i class="f">loads</i>(<i class="s">'{"name": "Bình", "tags": ["dev"]}'</i>)
+user[<i class="s">"tags"</i>].<i class="f">append</i>(<i class="s">"admin"</i>)
+<i class="f">print</i>(json.<i class="f">dumps</i>(user, ensure_ascii=<i class="k">False</i>))
+<i class="f">print</i>(json.<i class="f">dumps</i>(user))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{"name": "Bình", "tags": ["dev", "admin"]}
+{"name": "B\u00ecnh", "tags": ["dev", "admin"]}</samp></pre></figure></section><section class="lesson"><h2>Mỗi dòng một JSON</h2><p>JSON Lines (<code>.jsonl</code>) ghi mỗi dòng một object. Thêm dòng mới không phải sửa cả file, đọc từng dòng nên không tốn bộ nhớ. Log và dữ liệu huấn luyện AI hay dùng kiểu này.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">const</i> file = <i class="s">`{"level":"info","ms":12}
+{"level":"error","ms":340}`</i>;
+<i class="k">for</i> (<i class="k">const</i> line <i class="k">of</i> file.<i class="f">split</i>(<i class="s">"\n"</i>)) {
+  <i class="k">const</i> { level, ms } = JSON.<i class="f">parse</i>(line);
+  console.<i class="f">log</i>(level, ms);
+}</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>info 12
+error 340</samp></pre></figure></section><section class="lesson"><h2>Kiểm tra bằng JSON Schema</h2><p>Schema mô tả dữ liệu phải có trường nào, kiểu gì, và bản thân nó cũng là JSON. Editor dựa vào đó để gợi ý khi bạn sửa file cấu hình. API kiểm tra dữ liệu gửi lên cũng dùng nó.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://json-schema.org/draft/2020-12/schema"</i>,
+  <i class="s">"type"</i>: <i class="s">"object"</i>,
+  <i class="s">"required"</i>: [<i class="s">"name"</i>],
+  <i class="s">"properties"</i>: {
+    <i class="s">"name"</i>: { <i class="s">"type"</i>: <i class="s">"string"</i>, <i class="s">"minLength"</i>: <i class="n">1</i> },
+    <i class="s">"age"</i>: { <i class="s">"type"</i>: <i class="s">"integer"</i>, <i class="s">"minimum"</i>: <i class="n">0</i> }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="svg.html">Ga trước<b>SVG</b></a><a href="yaml.html">Ga sau<b>YAML</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare | Bản đồ công nghệ</title>
+  <meta name="description" content="Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cloudflare.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Cloudflare">
+  <meta property="og:description" content="Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cloudflare.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Cloudflare</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cloudflare</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cloudflare/cloudflare-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クラウドフレア</p>
+      <p class="lead">Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.</p>
+<p class="open-app"><a href="../#doc-cloudflare">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Reverse proxy anycast toàn cầu cung cấp DNS, CDN, WAF, chống DDoS. Nền tảng dev gồm Workers (V8 isolate), Pages, R2, D1, KV, Durable Objects.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Cloudflare</a><p>DNS và proxy; Workers; Wrangler và Tunnel</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Khi bật proxy cho DNS record, người dùng kết nối tới data center Cloudflare gần nhất nhờ anycast. Tại đó request qua WAF và cache, rồi mới tới server gốc. Workers chạy JavaScript trong V8 isolate ngay ở edge nên khởi động rất nhanh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt chế độ TLS là Full (strict), chế độ Flexible để đoạn tới server gốc không mã hóa và hay gây vòng lặp redirect. Server cần đọc CF-Connecting-IP để biết IP thật. Dùng Tunnel nếu không muốn mở cổng nào.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>worker.js</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
+  <i class="k">async</i> <i class="f">fetch</i>(request) {
+    <i class="k">const</i> url = <i class="k">new</i> <i class="f">URL</i>(request.url);
+    <i class="k">return</i> <i class="k">new</i> <i class="f">Response</i>(<i class="s">"Hello from "</i> + url.pathname);
+  },
+};</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đặt trước origin để cache và bảo vệ, edge function, static site.</dd></div><div><dt>Không nên dùng khi</dt><dd>Workload cần runtime tùy ý, CPU nặng.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>CDN, DNS, DDoS protection ở gói miễn phí</li><li>Workers cold start gần bằng 0</li><li>R2 không tính phí egress</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Workers không phải Node.js đầy đủ, giới hạn CPU time</li><li>Sự cố Cloudflare ảnh hưởng toàn bộ traffic đi qua</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Mạng edge: CDN, DNS, WAF, serverless</dd></div><div><dt>License</dt><dd>Proprietary (SaaS)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>CDN, anycast, authoritative DNS, WAF, DDoS mitigation, Workers (V8 isolates), R2, Tunnel, TLS mode</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.cloudflare.com" target="_blank" rel="noopener">www.cloudflare.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Cloudflare khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-pages.html"><span class="code" aria-hidden="true">H<b>01</b></span><span>GitHub Pages</span></a></th>
+        <td data-l="Chọn Cloudflare khi">Cần băng thông lớn, custom header, code chạy ở edge</td><td data-l="Chọn GitHub Pages khi">Muốn đơn giản nhất, gắn với repo GitHub</td></tr><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Chọn Cloudflare khi">Lưu lượng lớn, muốn chi phí thấp, dùng Workers, R2, D1</td><td data-l="Chọn Vercel khi">Muốn trải nghiệm deploy mượt nhất cho Next.js</td></tr><tr><th scope="row"><a href="netlify.html"><span class="code" aria-hidden="true">H<b>03</b></span><span>Netlify</span></a></th>
+        <td data-l="Chọn Cloudflare khi">Cần DNS, CDN, bảo mật và compute cùng một nơi</td><td data-l="Chọn Netlify khi">Đội nhỏ muốn cấu hình ít, nhiều tích hợp</td></tr><tr><th scope="row"><a href="fly-io.html"><span class="code" aria-hidden="true">H<b>07</b></span><span>Fly.io</span></a></th>
+        <td data-l="Chọn Cloudflare khi">Chạy hàm JavaScript nhỏ ở edge</td><td data-l="Chọn Fly.io khi">Chạy container, chương trình bất kỳ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Cloudflare</h2>
+<section class="lesson"><h2>DNS và proxy</h2><p>Đám mây cam nghĩa là traffic đi qua Cloudflare, có CDN và chống DDoS. Chọn SSL ở chế độ Full (strict), vì Flexible để đoạn tới server không mã hóa và hay gây lặp redirect.</p><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code>A      shop      203.0.113.10          proxied
+CNAME  www       shop.example.com      proxied
+MX     @         mail.example.com      DNS only</code></pre></figure></section><section class="lesson"><h2>Workers</h2><p>Worker chạy ở nhiều điểm trên thế giới theo từng request, tính theo thời gian CPU. Dữ liệu nối qua binding: KV, D1, R2.</p><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
+  <i class="k">async</i> <i class="f">fetch</i>(request, env, ctx) {
+    <i class="k">const</i> { pathname } = <i class="k">new</i> <i class="f">URL</i>(request.url);
+    <i class="k">if</i> (pathname === <i class="s">"/api/notes"</i>) {
+      <i class="k">const</i> { results } = <i class="k">await</i> env.DB.<i class="f">prepare</i>(<i class="s">"SELECT id, body FROM notes LIMIT ?"</i>).<i class="f">bind</i>(<i class="n">20</i>).<i class="f">all</i>();
+      <i class="k">return</i> <i class="t">Response</i>.<i class="f">json</i>(results);
+    }
+    <i class="k">return</i> env.ASSETS.<i class="f">fetch</i>(request);
+  }
+};</code></pre></figure><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code>{
+  <i class="s">"name"</i>: <i class="s">"notes"</i>,
+  <i class="s">"main"</i>: <i class="s">"src/index.js"</i>,
+  <i class="s">"compatibility_date"</i>: <i class="s">"2026-01-01"</i>,
+  <i class="s">"assets"</i>: { <i class="s">"directory"</i>: <i class="s">"./public"</i>, <i class="s">"binding"</i>: <i class="s">"ASSETS"</i> },
+  <i class="s">"d1_databases"</i>: [{ <i class="s">"binding"</i>: <i class="s">"DB"</i>, <i class="s">"database_name"</i>: <i class="s">"notes"</i>, <i class="s">"database_id"</i>: <i class="s">"&lt;id>"</i> }]
+}</code></pre></figure></section><section class="lesson"><h2>Wrangler và Tunnel</h2><p>Wrangler chạy thử và deploy Worker. Tunnel đưa server trong nhà ra Internet mà không mở cổng nào.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx wrangler dev
+npx wrangler deploy
+npx wrangler secret put API_KEY
+npx wrangler tail
+cloudflared tunnel --url http://localhost:<i class="n">3000</i></code></pre></figure></section>
+      <nav class="turn"><a href="netlify.html">Ga trước<b>Netlify</b></a><a href="render.html">Ga sau<b>Render</b></a></nav></div>
+</article>
+</body>
+</html>

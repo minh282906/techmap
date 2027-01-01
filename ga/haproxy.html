@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAProxy | Bản đồ công nghệ</title>
+  <meta name="description" content="Chia khách đều ra nhiều server, rất nhanh và bền.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/haproxy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="HAProxy">
+  <meta property="og:description" content="Chia khách đều ra nhiều server, rất nhanh và bền.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/haproxy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">HAProxy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>HAProxy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/haproxy/haproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エイチエープロキシ</p>
+      <p class="lead">Chia khách đều ra nhiều server, rất nhanh và bền.</p>
+<p class="open-app"><a href="../#doc-haproxy">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Proxy TCP và HTTP event-driven, đa luồng. Nhiều thuật toán cân bằng tải, active health check, stick table, ACL, connection draining.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng HAProxy</a><p>Frontend và backend; Chia tải TCP; Theo dõi và rút server</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Frontend nhận kết nối, ACL quyết định gửi tới backend nào, backend chia tải theo thuật toán như roundrobin hoặc leastconn. Ở mode tcp, HAProxy chỉ chuyển byte (L4), ở mode http thì hiểu header và đường dẫn (L7). Health check loại server hỏng khỏi vòng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bản thân HAProxy cũng có thể là single point of failure, hệ thống quan trọng nên chạy hai máy với Keepalived. Health check nên gọi endpoint thật như /healthz thay vì chỉ kiểm tra cổng mở.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>haproxy.cfg</figcaption><pre tabindex="0"><code>frontend web
+    mode http
+    bind :<i class="n">80</i>
+    default_backend app
+backend app
+    mode http
+    balance leastconn
+    option httpchk GET /healthz
+    server app1 <i class="n">10.0.0.11</i>:<i class="n">8000</i> check
+    server app2 <i class="n">10.0.0.12</i>:<i class="n">8000</i> check</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cân bằng tải cho cụm web, database, dịch vụ TCP.</dd></div><div><dt>Không nên dùng khi</dt><dd>Một app trên một server.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Throughput rất cao, latency thấp</li><li>Health check và thuật toán cân bằng tải chi tiết</li><li>Có trang thống kê và Runtime API</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không phục vụ static file</li><li>Cú pháp cấu hình riêng</li><li>Service discovery cần cấu hình thêm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Load balancer L4/L7 hiệu năng cao</dd></div><div><dt>License</dt><dd>GPLv2</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>TCP/HTTP mode, frontend/backend, round robin, leastconn, health check, sticky session, TLS termination, high availability</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.haproxy.org" target="_blank" rel="noopener">www.haproxy.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn HAProxy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Chọn HAProxy khi">Backend cố định, cần thông lượng cao và độ trễ thấp</td><td data-l="Chọn Traefik khi">Môi trường container đổi liên tục</td></tr><tr><th scope="row"><a href="pingora.html"><span class="code" aria-hidden="true">W<b>09</b></span><span>Pingora</span></a></th>
+        <td data-l="Chọn HAProxy khi">Cần load balancer ổn định, không viết code</td><td data-l="Chọn Pingora khi">Cần can thiệp từng giai đoạn của request bằng code</td></tr><tr><th scope="row"><a href="envoy.html"><span class="code" aria-hidden="true">W<b>11</b></span><span>Envoy</span></a></th>
+        <td data-l="Chọn HAProxy khi">Load balancer ở rìa, cấu hình gọn</td><td data-l="Chọn Envoy khi">Proxy cạnh từng service, cần telemetry chi tiết</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn HAProxy khi">Chỉ làm load balancer, cần health check và thống kê chi tiết</td><td data-l="Chọn Nginx khi">Vừa phục vụ web vừa làm proxy</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng HAProxy</h2>
+<section class="lesson"><h2>Frontend và backend</h2><p>Frontend nhận kết nối, ACL chọn backend, backend chia tải và kiểm tra sức khỏe từng server.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>defaults
+    mode http
+    timeout connect 5s
+    timeout client 30s
+    timeout server 30s
+frontend web
+    bind :<i class="n">443</i> ssl crt /etc/haproxy/certs/ alpn h2,http/<i class="n">1.1</i>
+    acl is_api path_beg /api
+    use_backend api <i class="k">if</i> is_api
+    default_backend site
+backend api
+    balance leastconn
+    option httpchk GET /health
+    server api1 <i class="n">10.0.0.11</i>:<i class="n">3000</i> check
+    server api2 <i class="n">10.0.0.12</i>:<i class="n">3000</i> check</code></pre></figure></section><section class="lesson"><h2>Chia tải TCP</h2><p>Chế độ <code>tcp</code> dùng cho database và giao thức khác HTTP. Server có <code>backup</code> chỉ nhận khi server chính hỏng.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>listen postgres
+    bind :<i class="n">5432</i>
+    mode tcp
+    option pgsql-check user haproxy
+    server db1 <i class="n">10.0.0.21</i>:<i class="n">5432</i> check
+    server db2 <i class="n">10.0.0.22</i>:<i class="n">5432</i> check backup</code></pre></figure></section><section class="lesson"><h2>Theo dõi và rút server</h2><p>Rút server về trạng thái <code>drain</code> trước khi bảo trì để kết nối cũ chạy xong. Lệnh gửi qua runtime socket, không cần reload.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>haproxy -c -f /etc/haproxy/haproxy.cfg
+echo <i class="s">"show stat"</i> | sudo socat stdio /run/haproxy/admin.sock | cut -d, -f1,<i class="n">2</i>,<i class="n">18</i>
+echo <i class="s">"set server api/api1 state drain"</i> | sudo socat stdio /run/haproxy/admin.sock</code></pre></figure></section>
+      <nav class="turn"><a href="traefik.html">Ga trước<b>Traefik</b></a><a href="pingora.html">Ga sau<b>Pingora</b></a></nav></div>
+</article>
+</body>
+</html>

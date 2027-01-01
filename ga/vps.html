@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPS | Bản đồ công nghệ</title>
+  <meta name="description" content="Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vps.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="VPS">
+  <meta property="og:description" content="Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vps.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">VPS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VPS</h1><img class="logo" src="../icons/vps.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイピーエス</p>
+      <p class="lead">Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.</p>
+<p class="open-app"><a href="../#doc-vps">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Virtual machine trên hypervisor KVM với CPU, RAM, disk, IP công khai riêng. Tự quản lý OS, reverse proxy, TLS, firewall, backup, monitoring.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng VPS</a><p>Việc đầu tiên; Chạy app bằng systemd; Sao lưu và theo dõi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Hypervisor chia một máy vật lý thành nhiều máy ảo, mỗi máy có kernel, RAM và địa chỉ IP riêng. Bạn vào bằng SSH với quyền root. App chạy như một service của systemd, lắng nghe ở localhost và đứng sau Nginx hoặc Caddy.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Việc đầu tiên: tạo user thường, đăng nhập bằng SSH key, tắt đăng nhập bằng mật khẩu, bật firewall và cập nhật bảo mật tự động. Backup phải nằm ngoài VPS và phải thử khôi phục.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>/etc/systemd/system/app1.service</figcaption><pre tabindex="0"><code>[<i class="t">Unit</i>]
+<i class="t">Description</i>=<i class="t">App</i> <i class="n">1</i>
+<i class="t">After</i>=network.target
+[<i class="t">Service</i>]
+<i class="t">User</i>=app1
+<i class="t">WorkingDirectory</i>=/srv/app1
+<i class="t">ExecStart</i>=/srv/app1/.venv/bin/uvicorn main:app --host <i class="n">127.0.0.1</i> --port <i class="n">8000</i>
+<i class="t">Restart</i>=always
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=multi-user.target</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nhiều app nhỏ, long-running process, WebSocket, database tự host.</dd></div><div><dt>Không nên dùng khi</dt><dd>Không có người vận hành hoặc cần autoscaling.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Quyền root, chạy được mọi runtime</li><li>Chi phí cố định, dễ dự đoán</li><li>Nhiều app trên một máy</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tự chịu trách nhiệm patching, hardening, backup</li><li>Máy hỏng là cả hệ thống dừng</li><li>Scale dọc cần downtime</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Máy ảo IaaS, quyền root</dd></div><div><dt>License</dt><dd>Depends on provider</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>hypervisor, KVM, vCPU, SSH, systemd, firewall (ufw), public IP, snapshot, single point of failure</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://ubuntu.com/server" target="_blank" rel="noopener">ubuntu.com/server</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng VPS để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ssh.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>06</b></span><span>SSH (OpenSSH)</span></a></th>
+        <td data-l="Dùng VPS để">Có máy chủ riêng để chạy app</td><td data-l="Dùng SSH (OpenSSH) để">Đăng nhập, gõ lệnh và chép file từ xa</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn VPS khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Chọn VPS khi">Có backend chạy liên tục, database, cron, chi phí cố định</td><td data-l="Chọn Vercel khi">Không muốn vận hành server, traffic vừa phải</td></tr><tr><th scope="row"><a href="heroku.html"><span class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></th>
+        <td data-l="Chọn VPS khi">Muốn chi phí thấp, toàn quyền cấu hình</td><td data-l="Chọn Heroku khi">App cũ đang chạy ổn, không muốn tự quản server</td></tr><tr><th scope="row"><a href="aws.html"><span class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a></th>
+        <td data-l="Chọn VPS khi">Một vài app, muốn giá cố định, dễ hiểu</td><td data-l="Chọn AWS khi">Cần autoscaling, nhiều vùng, dịch vụ managed</td></tr><tr><th scope="row"><a href="oracle-cloud.html"><span class="code" aria-hidden="true">H<b>19</b></span><span>Oracle Cloud</span></a></th>
+        <td data-l="Chọn VPS khi">Cần máy ổn định, giá cố định, có hỗ trợ</td><td data-l="Chọn Oracle Cloud khi">Thử nghiệm, học tập với máy miễn phí, chấp nhận có thể bị thu hồi</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng VPS</h2>
+<section class="lesson"><h2>Việc đầu tiên</h2><p>Tạo user thường có sudo, đăng nhập bằng khóa, bật tường lửa và tự cập nhật bản vá. Mở cổng SSH trước khi bật tường lửa để không tự khóa mình ở ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adduser deploy &amp;&amp; usermod -aG sudo deploy
+rsync --archive --chown=deploy:deploy ~/.ssh /home/deploy
+ufw allow <i class="t">OpenSSH</i> &amp;&amp; ufw allow <i class="n">80</i>,<i class="n">443</i>/tcp &amp;&amp; ufw enable
+apt install unattended-upgrades</code></pre></figure></section><section class="lesson"><h2>Chạy app bằng systemd</h2><p>systemd khởi động lại khi app chết và khi máy reboot. App nghe ở <code>127.0.0.1</code>, reverse proxy lo phần HTTPS.</p><figure><figcaption>VPS</figcaption><pre tabindex="0"><code><i class="c"># /etc/systemd/system/shop.service</i>
+[<i class="t">Unit</i>]
+<i class="t">After</i>=network-online.target
+[<i class="t">Service</i>]
+<i class="t">User</i>=deploy
+<i class="t">WorkingDirectory</i>=/srv/shop
+<i class="t">EnvironmentFile</i>=/etc/shop.env
+<i class="t">ExecStart</i>=/usr/bin/node server.js
+<i class="t">Restart</i>=on-failure
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=multi-user.target</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo systemctl daemon-reload
+sudo systemctl enable --now shop
+journalctl -u shop -f</code></pre></figure></section><section class="lesson"><h2>Sao lưu và theo dõi</h2><p>Sao lưu phải nằm ở nơi khác với server, và thử khôi phục định kỳ. Đầy ổ đĩa là lỗi hay gặp nhất.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>df -h &amp;&amp; du -xh / --max-depth=<i class="n">2</i> <i class="n">2</i>>/dev/<i class="k">null</i> | sort -h | tail
+free -h
+restic -r s3:s3.amazonaws.com/shop-backup backup /srv/shop /<i class="k">var</i>/backups
+restic -r s3:s3.amazonaws.com/shop-backup restore latest --target /tmp/restore</code></pre></figure></section>
+      <nav class="turn"><a href="coolify.html">Ga trước<b>Coolify</b></a><a href="aws.html">Ga sau<b>AWS</b></a></nav></div>
+</article>
+</body>
+</html>

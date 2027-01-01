@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fly.io | Bản đồ công nghệ</title>
+  <meta name="description" content="Đặt app của bạn ở nhiều thành phố cùng lúc.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fly-io.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Fly.io">
+  <meta property="og:description" content="Đặt app của bạn ở nhiều thành phố cùng lúc.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fly-io.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Fly.io</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Fly.io</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/flydotio.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フライアイオー</p>
+      <p class="lead">Đặt app của bạn ở nhiều thành phố cùng lúc.</p>
+<p class="open-app"><a href="../#doc-fly-io">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Biến Docker image thành máy ảo siêu nhẹ, đặt ở nhiều vùng. Khách ở đâu thì vào máy gần đó. Không có khách thì tắt, có khách thì bật lại.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Fly.io</a><p>Đưa lên; Cấu hình; Secret và nhiều vùng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một địa chỉ IP được phát từ mọi vùng, mạng tự đưa khách tới nơi gần nhất, rồi proxy chuyển vào máy ảo Firecracker chạy app. Ổ đĩa gắn với đúng một máy ở một vùng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Database ở một vùng thì app ở xa vẫn chậm khi ghi, tính trước điều này. Chạy ít nhất hai máy để không gián đoạn. Giữ secret bằng fly secrets.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App thời gian thực, người dùng ở nhiều nước.</dd></div><div><dt>Không nên dùng khi</dt><dd>Người mới muốn đơn giản: Render, Railway.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhiều vùng, độ trễ thấp</li><li>Máy bật lên rất nhanh</li><li>Hợp WebSocket, kết nối lâu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải hiểu về máy, ổ đĩa, vùng</li><li>Không có gói miễn phí cho người mới</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chạy app gần người dùng ở nhiều nơi trên thế giới</dd></div><div><dt>License</dt><dd>Dịch vụ trả phí theo lượng dùng</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Machine, region, flyctl, fly.toml, volume, Anycast, Firecracker, auto stop, private network, secret</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://fly.io/docs/" target="_blank" rel="noopener">fly.io/docs/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Fly.io khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cloudflare.html"><span class="code" aria-hidden="true">H<b>04</b></span><span>Cloudflare</span></a></th>
+        <td data-l="Chọn Fly.io khi">Chạy container, chương trình bất kỳ</td><td data-l="Chọn Cloudflare khi">Chạy hàm JavaScript nhỏ ở edge</td></tr><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Chọn Fly.io khi">Nhiều vùng, app thời gian thực</td><td data-l="Chọn Render khi">Một vùng, đơn giản</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Fly.io</h2>
+<section class="lesson"><h2>Đưa lên</h2><p><code>fly launch</code> đọc dự án, viết <code>fly.toml</code> rồi hỏi vùng đặt máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fly auth login
+fly launch
+fly deploy
+fly status
+fly logs</code></pre></figure></section><section class="lesson"><h2>Cấu hình</h2><p>Không có khách thì dừng máy để khỏi tốn tiền.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>app = <i class="s">"my-shop"</i>
+primary_region = <i class="s">"sin"</i>
+[http_service]
+  internal_port = <i class="n">8080</i>
+  force_https = <i class="k">true</i>
+  auto_stop_machines = <i class="s">"stop"</i>
+  auto_start_machines = <i class="k">true</i>
+  min_machines_running = <i class="n">0</i>
+[[vm]]
+  size = <i class="s">"shared-cpu-1x"</i>
+  memory = <i class="s">"512mb"</i></code></pre></figure></section><section class="lesson"><h2>Secret và nhiều vùng</h2><p><code>secrets import</code> đọc từ bàn phím, khóa không nằm trong lịch sử lệnh.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fly secrets <i class="k">import</i> &lt; .env.production
+fly secrets list
+fly scale count <i class="n">2</i> --region sin,fra
+fly ssh console</code></pre></figure></section>
+      <nav class="turn"><a href="railway.html">Ga trước<b>Railway</b></a><a href="heroku.html">Ga sau<b>Heroku</b></a></nav></div>
+</article>
+</body>
+</html>

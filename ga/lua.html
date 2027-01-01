@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lua | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/lua.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Lua">
+  <meta property="og:description" content="Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/lua.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Lua</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Lua</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/lua/lua-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ルア</p>
+      <p class="lead">Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.</p>
+<p class="open-app"><a href="../#doc-lua">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Ngôn ngữ nhỏ gọn thiết kế để nhúng vào ứng dụng C/C++ qua stack-based C API. Table là cấu trúc dữ liệu duy nhất, có coroutine và metatable.</p>
+      <section><h2>Lịch sử</h2><p>Ra đời năm 1993 tại đại học PUC-Rio, Brazil. Lua nghĩa là mặt trăng trong tiếng Bồ Đào Nha. Viết bằng ANSI C thuần để nhúng được ở mọi nơi, nên có mặt trong World of Warcraft, Redis, Nginx, Neovim.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Lua; Biến và kiểu; Chuỗi</p></li><li><a class="" href="#chuong-2">Điều kiện, vòng lặp, hàm</a><p>if và vòng lặp; Hàm; Closure và iterator riêng</p></li><li><a class="" href="#chuong-3">Table</a><p>Table làm mảng; Table làm map; Metatable; Class và kế thừa; Sắp xếp, ghép, tách; Bẫy của table và #</p></li><li><a class="" href="#chuong-4">Lỗi, coroutine, module</a><p>Xử lý lỗi; Coroutine; Module; Script Roblox; Cấu hình Neovim</p></li></ol></section>
+      <section><h2>Bản hiện thực</h2><dl><div><dt>Lua (PUC-Rio)</dt><dd>Bản chính thức, viết bằng C.</dd></div><div><dt>LuaJIT</dt><dd>Rất nhanh, giữ gần cú pháp 5.1. Dùng trong Neovim và OpenResty.</dd></div><div><dt>Luau</dt><dd>Bản của Roblox, thêm kiểu dần dần.</dd></div></dl></section><section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Game</dt><dd>Roblox, LÖVE, Defold, và mod cho nhiều game.</dd></div><div><dt>Editor</dt><dd>Neovim cấu hình và viết plugin bằng Lua.</dd></div><div><dt>Server</dt><dd>OpenResty chạy Lua trong Nginx, Redis chạy script Lua.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Host tạo một lua_State, đẩy hàm C vào đó rồi chạy script. Dữ liệu qua lại giữa C và Lua bằng một stack ảo. Metatable cho phép định nghĩa lại toán tử và kế thừa.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn khai báo local, vì quên là thành biến global. Khi cho người dùng chạy script, chỉ nạp các thư viện an toàn và giới hạn số lệnh bằng debug hook.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Script trong game, cấu hình Neovim, mở rộng Nginx, Redis.</dd></div><div><dt>Không nên dùng khi</dt><dd>Ứng dụng độc lập cần nhiều thư viện.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Runtime vài trăm KB, nhúng dễ</li><li>LuaJIT rất nhanh</li><li>Coroutine có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Standard library tối giản</li><li>Biến global theo mặc định, chỉ số bắt đầu từ 1</li><li>Phân mảnh giữa Lua 5.x và LuaJIT</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ kịch bản để nhúng</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>table, coroutine, metatable, LuaJIT, C API, embedding</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.lua.org" target="_blank" rel="noopener">www.lua.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="neovim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>20</b></span><span>Neovim</span></a><a href="lazyvim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>21</b></span><span>LazyVim</span></a><a href="roblox.html"><span style="--c:#ffa500" class="code" aria-hidden="true">G<b>05</b></span><span>Roblox Studio</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Lua khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Chọn Lua khi">Nhúng ngôn ngữ script vào game hoặc phần mềm C, runtime phải thật nhỏ</td><td data-l="Chọn Python khi">Viết ứng dụng độc lập, cần standard library đầy đủ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
+<section class="lesson"><h2>Chạy Lua</h2><p>Lua nhỏ, nhanh, sinh ra để nhúng vào chương trình khác: Roblox, Neovim, Nginx, nhiều game engine. Bản chuẩn viết bằng C, LuaJIT nhanh hơn nhiều nhưng dừng ở cú pháp gần Lua 5.1. Chú thích bắt đầu bằng <code>--</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> name = <i class="s">"Lua"</i>
+<i class="f">print</i>(<i class="s">"Hello "</i> .. name)
+<i class="f">print</i>(_VERSION)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Lua
+Lua 5.4</samp></pre></figure></section><section class="lesson"><h2>Biến và kiểu</h2><p>Luôn viết <code>local</code>, quên thì biến thành toàn cục và rất khó tìm lỗi. Có 8 kiểu: <code>nil</code>, <code>boolean</code>, <code>number</code>, <code>string</code>, <code>table</code>, <code>function</code>, <code>userdata</code>, <code>thread</code>. Chỉ <code>nil</code> và <code>false</code> là sai, <code>0</code> là đúng.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> a, b = <i class="n">7</i>, <i class="n">2</i>
+<i class="f">print</i>(a / b, a // b, a % b, a ^ b)
+<i class="f">print</i>(<i class="f">type</i>(<i class="k">nil</i>), <i class="f">type</i>(<i class="n">3.5</i>), <i class="f">type</i>({}), <i class="f">type</i>(print))
+<i class="f">print</i>(<i class="n">0</i> <i class="k">and</i> <i class="s">"zero is true"</i>, <i class="k">nil</i> <i class="k">or</i> <i class="s">"default"</i>, <i class="k">not</i> <i class="k">nil</i>)
+<i class="f">print</i>(a ~= b, <i class="f">tonumber</i>(<i class="s">"42"</i>) + <i class="n">1</i>, <i class="f">tostring</i>(<i class="n">5</i>) .. <i class="s">"x"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3.5	3	1	49.0
+nil	number	table	function
+zero is true	default	true
+true	43	5x</samp></pre></figure></section><section class="lesson"><h2>Chuỗi</h2><p>Chuỗi bất biến, nối bằng <code>..</code>, độ dài lấy bằng <code>#</code>. Vị trí đếm từ 1. Lua dùng pattern riêng, đơn giản hơn regex, với <code>%</code> làm ký tự escape.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> s = <i class="s">"tokyo"</i>
+<i class="f">print</i>(#s, s:<i class="f">upper</i>(), s:<i class="f">sub</i>(<i class="n">1</i>, <i class="n">3</i>), s:<i class="f">sub</i>(-<i class="n">1</i>))
+<i class="f">print</i>(s:<i class="f">find</i>(<i class="s">"ky"</i>), s:<i class="f">rep</i>(<i class="n">2</i>, <i class="s">"-"</i>))
+<i class="f">print</i>(string.<i class="f">format</i>(<i class="s">"%05.1f|%03d"</i>, <i class="n">3.14159</i>, <i class="n">7</i>))
+<i class="f">print</i>((<i class="s">"2026-12-30"</i>):<i class="f">match</i>(<i class="s">"(%d+)-(%d+)"</i>))
+<i class="f">print</i>(((<i class="s">"a b c"</i>):<i class="f">gsub</i>(<i class="s">" "</i>, <i class="s">"_"</i>)))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>5	TOKYO	tok	o
+3	tokyo-tokyo
+003.1|007
+2026	12
+a_b_c</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Điều kiện, vòng lặp, hàm</h2>
+<section class="lesson"><h2>if và vòng lặp</h2><p>Khối kết thúc bằng <code>end</code>. <code>for</code> số gồm cả giá trị cuối. Lua không có <code>continue</code>, thường thay bằng <code>goto continue</code>. <code>repeat ... until</code> chạy ít nhất một lần.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> score = <i class="n">72</i>
+<i class="k">if</i> score >= <i class="n">80</i> <i class="k">then</i>
+  <i class="f">print</i>(<i class="s">"A"</i>)
+<i class="k">elseif</i> score >= <i class="n">65</i> <i class="k">then</i>
+  <i class="f">print</i>(<i class="s">"B"</i>)
+<i class="k">else</i>
+  <i class="f">print</i>(<i class="s">"C"</i>)
+<i class="k">end</i>
+<i class="k">for</i> i = <i class="n">1</i>, <i class="n">5</i> <i class="k">do</i>
+  <i class="k">if</i> i % <i class="n">2</i> == <i class="n">0</i> <i class="k">then</i> <i class="k">goto</i> <i class="k">continue</i> <i class="k">end</i>
+  io.<i class="f">write</i>(i, <i class="s">" "</i>)
+  ::continue::
+<i class="k">end</i>
+<i class="k">for</i> i = <i class="n">10</i>, <i class="n">1</i>, -<i class="n">4</i> <i class="k">do</i> io.<i class="f">write</i>(i, <i class="s">" "</i>) <i class="k">end</i>
+<i class="k">local</i> n, steps = <i class="n">27</i>, <i class="n">0</i>
+<i class="k">while</i> n ~= <i class="n">1</i> <i class="k">do</i>
+  n = n % <i class="n">2</i> == <i class="n">0</i> <i class="k">and</i> n // <i class="n">2</i> <i class="k">or</i> <i class="n">3</i> * n + <i class="n">1</i>
+  steps = steps + <i class="n">1</i>
+<i class="k">end</i>
+<i class="f">print</i>(steps)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>B
+1 3 5 10 6 2 111</samp></pre></figure></section><section class="lesson"><h2>Hàm</h2><p>Hàm là giá trị, trả về được nhiều kết quả. Thiếu tham số thì nhận <code>nil</code>, thừa thì bỏ qua. <code>...</code> gom tham số tùy ý.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">minmax</i>(first, ...)
+  <i class="k">local</i> lo, hi = first, first
+  <i class="k">for</i> _, v <i class="k">in</i> <i class="f">ipairs</i>({...}) <i class="k">do</i>
+    lo, hi = math.<i class="f">min</i>(lo, v), math.<i class="f">max</i>(hi, v)
+  <i class="k">end</i>
+  <i class="k">return</i> lo, hi
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">minmax</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>))
+<i class="k">local</i> <i class="k">function</i> <i class="f">counter</i>()
+  <i class="k">local</i> n = <i class="n">0</i>
+  <i class="k">return</i> <i class="f">function</i>() n = n + <i class="n">1</i>; <i class="k">return</i> n <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> next_id = <i class="f">counter</i>()
+<i class="f">next_id</i>()
+<i class="f">print</i>(<i class="f">next_id</i>())
+<i class="k">local</i> <i class="k">function</i> <i class="f">greet</i>(name, prefix)
+  prefix = prefix <i class="k">or</i> <i class="s">"Hi"</i>
+  <i class="k">return</i> prefix .. <i class="s">" "</i> .. name
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">greet</i>(<i class="s">"An"</i>), <i class="f">greet</i>(<i class="s">"Binh"</i>, <i class="s">"Yo"</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3	9
+2
+Hi An	Yo Binh</samp></pre></figure></section><section class="lesson"><h2>Closure và iterator riêng</h2><p>Hàm nhớ các biến bao quanh nó, nên giữ được trạng thái mà không cần class. <code>for ... in</code> chỉ cần một hàm trả về giá trị tiếp theo, và dừng khi nhận <code>nil</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">counter</i>()
+  <i class="k">local</i> n = <i class="n">0</i>
+  <i class="k">return</i> <i class="f">function</i>() n = n + <i class="n">1</i>; <i class="k">return</i> n <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> a, b = <i class="f">counter</i>(), <i class="f">counter</i>()
+<i class="f">a</i>(); <i class="f">a</i>()
+<i class="f">print</i>(<i class="f">a</i>(), <i class="f">b</i>())
+<i class="k">local</i> <i class="k">function</i> <i class="f">range</i>(<i class="k">from</i>, to, step)
+  <i class="k">local</i> i = <i class="k">from</i> - step
+  <i class="k">return</i> <i class="f">function</i>()
+    i = i + step
+    <i class="k">if</i> i &lt;= to <i class="k">then</i> <i class="k">return</i> i <i class="k">end</i>
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> out = {}
+<i class="k">for</i> i <i class="k">in</i> <i class="f">range</i>(<i class="n">1</i>, <i class="n">10</i>, <i class="n">4</i>) <i class="k">do</i> out[#out + <i class="n">1</i>] = i <i class="k">end</i>
+<i class="f">print</i>(table.<i class="f">concat</i>(out, <i class="s">" "</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3	1
+1 5 9</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Table</h2>
+<section class="lesson"><h2>Table làm mảng</h2><p><code>table</code> là cấu trúc dữ liệu duy nhất. Dùng làm mảng thì chỉ số bắt đầu từ 1. Đừng để <code>nil</code> ở giữa mảng vì <code>#</code> sẽ cho kết quả không chắc chắn.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> list = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
+table.<i class="f">insert</i>(list, <i class="n">5</i>)
+table.<i class="f">insert</i>(list, <i class="n">1</i>, <i class="n">0</i>)
+table.<i class="f">remove</i>(list, <i class="n">2</i>)
+table.<i class="f">sort</i>(list, <i class="f">function</i>(a, b) <i class="k">return</i> a > b <i class="k">end</i>)
+<i class="f">print</i>(#list, list[<i class="n">1</i>], table.<i class="f">concat</i>(list, <i class="s">","</i>))
+<i class="k">for</i> i, v <i class="k">in</i> <i class="f">ipairs</i>(list) <i class="k">do</i> io.<i class="f">write</i>(i, <i class="s">":"</i>, v, <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()
+<i class="f">print</i>(table.<i class="f">unpack</i>(list, <i class="n">1</i>, <i class="n">2</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>4	5	5,2,1,0
+1:5 2:2 3:1 4:0 
+5	2</samp></pre></figure></section><section class="lesson"><h2>Table làm map</h2><p><code>t.name</code> là viết gọn của <code>t["name"]</code>. Gán <code>nil</code> để xóa khóa. <code>pairs</code> duyệt mọi khóa nhưng không theo thứ tự nào. Gán table là chép tham chiếu.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> user = {name = <i class="s">"An"</i>, age = <i class="n">20</i>, [<i class="s">"home city"</i>] = <i class="s">"Hue"</i>}
+user.age = <i class="k">nil</i>
+user.tags = {<i class="s">"dev"</i>}
+<i class="f">print</i>(user.name, user[<i class="s">"home city"</i>], user.phone, user.tags[<i class="n">1</i>])
+<i class="k">local</i> same = user
+same.name = <i class="s">"Binh"</i>
+<i class="f">print</i>(user.name)
+<i class="k">local</i> count, words = {}, {}
+<i class="k">for</i> w <i class="k">in</i> (<i class="s">"to be or not to be"</i>):<i class="f">gmatch</i>(<i class="s">"%a+"</i>) <i class="k">do</i>
+  <i class="k">if</i> <i class="k">not</i> count[w] <i class="k">then</i> words[#words + <i class="n">1</i>] = w <i class="k">end</i>
+  count[w] = (count[w] <i class="k">or</i> <i class="n">0</i>) + <i class="n">1</i>
+<i class="k">end</i>
+<i class="k">for</i> _, w <i class="k">in</i> <i class="f">ipairs</i>(words) <i class="k">do</i> io.<i class="f">write</i>(w, <i class="s">"="</i>, count[w], <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An	Hue	nil	dev
+Binh
+to=2 be=2 or=1 not=1</samp></pre></figure></section><section class="lesson"><h2>Metatable</h2><p>Metatable thay đổi cách table phản ứng với phép cộng, so sánh, in ra, hay đọc khóa không có. <code>__index</code> là nơi tìm tiếp khi thiếu khóa, và là nền tảng của class.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Vec</i> = {}
+<i class="t">Vec</i>.__index = <i class="t">Vec</i>
+<i class="t">Vec</i>.__add = <i class="f">function</i>(a, b) <i class="k">return</i> <i class="t">Vec</i>.<i class="f">new</i>(a.x + b.x, a.y + b.y) <i class="k">end</i>
+<i class="t">Vec</i>.__eq = <i class="f">function</i>(a, b) <i class="k">return</i> a.x == b.x <i class="k">and</i> a.y == b.y <i class="k">end</i>
+<i class="t">Vec</i>.__tostring = <i class="f">function</i>(v) <i class="k">return</i> <i class="s">"("</i> .. v.x .. <i class="s">", "</i> .. v.y .. <i class="s">")"</i> <i class="k">end</i>
+<i class="k">function</i> <i class="t">Vec</i>.<i class="f">new</i>(x, y) <i class="k">return</i> <i class="f">setmetatable</i>({x = x, y = y}, <i class="t">Vec</i>) <i class="k">end</i>
+<i class="f">print</i>(<i class="f">tostring</i>(<i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">2</i>) + <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">3</i>, <i class="n">4</i>)), <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">1</i>) == <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">1</i>))
+<i class="k">local</i> defaults = <i class="f">setmetatable</i>({}, {__index = <i class="f">function</i>(_, key) <i class="k">return</i> <i class="s">"no "</i> .. key <i class="k">end</i>})
+<i class="f">print</i>(defaults.color)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(4, 6)	true
+no color</samp></pre></figure></section><section class="lesson"><h2>Class và kế thừa</h2><p>Lua không có từ khóa class, dựng bằng table và metatable. Dấu hai chấm <code>obj:method()</code> tự truyền <code>self</code>; viết nhầm thành dấu chấm là lỗi rất hay gặp.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Animal</i> = {}
+<i class="t">Animal</i>.__index = <i class="t">Animal</i>
+<i class="k">function</i> <i class="t">Animal</i>.<i class="f">new</i>(name) <i class="k">return</i> <i class="f">setmetatable</i>({name = name}, <i class="t">Animal</i>) <i class="k">end</i>
+<i class="k">function</i> <i class="t">Animal</i>:<i class="f">speak</i>() <i class="k">return</i> <i class="k">self</i>.name .. <i class="s">": ..."</i> <i class="k">end</i>
+<i class="k">local</i> <i class="t">Dog</i> = <i class="f">setmetatable</i>({}, {__index = <i class="t">Animal</i>})
+<i class="t">Dog</i>.__index = <i class="t">Dog</i>
+<i class="k">function</i> <i class="t">Dog</i>.<i class="f">new</i>(name) <i class="k">return</i> <i class="f">setmetatable</i>(<i class="t">Animal</i>.<i class="f">new</i>(name), <i class="t">Dog</i>) <i class="k">end</i>
+<i class="k">function</i> <i class="t">Dog</i>:<i class="f">speak</i>() <i class="k">return</i> <i class="t">Animal</i>.<i class="f">speak</i>(<i class="k">self</i>) .. <i class="s">" woof"</i> <i class="k">end</i>
+<i class="f">print</i>(<i class="t">Animal</i>.<i class="f">new</i>(<i class="s">"Cat"</i>):<i class="f">speak</i>())
+<i class="f">print</i>(<i class="t">Dog</i>.<i class="f">new</i>(<i class="s">"Rex"</i>):<i class="f">speak</i>())</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Cat: ...
+Rex: ... woof</samp></pre></figure></section><section class="lesson"><h2>Sắp xếp, ghép, tách</h2><p>Thư viện của Lua rất nhỏ nên hay phải tự viết hàm ngắn, như hàm <code>split</code> này. <code>table.concat</code> ghép nhanh hơn hẳn nối <code>..</code> trong vòng lặp. Hàm so sánh của <code>table.sort</code> phải trả về <code>false</code> khi hai phần tử bằng nhau.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">split</i>(text, sep)
+  <i class="k">local</i> parts = {}
+  <i class="k">for</i> part <i class="k">in</i> (text .. sep):<i class="f">gmatch</i>(<i class="s">"(.-)"</i> .. sep:<i class="f">gsub</i>(<i class="s">"%p"</i>, <i class="s">"%%%0"</i>)) <i class="k">do</i>
+    parts[#parts + <i class="n">1</i>] = part
+  <i class="k">end</i>
+  <i class="k">return</i> parts
+<i class="k">end</i>
+<i class="k">local</i> names = <i class="f">split</i>(<i class="s">"Chi,An,Binh"</i>, <i class="s">","</i>)
+table.<i class="f">sort</i>(names)
+<i class="f">print</i>(table.<i class="f">concat</i>(names, <i class="s">" &lt; "</i>), #names)
+<i class="k">local</i> count = { pen = <i class="n">3</i>, book = <i class="n">7</i>, cup = <i class="n">3</i> }
+<i class="k">local</i> keys = {}
+<i class="k">for</i> k <i class="k">in</i> <i class="f">pairs</i>(count) <i class="k">do</i> keys[#keys + <i class="n">1</i>] = k <i class="k">end</i>
+table.<i class="f">sort</i>(keys, <i class="f">function</i>(a, b)
+  <i class="k">if</i> count[a] ~= count[b] <i class="k">then</i> <i class="k">return</i> count[a] > count[b] <i class="k">end</i>
+  <i class="k">return</i> a &lt; b
+<i class="k">end</i>)
+<i class="f">print</i>(table.<i class="f">concat</i>(keys, <i class="s">" "</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An &lt; Binh &lt; Chi	3
+book cup pen</samp></pre></figure></section><section class="lesson"><h2>Bẫy của table và #</h2><p>Đặt <code>nil</code> vào giữa mảng tạo ra lỗ hổng, khi đó <code>#</code> có thể trả về độ dài bất kỳ. Xóa phần tử thì dùng <code>table.remove</code>. Xóa nhiều phần tử khi đang duyệt thì đi từ cuối về đầu. Gán table là dùng chung, không phải chép.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> t = { <i class="n">2</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>, <i class="n">8</i> }
+<i class="k">for</i> i = #t, <i class="n">1</i>, -<i class="n">1</i> <i class="k">do</i>
+  <i class="k">if</i> t[i] % <i class="n">2</i> == <i class="n">0</i> <i class="k">then</i> table.<i class="f">remove</i>(t, i) <i class="k">end</i>
+<i class="k">end</i>
+<i class="f">print</i>(#t, t[<i class="n">1</i>])
+<i class="k">local</i> a = { <i class="n">1</i>, <i class="n">2</i> }
+<i class="k">local</i> same, copy = a, { table.<i class="f">unpack</i>(a) }
+a[<i class="n">1</i>] = <i class="n">99</i>
+<i class="f">print</i>(same[<i class="n">1</i>], copy[<i class="n">1</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1	5
+99	1</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Lỗi, coroutine, module</h2>
+<section class="lesson"><h2>Xử lý lỗi</h2><p>Quy ước là trả về <code>nil</code> kèm thông báo khi thất bại. <code>error</code> ném lỗi, <code>pcall</code> gọi hàm và bắt lỗi. <code>assert</code> ném lỗi khi giá trị là sai.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">port</i>(text)
+  <i class="k">local</i> n = <i class="f">tonumber</i>(text)
+  <i class="k">if</i> <i class="k">not</i> n <i class="k">then</i> <i class="k">return</i> <i class="k">nil</i>, <i class="s">"not a number: "</i> .. text <i class="k">end</i>
+  <i class="k">if</i> n > <i class="n">65535</i> <i class="k">then</i> <i class="f">error</i>({code = <i class="s">"RANGE"</i>, value = n}) <i class="k">end</i>
+  <i class="k">return</i> n
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">port</i>(<i class="s">"80"</i>))
+<i class="f">print</i>(<i class="f">port</i>(<i class="s">"x"</i>))
+<i class="k">local</i> ok, err = <i class="f">pcall</i>(port, <i class="s">"99999"</i>)
+<i class="f">print</i>(ok, err.code, err.value)
+<i class="f">print</i>(<i class="f">select</i>(<i class="n">2</i>, <i class="f">pcall</i>(<i class="f">function</i>() <i class="f">error</i>(<i class="s">"boom"</i>, <i class="n">0</i>) <i class="k">end</i>)))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>80
+nil	not a number: x
+false	RANGE	99999
+boom</samp></pre></figure></section><section class="lesson"><h2>Coroutine</h2><p>Coroutine là hàm tạm dừng được bằng <code>yield</code> và chạy tiếp bằng <code>resume</code>. Chúng chạy luân phiên trên một thread, không song song. Game dùng chúng để viết kịch bản kéo dài qua nhiều khung hình.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">range</i>(n)
+  <i class="k">return</i> coroutine.<i class="f">wrap</i>(<i class="f">function</i>()
+    <i class="k">for</i> i = <i class="n">1</i>, n <i class="k">do</i> coroutine.<i class="f">yield</i>(i * i) <i class="k">end</i>
+  <i class="k">end</i>)
+<i class="k">end</i>
+<i class="k">for</i> v <i class="k">in</i> <i class="f">range</i>(<i class="n">4</i>) <i class="k">do</i> io.<i class="f">write</i>(v, <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()
+<i class="k">local</i> co = coroutine.<i class="f">create</i>(<i class="f">function</i>(a)
+  <i class="k">local</i> b = coroutine.<i class="f">yield</i>(a + <i class="n">1</i>)
+  <i class="k">return</i> a + b
+<i class="k">end</i>)
+<i class="f">print</i>(coroutine.<i class="f">resume</i>(co, <i class="n">10</i>))
+<i class="f">print</i>(coroutine.<i class="f">resume</i>(co, <i class="n">5</i>))
+<i class="f">print</i>(coroutine.<i class="f">status</i>(co))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1 4 9 16 
+true	11
+true	15
+dead</samp></pre></figure></section><section class="lesson"><h2>Module</h2><p>Module là file trả về một table, nạp bằng <code>require</code> và chỉ chạy một lần. LuaRocks là trình quản lý thư viện.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="c">-- geometry.lua</i>
+<i class="k">local</i> M = {}
+<i class="k">local</i> <i class="k">function</i> <i class="f">check</i>(n) <i class="f">assert</i>(n > <i class="n">0</i>, <i class="s">"must be positive"</i>) <i class="k">end</i>   <i class="c">-- private</i>
+<i class="k">function</i> M.<i class="f">area</i>(w, h)
+  <i class="f">check</i>(w)
+  <i class="k">return</i> w * h
+<i class="k">end</i>
+<i class="k">return</i> M
+<i class="c">-- main.lua</i>
+<i class="k">local</i> geometry = <i class="f">require</i>(<i class="s">"geometry"</i>)
+<i class="f">print</i>(geometry.<i class="f">area</i>(<i class="n">2</i>, <i class="n">3</i>))</code></pre></figure></section><section class="lesson"><h2>Script Roblox</h2><p>Roblox dùng Luau, biến thể của Lua có thêm kiểu. Code chạy theo sự kiện. Việc quan trọng như cộng điểm phải làm ở server, vì client có thể bị can thiệp.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Players</i> = game:<i class="f">GetService</i>(<i class="s">"Players"</i>)
+<i class="k">local</i> coin = script.<i class="t">Parent</i>
+coin.<i class="t">Touched</i>:<i class="f">Connect</i>(<i class="f">function</i>(hit)
+    <i class="k">local</i> player = <i class="t">Players</i>:<i class="f">GetPlayerFromCharacter</i>(hit.<i class="t">Parent</i>)
+    <i class="k">if</i> <i class="k">not</i> player <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    player.leaderstats.<i class="t">Coins</i>.<i class="t">Value</i> += <i class="n">1</i>
+    coin:<i class="f">Destroy</i>()
+<i class="k">end</i>)</code></pre></figure></section><section class="lesson"><h2>Cấu hình Neovim</h2><p>Neovim đọc cấu hình từ <code>init.lua</code>. API nằm trong bảng <code>vim</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code>vim.opt.number = <i class="k">true</i>
+vim.opt.expandtab = <i class="k">true</i>
+vim.opt.shiftwidth = <i class="n">2</i>
+vim.g.mapleader = <i class="s">" "</i>
+vim.keymap.<i class="f">set</i>(<i class="s">"n"</i>, <i class="s">"&lt;leader>w"</i>, <i class="s">"&lt;cmd>write&lt;cr>"</i>, { desc = <i class="s">"Save file"</i> })
+vim.api.<i class="f">nvim_create_autocmd</i>(<i class="s">"TextYankPost"</i>, {
+  callback = <i class="f">function</i>() vim.hl.<i class="f">on_yank</i>() <i class="k">end</i>,
+})</code></pre></figure></section>
+      <nav class="turn"><a href="ruby.html">Ga trước<b>Ruby</b></a><a href="perl.html">Ga sau<b>Perl</b></a></nav></div>
+</article>
+</body>
+</html>

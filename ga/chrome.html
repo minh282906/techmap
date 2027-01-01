@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromium | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ máy bên trong Chrome, Edge, Brave và rất nhiều trình duyệt khác, web phải chạy tốt ở đây trước.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/chrome.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Chromium">
+  <meta property="og:description" content="Bộ máy bên trong Chrome, Edge, Brave và rất nhiều trình duyệt khác, web phải chạy tốt ở đây trước.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/chrome.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-he-dieu-hanh">Hệ điều hành</a><span aria-current="page">Chromium</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Chromium</h1><img class="logo" src="../icons/chromium.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クロミウム</p>
+      <p class="lead">Bộ máy bên trong Chrome, Edge, Brave và rất nhiều trình duyệt khác, web phải chạy tốt ở đây trước.</p>
+<p class="open-app"><a href="../#doc-chrome">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm web trên Chromium</a><p>DevTools; Core Web Vitals; Extension</p></li></ol></section>
+      <section><h2>Trình duyệt dùng nhân này</h2><dl><div><dt>Chrome</dt><dd>Của Google, nhiều người dùng nhất.</dd></div><div><dt>Edge</dt><dd>Của Microsoft, có sẵn trong Windows.</dd></div><div><dt>Brave</dt><dd>Chặn quảng cáo và tracker mặc định.</dd></div><div><dt>Opera, Opera GX</dt><dd>Có VPN và thanh bên gắn sẵn. GX là bản cho người chơi game.</dd></div><div><dt>Vivaldi</dt><dd>Tùy chỉnh giao diện rất sâu.</dd></div><div><dt>Samsung Internet</dt><dd>Có sẵn trên điện thoại Samsung.</dd></div><div><dt>Và nhiều trình duyệt khác</dt><dd>Cùng một nhân nên trang web hiện gần như nhau, thử trên một cái là đủ cho phần lớn trường hợp.</dd></div></dl></section><section><h2>Browser engine: phần dựng trang</h2><dl><div><dt>Browser engine</dt><dd>Đọc HTML, CSS rồi vẽ thành trang. Mỗi engine đi kèm một engine JavaScript riêng. Cùng một trang có thể hiện hơi khác nhau giữa các engine, nên phải thử trên cả ba.</dd></div><div><dt>Blink</dt><dd>Google tách từ WebKit năm 2013. Chạy trong Chrome, Edge, Opera, Brave và các app Electron, đi cùng V8.</dd></div><div><dt>WebKit</dt><dd>Của Apple, tách từ KHTML của dự án KDE. Chạy trong Safari, đi cùng JavaScriptCore.</dd></div><div><dt>Gecko</dt><dd>Của Mozilla, không chung gốc với hai engine kia. Chạy trong Firefox, đi cùng SpiderMonkey.</dd></div><div><dt>Trên iPhone, iPad</dt><dd>Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.</dd></div><div><dt>Engine đã ngừng</dt><dd>Trident chạy trong Internet Explorer. EdgeHTML là bản tách từ Trident cho Edge đời đầu, tới năm 2020 Edge chuyển sang Chromium. Presto là của Opera, tới năm 2013 Opera cũng chuyển sang Chromium.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Chromium tách browser process, GPU process và các renderer process theo site để cô lập lỗi và bảo mật. Blink dựng trang, V8 biên dịch và chạy JavaScript. Trình duyệt áp dụng same-origin policy, và CORS là cơ chế để server nới lỏng nó.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tab Performance và Lighthouse giúp tìm điểm chậm. Đo ở cửa sổ ẩn danh để extension không làm sai kết quả. Lỗi CORS phải sửa ở server, không sửa được ở frontend.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Target chính khi phát triển, profiling, test tự động.</dd></div><div><dt>Không nên dùng khi</dt><dd>Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>DevTools, Lighthouse, CDP mạnh nhất</li><li>Hỗ trợ web API mới sớm</li><li>Mỗi site chạy trong process riêng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tốn RAM do multi-process</li><li>API riêng của Chromium không chạy ở engine khác</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nhân của Chrome, Edge, Brave, Opera</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Chrome, Edge, Brave, Opera, Vivaldi, rendering engine, multi-process architecture, DevTools, Lighthouse, Core Web Vitals, service worker, same-origin policy, Opera GX</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.chromium.org/Home/" target="_blank" rel="noopener">www.chromium.org/Home/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Công cụ, dịch vụ</dt><dd><a href="chrome-web-store.html"><span style="--c:#e86c4c" class="code" aria-hidden="true">P<b>05</b></span><span>Chrome Web Store</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Chromium khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="safari.html"><span class="code" aria-hidden="true">O<b>11</b></span><span>WebKit</span></a></th>
+        <td data-l="Chọn Chromium khi">Cần DevTools đầy đủ, kiểm tra trên engine phổ biến nhất</td><td data-l="Chọn WebKit khi">Phải kiểm tra WebKit và người dùng iPhone, Mac</td></tr><tr><th scope="row"><a href="firefox.html"><span class="code" aria-hidden="true">O<b>12</b></span><span>Gecko</span></a></th>
+        <td data-l="Chọn Chromium khi">Cần Lighthouse, tính năng web mới sớm nhất</td><td data-l="Chọn Gecko khi">Muốn công cụ soi CSS Grid tốt, kiểm tra engine độc lập Gecko</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Làm web trên Chromium</h2>
+<section class="lesson"><h2>DevTools</h2><p>Elements sửa CSS trực tiếp, Network xem từng request, Performance ghi lại việc gì làm trang giật. Tắt cache trong Network khi đang phát triển.</p><figure><figcaption>Chromium</figcaption><pre tabindex="0"><code>Ctrl+Shift+C   pick an element        Ctrl+Shift+P   command menu
+$0             the selected element   $$("a")        query all
+copy(obj)      copy to the clipboard  Esc            console drawer</code></pre></figure></section><section class="lesson"><h2>Core Web Vitals</h2><p>LCP dưới 2,5 giây, INP dưới 200 ms, CLS dưới 0,1. Lighthouse đo trên máy bạn, còn số liệu người dùng thật nằm trong báo cáo CrUX.</p><figure><figcaption>Chromium</figcaption><pre tabindex="0"><code><i class="k">import</i> { onCLS, onINP, onLCP } <i class="k">from</i> <i class="s">"web-vitals"</i>;
+<i class="k">const</i> send = (metric) => navigator.<i class="f">sendBeacon</i>(<i class="s">"/vitals"</i>, JSON.<i class="f">stringify</i>(metric));
+<i class="f">onLCP</i>(send); <i class="f">onINP</i>(send); <i class="f">onCLS</i>(send);</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx lighthouse https://example.com --view</code></pre></figure></section><section class="lesson"><h2>Extension</h2><p>Manifest V3 dùng service worker thay cho trang nền. Nạp thử ở <code>chrome://extensions</code> bằng Load unpacked. Xin ít quyền nhất, <code>activeTab</code> thường là đủ.</p><figure><figcaption>Chromium</figcaption><pre tabindex="0"><code>{
+  <i class="s">"manifest_version"</i>: <i class="n">3</i>,
+  <i class="s">"name"</i>: <i class="s">"Reading time"</i>,
+  <i class="s">"version"</i>: <i class="s">"1.0"</i>,
+  <i class="s">"permissions"</i>: [<i class="s">"activeTab"</i>, <i class="s">"scripting"</i>],
+  <i class="s">"action"</i>: { <i class="s">"default_title"</i>: <i class="s">"Count words"</i> },
+  <i class="s">"background"</i>: { <i class="s">"service_worker"</i>: <i class="s">"background.js"</i> }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="kali.html">Ga trước<b>Kali Linux</b></a><a href="safari.html">Ga sau<b>WebKit</b></a></nav></div>
+</article>
+</body>
+</html>

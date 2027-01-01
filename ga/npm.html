@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>npm | Bản đồ công nghệ</title>
+  <meta name="description" content="Gõ một lệnh để tải thư viện JavaScript, có sẵn khi cài Node.js.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/npm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="npm">
+  <meta property="og:description" content="Gõ một lệnh để tải thư viện JavaScript, có sẵn khi cài Node.js.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/npm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">npm</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>npm</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/npm/npm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エヌピーエム</p>
+      <p class="lead">Gõ một lệnh để tải thư viện JavaScript, có sẵn khi cài Node.js.</p>
+<p class="open-app"><a href="../#doc-npm">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">CLI và registry của hệ JavaScript. Resolve theo semver, khóa phiên bản trong package-lock.json, hoist dependency vào node_modules phẳng. Có workspaces.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng npm</a><p>Dependency và lock file; Script; An toàn và xuất bản</p></li></ol></section>
+      <section><h2>npm, pnpm, Yarn, Bun: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col" class="mine">npm</th><th scope="col">pnpm</th><th scope="col">Yarn</th><th scope="col">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Cài mọi thư viện của dự án</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>install</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span></code></td><td data-l="Bun"><code><span>bun</span> <span>install</span></code></td></tr><tr><th scope="row">Thêm thư viện</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span> <span>zod</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>add</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>zod</span></code></td></tr><tr><th scope="row">Thêm, chỉ dùng lúc phát triển</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span> <span>-D</span> <span>vite</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>--dev</span> <span>vite</span></code></td></tr><tr><th scope="row">Bỏ thư viện</th><td data-l="npm" class="mine"><code><span>npm</span> <span>uninstall</span> <span>zod</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>remove</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>remove</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>remove</span> <span>zod</span></code></td></tr><tr><th scope="row">Chạy script của dự án</th><td data-l="npm" class="mine"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>run</span> <span>dev</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>run</span> <span>dev</span></code></td><td data-l="Bun"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Chạy thử công cụ, không cài</th><td data-l="npm" class="mine"><code><span>npx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code>, từ Yarn 2</td><td data-l="Bun"><code><span>bunx</span> <span>cowsay</span> <span>hi</span></code></td></tr><tr><th scope="row">Cài đúng file khóa, cho CI</th><td data-l="npm" class="mine"><code><span>npm</span> <span>ci</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>install</span> <span>--frozen-lockfile</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span> <span>--immutable</span></code>, từ Yarn 2</td><td data-l="Bun"><code><span>bun</span> <span>ci</span></code></td></tr><tr><th scope="row">File khóa phiên bản</th><td data-l="npm" class="mine">package-lock.json</td><td data-l="pnpm">pnpm-lock.yaml</td><td data-l="Yarn">yarn.lock</td><td data-l="Bun">bun.lock</td></tr></tbody>
+    </table></section>
+      <section><h2>Ngôn ngữ nào cài thư viện bằng gì</h2><dl><div><dt>Python</dt><dd>pip, uv, conda. Poetry cũng phổ biến, quản lý cả dự án và môi trường ảo.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn, Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven, Gradle. Scala còn có sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, đi kèm Rust.</dd></div><div><dt>Go</dt><dd>go get, go mod, có sẵn trong Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, qua lệnh dotnet.</dd></div><div><dt>Ruby</dt><dd>Bundler, RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Dự án cũ dùng CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub, flutter pub, có sẵn.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix và Rebar3, lấy gói từ Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>npm đọc package.json, chọn phiên bản theo semver và ghi phiên bản chính xác vào package-lock.json. Các gói được trải phẳng trong node_modules. Mục scripts là nơi đặt lệnh dev, build, test.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Trong CI dùng npm ci thay cho npm install để cài đúng lockfile. Commit lockfile, không commit node_modules. Gói có thể chạy script lúc cài, nên cân nhắc trước khi thêm gói lạ.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>npm init -y
+npm install express
+npm install -D typescript
+npm run dev
+npm ci        <i class="c"># clean install in CI</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án đơn, thư viện, môi trường cần mặc định đơn giản.</dd></div><div><dt>Không nên dùng khi</dt><dd>Monorepo lớn: pnpm tiết kiệm đĩa và strict hơn.</dd></div><div><dt>Lưu ý</dt><dd>npm cài gói, còn npx chạy lệnh của một gói.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đi kèm Node.js, không cần cài thêm</li><li>Tương thích mọi package</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>node_modules phẳng cho phép phantom dependency</li><li>Trùng lặp package tốn đĩa</li><li>Rủi ro supply chain từ install script</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package manager mặc định của Node.js</dd></div><div><dt>License</dt><dd>Artistic-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>package.json, package-lock.json, node_modules, semver, npx, scripts, registry</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.npmjs.com" target="_blank" rel="noopener">docs.npmjs.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn npm khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pnpm.html"><span class="code" aria-hidden="true">S<b>14</b></span><span>pnpm</span></a></th>
+        <td data-l="Chọn npm khi">Muốn dùng ngay thứ đi kèm Node.js, dự án nhỏ</td><td data-l="Chọn pnpm khi">Monorepo, nhiều dự án trên một máy, cần tiết kiệm ổ đĩa và chặn phantom dependency</td></tr><tr><th scope="row"><a href="yarn.html"><span class="code" aria-hidden="true">S<b>15</b></span><span>Yarn</span></a></th>
+        <td data-l="Chọn npm khi">Dự án mới, ít cấu hình, tài liệu nào cũng hướng dẫn</td><td data-l="Chọn Yarn khi">Repo đã dùng Yarn, hoặc cần Plug'n'Play và constraint cho workspace</td></tr><tr><th scope="row"><a href="cargo.html"><span class="code" aria-hidden="true">S<b>28</b></span><span>Cargo</span></a></th>
+        <td data-l="Chọn npm khi">Dự án JavaScript, TypeScript</td><td data-l="Chọn Cargo khi">Dự án Rust, có sẵn cả build và test</td></tr><tr><th scope="row"><a href="composer.html"><span class="code" aria-hidden="true">S<b>29</b></span><span>Composer</span></a></th>
+        <td data-l="Chọn npm khi">Thư viện JavaScript, gồm cả phần giao diện của web PHP</td><td data-l="Chọn Composer khi">Thư viện PHP chạy trên server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng npm</h2>
+<section class="lesson"><h2>Dependency và lock file</h2><p><code>^1.2.0</code> nhận mọi bản 1.x mới hơn. <code>package-lock.json</code> ghi đúng bản đã cài và phải commit. CI dùng <code>npm ci</code> để cài đúng theo lock.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install express
+npm install --save-dev vitest
+npm ci
+npm outdated
+npm ls react</code></pre></figure></section><section class="lesson"><h2>Script</h2><p>Lệnh trong <code>scripts</code> thấy được các binary trong <code>node_modules/.bin</code>. Tham số đặt sau <code>--</code>.</p><figure><figcaption>npm</figcaption><pre tabindex="0"><code>{
+  <i class="s">"type"</i>: <i class="s">"module"</i>,
+  <i class="s">"scripts"</i>: {
+    <i class="s">"dev"</i>: <i class="s">"vite"</i>,
+    <i class="s">"build"</i>: <i class="s">"tsc &amp;&amp; vite build"</i>,
+    <i class="s">"test"</i>: <i class="s">"vitest run"</i>
+  },
+  <i class="s">"engines"</i>: { <i class="s">"node"</i>: <i class="s">">=22"</i> }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm run dev <i class="c">-- --port 4000</i>
+npx create-vite@latest</code></pre></figure></section><section class="lesson"><h2>An toàn và xuất bản</h2><p>Script cài đặt của gói chạy với quyền của bạn, nên xem kỹ gói lạ. <code>npm pack --dry-run</code> cho biết chính xác file nào sẽ được đưa lên.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm audit
+npm ci --ignore-scripts
+npm version minor
+npm pack --dry-run
+npm publish --access <i class="k">public</i></code></pre></figure></section>
+      <nav class="turn"><a href="uv.html">Ga trước<b>uv</b></a><a href="pnpm.html">Ga sau<b>pnpm</b></a></nav></div>
+</article>
+</body>
+</html>

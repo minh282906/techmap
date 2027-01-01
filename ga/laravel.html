@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/laravel.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Laravel">
+  <meta property="og:description" content="Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/laravel.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Laravel</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Laravel</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/laravel/laravel-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ララベル</p>
+      <p class="lead">Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.</p>
+<p class="open-app"><a href="../#doc-laravel">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Kiến trúc MVC với Eloquent (Active Record), service container, queue, scheduler, broadcasting và Blade. First-party package phủ auth, billing, search.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Laravel</a><p>Route, validate, Eloquent; Quan hệ và N+1; Queue và lịch chạy</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Request vào public/index.php, qua middleware tới controller. Service container tự khởi tạo và inject phụ thuộc. Eloquent theo mẫu Active Record: mỗi model tương ứng một bảng. Việc nặng được đẩy vào queue cho worker xử lý.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng with() để eager load và tránh N+1. Khi deploy chạy config:cache và route:cache, sau đó env() chỉ còn dùng được trong file config. Web root phải trỏ vào thư mục public, không phải gốc dự án.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>OrderController.php</figcaption><pre tabindex="0"><code><i class="k">public</i> <i class="k">function</i> <i class="f">index</i>()
+{
+    <i class="k">return</i> <i class="t">Order</i>::<i class="f">with</i>(<i class="s">'customer'</i>)
+        -><i class="f">where</i>(<i class="s">'status'</i>, <i class="s">'paid'</i>)
+        -><i class="f">latest</i>()
+        -><i class="f">paginate</i>(<i class="n">20</i>);
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>SaaS, web app PHP, sản phẩm cần ra nhanh.</dd></div><div><dt>Không nên dùng khi</dt><dd>Service độ trễ thấp hoặc realtime mật độ cao.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Queue, scheduler, auth có package first-party</li><li>Eloquent và migration năng suất cao</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Eloquent dễ sinh N+1 query</li><li>Facade và magic method làm khó static analysis</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web framework full-stack cho PHP</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>MVC, Eloquent ORM, Blade, Artisan, migrations, queue, service container, middleware</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://laravel.com" target="_blank" rel="noopener">laravel.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="php.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Laravel khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="symfony.html"><span class="code" aria-hidden="true">B<b>27</b></span><span>Symfony</span></a></th>
+        <td data-l="Chọn Laravel khi">Muốn làm nhanh, tài liệu dễ, nhiều gói chính chủ</td><td data-l="Chọn Symfony khi">Dự án dài hạn, cần component tách rời và bản LTS</td></tr><tr><th scope="row"><a href="rails.html"><span class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a></th>
+        <td data-l="Chọn Laravel khi">Đội PHP, hosting phổ thông</td><td data-l="Chọn Rails khi">Đội Ruby, thích quy ước chặt và có sẵn công cụ test</td></tr><tr><th scope="row"><a href="phoenix.html"><span class="code" aria-hidden="true">B<b>29</b></span><span>Phoenix</span></a></th>
+        <td data-l="Chọn Laravel khi">Web thông thường, hosting PHP rẻ</td><td data-l="Chọn Phoenix khi">App trực tiếp, nhóm biết Elixir</td></tr><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Chọn Laravel khi">Đội PHP, muốn queue, mail, scheduler có sẵn</td><td data-l="Chọn Django khi">Đội Python, có phần dữ liệu hoặc AI</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Laravel</h2>
+<section class="lesson"><h2>Route, validate, Eloquent</h2><p>Khai kiểu model ở tham số thì Laravel tự tìm theo id và trả 404 nếu không có. <code>validate</code> lỗi thì tự quay lại form.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="t">Route</i>::<i class="f">get</i>(<i class="s">'/posts/{post}'</i>, <i class="k">fn</i> (<i class="t">Post</i> $post) => <i class="f">view</i>(<i class="s">'posts.show'</i>, <i class="f">compact</i>(<i class="s">'post'</i>)));
+<i class="t">Route</i>::<i class="f">post</i>(<i class="s">'/posts'</i>, <i class="k">function</i> (<i class="t">Request</i> $request) {
+    $data = $request-><i class="f">validate</i>([<i class="s">'title'</i> => <i class="s">'required|max:200'</i>, <i class="s">'body'</i> => <i class="s">'required'</i>]);
+    $post = $request-><i class="f">user</i>()-><i class="f">posts</i>()-><i class="f">create</i>($data);
+    <i class="k">return</i> <i class="f">redirect</i>(<i class="s">"/posts/{$post->id}"</i>);
+})-><i class="f">middleware</i>(<i class="s">'auth'</i>);</code></pre></figure></section><section class="lesson"><h2>Quan hệ và N+1</h2><p>Dùng <code>with</code> để nạp trước quan hệ. Bật <code>preventLazyLoading</code> ở môi trường dev để N+1 báo lỗi ngay.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Post</i> <i class="k">extends</i> <i class="t">Model</i>
+{
+    <i class="k">protected</i> $fillable = [<i class="s">'title'</i>, <i class="s">'body'</i>];
+    <i class="k">public</i> <i class="k">function</i> <i class="f">author</i>() { <i class="k">return</i> $this-><i class="f">belongsTo</i>(<i class="t">User</i>::<i class="k">class</i>, <i class="s">'user_id'</i>); }
+}
+$posts = <i class="t">Post</i>::<i class="f">with</i>(<i class="s">'author'</i>)-><i class="f">latest</i>()-><i class="f">paginate</i>(<i class="n">20</i>);
+<i class="t">Model</i>::<i class="f">preventLazyLoading</i>(! <i class="f">app</i>()-><i class="f">isProduction</i>());   <i class="c">// AppServiceProvider::boot</i></code></pre></figure></section><section class="lesson"><h2>Queue và lịch chạy</h2><p>Việc chậm như gửi mail đưa vào queue. Production cần một process chạy <code>queue:work</code> và khởi động lại nó sau mỗi lần deploy.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">SendInvoice</i> <i class="k">implements</i> <i class="t">ShouldQueue</i>
+{
+    <i class="k">use</i> <i class="t">Queueable</i>;
+    <i class="k">public</i> int $tries = <i class="n">3</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(<i class="k">public</i> <i class="t">Order</i> $order) {}
+    <i class="k">public</i> <i class="k">function</i> <i class="f">handle</i>(): <i class="k">void</i> { <i class="t">Mail</i>::<i class="f">to</i>($this->order->email)-><i class="f">send</i>(<i class="k">new</i> <i class="f">InvoiceMail</i>($this->order)); }
+}
+<i class="t">SendInvoice</i>::<i class="f">dispatch</i>($order);
+<i class="t">Schedule</i>::<i class="f">command</i>(<i class="s">'reports:daily'</i>)-><i class="f">dailyAt</i>(<i class="s">'07:00'</i>);</code></pre></figure></section>
+      <nav class="turn"><a href="aspnet.html">Ga trước<b>ASP.NET Core</b></a><a href="symfony.html">Ga sau<b>Symfony</b></a></nav></div>
+</article>
+</body>
+</html>

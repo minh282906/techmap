@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentry | Bản đồ công nghệ</title>
+  <meta name="description" content="Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sentry.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Sentry">
+  <meta property="og:description" content="Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sentry.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Sentry</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Sentry</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sentry/sentry-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">セントリー</p>
+      <p class="lead">Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.</p>
+<p class="open-app"><a href="../#doc-sentry">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">SDK bắt exception, stack trace, breadcrumb, release và trace phân tán. Fingerprinting gom event thành issue, source map khôi phục stack trace đã minify.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Sentry</a><p>Gửi lỗi; Thêm ngữ cảnh; Source map</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>SDK bắt exception chưa được xử lý, kèm stack trace, breadcrumb và phiên bản release, rồi gửi về server. Sentry gom các lỗi giống nhau thành một issue. Với frontend, source map giúp đổi stack trace đã nén về mã nguồn gốc.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tải source map lên trong CI nhưng đừng công khai. Lọc dữ liệu cá nhân trước khi gửi. Đặt sample rate cho tracing để kiểm soát chi phí, và gắn release để biết bản nào gây lỗi.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>main.py</figcaption><pre tabindex="0"><code><i class="k">import</i> sentry_sdk
+sentry_sdk.<i class="f">init</i>(
+    dsn=<i class="s">"https://KEY@oXXX.ingest.sentry.io/YYY"</i>,
+    release=<i class="s">"web@1.4.0"</i>,
+    traces_sample_rate=<i class="n">0.1</i>,
+)</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bắt lỗi production ở frontend, backend, mobile.</dd></div><div><dt>Không nên dùng khi</dt><dd>Thay thế metrics hạ tầng: dùng Prometheus.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gom issue theo fingerprint, có context đầy đủ</li><li>Source map, release health, distributed tracing</li><li>SDK cho hầu hết ngôn ngữ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chi phí theo event, cần sampling</li><li>Self-host nặng, nhiều service</li><li>Phải scrub PII</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Error tracking và application performance monitoring</dd></div><div><dt>License</dt><dd>FSL (source-available), SaaS</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>stack trace, source map, breadcrumb, release health, distributed tracing, sampling, alert rule</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://sentry.io" target="_blank" rel="noopener">sentry.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Sentry để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="uptime-kuma.html"><span class="code" aria-hidden="true">M<b>10</b></span><span>Uptime Kuma</span></a></th>
+        <td data-l="Dùng Sentry để">Biết lỗi nằm ở đâu trong code, do release nào</td><td data-l="Dùng Uptime Kuma để">Biết site còn sống hay không, báo khi sập</td></tr><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Dùng Sentry để">Theo dõi từng lỗi và từng request chậm</td><td data-l="Dùng Prometheus để">Theo dõi số liệu tổng hợp: CPU, RAM, tỉ lệ lỗi</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Sentry khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jaeger.html"><span class="code" aria-hidden="true">M<b>04</b></span><span>Jaeger</span></a></th>
+        <td data-l="Chọn Sentry khi">Lỗi trong code</td><td data-l="Chọn Jaeger khi">Chỗ chậm giữa các service</td></tr><tr><th scope="row"><a href="datadog.html"><span class="code" aria-hidden="true">M<b>05</b></span><span>Datadog</span></a></th>
+        <td data-l="Chọn Sentry khi">Lỗi trong app</td><td data-l="Chọn Datadog khi">Cả hệ thống</td></tr><tr><th scope="row"><a href="posthog.html"><span class="code" aria-hidden="true">M<b>07</b></span><span>PostHog</span></a></th>
+        <td data-l="Chọn Sentry khi">Code lỗi ở đâu</td><td data-l="Chọn PostHog khi">Người dùng làm gì</td></tr><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Chọn Sentry khi">Muốn cài nhanh, có sẵn trang xem lỗi</td><td data-l="Chọn OpenTelemetry khi">Nhiều service, muốn tự chọn nơi lưu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Sentry</h2>
+<section class="lesson"><h2>Gửi lỗi</h2><p>Khởi tạo sớm nhất có thể. DSN được phép công khai. Ghi <code>release</code> để biết lỗi bắt đầu từ bản nào.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> <i class="t">Sentry</i> <i class="k">from</i> <i class="s">"@sentry/browser"</i>;
+<i class="t">Sentry</i>.<i class="f">init</i>({
+  dsn: <i class="k">import</i>.meta.env.VITE_SENTRY_DSN,
+  release: <i class="k">import</i>.meta.env.VITE_COMMIT,
+  environment: <i class="k">import</i>.meta.env.MODE,
+  tracesSampleRate: <i class="n">0.1</i>,
+  <i class="f">beforeSend</i>(event) {
+    <i class="k">if</i> (event.request?.headers) delete event.request.headers.<i class="t">Authorization</i>;
+    <i class="k">return</i> event;
+  }
+});</code></pre></figure></section><section class="lesson"><h2>Thêm ngữ cảnh</h2><p>Tag để lọc, context để đọc. Chỉ gửi id người dùng, không gửi email hay dữ liệu nhạy cảm nếu không cần.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="t">Sentry</i>.<i class="f">setUser</i>({ id: user.id });
+<i class="t">Sentry</i>.<i class="f">setTag</i>(<i class="s">"plan"</i>, user.plan);
+<i class="k">try</i> {
+  <i class="k">await</i> <i class="f">checkout</i>(cart);
+} <i class="k">catch</i> (error) {
+  <i class="t">Sentry</i>.<i class="f">captureException</i>(error, { extra: { cartId: cart.id } });
+  <i class="k">throw</i> error;
+}</code></pre></figure></section><section class="lesson"><h2>Source map</h2><p>Thiếu source map thì stack trace chỉ là code đã nén. Tải lên lúc build rồi xóa khỏi bản deploy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx sentry-cli sourcemaps inject dist
+npx sentry-cli sourcemaps upload --release <i class="s">"$COMMIT"</i> dist
+find dist -name <i class="s">"*.map"</i> -delete</code></pre></figure></section>
+      <nav class="turn"><a href="opentelemetry.html">Ga trước<b>OpenTelemetry</b></a><a href="uptime-kuma.html">Ga sau<b>Uptime Kuma</b></a></nav></div>
+</article>
+</body>
+</html>

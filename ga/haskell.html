@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haskell | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/haskell.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Haskell">
+  <meta property="og:description" content="Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/haskell.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Haskell</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Haskell</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/haskell/haskell-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハスケル</p>
+      <p class="lead">Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.</p>
+<p class="open-app"><a href="../#doc-haskell">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.</p>
+      <section><h2>Lịch sử</h2><p>Một ủy ban học thuật lập ra năm 1987 để thống nhất các ngôn ngữ hàm lazy đang phân tán, bản đặc tả đầu tiên ra năm 1990. Tên theo nhà logic học Haskell Curry. Compiler chính, GHC, chủ yếu viết bằng Haskell. Ý tưởng của nó ảnh hưởng tới Rust, Swift, Scala.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Kiểu và biểu thức; List và chuỗi</p></li><li><a class="" href="#chuong-2">Hàm và dữ liệu</a><p>Khớp mẫu và guard; Hàm bậc cao; Kiểu dữ liệu riêng; Type class; Lười tính và danh sách vô hạn; Data.Map và gấp danh sách</p></li><li><a class="" href="#chuong-3">Maybe, monad, IO</a><p>Maybe và Either; Functor, Applicative, Monad; IO; Cabal và Stack; traverse và foldM</p></li></ol></section>
+      <section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Web, API</dt><dd>Servant mô tả API bằng kiểu, Yesod, IHP.</dd></div><div><dt>Thư viện nền</dt><dd>text, bytestring, containers, vector.</dd></div><div><dt>Phân tích cú pháp</dt><dd>Megaparsec, Parsec.</dd></div><div><dt>Test</dt><dd>QuickCheck tự sinh dữ liệu để thử tính chất, Hspec.</dd></div><div><dt>Công cụ viết bằng Haskell</dt><dd>Pandoc, ShellCheck, xmonad.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Biểu thức chỉ được tính khi cần, phần chưa tính lưu thành thunk trên heap. Type class cung cấp đa hình theo kiểu. GHC dịch qua ngôn ngữ trung gian Core rồi tối ưu mạnh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng foldl' và strict field để tránh tích tụ thunk. Cài toolchain bằng GHCup. Chuỗi mặc định String chậm, nên dùng Text.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Type system bắt được nhiều lỗi logic</li><li>Hàm không có side effect nên dễ suy luận và test</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Rất khó học</li><li>Lazy evaluation gây space leak khó đoán</li><li>Ít thư viện, ít việc làm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ hàm thuần túy</dd></div><div><dt>License</dt><dd>BSD-3-Clause (GHC)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>lazy evaluation, type class, monad, GHC, Cabal, Stack</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.haskell.org" target="_blank" rel="noopener">www.haskell.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Haskell khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="scala.html"><span class="code" aria-hidden="true">N<b>24</b></span><span>Scala</span></a></th>
+        <td data-l="Chọn Haskell khi">Muốn ngôn ngữ thuần functional, side effect thể hiện ngay trong kiểu</td><td data-l="Chọn Scala khi">Cần functional programming nhưng vẫn dùng thư viện JVM</td></tr><tr><th scope="row"><a href="elixir.html"><span class="code" aria-hidden="true">N<b>26</b></span><span>Elixir</span></a></th>
+        <td data-l="Chọn Haskell khi">Compiler, DSL, logic phức tạp cần type system kiểm chứng</td><td data-l="Chọn Elixir khi">Hệ thống phân tán chạy liên tục, web realtime với Phoenix</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
+<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Haskell là ngôn ngữ hàm thuần: hàm chỉ phụ thuộc tham số, tác dụng phụ như in ra màn hình phải ghi rõ trong kiểu <code>IO</code>. Giá trị chỉ được tính khi cần. GHC là compiler, <code>ghci</code> để gõ thử.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>main :: IO ()
+main = <i class="k">do</i>
+  <i class="k">let</i> name = <i class="s">"Haskell"</i>
+  putStrLn (<i class="s">"Hello "</i> ++ name)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Haskell</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>runghc <i class="t">Main</i>.hs
+ghc -O2 <i class="t">Main</i>.hs -o main</code></pre></figure></section><section class="lesson"><h2>Kiểu và biểu thức</h2><p>Dòng <code>::</code> khai báo kiểu, compiler tự suy ra được nhưng nên viết cho hàm chính. Không có biến gán lại. Gọi hàm không cần ngoặc. <code>$</code> thay cho cặp ngoặc tới cuối dòng.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>square :: <i class="t">Int</i> -> <i class="t">Int</i>
+square x = x * x
+average :: <i class="t">Double</i> -> <i class="t">Double</i> -> <i class="t">Double</i>
+average a b = (a + b) / <i class="n">2</i>
+main :: IO ()
+main = <i class="k">do</i>
+  print (<i class="n">7</i> <i class="s">`div`</i> <i class="n">2</i>, <i class="n">7</i> <i class="s">`mod`</i> <i class="n">2</i>, <i class="n">7</i> / <i class="n">2</i>, <i class="n">2</i> ^ <i class="n">10</i>)
+  print $ square <i class="n">5</i> + <i class="n">1</i>
+  print $ average <i class="n">3</i> (fromIntegral (square <i class="n">2</i>))
+  print (<i class="k">if</i> square <i class="n">3</i> > <i class="n">8</i> <i class="k">then</i> <i class="s">"big"</i> <i class="k">else</i> <i class="s">"small"</i>, <i class="s">'a'</i> &lt; <i class="s">'b'</i>, <i class="k">not</i> <i class="k">True</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(3,1,3.5,1024)
+26
+3.5
+("big",True,False)</samp></pre></figure></section><section class="lesson"><h2>List và chuỗi</h2><p>List là danh sách liên kết cùng kiểu. <code>:</code> thêm vào đầu, <code>++</code> nối. <code>String</code> là list ký tự, chương trình thật nên dùng <code>Data.Text</code>. List comprehension giống ký hiệu tập hợp trong toán.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Data</i>.<i class="t">Char</i> (toUpper)
+main :: IO ()
+main = <i class="k">do</i>
+  <i class="k">let</i> nums = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]
+  print (<i class="n">0</i> : nums ++ [<i class="n">9</i>], length nums, sum nums, maximum nums)
+  print [(x, y) | x &lt;- [<i class="n">1</i> .. <i class="n">3</i>], y &lt;- [<i class="n">1</i> .. <i class="n">3</i>], x &lt; y]
+  print (map toUpper <i class="s">"tokyo"</i>, take <i class="n">3</i> <i class="s">"tokyo"</i>, reverse <i class="s">"tokyo"</i>, words <i class="s">"a b c"</i>)
+  print (take <i class="n">5</i> (iterate (* <i class="n">2</i>) <i class="n">1</i>), takeWhile (&lt; <i class="n">20</i>) [x * x | x &lt;- [<i class="n">1</i> ..]])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>([0,3,1,2,9],3,6,3)
+[(1,2),(1,3),(2,3)]
+("TOKYO","tok","oykot",["a","b","c"])
+([1,2,4,8,16],[1,4,9,16])</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Hàm và dữ liệu</h2>
+<section class="lesson"><h2>Khớp mẫu và guard</h2><p>Định nghĩa hàm bằng nhiều dòng, mỗi dòng một mẫu. Guard <code>|</code> chọn theo điều kiện. Thay vì vòng lặp thì dùng đệ quy hoặc hàm có sẵn. <code>where</code> đặt tên cho phần phụ.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>grade :: <i class="t">Int</i> -> <i class="t">Char</i>
+grade s
+  | s >= <i class="n">80</i> = <i class="s">'A'</i>
+  | s >= <i class="n">65</i> = <i class="s">'B'</i>
+  | otherwise = <i class="s">'C'</i>
+total :: [<i class="t">Int</i>] -> <i class="t">Int</i>
+total [] = <i class="n">0</i>
+total (x : xs) = x + total xs
+collatz :: <i class="t">Int</i> -> <i class="t">Int</i>
+collatz n = go n <i class="n">0</i>
+  <i class="k">where</i>
+    go <i class="n">1</i> steps = steps
+    go m steps
+      | even m = go (m <i class="s">`div`</i> <i class="n">2</i>) (steps + <i class="n">1</i>)
+      | otherwise = go (<i class="n">3</i> * m + <i class="n">1</i>) (steps + <i class="n">1</i>)
+main :: IO ()
+main = print (grade <i class="n">72</i>, total [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], collatz <i class="n">27</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>('B',6,111)</samp></pre></figure></section><section class="lesson"><h2>Hàm bậc cao</h2><p>Mọi hàm thật ra nhận một tham số, nên truyền thiếu sẽ được hàm mới. Dấu chấm ghép hai hàm. <code>foldr</code>, <code>foldl'</code> gộp list thành một giá trị.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Data</i>.<i class="t">List</i> (sortBy, foldl')
+<i class="k">import</i> <i class="t">Data</i>.<i class="t">Ord</i> (comparing, <i class="t">Down</i> (..))
+<i class="k">import</i> <i class="k">qualified</i> <i class="t">Data</i>.<i class="t">Map</i> <i class="k">as</i> <i class="t">Map</i>
+main :: IO ()
+main = <i class="k">do</i>
+  <i class="k">let</i> addTen = (+ <i class="n">10</i>)
+      shout = (++ <i class="s">"!"</i>) . concatMap (replicate <i class="n">2</i>)
+  print (map addTen [<i class="n">1</i>, <i class="n">2</i>], filter even [<i class="n">1</i> .. <i class="n">6</i>], shout <i class="s">"ab"</i>)
+  print (foldr (\x acc -> x * <i class="n">10</i> + acc) <i class="n">0</i> [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>])
+  <i class="k">let</i> count = foldl' (\m w -> <i class="t">Map</i>.insertWith (+) w (<i class="n">1</i> :: <i class="t">Int</i>) m) <i class="t">Map</i>.empty (words <i class="s">"to be or not to be"</i>)
+  print (<i class="t">Map</i>.toList count)
+  print (sortBy (comparing (<i class="t">Down</i> . snd)) (<i class="t">Map</i>.toList count) !! <i class="n">0</i>, <i class="t">Map</i>.lookup <i class="s">"xyz"</i> count)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>([11,12],[2,4,6],"aabb!")
+60
+[("be",2),("not",1),("or",1),("to",2)]
+(("be",2),Nothing)</samp></pre></figure></section><section class="lesson"><h2>Kiểu dữ liệu riêng</h2><p><code>data</code> mô tả các dạng mà giá trị có thể có. Cú pháp record đặt tên cho trường và tạo bản sao có sửa. <code>deriving</code> tự sinh so sánh, in ra. <code>newtype</code> bọc một kiểu mà không tốn gì khi chạy.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">data</i> <i class="t">Shape</i> = <i class="t">Circle</i> <i class="t">Double</i> | <i class="t">Rect</i> <i class="t">Double</i> <i class="t">Double</i> <i class="k">deriving</i> (<i class="t">Show</i>, <i class="t">Eq</i>)
+<i class="k">data</i> <i class="t">User</i> = <i class="t">User</i> {name :: <i class="t">String</i>, age :: <i class="t">Int</i>} <i class="k">deriving</i> (<i class="t">Show</i>, <i class="t">Eq</i>)
+<i class="k">data</i> <i class="t">Tree</i> a = <i class="t">Leaf</i> | <i class="t">Node</i> (<i class="t">Tree</i> a) a (<i class="t">Tree</i> a)
+insert :: <i class="t">Ord</i> a => a -> <i class="t">Tree</i> a -> <i class="t">Tree</i> a
+insert x <i class="t">Leaf</i> = <i class="t">Node</i> <i class="t">Leaf</i> x <i class="t">Leaf</i>
+insert x t@(<i class="t">Node</i> l v r)
+  | x &lt; v = <i class="t">Node</i> (insert x l) v r
+  | x > v = <i class="t">Node</i> l v (insert x r)
+  | otherwise = t
+toList :: <i class="t">Tree</i> a -> [a]
+toList <i class="t">Leaf</i> = []
+toList (<i class="t">Node</i> l v r) = toList l ++ [v] ++ toList r
+area :: <i class="t">Shape</i> -> <i class="t">Double</i>
+area (<i class="t">Circle</i> r) = <i class="n">3.14</i> * r * r
+area (<i class="t">Rect</i> w h) = w * h
+main :: IO ()
+main = <i class="k">do</i>
+  print (map area [<i class="t">Circle</i> <i class="n">1</i>, <i class="t">Rect</i> <i class="n">2</i> <i class="n">3</i>])
+  <i class="k">let</i> an = <i class="t">User</i> {name = <i class="s">"An"</i>, age = <i class="n">20</i>}
+  print (an {age = <i class="n">21</i>})
+  print (toList (foldr insert <i class="t">Leaf</i> [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i> :: <i class="t">Int</i>]))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[3.14,6.0]
+User {name = "An", age = 21}
+[1,2,3]</samp></pre></figure></section><section class="lesson"><h2>Type class</h2><p>Type class là nhóm hàm mà một kiểu cam kết có, giống interface nhưng cài được cho kiểu có sẵn. <code>Eq</code>, <code>Ord</code>, <code>Show</code>, <code>Num</code> đều là type class.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Describe</i> a <i class="k">where</i>
+  describe :: a -> <i class="t">String</i>
+  describe _ = <i class="s">"something"</i>
+  shout :: a -> <i class="t">String</i>
+  shout x = describe x ++ <i class="s">"!"</i>
+<i class="k">instance</i> <i class="t">Describe</i> <i class="t">Bool</i> <i class="k">where</i>
+  describe <i class="k">True</i> = <i class="s">"yes"</i>
+  describe <i class="k">False</i> = <i class="s">"no"</i>
+<i class="k">instance</i> <i class="t">Describe</i> <i class="t">Int</i>
+<i class="k">instance</i> <i class="t">Describe</i> a => <i class="t">Describe</i> [a] <i class="k">where</i>
+  describe xs = concatMap describe xs
+largest :: <i class="t">Ord</i> a => [a] -> a
+largest = foldr1 max
+main :: IO ()
+main = <i class="k">do</i>
+  putStrLn (shout <i class="k">True</i> ++ <i class="s">" "</i> ++ describe (<i class="n">1</i> :: <i class="t">Int</i>) ++ <i class="s">" "</i> ++ describe [<i class="k">True</i>, <i class="k">False</i>])
+  print (largest [<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i> :: <i class="t">Int</i>], largest <i class="s">"tokyo"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>yes! something yesno
+(9,'y')</samp></pre></figure></section><section class="lesson"><h2>Lười tính và danh sách vô hạn</h2><p>Haskell chỉ tính khi thật sự cần kết quả, nên viết được danh sách vô hạn rồi lấy vài phần tử đầu. Mặt trái: <code>foldl</code> tích lại rất nhiều phép tính chưa làm và tốn bộ nhớ, hãy dùng <code>foldl'</code>.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Data</i>.<i class="t">List</i> (foldl')
+primes :: [<i class="t">Int</i>]
+primes = sieve [<i class="n">2</i> ..]
+  <i class="k">where</i>
+    sieve (p : xs) = p : sieve [x | x &lt;- xs, x <i class="s">`mod`</i> p /= <i class="n">0</i>]
+    sieve [] = []
+fibs :: [<i class="t">Integer</i>]
+fibs = <i class="n">0</i> : <i class="n">1</i> : zipWith (+) fibs (drop <i class="n">1</i> fibs)
+main :: IO ()
+main = <i class="k">do</i>
+  print (take <i class="n">10</i> primes)
+  print (takeWhile (&lt; <i class="n">50</i>) fibs)
+  print (foldl' (+) <i class="n">0</i> [<i class="n">1</i> .. <i class="n">100000</i> :: <i class="t">Int</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[2,3,5,7,11,13,17,19,23,29]
+[0,1,1,2,3,5,8,13,21,34]
+5000050000</samp></pre></figure></section><section class="lesson"><h2>Data.Map và gấp danh sách</h2><p><code>Data.Map</code> là từ điển có thứ tự và không sửa được: thêm khóa là ra một map mới, dùng lại phần lớn map cũ. <code>foldr</code> là công thức chung đằng sau <code>sum</code>, <code>map</code>, <code>filter</code>.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">qualified</i> <i class="t">Data</i>.<i class="t">Map</i>.<i class="t">Strict</i> <i class="k">as</i> <i class="t">Map</i>
+count :: <i class="t">Ord</i> a => [a] -> <i class="t">Map</i>.<i class="t">Map</i> a <i class="t">Int</i>
+count = foldr (\x -> <i class="t">Map</i>.insertWith (+) x <i class="n">1</i>) <i class="t">Map</i>.empty
+main :: IO ()
+main = <i class="k">do</i>
+  <i class="k">let</i> m = count (words <i class="s">"to be or not to be"</i>)
+  print (<i class="t">Map</i>.toList m)
+  print (<i class="t">Map</i>.lookup <i class="s">"be"</i> m, <i class="t">Map</i>.findWithDefault <i class="n">0</i> <i class="s">"sea"</i> m)
+  print (foldr (\x acc -> x * <i class="n">2</i> : acc) [] [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i> :: <i class="t">Int</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[("be",2),("not",1),("or",1),("to",2)]
+(Just 2,0)
+[2,4,6]</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Maybe, monad, IO</h2>
+<section class="lesson"><h2>Maybe và Either</h2><p>Không có null: <code>Maybe</code> là <code>Just x</code> hoặc <code>Nothing</code>. <code>Either</code> mang lý do lỗi ở <code>Left</code>. Khối <code>do</code> nối nhiều bước, gặp lỗi đầu tiên là dừng.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Text</i>.<i class="t">Read</i> (readMaybe)
+port :: <i class="t">String</i> -> <i class="t">Either</i> <i class="t">String</i> <i class="t">Int</i>
+port text = <i class="k">do</i>
+  n &lt;- maybe (<i class="t">Left</i> (<i class="s">"not a number: "</i> ++ text)) <i class="t">Right</i> (readMaybe text)
+  <i class="k">if</i> n > <i class="n">0</i> &amp;&amp; n &lt; <i class="n">65536</i> <i class="k">then</i> <i class="t">Right</i> n <i class="k">else</i> <i class="t">Left</i> (show n ++ <i class="s">" is out of range"</i>)
+main :: IO ()
+main = <i class="k">do</i>
+  mapM_ (print . port) [<i class="s">"80"</i>, <i class="s">"x"</i>, <i class="s">"99999"</i>]
+  print (fmap (* <i class="n">2</i>) (<i class="t">Just</i> <i class="n">4</i>), (+) &lt;$> <i class="t">Just</i> <i class="n">1</i> &lt;*> <i class="t">Nothing</i>)
+  print (lookup <i class="s">"a"</i> [(<i class="s">"a"</i>, <i class="n">1</i>), (<i class="s">"b"</i>, <i class="n">2</i>)] >>= \x -> <i class="k">if</i> x > <i class="n">0</i> <i class="k">then</i> <i class="t">Just</i> (x + <i class="n">1</i>) <i class="k">else</i> <i class="t">Nothing</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Right 80
+Left "not a number: x"
+Left "99999 is out of range"
+(Just 8,Nothing)
+Just 2</samp></pre></figure></section><section class="lesson"><h2>Functor, Applicative, Monad</h2><p><code>fmap</code> áp hàm vào giá trị trong hộp. Applicative áp hàm khi cả hai đều ở trong hộp. Monad (<code>>>=</code>) cho bước sau phụ thuộc kết quả bước trước. List, <code>Maybe</code>, <code>IO</code> đều theo cùng luật này.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>safeDiv :: <i class="t">Int</i> -> <i class="t">Int</i> -> <i class="t">Maybe</i> <i class="t">Int</i>
+safeDiv _ <i class="n">0</i> = <i class="t">Nothing</i>
+safeDiv a b = <i class="t">Just</i> (a <i class="s">`div`</i> b)
+main :: IO ()
+main = <i class="k">do</i>
+  print (<i class="t">Just</i> <i class="n">100</i> >>= (<i class="s">`safeDiv`</i> <i class="n">5</i>) >>= (<i class="s">`safeDiv`</i> <i class="n">2</i>))
+  print (<i class="t">Just</i> <i class="n">100</i> >>= (<i class="s">`safeDiv`</i> <i class="n">0</i>) >>= (<i class="s">`safeDiv`</i> <i class="n">2</i>))
+  print (<i class="k">do</i> x &lt;- [<i class="n">1</i>, <i class="n">2</i>]; y &lt;- <i class="s">"ab"</i>; pure (x, y))
+  print (traverse (safeDiv <i class="n">60</i>) [<i class="n">2</i>, <i class="n">3</i>], traverse (safeDiv <i class="n">60</i>) [<i class="n">2</i>, <i class="n">0</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Just 10
+Nothing
+[(1,'a'),(1,'b'),(2,'a'),(2,'b')]
+(Just [30,20],Nothing)</samp></pre></figure></section><section class="lesson"><h2>IO</h2><p><code>&lt;-</code> lấy kết quả ra khỏi hành động IO, <code>let</code> cho giá trị thuần. Nên giữ phần tính toán là hàm thuần, chỉ vỏ ngoài mới dùng IO. Biến đổi được có <code>IORef</code>, đồng thời an toàn có <code>STM</code>.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Control</i>.<i class="t">Exception</i> (evaluate, <i class="k">try</i>, <i class="t">ArithException</i>)
+<i class="k">import</i> <i class="t">Control</i>.<i class="t">Monad</i> (forM_, when)
+<i class="k">import</i> <i class="t">Data</i>.IORef
+main :: IO ()
+main = <i class="k">do</i>
+  counter &lt;- newIORef (<i class="n">0</i> :: <i class="t">Int</i>)
+  forM_ [<i class="n">1</i> .. <i class="n">10</i>] $ \i -> when (even i) (modifyIORef counter (+ i))
+  readIORef counter >>= print
+  result &lt;- <i class="k">try</i> (evaluate (<i class="n">1</i> <i class="s">`div`</i> (<i class="n">0</i> :: <i class="t">Int</i>))) :: IO (<i class="t">Either</i> <i class="t">ArithException</i> <i class="t">Int</i>)
+  putStrLn (either (\e -> <i class="s">"error: "</i> ++ show e) show result)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>30
+error: divide by zero</samp></pre></figure></section><section class="lesson"><h2>Cabal và Stack</h2><p>Thư viện nằm trên Hackage. GHCup cài GHC, Cabal, Stack và language server. Một cách dùng phổ biến là viết công cụ xử lý ngôn ngữ, như Pandoc và ShellCheck.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ghcup tui
+cabal init
+cabal build
+cabal run
+cabal test</code></pre></figure></section><section class="lesson"><h2>traverse và foldM</h2><p><code>traverse</code> chạy một hàm có thể hỏng trên cả danh sách: tất cả đều được thì có danh sách kết quả, hỏng một cái là hỏng hết. <code>foldM</code> là gấp danh sách mà mỗi bước đều có thể dừng.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Control</i>.<i class="t">Monad</i> (foldM, forM_, when)
+<i class="k">import</i> <i class="t">Text</i>.<i class="t">Read</i> (readMaybe)
+withdraw :: <i class="t">Int</i> -> <i class="t">Int</i> -> <i class="t">Either</i> <i class="t">String</i> <i class="t">Int</i>
+withdraw balance amount
+  | amount > balance = <i class="t">Left</i> (<i class="s">"short by "</i> ++ show (amount - balance))
+  | otherwise = <i class="t">Right</i> (balance - amount)
+main :: IO ()
+main = <i class="k">do</i>
+  print (traverse readMaybe [<i class="s">"1"</i>, <i class="s">"2"</i>] :: <i class="t">Maybe</i> [<i class="t">Int</i>])
+  print (traverse readMaybe [<i class="s">"1"</i>, <i class="s">"x"</i>] :: <i class="t">Maybe</i> [<i class="t">Int</i>])
+  print (foldM withdraw <i class="n">100</i> [<i class="n">30</i>, <i class="n">50</i>])
+  print (foldM withdraw <i class="n">100</i> [<i class="n">30</i>, <i class="n">90</i>, <i class="n">10</i>])
+  forM_ [<i class="n">1</i> .. <i class="n">4</i> :: <i class="t">Int</i>] $ \n -> when (even n) (print n)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Just [1,2]
+Nothing
+Right 20
+Left "short by 20"
+2
+4</samp></pre></figure></section>
+      <nav class="turn"><a href="erlang.html">Ga trước<b>Erlang</b></a><a href="csharp.html">Ga sau<b>C#</b></a></nav></div>
+</article>
+</body>
+</html>

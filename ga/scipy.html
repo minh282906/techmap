@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SciPy | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/scipy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="SciPy">
+  <meta property="og:description" content="Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/scipy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">SciPy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SciPy</h1><img class="logo" src="../icons/scipy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サイパイ</p>
+      <p class="lead">Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.</p>
+<p class="open-app"><a href="../#doc-scipy">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Bổ sung cho NumPy các thuật toán có sẵn: tối ưu hóa, tích phân, phương trình vi phân, thống kê, xử lý tín hiệu, nội suy, ma trận thưa. Phần lõi dùng thư viện Fortran, C, C++ đã kiểm chứng lâu năm.</p>
+      <section><h2>Lịch sử</h2><p>Travis Oliphant, Eric Jones và Pearu Peterson gộp các module khoa học rời rạc của Python lại thành SciPy năm 2001. Mãi tới năm 2017 mới có bản 1.0. Về sau Oliphant còn tạo ra NumPy.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SciPy</a><p>Tìm điểm nhỏ nhất và nghiệm; Hai nhóm số liệu có khác nhau thật không; Tích phân và phương trình vi phân</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>SciPy chia thành các module theo việc: optimize, integrate, stats, signal, sparse, linalg. Hàm Python kiểm tra đầu vào rồi giao phần tính cho code biên dịch như LAPACK. Nhiều thuật toán gọi lại hàm Python của bạn rất nhiều lần.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Viết hàm của bạn bằng phép tính NumPy, vì SciPy sẽ gọi nó nhiều lần. Luôn xem result.success khi tối ưu, vì thuật toán có thể dừng mà chưa tìm ra. Ma trận gần như toàn số 0 thì dùng scipy.sparse.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tính toán khoa học, kỹ thuật, kiểm định thống kê, xử lý tín hiệu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Machine learning: scikit-learn. Chỉ cần tính trên mảng: NumPy.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn thuật toán, khỏi tự viết</li><li>Nhanh vì phần lõi là code biên dịch</li><li>Dùng thẳng với mảng NumPy</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chủ yếu chạy trên CPU</li><li>Phải hiểu bài toán mới chọn đúng hàm</li><li>Thống kê chuyên sâu thì R, statsmodels đủ hơn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thuật toán khoa học trên mảng NumPy</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>optimize, integrate, stats, signal, sparse, interpolate, LAPACK, ndarray</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://scipy.org" target="_blank" rel="noopener">scipy.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Các ga dựa trên SciPy</dt><dd><a href="sklearn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng SciPy để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Dùng SciPy để">Thuật toán làm sẵn: tối ưu, tích phân, kiểm định</td><td data-l="Dùng NumPy để">Tạo mảng và tính toán cơ bản trên mảng</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn SciPy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="sklearn.html"><span class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></th>
+        <td data-l="Chọn SciPy khi">Giải phương trình, tối ưu, kiểm định thống kê</td><td data-l="Chọn scikit-learn khi">Train model dự đoán từ dữ liệu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng SciPy</h2>
+<section class="lesson"><h2>Tìm điểm nhỏ nhất và nghiệm</h2><p><code>minimize_scalar</code> tìm x làm hàm nhỏ nhất. <code>brentq</code> tìm nghiệm trong một khoảng, với điều kiện hàm đổi dấu ở hai đầu.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy.optimize <i class="k">import</i> brentq, minimize_scalar
+<i class="k">def</i> <i class="f">cost</i>(x):
+    <i class="k">return</i> (x - <i class="n">3</i>) ** <i class="n">2</i> + <i class="n">5</i>
+result = <i class="f">minimize_scalar</i>(cost)
+<i class="f">print</i>(<i class="f">round</i>(result.x, <i class="n">3</i>), <i class="f">round</i>(result.fun, <i class="n">3</i>))
+root = <i class="f">brentq</i>(<i class="k">lambda</i> x: x ** <i class="n">2</i> - <i class="n">2</i>, <i class="n">0</i>, <i class="n">2</i>)
+<i class="f">print</i>(<i class="f">round</i>(root, <i class="n">6</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3.0 5.0
+1.414214</samp></pre></figure></section><section class="lesson"><h2>Hai nhóm số liệu có khác nhau thật không</h2><p>Kiểm định t so hai nhóm. <code>pvalue</code> nhỏ nghĩa là khó mà chênh lệch như vậy chỉ do ngẫu nhiên. Nó không cho biết chênh lệch đó có đáng kể trong thực tế không.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy <i class="k">import</i> stats
+old = [<i class="n">12.1</i>, <i class="n">11.8</i>, <i class="n">12.5</i>, <i class="n">12.0</i>, <i class="n">12.3</i>]
+<i class="k">new</i> = [<i class="n">11.2</i>, <i class="n">11.5</i>, <i class="n">11.0</i>, <i class="n">11.6</i>, <i class="n">11.3</i>]
+result = stats.<i class="f">ttest_ind</i>(old, <i class="k">new</i>, equal_var=<i class="k">False</i>)
+<i class="f">print</i>(<i class="f">round</i>(result.pvalue, <i class="n">5</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>0.00099</samp></pre></figure></section><section class="lesson"><h2>Tích phân và phương trình vi phân</h2><p><code>quad</code> tính diện tích dưới đường cong. <code>solve_ivp</code> mô phỏng thứ thay đổi theo thời gian, ở đây là ly cà phê 90 độ nguội dần trong phòng 25 độ.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">from</i> scipy.integrate <i class="k">import</i> quad, solve_ivp
+area, error = <i class="f">quad</i>(np.sin, <i class="n">0</i>, np.pi)
+<i class="f">print</i>(<i class="f">round</i>(area, <i class="n">6</i>))
+cooling = <i class="f">solve_ivp</i>(<i class="k">lambda</i> t, temp: -<i class="n">0.1</i> * (temp - <i class="n">25</i>), (<i class="n">0</i>, <i class="n">30</i>), [<i class="n">90</i>], t_eval=[<i class="n">0</i>, <i class="n">10</i>, <i class="n">30</i>])
+<i class="f">print</i>(cooling.y[<i class="n">0</i>].<i class="f">round</i>(<i class="n">1</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2.0
+[90.  48.9 28.2]</samp></pre></figure></section>
+      <nav class="turn"><a href="seaborn.html">Ga trước<b>Seaborn</b></a><a href="polars.html">Ga sau<b>Polars</b></a></nav></div>
+</article>
+</body>
+</html>

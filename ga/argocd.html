@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argo CD | Bản đồ công nghệ</title>
+  <meta name="description" content="Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/argocd.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Argo CD">
+  <meta property="og:description" content="Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/argocd.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Argo CD</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Argo CD</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/argocd/argocd-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アルゴシーディー</p>
+      <p class="lead">Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.</p>
+<p class="open-app"><a href="../#doc-argocd">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Chạy trong cụm Kubernetes, liên tục so cấu hình trong Git với thứ đang chạy. Lệch thì báo hoặc tự sửa. Muốn đổi gì thì commit, muốn lùi thì revert.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Argo CD</a><p>Cài vào cụm; Khai báo một app; Lùi lại khi hỏng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một controller trong cụm kéo repo về, dựng ra danh sách tài nguyên rồi so với trạng thái thật. Vì cụm tự kéo về, không ai bên ngoài cần quyền ghi vào cụm.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tách repo code và repo cấu hình. Bật selfHeal khi cả nhóm đã quen không sửa tay bằng kubectl. Cẩn thận với prune vì nó xóa thật. Secret thì dùng Sealed Secrets hoặc External Secrets.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nhiều app, nhiều cụm Kubernetes.</dd></div><div><dt>Không nên dùng khi</dt><dd>Không dùng Kubernetes: GitHub Actions.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Git là nơi duy nhất quyết định</li><li>Thấy rõ app nào đang lệch</li><li>CI không cần giữ khóa vào cụm</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ dành cho Kubernetes</li><li>Phải tính cách cất secret riêng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Đưa app lên Kubernetes theo Git (GitOps)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Application, sync, drift, self-heal, prune, ApplicationSet, Helm, Kustomize, rollback, OutOfSync</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://argo-cd.readthedocs.io" target="_blank" rel="noopener">argo-cd.readthedocs.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Argo CD khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Chọn Argo CD khi">Giữ cụm Kubernetes khớp với Git</td><td data-l="Chọn GitHub Actions khi">Build, test, đóng image</td></tr><tr><th scope="row"><a href="jenkins.html"><span class="code" aria-hidden="true">C<b>14</b></span><span>Jenkins</span></a></th>
+        <td data-l="Chọn Argo CD khi">Chỉ phần đưa lên Kubernetes</td><td data-l="Chọn Jenkins khi">Mọi loại việc tự động</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Argo CD</h2>
+<section class="lesson"><h2>Cài vào cụm</h2><p>Mở <code>https://localhost:8080</code>, tài khoản <code>admin</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl create <i class="k">namespace</i> argocd
+kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+argocd admin initial-password -n argocd
+kubectl port-forward svc/argocd-server -n argocd <i class="n">8080</i>:<i class="n">443</i></code></pre></figure></section><section class="lesson"><h2>Khai báo một app</h2><p>Nói cho Argo CD biết lấy cấu hình ở đâu, đặt vào đâu.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>apiVersion: argoproj.io/v1alpha1
+kind: <i class="t">Application</i>
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  project: <i class="k">default</i>
+  source:
+    repoURL: https://github.com/example/shop-config.git
+    targetRevision: main
+    path: overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop
+  syncPolicy:
+    automated:
+      selfHeal: <i class="k">true</i>
+      prune: <i class="k">true</i>
+    syncOptions:
+      - <i class="t">CreateNamespace</i>=<i class="k">true</i></code></pre></figure></section><section class="lesson"><h2>Lùi lại khi hỏng</h2><p>Revert trong Git là cách đúng. Lùi bằng lệnh riêng thì Git và cụm lệch nhau.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>argocd app diff shop
+argocd app history shop
+git revert HEAD
+git push</code></pre></figure></section>
+      <nav class="turn"><a href="jenkins.html">Ga trước<b>Jenkins</b></a><a href="terraform.html">Ga sau<b>Terraform</b></a></nav></div>
+</article>
+</body>
+</html>

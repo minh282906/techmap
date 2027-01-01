@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envoy | Bản đồ công nghệ</title>
+  <meta name="description" content="Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/envoy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Envoy">
+  <meta property="og:description" content="Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/envoy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Envoy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Envoy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/envoy/envoy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エンボイ</p>
+      <p class="lead">Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.</p>
+<p class="open-app"><a href="../#doc-envoy">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Proxy C++ với filter chain, HTTP/2, gRPC native, circuit breaking, retry, outlier detection. Control plane đẩy cấu hình động qua xDS. Data plane của Istio.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Envoy</a><p>Listener, route, cluster; Thử lại và ngắt mạch; Admin và dùng trong mesh</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Listener nhận kết nối, chuỗi filter xử lý, route chọn cluster đích. Trong service mesh, mỗi service có một Envoy đứng cạnh làm sidecar, control plane như Istio đẩy cấu hình xuống qua xDS API. Nhờ vậy retry, mTLS và tracing không cần viết trong app.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Retry không giới hạn có thể làm sự cố nặng thêm, hãy đặt retry budget và timeout. Thường không viết cấu hình Envoy bằng tay mà dùng qua Istio hoặc Envoy Gateway.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Service mesh, API gateway, microservice gRPC.</dd></div><div><dt>Không nên dùng khi</dt><dd>Vài app trên một VPS.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cấu hình động qua xDS, không reload</li><li>Observability chi tiết: metrics, tracing</li><li>gRPC và HTTP/2 hai chiều</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cấu hình thủ công dài, phức tạp</li><li>Cần control plane để khai thác hết</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Proxy L7 cho service mesh, cấu hình qua xDS</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>sidecar, xDS API, gRPC, HTTP/2, circuit breaking, retry, outlier detection, distributed tracing, Istio</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.envoyproxy.io" target="_blank" rel="noopener">www.envoyproxy.io</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Envoy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Chọn Envoy khi">Service mesh, gRPC, cần điều khiển động qua xDS</td><td data-l="Chọn Traefik khi">Muốn dễ dựng, có dashboard và HTTPS tự động</td></tr><tr><th scope="row"><a href="haproxy.html"><span class="code" aria-hidden="true">W<b>08</b></span><span>HAProxy</span></a></th>
+        <td data-l="Chọn Envoy khi">Proxy cạnh từng service, cần telemetry chi tiết</td><td data-l="Chọn HAProxy khi">Load balancer ở rìa, cấu hình gọn</td></tr><tr><th scope="row"><a href="pingora.html"><span class="code" aria-hidden="true">W<b>09</b></span><span>Pingora</span></a></th>
+        <td data-l="Chọn Envoy khi">Cần proxy chạy ngay, mở rộng bằng filter</td><td data-l="Chọn Pingora khi">Muốn tự viết proxy riêng bằng Rust</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Envoy</h2>
+<section class="lesson"><h2>Listener, route, cluster</h2><p>Listener nhận kết nối, filter xử lý, route chọn cluster, cluster là nhóm server phía sau. Cấu hình dài nên thường được control plane sinh ra.</p><figure><figcaption>Envoy</figcaption><pre tabindex="0"><code>static_resources:
+  listeners:
+    - address: { socket_address: { address: <i class="n">0.0.0.0</i>, port_value: <i class="n">8080</i> } }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                <i class="s">"@type"</i>: <i class="k">type</i>.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.<i class="t">HttpConnectionManager</i>
+                stat_prefix: web
+                route_config:
+                  virtual_hosts:
+                    - name: all
+                      domains: [<i class="s">"*"</i>]
+                      routes:
+                        - match: { prefix: <i class="s">"/"</i> }
+                          route: { cluster: api, timeout: 5s }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config: { <i class="s">"@type"</i>: <i class="k">type</i>.googleapis.com/envoy.extensions.filters.http.router.v3.<i class="t">Router</i> }
+  clusters:
+    - name: api
+      type: STRICT_DNS
+      load_assignment:
+        cluster_name: api
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: api, port_value: <i class="n">3000</i> } } }</code></pre></figure></section><section class="lesson"><h2>Thử lại và ngắt mạch</h2><p>Chỉ thử lại request idempotent và giới hạn số lần, nếu không lỗi nhỏ thành quá tải. Outlier detection tạm loại server trả lỗi liên tục.</p><figure><figcaption>Envoy</figcaption><pre tabindex="0"><code>route:
+  cluster: api
+  retry_policy: { retry_on: <i class="s">"5xx,reset"</i>, num_retries: <i class="n">2</i>, per_try_timeout: 1s }
+<i class="c"># on the cluster</i>
+circuit_breakers: { thresholds: [{ max_connections: <i class="n">1000</i>, max_pending_requests: <i class="n">200</i> }] }
+outlier_detection: { consecutive_5xx: <i class="n">5</i>, base_ejection_time: 30s }</code></pre></figure></section><section class="lesson"><h2>Admin và dùng trong mesh</h2><p>Cổng admin cho xem cluster và số liệu, chỉ mở ở localhost. Nếu dùng Istio hay Envoy Gateway thì bạn viết tài nguyên Kubernetes, không viết file này.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>envoy --mode validate -c envoy.yaml
+curl -s localhost:<i class="n">9901</i>/clusters | grep health_flags
+curl -s <i class="s">"localhost:9901/stats?filter=upstream_rq_5xx"</i></code></pre></figure></section>
+      <nav class="turn"><a href="kong.html">Ga trước<b>Kong</b></a></nav></div>
+</article>
+</body>
+</html>

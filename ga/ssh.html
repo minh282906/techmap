@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH (OpenSSH) | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ssh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="SSH (OpenSSH)">
+  <meta property="og:description" content="Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ssh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">SSH (OpenSSH)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SSH (OpenSSH)</h1><img class="logo" src="../icons/ssh.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスエスエイチ</p>
+      <p class="lead">Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.</p>
+<p class="open-app"><a href="../#doc-ssh">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Giao thức remote shell có host authentication và public key authentication. Một kết nối multiplex được shell, SFTP, port forwarding và agent forwarding.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SSH</a><p>Khóa và cấu hình; Chuyển tiếp cổng; Khóa chặt server</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Hai bên trao đổi khóa để tạo kênh mã hóa, client kiểm tra host key của server với known_hosts. Sau đó bạn chứng minh danh tính bằng private key, còn server chỉ giữ public key trong authorized_keys.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Private key không bao giờ rời máy và nên có passphrase. Khi đổi cấu hình sshd, giữ nguyên phiên cũ và thử đăng nhập bằng cửa sổ mới trước khi đóng. Thấy cảnh báo host key thay đổi thì kiểm tra lý do, đừng bỏ qua.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
+ssh-copy-id deploy@server.example.com
+ssh deploy@server.example.com
+<i class="c"># reach a remote database through a tunnel</i>
+ssh -L <i class="n">5433</i>:<i class="n">127.0.0.1</i>:<i class="n">5432</i> deploy@server.example.com</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quản trị server, tunnel vào database nội bộ, Git qua SSH.</dd></div><div><dt>Không nên dùng khi</dt><dd>Deploy thủ công lặp lại: chuyển sang CI/CD hoặc IaC.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Xác thực bằng public key, mã hóa đầu cuối</li><li>Tạo tunnel bằng port forwarding: local, remote, dynamic</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Quản lý và thu hồi key khó khi nhiều máy</li><li>Cổng 22 public bị brute-force liên tục</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Giao thức remote access mã hóa</dd></div><div><dt>License</dt><dd>BSD-style</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>public key authentication, Ed25519, port forwarding, known_hosts, scp/sftp, ssh-agent, sshd</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.openssh.com" target="_blank" rel="noopener">www.openssh.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng SSH (OpenSSH) để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vps.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Dùng SSH (OpenSSH) để">Đăng nhập, gõ lệnh và chép file từ xa</td><td data-l="Dùng VPS để">Có máy chủ riêng để chạy app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng SSH</h2>
+<section class="lesson"><h2>Khóa và cấu hình</h2><p>Tạo khóa Ed25519 có passphrase, chỉ chép phần <code>.pub</code> lên server. <code>~/.ssh/config</code> đặt tên ngắn cho từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
+ssh-copy-id deploy@<i class="n">203.0.113.10</i>
+ssh web</code></pre></figure><figure><figcaption>SSH (OpenSSH)</figcaption><pre tabindex="0"><code><i class="t">Host</i> web
+  <i class="t">HostName</i> <i class="n">203.0.113.10</i>
+  <i class="t">User</i> deploy
+  <i class="t">IdentityFile</i> ~/.ssh/id_ed25519
+  <i class="t">IdentitiesOnly</i> yes
+<i class="t">Host</i> db
+  <i class="t">HostName</i> <i class="n">10.0.0.5</i>
+  <i class="t">ProxyJump</i> web</code></pre></figure></section><section class="lesson"><h2>Chuyển tiếp cổng</h2><p><code>-L</code> mang cổng ở phía server về máy mình, hợp để vào database không mở ra Internet. <code>-R</code> làm chiều ngược lại.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh -N -L <i class="n">5433</i>:localhost:<i class="n">5432</i> web      <i class="c"># then psql -h localhost -p 5433</i>
+ssh -N -R <i class="n">8080</i>:localhost:<i class="n">3000</i> web
+rsync -avz --delete dist/ web:/srv/app/</code></pre></figure></section><section class="lesson"><h2>Khóa chặt server</h2><p>Tắt đăng nhập bằng mật khẩu và root. Giữ một phiên đang mở khi khởi động lại dịch vụ, để còn đường vào nếu cấu hình sai.</p><figure><figcaption>SSH (OpenSSH)</figcaption><pre tabindex="0"><code><i class="c"># /etc/ssh/sshd_config.d/10-hardening.conf</i>
+<i class="t">PasswordAuthentication</i> no
+<i class="t">PermitRootLogin</i> no
+<i class="t">AllowUsers</i> deploy</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre></figure></section>
+      <nav class="turn"><a href="jq.html">Ga trước<b>jq</b></a><a href="ripgrep.html">Ga sau<b>ripgrep (rg)</b></a></nav></div>
+</article>
+</body>
+</html>

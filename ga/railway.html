@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railway | Bản đồ công nghệ</title>
+  <meta name="description" content="Ghép app với database như ghép khối.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/railway.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Railway">
+  <meta property="og:description" content="Ghép app với database như ghép khối.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/railway.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Railway</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Railway</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/railway/railway-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レイルウェイ</p>
+      <p class="lead">Ghép app với database như ghép khối.</p>
+<p class="open-app"><a href="../#doc-railway">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Kéo repo, database, cache vào cùng một khung, chúng tự nối với nhau. Tính tiền theo lượng dùng thật.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Railway</a><p>Đưa lên bằng CLI; Nối với database; Cấu hình trong repo</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi service là một container riêng, nói chuyện với nhau qua mạng nội bộ. Biến tham chiếu lấy giá trị từ service khác, database đổi địa chỉ thì app vẫn đúng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt giới hạn chi tiêu ngay từ đầu. Dùng địa chỉ nội bộ giữa các service để khỏi tốn tiền băng thông. Mỗi nhánh có thể có môi trường riêng.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bản thử nhanh, dự án có nhiều phần nhỏ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần miễn phí hẳn: Render, Cloudflare.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thấy cả hệ thống trong một màn hình</li><li>Thêm PostgreSQL, Redis bằng một cú bấm</li><li>Nhận ra ngôn ngữ, tự build</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không có gói miễn phí lâu dài</li><li>Khó đoán chi phí nếu app ăn nhiều RAM</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Dựng app và database trên một bảng trực quan</dd></div><div><dt>License</dt><dd>Dịch vụ trả phí theo lượng dùng</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>project canvas, service, Railpack, private networking, reference variable, volume, environment, usage-based pricing</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.railway.com" target="_blank" rel="noopener">docs.railway.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Railway khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Chọn Railway khi">Nhiều service, thích nhìn sơ đồ</td><td data-l="Chọn Render khi">Cần gói miễn phí, chi phí cố định</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Railway</h2>
+<section class="lesson"><h2>Đưa lên bằng CLI</h2><p><code>railway up</code> gửi thư mục hiện tại lên.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @railway/cli
+railway login
+railway init
+railway up
+railway domain
+railway logs</code></pre></figure></section><section class="lesson"><h2>Nối với database</h2><p>Viết biến tham chiếu trong phần Variables của app.</p><figure><figcaption>Railway</figcaption><pre tabindex="0"><code>DATABASE_URL=${{Postgres.DATABASE_URL}}
+REDIS_URL=${{Redis.REDIS_URL}}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="c"># run locally with the same variables</i>
+railway run npm run dev</code></pre></figure></section><section class="lesson"><h2>Cấu hình trong repo</h2><p>File <code>railway.json</code>, lưu cùng code.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://railway.com/railway.schema.json"</i>,
+  <i class="s">"deploy"</i>: {
+    <i class="s">"startCommand"</i>: <i class="s">"npm start"</i>,
+    <i class="s">"preDeployCommand"</i>: [<i class="s">"npm run migrate"</i>],
+    <i class="s">"healthcheckPath"</i>: <i class="s">"/healthz"</i>,
+    <i class="s">"restartPolicyType"</i>: <i class="s">"ON_FAILURE"</i>
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="render.html">Ga trước<b>Render</b></a><a href="fly-io.html">Ga sau<b>Fly.io</b></a></nav></div>
+</article>
+</body>
+</html>

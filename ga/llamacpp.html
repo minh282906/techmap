@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llama.cpp | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/llamacpp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="llama.cpp">
+  <meta property="og:description" content="Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/llamacpp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">llama.cpp</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>llama.cpp</h1><img class="logo" src="../icons/llamacpp.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラマシーピーピー</p>
+      <p class="lead">Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.</p>
+<p class="open-app"><a href="../#doc-llamacpp">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Engine viết bằng C/C++, chạy được bằng CPU, GPU NVIDIA, AMD, Intel và Apple. Dùng định dạng GGUF với nhiều mức nén. Nhiều app model local dựng trên nó, và bạn nhúng được thẳng vào phần mềm của mình.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng llama.cpp</a><p>Chạy thử; Ước lượng bộ nhớ; Ép câu trả lời đúng JSON</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>File GGUF chứa cả trọng số, tokenizer và thông tin model, được ánh xạ thẳng từ ổ đĩa vào bộ nhớ. Bạn chọn bao nhiêu layer nằm trên GPU, phần còn lại chạy bằng CPU.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghim một bản phát hành khi đóng gói vào app, vì tham số hay đổi tên. Kiểm tra giấy phép của model riêng với giấy phép của engine. Chỉ tải GGUF từ nguồn bạn tin.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>llama serve -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đóng gói model vào app desktop, máy yếu hoặc không có GPU.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần chạy thử cho nhanh: Ollama, LM Studio.</dd></div><div><dt>Lưu ý</dt><dd>Llama: dòng model của Meta. llama.cpp chạy được nhiều model khác.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chạy trên phần cứng rất đa dạng</li><li>Nhúng được vào app, giấy phép MIT</li><li>Kiểm soát chi tiết bộ nhớ và cách nén</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều tham số phải tự tìm hiểu</li><li>Thay đổi rất nhanh</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Engine C/C++ chạy LLM trên gần như mọi phần cứng</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>GGUF, ggml, quantization, llama-server, GPU layers, KV cache, GBNF grammar, mmap</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">github.com/ggml-org/llama.cpp</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên llama.cpp</dt><dd><a href="ollama.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a><a href="lmstudio.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng llama.cpp để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="llama.html"><span class="code" aria-hidden="true">L<b>36</b></span><span>Llama</span></a></th>
+        <td data-l="Dùng llama.cpp để">Chọn chương trình để chạy model</td><td data-l="Dùng Llama để">Chọn model để chạy</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn llama.cpp khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Chọn llama.cpp khi">Cần nhúng vào app hoặc chỉnh sâu bộ nhớ, cách nén</td><td data-l="Chọn Ollama khi">Muốn chạy ngay, có kho model sẵn</td></tr><tr><th scope="row"><a href="lmstudio.html"><span class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></th>
+        <td data-l="Chọn llama.cpp khi">Cần mã nguồn mở, chạy trong script hoặc app của mình</td><td data-l="Chọn LM Studio khi">Thích giao diện, không muốn nhớ tham số</td></tr><tr><th scope="row"><a href="vllm.html"><span class="code" aria-hidden="true">L<b>31</b></span><span>vLLM</span></a></th>
+        <td data-l="Chọn llama.cpp khi">Máy yếu, chỉ có CPU, hoặc đóng gói vào app desktop</td><td data-l="Chọn vLLM khi">Server GPU cần thông lượng cao nhất</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng llama.cpp</h2>
+<section class="lesson"><h2>Chạy thử</h2><p><code>-hf</code> tải thẳng model từ Hugging Face. Bản 0.8B đủ nhỏ để chạy bằng CPU. <code>serve</code> mở API tương thích OpenAI kèm trang chat.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>llama cli -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF
+llama serve -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF --port <i class="n">8080</i></code></pre></figure></section><section class="lesson"><h2>Ước lượng bộ nhớ</h2><p>Bộ nhớ cần xấp xỉ số tham số nhân số bit chia 8, cộng thêm phần cho context. Vì vậy máy 8 GB VRAM hợp với model cỡ 8B nén 4 bit, còn 284B là việc của server.</p><figure><figcaption>llama.cpp</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">gigabytes</i>(billions, bits, overhead=<i class="n">1.2</i>):
+    <i class="k">return</i> billions * bits / <i class="n">8</i> * overhead
+<i class="k">for</i> name, billions <i class="k">in</i> [(<i class="s">"8B"</i>, <i class="n">8</i>), (<i class="s">"27B"</i>, <i class="n">27</i>), (<i class="s">"284B"</i>, <i class="n">284</i>)]:
+    <i class="f">print</i>(name, *(f<i class="s">"{bits}-bit: {gigabytes(billions, bits):.0f} GB"</i> <i class="k">for</i> bits <i class="k">in</i> (<i class="n">16</i>, <i class="n">8</i>, <i class="n">4</i>)), sep=<i class="s">"  "</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>8B  16-bit: 19 GB  8-bit: 10 GB  4-bit: 5 GB
+27B  16-bit: 65 GB  8-bit: 32 GB  4-bit: 16 GB
+284B  16-bit: 682 GB  8-bit: 341 GB  4-bit: 170 GB</samp></pre></figure></section><section class="lesson"><h2>Ép câu trả lời đúng JSON</h2><p>Model nhỏ hay trả JSON hỏng. Đưa schema vào thì engine chỉ cho phép sinh ra token hợp lệ, nên kết quả luôn parse được. Nội dung thì vẫn phải kiểm tra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">8080</i>/v1/chat/completions \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d '{
+    <i class="s">"messages"</i>: [{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Tokyo: country and population?"</i>}],
+    <i class="s">"response_format"</i>: {<i class="s">"type"</i>: <i class="s">"json_schema"</i>, <i class="s">"json_schema"</i>: {<i class="s">"name"</i>: <i class="s">"city"</i>, <i class="s">"schema"</i>: {
+      <i class="s">"type"</i>: <i class="s">"object"</i>,
+      <i class="s">"properties"</i>: {<i class="s">"country"</i>: {<i class="s">"type"</i>: <i class="s">"string"</i>}, <i class="s">"population"</i>: {<i class="s">"type"</i>: <i class="s">"integer"</i>}},
+      <i class="s">"required"</i>: [<i class="s">"country"</i>, <i class="s">"population"</i>]
+    }}}
+  }'</code></pre></figure></section>
+      <nav class="turn"><a href="lmstudio.html">Ga trước<b>LM Studio</b></a><a href="vllm.html">Ga sau<b>vLLM</b></a></nav></div>
+</article>
+</body>
+</html>

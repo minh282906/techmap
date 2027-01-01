@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNU Make | Bản đồ công nghệ</title>
+  <meta name="description" content="Ghi sẵn các lệnh build vào một file, gõ make là chạy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gnu-make.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="GNU Make">
+  <meta property="og:description" content="Ghi sẵn các lệnh build vào một file, gõ make là chạy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gnu-make.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">GNU Make</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GNU Make</h1></div>
+      <p class="kana" lang="ja">グニュー・メイク</p>
+      <p class="lead">Ghi sẵn các lệnh build vào một file, gõ make là chạy.</p>
+<p class="open-app"><a href="../#doc-gnu-make">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Bạn khai báo file nào tạo từ file nào và bằng lệnh gì, make chỉ chạy lại phần đã đổi. Có từ lâu đời trên Linux, Unix, hợp nhất với C và cũng hay dùng để gom các lệnh của dự án.</p>
+      <section><h2>Lịch sử</h2><p>Stuart Feldman viết bản Make đầu tiên năm 1976 tại Bell Labs, sau khi một đồng nghiệp mất cả buổi tìm lỗi trong chương trình chưa được build lại. GNU Make là bản của dự án GNU, do Richard Stallman và Roland McGrath viết, và là bản phổ biến nhất hiện nay.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GNU Make</a><p>Đích, nguồn, lệnh; Gom lệnh của dự án; Build chương trình C; Chạy và xem trước</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>make so thời gian sửa của file đích với các file nó phụ thuộc: file nguồn mới hơn thì chạy lại lệnh. Mỗi dòng lệnh chạy trong một shell riêng, nên cd ở dòng này không ảnh hưởng dòng sau.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khai báo .PHONY cho đích không phải là file như test, clean. Chạy make -j để build song song. Với C, dùng cờ -MMD -MP để compiler tự ghi phụ thuộc vào file header.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Makefile</figcaption><pre tabindex="0"><code>CFLAGS = -<i class="t">Wall</i> -O2
+shop: main.o cart.o
+	$(CC) -o $@ $^
+.PHONY: clean
+clean:
+	rm -f shop *.o</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án C nhỏ trên Linux, gom lệnh hay dùng của dự án.</dd></div><div><dt>Không nên dùng khi</dt><dd>C++ chạy trên nhiều hệ điều hành: CMake. JavaScript: script trong package.json.</dd></div><div><dt>Lưu ý</dt><dd>Make (make.com): dịch vụ tự động hóa quy trình, chỉ trùng tên. CMake: sinh ra Makefile hoặc file build khác.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gần như máy Linux nào cũng cài được ngay</li><li>Chỉ build lại phần thay đổi</li><li>Gom lệnh dài thành make test, make run</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Bắt buộc thụt lề bằng tab, sai là lỗi</li><li>Lệnh thường chỉ chạy đúng trên Linux, macOS</li><li>Phải tự khai báo phụ thuộc, thiếu thì build sai</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Build tool chạy theo Makefile</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Makefile, target, prerequisite, recipe, phony target, pattern rule, automatic variable, make -j</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.gnu.org/software/make/manual/" target="_blank" rel="noopener">www.gnu.org/software/make/manual/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn GNU Make khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cmake.html"><span class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Chọn GNU Make khi">Dự án nhỏ trên Linux, hoặc gom lệnh hay dùng</td><td data-l="Chọn CMake khi">C++ chạy trên nhiều hệ điều hành, dùng nhiều IDE</td></tr><tr><th scope="row"><a href="turborepo.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a></th>
+        <td data-l="Chọn GNU Make khi">Việc nhỏ, mọi ngôn ngữ</td><td data-l="Chọn Turborepo khi">Monorepo JavaScript, có cache</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng GNU Make</h2>
+<section class="lesson"><h2>Đích, nguồn, lệnh</h2><p>Dòng đầu nói <code>greeting.txt</code> làm từ <code>name.txt</code>. Dòng lệnh bắt buộc thụt vào bằng phím Tab. Chạy lần hai thì make thấy không có gì đổi nên không làm lại.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>greeting.txt: name.txt
+	echo <i class="t">Hello</i> > greeting.txt
+	cat name.txt >> greeting.txt</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>$ make
+echo Hello > greeting.txt
+cat name.txt >> greeting.txt
+$ make
+make: 'greeting.txt' is up to date.</samp></pre></figure></section><section class="lesson"><h2>Gom lệnh của dự án</h2><p><code>.PHONY</code> nói đây là tên việc chứ không phải tên file, để lỡ có thư mục tên <code>test</code> thì lệnh vẫn chạy. Người mới vào dự án chỉ cần nhớ <code>make test</code>.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>.PHONY: run test clean
+run:
+	python app.py
+test:
+	python -m pytest -q
+clean:
+	rm -rf build</code></pre></figure></section><section class="lesson"><h2>Build chương trình C</h2><p><code>%.o: %.c</code> là quy tắc chung cho mọi file <code>.c</code>. <code>$@</code> là đích, <code>$&lt;</code> là nguồn đầu tiên, <code>$^</code> là mọi nguồn. <code>-MMD -MP</code> ghi lại file header để sửa header thì build lại đúng chỗ.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>CC = gcc
+CFLAGS = -<i class="t">Wall</i> -<i class="t">Wextra</i> -O2 -MMD -MP
+OBJ = main.o cart.o
+shop: $(OBJ)
+	$(CC) -o $@ $^
+%.o: %.c
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+-include $(OBJ:.o=.d)</code></pre></figure></section><section class="lesson"><h2>Chạy và xem trước</h2><p><code>-n</code> in lệnh ra mà không chạy, tiện khi đọc Makefile lạ. <code>-j</code> chạy song song, <code>-B</code> build lại tất cả.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>make -n shop
+make -j4 shop
+make -B shop</code></pre></figure></section>
+      <nav class="turn"><a href="cmake.html">Ga trước<b>CMake</b></a><a href="eslint.html">Ga sau<b>ESLint</b></a></nav></div>
+</article>
+</body>
+</html>

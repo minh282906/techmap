@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrbStack | Bản đồ công nghệ</title>
+  <meta name="description" content="Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/orbstack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OrbStack">
+  <meta property="og:description" content="Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/orbstack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">OrbStack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OrbStack</h1><img class="logo" src="../icons/orbstack.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オーブスタック</p>
+      <p class="lead">Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.</p>
+<p class="open-app"><a href="../#doc-orbstack">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Thay thế Docker Desktop trên macOS: một Linux VM nhẹ chạy Docker engine, Kubernetes một node và Linux machine. File sharing và networking tối ưu, tự cấp domain local.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OrbStack</a><p>Thay Docker Desktop; Máy Linux</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mọi container và Linux machine dùng chung một VM nhẹ, bộ nhớ được cấp và trả lại động cho macOS. Docker engine bên trong là bản chuẩn, nên CLI và Compose dùng như cũ. Image x86 chạy qua Rosetta trên Apple silicon.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đổi qua lại với Docker Desktop bằng docker context, dữ liệu không tự dùng chung. Đặt code trong volume hoặc filesystem Linux khi I/O nặng. Dùng trong công ty cần license trả phí.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>docker context <i class="k">use</i> orbstack
+docker compose up -d
+orb create ubuntu dev</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dev trên Mac cần Docker nhẹ hơn Docker Desktop.</dd></div><div><dt>Không nên dùng khi</dt><dd>Linux, Windows, hoặc yêu cầu mã nguồn mở.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Khởi động nhanh, ít RAM và pin</li><li>Tương thích Docker CLI, Compose</li><li>Chạy cả Linux machine, Kubernetes</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ có trên macOS</li><li>Mã nguồn đóng, trả phí khi dùng thương mại</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Môi trường container và Linux VM cho macOS</dd></div><div><dt>License</dt><dd>Proprietary (free for personal use)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Docker engine, Linux machine, VirtioFS, Rosetta, Kubernetes, .orb.local</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://orbstack.dev" target="_blank" rel="noopener">orbstack.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OrbStack khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Chọn OrbStack khi">Dev trên Mac, muốn ít tốn RAM và pin</td><td data-l="Chọn Docker khi">Dùng Linux, Windows, hoặc cần đồng nhất cả đội</td></tr><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Chọn OrbStack khi">Chỉ dùng Mac, muốn tốc độ và cả Linux machine</td><td data-l="Chọn Podman khi">Cần mã nguồn mở, chạy trên Linux</td></tr><tr><th scope="row"><a href="kiri.html"><span class="code" aria-hidden="true">C<b>08</b></span><span>Kiri</span></a></th>
+        <td data-l="Chọn OrbStack khi">Cần sản phẩm ổn định, trau chuốt cho macOS</td><td data-l="Chọn Kiri khi">Cần mã nguồn mở, chạy trên nhiều hệ điều hành</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng OrbStack</h2>
+<section class="lesson"><h2>Thay Docker Desktop</h2><p>Cài xong là lệnh <code>docker</code> chạy với OrbStack. Mỗi container có tên miền dạng <code>tên.orb.local</code>, không cần mở cổng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install orbstack
+docker run -d --name web nginx
+curl http://web.orb.local
+docker context <i class="k">use</i> orbstack</code></pre></figure></section><section class="lesson"><h2>Máy Linux</h2><p>Tạo máy Linux trong vài giây để thử lệnh hoặc service. Thư mục home của Mac được mount sẵn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>orb create ubuntu dev
+orb -m dev
+ssh dev@orb
+orb delete dev</code></pre></figure></section>
+      <nav class="turn"><a href="kiri.html">Ga trước<b>Kiri</b></a><a href="helm.html">Ga sau<b>Helm</b></a></nav></div>
+</article>
+</body>
+</html>

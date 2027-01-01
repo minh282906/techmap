@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết API bằng Python rất nhanh, trang tài liệu tự có.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fastapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="FastAPI">
+  <meta property="og:description" content="Viết API bằng Python rất nhanh, trang tài liệu tự có.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fastapi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">FastAPI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>FastAPI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastapi/fastapi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ファストエーピーアイ</p>
+      <p class="lead">Viết API bằng Python rất nhanh, trang tài liệu tự có.</p>
+<p class="open-app"><a href="../#doc-fastapi">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Dựa trên Starlette và Pydantic. Type hint sinh validation, serialization và OpenAPI schema. Có dependency injection và async native.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng FastAPI</a><p>Kiểu là hợp đồng; Dependency; async hay def</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Thư viện đồng bộ trong async def; CORS và lỗi trả về</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>FastAPI đọc type hint của hàm để parse và validate dữ liệu bằng Pydantic, đồng thời sinh schema OpenAPI cho trang /docs. Phần HTTP dựa trên Starlette theo chuẩn ASGI. Hàm async def chạy trên event loop, còn def thường được đưa vào thread pool.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Gọi thư viện blocking bên trong async def sẽ chặn mọi request khác, hãy dùng def thường hoặc thư viện async. Production chạy nhiều worker và đặt sau Nginx hoặc Caddy.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>main.py</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>
+app = <i class="f">FastAPI</i>()
+<i class="k">class</i> <i class="f">Item</i>(<i class="t">BaseModel</i>):
+    name: str
+    price: float
+@app.<i class="f">post</i>(<i class="s">"/items"</i>)
+<i class="k">def</i> <i class="f">create</i>(item: <i class="t">Item</i>) -> <i class="t">Item</i>:
+    <i class="k">return</i> item
+<i class="c"># uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>REST API, phục vụ model ML, microservice Python.</dd></div><div><dt>Không nên dùng khi</dt><dd>Web app server-rendered cần admin: Django.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Validation và OpenAPI sinh từ type hint</li><li>Async native trên ASGI</li><li>Dependency injection dễ test</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không có ORM, auth, admin sẵn</li><li>Gọi blocking trong async def chặn event loop</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web framework ASGI cho API Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ASGI, Starlette, Pydantic, type hints, OpenAPI, dependency injection, async/await, Uvicorn</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener">fastapi.tiangolo.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn FastAPI khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Chọn FastAPI khi">API async, phục vụ model AI, tự chọn ORM</td><td data-l="Chọn Django khi">Web app có admin, auth, ORM, migration sẵn</td></tr><tr><th scope="row"><a href="flask.html"><span class="code" aria-hidden="true">B<b>03</b></span><span>Flask</span></a></th>
+        <td data-l="Chọn FastAPI khi">API mới, cần async và kiểm tra dữ liệu tự động</td><td data-l="Chọn Flask khi">Trang render bằng Jinja, hoặc dùng extension Flask sẵn có</td></tr><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Chọn FastAPI khi">Đội Python, cần validation và OpenAPI sinh từ type hint</td><td data-l="Chọn Express khi">Đội JavaScript, dùng chung code với frontend</td></tr><tr><th scope="row"><a href="gin.html"><span class="code" aria-hidden="true">B<b>11</b></span><span>Gin</span></a></th>
+        <td data-l="Chọn FastAPI khi">Logic nằm gần model AI, cần tài liệu API tự sinh</td><td data-l="Chọn Gin khi">Cần thông lượng cao, deploy một binary</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng FastAPI</h2>
+<section class="lesson"><h2>Kiểu là hợp đồng</h2><p>Type hint vừa kiểm tra dữ liệu vào, vừa sinh tài liệu ở <code>/docs</code>. <code>response_model</code> lọc đầu ra nên không lộ trường nhạy cảm.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>, HTTPException
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>, <i class="t">EmailStr</i>, <i class="t">Field</i>
+app = <i class="f">FastAPI</i>()
+<i class="k">class</i> <i class="f">UserIn</i>(<i class="t">BaseModel</i>):
+    email: <i class="t">EmailStr</i>
+    password: str = <i class="f">Field</i>(min_length=<i class="n">12</i>)
+<i class="k">class</i> <i class="f">UserOut</i>(<i class="t">BaseModel</i>):
+    id: int
+    email: <i class="t">EmailStr</i>
+@app.<i class="f">post</i>(<i class="s">"/users"</i>, response_model=<i class="t">UserOut</i>, status_code=<i class="n">201</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">create</i>(user: <i class="t">UserIn</i>):
+    <i class="k">if</i> <i class="k">await</i> repo.<i class="f">exists</i>(user.email):
+        <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">409</i>, <i class="s">"Email already used"</i>)
+    <i class="k">return</i> <i class="k">await</i> repo.<i class="f">create</i>(user)</code></pre></figure></section><section class="lesson"><h2>Dependency</h2><p><code>Depends</code> cấp session database, người dùng hiện tại. Phần sau <code>yield</code> chạy khi request xong, và test thay được bằng <code>dependency_overrides</code>.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">def</i> <i class="f">get_session</i>():
+    <i class="k">async</i> <i class="k">with</i> <i class="f">SessionLocal</i>() <i class="k">as</i> session:
+        <i class="k">yield</i> session
+<i class="t">Session</i> = <i class="t">Annotated</i>[<i class="t">AsyncSession</i>, <i class="f">Depends</i>(get_session)]
+@app.<i class="f">get</i>(<i class="s">"/users/{user_id}"</i>, response_model=<i class="t">UserOut</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">read</i>(user_id: int, session: <i class="t">Session</i>):
+    user = <i class="k">await</i> session.<i class="f">get</i>(<i class="t">User</i>, user_id)
+    <i class="k">if</i> user <i class="k">is</i> <i class="k">None</i>:
+        <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">404</i>)
+    <i class="k">return</i> user</code></pre></figure></section><section class="lesson"><h2>async hay def</h2><p>Trong <code>async def</code> chỉ gọi thư viện async, gọi <code>requests</code> hay <code>time.sleep</code> sẽ chặn mọi request. Hàm chỉ có code đồng bộ thì khai <code>def</code>, FastAPI tự chạy trong thread pool.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fastapi dev main.py
+fastapi run main.py --workers <i class="n">4</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+<section class="lesson"><h2>Thư viện đồng bộ trong async def</h2><p>Một request dùng <code>requests.get</code> trong <code>async def</code> làm mọi người dùng khác phải chờ. Kiểm tra từng dòng trong hàm async: gọi mạng, database, file mà không có <code>await</code> là dấu hiệu sai.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">rate</i>():
+    <i class="k">return</i> requests.<i class="f">get</i>(URL).<i class="f">json</i>()          <i class="c"># blocks the whole server</i>
+@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">rate</i>():
+    <i class="k">async</i> <i class="k">with</i> httpx.<i class="f">AsyncClient</i>(timeout=<i class="n">5</i>) <i class="k">as</i> client:
+        <i class="k">return</i> (<i class="k">await</i> client.<i class="f">get</i>(URL)).<i class="f">json</i>()</code></pre></figure></section><section class="lesson"><h2>CORS và lỗi trả về</h2><p>AI hay mở CORS cho tất cả để hết lỗi. Chỉ ghi đúng địa chỉ web của bạn. Cũng đừng trả <code>str(e)</code> cho người dùng, vì nó lộ câu SQL và đường dẫn trên server.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>app.<i class="f">add_middleware</i>(
+    CORSMiddleware,
+    allow_origins=[<i class="s">"https://shop.example.com"</i>],   <i class="c"># not ["*"]</i>
+    allow_methods=[<i class="s">"GET"</i>, <i class="s">"POST"</i>],
+)
+<i class="k">except</i> <i class="t">Exception</i> <i class="k">as</i> e:
+    logger.<i class="f">exception</i>(<i class="s">"order failed"</i>)
+    <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">500</i>, <i class="s">"Could not create the order"</i>)   <i class="c"># not str(e)</i></code></pre></figure></section>
+      <nav class="turn"><a href="django.html">Ga trước<b>Django</b></a><a href="flask.html">Ga sau<b>Flask</b></a></nav></div>
+</article>
+</body>
+</html>

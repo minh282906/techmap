@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigQuery | Bản đồ công nghệ</title>
+  <meta name="description" content="Kho dữ liệu khổng lồ của Google, hỏi bằng SQL, hỏi nhiều trả nhiều.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/bigquery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="BigQuery">
+  <meta property="og:description" content="Kho dữ liệu khổng lồ của Google, hỏi bằng SQL, hỏi nhiều trả nhiều.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/bigquery.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">BigQuery</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>BigQuery</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/googlebigquery.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ビッグクエリ</p>
+      <p class="lead">Kho dữ liệu khổng lồ của Google, hỏi bằng SQL, hỏi nhiều trả nhiều.</p>
+<p class="open-app"><a href="../#doc-bigquery">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Hỏi hàng TB dữ liệu bằng SQL mà không phải quản lý server nào. Trả tiền theo lượng dữ liệu đọc hoặc thuê sẵn năng lực xử lý. Nối sẵn với Google Analytics, Sheets, Looker.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng BigQuery</a><p>Hỏi dữ liệu công khai; Biết trước chi phí; Chia bảng theo ngày</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Nơi lưu và nơi tính tách rời nhau. Mỗi câu hỏi được chia cho rất nhiều máy, máy nào cũng chỉ đọc đúng cột cần thiết.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tránh SELECT * vì tiền tính theo cột đọc. Chia bảng theo ngày và bắt buộc lọc theo ngày. Chạy dry run để biết trước sẽ đọc bao nhiêu, và đặt mức trần cho mỗi câu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Báo cáo, phân tích dữ liệu lớn, dữ liệu Google Analytics.</dd></div><div><dt>Không nên dùng khi</dt><dd>Database cho app: PostgreSQL. Dữ liệu vài GB: DuckDB.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không phải dựng hay chỉnh server</li><li>Quét bảng rất lớn trong vài giây</li><li>Có mức dùng thử miễn phí mỗi tháng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Câu hỏi viết ẩu có thể tốn nhiều tiền</li><li>Chỉ chạy trên Google Cloud</li><li>Không hợp để đọc ghi từng dòng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Kho dữ liệu phân tích của Google Cloud</dd></div><div><dt>License</dt><dd>Dịch vụ trả phí</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>dataset, table, partition, clustering, slot, GoogleSQL, bq CLI, dry run, federated query, BigQuery ML</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://cloud.google.com/bigquery/docs" target="_blank" rel="noopener">cloud.google.com/bigquery/docs</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn BigQuery khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Chọn BigQuery khi">Dữ liệu chung cả công ty, hàng TB</td><td data-l="Chọn DuckDB khi">File trên máy mình</td></tr><tr><th scope="row"><a href="snowflake.html"><span class="code" aria-hidden="true">D<b>19</b></span><span>Snowflake</span></a></th>
+        <td data-l="Chọn BigQuery khi">Đã dùng Google Cloud, Google Analytics</td><td data-l="Chọn Snowflake khi">Muốn chạy trên nhiều cloud khác nhau</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng BigQuery</h2>
+<section class="lesson"><h2>Hỏi dữ liệu công khai</h2><p>Google có sẵn nhiều bảng công khai để tập. Tên bảng đặt trong dấu huyền.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> name, <i class="f">SUM</i>(number) AS total
+<i class="k">FROM</i> <i class="s">`bigquery-public-data.usa_names.usa_1910_2013`</i>
+<i class="k">WHERE</i> state = <i class="s">'TX'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> name
+<i class="k">ORDER</i> <i class="k">BY</i> total DESC
+<i class="k">LIMIT</i> <i class="n">10</i>;</code></pre></figure></section><section class="lesson"><h2>Biết trước chi phí</h2><p><code>--dry_run</code> chỉ báo sẽ đọc bao nhiêu byte, không tốn tiền. <code>--maximum_bytes_billed</code> chặn câu quá tay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bq query --use_legacy_sql=<i class="k">false</i> --dry_run <i class="s">'SELECT name FROM shop.orders'</i>
+bq query --use_legacy_sql=<i class="k">false</i> --maximum_bytes_billed=<i class="n">1000000000</i> \
+  <i class="s">'SELECT name FROM shop.orders'</i></code></pre></figure></section><section class="lesson"><h2>Chia bảng theo ngày</h2><p>Lọc theo ngày thì chỉ đọc các ngày đó. <code>require_partition_filter</code> bắt mọi người phải lọc.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> shop.orders (
+  id INT64,
+  city STRING,
+  total NUMERIC,
+  created_at TIMESTAMP
+)
+PARTITION <i class="k">BY</i> <i class="f">DATE</i>(created_at)
+CLUSTER <i class="k">BY</i> city
+OPTIONS (require_partition_filter = TRUE);</code></pre></figure></section>
+      <nav class="turn"><a href="duckdb.html">Ga trước<b>DuckDB</b></a><a href="snowflake.html">Ga sau<b>Snowflake</b></a></nav></div>
+</article>
+</body>
+</html>

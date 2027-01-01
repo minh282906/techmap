@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scala | Bản đồ công nghệ</title>
+  <meta name="description" content="Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/scala.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Scala">
+  <meta property="og:description" content="Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/scala.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Scala</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Scala</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/scala/scala-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スカラ</p>
+      <p class="lead">Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.</p>
+<p class="open-app"><a href="../#doc-scala">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Static typing trên JVM, kết hợp functional programming với OOP. Type system mạnh: higher-kinded type, given/using, union type ở Scala 3.</p>
+      <section><h2>Lịch sử</h2><p>Martin Odersky thiết kế tại EPFL (Thụy Sĩ) từ 2001, phát hành khoảng 2004. Tên ghép từ "scalable language". Phổ biến nhờ Twitter và Apache Spark, vốn viết bằng Scala. Scala 3 (2021) thay compiler và làm gọn cú pháp.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; val, var, chuỗi; if, match, vòng lặp</p></li><li><a class="" href="#chuong-2">Lập trình hàm</a><p>Hàm; Collection; Option, Either, Try; for là phép ghép nhiều bước; foldLeft, groupMap, LazyList</p></li><li><a class="" href="#chuong-3">Kiểu dữ liệu</a><p>Class, case class, object; Trait và enum; given, using, extension; Opaque type và union</p></li><li><a class="" href="#chuong-4">Đồng thời và dữ liệu lớn</a><p>Future; Spark; sbt</p></li></ol></section>
+      <section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Dữ liệu lớn</dt><dd>Apache Spark, Flink.</dd></div><div><dt>Web, API</dt><dd>Play, http4s, Tapir.</dd></div><div><dt>Đồng thời</dt><dd>Akka, Pekko theo mô hình actor. Cats Effect, ZIO theo hướng hàm.</dd></div><div><dt>Build, test</dt><dd>sbt, Mill, Scala CLI. ScalaTest, MUnit.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Compiler hạ trait, case class và closure xuống bytecode JVM. Tham số given được compiler tự tìm theo kiểu, làm nền cho type class. Effect system như ZIO, Cats Effect chạy fiber trên thread pool.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thống nhất sớm phong cách của đội, vì cùng một việc có nhiều cách viết. Phiên bản Scala của Spark phải khớp với artifact, chú ý hậu tố _2.13.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Data engineering với Spark, hệ thống phân tán, domain phức tạp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đội JVM chỉ cần cú pháp gọn: Kotlin dễ tiếp cận hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Type system biểu đạt cao</li><li>Ngôn ngữ gốc của Apache Spark</li><li>Dùng được mọi thư viện Java</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học lúc đầu</li><li>Compile chậm</li><li>Phân mảnh giữa Scala 2 và 3</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ hàm kết hợp OOP trên JVM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>case class, pattern matching, given/using, Akka, Spark, sbt</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.scala-lang.org" target="_blank" rel="noopener">www.scala-lang.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="spark.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Scala khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="java.html"><span class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></th>
+        <td data-l="Chọn Scala khi">Xử lý dữ liệu với Spark, muốn functional programming có type system mạnh</td><td data-l="Chọn Java khi">Codebase lâu dài, nhiều người bảo trì, compile nhanh</td></tr><tr><th scope="row"><a href="clojure.html"><span class="code" aria-hidden="true">N<b>25</b></span><span>Clojure</span></a></th>
+        <td data-l="Chọn Scala khi">Muốn kiểm tra kiểu chặt khi compile</td><td data-l="Chọn Clojure khi">Thích ngôn ngữ nhỏ, kiểu động</td></tr><tr><th scope="row"><a href="elixir.html"><span class="code" aria-hidden="true">N<b>26</b></span><span>Elixir</span></a></th>
+        <td data-l="Chọn Scala khi">Xử lý dữ liệu lớn trên JVM, cần static typing</td><td data-l="Chọn Elixir khi">Web realtime, cần chịu lỗi theo mô hình process của BEAM</td></tr><tr><th scope="row"><a href="haskell.html"><span class="code" aria-hidden="true">N<b>28</b></span><span>Haskell</span></a></th>
+        <td data-l="Chọn Scala khi">Cần functional programming nhưng vẫn dùng thư viện JVM</td><td data-l="Chọn Haskell khi">Muốn ngôn ngữ thuần functional, side effect thể hiện ngay trong kiểu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
+<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Scala chạy trên JVM, kết hợp hướng đối tượng với lập trình hàm, là ngôn ngữ của Apache Spark và Akka. Scala 3 cho phép dùng thụt lề thay ngoặc nhọn. Các ví dụ dùng Scala 3; nhiều dự án Spark vẫn ở Scala 2.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">hello</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> name = <i class="s">"Scala"</i>
+  <i class="f">println</i>(s<i class="s">"Hello $name"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Scala</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>scala run hello.scala
+sbt <i class="k">new</i> scala/scala3.g8</code></pre></figure></section><section class="lesson"><h2>val, var, chuỗi</h2><p><code>val</code> không gán lại được và là mặc định, <code>var</code> ít dùng. Kiểu tự suy ra. <code>s"..."</code> chèn biểu thức, <code>f"..."</code> có định dạng. <code>==</code> so sánh nội dung.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> a = <i class="n">7</i>
+  <i class="k">var</i> total = <i class="n">0.0</i>
+  total += a / <i class="n">2.0</i>
+  <i class="k">val</i> city = <i class="s">"tokyo"</i>
+  <i class="f">println</i>(s<i class="s">"${a / 2} $total ${city.capitalize} ${city.take(3)} ${city.reverse}"</i>)
+  <i class="f">println</i>(f<i class="s">"${3.14159}%.2f ${7}%03d"</i>)
+  <i class="f">println</i>(<i class="s">"a,b,c"</i>.<i class="f">split</i>(<i class="s">","</i>).<i class="f">mkString</i>(<i class="s">"-"</i>) + <i class="s">" "</i> + <i class="s">"42"</i>.toInt + <i class="s">" "</i> + <i class="s">"4x"</i>.toIntOption)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3 3.5 Tokyo tok oykot
+3.14 007
+a-b-c 42 None</samp></pre></figure></section><section class="lesson"><h2>if, match, vòng lặp</h2><p>Gần như mọi thứ là biểu thức có giá trị. <code>match</code> tách được cấu trúc dữ liệu. <code>for ... yield</code> tạo collection mới, viết gọn cho <code>map</code> và <code>flatMap</code>.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">describe</i>(x: <i class="t">Any</i>): <i class="t">String</i> = x <i class="k">match</i>
+  <i class="k">case</i> n: <i class="t">Int</i> <i class="k">if</i> n > <i class="n">40</i> => s<i class="s">"big $n"</i>
+  <i class="k">case</i> n: <i class="t">Int</i> => s<i class="s">"int $n"</i>
+  <i class="k">case</i> first :: _ => s<i class="s">"list from $first"</i>
+  <i class="k">case</i> (a, b) => s<i class="s">"pair $a $b"</i>
+  <i class="k">case</i> _ => <i class="s">"other"</i>
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> score = <i class="n">72</i>
+  <i class="f">println</i>(<i class="k">if</i> score >= <i class="n">80</i> <i class="k">then</i> <i class="s">"A"</i> <i class="k">else</i> <i class="k">if</i> score >= <i class="n">65</i> <i class="k">then</i> <i class="s">"B"</i> <i class="k">else</i> <i class="s">"C"</i>)
+  <i class="f">println</i>(<i class="f">List</i>(<i class="n">42</i>, <i class="n">7</i>, <i class="f">List</i>(<i class="n">1</i>, <i class="n">2</i>), (<i class="n">1</i>, <i class="s">"x"</i>), <i class="s">"text"</i>).<i class="f">map</i>(describe))
+  <i class="k">val</i> pairs = <i class="k">for</i>
+    x &lt;- <i class="n">1</i> to <i class="n">3</i>
+    y &lt;- <i class="n">1</i> to <i class="n">3</i>
+    <i class="k">if</i> x &lt; y
+  <i class="k">yield</i> (x, y)
+  <i class="f">println</i>(pairs)
+  <i class="k">for</i> i &lt;- <i class="n">0</i> until <i class="n">3</i> <i class="k">do</i> <i class="f">print</i>(s<i class="s">"$i "</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>B
+List(big 42, int 7, list from 1, pair 1 x, other)
+Vector((1,2), (1,3), (2,3))
+0 1 2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Lập trình hàm</h2>
+<section class="lesson"><h2>Hàm</h2><p>Hàm là giá trị. <code>_</code> là tham số ngắn gọn. Hàm nhiều nhóm tham số có thể gọi từng phần. Đệ quy đuôi ghi <code>@tailrec</code> để compiler bảo đảm không tràn stack.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.annotation.tailrec
+<i class="k">def</i> <i class="f">greet</i>(name: <i class="t">String</i>, prefix: <i class="t">String</i> = <i class="s">"Hi"</i>) = s<i class="s">"$prefix $name"</i>
+<i class="k">def</i> <i class="f">scale</i>(factor: <i class="t">Int</i>)(x: <i class="t">Int</i>) = x * factor
+@tailrec
+<i class="k">def</i> <i class="f">gcd</i>(a: <i class="t">Int</i>, b: <i class="t">Int</i>): <i class="t">Int</i> = <i class="k">if</i> b == <i class="n">0</i> <i class="k">then</i> a <i class="k">else</i> <i class="f">gcd</i>(b, a % b)
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> triple = <i class="f">scale</i>(<i class="n">3</i>)
+  <i class="k">val</i> addThenTriple = ((x: <i class="t">Int</i>) => x + <i class="n">1</i>).<i class="f">andThen</i>(triple)
+  <i class="f">println</i>(<i class="f">greet</i>(prefix = <i class="s">"Yo"</i>, name = <i class="s">"An"</i>))
+  <i class="f">println</i>(s<i class="s">"${triple(5)} ${addThenTriple(1)} ${gcd(48, 18)}"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Yo An
+15 6 6</samp></pre></figure></section><section class="lesson"><h2>Collection</h2><p>Mặc định bất biến: mỗi phép biến đổi trả về collection mới. <code>List</code> nhanh ở đầu, <code>Vector</code> truy cập ngẫu nhiên tốt. <code>LazyList</code> tính khi cần.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">case</i> <i class="k">class</i> <i class="f">Item</i>(name: <i class="t">String</i>, kind: <i class="t">String</i>, price: <i class="t">Int</i>)
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> items = <i class="f">List</i>(<i class="f">Item</i>(<i class="s">"pen"</i>, <i class="s">"office"</i>, <i class="n">2</i>), <i class="f">Item</i>(<i class="s">"lamp"</i>, <i class="s">"home"</i>, <i class="n">30</i>), <i class="f">Item</i>(<i class="s">"desk"</i>, <i class="s">"office"</i>, <i class="n">90</i>))
+  <i class="f">println</i>(items.<i class="f">filter</i>(_.price > <i class="n">10</i>).<i class="f">sortBy</i>(-_.price).<i class="f">map</i>(_.name))
+  <i class="f">println</i>(s<i class="s">"${items.map(_.price).sum} ${items.maxBy(_.price).name} ${items.exists(_.price > 50)}"</i>)
+  <i class="f">println</i>(items.<i class="f">groupMapReduce</i>(_.kind)(_ => <i class="n">1</i>)(_ + _))
+  <i class="k">val</i> ages = <i class="f">Map</i>(<i class="s">"An"</i> -> <i class="n">20</i>) + (<i class="s">"Binh"</i> -> <i class="n">25</i>)
+  <i class="f">println</i>(s<i class="s">"${ages.getOrElse("</i><i class="t">Chi</i><i class="s">", 0)} ${0 :: List(1, 2)} ${Vector(1, 2) :+ 3} ${Set(1, 1, 2)}"</i>)
+  <i class="f">println</i>(<i class="t">LazyList</i>.<i class="f">iterate</i>(<i class="n">1</i>)(_ * <i class="n">2</i>).<i class="f">takeWhile</i>(_ &lt; <i class="n">50</i>).toList)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>List(desk, lamp)
+122 desk true
+Map(office -> 2, home -> 1)
+0 List(0, 1, 2) Vector(1, 2, 3) Set(1, 2)
+List(1, 2, 4, 8, 16, 32)</samp></pre></figure></section><section class="lesson"><h2>Option, Either, Try</h2><p>Scala tránh <code>null</code> và exception: <code>Option</code> là có hoặc không, <code>Either</code> mang lỗi bên trái và kết quả bên phải, <code>Try</code> bọc code có thể ném lỗi. Nối các bước bằng <code>for</code>.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.util.<i class="t">Try</i>
+<i class="k">def</i> <i class="f">number</i>(text: <i class="t">String</i>): <i class="t">Either</i>[<i class="t">String</i>, <i class="t">Int</i>] =
+  <i class="f">Try</i>(text.toInt).toOption.<i class="f">toRight</i>(s<i class="s">"not a number: $text"</i>)
+<i class="k">def</i> <i class="f">port</i>(text: <i class="t">String</i>): <i class="t">Either</i>[<i class="t">String</i>, <i class="t">Int</i>] =
+  <i class="k">for</i>
+    n &lt;- <i class="f">number</i>(text)
+    ok &lt;- <i class="t">Either</i>.<i class="f">cond</i>(n > <i class="n">0</i> &amp;&amp; n &lt; <i class="n">65536</i>, n, s<i class="s">"$n is out of range"</i>)
+  <i class="k">yield</i> ok
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="f">println</i>(<i class="f">List</i>(<i class="s">"80"</i>, <i class="s">"x"</i>, <i class="s">"99999"</i>).<i class="f">map</i>(port))
+  <i class="f">println</i>(<i class="f">Map</i>(<i class="s">"a"</i> -> <i class="n">1</i>).<i class="f">get</i>(<i class="s">"b"</i>).<i class="f">map</i>(_ * <i class="n">2</i>).<i class="f">getOrElse</i>(<i class="n">0</i>))
+  <i class="f">port</i>(<i class="s">"443"</i>) <i class="k">match</i>
+    <i class="k">case</i> <i class="f">Right</i>(p) => <i class="f">println</i>(s<i class="s">"port $p"</i>)
+    <i class="k">case</i> <i class="f">Left</i>(error) => <i class="f">println</i>(error)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>List(Right(80), Left(not a number: x), Left(99999 is out of range))
+0
+port 443</samp></pre></figure></section><section class="lesson"><h2>for là phép ghép nhiều bước</h2><p><code>for ... yield</code> không chỉ để lặp: với <code>Option</code>, <code>Either</code>, <code>Future</code>, nó nối các bước và dừng ngay ở bước đầu tiên không có kết quả. Đây là cách viết gọn của <code>flatMap</code> và <code>map</code> lồng nhau.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">number</i>(s: <i class="t">String</i>): <i class="t">Either</i>[<i class="t">String</i>, <i class="t">Int</i>] = s.toIntOption.<i class="f">toRight</i>(s<i class="s">"'$s' is not a number"</i>)
+<i class="k">def</i> <i class="f">divide</i>(a: <i class="t">Int</i>, b: <i class="t">Int</i>): <i class="t">Either</i>[<i class="t">String</i>, <i class="t">Int</i>] =
+  <i class="k">if</i> b == <i class="n">0</i> <i class="k">then</i> <i class="f">Left</i>(<i class="s">"division by zero"</i>) <i class="k">else</i> <i class="f">Right</i>(a / b)
+<i class="k">def</i> <i class="f">run</i>(a: <i class="t">String</i>, b: <i class="t">String</i>) =
+  <i class="k">for</i>
+    x &lt;- <i class="f">number</i>(a)
+    y &lt;- <i class="f">number</i>(b)
+    result &lt;- <i class="f">divide</i>(x, y)
+  <i class="k">yield</i> result
+@main <i class="k">def</i> <i class="f">main</i>() =
+  <i class="f">println</i>(<i class="f">run</i>(<i class="s">"84"</i>, <i class="s">"2"</i>))
+  <i class="f">println</i>(<i class="f">run</i>(<i class="s">"84"</i>, <i class="s">"zero"</i>))
+  <i class="f">println</i>(<i class="f">run</i>(<i class="s">"84"</i>, <i class="s">"0"</i>))
+  <i class="f">println</i>(<i class="k">for</i> x &lt;- <i class="n">1</i> to <i class="n">3</i>; y &lt;- <i class="s">'a'</i> to <i class="s">'b'</i> <i class="k">if</i> x != <i class="n">2</i> <i class="k">yield</i> s<i class="s">"$x$y"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Right(42)
+Left('zero' is not a number)
+Left(division by zero)
+Vector(1a, 1b, 3a, 3b)</samp></pre></figure></section><section class="lesson"><h2>foldLeft, groupMap, LazyList</h2><p><code>foldLeft</code> gom cả danh sách thành một giá trị, <code>groupMapReduce</code> gom nhóm và tính ngay trong một lượt. <code>LazyList</code> chỉ tính phần tử khi cần nên có thể dài vô hạn.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">main</i>() =
+  <i class="k">val</i> words = <i class="s">"to be or not to be"</i>.<i class="f">split</i>(<i class="s">' '</i>).toList
+  <i class="f">println</i>(words.<i class="f">groupMapReduce</i>(identity)(_ => <i class="n">1</i>)(_ + _).toList.sorted)
+  <i class="f">println</i>(<i class="f">List</i>(<i class="n">4</i>, <i class="n">2</i>, <i class="n">7</i>).<i class="f">foldLeft</i>(<i class="s">"start"</i>)((acc, n) => s<i class="s">"$acc-$n"</i>))
+  <i class="f">println</i>(<i class="f">List</i>(<i class="n">4</i>, <i class="n">2</i>, <i class="n">7</i>).<i class="f">scanLeft</i>(<i class="n">0</i>)(_ + _))
+  <i class="k">lazy</i> <i class="k">val</i> fib: <i class="t">LazyList</i>[<i class="t">BigInt</i>] =
+    <i class="f">BigInt</i>(<i class="n">0</i>) #:: <i class="f">BigInt</i>(<i class="n">1</i>) #:: fib.<i class="f">zip</i>(fib.tail).<i class="f">map</i>(_ + _)
+  <i class="f">println</i>(fib.<i class="f">take</i>(<i class="n">10</i>).toList)
+  <i class="f">println</i>(<i class="f">fib</i>(<i class="n">100</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>List((be,2), (not,1), (or,1), (to,2))
+start-4-2-7
+List(0, 4, 6, 13)
+List(0, 1, 1, 2, 3, 5, 8, 13, 21, 34)
+354224848179261915075</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Kiểu dữ liệu</h2>
+<section class="lesson"><h2>Class, case class, object</h2><p><code>case class</code> là dữ liệu bất biến, tự có so sánh, <code>copy</code> và tách được trong <code>match</code>. <code>object</code> là singleton, thường đặt cùng tên với class để chứa hàm tạo.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Account</i>(<i class="k">val</i> owner: <i class="t">String</i>):
+  <i class="k">private</i> <i class="k">var</i> _balance = <i class="n">0</i>
+  <i class="k">def</i> balance = _balance
+  <i class="k">def</i> <i class="f">deposit</i>(amount: <i class="t">Int</i>): <i class="k">this</i>.type =
+    <i class="f">require</i>(amount > <i class="n">0</i>, <i class="s">"amount must be positive"</i>)
+    _balance += amount
+    <i class="k">this</i>
+<i class="k">object</i> <i class="t">Account</i>:
+  <i class="k">def</i> <i class="f">apply</i>(owner: <i class="t">String</i>) = <i class="k">new</i> <i class="f">Account</i>(owner)
+<i class="k">case</i> <i class="k">class</i> <i class="f">User</i>(name: <i class="t">String</i>, age: <i class="t">Int</i> = <i class="n">18</i>)
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="f">println</i>(<i class="f">Account</i>(<i class="s">"An"</i>).<i class="f">deposit</i>(<i class="n">50</i>).<i class="f">deposit</i>(<i class="n">20</i>).balance)
+  <i class="k">val</i> a = <i class="f">User</i>(<i class="s">"An"</i>)
+  <i class="k">val</i> <i class="f">User</i>(name, age) = a
+  <i class="f">println</i>(s<i class="s">"${a.copy(age = 21)} ${a == User("</i><i class="t">An</i><i class="s">")} $name $age"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>70
+User(An,21) true An 18</samp></pre></figure></section><section class="lesson"><h2>Trait và enum</h2><p>Trait giống interface nhưng có sẵn code và trộn được nhiều cái. <code>enum</code> trong Scala 3 mô tả gọn kiểu dữ liệu gồm nhiều dạng, <code>match</code> cảnh báo khi thiếu dạng nào.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Shape</i>:
+  <i class="k">case</i> <i class="f">Circle</i>(r: <i class="t">Double</i>)
+  <i class="k">case</i> <i class="f">Rect</i>(w: <i class="t">Double</i>, h: <i class="t">Double</i>)
+  <i class="k">def</i> area: <i class="t">Double</i> = <i class="k">this</i> <i class="k">match</i>
+    <i class="k">case</i> <i class="f">Circle</i>(r) => <i class="n">3.14</i> * r * r
+    <i class="k">case</i> <i class="f">Rect</i>(w, h) => w * h
+<i class="k">trait</i> <i class="t">Named</i> { <i class="k">def</i> name: <i class="t">String</i>; <i class="k">def</i> hello = s<i class="s">"I am $name"</i> }
+<i class="k">trait</i> <i class="t">Loud</i> <i class="k">extends</i> <i class="t">Named</i> { <i class="k">override</i> <i class="k">def</i> hello = <i class="k">super</i>.hello.toUpperCase + <i class="s">"!"</i> }
+<i class="k">class</i> <i class="f">Dog</i>(<i class="k">val</i> name: <i class="t">String</i>) <i class="k">extends</i> <i class="t">Named</i>, <i class="t">Loud</i>
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="f">println</i>(<i class="f">List</i>(<i class="t">Shape</i>.<i class="f">Circle</i>(<i class="n">1</i>), <i class="t">Shape</i>.<i class="f">Rect</i>(<i class="n">2</i>, <i class="n">3</i>)).<i class="f">map</i>(_.area))
+  <i class="f">println</i>(<i class="f">Dog</i>(<i class="s">"Rex"</i>).hello)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>List(3.14, 6.0)
+I AM REX!</samp></pre></figure></section><section class="lesson"><h2>given, using, extension</h2><p>Compiler tự tìm và truyền giá trị <code>given</code> vào tham số <code>using</code>. Đây là cách làm type class: thêm khả năng cho kiểu có sẵn mà không sửa nó. Trong Scala 2 là <code>implicit</code>.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Json</i>[T]:
+  <i class="k">def</i> <i class="f">write</i>(value: T): <i class="t">String</i>
+<i class="k">given</i> <i class="t">Json</i>[<i class="t">Int</i>] <i class="k">with</i>
+  <i class="k">def</i> <i class="f">write</i>(value: <i class="t">Int</i>) = value.toString
+<i class="k">given</i> <i class="t">Json</i>[<i class="t">String</i>] <i class="k">with</i>
+  <i class="k">def</i> <i class="f">write</i>(value: <i class="t">String</i>) = <i class="s">"\""</i> + value + <i class="s">"\""</i>
+<i class="k">given</i> [T](<i class="k">using</i> j: <i class="t">Json</i>[T]): <i class="t">Json</i>[<i class="t">List</i>[T]] <i class="k">with</i>
+  <i class="k">def</i> <i class="f">write</i>(value: <i class="t">List</i>[T]) = value.<i class="f">map</i>(j.write).<i class="f">mkString</i>(<i class="s">"["</i>, <i class="s">","</i>, <i class="s">"]"</i>)
+<i class="k">extension</i> [T](value: T)(<i class="k">using</i> j: <i class="t">Json</i>[T]) <i class="k">def</i> toJson = j.<i class="f">write</i>(value)
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="f">println</i>(<i class="f">List</i>(<i class="s">"a"</i>, <i class="s">"b"</i>).toJson)
+  <i class="f">println</i>(<i class="n">42.</i>toJson)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>["a","b"]
+42</samp></pre></figure></section><section class="lesson"><h2>Opaque type và union</h2><p><code>opaque type</code> làm mã người dùng và số thường thành hai kiểu khác nhau mà lúc chạy không tốn thêm gì. Kiểu <code>A | B</code> nhận một trong hai, không cần class cha chung.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">object</i> <i class="t">Ids</i>:
+  opaque <i class="k">type</i> <i class="t">UserId</i> = <i class="t">Int</i>
+  <i class="k">object</i> <i class="t">UserId</i>:
+    <i class="k">def</i> <i class="f">apply</i>(n: <i class="t">Int</i>): <i class="t">Option</i>[<i class="t">UserId</i>] = <i class="t">Option</i>.<i class="f">when</i>(n > <i class="n">0</i>)(n)
+  <i class="k">extension</i> (id: <i class="t">UserId</i>) <i class="k">def</i> show: <i class="t">String</i> = s<i class="s">"user #$id"</i>
+<i class="k">import</i> <i class="t">Ids</i>.*
+<i class="k">def</i> <i class="f">size</i>(x: <i class="t">String</i> | <i class="t">List</i>[<i class="t">Int</i>]): <i class="t">Int</i> = x <i class="k">match</i>
+  <i class="k">case</i> s: <i class="t">String</i>    => s.length
+  <i class="k">case</i> l: <i class="t">List</i>[<i class="t">Int</i>] => l.size
+@main <i class="k">def</i> <i class="f">main</i>() =
+  <i class="f">println</i>(<i class="f">UserId</i>(<i class="n">42</i>).<i class="f">map</i>(_.show))
+  <i class="f">println</i>(<i class="f">UserId</i>(-<i class="n">1</i>))
+  <i class="f">println</i>(<i class="f">size</i>(<i class="s">"tokyo"</i>) + <i class="f">size</i>(<i class="f">List</i>(<i class="n">1</i>, <i class="n">2</i>)))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Some(user #42)
+None
+7</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Đồng thời và dữ liệu lớn</h2>
+<section class="lesson"><h2>Future</h2><p><code>Future</code> bắt đầu chạy ngay khi tạo, trên một <code>ExecutionContext</code>. Muốn chạy song song thì tạo trước rồi mới ghép bằng <code>for</code>. Dự án lớn hay dùng Cats Effect hoặc ZIO.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.concurrent.*
+<i class="k">import</i> scala.concurrent.duration.*
+<i class="k">import</i> <i class="t">ExecutionContext</i>.<i class="t">Implicits</i>.global
+<i class="k">def</i> <i class="f">load</i>(name: <i class="t">String</i>, ms: <i class="t">Int</i>) = <i class="t">Future</i> { <i class="t">Thread</i>.<i class="f">sleep</i>(ms); s<i class="s">"$name done"</i> }
+@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
+  <i class="k">val</i> a = <i class="f">load</i>(<i class="s">"a"</i>, <i class="n">40</i>)
+  <i class="k">val</i> b = <i class="f">load</i>(<i class="s">"b"</i>, <i class="n">20</i>)
+  <i class="k">val</i> both = <i class="k">for</i> x &lt;- a; y &lt;- b <i class="k">yield</i> s<i class="s">"$x, $y"</i>
+  <i class="f">println</i>(<i class="t">Await</i>.<i class="f">result</i>(both, <i class="n">2.</i>seconds))
+  <i class="f">println</i>(<i class="t">Await</i>.<i class="f">result</i>(<i class="f">Future</i>(<i class="n">1</i> / <i class="n">0</i>).recover { <i class="k">case</i> e => e.getMessage }, <i class="n">1.</i>second))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>a done, b done
+/ by zero</samp></pre></figure></section><section class="lesson"><h2>Spark</h2><p>Spark xử lý dữ liệu trên nhiều máy. Phép biến đổi chỉ lập kế hoạch, tới khi có hành động như <code>show</code> hay <code>write</code> mới chạy.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> org.apache.spark.sql.<i class="t">SparkSession</i>
+<i class="k">import</i> org.apache.spark.sql.functions._
+<i class="k">val</i> spark = <i class="t">SparkSession</i>.builder.<i class="f">appName</i>(<i class="s">"sales"</i>).<i class="f">getOrCreate</i>()
+<i class="k">import</i> spark.implicits._
+spark.read.<i class="f">option</i>(<i class="s">"header"</i>, <i class="s">"true"</i>).<i class="f">csv</i>(<i class="s">"s3://bucket/sales.csv"</i>)
+  .<i class="f">withColumn</i>(<i class="s">"amount"</i>, $<i class="s">"amount"</i>.<i class="f">cast</i>(<i class="s">"double"</i>))
+  .<i class="f">where</i>($<i class="s">"amount"</i> > <i class="n">0</i>)
+  .<i class="f">groupBy</i>($<i class="s">"city"</i>)
+  .<i class="f">agg</i>(<i class="f">sum</i>($<i class="s">"amount"</i>).<i class="f">as</i>(<i class="s">"total"</i>), <i class="f">count</i>(<i class="s">"*"</i>).<i class="f">as</i>(<i class="s">"orders"</i>))
+  .<i class="f">orderBy</i>($<i class="s">"total"</i>.desc)
+  .write.<i class="f">parquet</i>(<i class="s">"s3://bucket/report"</i>)</code></pre></figure></section><section class="lesson"><h2>sbt</h2><p>Công cụ build phổ biến nhất của Scala. <code>%%</code> tự thêm phiên bản Scala vào tên thư viện.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="t">ThisBuild</i> / scalaVersion := <i class="s">"3.9.0"</i>
+<i class="k">lazy</i> <i class="k">val</i> root = (project <i class="k">in</i> <i class="f">file</i>(<i class="s">"."</i>))
+  .<i class="f">settings</i>(
+    name := <i class="s">"app"</i>,
+    libraryDependencies += <i class="s">"org.scalameta"</i> %% <i class="s">"munit"</i> % <i class="s">"1.1.0"</i> % <i class="t">Test</i>
+  )</code></pre></figure></section>
+      <nav class="turn"><a href="java.html">Ga trước<b>Java</b></a><a href="clojure.html">Ga sau<b>Clojure</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostHog | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho biết khách bấm gì, bỏ cuộc ở bước nào.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/posthog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="PostHog">
+  <meta property="og:description" content="Cho biết khách bấm gì, bỏ cuộc ở bước nào.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/posthog.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">PostHog</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PostHog</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/posthog.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポストホッグ</p>
+      <p class="lead">Cho biết khách bấm gì, bỏ cuộc ở bước nào.</p>
+<p class="open-app"><a href="../#doc-posthog">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Đếm sự kiện, xem phễu, xem lại màn hình người dùng, bật tắt tính năng, thử A/B trong một chỗ. Dành cho người làm sản phẩm và lập trình viên.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PostHog</a><p>Gửi sự kiện; Bật tính năng cho một phần người dùng; Đọc phễu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Thư viện trong app gửi sự kiện kèm mã người dùng, lưu vào ClickHouse để đếm rất nhanh. Khi đăng nhập, lệnh identify nối phần trước đó với tài khoản.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt tên sự kiện theo một kiểu thống nhất. Che ô nhập khi quay lại màn hình. Xin đồng ý trước khi theo dõi ở nơi luật yêu cầu. Cờ tính năng cũ thì dọn đi.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App, phần mềm online cần biết người dùng bỏ đi ở đâu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần đếm lượt xem trang: Google Analytics, Plausible.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhiều công cụ trong một</li><li>Gói miễn phí rộng</li><li>Mã nguồn mở, có máy chủ ở EU</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều mục, lúc đầu dễ rối</li><li>Tự cài chỉ hợp quy mô nhỏ</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Hiểu người dùng làm gì trong app</dd></div><div><dt>License</dt><dd>MIT (trừ thư mục ee)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>event, funnel, retention, session replay, feature flag, experiment, autocapture, cohort, distinct ID</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://posthog.com/docs" target="_blank" rel="noopener">posthog.com/docs</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn PostHog khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="google-analytics.html"><span class="code" aria-hidden="true">M<b>06</b></span><span>Google Analytics</span></a></th>
+        <td data-l="Chọn PostHog khi">Hành vi trong app, bật tắt tính năng</td><td data-l="Chọn Google Analytics khi">Khách đến từ đâu, quảng cáo</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Chọn PostHog khi">Người dùng làm gì</td><td data-l="Chọn Sentry khi">Code lỗi ở đâu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng PostHog</h2>
+<section class="lesson"><h2>Gửi sự kiện</h2><p>Khóa dự án được phép để ở trình duyệt. Gửi mã người dùng, đừng gửi mật khẩu hay số thẻ.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> posthog <i class="k">from</i> <i class="s">"posthog-js"</i>;
+posthog.<i class="f">init</i>(<i class="s">"phc_your_project_key"</i>, {
+  api_host: <i class="s">"https://eu.i.posthog.com"</i>,
+  person_profiles: <i class="s">"identified_only"</i>,
+  session_recording: { maskAllInputs: <i class="k">true</i> },
+});
+posthog.<i class="f">identify</i>(<i class="s">"user_42"</i>);
+posthog.<i class="f">capture</i>(<i class="s">"order_completed"</i>, { items: <i class="n">3</i>, payment: <i class="s">"card"</i> });
+<i class="c">// on logout</i>
+posthog.<i class="f">reset</i>();</code></pre></figure></section><section class="lesson"><h2>Bật tính năng cho một phần người dùng</h2><p>Đổi tỉ lệ trên trang quản lý, không phải đăng lại app.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>posthog.<i class="f">onFeatureFlags</i>(() => {
+  <i class="k">if</i> (posthog.<i class="f">isFeatureEnabled</i>(<i class="s">"new-checkout"</i>)) {
+    <i class="f">showNewCheckout</i>();
+  } <i class="k">else</i> {
+    <i class="f">showOldCheckout</i>();
+  }
+});</code></pre></figure></section><section class="lesson"><h2>Đọc phễu</h2><p>Tìm bước rơi nhiều nhất rồi xem lại màn hình của những người bỏ ở đó.</p><figure><figcaption>PostHog</figcaption><pre tabindex="0"><code>view_product      1000   100%
+add_to_cart        300    30%
+start_checkout     240    24%
+order_completed     60     6%   &lt;- 3 in 4 leave here: look at this step</code></pre></figure></section>
+      <nav class="turn"><a href="google-analytics.html">Ga trước<b>Google Analytics</b></a><a href="opentelemetry.html">Ga sau<b>OpenTelemetry</b></a></nav></div>
+</article>
+</body>
+</html>

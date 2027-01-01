@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uv | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/uv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="uv">
+  <meta property="og:description" content="Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/uv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">uv</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>uv</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/uv/uv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ユーブイ</p>
+      <p class="lead">Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.</p>
+<p class="open-app"><a href="../#doc-uv">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Viết bằng Rust, gộp resolver, virtual environment, lockfile, quản lý phiên bản Python và chạy tool (uvx). Global cache kết hợp hard link hoặc copy-on-write.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng uv</a><p>Dự án; Script một file; Tool và Python</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đọc pyproject.toml; Máy tôi chạy được</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>uv đọc pyproject.toml, giải phiên bản rồi ghi vào uv.lock. Gói được giữ trong một cache chung và liên kết vào .venv, nên lần cài sau gần như tức thì. uv run luôn đồng bộ môi trường trước khi chạy.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Commit uv.lock vào Git. Trong CI dùng uv sync --locked để báo lỗi nếu lockfile đã cũ. Dự án cũ có thể dùng uv pip install mà chưa cần đổi cấu trúc.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>uv init my-api &amp;&amp; cd my-api
+uv add fastapi uvicorn
+uv run uvicorn main:app --reload
+uvx ruff check .     <i class="c"># run a tool without installing it</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Python mới, CI cần cache nhanh, monorepo workspace.</dd></div><div><dt>Không nên dùng khi</dt><dd>Phụ thuộc binary ngoài PyPI như CUDA toolkit: cân nhắc conda hoặc pixi.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Resolve và install nhanh hơn pip nhiều lần</li><li>Lockfile đa nền tảng uv.lock</li><li>Quản lý luôn phiên bản Python</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Còn phiên bản 0.x lâu, hành vi có thể đổi</li><li>Chỉ một hãng phát triển</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package và project manager cho Python</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>uv.lock, pyproject.toml, uvx, Python version management, global cache, resolver</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">docs.astral.sh/uv/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn uv khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pip.html"><span class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a></th>
+        <td data-l="Chọn uv khi">Dự án mới: cần lockfile, cài nhanh, quản lý luôn phiên bản Python</td><td data-l="Chọn pip khi">Môi trường tối giản, chỉ có sẵn Python, không muốn cài thêm công cụ</td></tr><tr><th scope="row"><a href="venv.html"><span class="code" aria-hidden="true">S<b>10</b></span><span>venv</span></a></th>
+        <td data-l="Chọn uv khi">Cần lockfile, cài nhanh, đổi được phiên bản Python</td><td data-l="Chọn venv khi">Muốn dùng thứ có sẵn trong Python, dự án nhỏ</td></tr><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Chọn uv khi">Chỉ dùng package Python, cần nhanh và có lockfile</td><td data-l="Chọn conda khi">Cần CUDA, GDAL, R từ kho conda</td></tr><tr><th scope="row"><a href="anaconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>01</b></span><span>Anaconda</span></a></th>
+        <td data-l="Chọn uv khi">Dự án Python thông thường, cần nhanh và có lockfile</td><td data-l="Chọn Anaconda khi">Stack khoa học dùng nhiều thư viện native không có wheel</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng uv</h2>
+<section class="lesson"><h2>Dự án</h2><p>uv lo cả bản Python, môi trường ảo và lock file. <code>uv run</code> tự đồng bộ môi trường trước khi chạy, không cần activate.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv init shop &amp;&amp; cd shop
+uv add httpx
+uv add --dev pytest ruff
+uv run pytest
+uv sync --locked              <i class="c"># CI: fail if the lock file is stale</i></code></pre></figure></section><section class="lesson"><h2>Script một file</h2><p>Khai dependency ngay trong script, uv tạo môi trường tạm khi chạy.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code><i class="c"># /// script</i>
+<i class="c"># requires-python = ">=3.12"</i>
+<i class="c"># dependencies = ["httpx"]</i>
+<i class="c"># ///</i>
+<i class="k">import</i> httpx
+<i class="f">print</i>(httpx.<i class="f">get</i>(<i class="s">"https://example.com"</i>).status_code)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv run check.py</code></pre></figure></section><section class="lesson"><h2>Tool và Python</h2><p><code>uvx</code> chạy công cụ mà không cài vào dự án. <code>uv pip</code> dùng cho dự án còn giữ <code>requirements.txt</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uvx ruff check .
+uv tool install httpie
+uv python install <i class="n">3.13</i>
+uv pip install -r requirements.txt</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+<section class="lesson"><h2>Đọc pyproject.toml</h2><p>Ba phần cần nhìn: <code>dependencies</code> là thứ app cần khi chạy, <code>dependency-groups</code> chỉ dùng khi phát triển, <code>requires-python</code> giới hạn bản Python. Phần sau dấu chấm phẩy là điều kiện, ví dụ chỉ cài trên Windows.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code>[project]
+requires-python = <i class="s">">=3.11,&lt;3.14"</i>
+dependencies = [
+    <i class="s">"django>=5.2,&lt;5.3"</i>,
+    <i class="s">"gunicorn>=23; sys_platform != 'win32'"</i>,
+    <i class="s">"waitress>=3; sys_platform == 'win32'"</i>,
+]
+[dependency-groups]
+dev = [<i class="s">"ruff"</i>, <i class="s">"playwright"</i>]</code></pre></figure></section><section class="lesson"><h2>Máy tôi chạy được</h2><p>Khi code AI viết chạy ở máy này mà hỏng ở máy khác, so theo thứ tự: bản Python, lock file, biến môi trường. Đừng để AI "sửa" bằng cách xóa <code>uv.lock</code>, vì như vậy mọi gói đều nhảy lên bản mới.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv python find
+uv lock --check
+uv tree --depth <i class="n">1</i>
+uv sync --locked
+uv lock --upgrade-package django      <i class="c"># upgrade one package only</i></code></pre></figure></section>
+      <nav class="turn"><a href="conda.html">Ga trước<b>conda</b></a><a href="npm.html">Ga sau<b>npm</b></a></nav></div>
+</article>
+</body>
+</html>

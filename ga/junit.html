@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JUnit | Bản đồ công nghệ</title>
+  <meta name="description" content="Bài kiểm tra tự chấm cho code Java.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/junit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="JUnit">
+  <meta property="og:description" content="Bài kiểm tra tự chấm cho code Java.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/junit.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">JUnit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JUnit</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/junit/junit-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェイユニット</p>
+      <p class="lead">Bài kiểm tra tự chấm cho code Java.</p>
+<p class="open-app"><a href="../#doc-junit">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Viết hàm test, gắn @Test, chạy trong IDE, Maven hoặc Gradle. Bản 6 cần Java 17 trở lên. Spring Boot có sẵn.</p>
+      <section><h2>Lịch sử</h2><p>Kent Beck và Erich Gamma viết bản đầu trên một chuyến bay năm 1997. Từ đó nhiều ngôn ngữ làm theo thành họ xUnit.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng JUnit</a><p>Test đầu tiên; Nhiều bộ dữ liệu; Chuẩn bị và dọn dẹp</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>JUnit tìm các hàm gắn @Test, tạo đối tượng mới cho mỗi hàm để chúng không ảnh hưởng nhau, rồi chạy và ghi kết quả. Jupiter là phần bạn viết, Platform là phần IDE và công cụ build gọi tới.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt tên test theo điều mong đợi. Mỗi test kiểm tra một việc. Test nào cần database, mạng thì gắn @Tag để chạy riêng.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi dự án Java, Kotlin.</dd></div><div><dt>Không nên dùng khi</dt><dd>Thử giao diện web: Playwright, Selenium.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gần như dự án Java nào cũng dùng</li><li>IDE chạy, gỡ lỗi từng test</li><li>Test nhiều bộ dữ liệu bằng một hàm</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần thêm Mockito để giả đối tượng</li><li>Nhiều hướng dẫn còn dùng bản 4 cũ</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện test chuẩn của Java</dd></div><div><dt>License</dt><dd>EPL-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>@Test, @BeforeEach, @ParameterizedTest, assertEquals, assertThrows, Jupiter, extension, Mockito, Surefire</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.junit.org" target="_blank" rel="noopener">docs.junit.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn JUnit khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytest.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>pytest</span></a></th>
+        <td data-l="Chọn JUnit khi">Java, Kotlin</td><td data-l="Chọn pytest khi">Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng JUnit</h2>
+<section class="lesson"><h2>Test đầu tiên</h2><p>Để trong <code>src/test/java</code>. Chạy bằng <code>mvn test</code> hoặc <code>gradle test</code>.</p><figure><figcaption>JUnit</figcaption><pre tabindex="0"><code>import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+class PriceTest {
+    static int discounted(int price, int percent) {
+        if (percent &lt; 0 || percent > 100) throw new IllegalArgumentException("percent");
+        return price - price * percent / 100;
+    }
+    @Test
+    void takesTenPercentOff() {
+        assertEquals(90, discounted(100, 10));
+    }
+    @Test
+    void rejectsImpossiblePercent() {
+        assertThrows(IllegalArgumentException.class, () -> discounted(100, 150));
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Nhiều bộ dữ liệu</h2><p>Mỗi dòng là một lần chạy, sai dòng nào báo dòng đó.</p><figure><figcaption>JUnit</figcaption><pre tabindex="0"><code>import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+@ParameterizedTest
+@CsvSource({
+    "100, 0, 100",
+    "100, 10, 90",
+    "50, 100, 0"
+})
+void discounts(int price, int percent, int expected) {
+    assertEquals(expected, discounted(price, percent));
+}</code></pre></figure></section><section class="lesson"><h2>Chuẩn bị và dọn dẹp</h2><p><code>@TempDir</code> cho một thư mục tạm, test xong tự xóa.</p><figure><figcaption>JUnit</figcaption><pre tabindex="0"><code>import java.nio.file.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.io.TempDir;
+class NotesTest {
+    @TempDir Path folder;
+    Path file;
+    @BeforeEach
+    void createFile() throws Exception {
+        file = Files.writeString(folder.resolve("note.txt"), "hello");
+    }
+    @Test
+    void readsBack() throws Exception {
+        Assertions.assertEquals("hello", Files.readString(file));
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="pytest.html">Ga trước<b>pytest</b></a><a href="playwright.html">Ga sau<b>Playwright</b></a></nav></div>
+</article>
+</body>
+</html>

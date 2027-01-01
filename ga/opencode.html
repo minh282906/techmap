@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode | Bản đồ công nghệ</title>
+  <meta name="description" content="Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opencode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenCode">
+  <meta property="og:description" content="Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opencode.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai-code">AI viết code</a><span aria-current="page">OpenCode</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenCode</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opencode.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンコード</p>
+      <p class="lead">Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.</p>
+<p class="open-app"><a href="../#doc-opencode">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenCode</a><p>Chọn model; Quyền; Subagent riêng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Server giữ session và gọi model, TUI chỉ là một client nên có thể gắn giao diện khác. Lớp provider trừu tượng hóa API của nhiều hãng và endpoint tương thích OpenAI. Diagnostics từ LSP được đưa lại cho model sau khi sửa file.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khai báo quyền cho lệnh bash và sửa file trong opencode.json. Model local nhỏ thường gọi tool kém ổn định, nên thử trên tác vụ ngắn trước. Đặt hạn mức chi tiêu ở phía provider.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>opencode.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://opencode.ai/config.json"</i>,
+  <i class="s">"permission"</i>: { <i class="s">"edit"</i>: <i class="s">"ask"</i>, <i class="s">"bash"</i>: <i class="s">"ask"</i> }
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cần đổi model linh hoạt, dùng model local, tránh lock-in.</dd></div><div><dt>Không nên dùng khi</dt><dd>Muốn gói trọn gói có hỗ trợ doanh nghiệp.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn mở, không khóa vào một provider</li><li>Dùng được model local</li><li>Tích hợp LSP, MCP</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chất lượng phụ thuộc model bạn chọn</li><li>Tự quản lý API key và chi phí</li><li>Thay đổi nhanh</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>AI coding agent mã nguồn mở, đa provider</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>TUI, client/server, provider-agnostic, LSP, MCP, AGENTS.md, local model</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://opencode.ai" target="_blank" rel="noopener">opencode.ai</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OpenCode khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="copilot-cli.html"><span class="code" aria-hidden="true">V<b>09</b></span><span>GitHub Copilot CLI</span></a></th>
+        <td data-l="Chọn OpenCode khi">Cần mã nguồn mở, tự nối model</td><td data-l="Chọn GitHub Copilot CLI khi">Có gói Copilot, làm nhiều với issue và pull request</td></tr><tr><th scope="row"><a href="pi.html"><span class="code" aria-hidden="true">V<b>10</b></span><span>Pi</span></a></th>
+        <td data-l="Chọn OpenCode khi">Muốn cài xong là dùng, có sẵn plan mode và hỏi quyền</td><td data-l="Chọn Pi khi">Muốn lõi nhỏ, tự ghép phần còn lại</td></tr><tr><th scope="row"><a href="goose.html"><span class="code" aria-hidden="true">V<b>11</b></span><span>goose</span></a></th>
+        <td data-l="Chọn OpenCode khi">Tập trung viết code trong terminal</td><td data-l="Chọn goose khi">Làm cả việc ngoài lập trình</td></tr><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Chọn OpenCode khi">Cần đổi nhà cung cấp model hoặc chạy model local</td><td data-l="Chọn Claude Code khi">Dùng model Claude, muốn công cụ do chính hãng làm</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Chọn OpenCode khi">Không muốn phụ thuộc một nhà cung cấp, tự quản lý API key</td><td data-l="Chọn Codex khi">Dùng model OpenAI, cần sandbox mức OS</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Chọn OpenCode khi">Muốn mã nguồn mở, tự chọn nhà cung cấp model</td><td data-l="Chọn Antigravity CLI khi">Muốn đăng nhập tài khoản Google là dùng được</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Chọn OpenCode khi">Muốn đổi nhiều hãng model, đóng góp được vào dự án</td><td data-l="Chọn Grok Build khi">Chủ yếu dùng model Grok</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Chọn OpenCode khi">Muốn mã nguồn mở, tự chọn model</td><td data-l="Chọn Muse Code khi">Muốn rào chắn có sẵn, không phải cấu hình</td></tr><tr><th scope="row"><a href="qwen-code.html"><span class="code" aria-hidden="true">V<b>07</b></span><span>Qwen Code</span></a></th>
+        <td data-l="Chọn OpenCode khi">Đổi qua lại nhiều hãng</td><td data-l="Chọn Qwen Code khi">Chủ yếu dùng Qwen</td></tr><tr><th scope="row"><a href="copilot.html"><span class="code" aria-hidden="true">V<b>15</b></span><span>GitHub Copilot</span></a></th>
+        <td data-l="Chọn OpenCode khi">Muốn tự nối model bằng API key hoặc chạy model trên máy</td><td data-l="Chọn GitHub Copilot khi">Muốn trả một gói, model của nhiều hãng có sẵn, gắn với GitHub</td></tr><tr><th scope="row"><a href="cline.html"><span class="code" aria-hidden="true">V<b>29</b></span><span>Cline</span></a></th>
+        <td data-l="Chọn OpenCode khi">Làm việc chủ yếu trong terminal</td><td data-l="Chọn Cline khi">Duyệt từng thay đổi bằng diff trong editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng OpenCode</h2>
+<section class="lesson"><h2>Chọn model</h2><p>Chạy <code>opencode</code> trong dự án, kết nối nhà cung cấp rồi chọn model theo dạng <code>provider/model</code>. Chi phí tính theo khóa API của bạn, nên đặt hạn mức ở phía nhà cung cấp.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @opencode/cli
+cd shop &amp;&amp; opencode</code></pre></figure><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>/connect
+/models</code></pre></figure></section><section class="lesson"><h2>Quyền</h2><p>Luật xét theo thứ tự, luật khớp cuối cùng thắng, nên đặt luật chung trước rồi tới ngoại lệ. Bản 1 dùng tên trường khác, xem hướng dẫn chuyển đổi nếu có cấu hình cũ.</p><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://opencode.ai/config.json"</i>,
+  <i class="s">"permissions"</i>: [
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"*"</i>, <i class="s">"effect"</i>: <i class="s">"ask"</i> },
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"git diff *"</i>, <i class="s">"effect"</i>: <i class="s">"allow"</i> },
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"git push *"</i>, <i class="s">"effect"</i>: <i class="s">"deny"</i> }
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Subagent riêng</h2><p>Khai agent bằng file Markdown. Ví dụ này chỉ đọc và nhận xét, không sửa được file.</p><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>---
+description: <i class="t">Reviews</i> the current changes
+mode: subagent
+permissions:
+  - action: edit
+    resource: <i class="s">"*"</i>
+    effect: deny
+---
+<i class="t">Review</i> the current changes. <i class="t">List</i> findings by severity <i class="k">with</i> file <i class="k">and</i> line.</code></pre></figure></section>
+      <nav class="turn"><a href="qwen-code.html">Ga trước<b>Qwen Code</b></a><a href="copilot-cli.html">Ga sau<b>GitHub Copilot CLI</b></a></nav></div>
+</article>
+</body>
+</html>

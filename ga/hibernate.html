@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hibernate | Bản đồ công nghệ</title>
+  <meta name="description" content="Đọc và ghi database trong Java mà ít phải viết SQL.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/hibernate.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Hibernate">
+  <meta property="og:description" content="Đọc và ghi database trong Java mà ít phải viết SQL.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/hibernate.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Hibernate</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Hibernate</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hibernate/hibernate-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハイバネート</p>
+      <p class="lead">Đọc và ghi database trong Java mà ít phải viết SQL.</p>
+<p class="open-app"><a href="../#doc-hibernate">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">ORM phổ biến nhất trên JVM, mặc định của Spring Data JPA. Persistence context theo dõi entity và tự sinh SQL khi flush.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Hibernate</a><p>Entity và dirty checking; N+1 và LazyInitializationException; Ghi hàng loạt</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Session giữ snapshot của entity, khi flush so sánh rồi phát INSERT, UPDATE, DELETE. Quan hệ lazy là proxy, chỉ truy vấn khi được đọc trong session còn mở.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật log SQL khi dev. Dùng fetch join hoặc entity graph để tránh N+1, và trả DTO thay vì entity ra API.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Domain model phức tạp trên JVM.</dd></div><div><dt>Không nên dùng khi</dt><dd>Truy vấn báo cáo nặng: jOOQ hoặc SQL thuần.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dirty checking, cache, hỗ trợ nhiều database</li><li>Chuẩn JPA, tích hợp Spring</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>LazyInitializationException, N+1 hay gặp</li><li>Khó đoán SQL được sinh ra</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>ORM cho Java, hiện thực JPA</dd></div><div><dt>License</dt><dd>Apache-2.0 (v7), LGPL-2.1 (earlier)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>JPA, entity, session, lazy loading, HQL, second-level cache</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://hibernate.org" target="_blank" rel="noopener">hibernate.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Hibernate khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prisma.html"><span class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a></th>
+        <td data-l="Chọn Hibernate khi">Backend Java, Kotlin theo chuẩn JPA</td><td data-l="Chọn Prisma khi">Backend TypeScript</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Hibernate</h2>
+<section class="lesson"><h2>Entity và dirty checking</h2><p>Entity lấy trong transaction thì được theo dõi: sửa thuộc tính là Hibernate tự sinh <code>UPDATE</code> khi commit, không cần gọi lưu.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code>@<i class="t">Entity</i>
+<i class="k">class</i> <i class="t">Book</i> {
+    @<i class="t">Id</i> @<i class="f">GeneratedValue</i>(strategy = <i class="t">GenerationType</i>.SEQUENCE) <i class="t">Long</i> id;
+    <i class="t">String</i> title;
+    @<i class="f">ManyToOne</i>(fetch = <i class="t">FetchType</i>.LAZY) <i class="t">Author</i> author;
+    @<i class="t">Version</i> int version;          <i class="c">// optimistic locking</i>
+}
+sessionFactory.<i class="f">inTransaction</i>(session -> {
+    <i class="t">Book</i> book = session.<i class="f">find</i>(<i class="t">Book</i>.class, 1L);
+    book.title = <i class="s">"New title"</i>;      <i class="c">// UPDATE on commit</i>
+});</code></pre></figure></section><section class="lesson"><h2>N+1 và LazyInitializationException</h2><p><code>@ManyToOne</code> mặc định là EAGER, nên đổi sang LAZY. Lấy quan hệ cần dùng bằng <code>join fetch</code> ngay trong truy vấn, thay vì để session mở tới tận view.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code><i class="t">List</i>&lt;<i class="t">Book</i>> books = session.<i class="f">createSelectionQuery</i>(
+        <i class="s">"from Book b join fetch b.author where b.title like :q"</i>, <i class="t">Book</i>.class)
+    .<i class="f">setParameter</i>(<i class="s">"q"</i>, <i class="s">"%java%"</i>)
+    .<i class="f">setMaxResults</i>(<i class="n">20</i>)
+    .<i class="f">getResultList</i>();</code></pre></figure></section><section class="lesson"><h2>Ghi hàng loạt</h2><p>Bật batch và xả session theo từng đợt để không giữ hàng nghìn entity trong bộ nhớ. ID kiểu <code>IDENTITY</code> làm mất batch insert.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code><i class="c">// hibernate.jdbc.batch_size=50, hibernate.order_inserts=true</i>
+<i class="k">for</i> (int i = <i class="n">0</i>; i &lt; rows.<i class="f">size</i>(); i++) {
+    session.<i class="f">persist</i>(rows.<i class="f">get</i>(i));
+    <i class="k">if</i> (i % <i class="n">50</i> == <i class="n">49</i>) { session.<i class="f">flush</i>(); session.<i class="f">clear</i>(); }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="prisma.html">Ga trước<b>Prisma</b></a><a href="drizzle.html">Ga sau<b>Drizzle ORM</b></a></nav></div>
+</article>
+</body>
+</html>

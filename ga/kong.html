@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kong | Bản đồ công nghệ</title>
+  <meta name="description" content="Bác bảo vệ chung cho mọi API.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kong.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Kong">
+  <meta property="og:description" content="Bác bảo vệ chung cho mọi API.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kong.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Kong</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kong</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/kong.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コング</p>
+      <p class="lead">Bác bảo vệ chung cho mọi API.</p>
+<p class="open-app"><a href="../#doc-kong">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Đứng trước các service: kiểm tra khóa, giới hạn số lần gọi, ghi log, đổi đường dẫn, nhờ đó từng service khỏi phải tự làm. Dựng trên Nginx.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kong</a><p>Chạy không cần database; Khai báo API; Bắt phải có khóa</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Kong chạy trên OpenResty, tức Nginx cộng Lua. Request tới được so với route, qua lần lượt các plugin rồi mới chuyển tới service phía sau.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu ở chế độ DB-less với một file cấu hình. Không mở cổng quản lý 8001 ra ngoài. Chạy nhiều máy thì đếm giới hạn bằng Redis, không thì mỗi máy đếm một kiểu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nhiều service, nhiều bên gọi API.</dd></div><div><dt>Không nên dùng khi</dt><dd>Một app duy nhất: Nginx, Caddy là đủ.</dd></div><div><dt>Lưu ý</dt><dd>Từ bản 3.10, Kong không còn phát hành image Docker dựng sẵn cho bản mã nguồn mở.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhiều plugin có sẵn</li><li>Cấu hình bằng file, lưu Git được</li><li>Nhanh, chịu tải cao</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều tính năng chỉ có ở bản trả phí</li><li>Thêm một thứ phải vận hành</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Cổng chung cho mọi API (API gateway)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>service, route, plugin, consumer, rate limiting, key auth, upstream, DB-less, decK, Ingress Controller</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.konghq.com" target="_blank" rel="noopener">developer.konghq.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="nginx.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Kong khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Chọn Kong khi">Quản lý API, nhiều plugin</td><td data-l="Chọn Traefik khi">Nối container, tự lấy chứng chỉ</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn Kong khi">Nhiều API, cần khóa, giới hạn lượt gọi</td><td data-l="Chọn Nginx khi">Web server, proxy đơn giản</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Kong</h2>
+<section class="lesson"><h2>Chạy không cần database</h2><p>Cổng 8000 cho khách. Cổng quản lý không mở ra ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name kong \
+  -v <i class="s">"$PWD/kong.yml:/kong/kong.yml:ro"</i> \
+  -e KONG_DATABASE=off \
+  -e KONG_DECLARATIVE_CONFIG=/kong/kong.yml \
+  -p <i class="n">127.0.0.1</i>:<i class="n">8000</i>:<i class="n">8000</i> kong:<i class="n">3.9</i></code></pre></figure></section><section class="lesson"><h2>Khai báo API</h2><p>Mọi đường dẫn <code>/products</code> chuyển tới service phía sau, mỗi phút tối đa 60 lần.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>_format_version: <i class="s">"3.0"</i>
+services:
+  - name: products
+    url: http://host.docker.internal:<i class="n">3000</i>
+    routes:
+      - name: products
+        paths: [<i class="s">"/products"</i>]
+        strip_path: <i class="k">false</i>
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: <i class="n">60</i>
+          policy: local</code></pre></figure></section><section class="lesson"><h2>Bắt phải có khóa</h2><p>Gọi không có khóa sẽ nhận lỗi 401.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># add to the service's plugins</i>
+- name: key-auth
+<i class="c"># at the top level of kong.yml</i>
+consumers:
+  - username: mobile-app
+    keyauth_credentials:
+      - key: change-me</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -i http://localhost:<i class="n">8000</i>/products
+curl -i -H <i class="s">"apikey: change-me"</i> http://localhost:<i class="n">8000</i>/products</code></pre></figure></section>
+      <nav class="turn"><a href="pingora.html">Ga trước<b>Pingora</b></a><a href="envoy.html">Ga sau<b>Envoy</b></a></nav></div>
+</article>
+</body>
+</html>

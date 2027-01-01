@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyper-V | Bản đồ công nghệ</title>
+  <meta name="description" content="Máy ảo có sẵn trong Windows, bật lên là dùng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/hyper-v.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Hyper-V">
+  <meta property="og:description" content="Máy ảo có sẵn trong Windows, bật lên là dùng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/hyper-v.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Hyper-V</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Hyper-V</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hyperv/hyperv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハイパーブイ</p>
+      <p class="lead">Máy ảo có sẵn trong Windows, bật lên là dùng.</p>
+<p class="open-app"><a href="../#doc-hyper-v">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Của Microsoft, có trong Windows Pro, Enterprise và Windows Server, chỉ cần bật lên. Nó nằm dưới cả Windows nên chạy nhanh. WSL 2 cũng dùng nền này.</p>
+      <section><h2>Lịch sử</h2><p>Ra mắt năm 2008 cùng Windows Server 2008, tới Windows 8 (2012) thì có trên máy cá nhân.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Hyper-V</a><p>Bật lên; Tạo máy ảo bằng PowerShell; Checkpoint</p></li></ol></section>
+      <section><h2>Chọn phần mềm máy ảo nào</h2><dl><div><dt>Mới học, máy nào cũng được</dt><dd>VirtualBox. Miễn phí, mã nguồn mở, nhiều bài hướng dẫn.</dd></div><div><dt>Windows, cần desktop Linux mượt</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, chạy nền, viết script</dt><dd>Hyper-V, có sẵn.</dd></div><div><dt>Windows, chỉ cần gõ lệnh Linux</dt><dd>WSL, nhẹ hơn cả máy ảo đầy đủ.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, mở bằng virt-manager.</dd></div><div><dt>Mac, cần Windows</dt><dd>Parallels Desktop trả phí. VMware Fusion, UTM miễn phí.</dd></div><div><dt>Một máy để riêng làm server</dt><dd>Proxmox VE.</dd></div><div><dt>Cả nhóm cần máy ảo giống nhau</dt><dd>Vagrant: viết cấu hình vào một file, gõ vagrant up để dựng. Nay nhiều nơi thay bằng Docker.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Khi bật Hyper-V, hypervisor chạy trước và chính Windows của bạn trở thành một phân vùng đặc biệt trên nó. Các máy ảo nằm cạnh, nối mạng qua virtual switch.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chọn Generation 2 cho hệ điều hành mới. Cài Linux mà không khởi động được thì đổi mẫu Secure Boot sang Microsoft UEFI Certificate Authority. Snapshot ở đây gọi là checkpoint, không thay cho sao lưu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thử Windows Server, máy ảo chạy nền trên Windows.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần lệnh Linux: WSL. Cần desktop Linux mượt: VMware Workstation.</dd></div><div><dt>Lưu ý</dt><dd>Bật Hyper-V có thể làm VirtualBox, VMware chạy chậm hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn, không phải tải</li><li>Tự động hóa tốt bằng PowerShell</li><li>Dùng được cho server thật</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Windows Home không cài được</li><li>Kém tiện cho desktop Linux: đồ họa, âm thanh, USB</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Máy ảo có sẵn trong Windows</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Hyper-V Manager, VHDX, generation 2, virtual switch, checkpoint, New-VM, nested virtualization, live migration, SLAT</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://learn.microsoft.com/windows-server/virtualization/hyper-v/" target="_blank" rel="noopener">learn.microsoft.com/windows-server/virtualization/hyper-v/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Hyper-V khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Chọn Hyper-V khi">Có Windows Pro, muốn chạy nền hoặc viết script</td><td data-l="Chọn VirtualBox khi">Windows Home, hoặc mới học</td></tr><tr><th scope="row"><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a></th>
+        <td data-l="Chọn Hyper-V khi">Cần cả máy ảo, chọn hệ điều hành tùy ý</td><td data-l="Chọn WSL khi">Chỉ cần Linux để gõ lệnh và code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Hyper-V</h2>
+<section class="lesson"><h2>Bật lên</h2><p>Mở PowerShell bằng quyền quản trị, chạy xong thì khởi động lại máy.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Enable</i>-<i class="t">WindowsOptionalFeature</i> -<i class="t">Online</i> -<i class="t">FeatureName</i> <i class="t">Microsoft</i>-<i class="t">Hyper</i>-V -<i class="t">All</i></code></pre></figure></section><section class="lesson"><h2>Tạo máy ảo bằng PowerShell</h2><p><code>Default Switch</code> là mạng có sẵn trên Windows 10, 11.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">New</i>-VM -<i class="t">Name</i> dev -<i class="t">Generation</i> <i class="n">2</i> -<i class="t">MemoryStartupBytes</i> 4GB `
+  -<i class="t">NewVHDPath</i> C:\VMs\dev.vhdx -<i class="t">NewVHDSizeBytes</i> 40GB -<i class="t">SwitchName</i> <i class="s">"Default Switch"</i>
+<i class="t">Add</i>-VMDvdDrive -VMName dev -<i class="t">Path</i> C:\ISO\ubuntu.iso
+<i class="t">Set</i>-VMFirmware -VMName dev -<i class="t">FirstBootDevice</i> (<i class="t">Get</i>-VMDvdDrive -VMName dev)
+<i class="t">Set</i>-VMFirmware -VMName dev -<i class="t">SecureBootTemplate</i> <i class="t">MicrosoftUEFICertificateAuthority</i>
+<i class="t">Start</i>-VM dev
+vmconnect localhost dev</code></pre></figure></section><section class="lesson"><h2>Checkpoint</h2><p>Chụp trước khi thử, hỏng thì quay lại.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Checkpoint</i>-VM -<i class="t">Name</i> dev -<i class="t">SnapshotName</i> clean
+<i class="t">Restore</i>-VMCheckpoint -VMName dev -<i class="t">Name</i> clean -<i class="t">Confirm</i>:$<i class="k">false</i></code></pre></figure></section>
+      <nav class="turn"><a href="vmware.html">Ga trước<b>VMware Workstation</b></a><a href="qemu.html">Ga sau<b>QEMU/KVM</b></a></nav></div>
+</article>
+</body>
+</html>

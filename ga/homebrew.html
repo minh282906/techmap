@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homebrew | Bản đồ công nghệ</title>
+  <meta name="description" content="Gõ một lệnh để cài phần mềm trên máy Mac.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/homebrew.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Homebrew">
+  <meta property="og:description" content="Gõ một lệnh để cài phần mềm trên máy Mac.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/homebrew.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">Homebrew</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Homebrew</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/homebrew/homebrew-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ホームブルー</p>
+      <p class="lead">Gõ một lệnh để cài phần mềm trên máy Mac.</p>
+<p class="open-app"><a href="../#doc-homebrew">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Cài CLI qua formula (thường là bottle build sẵn), GUI app qua cask. Khai báo toàn bộ môi trường bằng Brewfile.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Homebrew</a><p>Formula và cask; Dịch vụ chạy nền; Brewfile</p></li></ol></section>
+      <section><h2>APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">APT</th><th scope="col" class="mine">Homebrew</th><th scope="col">WinGet</th><th scope="col">Chocolatey</th></tr></thead>
+      <tbody><tr><th scope="row">Chạy trên</th><td data-l="APT">Debian, Ubuntu</td><td data-l="Homebrew" class="mine">macOS, Linux</td><td data-l="WinGet">Windows</td><td data-l="Chocolatey">Windows</td></tr><tr><th scope="row">Tìm phần mềm</th><td data-l="APT"><code><span>apt</span> <span>search</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>search</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>search</span> <span>git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>search</span> <span>git</span></code></td></tr><tr><th scope="row">Cài</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>install</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>install</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>install</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật một phần mềm</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>--only-upgrade</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>upgrade</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật tất cả</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>update</span></code>, rồi <code><span>sudo</span> <span>apt</span> <span>upgrade</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>upgrade</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>--all</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>all</span></code></td></tr><tr><th scope="row">Gỡ</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>remove</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>uninstall</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>uninstall</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>uninstall</span> <span>git</span></code></td></tr><tr><th scope="row">Xem đã cài gì</th><td data-l="APT"><code><span>apt</span> <span>list</span> <span>--installed</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>list</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>list</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>list</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>Cách hoạt động</h2><p>Formula mô tả cách cài công cụ dòng lệnh, cask dành cho app. Bản build sẵn gọi là bottle, được đặt vào Cellar rồi symlink vào thư mục bin.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Trên Apple silicon, Homebrew nằm ở /opt/homebrew, trên máy Intel là /usr/local. Lệnh vừa cài mà không thấy thì kiểm tra PATH. Lưu danh sách vào Brewfile để dựng lại máy mới.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>brew install git ripgrep jq
+brew install --cask visual-studio-code
+brew bundle dump        <i class="c"># write a Brewfile</i>
+brew bundle install     <i class="c"># restore from it</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dựng máy dev macOS, chia sẻ toolchain qua Brewfile.</dd></div><div><dt>Không nên dùng khi</dt><dd>Production Linux, hoặc cần phiên bản reproducible: dùng Nix hoặc container.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Formula cập nhật gần như rolling</li><li>Brewfile khai báo môi trường dạng declarative</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó pin phiên bản cũ</li><li>brew upgrade có thể kéo theo dependency ngoài ý muốn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package manager cho macOS và Linux</dd></div><div><dt>License</dt><dd>BSD-2-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>formula, cask, bottle, tap, Brewfile, prefix</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Homebrew khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="apt.html"><span class="code" aria-hidden="true">S<b>16</b></span><span>APT</span></a></th>
+        <td data-l="Chọn Homebrew khi">Cài công cụ dev trên macOS, hoặc cần bản mới hơn kho của distro</td><td data-l="Chọn APT khi">Cài gói hệ thống trên Debian, Ubuntu, nhất là server</td></tr><tr><th scope="row"><a href="winget.html"><span class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a></th>
+        <td data-l="Chọn Homebrew khi">Máy macOS, hoặc Linux muốn cài công cụ dev không cần root</td><td data-l="Chọn WinGet khi">Máy Windows, cài cả app desktop lẫn công cụ dòng lệnh</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Homebrew</h2>
+<section class="lesson"><h2>Formula và cask</h2><p>Formula là công cụ dòng lệnh, cask là app có giao diện. Trên Mac chip Apple, Homebrew nằm ở <code>/opt/homebrew</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install ripgrep
+brew install --cask visual-studio-code
+brew update &amp;&amp; brew upgrade
+brew info postgresql@<i class="n">17</i>
+brew uninstall ripgrep &amp;&amp; brew autoremove</code></pre></figure></section><section class="lesson"><h2>Dịch vụ chạy nền</h2><p><code>brew services</code> khởi động database và để nó tự chạy khi đăng nhập.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew services start postgresql@<i class="n">17</i>
+brew services list
+brew services stop postgresql@<i class="n">17</i></code></pre></figure></section><section class="lesson"><h2>Brewfile</h2><p>Ghi mọi thứ đã cài vào <code>Brewfile</code>, sang máy mới chỉ cần một lệnh.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew bundle dump --file=<i class="t">Brewfile</i>
+brew bundle install --file=<i class="t">Brewfile</i>
+brew cleanup
+brew doctor</code></pre></figure></section>
+      <nav class="turn"><a href="apt.html">Ga trước<b>APT</b></a><a href="winget.html">Ga sau<b>WinGet</b></a></nav></div>
+</article>
+</body>
+</html>

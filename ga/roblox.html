@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Studio | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm trò chơi để người khác chơi ngay trong Roblox.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/roblox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Roblox Studio">
+  <meta property="og:description" content="Làm trò chơi để người khác chơi ngay trong Roblox.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/roblox.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-game">Game engine</a><span aria-current="page">Roblox Studio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Roblox Studio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/robloxstudio.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロブロックススタジオ</p>
+      <p class="lead">Làm trò chơi để người khác chơi ngay trong Roblox.</p>
+<p class="open-app"><a href="../#doc-roblox">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Editor 3D miễn phí, script bằng Luau. Roblox lo hosting server, multiplayer, thanh toán và phân phối.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Roblox Studio</a><p>Server và client; RemoteEvent; Lưu dữ liệu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Script chạy ở server, LocalScript chạy ở client, hai bên giao tiếp bằng RemoteEvent. Object trong Workspace được tự đồng bộ tới client.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Không tin dữ liệu từ RemoteEvent, luôn kiểm tra lại ở server. Bọc DataStore trong pcall vì lời gọi có thể lỗi hoặc bị giới hạn tần suất.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game xã hội cho người chơi trẻ, học lập trình game.</dd></div><div><dt>Không nên dùng khi</dt><dd>Game độc lập phát hành trên Steam, console.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Multiplayer và hosting có sẵn</li><li>Lượng người chơi trẻ rất lớn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khóa chặt trong nền tảng Roblox</li><li>Tỷ lệ chia doanh thu thấp</li><li>Đồ họa giới hạn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ làm game trên nền Roblox</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Luau, DataStore, RemoteEvent, server authority, experience</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://create.roblox.com" target="_blank" rel="noopener">create.roblox.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="lua.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>08</b></span><span>Lua</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Roblox Studio khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Chọn Roblox Studio khi">Muốn có sẵn người chơi, server và multiplayer</td><td data-l="Chọn Unity khi">Muốn phát hành độc lập trên Steam, console, mobile</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Chọn Roblox Studio khi">Làm game xã hội cho cộng đồng người chơi sẵn có</td><td data-l="Chọn Godot khi">Muốn sở hữu trọn game và nơi phát hành</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Roblox Studio</h2>
+<section class="lesson"><h2>Server và client</h2><p><code>Script</code> chạy ở server, <code>LocalScript</code> chạy ở máy người chơi. Mọi thứ quan trọng như tiền và sát thương phải tính ở server, vì client có thể bị sửa.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code><i class="c">-- ServerScriptService/Coins.server.lua</i>
+local <i class="t">Players</i> = game:<i class="f">GetService</i>(<i class="s">"Players"</i>)
+<i class="t">Players</i>.<i class="t">PlayerAdded</i>:<i class="f">Connect</i>(<i class="f">function</i>(player)
+	local stats = <i class="t">Instance</i>.<i class="f">new</i>(<i class="s">"Folder"</i>)
+	stats.<i class="t">Name</i> = <i class="s">"leaderstats"</i>
+	local coins = <i class="t">Instance</i>.<i class="f">new</i>(<i class="s">"IntValue"</i>)
+	coins.<i class="t">Name</i> = <i class="s">"Coins"</i>
+	coins.<i class="t">Parent</i> = stats
+	stats.<i class="t">Parent</i> = player
+end)</code></pre></figure></section><section class="lesson"><h2>RemoteEvent</h2><p>Client gửi yêu cầu qua <code>RemoteEvent</code>, server kiểm tra rồi mới làm. Tham số đầu ở server luôn là người chơi, do Roblox điền nên tin được.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code>local buy = game.<i class="t">ReplicatedStorage</i>.<i class="t">BuyItem</i>
+local PRICE = { sword = <i class="n">100</i> }
+buy.<i class="t">OnServerEvent</i>:<i class="f">Connect</i>(<i class="f">function</i>(player, item)
+	local price = PRICE[item]
+	local coins = player.leaderstats.<i class="t">Coins</i>
+	<i class="k">if</i> price <i class="k">and</i> coins.<i class="t">Value</i> >= price then
+		coins.<i class="t">Value</i> -= price
+	end
+end)</code></pre></figure></section><section class="lesson"><h2>Lưu dữ liệu</h2><p><code>DataStoreService</code> có thể lỗi nên phải bọc <code>pcall</code>. Dùng <code>UpdateAsync</code> thay cho <code>SetAsync</code> để không ghi đè dữ liệu của server khác.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code>local store = game:<i class="f">GetService</i>(<i class="s">"DataStoreService"</i>):<i class="f">GetDataStore</i>(<i class="s">"Coins"</i>)
+local <i class="k">function</i> <i class="f">save</i>(player)
+	local ok, err = <i class="f">pcall</i>(<i class="f">function</i>()
+		store:<i class="f">UpdateAsync</i>(<i class="s">"p_"</i> .. player.<i class="t">UserId</i>, <i class="f">function</i>() <i class="k">return</i> player.leaderstats.<i class="t">Coins</i>.<i class="t">Value</i> end)
+	end)
+	<i class="k">if</i> <i class="k">not</i> ok then <i class="f">warn</i>(err) end
+end
+game.<i class="t">Players</i>.<i class="t">PlayerRemoving</i>:<i class="f">Connect</i>(save)</code></pre></figure></section>
+      <nav class="turn"><a href="gamemaker.html">Ga trước<b>GameMaker</b></a><a href="phaser.html">Ga sau<b>Phaser</b></a></nav></div>
+</article>
+</body>
+</html>

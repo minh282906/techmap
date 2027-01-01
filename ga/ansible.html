@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansible | Bản đồ công nghệ</title>
+  <meta name="description" content="Cài đặt hàng loạt server giống nhau chỉ từ một file hướng dẫn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ansible.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Ansible">
+  <meta property="og:description" content="Cài đặt hàng loạt server giống nhau chỉ từ một file hướng dẫn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ansible.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Ansible</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ansible</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ansible/ansible-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンシブル</p>
+      <p class="lead">Cài đặt hàng loạt server giống nhau chỉ từ một file hướng dẫn.</p>
+<p class="open-app"><a href="../#doc-ansible">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Chạy playbook YAML qua SSH để cài đặt và cấu hình server. Module idempotent nên chạy lại không đổi gì nếu đã đúng trạng thái.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Ansible</a><p>Inventory và playbook; Chạy an toàn; Role và Vault</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Với mỗi task, Ansible đẩy một module Python sang host qua SSH, chạy, nhận JSON kết quả rồi xóa. Handler chỉ chạy khi có task báo changed.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thử bằng --check --diff trước. Mã hóa secret bằng ansible-vault. Tránh module shell khi đã có module chuyên dụng, vì mất tính idempotent.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cấu hình VPS, triển khai app, vá lỗi hàng loạt.</dd></div><div><dt>Không nên dùng khi</dt><dd>Tạo tài nguyên cloud: Terraform.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không cần cài agent, chỉ cần SSH và Python</li><li>YAML dễ đọc, kho role lớn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chậm khi nhiều host</li><li>Logic phức tạp trong YAML khó đọc</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Configuration management không cần agent</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>playbook, inventory, role, idempotent, SSH, Vault, Galaxy</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.ansible.com" target="_blank" rel="noopener">docs.ansible.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Ansible để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="terraform.html"><span class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></th>
+        <td data-l="Dùng Ansible để">Cấu hình bên trong máy đã có: cài gói, sửa file, chạy service</td><td data-l="Dùng Terraform để">Tạo hạ tầng cloud: mạng, máy ảo, database</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Ansible khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opentofu.html"><span class="code" aria-hidden="true">C<b>17</b></span><span>OpenTofu</span></a></th>
+        <td data-l="Chọn Ansible khi">Cài đặt bên trong máy</td><td data-l="Chọn OpenTofu khi">Tạo máy, mạng, database</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Ansible</h2>
+<section class="lesson"><h2>Inventory và playbook</h2><p>Ansible nối vào server qua SSH, không cần cài agent. Task mô tả trạng thái, chạy lại nhiều lần vẫn ra cùng kết quả.</p><figure><figcaption>Ansible</figcaption><pre tabindex="0"><code><i class="c"># inventory.ini</i>
+[web]
+<i class="n">203.0.113.10</i>
+<i class="n">203.0.113.11</i>
+[web:vars]
+ansible_user=deploy</code></pre></figure><figure><figcaption>Ansible</figcaption><pre tabindex="0"><code>- hosts: web
+  become: <i class="k">true</i>
+  tasks:
+    - name: <i class="t">Install</i> nginx
+      ansible.builtin.apt: { name: nginx, state: present, update_cache: <i class="k">true</i> }
+    - name: <i class="t">Copy</i> the site config
+      ansible.builtin.template: { src: site.conf.j2, dest: /etc/nginx/conf.d/site.conf }
+      notify: <i class="t">Reload</i> nginx
+  handlers:
+    - name: <i class="t">Reload</i> nginx
+      ansible.builtin.service: { name: nginx, state: reloaded }</code></pre></figure></section><section class="lesson"><h2>Chạy an toàn</h2><p><code>--check --diff</code> cho xem trước thay đổi. <code>--limit</code> chạy thử một máy trước. Handler chỉ chạy khi task có thay đổi.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ansible -i inventory.ini web -m ping
+ansible-playbook -i inventory.ini site.yml --check --diff
+ansible-playbook -i inventory.ini site.yml --limit <i class="n">203.0.113.10</i></code></pre></figure></section><section class="lesson"><h2>Role và Vault</h2><p>Role gom task, template, biến để dùng lại. Vault mã hóa file biến bí mật để commit được.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ansible-galaxy role init roles/app
+ansible-vault create group_vars/web/vault.yml
+ansible-playbook site.yml --ask-vault-pass</code></pre></figure></section>
+      <nav class="turn"><a href="opentofu.html">Ga trước<b>OpenTofu</b></a><a href="vault.html">Ga sau<b>HashiCorp Vault</b></a></nav></div>
+</article>
+</body>
+</html>

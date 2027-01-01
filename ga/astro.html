@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/astro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Astro">
+  <meta property="og:description" content="Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/astro.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Astro</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Astro</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/astro/astro-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アストロ</p>
+      <p class="lead">Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.</p>
+<p class="open-app"><a href="../#doc-astro">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Render ra HTML lúc build hoặc khi có người vào, mặc định gửi 0 KB JavaScript. Island hydrate độc lập, dùng được React, Vue, Svelte. Content collection có schema.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Astro</a><p>Trang tĩnh; Content collection; Island</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Astro dựng trang thành HTML lúc build và bỏ JavaScript đi. Phần cần tương tác là một island: component React, Vue hay Svelte được hydrate độc lập theo chỉ thị như client:load hoặc client:visible.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Component framework không có chỉ thị client: sẽ chỉ là HTML tĩnh, bấm không có tác dụng. Ưu tiên client:visible cho phần nằm dưới màn hình đầu để giảm JavaScript ban đầu.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>index.astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Search</i> <i class="k">from</i> <i class="s">"../components/Search.jsx"</i>;
+<i class="k">const</i> posts = <i class="k">await</i> <i class="f">getCollection</i>(<i class="s">"blog"</i>);
+---
+&lt;h1><i class="t">Blog</i>&lt;/h1>
+&lt;<i class="t">Search</i> client:visible />
+{posts.<i class="f">map</i>((p) => &lt;a href={p.id}>{p.data.title}&lt;/a>)}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Blog, docs, marketing site, trang nội dung cần SEO.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dashboard hoặc SPA nhiều state phía client.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Zero JavaScript mặc định, Core Web Vitals tốt</li><li>Partial hydration theo từng island</li><li>Content collection có type-check</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chia sẻ state giữa các island phức tạp</li><li>Không hợp ứng dụng nhiều tương tác</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework cho web nội dung, kiến trúc islands</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>SSG, islands architecture, partial hydration, zero JS by default, content collections, MDX</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://astro.build" target="_blank" rel="noopener">astro.build</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Astro khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nextjs.html"><span class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></th>
+        <td data-l="Chọn Astro khi">Blog, docs, landing page gửi ít JavaScript</td><td data-l="Chọn Next.js khi">Ứng dụng có đăng nhập, dữ liệu động</td></tr><tr><th scope="row"><a href="nuxt.html"><span class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a></th>
+        <td data-l="Chọn Astro khi">Site nội dung, muốn trộn component từ nhiều framework</td><td data-l="Chọn Nuxt khi">Ứng dụng Vue cần SSR và API route</td></tr><tr><th scope="row"><a href="remix.html"><span class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a></th>
+        <td data-l="Chọn Astro khi">Trang chủ yếu để đọc</td><td data-l="Chọn React Router khi">App React nhiều form, nhiều mutation</td></tr><tr><th scope="row"><a href="sveltekit.html"><span class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></th>
+        <td data-l="Chọn Astro khi">Blog, tài liệu, trang nội dung</td><td data-l="Chọn SvelteKit khi">App có nhiều tương tác</td></tr><tr><th scope="row"><a href="wordpress.html"><span class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Chọn Astro khi">Dev quản lý nội dung bằng Markdown, cần trang tĩnh nhanh</td><td data-l="Chọn WordPress khi">Người không biết lập trình cần tự viết và đăng bài</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Astro</h2>
+<section class="lesson"><h2>Trang tĩnh</h2><p>Phần giữa hai dấu <code>---</code> chạy lúc build, không gửi xuống trình duyệt. Trang mặc định không có JavaScript.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Layout</i> <i class="k">from</i> <i class="s">"../layouts/Layout.astro"</i>;
+<i class="k">const</i> posts = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">"https://api.example.com/posts"</i>).<i class="f">then</i>((r) => r.<i class="f">json</i>());
+---
+&lt;<i class="t">Layout</i> title=<i class="s">"Blog"</i>>
+  {posts.<i class="f">map</i>((p) => &lt;a href={<i class="s">`/blog/${p.slug}`</i>}>{p.title}&lt;/a>)}
+&lt;/<i class="t">Layout</i>></code></pre></figure></section><section class="lesson"><h2>Content collection</h2><p>Bài viết Markdown được kiểm tra theo schema lúc build, sai kiểu hoặc thiếu trường là báo lỗi ngay.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code><i class="c">// src/content.config.ts</i>
+<i class="k">import</i> { defineCollection } <i class="k">from</i> <i class="s">"astro:content"</i>;
+<i class="k">import</i> { z } <i class="k">from</i> <i class="s">"astro/zod"</i>;
+<i class="k">import</i> { glob } <i class="k">from</i> <i class="s">"astro/loaders"</i>;
+<i class="k">const</i> blog = <i class="f">defineCollection</i>({
+  loader: <i class="f">glob</i>({ pattern: <i class="s">"**/*.md"</i>, base: <i class="s">"./src/content/blog"</i> }),
+  schema: z.<i class="f">object</i>({ title: z.<i class="f">string</i>(), date: z.coerce.<i class="f">date</i>(), draft: z.<i class="f">boolean</i>().<i class="f">default</i>(<i class="k">false</i>) })
+});
+<i class="k">export</i> <i class="k">const</i> collections = { blog };</code></pre></figure></section><section class="lesson"><h2>Island</h2><p>Component React, Vue, Svelte chỉ được hydrate khi có chỉ thị <code>client:*</code>. <code>client:visible</code> đợi tới lúc cuộn tới, hợp cho biểu đồ nằm cuối trang.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Search</i> <i class="k">from</i> <i class="s">"../components/Search.jsx"</i>;
+<i class="k">import</i> <i class="t">Chart</i> <i class="k">from</i> <i class="s">"../components/Chart.svelte"</i>;
+---
+&lt;<i class="t">Search</i> client:load />
+&lt;<i class="t">Chart</i> client:visible data={points} /></code></pre></figure></section>
+      <nav class="turn"><a href="remix.html">Ga trước<b>React Router</b></a><a href="sveltekit.html">Ga sau<b>SvelteKit</b></a></nav></div>
+</article>
+</body>
+</html>

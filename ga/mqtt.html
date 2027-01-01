@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MQTT | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách các thiết bị nhỏ nhắn tin cho nhau.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mqtt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="MQTT">
+  <meta property="og:description" content="Cách các thiết bị nhỏ nhắn tin cho nhau.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mqtt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">MQTT</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MQTT</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mqtt.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムキューティーティー</p>
+      <p class="lead">Cách các thiết bị nhỏ nhắn tin cho nhau.</p>
+<p class="open-app"><a href="../#doc-mqtt">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Thiết bị gửi tin lên một topic, ai đăng ký topic đó thì nhận. Gói tin rất nhỏ, chịu được mạng yếu. Ở giữa là một broker như Mosquitto, EMQX.</p>
+      <section><h2>Lịch sử</h2><p>Andy Stanford-Clark ở IBM và Arlen Nipper viết bản đầu năm 1999 để theo dõi đường ống dầu qua vệ tinh. Trở thành chuẩn OASIS năm 2014.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MQTT</a><p>Thử bằng hai cửa sổ; Nhận tin bằng Python; Biết thiết bị còn sống</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Thiết bị giữ một kết nối TCP mở, mỗi tin chỉ thêm vài byte đầu. QoS chọn mức chắc chắn: gửi một lần, gửi tới khi nhận, hoặc đúng một lần.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật TLS và mật khẩu, đừng để broker mở ra internet. Đặt last will để biết thiết bị mất kết nối. Mỗi thiết bị một client ID khác nhau, trùng là đá nhau ra.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cảm biến, nhà thông minh, xe, máy móc.</dd></div><div><dt>Không nên dùng khi</dt><dd>Nối service với nhau trong server: RabbitMQ, Kafka.</dd></div><div><dt>Lưu ý</dt><dd>MQTT là giao thức. Mosquitto, EMQX, HiveMQ là broker.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tốn rất ít pin và băng thông</li><li>Chịu được mạng chập chờn</li><li>Có thư viện cho mọi vi điều khiển</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải có broker đứng giữa</li><li>Không lưu lịch sử tin như Kafka</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Giao thức nhắn tin nhẹ cho thiết bị IoT</dd></div><div><dt>License</dt><dd>Chuẩn mở OASIS, ISO/IEC 20922</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>broker, topic, publish, subscribe, QoS, retained message, last will, wildcard, Mosquitto, keep alive</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://mqtt.org" target="_blank" rel="noopener">mqtt.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn MQTT khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rabbitmq.html"><span class="code" aria-hidden="true">B<b>31</b></span><span>RabbitMQ</span></a></th>
+        <td data-l="Chọn MQTT khi">Thiết bị nhỏ, mạng yếu</td><td data-l="Chọn RabbitMQ khi">Giao việc giữa các service</td></tr><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Chọn MQTT khi">Nhiều thiết bị, theo topic</td><td data-l="Chọn WebSocket khi">Trình duyệt nói chuyện với server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng MQTT</h2>
+<section class="lesson"><h2>Thử bằng hai cửa sổ</h2><p><code>+</code> thay cho một cấp, <code>#</code> thay cho mọi cấp phía sau.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">1883</i>:<i class="n">1883</i> eclipse-mosquitto:<i class="n">2</i> \
+  mosquitto -c /mosquitto-no-auth.conf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mosquitto_sub -h localhost -t <i class="s">"home/+/temp"</i> -v
+mosquitto_pub -h localhost -t <i class="s">"home/kitchen/temp"</i> -m <i class="s">"27.4"</i></code></pre></figure></section><section class="lesson"><h2>Nhận tin bằng Python</h2><p>Đăng ký trong <code>on_connect</code> để nối lại là tự đăng ký lại.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> paho.mqtt.client <i class="k">as</i> mqtt
+<i class="k">def</i> <i class="f">on_connect</i>(client, userdata, flags, reason_code, properties):
+    client.<i class="f">subscribe</i>(<i class="s">"home/#"</i>, qos=<i class="n">1</i>)
+<i class="k">def</i> <i class="f">on_message</i>(client, userdata, msg):
+    <i class="f">print</i>(msg.topic, msg.payload.<i class="f">decode</i>())
+client = mqtt.<i class="f">Client</i>(mqtt.<i class="t">CallbackAPIVersion</i>.VERSION2)
+client.on_connect = on_connect
+client.on_message = on_message
+client.<i class="f">connect</i>(<i class="s">"localhost"</i>, <i class="n">1883</i>)
+client.<i class="f">loop_forever</i>()</code></pre></figure></section><section class="lesson"><h2>Biết thiết bị còn sống</h2><p>Last will là tin broker gửi hộ khi thiết bị mất kết nối đột ngột. <code>retain</code> giữ tin cuối cho người vào sau.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> paho.mqtt.client <i class="k">as</i> mqtt
+client = mqtt.<i class="f">Client</i>(mqtt.<i class="t">CallbackAPIVersion</i>.VERSION2, client_id=<i class="s">"sensor-01"</i>)
+client.<i class="f">will_set</i>(<i class="s">"home/sensor-01/status"</i>, <i class="s">"offline"</i>, qos=<i class="n">1</i>, retain=<i class="k">True</i>)
+client.<i class="f">connect</i>(<i class="s">"localhost"</i>, <i class="n">1883</i>)
+client.<i class="f">loop_start</i>()
+client.<i class="f">publish</i>(<i class="s">"home/sensor-01/status"</i>, <i class="s">"online"</i>, qos=<i class="n">1</i>, retain=<i class="k">True</i>).<i class="f">wait_for_publish</i>()</code></pre></figure></section>
+      <nav class="turn"><a href="rabbitmq.html">Ga trước<b>RabbitMQ</b></a><a href="n8n.html">Ga sau<b>n8n</b></a></nav></div>
+</article>
+</body>
+</html>

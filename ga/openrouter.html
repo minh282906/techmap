@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenRouter | Bản đồ công nghệ</title>
+  <meta name="description" content="Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openrouter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenRouter">
+  <meta property="og:description" content="Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openrouter.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenRouter</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenRouter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openrouter.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンルーター</p>
+      <p class="lead">Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.</p>
+<p class="open-app"><a href="../#doc-openrouter">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Dịch vụ đứng giữa app của bạn và các hãng AI: một API key và một tài khoản nạp tiền gọi được hàng trăm model như GPT, Claude, Gemini, DeepSeek. API nhận kiểu gọi của OpenAI, muốn đổi model thì đổi tên model trong request. Khi một nhà cung cấp bị lỗi, OpenRouter tự chuyển sang nơi khác đang chạy cùng model đó.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenRouter</a><p>Lời gọi đầu tiên; Thử miễn phí; Chặn nơi có thể lấy dữ liệu để train</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Tên model có dạng <code>hãng/model</code>. Một model có thể do nhiều nhà cung cấp chạy, OpenRouter chọn theo giá, tốc độ và độ ổn định. Tiền model tính đúng giá của nhà cung cấp, phí thu lúc nạp tiền.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>OPENROUTER_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. OpenRouter mặc định không lưu nội dung prompt, nhưng nhà cung cấp phía sau có quy định riêng. Dữ liệu nhạy cảm thì đặt <code>data_collection</code> là <code>deny</code> hoặc bật <code>zdr</code>.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>So sánh nhiều model, hoặc app cần dùng model của nhiều hãng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ dùng model của một hãng: gọi thẳng API của hãng đó. Dữ liệu không được ra khỏi máy: chạy model bằng Ollama.</dd></div><div><dt>Lưu ý</dt><dd>OpenRouter: dịch vụ đứng giữa, có tài khoản và tính tiền. AI SDK, LangChain: thư viện nằm trong code của bạn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Một API key dùng được model của nhiều hãng</li><li>Đổi model mà gần như không phải sửa code</li><li>Tự chuyển nhà cung cấp khi một bên bị lỗi</li><li>Có model miễn phí để thử</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dữ liệu đi qua thêm một bên trung gian</li><li>Thu phí khi nạp tiền: 5,5% nếu trả bằng thẻ</li><li>Model miễn phí bị giới hạn số lượt mỗi ngày</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Cổng chung để gọi model AI của nhiều hãng</dd></div><div><dt>License</dt><dd>Proprietary (prepaid credits, some free models)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>API key, OpenAI-compatible API, Responses API, provider routing, fallback, BYOK, zero data retention, free models, embeddings</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng OpenRouter để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Dùng OpenRouter để">Có một tài khoản gọi được model của nhiều hãng</td><td data-l="Dùng AI SDK để">Viết phần gọi AI trong app JavaScript, TypeScript</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OpenRouter khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn OpenRouter khi">Muốn thử model của nhiều hãng bằng một API key</td><td data-l="Chọn OpenAI API khi">Chỉ dùng model của OpenAI, cần đủ tính năng mới</td></tr><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Chọn OpenRouter khi">Cần model của nhiều hãng trong một app</td><td data-l="Chọn Gemini API khi">Chỉ cần Gemini, không muốn qua trung gian</td></tr><tr><th scope="row"><a href="model-studio.html"><span class="code" aria-hidden="true">L<b>52</b></span><span>Alibaba Cloud Model Studio</span></a></th>
+        <td data-l="Chọn OpenRouter khi">Muốn thử nhanh nhiều hãng, không chọn vùng</td><td data-l="Chọn Alibaba Cloud Model Studio khi">Cần tinh chỉnh Qwen và chạy bản riêng</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn OpenRouter khi">Muốn đổi qua lại giữa Claude và model khác</td><td data-l="Chọn Claude API khi">Chỉ dùng Claude, muốn gọi thẳng Anthropic</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng OpenRouter</h2>
+<section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ, khóa và tên model. Tên có dấu <code>~</code> và chữ <code>latest</code> luôn trỏ tới bản mới nhất của dòng đó, nên <code>response.model</code> cho biết bản nào đã trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"OPENROUTER_API_KEY"</i>],
+    base_url=<i class="s">"https://openrouter.ai/api/v1"</i>,
+)
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"~openai/gpt-sol-latest"</i>,
+    input=<i class="s">"Explain a database index in one sentence."</i>,
+)
+<i class="f">print</i>(response.model)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section><section class="lesson"><h2>Thử miễn phí</h2><p>Model miễn phí có đuôi <code>:free</code>. Tên <code>openrouter/free</code> thì để OpenRouter tự chọn một model miễn phí. Giới hạn dưới đây lấy tháng 12/2026.</p><figure><figcaption>OpenRouter</figcaption><pre tabindex="0"><code>20 requests per minute
+50 requests per day      under 10 credits bought
+1000 requests per day    10 credits or more bought</code></pre></figure></section><section class="lesson"><h2>Chặn nơi có thể lấy dữ liệu để train</h2><p>Thêm mục <code>provider</code> vào request. Đặt <code>deny</code> thì OpenRouter chỉ gửi tới nhà cung cấp không thu thập dữ liệu. Model nào không có nơi phù hợp thì lời gọi sẽ lỗi.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"~openai/gpt-sol-latest"</i>,
+    input=<i class="s">"Summarise this contract."</i>,
+    extra_body={<i class="s">"provider"</i>: {<i class="s">"data_collection"</i>: <i class="s">"deny"</i>}},
+)</code></pre></figure></section>
+      <nav class="turn"><a href="model-studio.html">Ga trước<b>Alibaba Cloud Model Studio</b></a><a href="claude-api.html">Ga sau<b>Claude API</b></a></nav></div>
+</article>
+</body>
+</html>

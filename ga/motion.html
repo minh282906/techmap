@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm cho nút, thẻ, trang chuyển động mượt.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/motion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Motion">
+  <meta property="og:description" content="Làm cho nút, thẻ, trang chuyển động mượt.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/motion.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Motion</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Motion</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/motion/motion-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">モーション</p>
+      <p class="lead">Làm cho nút, thẻ, trang chuyển động mượt.</p>
+<p class="open-app"><a href="../#doc-motion">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Tên cũ là Framer Motion. Khai báo trạng thái đầu, cuối rồi thư viện lo phần chuyển động, kéo thả, hiệu ứng khi cuộn, và chuyển bố cục mượt.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Motion trong React</a><p>Hiện ra từ từ; Chuyển động khi biến mất; Tôn trọng người không thích chuyển động</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Thư viện dùng Web Animations API của trình duyệt khi được, nên chuyển động chạy riêng với JavaScript. Hiệu ứng bố cục đo vị trí trước và sau rồi dịch bằng transform.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chỉ làm chuyển động với transform và opacity cho mượt. Giữ dưới khoảng 300ms cho thao tác thường. Bọc app bằng MotionConfig reducedMotion="user" để tôn trọng người dễ chóng mặt.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Giao diện React cần chuyển động có ý nghĩa.</dd></div><div><dt>Không nên dùng khi</dt><dd>Hiệu ứng rê chuột đơn giản: CSS transition.</dd></div><div><dt>Lưu ý</dt><dd>GSAP: thư viện chuyển động khác, mạnh về chuỗi hiệu ứng dài.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Viết ngắn, đọc dễ hiểu</li><li>Chuyển động lò xo tự nhiên</li><li>Làm được hiệu ứng lúc phần tử biến mất</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Thêm dung lượng cho trang</li><li>Dễ lạm dụng, làm người dùng mệt</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện chuyển động cho React, Vue và JavaScript</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>motion component, animate, exit, AnimatePresence, variants, layout, spring, useScroll, whileInView, reduced motion</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://motion.dev/docs" target="_blank" rel="noopener">motion.dev/docs</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Motion khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="threejs.html"><span class="code" aria-hidden="true">F<b>24</b></span><span>Three.js</span></a></th>
+        <td data-l="Chọn Motion khi">Chuyển động cho nút, thẻ, trang</td><td data-l="Chọn Three.js khi">Cảnh 3D</td></tr><tr><th scope="row"><a href="rive.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>18</b></span><span>Rive</span></a></th>
+        <td data-l="Chọn Motion khi">Chuyển động cho thẻ, nút có sẵn</td><td data-l="Chọn Rive khi">Hình vẽ có nhiều trạng thái</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Motion trong React</h2>
+<section class="lesson"><h2>Hiện ra từ từ</h2><p><code>initial</code> là lúc đầu, <code>animate</code> là lúc cuối.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { motion } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Card</i>({ children }) {
+  <i class="k">return</i> (
+    &lt;motion.div
+      initial={{ opacity: <i class="n">0</i>, y: <i class="n">16</i> }}
+      animate={{ opacity: <i class="n">1</i>, y: <i class="n">0</i> }}
+      transition={{ duration: <i class="n">0.25</i> }}
+    >
+      {children}
+    &lt;/motion.div>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Chuyển động khi biến mất</h2><p>React xóa phần tử ngay lập tức, <code>AnimatePresence</code> giữ nó lại tới khi chạy xong <code>exit</code>.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">AnimatePresence</i>, motion } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Toast</i>({ message }) {
+  <i class="k">return</i> (
+    &lt;<i class="t">AnimatePresence</i>>
+      {message &amp;&amp; (
+        &lt;motion.p
+          key={message}
+          role=<i class="s">"status"</i>
+          initial={{ opacity: <i class="n">0</i>, x: <i class="n">40</i> }}
+          animate={{ opacity: <i class="n">1</i>, x: <i class="n">0</i> }}
+          exit={{ opacity: <i class="n">0</i>, x: <i class="n">40</i> }}
+        >
+          {message}
+        &lt;/motion.p>
+      )}
+    &lt;/<i class="t">AnimatePresence</i>>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Tôn trọng người không thích chuyển động</h2><p>Người bật "giảm chuyển động" trong máy sẽ chỉ thấy mờ dần.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">MotionConfig</i> } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">App</i>({ children }) {
+  <i class="k">return</i> &lt;<i class="t">MotionConfig</i> reducedMotion=<i class="s">"user"</i>>{children}&lt;/<i class="t">MotionConfig</i>>;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="chartjs.html">Ga trước<b>Chart.js</b></a><a href="storybook.html">Ga sau<b>Storybook</b></a></nav></div>
+</article>
+</body>
+</html>

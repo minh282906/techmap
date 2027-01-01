@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB | Bản đồ công nghệ</title>
+  <meta name="description" content="Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mongodb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="MongoDB">
+  <meta property="og:description" content="Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mongodb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">MongoDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MongoDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mongodb/mongodb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">モンゴディービー</p>
+      <p class="lead">Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.</p>
+<p class="open-app"><a href="../#doc-mongodb">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Lưu document BSON, schema linh hoạt, secondary index và aggregation pipeline. Replica set giữ hệ thống luôn sẵn sàng, sharding để scale ngang. Transaction nhiều document.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MongoDB</a><p>Đọc và ghi document; Nhúng hay tham chiếu; Aggregation</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu là document BSON nằm trong collection. Replica set có một primary nhận ghi và các secondary sao chép, primary chết thì bầu node mới. Sharding chia collection ra nhiều cụm theo shard key.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thiết kế theo cách truy vấn: dữ liệu hay đọc cùng nhau thì nhúng, dữ liệu tăng mãi thì tách và tham chiếu. Một document tối đa 16 MB. Luôn bật authentication và không mở cổng 27017 ra Internet.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>orders.js</figcaption><pre tabindex="0"><code>db.orders.<i class="f">createIndex</i>({ customerId: <i class="n">1</i>, createdAt: -<i class="n">1</i> });
+db.orders.<i class="f">aggregate</i>([
+  { $match: { status: <i class="s">"paid"</i> } },
+  { $group: { _id: <i class="s">"$customerId"</i>, total: { $sum: <i class="s">"$amount"</i> } } },
+  { $sort: { total: -<i class="n">1</i> } },
+]);</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dữ liệu dạng document, schema thay đổi nhanh, catalog, event.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu quan hệ chặt, nhiều join và constraint: dùng RDBMS.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Document model khớp object trong code</li><li>Replica set và sharding có sẵn</li><li>Aggregation pipeline, change stream</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Join bằng $lookup kém hiệu quả</li><li>Giấy phép SSPL</li><li>Thiếu kỷ luật schema dễ gây dữ liệu không nhất quán</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Document database phân tán</dd></div><div><dt>License</dt><dd>SSPL</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>BSON, collection, schema-less, aggregation pipeline, replica set, sharding, embedding vs referencing</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.mongodb.com" target="_blank" rel="noopener">www.mongodb.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng MongoDB để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
+        <td data-l="Dùng MongoDB để">Lưu dữ liệu lâu dài, lớn hơn RAM</td><td data-l="Dùng Redis để">Giữ cache, session, hàng đợi trong RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Dùng MongoDB để">Lưu dữ liệu chính của app</td><td data-l="Dùng Elasticsearch để">Tìm theo nội dung chữ, xếp hạng kết quả, phân tích log</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn MongoDB khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>10</b></span><span>Cassandra</span></a></th>
+        <td data-l="Chọn MongoDB khi">Truy vấn đa dạng, aggregation, đội nhỏ</td><td data-l="Chọn Cassandra khi">Ghi liên tục rất nhiều, nhiều datacenter, không có single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Chọn MongoDB khi">Cần truy vấn linh hoạt, chạy ở đâu cũng được</td><td data-l="Chọn DynamoDB khi">Dùng AWS, biết trước access pattern, không muốn quản lý server</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Chọn MongoDB khi">Document lồng nhau, schema đổi thường xuyên, cần sharding sẵn</td><td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, cần JOIN và ràng buộc chặt</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Chọn MongoDB khi">Mỗi document gần như độc lập, ít nối với nhau</td><td data-l="Chọn Neo4j khi">Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng MongoDB</h2>
+<section class="lesson"><h2>Đọc và ghi document</h2><p>Document là object kiểu JSON. Toán tử như <code>$set</code>, <code>$inc</code>, <code>$push</code> sửa đúng một phần và là atomic trên một document.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.posts.<i class="f">insertOne</i>({ title: <i class="s">"Hello"</i>, tags: [<i class="s">"js"</i>], views: <i class="n">0</i>, comments: [] });
+db.posts.<i class="f">find</i>({ tags: <i class="s">"js"</i>, views: { $gte: <i class="n">10</i> } }, { title: <i class="n">1</i> }).<i class="f">sort</i>({ views: -<i class="n">1</i> }).<i class="f">limit</i>(<i class="n">10</i>);
+db.posts.<i class="f">updateOne</i>({ _id: id }, { $inc: { views: <i class="n">1</i> }, $push: { comments: { by: <i class="s">"an"</i>, text: <i class="s">"Nice"</i> } } });</code></pre></figure></section><section class="lesson"><h2>Nhúng hay tham chiếu</h2><p>Dữ liệu luôn đọc cùng nhau thì nhúng. Danh sách tăng không giới hạn thì tách collection, vì một document tối đa 16 MB. Thêm schema validation để dữ liệu không lộn xộn dần.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.<i class="f">createCollection</i>(<i class="s">"users"</i>, {
+  validator: { $jsonSchema: {
+    bsonType: <i class="s">"object"</i>,
+    required: [<i class="s">"email"</i>],
+    properties: { email: { bsonType: <i class="s">"string"</i> }, age: { bsonType: <i class="s">"int"</i>, minimum: <i class="n">0</i> } }
+  } }
+});
+db.users.<i class="f">createIndex</i>({ email: <i class="n">1</i> }, { unique: <i class="k">true</i> });</code></pre></figure></section><section class="lesson"><h2>Aggregation</h2><p>Pipeline xử lý dữ liệu qua từng bước. Đặt <code>$match</code> trước để dùng được index. <code>$lookup</code> nối collection nhưng tốn hơn dữ liệu nhúng.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.orders.<i class="f">aggregate</i>([
+  { $match: { status: <i class="s">"paid"</i> } },
+  { $group: { _id: <i class="s">"$customerId"</i>, total: { $sum: <i class="s">"$total"</i> }, orders: { $sum: <i class="n">1</i> } } },
+  { $sort: { total: -<i class="n">1</i> } },
+  { $limit: <i class="n">5</i> }
+]);
+db.orders.<i class="f">find</i>({ status: <i class="s">"paid"</i> }).<i class="f">explain</i>(<i class="s">"executionStats"</i>);</code></pre></figure></section>
+      <nav class="turn"><a href="sqlite.html">Ga trước<b>SQLite</b></a><a href="redis.html">Ga sau<b>Redis</b></a></nav></div>
+</article>
+</body>
+</html>

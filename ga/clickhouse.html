@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickHouse | Bản đồ công nghệ</title>
+  <meta name="description" content="Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/clickhouse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ClickHouse">
+  <meta property="og:description" content="Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/clickhouse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">ClickHouse</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ClickHouse</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/clickhouse/clickhouse-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クリックハウス</p>
+      <p class="lead">Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.</p>
+<p class="open-app"><a href="../#doc-clickhouse">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Database lưu theo cột cho truy vấn phân tích: nén tốt, đọc đúng cột cần dùng và xử lý theo khối trên nhiều core. Dùng SQL, engine chính là họ MergeTree.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ClickHouse</a><p>Tạo bảng; Truy vấn phân tích</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi lần insert tạo một part đã sắp theo <code>ORDER BY</code>, các part được gộp dần ở nền. Index thưa chỉ ghi một mốc cho mỗi 8192 dòng, nên bỏ qua được phần lớn dữ liệu khi lọc theo cột đứng đầu khóa sắp xếp.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chọn <code>ORDER BY</code> theo cột hay lọc nhất. Insert theo lô vài nghìn dòng trở lên hoặc bật async insert. Đừng chia partition quá nhỏ, theo tháng thường là đủ. Giữ dữ liệu gốc ở PostgreSQL.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Log, event, analytics, dashboard trên dữ liệu lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đơn hàng, tài khoản, dữ liệu sửa liên tục: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tổng hợp hàng tỷ dòng rất nhanh</li><li>Nén tốt, tốn ít ổ đĩa</li><li>SQL quen thuộc, nhiều hàm phân tích</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Sửa, xóa từng dòng tốn kém</li><li>Insert lẻ từng dòng là phản tác dụng</li><li>Không thay được database giao dịch</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Database OLAP dạng cột</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>OLAP, MergeTree, columnar storage, materialized view, partition, sorting key</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://clickhouse.com" target="_blank" rel="noopener">clickhouse.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng ClickHouse để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Dùng ClickHouse để">Thống kê trên hàng trăm triệu dòng</td><td data-l="Dùng PostgreSQL để">Lưu dữ liệu chính của app, giao dịch, sửa từng dòng</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ClickHouse khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Chọn ClickHouse khi">Nhiều người hỏi cùng lúc, dữ liệu đổ vào liên tục</td><td data-l="Chọn DuckDB khi">Một người, một máy</td></tr><tr><th scope="row"><a href="snowflake.html"><span class="code" aria-hidden="true">D<b>19</b></span><span>Snowflake</span></a></th>
+        <td data-l="Chọn ClickHouse khi">Cần trả lời trong phần nghìn giây, tự vận hành được</td><td data-l="Chọn Snowflake khi">Muốn dịch vụ trọn gói, nhiều nhóm dùng chung</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Chọn ClickHouse khi">Tổng hợp số liệu, log có cấu trúc, muốn tốn ít ổ đĩa</td><td data-l="Chọn Elasticsearch khi">Tìm theo nội dung chữ, xếp hạng độ liên quan</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ClickHouse</h2>
+<section class="lesson"><h2>Tạo bảng</h2><p><code>ORDER BY</code> quyết định truy vấn nào nhanh. <code>LowCardinality</code> nén tốt cho cột có ít giá trị khác nhau. <code>TTL</code> tự xóa dữ liệu cũ.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (
+    ts      <i class="t">DateTime</i>,
+    site    <i class="f">LowCardinality</i>(<i class="t">String</i>),
+    path    <i class="t">String</i>,
+    user_id UInt64,
+    ms      UInt32
+)
+ENGINE = <i class="t">MergeTree</i>
+PARTITION <i class="k">BY</i> <i class="f">toYYYYMM</i>(ts)
+<i class="k">ORDER</i> <i class="k">BY</i> (site, ts)
+TTL ts + INTERVAL <i class="n">1</i> YEAR;</code></pre></figure></section><section class="lesson"><h2>Truy vấn phân tích</h2><p><code>uniq</code> đếm gần đúng nên nhanh, cần chính xác thì dùng <code>uniqExact</code>. <code>quantile</code> cho biết mức mà phần lớn yêu cầu không vượt qua.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">SELECT</i>
+    <i class="f">toStartOfHour</i>(ts) AS hour,
+    <i class="f">count</i>()           AS views,
+    <i class="f">uniq</i>(user_id)     AS visitors,
+    <i class="f">quantile</i>(<i class="n">0.95</i>)(ms) AS p95
+<i class="k">FROM</i> events
+<i class="k">WHERE</i> site = <i class="s">'shop'</i> <i class="k">AND</i> ts >= <i class="f">now</i>() - INTERVAL <i class="n">1</i> DAY
+<i class="k">GROUP</i> <i class="k">BY</i> hour
+<i class="k">ORDER</i> <i class="k">BY</i> hour;</code></pre></figure></section>
+      <nav class="turn"><a href="neo4j.html">Ga trước<b>Neo4j</b></a><a href="duckdb.html">Ga sau<b>DuckDB</b></a></nav></div>
+</article>
+</body>
+</html>

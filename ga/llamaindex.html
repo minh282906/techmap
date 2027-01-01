@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LlamaIndex | Bản đồ công nghệ</title>
+  <meta name="description" content="Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/llamaindex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="LlamaIndex">
+  <meta property="og:description" content="Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/llamaindex.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">LlamaIndex</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LlamaIndex</h1><img class="logo" src="../icons/llamaindex.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラマインデックス</p>
+      <p class="lead">Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.</p>
+<p class="open-app"><a href="../#doc-llamaindex">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Thư viện Python nạp tài liệu, cắt đoạn, tạo index rồi tìm đoạn liên quan đưa cho LLM trả lời (RAG). Có hơn 300 gói tích hợp cho model, vector store, nguồn dữ liệu. Làm được cả agent.</p>
+      <section><h2>Lịch sử</h2><p>Jerry Liu bắt đầu dự án cuối năm 2022 với tên GPT Index, để LLM trả lời được từ dữ liệu riêng, rồi đổi tên thành LlamaIndex. Công ty thành lập năm 2023. Nay hãng tập trung vào LlamaParse, dịch vụ đọc và trích dữ liệu từ tài liệu, còn framework vẫn mở cho mọi người dùng.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng LlamaIndex</a><p>Hỏi đáp trên thư mục tài liệu; Lưu index lại; Chạy hoàn toàn trên máy</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Tài liệu được cắt thành node, mỗi node đổi thành vector embedding và lưu vào index. Khi hỏi, câu hỏi cũng đổi thành vector, thư viện lấy vài node gần nhất, ghép vào prompt rồi gọi LLM. Mặc định index nằm trong RAM.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Lưu index xuống đĩa hoặc vector store để khỏi tạo lại, vì mỗi lần tạo embedding đều tốn tiền. Kiểm tra các đoạn tìm được trước khi trách model trả lời sai. Tài liệu mật thì chạy LLM và embedding tại máy.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chatbot trả lời từ tài liệu nội bộ, tìm kiếm trong kho PDF.</dd></div><div><dt>Không nên dùng khi</dt><dd>Agent nhiều bước, nhiều tool: LangChain. Tài liệu ngắn, đưa thẳng vào prompt được thì không cần.</dd></div><div><dt>Lưu ý</dt><dd>Không liên quan tới model Llama của Meta, chỉ trùng chữ Llama.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hỏi đáp trên tài liệu chỉ với vài dòng code</li><li>Đọc được nhiều loại nguồn: PDF, web, database</li><li>Câu trả lời kèm được đoạn nguồn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hãng nay tập trung vào dịch vụ trả phí LlamaParse hơn framework</li><li>API đổi nhiều, bài hướng dẫn cũ dễ sai</li><li>Mặc định gọi OpenAI, muốn dùng model khác phải cấu hình</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework cho LLM đọc dữ liệu của bạn</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>RAG, index, node, embedding, vector store, query engine, retriever, LlamaParse, FunctionAgent</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developers.llamaindex.ai/python/framework/" target="_blank" rel="noopener">developers.llamaindex.ai/python/framework/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn LlamaIndex khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="langchain.html"><span class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Chọn LlamaIndex khi">Việc chính là hỏi đáp trên tài liệu của mình</td><td data-l="Chọn LangChain khi">Agent nhiều bước, nhiều tool, cần lưu và chạy tiếp</td></tr><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Chọn LlamaIndex khi">Việc chính là hỏi đáp trên kho tài liệu, viết bằng Python</td><td data-l="Chọn AI SDK khi">Cần chat và gọi tool trong app TypeScript</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng LlamaIndex</h2>
+<section class="lesson"><h2>Hỏi đáp trên thư mục tài liệu</h2><p>Đọc cả thư mục, tạo index rồi hỏi. Mặc định dùng model của OpenAI nên cần đặt <code>OPENAI_API_KEY</code>. In <code>source_nodes</code> để biết câu trả lời lấy từ file nào.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index</i>
+<i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">SimpleDirectoryReader</i>, <i class="t">VectorStoreIndex</i>
+documents = <i class="f">SimpleDirectoryReader</i>(<i class="s">"docs"</i>).<i class="f">load_data</i>()
+index = <i class="t">VectorStoreIndex</i>.<i class="f">from_documents</i>(documents)
+answer = index.<i class="f">as_query_engine</i>().<i class="f">query</i>(<i class="s">"How long do I have to return an item?"</i>)
+<i class="f">print</i>(answer)
+<i class="k">for</i> source <i class="k">in</i> answer.source_nodes:
+    <i class="f">print</i>(source.node.metadata[<i class="s">"file_name"</i>], source.score)</code></pre></figure></section><section class="lesson"><h2>Lưu index lại</h2><p>Tạo index phải gọi model embedding cho mọi đoạn, vừa chậm vừa tốn tiền. Lưu xuống đĩa, lần sau chỉ cần mở lên.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">StorageContext</i>, load_index_from_storage
+index.storage_context.<i class="f">persist</i>(persist_dir=<i class="s">"storage"</i>)
+storage = <i class="t">StorageContext</i>.<i class="f">from_defaults</i>(persist_dir=<i class="s">"storage"</i>)
+index = <i class="f">load_index_from_storage</i>(storage)</code></pre></figure></section><section class="lesson"><h2>Chạy hoàn toàn trên máy</h2><p>Đổi LLM sang Ollama và embedding sang model Hugging Face, tài liệu không ra khỏi máy. Đặt <code>Settings</code> trước khi tạo index. Đổi model embedding thì phải tạo lại index.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index-llms-ollama llama-index-embeddings-huggingface</i>
+<i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">Settings</i>
+<i class="k">from</i> llama_index.embeddings.huggingface <i class="k">import</i> <i class="t">HuggingFaceEmbedding</i>
+<i class="k">from</i> llama_index.llms.ollama <i class="k">import</i> <i class="t">Ollama</i>
+<i class="t">Settings</i>.llm = <i class="f">Ollama</i>(model=<i class="s">"qwen3:8b"</i>, request_timeout=<i class="n">360</i>)
+<i class="t">Settings</i>.embed_model = <i class="f">HuggingFaceEmbedding</i>(model_name=<i class="s">"BAAI/bge-m3"</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="langchain.html">Ga trước<b>LangChain</b></a><a href="ai-sdk.html">Ga sau<b>AI SDK</b></a></nav></div>
+</article>
+</body>
+</html>

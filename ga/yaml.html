@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAML | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/yaml.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="YAML">
+  <meta property="og:description" content="Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/yaml.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">YAML</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>YAML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/yaml/yaml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヤムル</p>
+      <p class="lead">Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.</p>
+<p class="open-app"><a href="../#doc-yaml">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Không phải ngôn ngữ lập trình: là cách ghi dữ liệu cho người dễ đọc, phân cấp bằng thụt lề. Có comment, chuỗi nhiều dòng, và dùng lại một đoạn bằng anchor. Từ bản 1.2, file JSON gần như luôn là YAML hợp lệ.</p>
+      <section><h2>Lịch sử</h2><p>Clark Evans, Ingy döt Net và Oren Ben-Kiki làm ra từ năm 2001. Tên đọc là YAML Ain't Markup Language, ý nói nó chứa dữ liệu chứ không đánh dấu văn bản. Bản 1.2 (2009) bỏ kiểu đoán yes, no thành true, false, nhưng nhiều thư viện như PyYAML vẫn theo bản 1.1. Bản sửa mới nhất là 1.2.2, tháng 10/2021.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết YAML đúng</a><p>Thụt lề và danh sách; Bẫy tự đoán kiểu; Chuỗi nhiều dòng</p></li><li><a class="" href="#chuong-2">Dùng YAML</a><p>Dùng lại một đoạn; Nhiều tài liệu trong một file; Đọc file lạ cho an toàn</p></li></ol></section>
+      <section><h2>JSON và YAML khác gì nhau</h2><dl><div><dt>Cú pháp</dt><dd>JSON dùng ngoặc và dấu phẩy. YAML dùng thụt lề và xuống dòng.</dd></div><div><dt>Chú thích</dt><dd>JSON không có. YAML viết sau dấu #.</dd></div><div><dt>Kiểu dữ liệu</dt><dd>JSON ghi rõ: có ngoặc kép là chuỗi. YAML tự đoán khi không có ngoặc kép.</dd></div><div><dt>Hay gặp ở</dt><dd>JSON: web API, package.json, dữ liệu máy gửi cho máy. YAML: Docker Compose, Kubernetes, GitHub Actions.</dd></div><div><dt>Bẫy hay gặp</dt><dd>JSON: dấu phẩy thừa ở cuối. YAML: no thành false, 3.10 thành 3.1.</dd></div><div><dt>Quan hệ</dt><dd>YAML 1.2 được thiết kế để đọc được cả JSON, chiều ngược lại thì không.</dd></div></dl></section><section><h2>Các định dạng dữ liệu khác</h2><dl><div><dt>XML</dt><dd>Dùng thẻ như HTML. Còn nhiều trong Android, Maven, file Office, hệ thống ngân hàng.</dd></div><div><dt>TOML</dt><dd>Cấu hình dạng tên = giá trị, có kiểu ngày giờ. Cargo.toml, pyproject.toml.</dd></div><div><dt>CSV</dt><dd>Bảng dạng chữ, mỗi dòng một hàng. Mở được bằng Excel, không ghi kiểu dữ liệu.</dd></div><div><dt>Protocol Buffers</dt><dd>Dạng nhị phân có khai báo kiểu trước, nhỏ và nhanh hơn JSON. gRPC dùng cái này.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Parser dựa vào số khoảng trắng đầu dòng để biết mục nào nằm trong mục nào, dấu gạch ngang là một phần tử của danh sách. Giá trị không có ngoặc kép sẽ được đoán kiểu: số, true, false, null, còn lại là chuỗi.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thụt lề bằng dấu cách, YAML cấm tab. Bọc ngoặc kép cho số phiên bản, mã có số 0 đứng đầu, và các chữ yes, no, on, off. Chạy yamllint trong CI. Đọc file từ nguồn lạ phải dùng hàm an toàn như yaml.safe_load.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>compose.yaml</figcaption><pre tabindex="0"><code>services:
+  web:
+    image: nginx:<i class="n">1.29</i>   <i class="c"># comment</i>
+    ports:
+      - <i class="s">"8080:80"</i>
+    environment:
+      DEBUG: <i class="s">"false"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cấu hình CI/CD, container, hạ tầng, do người viết tay.</dd></div><div><dt>Không nên dùng khi</dt><dd>Trao đổi dữ liệu giữa chương trình: JSON nhanh và chặt hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dễ đọc, viết được comment</li><li>Chuỗi nhiều dòng gọn, hợp để nhúng script</li><li>Docker Compose, Kubernetes, GitHub Actions đều dùng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Thụt lề sai là lỗi hoặc sai nghĩa</li><li>Tự đoán kiểu: no có thể thành false</li><li>Đặc tả dài, mỗi thư viện hiểu hơi khác nhau</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Định dạng dữ liệu cho file cấu hình</dd></div><div><dt>License</dt><dd>Open standard (YAML 1.2.2)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>mapping, sequence, scalar, indentation, anchor, alias, block scalar, safe_load, yamllint</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://yaml.org" target="_blank" rel="noopener">yaml.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="openapi.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>14</b></span><span>OpenAPI (Swagger)</span></a><a href="gitlab.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a><a href="helm.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>10</b></span><span>Helm</span></a><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a><a href="github-actions.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a><a href="ansible.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>18</b></span><span>Ansible</span></a><a href="prometheus.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng YAML để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="markdown.html"><span class="code" aria-hidden="true">N<b>32</b></span><span>Markdown</span></a></th>
+        <td data-l="Dùng YAML để">Ghi thông tin kèm theo ở đầu file: tiêu đề, ngày, tag</td><td data-l="Dùng Markdown để">Viết phần nội dung cho người đọc</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn YAML khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Chọn YAML khi">Người viết và đọc: file cấu hình cần comment, chuỗi nhiều dòng</td><td data-l="Chọn JSON khi">Máy gửi cho máy: API, lưu dữ liệu, cần chặt và nhanh</td></tr><tr><th scope="row"><a href="toml.html"><span class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></th>
+        <td data-l="Chọn YAML khi">Công cụ bắt dùng YAML, hoặc dữ liệu lồng nhiều tầng</td><td data-l="Chọn TOML khi">Cấu hình ít tầng, muốn khỏi lo thụt lề và đoán kiểu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Viết YAML đúng</h2>
+<section class="lesson"><h2>Thụt lề và danh sách</h2><p>Mục con thụt vào bằng dấu cách, thường là 2, và cấm dùng tab. Danh sách bắt đầu bằng dấu gạch ngang. Sau dấu hai chấm phải có khoảng trắng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: web          <i class="c"># comment</i>
+ports:
+  - <i class="n">80</i>
+  - <i class="n">443</i>
+env:
+  DEBUG: <i class="k">false</i></code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"name"</i>: <i class="s">"web"</i>, <i class="s">"ports"</i>: [<i class="n">80</i>, <i class="n">443</i>], <i class="s">"env"</i>: {<i class="s">"DEBUG"</i>: <i class="k">false</i>}}</code></pre></figure></section><section class="lesson"><h2>Bẫy tự đoán kiểu</h2><p>Giá trị không có ngoặc kép bị đoán kiểu. PyYAML theo bản 1.1 nên <code>no</code> thành <code>False</code>, <code>012</code> thành số bát phân, <code>22:30</code> thành số. Phiên bản, mã, giờ phút thì bọc ngoặc kép.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+text = <i class="s">"""
+country: no
+version: 3.10
+code: 012
+time: 22:30
+safe: "no"
+"""</i>
+<i class="k">for</i> key, value <i class="k">in</i> yaml.<i class="f">safe_load</i>(text).<i class="f">items</i>():
+    <i class="f">print</i>(key, <i class="f">repr</i>(value))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>country False
+version 3.1
+code 10
+time 1350
+safe 'no'</samp></pre></figure></section><section class="lesson"><h2>Chuỗi nhiều dòng</h2><p>Dấu <code>|</code> giữ nguyên xuống dòng, hợp để viết script. Dấu <code>></code> gộp các dòng thành một câu dài.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>run: |
+  npm ci
+  npm test
+note: >
+  one long
+  sentence</code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"run"</i>: <i class="s">"npm ci\nnpm test\n"</i>, <i class="s">"note"</i>: <i class="s">"one long sentence\n"</i>}</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Dùng YAML</h2>
+<section class="lesson"><h2>Dùng lại một đoạn</h2><p><code>&amp;base</code> đặt tên cho một đoạn, <code>*base</code> lấy lại, <code>&lt;&lt;</code> trộn vào rồi ghi đè vài trường. <code>&lt;&lt;</code> là phần mở rộng, không phải công cụ nào cũng hiểu, nên thử trước khi dùng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>base: &amp;base
+  image: node:<i class="n">24</i>
+  retries: <i class="n">2</i>
+test:
+  &lt;&lt;: *base
+  retries: <i class="n">5</i></code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"base"</i>: {<i class="s">"image"</i>: <i class="s">"node:24"</i>, <i class="s">"retries"</i>: <i class="n">2</i>},
+ <i class="s">"test"</i>: {<i class="s">"image"</i>: <i class="s">"node:24"</i>, <i class="s">"retries"</i>: <i class="n">5</i>}}</code></pre></figure></section><section class="lesson"><h2>Nhiều tài liệu trong một file</h2><p>Dòng <code>---</code> ngăn hai tài liệu. Kubernetes dùng cách này để khai báo nhiều tài nguyên trong một file, và <code>safe_load_all</code> đọc lần lượt từng cái.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+text = <i class="s">"""
+kind: Service
+---
+kind: Deployment
+"""</i>
+<i class="k">for</i> doc <i class="k">in</i> yaml.<i class="f">safe_load_all</i>(text):
+    <i class="f">print</i>(doc[<i class="s">"kind"</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Service
+Deployment</samp></pre></figure></section><section class="lesson"><h2>Đọc file lạ cho an toàn</h2><p>YAML có tag để tạo object của ngôn ngữ, nên đọc bằng hàm không an toàn có thể chạy code lạ. <code>safe_load</code> chỉ nhận kiểu dữ liệu thường và báo lỗi khi gặp tag đó.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+<i class="k">try</i>:
+    yaml.<i class="f">safe_load</i>(<i class="s">"!!python/object/apply:os.getcwd []"</i>)
+<i class="k">except</i> yaml.YAMLError <i class="k">as</i> error:
+    <i class="f">print</i>(<i class="s">"blocked:"</i>, <i class="f">type</i>(error).__name__)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>blocked: ConstructorError</samp></pre></figure></section>
+      <nav class="turn"><a href="json.html">Ga trước<b>JSON</b></a><a href="toml.html">Ga sau<b>TOML</b></a></nav></div>
+</article>
+</body>
+</html>

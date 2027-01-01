@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiri | Bản đồ công nghệ</title>
+  <meta name="description" content="Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kiri.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Kiri">
+  <meta property="og:description" content="Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kiri.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Kiri</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kiri</h1><img class="logo" src="../icons/kiri.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キリ</p>
+      <p class="lead">Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.</p>
+<p class="open-app"><a href="../#doc-kiri">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Engine độc lập triển khai Docker Engine API và Kubernetes CRI v1 (Linux), không dùng dockerd, containerd hay runc. Trên macOS có VMM riêng, trên Windows chạy qua WSL 2.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kiri</a><p>Chạy container đầu tiên; Kubernetes và chia sẻ cổng; Khi có lỗi, quay lại Docker</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Daemon của Kiri phục vụ Docker Engine API, nên Docker CLI và Compose chỉ cần trỏ sang context kiri. Phần build dùng engine riêng là Kiri Forge, gọi BuildKit khi cần. Linux chạy thẳng trên kernel của host, macOS dùng một Linux VM, Windows dùng WSL 2.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Phiên bản còn 0.x, chỉ nên dùng trên máy dev. Giữ Docker song song và đổi qua lại bằng docker context. Tự đo lại trên workload của bạn, vì con số nhanh hơn Docker Desktop do dự án tự công bố.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>kiri run --rm alpine echo hello
+<i class="c"># keep using the Docker CLI</i>
+docker --context kiri ps</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thay Docker Desktop trên máy dev, thử nghiệm.</dd></div><div><dt>Không nên dùng khi</dt><dd>Production cần độ ổn định và hỗ trợ thương mại.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dùng lại Docker CLI, Compose, buildx</li><li>Khởi động container nhanh, daemon nhẹ</li><li>Có Kubernetes và chế độ headless</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phiên bản 0.x, chưa được kiểm chứng rộng</li><li>Benchmark do chính dự án công bố</li><li>GPU passthrough còn beta</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Container runtime viết bằng Rust, tương thích Docker API</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Docker Engine API, Kubernetes CRI, Kiri Forge, BuildKit, WSL 2, microVM, headless</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://runkiri.com" target="_blank" rel="noopener">runkiri.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Kiri khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Chọn Kiri khi">Muốn thử engine nhẹ viết bằng Rust mà vẫn dùng Docker CLI</td><td data-l="Chọn Docker khi">Cần độ ổn định cho production</td></tr><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Chọn Kiri khi">Cần Docker API và chạy được trên cả macOS, Windows, chấp nhận bản 0.x</td><td data-l="Chọn Podman khi">Cần rootless đã được kiểm chứng, tích hợp systemd</td></tr><tr><th scope="row"><a href="orbstack.html"><span class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a></th>
+        <td data-l="Chọn Kiri khi">Cần mã nguồn mở, chạy trên nhiều hệ điều hành</td><td data-l="Chọn OrbStack khi">Cần sản phẩm ổn định, trau chuốt cho macOS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Kiri</h2>
+<section class="lesson"><h2>Chạy container đầu tiên</h2><p>Kiri dùng lại Docker CLI qua một context riêng. Lệnh <code>kiri run</code>, <code>kiri ps</code> luôn gọi vào Kiri, còn <code>docker</code> theo context đang chọn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install --cask libracoder/kiri/kiri      <i class="c"># macOS</i>
+kiri run --rm hello-world
+docker context <i class="k">use</i> kiri
+docker compose up -d</code></pre></figure></section><section class="lesson"><h2>Kubernetes và chia sẻ cổng</h2><p><code>kiri k8s start</code> dựng cluster k3s một node. <code>kiri share</code> tạo địa chỉ HTTPS công khai, nên đặt mật khẩu và tắt khi dùng xong.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kiri k8s start
+kubectl --context kiri get nodes
+kiri share <i class="n">3000</i> --auth an:choose-a-password</code></pre></figure></section><section class="lesson"><h2>Khi có lỗi, quay lại Docker</h2><p>Kiri còn ở bản 0.x, nên giữ sẵn đường quay về. Đổi context là đủ, image và volume của hai bên tách riêng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kiri doctor
+docker context ls
+docker context <i class="k">use</i> desktop-linux</code></pre></figure></section>
+      <nav class="turn"><a href="podman.html">Ga trước<b>Podman</b></a><a href="orbstack.html">Ga sau<b>OrbStack</b></a></nav></div>
+</article>
+</body>
+</html>

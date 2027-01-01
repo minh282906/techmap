@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deno | Bản đồ công nghệ</title>
+  <meta name="description" content="Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/deno.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Deno">
+  <meta property="og:description" content="Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/deno.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Deno</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Deno</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/denojs/denojs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ディーノ</p>
+      <p class="lead">Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.</p>
+<p class="open-app"><a href="../#doc-deno">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Runtime trên V8 viết bằng Rust, chạy TypeScript trực tiếp. Mặc định chặn file, mạng, env cho tới khi được cấp quyền. Có sẵn formatter, linter, test.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Deno</a><p>Quyền; Dependency và task; Công cụ có sẵn</p></li></ol></section>
+      <section><h2>Node.js, Deno, Bun: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">Node.js</th><th scope="col" class="mine">Deno</th><th scope="col">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Engine</th><td data-l="Node.js">V8</td><td data-l="Deno" class="mine">V8</td><td data-l="Bun">JavaScriptCore</td></tr><tr><th scope="row">Ra đời</th><td data-l="Node.js">2009</td><td data-l="Deno" class="mine">Bản 1.0 năm 2020</td><td data-l="Bun">Bản 1.0 năm 2023</td></tr><tr><th scope="row">Chạy file</th><td data-l="Node.js"><code><span>node</span> <span>demo.js</span></code></td><td data-l="Deno" class="mine"><code><span>deno</span> <span>run</span> <span>demo.js</span></code></td><td data-l="Bun"><code><span>bun</span> <span>demo.js</span></code></td></tr><tr><th scope="row">Chạy file .ts</th><td data-l="Node.js">Được, trừ vài cú pháp như <code><span>enum</span></code></td><td data-l="Deno" class="mine">Được</td><td data-l="Bun">Được</td></tr><tr><th scope="row">Đọc file, vào mạng</th><td data-l="Node.js">Được sẵn</td><td data-l="Deno" class="mine">Phải cho phép, như <code><span>--allow-read</span></code>, <code><span>--allow-net</span></code></td><td data-l="Bun">Được sẵn</td></tr><tr><th scope="row">Chạy script của dự án</th><td data-l="Node.js"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="Deno" class="mine"><code><span>deno</span> <span>task</span> <span>dev</span></code></td><td data-l="Bun"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Thêm thư viện</th><td data-l="Node.js"><code><span>npm</span> <span>install</span> <span>express</span></code></td><td data-l="Deno" class="mine"><code><span>deno</span> <span>add</span> <span>npm:express</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>express</span></code></td></tr><tr><th scope="row">Chạy test</th><td data-l="Node.js"><code><span>node</span> <span>--test</span></code></td><td data-l="Deno" class="mine"><code><span>deno</span> <span>test</span></code></td><td data-l="Bun"><code><span>bun</span> <span>test</span></code></td></tr><tr><th scope="row">Kiểm tra kiểu</th><td data-l="Node.js">Cài TypeScript, chạy <code><span>tsc</span></code></td><td data-l="Deno" class="mine"><code><span>deno</span> <span>check</span></code></td><td data-l="Bun"><code><span>bun</span> <span>check</span></code></td></tr><tr><th scope="row">Định dạng, tìm lỗi</th><td data-l="Node.js">Cài thêm, như Prettier, ESLint</td><td data-l="Deno" class="mine"><code><span>deno</span> <span>fmt</span></code>, <code><span>deno</span> <span>lint</span></code></td><td data-l="Bun"><code><span>bun</span> <span>fmt</span></code>, <code><span>bun</span> <span>lint</span></code></td></tr><tr><th scope="row">Đóng thành một file chạy</th><td data-l="Node.js">Có, còn đang hoàn thiện</td><td data-l="Deno" class="mine"><code><span>deno</span> <span>compile</span> <span>demo.js</span></code></td><td data-l="Bun"><code><span>bun</span> <span>build</span> <span>--compile</span> <span>demo.js</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi thao tác ra ngoài sandbox đi qua lớp kiểm tra quyền trong Rust. Module nạp từ JSR, npm hoặc URL và được cache. deno compile đóng gói thành một binary.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Cấp quyền hẹp, ví dụ --allow-net=api.example.com, tránh dùng -A. deno run không type-check, nên chạy deno check trong CI.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Script TypeScript, edge function, dự án mới gọn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Codebase Node.js lớn phụ thuộc native addon.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Bảo mật theo permission</li><li>Toolchain trọn bộ, TypeScript sẵn</li><li>Bám chuẩn web API</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hệ sinh thái và hosting ít hơn Node.js</li><li>Một số package npm native chưa chạy tốt</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Runtime JavaScript, TypeScript có phân quyền</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>permission, V8, Rust, JSR, deno fmt, npm compatibility</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://deno.com" target="_blank" rel="noopener">deno.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Deno khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nodejs.html"><span class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></th>
+        <td data-l="Chọn Deno khi">Cần sandbox theo permission, chạy TypeScript và lint, test không cần cấu hình</td><td data-l="Chọn Node.js khi">Codebase phụ thuộc native addon, cần hosting nào cũng hỗ trợ</td></tr><tr><th scope="row"><a href="bun.html"><span class="code" aria-hidden="true">B<b>09</b></span><span>Bun</span></a></th>
+        <td data-l="Chọn Deno khi">Ưu tiên bảo mật và chuẩn web API</td><td data-l="Chọn Bun khi">Ưu tiên tốc độ và thay thế trực tiếp cho Node.js</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Deno</h2>
+<section class="lesson"><h2>Quyền</h2><p>Mặc định script không đọc được file, mạng hay biến môi trường. Cấp quyền hẹp bằng cờ, thiếu quyền thì Deno hỏi hoặc báo lỗi.</p><figure><figcaption>Deno</figcaption><pre tabindex="0"><code><i class="t">Deno</i>.<i class="f">serve</i>({ port: <i class="n">8000</i> }, <i class="k">async</i> (req) => {
+  <i class="k">const</i> url = <i class="k">new</i> <i class="f">URL</i>(req.url);
+  <i class="k">if</i> (url.pathname === <i class="s">"/note"</i>) <i class="k">return</i> <i class="k">new</i> <i class="f">Response</i>(<i class="k">await</i> <i class="t">Deno</i>.<i class="f">readTextFile</i>(<i class="s">"note.txt"</i>));
+  <i class="k">return</i> <i class="k">new</i> <i class="f">Response</i>(<i class="s">"Not found"</i>, { status: <i class="n">404</i> });
+});</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>deno run --allow-net=:<i class="n">8000</i> --allow-read=note.txt server.ts</code></pre></figure></section><section class="lesson"><h2>Dependency và task</h2><p>Import từ JSR hoặc npm, khai trong <code>deno.json</code>. <code>deno add</code> ghi giúp phiên bản.</p><figure><figcaption>Deno</figcaption><pre tabindex="0"><code>{
+  <i class="s">"tasks"</i>: { <i class="s">"dev"</i>: <i class="s">"deno run --watch --allow-net server.ts"</i> },
+  <i class="s">"imports"</i>: { <i class="s">"@std/assert"</i>: <i class="s">"jsr:@std/assert@1"</i>, <i class="s">"zod"</i>: <i class="s">"npm:zod@4"</i> }
+}</code></pre></figure></section><section class="lesson"><h2>Công cụ có sẵn</h2><p>Format, lint, kiểm tra kiểu, test và đóng gói binary đều nằm trong một lệnh <code>deno</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>deno fmt &amp;&amp; deno lint &amp;&amp; deno check server.ts
+deno test --allow-read
+deno compile --allow-net --output app server.ts</code></pre></figure></section>
+      <nav class="turn"><a href="nodejs.html">Ga trước<b>Node.js</b></a><a href="bun.html">Ga sau<b>Bun</b></a></nav></div>
+</article>
+</body>
+</html>

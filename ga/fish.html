@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fish | Bản đồ công nghệ</title>
+  <meta name="description" content="Cửa sổ gõ lệnh biết đoán bạn định gõ gì.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fish.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="fish">
+  <meta property="og:description" content="Cửa sổ gõ lệnh biết đoán bạn định gõ gì.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fish.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">fish</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>fish</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/fishshell.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フィッシュ</p>
+      <p class="lead">Cửa sổ gõ lệnh biết đoán bạn định gõ gì.</p>
+<p class="open-app"><a href="../#doc-fish">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Vừa gõ vừa hiện gợi ý từ lịch sử, tô màu lệnh sai, hiểu tham số của từng lệnh. Cài xong là dùng được ngay. Từ bản 4 viết lại bằng Rust.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng fish</a><p>Những phím nên biết; Biến, hàm, viết tắt; Khác Bash ở đâu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>fish đọc trang hướng dẫn có trên máy để tự tạo gợi ý tham số. Biến khai báo set -U được nhớ cho mọi cửa sổ, kể cả sau khi khởi động lại.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Giữ shell đăng nhập là Bash hoặc Zsh, chỉ mở fish trong terminal, để script hệ thống không bị lỗi. Cần chạy lệnh Bash thì gọi bash -c. Dùng abbr thay alias để thấy lệnh đầy đủ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Gõ lệnh hằng ngày trên máy mình.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script chạy trên server, CI: viết bằng Bash.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gợi ý, tô màu có sẵn</li><li>Cú pháp script gọn hơn Bash</li><li>Chỉnh giao diện bằng trang web đi kèm</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không chạy được script Bash trực tiếp</li><li>Lệnh chép trên mạng có khi phải sửa</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Shell gợi ý sẵn lệnh, không cần cấu hình</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>autosuggestion, abbreviation, function, fish_config, config.fish, universal variable, completion, Fisher</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://fishshell.com/docs/current/" target="_blank" rel="noopener">fishshell.com/docs/current/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn fish khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Chọn fish khi">Gõ lệnh hằng ngày</td><td data-l="Chọn Bash khi">Viết script để máy nào cũng chạy</td></tr><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Chọn fish khi">Muốn dùng ngay, không cấu hình</td><td data-l="Chọn Zsh khi">Muốn gần Bash, nhiều plugin</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng fish</h2>
+<section class="lesson"><h2>Những phím nên biết</h2><p>Chữ mờ là gợi ý từ lịch sử.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code>Right arrow     accept the whole suggestion
+Alt + Right     accept one word
+Tab             list options for this command
+Up arrow        search history for what you typed
+Alt + H         open the manual page</code></pre></figure></section><section class="lesson"><h2>Biến, hàm, viết tắt</h2><p>Gán biến bằng <code>set</code>, không dùng dấu <code>=</code>. Khối lệnh đóng bằng <code>end</code>.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code>set -gx EDITOR nvim
+fish_add_path ~/.local/bin
+abbr --add gs git status
+function mkcd
+    mkdir -p $argv[1]; and cd $argv[1]
+end
+funcsave mkcd</code></pre></figure></section><section class="lesson"><h2>Khác Bash ở đâu</h2><p>Ba chỗ hay vấp nhất khi chép lệnh.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code># Bash
+export NAME=An
+for f in *.txt; do echo "$f"; done
+# fish
+set -gx NAME An
+for f in *.txt; echo $f; end
+# run a Bash line as it is
+bash -c 'source env.sh &amp;&amp; ./start.sh'</code></pre></figure></section>
+      <nav class="turn"><a href="msys2.html">Ga trước<b>MSYS2</b></a><a href="fzf.html">Ga sau<b>fzf</b></a></nav></div>
+</article>
+</body>
+</html>

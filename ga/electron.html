@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electron | Bản đồ công nghệ</title>
+  <meta name="description" content="Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/electron.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Electron">
+  <meta property="og:description" content="Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/electron.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-app">App</a><span aria-current="page">Electron</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Electron</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/electron/electron-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エレクトロン</p>
+      <p class="lead">Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.</p>
+<p class="open-app"><a href="../#doc-electron">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Main process chạy Node.js, mỗi cửa sổ là renderer Chromium cô lập, giao tiếp qua IPC và preload. Mỗi app đóng gói riêng một Chromium.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Electron</a><p>Main và renderer; IPC qua preload; Đóng gói</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Một main process chạy Node.js quản lý cửa sổ và truy cập hệ thống. Mỗi cửa sổ là một renderer process chạy Chromium. Hai bên liên lạc qua IPC, preload script là nơi mở ra một API nhỏ và an toàn cho giao diện.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Giữ contextIsolation bật và nodeIntegration tắt, nếu không một lỗi XSS có thể chiếm cả máy. Cập nhật Electron đều đặn vì nó kèm theo bản vá Chromium. Bản phát hành cần code signing.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>preload.js</figcaption><pre tabindex="0"><code><i class="k">const</i> { contextBridge, ipcRenderer } = <i class="f">require</i>(<i class="s">"electron"</i>);
+contextBridge.<i class="f">exposeInMainWorld</i>(<i class="s">"files"</i>, {
+  open: () => ipcRenderer.<i class="f">invoke</i>(<i class="s">"dialog:open"</i>),
+});</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App desktop đa nền tảng phức tạp, đội web.</dd></div><div><dt>Không nên dùng khi</dt><dd>App nhỏ cần nhẹ: Tauri.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Render đồng nhất nhờ Chromium đóng gói sẵn</li><li>Dùng toàn bộ hệ Node.js</li><li>Tooling auto-update, code signing trưởng thành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Binary trên 100 MB, tốn RAM</li><li>Phải tự cập nhật bản vá Chromium</li><li>Bề mặt tấn công lớn nếu cấu hình sai</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework desktop trên Chromium và Node.js</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>main process, renderer process, IPC, preload script, context isolation, auto update</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.electronjs.org" target="_blank" rel="noopener">www.electronjs.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Electron khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tauri.html"><span class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a></th>
+        <td data-l="Chọn Electron khi">Cần render giống nhau trên mọi máy, dùng nhiều module Node.js</td><td data-l="Chọn Tauri khi">Cần file cài nhỏ, ít RAM, chấp nhận webview khác nhau giữa các OS</td></tr><tr><th scope="row"><a href="qt.html"><span class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a></th>
+        <td data-l="Chọn Electron khi">Đội web, muốn dùng lại HTML, CSS, JavaScript</td><td data-l="Chọn Qt khi">App đồ họa nặng, thiết bị nhúng, viết C++ hoặc Python</td></tr><tr><th scope="row"><a href="flutter.html"><span class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a></th>
+        <td data-l="Chọn Electron khi">Chỉ làm desktop, đã có sẵn web app</td><td data-l="Chọn Flutter khi">App di động là chính, có thêm bản desktop</td></tr><tr><th scope="row"><a href="maui.html"><span class="code" aria-hidden="true">A<b>11</b></span><span>.NET MAUI</span></a></th>
+        <td data-l="Chọn Electron khi">Chỉ máy tính, viết web</td><td data-l="Chọn .NET MAUI khi">Cần cả điện thoại, viết C#</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Electron</h2>
+<section class="lesson"><h2>Main và renderer</h2><p>Main process chạy Node.js, tạo cửa sổ và gọi hệ điều hành. Renderer là trang web. Giữ <code>contextIsolation</code> bật và <code>nodeIntegration</code> tắt, đó là mặc định và là hàng rào chính.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="k">const</i> { app, <i class="t">BrowserWindow</i> } = <i class="f">require</i>(<i class="s">"electron"</i>);
+<i class="k">const</i> path = <i class="f">require</i>(<i class="s">"node:path"</i>);
+app.<i class="f">whenReady</i>().<i class="f">then</i>(() => {
+  <i class="k">const</i> win = <i class="k">new</i> <i class="f">BrowserWindow</i>({
+    width: <i class="n">1000</i>, height: <i class="n">700</i>,
+    webPreferences: { preload: path.<i class="f">join</i>(__dirname, <i class="s">"preload.js"</i>) }
+  });
+  win.<i class="f">loadFile</i>(<i class="s">"index.html"</i>);
+});</code></pre></figure></section><section class="lesson"><h2>IPC qua preload</h2><p>Preload mở đúng vài hàm cho trang web. Không đưa nguyên <code>ipcRenderer</code> ra, và main phải kiểm tra tham số vì trang có thể bị chèn mã.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="c">// preload.js</i>
+<i class="k">const</i> { contextBridge, ipcRenderer } = <i class="f">require</i>(<i class="s">"electron"</i>);
+contextBridge.<i class="f">exposeInMainWorld</i>(<i class="s">"files"</i>, { open: () => ipcRenderer.<i class="f">invoke</i>(<i class="s">"files:open"</i>) });
+<i class="c">// main.js</i>
+ipcMain.<i class="f">handle</i>(<i class="s">"files:open"</i>, <i class="k">async</i> () => {
+  <i class="k">const</i> { canceled, filePaths } = <i class="k">await</i> dialog.<i class="f">showOpenDialog</i>();
+  <i class="k">return</i> canceled ? <i class="k">null</i> : fs.<i class="f">readFile</i>(filePaths[<i class="n">0</i>], <i class="s">"utf8"</i>);
+});</code></pre></figure></section><section class="lesson"><h2>Đóng gói</h2><p>Electron Forge tạo bộ cài cho từng hệ điều hành. Muốn tự cập nhật và không bị cảnh báo thì phải ký code, trên macOS còn cần notarize.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create electron-app@latest notes
+cd notes &amp;&amp; npm start
+npm run make</code></pre></figure></section>
+      <nav class="turn"><a href="swiftui.html">Ga trước<b>SwiftUI</b></a><a href="tauri.html">Ga sau<b>Tauri</b></a></nav></div>
+</article>
+</body>
+</html>

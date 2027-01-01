@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV | Bản đồ công nghệ</title>
+  <meta name="description" content="Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/csv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="CSV">
+  <meta property="og:description" content="Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/csv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">CSV</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CSV</h1></div>
+      <p class="kana" lang="ja">シーエスブイ</p>
+      <p class="lead">Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.</p>
+<p class="open-app"><a href="../#doc-csv">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Mỗi dòng là một hàng, các cột ngăn bằng dấu phẩy. Excel, Google Sheets, database và pandas đều mở được. File chỉ chứa giá trị, không có kiểu dữ liệu, công thức hay định dạng.</p>
+      <section><h2>Lịch sử</h2><p>Cách ghi bảng bằng dấu phẩy đã có từ thập niên 1970, trước cả máy tính cá nhân, nên không có tác giả hay chuẩn gốc. Tới tháng 10/2005 RFC 4180 mới ghi lại cách viết phổ biến nhất. Vì vậy mỗi phần mềm vẫn có khác biệt nhỏ.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng CSV</a><p>Đừng tự tách bằng dấu phẩy; Đọc theo tên cột; Ghi file cho Excel; Giữ số 0 đứng đầu với pandas</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Phần mềm đọc từng dòng rồi tách theo dấu phẩy. Ô có dấu phẩy, xuống dòng hay ngoặc kép thì cả ô phải bọc trong ngoặc kép, ngoặc kép bên trong viết hai lần. RFC 4180 mô tả cách viết phổ biến, nhưng nhiều nơi vẫn viết khác.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đừng tách bằng split(","), hãy dùng thư viện. Lưu UTF-8, muốn Excel hiện đúng tiếng Việt thì thêm BOM (utf-8-sig). Mã có số 0 đứng đầu phải đọc dạng chữ. Ô do người dùng nhập mà bắt đầu bằng =, +, -, @ có thể thành công thức khi mở bằng Excel.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>products.csv</figcaption><pre tabindex="0"><code>code,name,price
+<i class="n">007</i>,<i class="s">"Mouse, wireless"</i>,<i class="n">250000</i>
+<i class="n">008</i>,<i class="s">"27"</i><i class="s">" monitor"</i>,<i class="n">3900000</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Xuất, nhập bảng giữa phần mềm khác nhau, dữ liệu mẫu cho phân tích.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu lồng nhau: JSON. Cần sửa và truy vấn nhiều lần: SQLite, PostgreSQL.</dd></div><div><dt>Lưu ý</dt><dd>File Excel (.xlsx): có nhiều sheet, công thức, màu. CSV: chỉ một bảng giá trị.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gần như phần mềm bảng tính, dữ liệu nào cũng đọc được</li><li>Gọn, đọc từng dòng nên hợp file lớn</li><li>Mở bằng Notepad cũng xem được</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không ghi kiểu: 007 dễ bị đọc thành 7</li><li>Mỗi nơi một kiểu dấu ngăn và bảng mã</li><li>Không chứa được dữ liệu lồng nhau</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bảng dữ liệu dạng văn bản</dd></div><div><dt>License</dt><dd>Common format (RFC 4180)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>delimiter, header, quoting, TSV, BOM, encoding, text/csv, CSV injection</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener">www.rfc-editor.org/rfc/rfc4180</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng CSV để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Dùng CSV để">lưu và chuyển bảng dữ liệu</td><td data-l="Dùng pandas để">đọc, lọc, tính toán trên bảng đó</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn CSV khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Chọn CSV khi">Một bảng phẳng, cần mở bằng Excel hoặc pandas</td><td data-l="Chọn JSON khi">Dữ liệu lồng nhau, cần phân biệt số với chữ</td></tr><tr><th scope="row"><a href="sqlite.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Chọn CSV khi">Gửi một bảng cho người hoặc phần mềm khác</td><td data-l="Chọn SQLite khi">Cần sửa, lọc, nối bảng nhiều lần</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng CSV</h2>
+<section class="lesson"><h2>Đừng tự tách bằng dấu phẩy</h2><p>Ô có dấu phẩy được bọc trong ngoặc kép, nên <code>split</code> cắt sai. Thư viện <code>csv</code> hiểu đúng.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
+line = <i class="s">'007,"Mouse, wireless",250000'</i>
+<i class="f">print</i>(line.<i class="f">split</i>(<i class="s">","</i>))
+<i class="f">print</i>(<i class="f">next</i>(csv.<i class="f">reader</i>([line])))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>['007', '"Mouse', ' wireless"', '250000']
+['007', 'Mouse, wireless', '250000']</samp></pre></figure></section><section class="lesson"><h2>Đọc theo tên cột</h2><p><code>DictReader</code> lấy dòng đầu làm tên cột, nên đổi thứ tự cột không làm hỏng code. Mọi ô đều là chữ, muốn cộng phải đổi sang số.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv, io
+file = io.<i class="f">StringIO</i>(<i class="s">"code,price\n007,250000\n008,90000\n"</i>)
+total = <i class="n">0</i>
+<i class="k">for</i> row <i class="k">in</i> csv.<i class="f">DictReader</i>(file):
+    <i class="f">print</i>(row[<i class="s">"code"</i>], row[<i class="s">"price"</i>])
+    total += <i class="f">int</i>(row[<i class="s">"price"</i>])
+<i class="f">print</i>(total)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>007 250000
+008 90000
+340000</samp></pre></figure></section><section class="lesson"><h2>Ghi file cho Excel</h2><p><code>utf-8-sig</code> thêm dấu nhận biết ở đầu file để Excel hiện đúng tiếng Việt. Thiếu <code>newline=""</code> thì trên Windows bị thừa dòng trống.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
+rows = [[<i class="s">"code"</i>, <i class="s">"name"</i>], [<i class="s">"007"</i>, <i class="s">"Chuột không dây"</i>]]
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"products.csv"</i>, <i class="s">"w"</i>, newline=<i class="s">""</i>, encoding=<i class="s">"utf-8-sig"</i>) <i class="k">as</i> file:
+    csv.<i class="f">writer</i>(file).<i class="f">writerows</i>(rows)</code></pre></figure></section><section class="lesson"><h2>Giữ số 0 đứng đầu với pandas</h2><p>pandas tự đoán kiểu nên mã <code>007</code> thành số 7. Khai báo cột đó là chữ bằng <code>dtype</code>. Số điện thoại, mã bưu chính cũng gặp lỗi này.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+<i class="k">import</i> pandas <i class="k">as</i> pd
+text = <i class="s">"code,price\n007,250000\n"</i>
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text))[<i class="s">"code"</i>][<i class="n">0</i>])
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text), dtype={<i class="s">"code"</i>: str})[<i class="s">"code"</i>][<i class="n">0</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>7
+007</samp></pre></figure></section>
+      <nav class="turn"><a href="toml.html">Ga trước<b>TOML</b></a><a href="objective-c.html">Ga sau<b>Objective-C</b></a></nav></div>
+</article>
+</body>
+</html>

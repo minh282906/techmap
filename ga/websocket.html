@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket | Bản đồ công nghệ</title>
+  <meta name="description" content="Như giữ máy điện thoại: hai bên nói lúc nào cũng được, không phải gọi lại.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/websocket.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WebSocket">
+  <meta property="og:description" content="Như giữ máy điện thoại: hai bên nói lúc nào cũng được, không phải gọi lại.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/websocket.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">WebSocket</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebSocket</h1><img class="logo" src="../icons/websocket.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブソケット</p>
+      <p class="lead">Như giữ máy điện thoại: hai bên nói lúc nào cũng được, không phải gọi lại.</p>
+<p class="open-app"><a href="../#doc-websocket">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Bắt đầu bằng một request HTTP rồi chuyển sang kết nối giữ mở. Từ đó hai bên gửi tin cho nhau bất cứ lúc nào, không phải hỏi lại liên tục.</p>
+      <section><h2>Lịch sử</h2><p>Trước đây muốn có tin mới, trang web phải hỏi server liên tục. Ý tưởng WebSocket ra đời năm 2008, Chrome 4 hỗ trợ đầu tiên cuối năm 2009, và IETF công bố thành chuẩn RFC 6455 tháng 12/2011.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng WebSocket</a><p>Server chat nhỏ; Kết nối từ trình duyệt; Kết nối lại khi rớt mạng</p></li></ol></section>
+      <section><h2>Các kiểu API</h2><dl><div><dt>REST</dt><dd>Mỗi thứ một địa chỉ, dùng phương thức HTTP, thường trả JSON. Phổ biến nhất.</dd></div><div><dt>GraphQL</dt><dd>Client viết câu truy vấn, nhận đúng field đã hỏi.</dd></div><div><dt>gRPC</dt><dd>Gọi hàm từ xa, dữ liệu nhị phân. Hay dùng giữa các service.</dd></div><div><dt>WebSocket</dt><dd>Kết nối giữ mở, hai bên cùng gửi.</dd></div><div><dt>Server-Sent Events</dt><dd>Server gửi một chiều qua HTTP thường. Chữ hiện dần khi chat với AI hay dùng cách này.</dd></div><div><dt>Webhook</dt><dd>Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.</dd></div><div><dt>tRPC</dt><dd>Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.</dd></div><div><dt>SOAP</dt><dd>Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Client gửi request HTTP có header Upgrade, server đồng ý bằng mã 101. Sau đó kết nối TCP được giữ nguyên và hai bên trao đổi các frame nhỏ, dạng chữ hoặc nhị phân.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn dùng wss:// khi chạy thật. Kiểm tra đăng nhập và header Origin lúc mở kết nối. Gửi ping đều để phát hiện kết nối chết. Kết nối lại thì chờ lâu dần, đừng thử dồn dập.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chat, game, cùng sửa tài liệu, bảng giá trực tiếp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ server gửi một chiều: Server-Sent Events. Hỏi rồi trả lời thông thường: REST.</dd></div><div><dt>Lưu ý</dt><dd>Socket.IO là thư viện có giao thức riêng dựa trên WebSocket, client WebSocket thường không nối vào được.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Server chủ động gửi được cho client</li><li>Độ trễ thấp, ít dữ liệu thừa</li><li>Mọi trình duyệt đều có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải tự kết nối lại khi rớt mạng</li><li>Nhiều server thì cần chỗ chuyển tin chung</li><li>Không dùng được cache HTTP</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Kết nối hai chiều giữ mở giữa trình duyệt và server</dd></div><div><dt>License</dt><dd>Open standard (RFC 6455)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ws://, wss://, Upgrade, handshake, frame, ping/pong, real-time, Socket.IO, Server-Sent Events</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://websockets.spec.whatwg.org" target="_blank" rel="noopener">websockets.spec.whatwg.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WebSocket khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Chọn WebSocket khi">Server cần báo tin ngay, hai bên nói liên tục</td><td data-l="Chọn REST khi">Hỏi một lần, trả lời một lần</td></tr><tr><th scope="row"><a href="grpc.html"><span class="code" aria-hidden="true">B<b>16</b></span><span>gRPC</span></a></th>
+        <td data-l="Chọn WebSocket khi">Tin thời gian thực tới trình duyệt</td><td data-l="Chọn gRPC khi">Streaming giữa các service, có kiểu rõ ràng</td></tr><tr><th scope="row"><a href="mqtt.html"><span class="code" aria-hidden="true">B<b>32</b></span><span>MQTT</span></a></th>
+        <td data-l="Chọn WebSocket khi">Trình duyệt nói chuyện với server</td><td data-l="Chọn MQTT khi">Nhiều thiết bị, theo topic</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng WebSocket</h2>
+<section class="lesson"><h2>Server chat nhỏ</h2><p>Cài thư viện bằng <code>npm install ws</code>. Ai gửi tin tới thì server chuyển cho mọi người đang nối.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">WebSocketServer</i> } <i class="k">from</i> <i class="s">"ws"</i>;
+<i class="k">const</i> server = <i class="k">new</i> <i class="f">WebSocketServer</i>({ port: <i class="n">8080</i> });
+server.<i class="f">on</i>(<i class="s">"connection"</i>, (socket) => {
+  socket.<i class="f">on</i>(<i class="s">"message"</i>, (data) => {
+    <i class="k">for</i> (<i class="k">const</i> client <i class="k">of</i> server.clients) {
+      <i class="k">if</i> (client.readyState === client.OPEN) client.<i class="f">send</i>(data.<i class="f">toString</i>());
+    }
+  });
+});</code></pre></figure></section><section class="lesson"><h2>Kết nối từ trình duyệt</h2><p><code>WebSocket</code> có sẵn trong trình duyệt, không cần thư viện. Đoạn này cũng chạy được bằng Node.js từ bản 22.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">const</i> socket = <i class="k">new</i> <i class="f">WebSocket</i>(<i class="s">"ws://localhost:8080"</i>);
+socket.onopen = () => socket.<i class="f">send</i>(<i class="s">"hello"</i>);
+socket.onmessage = (event) => { console.<i class="f">log</i>(event.data); socket.<i class="f">close</i>(); };</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello</samp></pre></figure></section><section class="lesson"><h2>Kết nối lại khi rớt mạng</h2><p>WebSocket không tự nối lại. Mỗi lần hỏng thì chờ lâu gấp đôi, tối đa 30 giây, thêm chút ngẫu nhiên để mọi client không ùa vào cùng lúc.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">connect</i>(url, onMessage, failures = <i class="n">0</i>) {
+  <i class="k">const</i> socket = <i class="k">new</i> <i class="f">WebSocket</i>(url);
+  socket.onopen = () => { failures = <i class="n">0</i>; };
+  socket.onmessage = (event) => <i class="f">onMessage</i>(event.data);
+  socket.onclose = () => {
+    <i class="k">const</i> wait = <i class="t">Math</i>.<i class="f">min</i>(<i class="n">30000</i>, <i class="n">1000</i> * <i class="n">2</i> ** failures) + <i class="t">Math</i>.<i class="f">random</i>() * <i class="n">500</i>;
+    <i class="f">setTimeout</i>(() => <i class="f">connect</i>(url, onMessage, failures + <i class="n">1</i>), wait);
+  };
+}
+<i class="f">connect</i>(<i class="s">"ws://localhost:8080"</i>, (text) => console.<i class="f">log</i>(text));</code></pre></figure></section>
+      <nav class="turn"><a href="grpc.html">Ga trước<b>gRPC</b></a><a href="prisma.html">Ga sau<b>Prisma</b></a></nav></div>
+</article>
+</body>
+</html>

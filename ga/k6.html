@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k6 | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho hàng nghìn khách giả ghé web cùng lúc.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/k6.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="k6">
+  <meta property="og:description" content="Cho hàng nghìn khách giả ghé web cùng lúc.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/k6.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">k6</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>k6</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/k6/k6-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ケイシックス</p>
+      <p class="lead">Cho hàng nghìn khách giả ghé web cùng lúc.</p>
+<p class="open-app"><a href="../#doc-k6">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Của Grafana. Viết kịch bản bằng JavaScript, giả lập hàng trăm, hàng nghìn người dùng cùng lúc, rồi báo thời gian phản hồi và tỉ lệ lỗi.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng k6</a><p>Kịch bản đầu tiên; Tăng dần và đặt ngưỡng; Đọc kết quả</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>k6 viết bằng Go, mỗi người dùng ảo là một luồng nhẹ chạy lặp lại hàm của bạn. Kết quả nhìn theo p95: 95% yêu cầu nhanh hơn con số này, sát thực tế hơn trung bình.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thử trên bản sao của hệ thống thật, đừng thử thẳng bản đang chạy. Tăng người từ từ để thấy điểm gãy. Thêm sleep cho giống người thật. Theo dõi CPU, database cùng lúc.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Trước khi ra mắt, bán hàng đợt lớn, đổi hạ tầng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Kiểm tra chức năng đúng sai: Postman, Playwright.</dd></div><div><dt>Lưu ý</dt><dd>Chỉ thử tải hệ thống của mình hoặc được cho phép.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Kịch bản là code, lưu trong Git</li><li>Nhẹ, một máy giả được nhiều người</li><li>Đặt ngưỡng để CI tự báo hỏng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không phải Node.js nên nhiều gói npm không chạy</li><li>Mặc định không mở trình duyệt thật</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thử tải: web chịu được bao nhiêu người</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>virtual user, stage, check, threshold, p95, iteration, scenario, ramp-up, soak test, RPS</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener">grafana.com/docs/k6/latest/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn k6 khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="playwright.html"><span class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a></th>
+        <td data-l="Chọn k6 khi">Server chịu tải tới đâu</td><td data-l="Chọn Playwright khi">Người dùng bấm có đúng không</td></tr><tr><th scope="row"><a href="postman.html"><span class="code" aria-hidden="true">Q<b>22</b></span><span>Postman</span></a></th>
+        <td data-l="Chọn k6 khi">Thử lúc đông người</td><td data-l="Chọn Postman khi">Thử từng API đúng hay sai</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng k6</h2>
+<section class="lesson"><h2>Kịch bản đầu tiên</h2><p>10 người dùng ảo trong 30 giây.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> http <i class="k">from</i> <i class="s">"k6/http"</i>;
+<i class="k">import</i> { check, sleep } <i class="k">from</i> <i class="s">"k6"</i>;
+<i class="k">export</i> <i class="k">const</i> options = { vus: <i class="n">10</i>, duration: <i class="s">"30s"</i> };
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> () {
+  <i class="k">const</i> res = http.<i class="f">get</i>(<i class="s">"http://localhost:3000/products"</i>);
+  <i class="f">check</i>(res, { <i class="s">"status is 200"</i>: (r) => r.status === <i class="n">200</i> });
+  <i class="f">sleep</i>(<i class="n">1</i>);
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>k6 run load.js</code></pre></figure></section><section class="lesson"><h2>Tăng dần và đặt ngưỡng</h2><p>Vượt ngưỡng thì k6 trả mã lỗi, CI dừng lại.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">const</i> options = {
+  stages: [
+    { duration: <i class="s">"1m"</i>, target: <i class="n">50</i> },
+    { duration: <i class="s">"3m"</i>, target: <i class="n">200</i> },
+    { duration: <i class="s">"1m"</i>, target: <i class="n">0</i> },
+  ],
+  thresholds: {
+    http_req_failed: [<i class="s">"rate&lt;0.01"</i>],
+    http_req_duration: [<i class="s">"p(95)&lt;400"</i>],
+  },
+};</code></pre></figure></section><section class="lesson"><h2>Đọc kết quả</h2><p>Xem ba dòng này trước.</p><figure><figcaption>k6</figcaption><pre tabindex="0"><code>http_req_duration   p(95)   95% of requests were faster than this
+http_req_failed             share of requests that failed
+http_reqs           /s      how many requests per second it served
+Slow but no errors:  look at the database and CPU
+Errors from some point: that is your limit</code></pre></figure></section>
+      <nav class="turn"><a href="postman.html">Ga trước<b>Postman</b></a></nav></div>
+</article>
+</body>
+</html>

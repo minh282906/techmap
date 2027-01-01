@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>venv | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho mỗi dự án Python một hộp đồ riêng, thư viện của dự án này không đụng dự án kia.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/venv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="venv">
+  <meta property="og:description" content="Cho mỗi dự án Python một hộp đồ riêng, thư viện của dự án này không đụng dự án kia.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/venv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">venv</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>venv</h1></div>
+      <p class="kana" lang="ja">ブイエンブ</p>
+      <p class="lead">Cho mỗi dự án Python một hộp đồ riêng, thư viện của dự án này không đụng dự án kia.</p>
+<p class="open-app"><a href="../#doc-venv">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Module chuẩn của Python từ bản 3.3. Tạo một thư mục, thường tên .venv, có Python và chỗ chứa package riêng cho từng dự án. Cài package trong đó vẫn dùng pip.</p>
+      <section><h2>Lịch sử</h2><p>Trước đó mọi người dùng virtualenv, một công cụ ngoài do Ian Bicking viết. PEP 405, đề xuất năm 2011, đưa ý tưởng này vào Python 3.3 thành module venv. Từ Python 3.4, môi trường mới có sẵn luôn pip.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng venv</a><p>Tạo và bật môi trường; Đang ở môi trường nào; Dựng lại ở máy khác</p></li></ol></section>
+      <section><h2>Chọn cách nào cho dự án Python</h2><dl><div><dt>venv + pip</dt><dd>Có sẵn trong Python, nhẹ nhất. Đủ cho phần lớn dự án.</dd></div><div><dt>uv</dt><dd>Tải thêm một công cụ nhỏ, được lockfile, cài nhanh và tự lo phiên bản Python.</dd></div><div><dt>Miniconda</dt><dd>Khoảng 900 MB. Cài được cả thư viện ngoài Python như CUDA, GDAL.</dd></div><div><dt>Miniforge</dt><dd>Giống Miniconda, dùng kho conda-forge miễn phí cho mọi tổ chức.</dd></div><div><dt>Anaconda</dt><dd>Khoảng 9,7 GB, có sẵn hơn 600 gói và giao diện Navigator. Hợp với người mới học data science.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Thư mục môi trường có file pyvenv.cfg trỏ về Python gốc, một bản Python (symlink hoặc file chạy nhỏ) và site-packages riêng. Python thấy pyvenv.cfg cạnh mình thì tìm package ở đó. Activate chỉ đưa thư mục này lên đầu PATH.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt tên .venv trong thư mục dự án và cho vào .gitignore. Đừng chép hay đổi chỗ môi trường, xóa rồi tạo lại từ requirements.txt. Trong script và CI gọi thẳng .venv/bin/python, không cần activate.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Python thông thường, học Python, script nhỏ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần CUDA, GDAL từ kho conda: Miniconda. Cần lockfile và cài nhanh: uv.</dd></div><div><dt>Lưu ý</dt><dd>venv tạo môi trường, còn pip cài package vào môi trường đó. Trên Debian, Ubuntu phải cài thêm gói python3-venv.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn trong Python, không phải cài thêm gì</li><li>Nhẹ, xóa thư mục là sạch</li><li>Mọi editor và công cụ Python đều hiểu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không tải được phiên bản Python khác</li><li>Không cài được thư viện ngoài Python</li><li>Phải tự ghi lại danh sách package</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Tạo môi trường ảo, có sẵn trong Python</dd></div><div><dt>License</dt><dd>PSF License (part of Python)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>.venv, pyvenv.cfg, site-packages, activate, requirements.txt, ensurepip, virtualenv, PEP 405</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">docs.python.org/3/library/venv.html</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng venv để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pip.html"><span class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a></th>
+        <td data-l="Dùng venv để">Tạo chỗ riêng cho từng dự án để cài vào</td><td data-l="Dùng pip để">Tải và cài package</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn venv khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Chọn venv khi">Mọi thứ cần dùng đều cài được bằng pip</td><td data-l="Chọn conda khi">Cần thư viện ngoài Python hoặc phiên bản Python khác nhau</td></tr><tr><th scope="row"><a href="uv.html"><span class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Chọn venv khi">Muốn dùng thứ có sẵn trong Python, dự án nhỏ</td><td data-l="Chọn uv khi">Cần lockfile, cài nhanh, đổi được phiên bản Python</td></tr><tr><th scope="row"><a href="miniconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>02</b></span><span>Miniconda</span></a></th>
+        <td data-l="Chọn venv khi">Mọi thứ cần dùng đều cài được bằng pip</td><td data-l="Chọn Miniconda khi">Cần thư viện ngoài Python hoặc phiên bản Python khác nhau</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng venv</h2>
+<section class="lesson"><h2>Tạo và bật môi trường</h2><p>Tạo một lần cho mỗi dự án, bật mỗi khi mở terminal mới. PowerShell báo cấm chạy script thì chạy <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> một lần.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate      <i class="c"># Linux, macOS</i>
+.venv\<i class="t">Scripts</i>\<i class="t">Activate</i>.ps1     <i class="c"># Windows PowerShell</i>
+python -m pip install requests
+deactivate</code></pre></figure></section><section class="lesson"><h2>Đang ở môi trường nào</h2><p>Trong môi trường ảo, <code>sys.prefix</code> trỏ vào <code>.venv</code>, còn <code>sys.base_prefix</code> vẫn trỏ về Python gốc. Hai giá trị khác nhau nghĩa là đang ở trong môi trường ảo.</p><figure><figcaption>venv</figcaption><pre tabindex="0"><code><i class="k">import</i> sys
+<i class="f">print</i>(sys.prefix != sys.base_prefix)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>True</samp></pre></figure></section><section class="lesson"><h2>Dựng lại ở máy khác</h2><p>Đừng gửi thư mục <code>.venv</code>, chỉ gửi <code>requirements.txt</code>. Người nhận tạo môi trường mới rồi cài theo danh sách.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip freeze > requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre></figure></section>
+      <nav class="turn"><a href="pip.html">Ga trước<b>pip</b></a><a href="conda.html">Ga sau<b>conda</b></a></nav></div>
+</article>
+</body>
+</html>

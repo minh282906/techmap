@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rattle | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rattle.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Rattle">
+  <meta property="og:description" content="Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rattle.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Rattle</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rattle</h1></div>
+      <p class="kana" lang="ja">ラトル</p>
+      <p class="lead">Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.</p>
+<p class="open-app"><a href="../#doc-rattle">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Bản nghiên cứu của Anthropic. Mỗi hàm ghi điều kiện đầu vào và kết quả cam kết bằng công thức toán, compiler kiểm tra chứng minh rồi mới cho build. Chứng minh đi tới tận file chạy, dành cho thời mà phần lớn code do AI viết.</p>
+      <section><h2>Lịch sử</h2><p>Anthropic đưa mã nguồn lên GitHub ngày 17/12/2026 dưới dạng bản nghiên cứu. Cú pháp và cách quản lý bộ nhớ theo Rust, phần chứng minh dựa trên nhiều năm nghiên cứu của giới học thuật như RustBelt và Iris.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm quen với Rattle</a><p>Hàm kèm lời cam kết; Định nghĩa thế nào là đúng; Đòi điều kiện ở người gọi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Điều kiện viết trong <code>requires</code> và <code>ensures</code> bằng AnTT, một ngôn ngữ chứng minh. Compiler tự lo phần lớn chứng minh về bộ nhớ, phần còn lại giao cho công cụ tự động hoặc người viết. Chỉ chứng minh được đúng điều đã ghi, ghi thiếu thì lỗi vẫn lọt.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu bằng <code>#![dialect(Rust)]</code> để viết gần như Rust, chưa cần điều kiện. Cờ <code>--unproved</code> build nhanh nhưng bỏ hết bảo đảm. Bộ công cụ còn lỗ hổng đã biết, nên đừng dùng để kiểm tra code lạ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tìm hiểu cách chứng minh phần mềm đúng, nghiên cứu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Sản phẩm thật: chính tác giả khuyên không dùng. Cần an toàn bộ nhớ thì chọn Rust.</dd></div><div><dt>Lưu ý</dt><dd>Bản nghiên cứu: ra mắt tháng 12/2026, không bảo trì, không nhận đóng góp.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chứng minh được code đúng, không chỉ chạy thử vài trường hợp</li><li>Cú pháp gần Rust</li><li>Kiểm tra được cả đoạn code unsafe</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Bản nghiên cứu, không được bảo trì</li><li>Chỉ chạy trên Linux x86-64, tự build mất 4 đến 6 giờ</li><li>Phải học thêm cách viết chứng minh</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ kiểu Rust, code đi kèm chứng minh</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>contract, requires, ensures, proof, AnTT, dependent types, formal verification, borrow checker, x86-64 Linux, research preview</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Rattle khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Chọn Rattle khi">Nghiên cứu cách chứng minh code đúng hoàn toàn</td><td data-l="Chọn Rust khi">Cần an toàn bộ nhớ mà vẫn làm việc bình thường</td></tr><tr><th scope="row"><a href="blood.html"><span class="code" aria-hidden="true">N<b>14</b></span><span>Blood</span></a></th>
+        <td data-l="Chọn Rattle khi">Tìm hiểu chứng minh phần mềm, có máy Linux mạnh</td><td data-l="Chọn Blood khi">Cài thử nhanh, viết app nhỏ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Làm quen với Rattle</h2>
+<section class="lesson"><h2>Hàm kèm lời cam kết</h2><p><code>ensures</code> ghi điều hàm phải bảo đảm: kết quả đúng bằng số lớn hơn trong hai số. <code>#[total]</code> nói hàm luôn chạy xong và không dừng vì lỗi. Compiler phải chứng minh được cả hai thì mới build.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">max</i>(x: <i class="k">u8</i>, y: <i class="k">u8</i>) -> <i class="k">u8</i>
+    <i class="k">ensures</i> { result ≡ specs.larger x y }
+{
+    <i class="k">if</i> x &lt; y { y } <i class="k">else</i> { x }
+}</code></pre></figure></section><section class="lesson"><h2>Định nghĩa thế nào là đúng</h2><p><code>specs.larger</code> ở trên nằm trong một file riêng, viết bằng AnTT. Dòng đầu nói nó nhận hai số tự nhiên và trả về một số, dòng sau nói cách tính. Người đọc chỉ cần kiểm tra phần ngắn này, còn chứng minh để máy lo.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</code></pre></figure></section><section class="lesson"><h2>Đòi điều kiện ở người gọi</h2><p><code>requires</code> bắt nơi gọi phải chứng minh vị trí nằm trong danh sách. Nhờ vậy hàm không cần kiểm tra lại lúc chạy mà vẫn không đọc nhầm bộ nhớ.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(&amp;<i class="k">self</i>, index: <i class="k">usize</i>) -> &amp;T
+    <i class="k">requires</i> { index &lt; length <i class="k">self</i>.now }
+    <i class="k">ensures</i> { specs.<i class="t">IsAt</i> <i class="k">self</i>.now index result.now }
+{
+    <i class="k">unsafe</i> { &amp;*<i class="k">self</i>.buffer.<i class="f">as_ptr</i>().<i class="f">add</i>(index) }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="blood.html">Ga trước<b>Blood</b></a><a href="pascal.html">Ga sau<b>Pascal</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angular | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ đầy đủ của Google để làm web lớn, mọi thứ có sẵn theo một cách thống nhất.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/angular.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Angular">
+  <meta property="og:description" content="Bộ đầy đủ của Google để làm web lớn, mọi thứ có sẵn theo một cách thống nhất.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/angular.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Angular</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Angular</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/angular/angular-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンギュラー</p>
+      <p class="lead">Bộ đầy đủ của Google để làm web lớn, mọi thứ có sẵn theo một cách thống nhất.</p>
+<p class="open-app"><a href="../#doc-angular">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Framework định sẵn cách làm, có dependency injection, router, form, HTTP client và CLI. Template compile AOT, change detection dựa trên signal.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Angular</a><p>Component và signal; Service và dependency injection; RxJS và signal</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Angular có container dependency injection: class khai báo thứ mình cần, framework cung cấp instance. Template được biên dịch AOT thành lệnh cập nhật DOM. Signal giúp framework biết chính xác phần nào cần cập nhật.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Nhớ hủy subscription của RxJS, ví dụ bằng async pipe hoặc takeUntilDestroyed, để tránh leak. Dự án mới nên dùng standalone component và signal, nhiều tài liệu cũ vẫn viết theo NgModule.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>counter.component.ts</figcaption><pre tabindex="0"><code>@<i class="f">Component</i>({
+  selector: <i class="s">"app-counter"</i>,
+  template: <i class="s">`&lt;button (click)="n.set(n() + 1)">{{ n() }}&lt;/button>`</i>,
+})
+<i class="k">export</i> <i class="k">class</i> <i class="t">CounterComponent</i> {
+  n = <i class="f">signal</i>(<i class="n">0</i>);
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Ứng dụng enterprise nhiều đội, vòng đời dài.</dd></div><div><dt>Không nên dùng khi</dt><dd>Prototype hoặc trang nhỏ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn gần đủ mọi thứ, quy ước thống nhất</li><li>Dependency injection có phân cấp</li><li>CLI schematics tự migrate giữa các phiên bản</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học lúc đầu, nhiều khái niệm</li><li>Bundle ban đầu lớn hơn Svelte, Vue</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework frontend trọn bộ, TypeScript-first</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>dependency injection, signal, RxJS, standalone component, AOT compilation, two-way binding, Angular CLI</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://angular.dev" target="_blank" rel="noopener">angular.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Angular khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Chọn Angular khi">Đội lớn cần khung thống nhất: DI, router, form có sẵn</td><td data-l="Chọn React khi">Muốn tự chọn router, form, state</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Chọn Angular khi">Ứng dụng doanh nghiệp lớn, bắt buộc TypeScript và quy ước chung</td><td data-l="Chọn Vue khi">Đội nhỏ, thêm dần vào trang có sẵn</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Chọn Angular khi">Đội lớn cần khung đầy đủ, quy ước cố định</td><td data-l="Chọn Svelte khi">Đội nhỏ muốn ít code và bundle nhỏ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Angular</h2>
+<section class="lesson"><h2>Component và signal</h2><p><code>signal</code> giữ state, <code>computed</code> suy ra giá trị. Template dùng <code>@if</code>, <code>@for</code> có sẵn. Component standalone là mặc định, không cần NgModule.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>@<i class="f">Component</i>({
+  selector: <i class="s">"app-cart"</i>,
+  template: <i class="s">`
+    @for (item of items(); track item.id) { &lt;li>{{ item.name }}&lt;/li> }
+    @empty { &lt;p>Cart is empty&lt;/p> }
+    &lt;b>{{ total() }}&lt;/b>`</i>
+})
+<i class="k">export</i> <i class="k">class</i> <i class="t">Cart</i> {
+  items = signal&lt;<i class="t">Item</i>[]>([]);
+  total = <i class="f">computed</i>(() => <i class="k">this</i>.<i class="f">items</i>().<i class="f">reduce</i>((s, i) => s + i.price, <i class="n">0</i>));
+  <i class="f">add</i>(item: <i class="t">Item</i>) { <i class="k">this</i>.items.<i class="f">update</i>((old) => [...old, item]); }
+}</code></pre></figure></section><section class="lesson"><h2>Service và dependency injection</h2><p>Service chứa logic dùng chung. <code>providedIn: "root"</code> tạo một instance cho cả app. <code>inject()</code> lấy ra ở nơi cần, khi test thì thay bằng bản giả.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>({ providedIn: <i class="s">"root"</i> })
+<i class="k">export</i> <i class="k">class</i> <i class="t">UserService</i> {
+  <i class="k">private</i> http = <i class="f">inject</i>(<i class="t">HttpClient</i>);
+  <i class="f">find</i>(id: string) { <i class="k">return</i> <i class="k">this</i>.http.get&lt;<i class="t">User</i>>(<i class="s">`/api/users/${id}`</i>); }
+}</code></pre></figure></section><section class="lesson"><h2>RxJS và signal</h2><p>HTTP trả về Observable, chỉ chạy khi có người subscribe. <code>toSignal</code> tự subscribe và tự hủy theo component. <code>switchMap</code> bỏ request cũ khi có giá trị mới.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>query = <i class="k">new</i> <i class="f">FormControl</i>(<i class="s">""</i>, { nonNullable: <i class="k">true</i> });
+results = <i class="f">toSignal</i>(<i class="k">this</i>.query.valueChanges.<i class="f">pipe</i>(
+  <i class="f">debounceTime</i>(<i class="n">300</i>),
+  <i class="f">distinctUntilChanged</i>(),
+  <i class="f">switchMap</i>((q) => <i class="k">this</i>.api.<i class="f">search</i>(q))
+), { initialValue: [] });</code></pre></figure></section>
+      <nav class="turn"><a href="vue.html">Ga trước<b>Vue</b></a><a href="svelte.html">Ga sau<b>Svelte</b></a></nav></div>
+</article>
+</body>
+</html>

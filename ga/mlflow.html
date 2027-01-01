@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLflow | Bản đồ công nghệ</title>
+  <meta name="description" content="Sổ thí nghiệm của người làm AI.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mlflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="MLflow">
+  <meta property="og:description" content="Sổ thí nghiệm của người làm AI.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mlflow.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">MLflow</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MLflow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mlflow.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムエルフロー</p>
+      <p class="lead">Sổ thí nghiệm của người làm AI.</p>
+<p class="open-app"><a href="../#doc-mlflow">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Lưu tham số, điểm số, file model của từng lần chạy để so sánh và làm lại được. Có kho quản lý phiên bản model, và phần theo dõi app dùng LLM.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MLflow</a><p>Ghi một lần chạy; Để nó tự ghi; Xem và so sánh</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi lần chạy ghi tham số và điểm vào một database, file lớn để ở kho riêng. Trang web đọc hai nơi đó để vẽ bảng so sánh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghi cả mã commit Git và phiên bản dữ liệu, thiếu chúng thì không làm lại được. Đặt tên experiment theo câu hỏi bạn đang trả lời. Server dùng chung phải có đăng nhập.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Huấn luyện nhiều lần, nhóm cần làm lại được kết quả.</dd></div><div><dt>Không nên dùng khi</dt><dd>Thử một lần rồi bỏ: ghi vào notebook là đủ.</dd></div><div><dt>Lưu ý</dt><dd>Weights & Biases: dịch vụ cloud làm việc tương tự.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>So sánh các lần chạy trên một trang web</li><li>Tự ghi với scikit-learn, PyTorch, XGBoost</li><li>Mã nguồn mở, tự chạy được</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dùng chung cho cả nhóm thì phải dựng server</li><li>Giao diện đơn giản hơn dịch vụ trả phí</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ghi lại mọi lần huấn luyện model</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>run, experiment, param, metric, artifact, autolog, model registry, tracing, evaluation</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://mlflow.org/docs/latest/" target="_blank" rel="noopener">mlflow.org/docs/latest/</a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng MLflow</h2>
+<section class="lesson"><h2>Ghi một lần chạy</h2><p>Ghi tham số trước, điểm số sau. Mọi thứ trong khối <code>with</code> thuộc cùng một lần chạy.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> mlflow
+mlflow.<i class="f">set_experiment</i>(<i class="s">"price-model"</i>)
+<i class="k">with</i> mlflow.<i class="f">start_run</i>(run_name=<i class="s">"baseline"</i>):
+    mlflow.<i class="f">log_params</i>({<i class="s">"depth"</i>: <i class="n">4</i>, <i class="s">"learning_rate"</i>: <i class="n">0.05</i>})
+    <i class="k">for</i> step, loss <i class="k">in</i> <i class="f">enumerate</i>([<i class="n">0.9</i>, <i class="n">0.5</i>, <i class="n">0.3</i>]):
+        mlflow.<i class="f">log_metric</i>(<i class="s">"loss"</i>, loss, step=step)</code></pre></figure></section><section class="lesson"><h2>Để nó tự ghi</h2><p><code>autolog</code> ghi tham số, điểm và cả model mà không phải viết từng dòng.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> mlflow
+<i class="k">from</i> sklearn.datasets <i class="k">import</i> load_diabetes
+<i class="k">from</i> sklearn.ensemble <i class="k">import</i> <i class="t">RandomForestRegressor</i>
+mlflow.<i class="f">autolog</i>()
+X, y = <i class="f">load_diabetes</i>(return_X_y=<i class="k">True</i>)
+<i class="k">with</i> mlflow.<i class="f">start_run</i>():
+    <i class="f">RandomForestRegressor</i>(n_estimators=<i class="n">100</i>, random_state=<i class="n">0</i>).<i class="f">fit</i>(X, y)</code></pre></figure></section><section class="lesson"><h2>Xem và so sánh</h2><p>Mở <code>http://localhost:5000</code>, chọn nhiều lần chạy rồi bấm Compare.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install mlflow
+mlflow ui --port <i class="n">5000</i></code></pre></figure></section>
+      <nav class="turn"><a href="huggingface.html">Ga trước<b>Hugging Face</b></a><a href="streamlit.html">Ga sau<b>Streamlit</b></a></nav></div>
+</article>
+</body>
+</html>

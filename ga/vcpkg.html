@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vcpkg | Bản đồ công nghệ</title>
+  <meta name="description" content="Tải và build thư viện cho C, C++.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vcpkg.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="vcpkg">
+  <meta property="og:description" content="Tải và build thư viện cho C, C++.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vcpkg.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">vcpkg</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>vcpkg</h1></div>
+      <p class="kana" lang="ja">ブイシーパッケージ</p>
+      <p class="lead">Tải và build thư viện cho C, C++.</p>
+<p class="open-app"><a href="../#doc-vcpkg">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Của Microsoft, mã nguồn mở, chạy trên Windows, Linux, macOS. Tải mã nguồn thư viện về build cho đúng máy bạn, rồi CMake hoặc Visual Studio tìm thấy ngay.</p>
+      <section><h2>Lịch sử</h2><p>Microsoft ra mắt năm 2016 cho Windows, năm 2018 thêm Linux và macOS.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng vcpkg</a><p>Cài vcpkg; Ghi thư viện vào dự án; Nối với CMake</p></li></ol></section>
+      <section><h2>Ngôn ngữ nào cài thư viện bằng gì</h2><dl><div><dt>Python</dt><dd>pip, uv, conda. Poetry cũng phổ biến, quản lý cả dự án và môi trường ảo.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn, Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven, Gradle. Scala còn có sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, đi kèm Rust.</dd></div><div><dt>Go</dt><dd>go get, go mod, có sẵn trong Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, qua lệnh dotnet.</dd></div><div><dt>Ruby</dt><dd>Bundler, RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Dự án cũ dùng CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub, flutter pub, có sẵn.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix và Rebar3, lấy gói từ Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi thư viện có một công thức gọi là port. vcpkg build theo triplet, tức hệ điều hành, loại chip và kiểu liên kết, ví dụ x64-windows. Kết quả được giữ lại để lần sau khỏi build.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghi thư viện vào vcpkg.json trong repo thay vì cài chung cho cả máy. Trỏ CMake tới file vcpkg.cmake. Trong CI bật binary caching, nếu không mỗi lần đều build lại từ đầu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án C, C++ cần vài thư viện ngoài.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần kho thư viện riêng có sẵn bản đã build cho cả công ty: Conan. Chỉ dùng trên Windows với GCC: MSYS2.</dd></div><div><dt>Lưu ý</dt><dd>Conan: cùng việc, mạnh hơn về chia sẻ bản đã build. C và C++ không có công cụ chính thức nào như Cargo.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hàng nghìn thư viện C, C++</li><li>Hợp với CMake và Visual Studio</li><li>Cùng cách làm trên ba hệ điều hành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Build từ mã nguồn nên lần đầu rất lâu</li><li>Tốn ổ đĩa</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Cài thư viện cho C, C++</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>vcpkg.json, manifest mode, triplet, port, baseline, toolchain file, binary caching, overlay port, Conan</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://learn.microsoft.com/vcpkg/" target="_blank" rel="noopener">learn.microsoft.com/vcpkg/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn vcpkg khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nuget.html"><span class="code" aria-hidden="true">S<b>30</b></span><span>NuGet</span></a></th>
+        <td data-l="Chọn vcpkg khi">Dự án C, C++</td><td data-l="Chọn NuGet khi">Dự án C#, F#</td></tr><tr><th scope="row"><a href="msys2.html"><span class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></th>
+        <td data-l="Chọn vcpkg khi">Thư viện ghi theo dự án, hợp cả MSVC</td><td data-l="Chọn MSYS2 khi">Cần cả GCC lẫn thư viện đã build sẵn trên Windows</td></tr><tr><th scope="row"><a href="cmake.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Chọn vcpkg khi">Tải thư viện về</td><td data-l="Chọn CMake khi">Điều khiển việc build</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng vcpkg</h2>
+<section class="lesson"><h2>Cài vcpkg</h2><p>Trên Windows chạy <code>bootstrap-vcpkg.bat</code> thay cho file <code>.sh</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+<i class="k">export</i> VCPKG_ROOT=~/vcpkg
+<i class="k">export</i> PATH=<i class="s">"$VCPKG_ROOT:$PATH"</i></code></pre></figure></section><section class="lesson"><h2>Ghi thư viện vào dự án</h2><p>Hai lệnh tạo ra <code>vcpkg.json</code>, nhớ commit.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vcpkg <i class="k">new</i> --application
+vcpkg add port fmt</code></pre></figure><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"dependencies"</i>: [
+    <i class="s">"fmt"</i>
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Nối với CMake</h2><p>CMake tự gọi vcpkg cài thư viện lúc cấu hình.</p><figure><figcaption>vcpkg</figcaption><pre tabindex="0"><code><i class="f">cmake_minimum_required</i>(VERSION <i class="n">3.20</i>)
+<i class="f">project</i>(hello CXX)
+<i class="f">find_package</i>(fmt CONFIG REQUIRED)
+<i class="f">add_executable</i>(hello main.cpp)
+<i class="f">target_link_libraries</i>(hello PRIVATE fmt::fmt)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cmake -B build -DCMAKE_TOOLCHAIN_FILE=<i class="s">"$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"</i>
+cmake --build build</code></pre></figure></section>
+      <nav class="turn"><a href="swiftpm.html">Ga trước<b>Swift Package Manager</b></a></nav></div>
+</article>
+</body>
+</html>

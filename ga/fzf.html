@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fzf | Bản đồ công nghệ</title>
+  <meta name="description" content="Ô tìm kiếm cho terminal, gõ gần đúng cũng ra.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fzf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="fzf">
+  <meta property="og:description" content="Ô tìm kiếm cho terminal, gõ gần đúng cũng ra.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fzf.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">fzf</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>fzf</h1></div>
+      <p class="kana" lang="ja">エフゼットエフ</p>
+      <p class="lead">Ô tìm kiếm cho terminal, gõ gần đúng cũng ra.</p>
+<p class="open-app"><a href="../#doc-fzf">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Gõ vài chữ là lọc được danh sách bất kỳ: file, lịch sử lệnh, nhánh Git, process. Nhận dữ liệu từ lệnh khác rồi trả lại dòng bạn chọn.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng fzf</a><p>Bật phím tắt; Ghép với lệnh khác; Chọn nhiều dòng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>fzf chấm điểm từng dòng theo mức khớp với chữ bạn gõ, rồi hiện dòng cao điểm nhất. Vì chỉ đọc chữ vào và in chữ ra nên ghép được với mọi lệnh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật phím tắt cho shell ngay sau khi cài, CTRL-R là thứ đáng dùng nhất. Thêm --preview để xem trước file. Lệnh xóa thì thêm bước xác nhận, đừng nối thẳng vào rm.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tìm lệnh cũ, mở file, đổi nhánh Git.</dd></div><div><dt>Không nên dùng khi</dt><dd>Tìm chữ bên trong file: ripgrep.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không cần gõ đúng từng chữ</li><li>Ghép với mọi lệnh khác</li><li>Nhanh kể cả với hàng trăm nghìn dòng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải tự ghép mới thấy hết cái hay</li><li>Cần nối vào shell để dùng phím tắt</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Tìm nhanh trong mọi danh sách ngay ở terminal</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>fuzzy search, CTRL-R, CTRL-T, ALT-C, --preview, --multi, FZF_DEFAULT_COMMAND, pipe</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://junegunn.github.io/fzf/" target="_blank" rel="noopener">junegunn.github.io/fzf/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn fzf khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ripgrep.html"><span class="code" aria-hidden="true">S<b>07</b></span><span>ripgrep (rg)</span></a></th>
+        <td data-l="Chọn fzf khi">Chọn một dòng từ danh sách</td><td data-l="Chọn ripgrep (rg) khi">Tìm chữ trong nội dung nhiều file</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng fzf</h2>
+<section class="lesson"><h2>Bật phím tắt</h2><p>Thêm một dòng vào file cấu hình shell.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>eval <i class="s">"$(fzf --bash)"</i>     <i class="c"># ~/.bashrc</i>
+source &lt;(fzf --zsh)      <i class="c"># ~/.zshrc</i>
+fzf --fish | source      <i class="c"># ~/.config/fish/config.fish</i></code></pre></figure><figure><figcaption>fzf</figcaption><pre tabindex="0"><code>CTRL-R   search command history
+CTRL-T   insert a file name
+ALT-C    change directory</code></pre></figure></section><section class="lesson"><h2>Ghép với lệnh khác</h2><p>Dòng chọn được trả về cho lệnh đứng ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vim <i class="s">"$(fzf)"</i>
+git <i class="k">switch</i> <i class="s">"$(git branch --format='%(refname:short)' | fzf)"</i>
+fzf --preview <i class="s">'head -n 50 {}'</i></code></pre></figure></section><section class="lesson"><h2>Chọn nhiều dòng</h2><p><code>--multi</code> cho chọn nhiều bằng phím Tab.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short | fzf --multi | awk <i class="s">'{print $2}'</i> | xargs git add</code></pre></figure></section>
+      <nav class="turn"><a href="fish.html">Ga trước<b>fish</b></a><a href="github-cli.html">Ga sau<b>GitHub CLI</b></a></nav></div>
+</article>
+</body>
+</html>

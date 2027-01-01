@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>itch.io | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi đăng game nhỏ miễn phí, hợp để khoe game đầu tay.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/itch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="itch.io">
+  <meta property="og:description" content="Nơi đăng game nhỏ miễn phí, hợp để khoe game đầu tay.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/itch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-phat-hanh">Phát hành</a><span aria-current="page">itch.io</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>itch.io</h1><img class="logo" src="../icons/itch.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イッチアイオー</p>
+      <p class="lead">Nơi đăng game nhỏ miễn phí, hợp để khoe game đầu tay.</p>
+<p class="open-app"><a href="../#doc-itch">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Đăng được game HTML5, Windows, macOS, Linux, Android. CLI butler đẩy delta patch theo channel, dễ tích hợp CI. Tự chọn tỷ lệ chia doanh thu.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên itch.io</a><p>Đăng game HTML5; butler; Trang game và bản thử</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Bạn tải file game lên hoặc dùng công cụ dòng lệnh butler, chỉ gửi phần khác biệt giữa hai phiên bản. Game HTML5 được nhúng chạy ngay trong trang. Người bán tự đặt giá và tỷ lệ chia cho itch.io.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bản web phải có index.html ở gốc file zip. Bản Windows chưa ký số có thể bị SmartScreen cảnh báo. Dùng butler trong CI để tự đăng bản mới.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>butler push build/web username/my-game:html5
+butler push build/windows username/my-game:windows</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bản thử nghiệm, game jam, nhờ người chơi thử, game HTML5.</dd></div><div><dt>Không nên dùng khi</dt><dd>Kênh doanh thu chính cho game thương mại lớn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Publish ngay, không qua quy trình duyệt dài</li><li>butler CLI đẩy delta từ CI</li><li>Tỷ lệ chia doanh thu tự chọn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Traffic tự nhiên thấp hơn Steam nhiều</li><li>Không có SDK matchmaking, achievement</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Marketplace mở cho indie game</dd></div><div><dt>License</dt><dd>Service (free)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>butler CLI, HTML5 embed, open revenue sharing, pay-what-you-want, game jam</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://itch.io" target="_blank" rel="noopener">itch.io</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn itch.io khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="epic.html"><span class="code" aria-hidden="true">P<b>07</b></span><span>Epic Games Store</span></a></th>
+        <td data-l="Chọn itch.io khi">Game thử nghiệm, đăng ngay không cần chờ duyệt</td><td data-l="Chọn Epic Games Store khi">Game đã hoàn thiện, nhắm thị trường đại chúng</td></tr><tr><th scope="row"><a href="steam.html"><span class="code" aria-hidden="true">P<b>08</b></span><span>Steam</span></a></th>
+        <td data-l="Chọn itch.io khi">Bản demo, game jam, muốn tự đặt mức chia cho nền tảng</td><td data-l="Chọn Steam khi">Bán game thương mại trên PC</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Phát hành trên itch.io</h2>
+<section class="lesson"><h2>Đăng game HTML5</h2><p>Nén thư mục build có <code>index.html</code> ở gốc, tải lên rồi chọn chơi trong trình duyệt. Đường dẫn trong game phải là tương đối, và phân biệt hoa thường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd dist &amp;&amp; zip -r ../game.zip .</code></pre></figure></section><section class="lesson"><h2>butler</h2><p>butler chỉ đẩy phần thay đổi. Mỗi nền tảng một channel, tên channel giúp itch nhận ra hệ điều hành.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>butler login
+butler push dist an/my-game:html5 --userversion <i class="n">1.2.0</i>
+butler push build/win an/my-game:windows
+butler status an/my-game</code></pre></figure></section><section class="lesson"><h2>Trang game và bản thử</h2><p>Để trang ở chế độ Restricted kèm mật khẩu hoặc key khi cần thử kín. GIF gameplay ngắn ở đầu trang có ích hơn mô tả dài. Devlog giúp người theo dõi biết có bản mới.</p></section>
+      <nav class="turn"><a href="chrome-web-store.html">Ga trước<b>Chrome Web Store</b></a><a href="epic.html">Ga sau<b>Epic Games Store</b></a></nav></div>
+</article>
+</body>
+</html>

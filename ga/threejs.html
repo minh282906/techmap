@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three.js | Bản đồ công nghệ</title>
+  <meta name="description" content="Hiện vật thể 3D xoay được ngay trên trang web.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/threejs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Three.js">
+  <meta property="og:description" content="Hiện vật thể 3D xoay được ngay trên trang web.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/threejs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Three.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Three.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/threejs/threejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スリージェイエス</p>
+      <p class="lead">Hiện vật thể 3D xoay được ngay trên trang web.</p>
+<p class="open-app"><a href="../#doc-threejs">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Lớp trừu tượng trên WebGL và WebGPU: scene graph, camera, light, material, loader glTF. React Three Fiber bọc lại cho React.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Three.js</a><p>Cảnh, camera, renderer; Nạp model; Hiệu năng và bộ nhớ</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Renderer duyệt scene graph mỗi frame, tính ma trận, sắp xếp rồi phát draw call xuống GPU. Mesh gồm geometry (đỉnh) và material (shader).</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Giảm draw call bằng InstancedMesh, nén model bằng Draco hoặc Meshopt. Phải gọi dispose cho geometry, texture vì GC không giải phóng bộ nhớ GPU.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cấu hình sản phẩm 3D, trực quan hóa, landing page tương tác.</dd></div><div><dt>Không nên dùng khi</dt><dd>Game 3D đầy đủ: engine như Godot, Unity.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thư viện 3D web phổ biến nhất</li><li>Nhiều ví dụ, loader, hậu kỳ có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không phải engine: thiếu physics, editor</li><li>API hay đổi giữa các bản</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện 3D trên trình duyệt</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WebGL, WebGPU, scene graph, mesh, shader, glTF, React Three Fiber</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://threejs.org" target="_blank" rel="noopener">threejs.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Three.js khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="d3.html"><span class="code" aria-hidden="true">F<b>25</b></span><span>D3.js</span></a></th>
+        <td data-l="Chọn Three.js khi">Cảnh 3D, model, ánh sáng bằng WebGL hoặc WebGPU</td><td data-l="Chọn D3.js khi">Biểu đồ, bản đồ dữ liệu 2D bằng SVG hoặc canvas</td></tr><tr><th scope="row"><a href="motion.html"><span class="code" aria-hidden="true">F<b>27</b></span><span>Motion</span></a></th>
+        <td data-l="Chọn Three.js khi">Cảnh 3D</td><td data-l="Chọn Motion khi">Chuyển động cho nút, thẻ, trang</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Three.js</h2>
+<section class="lesson"><h2>Cảnh, camera, renderer</h2><p>Ba thứ bắt buộc: scene chứa vật thể, camera chọn góc nhìn, renderer vẽ ra canvas. Giới hạn pixel ratio ở 2 để màn hình mật độ cao không quá tải.</p><figure><figcaption>Three.js</figcaption><pre tabindex="0"><code><i class="k">const</i> scene = <i class="k">new</i> THREE.<i class="f">Scene</i>();
+<i class="k">const</i> camera = <i class="k">new</i> THREE.<i class="f">PerspectiveCamera</i>(<i class="n">60</i>, innerWidth / innerHeight, <i class="n">0.1</i>, <i class="n">100</i>);
+camera.position.z = <i class="n">4</i>;
+<i class="k">const</i> renderer = <i class="k">new</i> THREE.<i class="f">WebGLRenderer</i>({ antialias: <i class="k">true</i> });
+renderer.<i class="f">setSize</i>(innerWidth, innerHeight);
+renderer.<i class="f">setPixelRatio</i>(<i class="t">Math</i>.<i class="f">min</i>(devicePixelRatio, <i class="n">2</i>));
+document.body.<i class="f">append</i>(renderer.domElement);
+<i class="k">const</i> cube = <i class="k">new</i> THREE.<i class="f">Mesh</i>(<i class="k">new</i> THREE.<i class="f">BoxGeometry</i>(), <i class="k">new</i> THREE.<i class="f">MeshStandardMaterial</i>({ color: <i class="s">"tomato"</i> }));
+scene.<i class="f">add</i>(cube, <i class="k">new</i> THREE.<i class="f">HemisphereLight</i>(<i class="s">"white"</i>, <i class="s">"gray"</i>, <i class="n">2</i>));
+renderer.<i class="f">setAnimationLoop</i>((time) => {
+  cube.rotation.y = time / <i class="n">1000</i>;
+  renderer.<i class="f">render</i>(scene, camera);
+});</code></pre></figure></section><section class="lesson"><h2>Nạp model</h2><p>Dùng định dạng glTF hoặc GLB. Nén bằng Draco hoặc Meshopt và giảm texture trước khi đưa lên web.</p><figure><figcaption>Three.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { GLTFLoader } <i class="k">from</i> <i class="s">"three/addons/loaders/GLTFLoader.js"</i>;
+<i class="k">import</i> { <i class="t">OrbitControls</i> } <i class="k">from</i> <i class="s">"three/addons/controls/OrbitControls.js"</i>;
+<i class="k">const</i> { scene: model } = <i class="k">await</i> <i class="k">new</i> <i class="f">GLTFLoader</i>().<i class="f">loadAsync</i>(<i class="s">"/chair.glb"</i>);
+scene.<i class="f">add</i>(model);
+<i class="k">new</i> <i class="f">OrbitControls</i>(camera, renderer.domElement);</code></pre></figure></section><section class="lesson"><h2>Hiệu năng và bộ nhớ</h2><p>Số draw call quan trọng hơn số đa giác. Vẽ nhiều vật giống nhau bằng <code>InstancedMesh</code>. Geometry, material, texture không tự giải phóng, phải gọi <code>dispose</code>.</p><figure><figcaption>Three.js</figcaption><pre tabindex="0"><code><i class="k">const</i> trees = <i class="k">new</i> THREE.<i class="f">InstancedMesh</i>(geometry, material, <i class="n">1000</i>);
+<i class="k">const</i> matrix = <i class="k">new</i> THREE.<i class="f">Matrix4</i>();
+<i class="k">for</i> (<i class="k">let</i> i = <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++) {
+  matrix.<i class="f">setPosition</i>(<i class="t">Math</i>.<i class="f">random</i>() * <i class="n">50</i>, <i class="n">0</i>, <i class="t">Math</i>.<i class="f">random</i>() * <i class="n">50</i>);
+  trees.<i class="f">setMatrixAt</i>(i, matrix);
+}
+scene.<i class="f">add</i>(trees);
+console.<i class="f">log</i>(renderer.info.render.calls);
+geometry.<i class="f">dispose</i>(); material.<i class="f">dispose</i>();</code></pre></figure></section>
+      <nav class="turn"><a href="tanstack-query.html">Ga trước<b>TanStack Query</b></a><a href="d3.html">Ga sau<b>D3.js</b></a></nav></div>
+</article>
+</body>
+</html>

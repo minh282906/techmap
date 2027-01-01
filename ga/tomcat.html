@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache Tomcat | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tomcat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Apache Tomcat">
+  <meta property="og:description" content="Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tomcat.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Apache Tomcat</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache Tomcat</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tomcat/tomcat-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トムキャット</p>
+      <p class="lead">Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.</p>
+<p class="open-app"><a href="../#doc-tomcat">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Nhận request HTTP rồi gọi code Java (Servlet, JSP) xử lý và trả kết quả. Triển khai bằng file .war. Spring Boot nhúng sẵn Tomcat, nên nhiều app Java đang dùng nó mà không cần cài riêng.</p>
+      <section><h2>Lịch sử</h2><p>James Duncan Davidson viết tại Sun Microsystems từ cuối năm 1998 làm bản mẫu cho chuẩn Servlet. Sun tặng code cho Apache Software Foundation năm 1999, bản Apache Tomcat đầu tiên mang số 3.0. Từ Tomcat 10, tên gói đổi từ javax sang jakarta vì Java EE được chuyển cho Eclipse Foundation và đổi tên thành Jakarta EE.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Tomcat</a><p>Một servlet nhỏ; Triển khai file .war; Đặt sau Apache HTTP Server hoặc Nginx; Tomcat nhúng trong Spring Boot</p></li></ol></section>
+      <section><h2>Apache HTTP Server và Tomcat khác gì nhau</h2><dl><div><dt>Là gì</dt><dd>HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói "Apache", họ thường nói về HTTP Server.</dd></div><div><dt>Viết bằng</dt><dd>HTTP Server viết bằng C. Tomcat viết bằng Java, cần cài Java mới chạy.</dd></div><div><dt>Chạy được</dt><dd>HTTP Server: file tĩnh, PHP qua module, chuyển tiếp cho app khác. Tomcat: Servlet, JSP, file .war, cũng trả được file tĩnh.</dd></div><div><dt>Cổng mặc định</dt><dd>HTTP Server dùng 80 và 443. Tomcat dùng 8080.</dd></div><div><dt>File cấu hình</dt><dd>HTTP Server: httpd.conf hoặc apache2.conf, .htaccess. Tomcat: server.xml, web.xml.</dd></div><div><dt>Vị trí thường gặp</dt><dd>HTTP Server đứng ngoài nhận khách, Tomcat đứng sau chạy code Java.</dd></div></dl></section><section><h2>Các bản còn được hỗ trợ</h2><dl><div><dt>Tomcat 11</dt><dd>Servlet 6.1, cần Java 17 trở lên. Bản đang phát triển chính.</dd></div><div><dt>Tomcat 10.1</dt><dd>Servlet 6.0, cần Java 11 trở lên. Dùng tên gói jakarta.*.</dd></div><div><dt>Tomcat 9</dt><dd>Servlet 4.0, cần Java 8 trở lên. Bản cuối dùng javax.*, hỗ trợ tới 31/03/2027.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Tomcat gồm Coyote nhận kết nối HTTP và Catalina chạy servlet. Mỗi request lấy một thread trong pool, mặc định tối đa 200, hết thread thì request phải chờ. Với Java 21 trở lên có thể dùng virtual thread thay cho pool này.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để Nginx hoặc Apache HTTP Server đứng trước lo HTTPS và file tĩnh. Xóa các app mẫu và khóa trang Manager trước khi đưa lên mạng. Dùng CATALINA_BASE riêng để nâng cấp Tomcat mà không đụng vào cấu hình.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web app Java: Spring Boot, Spring MVC, Servlet, JSP.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ có file tĩnh hoặc app không viết bằng Java: Nginx, Caddy.</dd></div><div><dt>Lưu ý</dt><dd>Apache HTTP Server: cùng tổ chức Apache nhưng là phần mềm khác, web server đa năng viết bằng C. Hai cái hay chạy chung, Apache HTTP Server đứng trước.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhẹ, ổn định, tài liệu nhiều</li><li>Nhúng thẳng vào app, đi kèm Spring Boot</li><li>Chạy được nhiều app .war trên một server</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ chạy ứng dụng Java</li><li>Không có đủ Jakarta EE như WildFly, GlassFish</li><li>Từ bản 10 đổi javax sang jakarta, app cũ phải chuyển đổi</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Servlet container, web server cho Java</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Servlet, JSP, WAR, webapps, server.xml, Catalina, Coyote, connector, embedded server, Jakarta EE, Tomcat Manager</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://tomcat.apache.org" target="_blank" rel="noopener">tomcat.apache.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div><div><dt>Định dạng file</dt><dd><a href="xml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Apache Tomcat để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spring-boot.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Dùng Apache Tomcat để">Nhận request HTTP cho app, thường được nhúng sẵn</td><td data-l="Dùng Spring Boot để">Viết app: route, dữ liệu, bảo mật</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Dùng Apache Tomcat để">Chạy app Java phía sau</td><td data-l="Dùng Nginx để">Lo HTTPS, file tĩnh và chia tải</td></tr><tr><th scope="row"><a href="apache.html"><span class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></th>
+        <td data-l="Dùng Apache Tomcat để">Chạy code Java phía sau, ở cổng 8080</td><td data-l="Dùng Apache HTTP Server để">Nhận khách từ ngoài: HTTPS, file tĩnh, nhiều tên miền</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Apache Tomcat khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gunicorn.html"><span class="code" aria-hidden="true">W<b>06</b></span><span>Gunicorn</span></a></th>
+        <td data-l="Chọn Apache Tomcat khi">App Java</td><td data-l="Chọn Gunicorn khi">App Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Tomcat</h2>
+<section class="lesson"><h2>Một servlet nhỏ</h2><p>Servlet là class nhận request và viết phản hồi. Tomcat đọc <code>@WebServlet</code> để biết đường dẫn nào gọi class nào. Tomcat 9 trở về trước dùng <code>javax.servlet</code> thay cho <code>jakarta.servlet</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code><i class="k">import</i> jakarta.servlet.annotation.<i class="t">WebServlet</i>;
+<i class="k">import</i> jakarta.servlet.http.*;
+<i class="k">import</i> java.io.IOException;
+@<i class="f">WebServlet</i>(<i class="s">"/hello"</i>)
+<i class="k">public</i> <i class="k">class</i> <i class="t">HelloServlet</i> <i class="k">extends</i> <i class="t">HttpServlet</i> {
+    @<i class="t">Override</i>
+    <i class="k">protected</i> <i class="k">void</i> <i class="f">doGet</i>(<i class="t">HttpServletRequest</i> req, <i class="t">HttpServletResponse</i> res) <i class="k">throws</i> IOException {
+        res.<i class="f">setContentType</i>(<i class="s">"text/plain; charset=UTF-8"</i>);
+        res.<i class="f">getWriter</i>().<i class="f">println</i>(<i class="s">"Hello from Tomcat"</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Triển khai file .war</h2><p>Chép file <code>.war</code> vào thư mục <code>webapps</code>, Tomcat tự giải nén và chạy. Tên file thành đường dẫn: <code>shop.war</code> mở ở <code>/shop</code>, <code>ROOT.war</code> mở ở <code>/</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mvn <i class="k">package</i>
+cp target/shop.war $CATALINA_BASE/webapps/
+$CATALINA_HOME/bin/startup.sh
+curl http://localhost:<i class="n">8080</i>/shop/hello</code></pre></figure></section><section class="lesson"><h2>Đặt sau Apache HTTP Server hoặc Nginx</h2><p>Server phía trước giữ cổng 443 và chứng chỉ HTTPS, rồi chuyển request vào cổng 8080. Truyền thêm header gốc để app biết khách dùng HTTPS và địa chỉ nào.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code># Apache HTTP Server: a2enmod proxy proxy_http headers
+ProxyPreserveHost On
+ProxyPass        / http://127.0.0.1:8080/
+ProxyPassReverse / http://127.0.0.1:8080/
+RequestHeader set X-Forwarded-Proto "https"</code></pre></figure><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code># Nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}</code></pre></figure></section><section class="lesson"><h2>Tomcat nhúng trong Spring Boot</h2><p>Thêm <code>spring-boot-starter-web</code> là Tomcat nằm luôn trong file <code>.jar</code>, chạy bằng <code>java -jar</code>, không cần cài server riêng. Chỉnh cổng và số thread trong <code>application.properties</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code>server.port=8080
+server.tomcat.threads.max=200
+server.forward-headers-strategy=framework</code></pre></figure></section>
+      <nav class="turn"><a href="iis.html">Ga trước<b>IIS</b></a><a href="gunicorn.html">Ga sau<b>Gunicorn</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cuDNN | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần chạy bên dưới giúp PyTorch và TensorFlow tính nhanh trên card NVIDIA.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cudnn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="cuDNN">
+  <meta property="og:description" content="Phần chạy bên dưới giúp PyTorch và TensorFlow tính nhanh trên card NVIDIA.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cudnn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">cuDNN</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>cuDNN</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/nvidia-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クーディーエヌエヌ</p>
+      <p class="lead">Phần chạy bên dưới giúp PyTorch và TensorFlow tính nhanh trên card NVIDIA.</p>
+<p class="open-app"><a href="../#doc-cudnn">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Bản cài đặt tối ưu của convolution, attention, normalization, pooling cho GPU NVIDIA. PyTorch, TensorFlow, JAX gọi nó phía dưới, bạn hiếm khi gọi trực tiếp.</p>
+      <section><h2>Lịch sử</h2><p>NVIDIA phát hành năm 2014 để các framework thời đó như Caffe không phải tự viết kernel cho từng đời GPU.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng cuDNN</a><p>cuDNN nằm ở đâu; benchmark; Kết quả lặp lại được; Lỗi cuDNN</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Với mỗi phép, cuDNN có nhiều thuật toán và chọn theo kích thước tensor cùng loại GPU. Framework gọi nó mỗi khi chạy layer tương ứng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt torch.backends.cudnn.benchmark = True khi kích thước đầu vào cố định để nó dò thuật toán nhanh nhất. Cần tái lập kết quả thì bật deterministic, đổi lại chậm hơn.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi việc train và chạy model trên GPU NVIDIA qua framework.</dd></div><div><dt>Không nên dùng khi</dt><dd>Tính toán GPU chung không phải mạng nơ-ron: CUDA, CuPy.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tự tăng tốc mà không phải sửa code</li><li>Tối ưu theo từng đời GPU</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ có trên GPU NVIDIA</li><li>Phải khớp phiên bản với framework</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện phép tính deep learning trên CUDA</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>convolution, attention, normalization, RNN, benchmark mode</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.nvidia.com/cudnn" target="_blank" rel="noopener">developer.nvidia.com/cudnn</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng cuDNN</h2>
+<section class="lesson"><h2>cuDNN nằm ở đâu</h2><p>PyTorch gọi cuDNN cho convolution và một số phép khác, còn nhân ma trận thì dùng cuBLAS. Bạn gần như không gọi trực tiếp. Gói pip của PyTorch đã kèm sẵn, không cần cài riêng.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+<i class="f">print</i>(torch.backends.cudnn.<i class="f">is_available</i>())
+<i class="f">print</i>(torch.backends.cudnn.<i class="f">version</i>())</code></pre></figure></section><section class="lesson"><h2>benchmark</h2><p>Với <code>benchmark = True</code>, lần đầu gặp một kích thước đầu vào, cuDNN thử nhiều thuật toán rồi nhớ cái nhanh nhất. Có lợi khi kích thước ảnh cố định; kích thước đổi liên tục thì lại chậm đi.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code>torch.backends.cudnn.benchmark = <i class="k">True</i>      <i class="c"># fixed input size</i>
+model = model.<i class="f">to</i>(memory_format=torch.channels_last)
+x = x.<i class="f">to</i>(memory_format=torch.channels_last)   <i class="c"># often faster for convolutions</i></code></pre></figure></section><section class="lesson"><h2>Kết quả lặp lại được</h2><p>Hai lần chạy có thể lệch nhau chút ít vì thứ tự cộng số thực khác nhau. Bật chế độ xác định khi cần so sánh thí nghiệm, đổi lại chậm hơn. Khác đời GPU hoặc phiên bản thì vẫn có thể lệch.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+os.environ[<i class="s">"CUBLAS_WORKSPACE_CONFIG"</i>] = <i class="s">":4096:8"</i>
+<i class="k">import</i> torch
+torch.<i class="f">manual_seed</i>(<i class="n">42</i>)
+torch.backends.cudnn.benchmark = <i class="k">False</i>
+torch.<i class="f">use_deterministic_algorithms</i>(<i class="k">True</i>)</code></pre></figure></section><section class="lesson"><h2>Lỗi cuDNN</h2><p><code>CUDNN_STATUS_NOT_INITIALIZED</code> hay <code>Unable to find a valid cuDNN algorithm</code> thường do hết VRAM hoặc lẫn phiên bản cuDNN trong hệ thống. Thử tắt cuDNN để biết lỗi có phải ở nó không, rồi kiểm tra <code>LD_LIBRARY_PATH</code>.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">with</i> torch.backends.cudnn.<i class="f">flags</i>(enabled=<i class="k">False</i>):
+    out = <i class="f">model</i>(x)</code></pre></figure></section>
+      <nav class="turn"><a href="cuda.html">Ga trước<b>CUDA</b></a><a href="tensorrt.html">Ga sau<b>TensorRT</b></a></nav></div>
+</article>
+</body>
+</html>

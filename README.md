@@ -13,10 +13,16 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 
 ## Chạy trên máy
 
-Web tĩnh, không có bước build. Mở `index.html`, hoặc chạy một server tĩnh:
+Web tĩnh, không cần cài gì. Mở `index.html`, hoặc chạy một server tĩnh:
 
 ```sh
 python -m http.server 8765
+```
+
+Sửa nội dung xong thì chạy lệnh này để cập nhật bản chữ, dành cho chatbot AI và máy tìm kiếm không chạy JavaScript:
+
+```sh
+node tao-trang.cjs
 ```
 
 ## Các file
@@ -34,6 +40,7 @@ python -m http.server 8765
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
 | `ban-do.html` | Bản đồ toàn mạng |
+| `tao-trang.cjs` | Tạo `ga/`, `sitemap.xml` và danh sách ga trong `index.html` từ nội dung ở trên |
 | `social-preview.png` | Ảnh xem trước khi chia sẻ link |
 | `icons/` | Logo không có trong kho icon, một số tự vẽ |
 | `favicon.svg`, `touch-icon.png` | Logo |

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI (Swagger) | Bản đồ công nghệ</title>
+  <meta name="description" content="Bản thực đơn của API: ghi rõ gọi được món gì, đưa vào gì, nhận lại gì.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenAPI (Swagger)">
+  <meta property="og:description" content="Bản thực đơn của API: ghi rõ gọi được món gì, đưa vào gì, nhận lại gì.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openapi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">OpenAPI (Swagger)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenAPI (Swagger)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/openapi/openapi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンエーピーアイ</p>
+      <p class="lead">Bản thực đơn của API: ghi rõ gọi được món gì, đưa vào gì, nhận lại gì.</p>
+<p class="open-app"><a href="../#doc-openapi">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Một file YAML hoặc JSON ghi API có địa chỉ nào, nhận và trả gì. Từ đó sinh ra trang tài liệu, code gọi API và bộ kiểm tra.</p>
+      <section><h2>Lịch sử</h2><p>Bắt đầu với tên Swagger, do Tony Tam làm tại Wordnik. Cuối năm 2015 SmartBear trao bản đặc tả cho OpenAPI Initiative thuộc Linux Foundation, và nó đổi tên thành OpenAPI.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenAPI</a><p>Mô tả một API; Để FastAPI sinh giúp; Sinh kiểu TypeScript</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>File gồm paths là các địa chỉ và components là các kiểu dùng chung, viết theo JSON Schema. Công cụ đọc file này: Swagger UI vẽ trang tài liệu, bộ sinh code tạo client, Postman nhập vào thành bộ request.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để framework sinh file từ code thay vì viết tay. Đặt operationId rõ ràng vì nó thành tên hàm trong client. Kiểm tra trong CI xem bản mới có làm hỏng client cũ không.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>API HTTP có người khác hoặc nhóm khác dùng.</dd></div><div><dt>Không nên dùng khi</dt><dd>GraphQL và gRPC: hai bên này đã có schema riêng.</dd></div><div><dt>Lưu ý</dt><dd>Swagger là tên cũ của chuẩn này. Nay OpenAPI là chuẩn, còn Swagger là bộ công cụ như Swagger UI, Swagger Editor.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tài liệu thử được ngay trên trang</li><li>Sinh client có kiểu cho nhiều ngôn ngữ</li><li>FastAPI, NestJS, ASP.NET Core tạo được file này</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Viết tay thì dài</li><li>Dễ lệch với code thật nếu không tự sinh</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chuẩn mô tả API HTTP</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Swagger UI, Swagger Editor, paths, components, operationId, JSON Schema, code generation, YAML</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.openapis.org" target="_blank" rel="noopener">www.openapis.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng OpenAPI (Swagger) để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Dùng OpenAPI (Swagger) để">File mô tả API đó để sinh tài liệu và code</td><td data-l="Dùng REST để">Cách thiết kế và gọi API</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng OpenAPI</h2>
+<section class="lesson"><h2>Mô tả một API</h2><p><code>paths</code> ghi địa chỉ, <code>components</code> ghi kiểu dùng chung. <code>$ref</code> trỏ tới kiểu đã khai báo để khỏi viết lại.</p><figure><figcaption>OpenAPI (Swagger)</figcaption><pre tabindex="0"><code>openapi: <i class="n">3.1.0</i>
+info: { title: <i class="t">Shop</i> API, version: <i class="n">1.0.0</i> }
+paths:
+  /products/{id}:
+    get:
+      operationId: getProduct
+      parameters:
+        - { name: id, in: path, required: <i class="k">true</i>, schema: { type: integer } }
+      responses:
+        <i class="s">"200"</i>:
+          description: <i class="t">The</i> product
+          content:
+            application/json:
+              schema: { $ref: <i class="s">"#/components/schemas/Product"</i> }
+        <i class="s">"404"</i>: { description: <i class="t">Not</i> found }
+components:
+  schemas:
+    <i class="t">Product</i>:
+      type: object
+      required: [id, name, price]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        price: { type: integer }</code></pre></figure></section><section class="lesson"><h2>Để FastAPI sinh giúp</h2><p>Viết hàm có kiểu là đủ. Chạy <code>fastapi dev</code>, mở <code>/docs</code> để thấy Swagger UI, <code>/openapi.json</code> là file mô tả.</p><figure><figcaption>OpenAPI (Swagger)</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>
+app = <i class="f">FastAPI</i>(title=<i class="s">"Shop API"</i>)
+<i class="k">class</i> <i class="f">Product</i>(<i class="t">BaseModel</i>):
+    id: int
+    name: str
+    price: int
+@app.<i class="f">get</i>(<i class="s">"/products/{id}"</i>)
+<i class="k">def</i> <i class="f">get_product</i>(id: int) -> <i class="t">Product</i>:
+    <i class="k">return</i> <i class="f">Product</i>(id=id, name=<i class="s">"Tea"</i>, price=<i class="n">30</i>)</code></pre></figure></section><section class="lesson"><h2>Sinh kiểu TypeScript</h2><p>Từ file mô tả ở trên, một lệnh tạo ra kiểu cho frontend. API đổi thì chạy lại, chỗ nào sai kiểu sẽ báo lỗi.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx openapi-typescript openapi.yaml -o api.d.ts</code></pre></figure></section>
+      <nav class="turn"><a href="rest.html">Ga trước<b>REST</b></a><a href="graphql.html">Ga sau<b>GraphQL</b></a></nav></div>
+</article>
+</body>
+</html>

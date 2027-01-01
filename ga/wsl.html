@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSL | Bản đồ công nghệ</title>
+  <meta name="description" content="Một chiếc máy Linux nằm gọn trong Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/wsl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WSL">
+  <meta property="og:description" content="Một chiếc máy Linux nằm gọn trong Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/wsl.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">WSL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WSL</h1></div>
+      <p class="kana" lang="ja">ダブリューエスエル</p>
+      <p class="lead">Một chiếc máy Linux nằm gọn trong Windows.</p>
+<p class="open-app"><a href="../#doc-wsl">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Windows Subsystem for Linux. Cài Ubuntu, Debian, Fedora như một app, dùng chung file và mạng với Windows. Bản 2 chạy kernel Linux thật trong máy ảo nhẹ. Docker Desktop chạy trên nó.</p>
+      <section><h2>Lịch sử</h2><p>Microsoft giới thiệu năm 2016, lúc đầu dịch lệnh Linux sang Windows. WSL 2 năm 2019 chuyển sang kernel Linux thật. Tháng 5/2025, Microsoft mở mã nguồn WSL.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng WSL</a><p>Cài đặt; Để code đúng chỗ; Giới hạn RAM và sao lưu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>WSL 2 là máy ảo nhẹ chạy kernel Linux, mỗi distro có ổ đĩa ảo riêng. File Windows hiện ở /mnt/c nhưng phải đi qua giao thức chia sẻ mạng nên chậm.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để code trong thư mục nhà của Linux, đừng để ở /mnt/c. Giới hạn RAM bằng file .wslconfig. Trước khi chạy wsl --unregister phải xuất bản sao lưu, vì lệnh này xóa sạch distro.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Lập trình viên dùng Windows mà chạy code trên server Linux.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ viết app Windows, hoặc máy ít RAM.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cài bằng một lệnh, không phải chia ổ cứng</li><li>Gần như mọi công cụ Linux đều chạy</li><li>VS Code mở thẳng thư mục trong WSL</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Đọc ghi file nằm trên ổ Windows rất chậm</li><li>Ăn nhiều RAM</li><li>Không thay được server Linux thật</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chạy Linux ngay trong Windows</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WSL 2, distro, wsl.exe, .wslconfig, wsl.conf, /mnt/c, WSLg, Hyper-V, VHDX, systemd</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://learn.microsoft.com/windows/wsl/" target="_blank" rel="noopener">learn.microsoft.com/windows/wsl/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WSL khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="msys2.html"><span class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></th>
+        <td data-l="Chọn WSL khi">Cần môi trường Linux thật</td><td data-l="Chọn MSYS2 khi">Ra file .exe cho Windows</td></tr><tr><th scope="row"><a href="virtualbox.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Chọn WSL khi">Cần lệnh Linux trên Windows</td><td data-l="Chọn VirtualBox khi">Cần màn hình desktop, snapshot</td></tr><tr><th scope="row"><a href="hyper-v.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>23</b></span><span>Hyper-V</span></a></th>
+        <td data-l="Chọn WSL khi">Chỉ cần Linux để gõ lệnh và code</td><td data-l="Chọn Hyper-V khi">Cần cả máy ảo, chọn hệ điều hành tùy ý</td></tr><tr><th scope="row"><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></th>
+        <td data-l="Chọn WSL khi">Vẫn cần Windows hằng ngày</td><td data-l="Chọn Linux (Ubuntu) khi">Máy chỉ dùng để lập trình, hoặc là server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng WSL</h2>
+<section class="lesson"><h2>Cài đặt</h2><p>Mở PowerShell bằng quyền quản trị, cài xong khởi động lại máy. Không chọn gì thì được Ubuntu.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wsl --install
+wsl --list --online
+wsl --install -d <i class="t">Debian</i>
+wsl --list --verbose</code></pre></figure></section><section class="lesson"><h2>Để code đúng chỗ</h2><p>Thư mục nhà của Linux nhanh hơn <code>/mnt/c</code> nhiều lần. <code>explorer.exe .</code> mở nó trong Windows.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd ~ &amp;&amp; mkdir -p code &amp;&amp; cd code
+git clone https://github.com/example/shop.git
+cd shop
+code .
+explorer.exe .</code></pre></figure></section><section class="lesson"><h2>Giới hạn RAM và sao lưu</h2><p>Lưu file dưới đây thành <code>.wslconfig</code> trong thư mục người dùng Windows rồi tắt WSL để áp dụng.</p><figure><figcaption>WSL</figcaption><pre tabindex="0"><code>[wsl2]
+memory=6GB
+processors=4</code></pre></figure><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wsl --shutdown
+wsl --export <i class="t">Ubuntu</i> D:\backup\ubuntu.tar
+wsl --import <i class="t">Ubuntu2</i> D:\wsl\ubuntu2 D:\backup\ubuntu.tar</code></pre></figure></section>
+      <nav class="turn"><a href="ghostty.html">Ga trước<b>Ghostty</b></a><a href="cargo.html">Ga sau<b>Cargo</b></a></nav></div>
+</article>
+</body>
+</html>

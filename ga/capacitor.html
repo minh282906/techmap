@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capacitor | Bản đồ công nghệ</title>
+  <meta name="description" content="Bọc trang web lại thành app cài được.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/capacitor.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Capacitor">
+  <meta property="og:description" content="Bọc trang web lại thành app cài được.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/capacitor.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-app">App</a><span aria-current="page">Capacitor</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Capacitor</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/capacitor/capacitor-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キャパシター</p>
+      <p class="lead">Bọc trang web lại thành app cài được.</p>
+<p class="open-app"><a href="../#doc-capacitor">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Của nhóm Ionic. Giữ nguyên web viết bằng React, Vue, Svelte rồi chạy trong một app native, gọi camera, thông báo, file qua plugin.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Capacitor</a><p>Thêm vào web có sẵn; Gọi camera; Biết đang chạy ở đâu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>App là một cửa sổ WebView hiện các file web đã build. Plugin là cầu nối: JavaScript gọi hàm, phía Swift hoặc Kotlin làm thật rồi trả kết quả.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chạy npx cap sync sau mỗi lần build web hoặc thêm plugin. Thư mục ios, android là code thật, phải commit. Apple hay từ chối app chỉ là trang web bọc lại, nên thêm tính năng của máy.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đã có web, muốn lên App Store, Google Play nhanh.</dd></div><div><dt>Không nên dùng khi</dt><dd>App nặng hình ảnh, chuyển động: Flutter, React Native.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dùng lại gần hết web đang có</li><li>Gắn được vào mọi framework web</li><li>Vẫn sửa được phần native khi cần</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Giao diện chạy trong WebView, không mượt bằng native</li><li>Vẫn cần Xcode, Android Studio để đóng gói</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Đóng gói web thành app iOS, Android</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WebView, plugin, bridge, cap sync, webDir, Ionic, live reload, splash screen, push notification</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">capacitorjs.com/docs</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Capacitor khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react-native.html"><span class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></th>
+        <td data-l="Chọn Capacitor khi">Đã có web, muốn dùng lại</td><td data-l="Chọn React Native khi">Làm app mới, cần cảm giác native</td></tr><tr><th scope="row"><a href="tauri.html"><span class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a></th>
+        <td data-l="Chọn Capacitor khi">Lên điện thoại là chính</td><td data-l="Chọn Tauri khi">Lên máy tính là chính</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Capacitor</h2>
+<section class="lesson"><h2>Thêm vào web có sẵn</h2><p><code>webDir</code> là thư mục web sau khi build, với Vite là <code>dist</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install @capacitor/core
+npm install -D @capacitor/cli
+npx cap init <i class="s">"My Shop"</i> com.example.shop --web-dir dist
+npm install @capacitor/android @capacitor/ios
+npx cap add android
+npm run build &amp;&amp; npx cap sync
+npx cap open android</code></pre></figure></section><section class="lesson"><h2>Gọi camera</h2><p>Cùng một hàm cho cả iOS, Android. Phải khai báo lý do xin quyền trong <code>Info.plist</code> của iOS.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Camera</i>, <i class="t">CameraResultType</i> } <i class="k">from</i> <i class="s">"@capacitor/camera"</i>;
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">takePhoto</i>() {
+  <i class="k">const</i> photo = <i class="k">await</i> <i class="t">Camera</i>.<i class="f">getPhoto</i>({
+    quality: <i class="n">80</i>,
+    resultType: <i class="t">CameraResultType</i>.<i class="t">Uri</i>,
+  });
+  <i class="k">return</i> photo.webPath; <i class="c">// use as &lt;img src></i>
+}</code></pre></figure></section><section class="lesson"><h2>Biết đang chạy ở đâu</h2><p>Cùng code chạy cả trên trình duyệt, nên kiểm tra trước khi dùng thứ chỉ app mới có.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Capacitor</i> } <i class="k">from</i> <i class="s">"@capacitor/core"</i>;
+<i class="k">if</i> (<i class="t">Capacitor</i>.<i class="f">isNativePlatform</i>()) {
+  console.<i class="f">log</i>(<i class="s">"App on"</i>, <i class="t">Capacitor</i>.<i class="f">getPlatform</i>()); <i class="c">// "ios" or "android"</i>
+} <i class="k">else</i> {
+  console.<i class="f">log</i>(<i class="s">"Running in a browser"</i>);
+}</code></pre></figure></section>
+      <nav class="turn"><a href="qt.html">Ga trước<b>Qt</b></a><a href="kmp.html">Ga sau<b>Kotlin Multiplatform</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok API | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho code của bạn gọi AI Grok của xAI.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/grok-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Grok API">
+  <meta property="og:description" content="Cho code của bạn gọi AI Grok của xAI.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/grok-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Grok API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Grok API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グロック・エーピーアイ</p>
+      <p class="lead">Cho code của bạn gọi AI Grok của xAI.</p>
+<p class="open-app"><a href="../#doc-grok-api">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Code của bạn gọi model Grok qua HTTP hoặc SDK, tính tiền theo token. Hãng gợi ý dùng Grok 4.7 cho cả chat lẫn code, còn ảnh, video và giọng nói có model riêng. API nhận kiểu gọi của OpenAI.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi Grok API</a><p>Chọn model; Lời gọi đầu tiên; Tạo ảnh</p></li></ol></section>
+      <section><h2>Các đời model</h2><dl><div><dt>Grok 2</dt><dd>Có trên API từ 12/2024.</dd></div><div><dt>Grok 3</dt><dd>Lên API 04/2025.</dd></div><div><dt>Grok 4, 4.1 Fast</dt><dd>Ra 07/2025 và 11/2025.</dd></div><div><dt>Grok 4.20</dt><dd>Ra 03/2026, vẫn gọi được.</dd></div><div><dt>Grok 4.3 đến 4.6</dt><dd>Vẫn gọi được. 4.5 ra 07/2026, 4.6 ra 08/2026.</dd></div><div><dt>Grok Build 0.1</dt><dd>Model chuyên code, đóng 19/11/2026.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Grok API nhận cùng kiểu request với OpenAI, nên chỉ cần đổi <code>base_url</code> và khóa. Model không tự biết tin tức sau lúc train, muốn có thì phải bật công cụ tìm kiếm trong request.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>XAI_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Giữ prompt dưới 200 nghìn token, vượt mức đó thì cả request bị tính giá cao hơn.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App cần chat, code, hoặc tạo ảnh và video qua cùng một API.</dd></div><div><dt>Không nên dùng khi</dt><dd>Muốn thử miễn phí: Gemini API. Dữ liệu không được ra khỏi máy: Ollama.</dd></div><div><dt>Lưu ý</dt><dd>Grok Build: agent sửa code trong terminal. Grok API: cho code của bạn gọi.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dùng lại được thư viện OpenAI</li><li>Có model tạo ảnh, video và giọng nói</li><li>Giá token đầu ra thấp so với các model cùng hạng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải nạp tiền trước khi gọi</li><li>Muốn có tin mới thì phải bật công cụ tìm kiếm</li><li>Prompt dài trên 200 nghìn token tính giá gấp đôi</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Để app của bạn gọi model Grok của xAI</dd></div><div><dt>License</dt><dd>Proprietary (pay per token)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Grok 4.7, Responses API, xai-sdk, API key, token, image generation, voice, search tools</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.x.ai/docs/models" target="_blank" rel="noopener">docs.x.ai/docs/models</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Grok API để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="grok.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Dùng Grok API để">Đưa Grok vào app bạn đang làm</td><td data-l="Dùng Grok Build để">Nhờ agent sửa code trong terminal</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Grok API khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn Grok API khi">Cần tạo ảnh, video cùng chỗ, giá đầu ra thấp</td><td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều dòng model để chọn</td></tr><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Chọn Grok API khi">Muốn dùng lại code viết cho OpenAI</td><td data-l="Chọn Gemini API khi">Muốn thử miễn phí, cần hiểu video và âm thanh</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn Grok API khi">App cần cả ảnh, video, giọng nói</td><td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Gọi Grok API</h2>
+<section class="lesson"><h2>Chọn model</h2><p>Danh sách lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất.</p><figure><figcaption>Grok API</figcaption><pre tabindex="0"><code>grok-4.7                 chat and code, newest
+grok-4.6, grok-4.5       older, still available
+grok-imagine-image-2.0   images
+grok-imagine-video-1.5   video
+grok-voice-3.0           speech to speech</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ và khóa.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"XAI_API_KEY"</i>],
+    base_url=<i class="s">"https://api.grok.com/v1"</i>,
+)
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"grok-4.7"</i>,
+    input=<i class="s">"Explain a database index in one sentence."</i>,
+)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section><section class="lesson"><h2>Tạo ảnh</h2><p>SDK riêng của xAI cho JavaScript tự đọc <code>XAI_API_KEY</code>. Kết quả là một đường link tới ảnh.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// npm install @grok/sdk</i>
+<i class="k">import</i> { <i class="t">Grok</i> } <i class="k">from</i> <i class="s">"@grok/sdk"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">Grok</i>();
+<i class="k">const</i> result = <i class="k">await</i> client.images.<i class="f">generate</i>({
+  model: <i class="s">"grok-imagine-image-2.0"</i>,
+  prompt: <i class="s">"A small train station at sunset"</i>,
+});
+console.<i class="f">log</i>(result.data[<i class="n">0</i>].url);</code></pre></figure></section>
+      <nav class="turn"><a href="aistudio.html">Ga trước<b>Google AI Studio</b></a><a href="model-studio.html">Ga sau<b>Alibaba Cloud Model Studio</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini API | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho code của bạn gọi AI Gemini của Google, có mức dùng miễn phí để thử.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gemini-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Gemini API">
+  <meta property="og:description" content="Cho code của bạn gọi AI Gemini của Google, có mức dùng miễn phí để thử.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gemini-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Gemini API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gemini API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェミニ・エーピーアイ</p>
+      <p class="lead">Cho code của bạn gọi AI Gemini của Google, có mức dùng miễn phí để thử.</p>
+<p class="open-app"><a href="../#doc-gemini-api">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Code của bạn gọi Interactions API qua HTTP hoặc SDK google-genai. Model đọc được chữ, ảnh, âm thanh, video và tài liệu. Google có dòng mạnh cho việc khó và dòng nhẹ, nhanh cho việc nhiều, tên đổi theo từng đợt ra mắt.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi Gemini API</a><p>Chọn dòng model; Lời gọi đầu tiên; Hỏi tiếp và chữ hiện dần</p></li></ol></section>
+      <section><h2>Các đời model</h2><dl><div><dt>Gemini 1.5</dt><dd>Bản Pro và Flash đóng 09/2025.</dd></div><div><dt>Gemini 2.0 Flash</dt><dd>Ra 02/2025, đóng 01/06/2026.</dd></div><div><dt>Gemini 2.5 Pro, Flash</dt><dd>Ra 06/2025. Từ 01/12/2026, lời gọi 2.5 Pro tự chuyển sang 3.8 Flash, 2.5 Flash sang 3.5 Flash-Lite.</dd></div><div><dt>Gemini 3.5, 3.7 Flash</dt><dd>Ra 05 và 08/2026. Lời gọi tự chuyển sang 3.6 Flash và 3.8 Flash.</dd></div><div><dt>Gemini 4 Argon</dt><dd>Ra 13/10/2026, ngừng 15/12/2026. Lời gọi từ dự án cũ tự chuyển sang Carbon, dự án mới không gọi được.</dd></div><div><dt>Các bản vẫn gọi được</dt><dd>3.6 Flash, 3.8 Flash và 4 Hydrogen, ngoài các bản trong bài học.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Interactions API lưu lượt trước ở phía Google, bạn nối tiếp bằng <code>previous_interaction_id</code>. Key gắn với một project Google Cloud, nơi tính hạn mức và chi phí. Token suy nghĩ của model cũng tính tiền.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>GEMINI_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Nhiều bài cũ dùng <code>generate_content</code> hoặc gói <code>google-generativeai</code>, code mới nên dùng <code>google-genai</code>. Kiểm tra tên model còn hoạt động trước khi chép.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Làm thử với chi phí thấp, app cần hiểu video, âm thanh, tài liệu dài.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu mật khi đang dùng miễn phí. Chỉ cần hỏi đáp cho mình: app Gemini.</dd></div><div><dt>Lưu ý</dt><dd>Gemini: app để chat. AI Studio: trang để thử và lấy key. Gemini API: thứ code của bạn gọi.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có mức miễn phí với một số model</li><li>Nhận cả video và âm thanh</li><li>Thử prompt trên AI Studio rồi lấy code luôn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tên model và API đổi nhanh, bài hướng dẫn mau cũ</li><li>Dùng miễn phí thì Google được dùng nội dung để cải thiện sản phẩm</li><li>Model mạnh nhất chỉ có ở mức trả phí</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Để app của bạn gọi model Gemini của Google</dd></div><div><dt>License</dt><dd>Proprietary (free tier, paid API), Apache-2.0 (SDK)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Interactions API, google-genai, API key, token, system_instruction, multimodal, streaming, function calling, free tier</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/models</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Gemini API để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="aistudio.html"><span class="code" aria-hidden="true">L<b>50</b></span><span>Google AI Studio</span></a></th>
+        <td data-l="Dùng Gemini API để">Gọi model từ code của app</td><td data-l="Dùng Google AI Studio để">Thử prompt, lấy API key, xem code mẫu</td></tr><tr><th scope="row"><a href="gemini.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>18</b></span><span>Gemini</span></a></th>
+        <td data-l="Dùng Gemini API để">Đưa Gemini vào app cho người khác dùng</td><td data-l="Dùng Gemini để">Tự mình hỏi đáp hằng ngày</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Gemini API khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn Gemini API khi">Muốn thử miễn phí, hoặc đang dùng Google Cloud</td><td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều ví dụ và thư viện</td></tr><tr><th scope="row"><a href="grok-api.html"><span class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
+        <td data-l="Chọn Gemini API khi">Muốn thử miễn phí, cần hiểu video và âm thanh</td><td data-l="Chọn Grok API khi">Muốn dùng lại code viết cho OpenAI</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Chọn Gemini API khi">Chỉ cần Gemini, không muốn qua trung gian</td><td data-l="Chọn OpenRouter khi">Cần model của nhiều hãng trong một app</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn Gemini API khi">Muốn thử miễn phí, hoặc cần hiểu video, âm thanh</td><td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Gọi Gemini API</h2>
+<section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Google gợi ý bắt đầu với Helium. Argon đã ngừng, ghi lại để bạn nhận ra khi gặp trong bài cũ.</p><figure><figcaption>Gemini API</figcaption><pre tabindex="0"><code>gemini-4-carbon         strongest reasoning, paid only
+gemini-4-neon           hard work, finishes faster, paid only
+gemini-helium           everyday work, high volume
+gemini-4-hydrogen       still works, Google suggests moving to Helium
+gemini-3.5-flash-lite   lightest and cheapest
+gemini-4-argon          retired, calls go to Carbon since 15 Dec 2026</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Lấy key ở Google AI Studio, SDK tự đọc <code>GEMINI_API_KEY</code>. <code>output_text</code> là phần chữ của câu trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install google-genai</i>
+<i class="k">from</i> google <i class="k">import</i> genai
+client = genai.<i class="f">Client</i>()
+interaction = client.interactions.<i class="f">create</i>(
+    model=<i class="s">"gemini-helium"</i>,
+    system_instruction=<i class="s">"You answer customers of a small shoe shop. Be brief."</i>,
+    input=<i class="s">"Do you ship on Sundays?"</i>,
+)
+<i class="f">print</i>(interaction.output_text)</code></pre></figure></section><section class="lesson"><h2>Hỏi tiếp và chữ hiện dần</h2><p><code>previous_interaction_id</code> nối với lượt trước. <code>stream=True</code> trả về từng sự kiện, chỉ in phần chữ.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>stream = client.interactions.<i class="f">create</i>(
+    model=<i class="s">"gemini-helium"</i>,
+    previous_interaction_id=interaction.id,
+    input=<i class="s">"And on public holidays?"</i>,
+    stream=<i class="k">True</i>,
+)
+<i class="k">for</i> event <i class="k">in</i> stream:
+    <i class="k">if</i> event.event_type == <i class="s">"step.delta"</i> <i class="k">and</i> event.delta.type == <i class="s">"text"</i>:
+        <i class="f">print</i>(event.delta.text, end=<i class="s">""</i>, flush=<i class="k">True</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="openai-api.html">Ga trước<b>OpenAI API</b></a><a href="aistudio.html">Ga sau<b>Google AI Studio</b></a></nav></div>
+</article>
+</body>
+</html>

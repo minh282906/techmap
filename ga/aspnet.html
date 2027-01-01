@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASP.NET Core | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ khung của Microsoft để làm web và API bằng C#.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/aspnet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ASP.NET Core">
+  <meta property="og:description" content="Bộ khung của Microsoft để làm web và API bằng C#.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/aspnet.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">ASP.NET Core</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ASP.NET Core</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/dotnetcore/dotnetcore-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーエスピードットネット</p>
+      <p class="lead">Bộ khung của Microsoft để làm web và API bằng C#.</p>
+<p class="open-app"><a href="../#doc-aspnet">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Middleware pipeline trên Kestrel, dependency injection có sẵn. Có Minimal API, MVC, SignalR, gRPC. EF Core làm ORM.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ASP.NET Core</a><p>Minimal API; Vòng đời service; EF Core</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Kestrel là web server tích hợp sẵn. Request đi qua pipeline middleware theo đúng thứ tự khai báo trong Program.cs. Dependency injection có sẵn với ba vòng đời: Singleton, Scoped (theo request) và Transient.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>UseAuthentication phải đứng trước UseAuthorization. Đừng inject service Scoped như DbContext vào Singleton. Với EF Core, dùng AsNoTracking cho truy vấn chỉ đọc.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Program.cs</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>();
+<i class="k">var</i> app = builder.<i class="f">Build</i>();
+app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> (int id, <i class="t">AppDb</i> db) =>
+    <i class="k">await</i> db.<i class="t">Users</i>.<i class="f">FindAsync</i>(id) <i class="k">is</i> { } user ? <i class="t">Results</i>.<i class="f">Ok</i>(user) : <i class="t">Results</i>.<i class="f">NotFound</i>());
+app.<i class="f">Run</i>();</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Backend .NET, hệ thống dùng Azure hoặc Active Directory.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đội không có kinh nghiệm C#.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Throughput cao với Kestrel</li><li>DI, configuration, logging tích hợp sẵn</li><li>SignalR và gRPC chính thức</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hệ sinh thái gắn với .NET</li><li>Phiên bản STS vòng đời ngắn, phải nâng cấp đều</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web framework đa nền tảng của .NET</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Kestrel, middleware pipeline, Minimal API, MVC, Razor, Blazor, SignalR, Entity Framework Core</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://dotnet.microsoft.com/apps/aspnet" target="_blank" rel="noopener">dotnet.microsoft.com/apps/aspnet</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng ASP.NET Core để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dotnet.html"><span class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Dùng ASP.NET Core để">Web, API, app thời gian thực</td><td data-l="Dùng .NET để">App console, desktop, công cụ dòng lệnh</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ASP.NET Core khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spring-boot.html"><span class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Chọn ASP.NET Core khi">Đội C#, Azure, dùng Entity Framework Core</td><td data-l="Chọn Spring Boot khi">Đội Java, Kotlin, hạ tầng JVM</td></tr><tr><th scope="row"><a href="ktor.html"><span class="code" aria-hidden="true">B<b>23</b></span><span>Ktor</span></a></th>
+        <td data-l="Chọn ASP.NET Core khi">Cần framework trọn bộ có auth, ORM, tooling chính chủ</td><td data-l="Chọn Ktor khi">Viết Kotlin, chia sẻ code với app Android</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ASP.NET Core</h2>
+<section class="lesson"><h2>Minimal API</h2><p>Mỗi endpoint là một hàm, tham số tự lấy từ route, query, body hoặc dependency injection. <code>TypedResults</code> giữ kiểu trả về cho OpenAPI.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>(o => o.<i class="f">UseNpgsql</i>(builder.<i class="t">Configuration</i>.<i class="f">GetConnectionString</i>(<i class="s">"Db"</i>)));
+<i class="k">var</i> app = builder.<i class="f">Build</i>();
+app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> <i class="t">Task</i>&lt;<i class="t">Results</i>&lt;<i class="t">Ok</i>&lt;<i class="t">User</i>>, <i class="t">NotFound</i>>> (int id, <i class="t">AppDb</i> db) =>
+    <i class="k">await</i> db.<i class="t">Users</i>.<i class="f">FindAsync</i>(id) <i class="k">is</i> { } user ? <i class="t">TypedResults</i>.<i class="f">Ok</i>(user) : <i class="t">TypedResults</i>.<i class="f">NotFound</i>());
+app.<i class="f">Run</i>();</code></pre></figure></section><section class="lesson"><h2>Vòng đời service</h2><p>Singleton sống suốt app, Scoped theo request, Transient mỗi lần lấy. Không đưa service Scoped như <code>DbContext</code> vào Singleton.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code>builder.<i class="t">Services</i>.<i class="t">AddSingleton</i>&lt;IClock, <i class="t">SystemClock</i>>();
+builder.<i class="t">Services</i>.<i class="t">AddScoped</i>&lt;<i class="t">OrderService</i>>();
+builder.<i class="t">Services</i>.<i class="t">AddHttpClient</i>&lt;<i class="t">GitHubClient</i>>(c => c.<i class="t">BaseAddress</i> = <i class="f">new</i>(<i class="s">"https://api.github.com"</i>));</code></pre></figure></section><section class="lesson"><h2>EF Core</h2><p>Thêm <code>AsNoTracking</code> khi chỉ đọc. Chọn đúng cột bằng <code>Select</code> thay vì kéo cả entity.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> recent = <i class="k">await</i> db.<i class="t">Orders</i>.<i class="f">AsNoTracking</i>()
+    .<i class="f">Where</i>(o => o.<i class="t">CreatedAt</i> > since)
+    .<i class="f">OrderByDescending</i>(o => o.<i class="t">CreatedAt</i>)
+    .<i class="f">Select</i>(o => <i class="k">new</i> { o.<i class="t">Id</i>, <i class="t">Customer</i> = o.<i class="t">Customer</i>.<i class="t">Name</i>, o.<i class="t">Total</i> })
+    .<i class="f">Take</i>(<i class="n">20</i>).<i class="f">ToListAsync</i>();</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet ef migrations add <i class="t">AddOrders</i>
+dotnet ef database update</code></pre></figure></section>
+      <nav class="turn"><a href="dotnet.html">Ga trước<b>.NET</b></a><a href="laravel.html">Ga sau<b>Laravel</b></a></nav></div>
+</article>
+</body>
+</html>

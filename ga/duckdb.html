@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuckDB | Bản đồ công nghệ</title>
+  <meta name="description" content="Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/duckdb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="DuckDB">
+  <meta property="og:description" content="Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/duckdb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">DuckDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>DuckDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/duckdb/duckdb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ダックデービー</p>
+      <p class="lead">Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.</p>
+<p class="open-app"><a href="../#doc-duckdb">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Giống SQLite nhưng dành cho phân tích: không cần server, hỏi thẳng file CSV, Parquet, JSON bằng SQL. Dùng trong Python, R, Node.js, dòng lệnh, cả trong trình duyệt.</p>
+      <section><h2>Lịch sử</h2><p>Mark Raasveldt và Hannes Mühleisen làm ở viện nghiên cứu CWI tại Amsterdam, công bố năm 2019. Bản 1.0 ra tháng 6/2024.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng DuckDB</a><p>Hỏi thẳng file CSV; Dùng trong Python; Đổi CSV sang Parquet</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu lưu theo cột và xử lý từng khối vài nghìn giá trị, dùng hết các nhân CPU. Với Parquet, nó chỉ đọc đúng cột và đoạn cần tới.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đổi CSV dùng nhiều lần sang Parquet để hỏi nhanh hơn. Nhiều chương trình cùng đọc thì mở ở chế độ chỉ đọc. Đặt memory_limit khi chạy chung máy với việc khác.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Phân tích file vài GB trên laptop, báo cáo, notebook.</dd></div><div><dt>Không nên dùng khi</dt><dd>App web nhiều người ghi: PostgreSQL. Dữ liệu cả công ty: BigQuery, ClickHouse.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không cần cài server, không phải nạp dữ liệu trước</li><li>Xử lý được file lớn hơn RAM</li><li>Trao đổi nhanh với pandas, Polars</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Một lúc chỉ một chương trình được ghi vào file</li><li>Không hợp làm database cho web nhiều người dùng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Database phân tích chạy ngay trong máy bạn</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>columnar, vectorized execution, Parquet, read_csv, extension, MotherDuck, DuckDB-Wasm, out-of-core</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://duckdb.org/docs/" target="_blank" rel="noopener">duckdb.org/docs/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn DuckDB khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Chọn DuckDB khi">Một người, một máy</td><td data-l="Chọn ClickHouse khi">Nhiều người hỏi cùng lúc, dữ liệu đổ vào liên tục</td></tr><tr><th scope="row"><a href="bigquery.html"><span class="code" aria-hidden="true">D<b>18</b></span><span>BigQuery</span></a></th>
+        <td data-l="Chọn DuckDB khi">File trên máy mình</td><td data-l="Chọn BigQuery khi">Dữ liệu chung cả công ty, hàng TB</td></tr><tr><th scope="row"><a href="sqlite.html"><span class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Chọn DuckDB khi">Tính tổng, gộp trên hàng triệu dòng</td><td data-l="Chọn SQLite khi">Lưu dữ liệu của app, ghi từng dòng nhỏ</td></tr><tr><th scope="row"><a href="spark.html"><span class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a></th>
+        <td data-l="Chọn DuckDB khi">Một máy là đủ</td><td data-l="Chọn Apache Spark khi">Cần cả cụm máy</td></tr><tr><th scope="row"><a href="pandas.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Chọn DuckDB khi">Quen SQL, file lớn hơn RAM</td><td data-l="Chọn pandas khi">Cần sửa từng bước bằng Python</td></tr><tr><th scope="row"><a href="polars.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>08</b></span><span>Polars</span></a></th>
+        <td data-l="Chọn DuckDB khi">Thích viết bằng SQL</td><td data-l="Chọn Polars khi">Thích viết bằng Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng DuckDB</h2>
+<section class="lesson"><h2>Hỏi thẳng file CSV</h2><p>Tên file đặt ở chỗ tên bảng. Kiểu dữ liệu được tự đoán.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> city, <i class="f">COUNT</i>(*) AS orders, <i class="f">SUM</i>(total) AS revenue
+<i class="k">FROM</i> <i class="s">'orders.csv'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> city
+<i class="k">ORDER</i> <i class="k">BY</i> revenue DESC;</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>duckdb -c <i class="s">"SELECT COUNT(*) FROM 'orders/*.parquet'"</i></code></pre></figure></section><section class="lesson"><h2>Dùng trong Python</h2><p>DuckDB thấy luôn biến DataFrame trong code. <code>.df()</code> trả kết quả về pandas.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> duckdb
+<i class="k">import</i> pandas <i class="k">as</i> pd
+orders = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"total"</i>: [<i class="n">50</i>, <i class="n">20</i>, <i class="n">30</i>]})
+result = duckdb.<i class="f">sql</i>(<i class="s">"""
+    SELECT city, SUM(total) AS revenue
+    FROM orders
+    GROUP BY city
+    ORDER BY revenue DESC
+"""</i>).<i class="f">df</i>()
+<i class="f">print</i>(result)</code></pre></figure></section><section class="lesson"><h2>Đổi CSV sang Parquet</h2><p>File Parquet nhỏ hơn và đọc nhanh hơn nhiều, vì lưu theo cột và có nén.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">COPY</i> (<i class="k">SELECT</i> * <i class="k">FROM</i> <i class="s">'orders.csv'</i>)
+TO <i class="s">'orders.parquet'</i> (FORMAT parquet);</code></pre></figure></section>
+      <nav class="turn"><a href="clickhouse.html">Ga trước<b>ClickHouse</b></a><a href="bigquery.html">Ga sau<b>BigQuery</b></a></nav></div>
+</article>
+</body>
+</html>

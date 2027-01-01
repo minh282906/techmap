@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RStudio | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rstudio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="RStudio">
+  <meta property="og:description" content="Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rstudio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-editor">Editor & IDE</a><span aria-current="page">RStudio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>RStudio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rstudio/rstudio-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アールスタジオ</p>
+      <p class="lead">Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.</p>
+<p class="open-app"><a href="../#doc-rstudio">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">IDE của Posit cho ngôn ngữ R: khung code, console, danh sách biến và biểu đồ nằm chung một màn hình. Chạy được cả Python, viết báo cáo bằng Quarto hoặc R Markdown. Có bản cài trên máy và bản Server mở qua trình duyệt.</p>
+      <section><h2>Lịch sử</h2><p>Ra mắt tháng 2/2011, do công ty RStudio của J.J. Allaire làm, khi người dùng R phần lớn còn gõ lệnh trong cửa sổ console đơn giản. Năm 2022 công ty đổi tên thành Posit để nói rõ họ làm cả Python, còn IDE vẫn giữ tên RStudio. Cùng năm đó bản desktop chuyển từ Qt sang Electron.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm việc trong RStudio</a><p>Bốn khung màn hình; Phím tắt đáng nhớ; Project và đường dẫn</p></li><li><a class="" href="#chuong-2">Từ code tới báo cáo</a><p>Báo cáo bằng Quarto; Dừng lại để tìm lỗi; Khóa phiên bản package</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>RStudio không chứa R mà gọi bản R đã cài trên máy, nên đổi phiên bản R thì không phải cài lại IDE. Mỗi cửa sổ giữ một phiên R: biến còn đó cho tới khi khởi động lại phiên. Bản desktop dựng trên Electron.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tạo Project cho mỗi việc để đường dẫn luôn tính từ thư mục gốc, thay cho setwd(). Tắt mục lưu và nạp lại .RData, rồi khởi động lại phiên và chạy lại từ đầu trước khi gửi kết quả cho ai. Khóa phiên bản package bằng renv.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>analysis.R</figcaption><pre tabindex="0"><code>scores &lt;- <i class="f">c</i>(<i class="n">7</i>, <i class="n">9</i>, <i class="n">5</i>, <i class="n">8</i>)
+<i class="f">mean</i>(scores)
+<i class="f">summary</i>(scores)
+<i class="f">hist</i>(scores)   <i class="c"># opens in the Plots pane</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thống kê, phân tích dữ liệu, nghiên cứu, dạy học bằng R.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án chủ yếu dùng Python hoặc làm web: VS Code, PyCharm.</dd></div><div><dt>Lưu ý</dt><dd>Positron: IDE mới hơn của cùng công ty Posit, làm cho cả R lẫn Python. RStudio vẫn được phát triển song song.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Xem bảng, biến và biểu đồ ngay cạnh code</li><li>Xuất báo cáo HTML, PDF, Word từ code</li><li>Bản mã nguồn mở miễn phí, chạy trên Windows, macOS, Linux</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mạnh nhất với R, ngôn ngữ khác thì kém editor đa năng</li><li>Phải cài R riêng</li><li>Ít extension hơn VS Code nhiều</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>IDE dành cho R</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Posit, Console, Environment pane, Plots pane, .Rproj, Quarto, R Markdown, knitr, renv, Shiny, RStudio Server</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://posit.co/products/open-source/rstudio" target="_blank" rel="noopener">posit.co/products/open-source/rstudio</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="r.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>02</b></span><span>R</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn RStudio khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jupyter.html"><span class="code" aria-hidden="true">E<b>15</b></span><span>Jupyter</span></a></th>
+        <td data-l="Chọn RStudio khi">Làm chủ yếu bằng R, muốn script, biến, biểu đồ và báo cáo trong một IDE</td><td data-l="Chọn Jupyter khi">Làm chủ yếu bằng Python, hoặc muốn kết quả nằm ngay dưới từng ô code</td></tr><tr><th scope="row"><a href="spyder.html"><span class="code" aria-hidden="true">E<b>17</b></span><span>Spyder</span></a></th>
+        <td data-l="Chọn RStudio khi">Làm bằng R</td><td data-l="Chọn Spyder khi">Làm bằng Python</td></tr><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Chọn RStudio khi">R là việc chính, cài xong là dùng được ngay</td><td data-l="Chọn VS Code khi">Dùng nhiều ngôn ngữ, R chỉ là một phần</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Làm việc trong RStudio</h2>
+<section class="lesson"><h2>Bốn khung màn hình</h2><p>Trên trái là file code, dưới trái là Console chạy lệnh ngay. Trên phải liệt kê biến đang có, dưới phải hiện biểu đồ, file và trợ giúp. Chạy đoạn này rồi xem <code>scores</code> xuất hiện ở khung Environment.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>scores &lt;- <i class="f">c</i>(<i class="t">An</i> = <i class="n">7</i>, <i class="t">Binh</i> = <i class="n">9</i>, <i class="t">Chi</i> = <i class="n">5</i>)
+<i class="f">mean</i>(scores)
+<i class="f">names</i>(scores)[scores > <i class="n">6</i>]
+<i class="f">barplot</i>(scores)   <i class="c"># drawn in the Plots pane</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1] 7
+[1] "An"   "Binh"</samp></pre></figure></section><section class="lesson"><h2>Phím tắt đáng nhớ</h2><p>Mac thay <code>Ctrl</code> bằng <code>Command</code>, <code>Alt</code> bằng <code>Option</code>, riêng khởi động lại phiên là <code>Command+Shift+0</code>. Dùng nhiều nhất là <code>Ctrl+Enter</code>, chạy đúng dòng đang đứng.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>Ctrl+Enter         run the current line or selection
+Alt+-              insert &lt;-
+Ctrl+Shift+M       insert the pipe
+Ctrl+Shift+K       render the document
+Ctrl+Shift+F10     restart the R session
+F1                 help for the function at the cursor</code></pre></figure></section><section class="lesson"><h2>Project và đường dẫn</h2><p>File <code>.Rproj</code> đánh dấu thư mục gốc. Mở project thì R đứng sẵn ở đó, nên viết đường dẫn ngắn và máy khác cũng chạy được. Tránh <code>setwd()</code> với đường dẫn riêng của máy bạn.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>dir.<i class="f">create</i>(<i class="s">"data"</i>, showWarnings = <i class="k">FALSE</i>)
+write.<i class="f">csv</i>(data.<i class="f">frame</i>(name = <i class="f">c</i>(<i class="s">"An"</i>, <i class="s">"Binh"</i>), score = <i class="f">c</i>(<i class="n">7</i>, <i class="n">9</i>)),
+          <i class="s">"data/scores.csv"</i>, row.names = <i class="k">FALSE</i>)
+students &lt;- read.<i class="f">csv</i>(<i class="s">"data/scores.csv"</i>)
+students[students$score > <i class="n">8</i>, ]</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>  name score
+2 Binh     9</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Từ code tới báo cáo</h2>
+<section class="lesson"><h2>Báo cáo bằng Quarto</h2><p>File <code>.qmd</code> gồm phần đầu YAML, chữ Markdown và các ô code. Bấm Render là RStudio chạy code rồi ghép kết quả vào báo cáo. Đổi <code>format</code> thành <code>pdf</code> hoặc <code>docx</code> để ra loại file khác.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>---
+title: "Scores"
+format: html
+---
+## Average
+```{r}
+scores &lt;- c(7, 9, 5)
+mean(scores)
+```</code></pre></figure></section><section class="lesson"><h2>Dừng lại để tìm lỗi</h2><p>Bấm vào lề trái cạnh số dòng để đặt breakpoint, hoặc chèn <code>browser()</code> vào hàm. Khi dừng, gõ <code>n</code> để đi tiếp một dòng, <code>Q</code> để thoát. Lỗi có thể bắt bằng <code>tryCatch</code>.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>average &lt;- <i class="f">function</i>(x) {
+  <i class="c"># browser()          # uncomment to pause here</i>
+  <i class="k">if</i> (<i class="f">length</i>(x) == <i class="n">0</i>) <i class="f">stop</i>(<i class="s">"no data"</i>)
+  <i class="f">sum</i>(x) / <i class="f">length</i>(x)
+}
+<i class="f">average</i>(<i class="f">c</i>(<i class="n">7</i>, <i class="n">9</i>, <i class="n">5</i>))
+<i class="f">tryCatch</i>(<i class="f">average</i>(<i class="f">c</i>()), error = <i class="f">function</i>(e) <i class="f">conditionMessage</i>(e))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1] 7
+[1] "no data"</samp></pre></figure></section><section class="lesson"><h2>Khóa phiên bản package</h2><p><code>renv</code> cài package riêng cho từng project và ghi phiên bản vào <code>renv.lock</code>. Người khác mở project, chạy <code>renv::restore()</code> là có đúng bộ đó.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>install.<i class="f">packages</i>(<i class="s">"renv"</i>)
+renv::<i class="f">init</i>()        <i class="c"># start using renv in this project</i>
+renv::<i class="f">snapshot</i>()    <i class="c"># write versions to renv.lock</i>
+renv::<i class="f">restore</i>()     <i class="c"># install what renv.lock lists</i></code></pre></figure></section>
+      <nav class="turn"><a href="jupyter.html">Ga trước<b>Jupyter</b></a><a href="spyder.html">Ga sau<b>Spyder</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zsh | Bản đồ công nghệ</title>
+  <meta name="description" content="Giống Bash nhưng gợi ý lệnh tốt hơn, là mặc định trên máy Mac.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/zsh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Zsh">
+  <meta property="og:description" content="Giống Bash nhưng gợi ý lệnh tốt hơn, là mặc định trên máy Mac.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/zsh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">Zsh</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zsh</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zsh/zsh-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ズィーシェル</p>
+      <p class="lead">Giống Bash nhưng gợi ý lệnh tốt hơn, là mặc định trên máy Mac.</p>
+<p class="open-app"><a href="../#doc-zsh">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Shell gần tương thích Bash, mạnh về completion lập trình được, extended globbing và line editor (ZLE). Login shell mặc định của macOS.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Zsh</a><p>File .zshrc; Glob mở rộng; Khác Bash ở đâu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Khi mở, Zsh đọc .zshrc để nạp alias, plugin và prompt. Hệ thống completion biết tham số của từng lệnh. Khác Bash, biến không đặt trong nháy sẽ không bị tách theo dấu cách theo mặc định.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Script có shebang bash thì vẫn chạy bằng Bash dù bạn đang dùng Zsh. Trên macOS, thêm PATH vào .zshrc hoặc .zprofile, không phải .bashrc.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>~/.zshrc</figcaption><pre tabindex="0"><code>autoload -<i class="t">Uz</i> compinit &amp;&amp; compinit
+<i class="k">export</i> PATH=<i class="s">"$HOME/.local/bin:$PATH"</i>
+alias gs=<i class="s">"git status"</i>
+setopt HIST_IGNORE_ALL_DUPS</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Interactive shell trên máy dev.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script cần chạy được ở nhiều máy: viết bằng POSIX sh hoặc Bash.</dd></div><div><dt>Lưu ý</dt><dd>Oh My Zsh là bộ cấu hình cho Zsh, không phải bản thân Zsh.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hệ completion theo ngữ cảnh rất mạnh</li><li>Extended globbing, history dùng chung giữa session</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không có sẵn trên server và image tối giản</li><li>Khác Bash ở word splitting, chỉ số array bắt đầu từ 1</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Unix shell tối ưu cho tương tác</dd></div><div><dt>License</dt><dd>MIT-style</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>tab completion, globbing, prompt theme, plugin, Oh My Zsh, .zshrc, macOS default shell</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.zsh.org" target="_blank" rel="noopener">www.zsh.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Zsh khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Chọn Zsh khi">Shell tương tác hằng ngày với completion tốt và plugin</td><td data-l="Chọn Bash khi">Viết script chạy trên server và CI, cần có sẵn hầu như ở mọi Linux</td></tr><tr><th scope="row"><a href="pwsh.html"><span class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a></th>
+        <td data-l="Chọn Zsh khi">Terminal trên macOS, Linux, quen cú pháp Unix</td><td data-l="Chọn PowerShell khi">Máy Windows, hoặc cần một shell giống nhau trên cả ba hệ điều hành</td></tr><tr><th scope="row"><a href="fish.html"><span class="code" aria-hidden="true">S<b>22</b></span><span>fish</span></a></th>
+        <td data-l="Chọn Zsh khi">Muốn gần Bash, nhiều plugin</td><td data-l="Chọn fish khi">Muốn dùng ngay, không cấu hình</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Zsh</h2>
+<section class="lesson"><h2>File .zshrc</h2><p><code>.zshrc</code> chạy mỗi lần mở shell tương tác. Bật hệ thống gợi ý bằng <code>compinit</code>, và lưu lịch sử chung cho mọi cửa sổ.</p><figure><figcaption>Zsh</figcaption><pre tabindex="0"><code>autoload -<i class="t">Uz</i> compinit &amp;&amp; compinit
+HISTSIZE=<i class="n">50000</i> SAVEHIST=<i class="n">50000</i> HISTFILE=~/.zsh_history
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS AUTO_CD
+alias gs=<i class="s">'git status --short'</i>
+<i class="k">export</i> EDITOR=nvim
+typeset -U path
+path=(~/.local/bin $path)</code></pre></figure></section><section class="lesson"><h2>Glob mở rộng</h2><p><code>**</code> tìm trong mọi thư mục con. Phần trong ngoặc là bộ lọc: <code>.</code> là file, <code>/</code> là thư mục, <code>om</code> xếp theo thời gian sửa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ls **<i class="c">/*.ts(.om[1,5])      # five most recently changed
+ls -d *(/)                # folders only
+ls **/</i>*(.<i class="t">Lm</i>+<i class="n">10</i>)           <i class="c"># files over 10 MB</i></code></pre></figure></section><section class="lesson"><h2>Khác Bash ở đâu</h2><p>Zsh không tách từ khi mở biến không có nháy, và mảng bắt đầu từ 1. Glob không khớp gì thì báo lỗi. Vì vậy script dùng chung nên viết cho Bash với shebang rõ ràng.</p><figure><figcaption>Zsh</figcaption><pre tabindex="0"><code>files=(a.txt b.txt)
+echo $files[<i class="n">1</i>]        <i class="c"># a.txt</i>
+text=<i class="s">"one two"</i>
+print -l $text        <i class="c"># one line; print -l ${=text} splits it</i></code></pre></figure></section>
+      <nav class="turn"><a href="bash.html">Ga trước<b>Bash</b></a><a href="pwsh.html">Ga sau<b>PowerShell</b></a></nav></div>
+</article>
+</body>
+</html>

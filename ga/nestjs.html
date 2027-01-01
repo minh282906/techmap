@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NestJS | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ khung có sẵn cách sắp xếp code cho server JavaScript lớn, nhiều người làm.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nestjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="NestJS">
+  <meta property="og:description" content="Bộ khung có sẵn cách sắp xếp code cho server JavaScript lớn, nhiều người làm.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nestjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">NestJS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NestJS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nestjs/nestjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネストジェイエス</p>
+      <p class="lead">Bộ khung có sẵn cách sắp xếp code cho server JavaScript lớn, nhiều người làm.</p>
+<p class="open-app"><a href="../#doc-nestjs">Mở ga này trên bản đồ công nghệ</a></p>
+      <p class="what">Kiến trúc module, controller, provider với dependency injection và decorator TypeScript. Chạy trên Express hoặc Fastify. Hỗ trợ GraphQL, WebSocket, message broker.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng NestJS</a><p>Module, controller, service; DTO và ValidationPipe; Guard</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Ứng dụng chia thành module. Controller nhận request, provider chứa nghiệp vụ và được inject qua constructor. Request đi qua middleware, guard, interceptor, pipe rồi mới tới handler. Bên dưới mặc định dùng Express, đổi sang Fastify được.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật ValidationPipe toàn cục để validate DTO. Circular dependency giữa các module thường là dấu hiệu nên tách lại ranh giới, thay vì dùng forwardRef.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>users.controller.ts</figcaption><pre tabindex="0"><code>@<i class="f">Controller</i>(<i class="s">"users"</i>)
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersController</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> <i class="k">readonly</i> users: <i class="t">UsersService</i>) {}
+  @<i class="f">Get</i>(<i class="s">":id"</i>)
+  @<i class="f">UseGuards</i>(<i class="t">AuthGuard</i>)
+  <i class="f">findOne</i>(@<i class="f">Param</i>(<i class="s">"id"</i>, <i class="t">ParseIntPipe</i>) id: number) {
+    <i class="k">return</i> <i class="k">this</i>.users.<i class="f">findOne</i>(id);
+  }
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Backend TypeScript lớn, nhiều đội.</dd></div><div><dt>Không nên dùng khi</dt><dd>API vài endpoint hoặc serverless cần cold start thấp.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dependency injection và module boundary rõ</li><li>Guard, interceptor, pipe gom phần xử lý dùng chung</li><li>Hỗ trợ microservice transport</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều boilerplate, phụ thuộc decorator metadata</li><li>Khó học hơn Express</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework backend có cấu trúc cho Node.js</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>module, controller, provider, dependency injection, decorator, guard, interceptor, microservices</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://nestjs.com" target="_blank" rel="noopener">nestjs.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="express.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn NestJS khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Chọn NestJS khi">Đội lớn cần module, dependency injection, quy ước chung</td><td data-l="Chọn Express khi">API nhỏ, muốn tự quyết cấu trúc</td></tr><tr><th scope="row"><a href="fastify.html"><span class="code" aria-hidden="true">B<b>05</b></span><span>Fastify</span></a></th>
+        <td data-l="Chọn NestJS khi">Nhóm lớn cần cấu trúc chung</td><td data-l="Chọn Fastify khi">Thích gọn, tự sắp xếp code</td></tr><tr><th scope="row"><a href="spring-boot.html"><span class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Chọn NestJS khi">Đội TypeScript, muốn kiến trúc giống Spring</td><td data-l="Chọn Spring Boot khi">Cần hệ sinh thái JVM, transaction phức tạp, xử lý đa luồng</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng NestJS</h2>
+<section class="lesson"><h2>Module, controller, service</h2><p>Controller nhận request, service chứa logic, module khai báo ai dùng được gì. Nest tự tạo và truyền service qua constructor.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>()
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersService</i> {
+  <i class="k">private</i> users = <i class="k">new</i> <i class="t">Map</i>&lt;string, <i class="t">User</i>>();
+  <i class="f">find</i>(id: string) {
+    <i class="k">const</i> user = <i class="k">this</i>.users.<i class="f">get</i>(id);
+    <i class="k">if</i> (!user) <i class="k">throw</i> <i class="k">new</i> <i class="f">NotFoundException</i>();
+    <i class="k">return</i> user;
+  }
+}
+@<i class="f">Controller</i>(<i class="s">"users"</i>)
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersController</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> <i class="k">readonly</i> users: <i class="t">UsersService</i>) {}
+  @<i class="f">Get</i>(<i class="s">":id"</i>) <i class="f">find</i>(@<i class="f">Param</i>(<i class="s">"id"</i>) id: string) { <i class="k">return</i> <i class="k">this</i>.users.<i class="f">find</i>(id); }
+}
+@<i class="f">Module</i>({ controllers: [<i class="t">UsersController</i>], providers: [<i class="t">UsersService</i>] })
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersModule</i> {}</code></pre></figure></section><section class="lesson"><h2>DTO và ValidationPipe</h2><p><code>ValidationPipe</code> kiểm tra body theo decorator trên DTO. <code>whitelist</code> bỏ các trường không khai báo.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">class</i> <i class="t">CreateUserDto</i> {
+  @<i class="f">IsEmail</i>() email: string;
+  @<i class="f">IsInt</i>() @<i class="f">Min</i>(<i class="n">13</i>) age: number;
+}
+<i class="c">// main.ts</i>
+app.<i class="f">useGlobalPipes</i>(<i class="k">new</i> <i class="f">ValidationPipe</i>({ whitelist: <i class="k">true</i>, transform: <i class="k">true</i> }));</code></pre></figure></section><section class="lesson"><h2>Guard</h2><p>Guard quyết định request có được vào handler không, hợp cho đăng nhập và phân quyền.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>()
+<i class="k">export</i> <i class="k">class</i> <i class="t">AuthGuard</i> <i class="k">implements</i> <i class="t">CanActivate</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> jwt: <i class="t">JwtService</i>) {}
+  <i class="k">async</i> <i class="f">canActivate</i>(context: <i class="t">ExecutionContext</i>) {
+    <i class="k">const</i> req = context.<i class="f">switchToHttp</i>().<i class="f">getRequest</i>();
+    <i class="k">const</i> token = req.headers.authorization?.<i class="f">replace</i>(<i class="s">"Bearer "</i>, <i class="s">""</i>);
+    <i class="k">try</i> { req.user = <i class="k">await</i> <i class="k">this</i>.jwt.<i class="f">verifyAsync</i>(token); <i class="k">return</i> <i class="k">true</i>; }
+    <i class="k">catch</i> { <i class="k">throw</i> <i class="k">new</i> <i class="f">UnauthorizedException</i>(); }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="bun.html">Ga trước<b>Bun</b></a><a href="gin.html">Ga sau<b>Gin</b></a></nav></div>
+</article>
+</body>
+</html>
