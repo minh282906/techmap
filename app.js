@@ -74,7 +74,7 @@ let lang = "vi", ui = UI.vi, lines = [], board = [];
 
 const code = (s, t) => `<span class="code" aria-hidden="true">${s.letter}<b>${t.no}</b></span>`;
 const shutCode = `<span class="code" lang="ja" aria-hidden="true">廃</span>`;
-const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" height="64" referrerpolicy="no-referrer">` : "";
+const logo = (t) => logoUrl(t.id) ? `<img class="logo" src="${logoUrl(t.id)}" alt="" height="64" decoding="sync" referrerpolicy="no-referrer">` : "";
 const badge = (s) => `<span class="code big" aria-hidden="true">${s.letter}</span>`;
 
 function drawMap() {
@@ -541,3 +541,27 @@ try { saved = localStorage.getItem("lang") || "vi"; } catch { /* như trên */ }
 const asks = new URLSearchParams(location.search).get("lang");
 if (asks) history.replaceState(null, "", location.pathname + location.hash);
 setLang(asks || saved);
+
+// Tải trước logo để mở ga nào cũng thấy ngay, cả bộ chưa tới 1 MB. Giữ ảnh trong LOGOS để trình duyệt không bỏ khỏi bộ nhớ.
+const LOGOS = new Map();
+const loadLogo = (id, priority) => LOGOS.get(id) || LOGOS.set(id, new Promise((done) => {
+  const url = logoUrl(id), img = new Image();
+  if (!url) return done();
+  img.onload = img.onerror = () => done(img);
+  img.referrerPolicy = "no-referrer";
+  img.fetchPriority = priority;
+  img.src = url;
+})).get(id);
+// Ga đang trỏ chuột hay chạm vào thì tải ngay, không đợi tới lượt.
+for (const type of ["pointerover", "pointerdown", "focusin"]) document.addEventListener(type, (e) => {
+  const id = e.target.closest?.('a[href^="#"]')?.hash.slice(1).replace(/^doc-/, "").split("~")[0];
+  if (id && lines.some((l) => [...l.techs, ...l.closed].some((t) => t.id === id))) loadLogo(id, "high");
+});
+// Phần còn lại tải dần khi trang đã xong, mỗi lúc sáu ảnh. Máy bật tiết kiệm dữ liệu hoặc mạng quá chậm thì thôi.
+const loadLogos = async () => {
+  const net = navigator.connection;
+  if (net && (net.saveData || /2g/.test(net.effectiveType))) return;
+  const ids = lines.flatMap((l) => [...l.techs, ...l.closed].map((t) => t.id));
+  await Promise.all(Array.from({ length: 6 }, async () => { while (ids.length) await loadLogo(ids.shift(), "low"); }));
+};
+if (document.readyState === "complete") loadLogos(); else addEventListener("load", loadLogos);
