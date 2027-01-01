@@ -240,6 +240,7 @@ const TERMS = {
   webgpu: ["Browser graphics and compute API", "Open standard (W3C)", "WGSL, WebGL, compute shader, pipeline, buffer, Vulkan, Metal, Direct3D 12, Transformers.js, Dawn, wgpu"],
   nod: ["Personal AI agent (self-hosted)", "Apache 2.0", "n8n Labs, Vault, workspace, trust check, schedule, skill, Telegram, WhatsApp, Composio, trợ lý cá nhân, personal agent"],
   "gemini-agent": ["Personal AI agent (hosted)", "Proprietary (free, higher limits on paid plans)", "Google, Gemini, Gemini Spark, Tasks in Gemini, Gemini Live, Gmail, Calendar, Drive, Google Pay, morning brief, trợ lý cá nhân, personal agent"],
+  openmausbot: ["Personal AI agent (self-hosted)", "Apache 2.0", "MausBot, OpenGrokBot, Grok Bot open source, Chief of Staff, routine, webhook, Composio, Claude Code, Codex, multi-agent, Electron, trợ lý cá nhân, personal agent"],
   latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, TeX Live, MiKTeX, MacTeX, latexmk, LaTeX Workshop, VimTeX, Overleaf, BibTeX, biber, .aux, .bib, TikZ, Beamer, KaTeX"],
   neo4j: ["Graph database", "GPL-3.0 (Community)", "node, relationship, property, label, Cypher, traversal, GraphRAG"],
   clickhouse: ["Column-oriented OLAP database", "Apache-2.0", "OLAP, MergeTree, columnar storage, materialized view, partition, sorting key"],

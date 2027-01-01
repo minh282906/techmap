@@ -229,6 +229,7 @@ const PLAIN = {
   webgpu: ["Mở khóa sức mạnh card màn hình cho trang web.", "Unlocks the graphics card for web pages."],
   nod: ["Trợ lý AI ở ngay máy bạn, gật đầu thì nó mới làm.", "An AI assistant on your own machine that waits for your nod."],
   "gemini-agent": ["Trợ lý AI của Google, lo email và lịch trong lúc bạn nói chuyện khác.", "Google's AI assistant, handling email and calendar while you talk."],
+  openmausbot: ["Cả nhóm bot AI ngay trên máy bạn, nhắn như nhắn bạn bè.", "A whole team of AI bots on your machine, in a chat app."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

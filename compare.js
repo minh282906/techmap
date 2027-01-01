@@ -387,6 +387,9 @@ const VERSUS = {
   "gemini-agent/dots": ["Email, lịch, tài liệu nằm trong Google","Đang trả gói ChatGPT, hoặc ở nước chưa có Gemini Agent","Your email, calendar and documents are in Google","You pay for ChatGPT, or Gemini Agent has not reached your country"],
   "muse-agent/gemini-agent": ["Muốn nhắn việc qua WhatsApp","Muốn nó làm thẳng trong Gmail, Calendar, Drive","You want to send tasks through WhatsApp","You want it working inside Gmail, Calendar and Drive"],
   "grok/cursor": ["Quen dùng terminal, cần chạy trong script hoặc CI","Muốn có editor, xem diff bằng giao diện","You live in the terminal, or need scripts and CI","You want an editor and a visual diff"],
+  "openmausbot/grok-bot": ["Giữ dữ liệu trên máy mình, mỗi bot một model","Mở lên là dùng, tắt laptop vẫn chạy","You keep data on your machine, with a model per bot","Ready to use, and it runs with the laptop off"],
+  "nod/openmausbot": ["Một trợ lý, hỏi trước ngay từ đầu","Nhiều bot chia vai, dùng gói Claude hoặc ChatGPT","One assistant that asks first from the start","Several bots with roles, on your Claude or ChatGPT plan"],
+  "openclaw/openmausbot": ["Nhắn qua Telegram, WhatsApp, chạy ngầm trên server","Muốn app có giao diện, thấy từng bot đang làm gì","You message it on Telegram or WhatsApp, running on a server","You want a visual app that shows what each bot is doing"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -740,6 +743,7 @@ const VERSUS = {
 // lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. cloud: là dịch vụ của cloud nào. tool: phục vụ cho cái gì.
 const LINKS = {
   lang: {
+    "openmausbot": "typescript",
     "nod": "typescript",
     "cargo": "rust", "composer": "php", "nuget": "csharp dotnet", "bundler": "ruby", "swiftpm": "swift", "vcpkg": "cpp c",
     "gcc": "c cpp", "llvm": "c cpp",
@@ -762,6 +766,7 @@ const LINKS = {
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
   base: {
+    "openmausbot": "claude-code codex",
     "nod": "pi",
     "esp-idf": "freertos", "node-red": "nodejs",
     "tailscale": "wireguard", "jwt": "json", "auth0": "oauth", "keycloak": "oauth",

@@ -198,6 +198,7 @@ const HISTORY = {
   webgpu: ["Nhóm GPU for the Web của W3C bắt đầu năm 2017, có Apple, Google, Mozilla và Microsoft. Chrome bật sẵn đầu tiên vào năm 2023, tới năm 2025 thì có thêm Safari và Firefox.", "The W3C's GPU for the Web group began in 2017 with Apple, Google, Mozilla and Microsoft. Chrome turned it on first, in 2023; Safari and Firefox followed in 2025."],
   nod: ["n8n Labs, nhóm thử nghiệm của n8n, công bố ngày 10/11/2026. Mã nguồn mở theo Apache 2.0, thoáng hơn giấy phép của chính n8n.", "Announced on 10 November 2026 by n8n Labs, the experimental team at n8n. It is open source under Apache 2.0, a freer licence than the one n8n itself uses."],
   "gemini-agent": ["Google ra công cụ thử nghiệm Gemini Agent tháng 11/2025 cho gói Ultra ở Mỹ, rồi Gemini Spark tháng 5/2026, sau đổi tên thành Tasks in Gemini. Ngày 14/12/2026 ra bản Gemini Agent mới, miễn phí.", "Google released an experimental Gemini Agent in November 2025 for Ultra subscribers in the US, then Gemini Spark in May 2026, later renamed Tasks in Gemini. The new, free Gemini Agent arrived on 14 December 2026."],
+  openmausbot: ["Milind Soni mở kho mã ngày 11/8/2026, đúng ngày Grok Bot ra bản beta. Tên đầu là OpenGrokBot, sau đổi thành OpenMausBot. Đến 1/2027 có gần 34.000 sao trên GitHub.", "Milind Soni opened the repository on 11 August 2026, the day Grok Bot entered beta. It was first called OpenGrokBot. By January 2027 it had nearly 34,000 GitHub stars."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -253,14 +254,22 @@ const APIS = ["Các kiểu API", "Kinds of API", [
   ["tRPC", "Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.", "Client and server both in TypeScript, sharing types with no separate schema."],
   ["SOAP", "Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.", "The older generation, with XML and strict standards. Still found in banks, insurers and government."]
 ]];
+const AGENT_RULES = ["Thế nào thì tính là agent cá nhân", "What counts as a personal agent", [
+  ["Chatbot", "Hỏi gì trả lời nấy, xong là dừng. Ví dụ app chat ChatGPT, Gemini.", "Answers what you ask, then stops. Examples: the ChatGPT and Gemini chat apps."],
+  ["Agent viết code", "Cũng làm nhiều bước, nhưng chuyên sửa code trong dự án. Nằm ở tuyến AI viết code: Claude Code, Codex.", "Also works in many steps, but on the code in a project. Found on the AI coding line: Claude Code, Codex."],
+  ["Công cụ tự động hóa", "Chạy đúng các bước bạn vẽ sẵn. Ví dụ n8n, Zapier.", "Runs exactly the steps you drew. Examples: n8n, Zapier."],
+  ["Agent cá nhân", "Nhận cả việc đời thường, tự tìm cách làm trong email, lịch, app của bạn, và chạy tiếp được khi bạn đi vắng.", "Takes on everyday tasks, works out the steps in your email, calendar and apps, and can keep going while you are away."],
+  ["Một trợ lý hay cả nhóm", "Đều tính. Nod, Dots, Claude Duet, Gemini Agent là một trợ lý. Grok Bot, OpenMausBot là nhóm bot bạn tự lập và chia vai.", "Both count. Nod, Dots, Claude Duet and Gemini Agent are one assistant. Grok Bot and OpenMausBot are teams of bots you set up with roles."],
+  ["Có chủ động nhắn trước không", "Không phải điều kiện, chỉ là điểm khác nhau giữa các ga.", "Not a condition, only a difference between stations."]
+]];
 const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Personal agents: run your own or just open one", [
-  ["OpenClaw, Hermes Agent, Nod", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
+  ["OpenClaw, Hermes Agent, Nod, OpenMausBot", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
   ["Dots", "Chạy trên máy tính cloud của OpenAI. Có trong gói ChatGPT Plus, Pro và Business.", "Runs on a cloud computer from OpenAI. Included in ChatGPT Plus, Pro and Business."],
   ["Gemini Agent", "Việc trên web chạy trong máy ảo của Google, model cố định là Gemini 4 Hydrogen. Miễn phí, nhưng mới có ở Mỹ, Canada, Úc, Hàn Quốc.", "Web tasks run on a virtual machine from Google, always with Gemini 4 Hydrogen. Free, but only in the US, Canada, Australia and South Korea so far."],
   ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
   ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
   ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."],
-  ["Chủ động đến đâu", "Dots, Claude Duet, Grok Bot đều tự xem app đã nối rồi đề xuất việc. Gemini Agent gửi tóm tắt mỗi sáng. Ở Grok Bot, chỉ bot chính tự tìm đến bạn, các bot còn lại làm theo việc được giao hoặc theo lịch.", "Dots, Claude Duet and Grok Bot all look through your connected apps and suggest work. Gemini Agent sends a summary every morning. In Grok Bot only the primary Bot reaches out to you; the others work on what they are given or on a schedule."],
+  ["Chủ động đến đâu", "Dots, Claude Duet, Grok Bot đều tự xem app đã nối rồi đề xuất việc. Gemini Agent gửi tóm tắt mỗi sáng. Ở Grok Bot và OpenMausBot, chỉ bot chính tự tìm đến bạn, các bot còn lại làm theo việc được giao hoặc theo lịch.", "Dots, Claude Duet and Grok Bot all look through your connected apps and suggest work. Gemini Agent sends a summary every morning. In Grok Bot and OpenMausBot only the main bot reaches out to you; the others work on what they are given or on a schedule."],
   ["Mở ở đâu trên máy tính", "Dots: ngay trong app ChatGPT. Gemini Agent: trong app Gemini, không phải Antigravity. Claude Duet: mục Claude Duet trong Claude Desktop, hoặc bản web. Mac còn có app riêng.", "Dots: inside the ChatGPT app. Gemini Agent: inside the Gemini app, not Antigravity. Claude Duet: the Claude Duet item in Claude Desktop, or the web. Macs also have a separate app."]
 ]];
 const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
@@ -885,7 +894,7 @@ const TABLES = {
   colab: [NOTEBOOKS],
   virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
   rest: [APIS, GRPC_REST],
-  openclaw: [AGENTS], hermes: [AGENTS], nod: [AGENTS], dots: [AGENTS], "claude-duet": [AGENTS], "grok-bot": [AGENTS], "muse-agent": [AGENTS], "gemini-agent": [AGENTS],
+  openclaw: [AGENT_RULES, AGENTS], hermes: [AGENT_RULES, AGENTS], nod: [AGENT_RULES, AGENTS], openmausbot: [AGENT_RULES, AGENTS], dots: [AGENT_RULES, AGENTS], "claude-duet": [AGENT_RULES, AGENTS], "grok-bot": [AGENT_RULES, AGENTS], "muse-agent": [AGENT_RULES, AGENTS], "gemini-agent": [AGENT_RULES, AGENTS],
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
   websocket: [APIS], sse: [APIS], webhook: [APIS],
@@ -953,7 +962,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
-  "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
+  "Agent viết code": "Coding agent", "Công cụ tự động hóa": "Automation tool", "Agent cá nhân": "Personal agent", "Một trợ lý hay cả nhóm": "One assistant or a team", "Có chủ động nhắn trước không": "Does it message you first", "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
   "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",

@@ -741,11 +741,11 @@ const STAGES = [
     ]
   },
   {
-    id: "ai-agent", name: "AI Agent cá nhân", ask: "Giao việc hằng ngày cho AI tự làm bằng gì?",
+    id: "ai-agent", name: "AI Agent cá nhân", ask: "Giao việc hằng ngày cho trợ lý AI nào?",
     analogy: "Người trợ lý cầm chìa khóa nhà: giúp được nhiều, nên phải chọn kỹ.",
-    what: "Chatbot đợi bạn hỏi rồi trả lời. Agent cá nhân chạy liên tục trên một máy riêng, đọc email, lịch, mở trình duyệt, tự làm tiếp và chỉ hỏi khi cần. Có loại mã nguồn mở tự cài, có loại là dịch vụ của hãng.",
+    what: "Chatbot trả lời câu hỏi, agent cá nhân nhận cả việc rồi làm đến khi xong. Vào tuyến này cần đủ ba điều: lo việc đời thường chứ không riêng viết code, nối được với email, lịch, app của bạn, và chạy tiếp được khi bạn không ngồi đó. Chia hai nhóm theo nơi chạy: tự cài trên máy mình, hoặc dịch vụ của hãng.",
     need: "Tùy chọn. Nhưng làm web hay app thì nên hiểu, vì khách của bạn có thể sẽ là agent thay cho người.",
-    pick: "Muốn dùng ngay thì chọn dịch vụ của hãng bạn đang dùng. Muốn giữ dữ liệu và tự chọn model thì cài OpenClaw, Hermes Agent hoặc Nod. Bài học ở ga OpenClaw có chương về rủi ro và cách làm app cho agent gọi vào.",
+    pick: "Muốn dùng ngay thì chọn dịch vụ của hãng bạn đang dùng. Muốn giữ dữ liệu và tự chọn model thì cài OpenClaw, Hermes Agent, Nod, muốn cả nhóm bot thì OpenMausBot. Bài học ở ga OpenClaw có chương về rủi ro và cách làm app cho agent gọi vào.",
     groups: [
       ["Tự cài, mã nguồn mở", [
         T("openclaw", "OpenClaw", "Agent cá nhân mã nguồn mở, chạy trên máy của bạn", "Bạn nhắn cho nó qua Telegram, WhatsApp, Slack, Discord như nhắn cho một người. Một tiến trình tên Gateway chạy trên máy bạn, giữ bộ nhớ, mật khẩu và nối tới model bạn chọn: Claude, GPT hoặc model local.",
@@ -759,7 +759,11 @@ const STAGES = [
         T("nod", "Nod", "Agent cá nhân mã nguồn mở của n8n, có máy tính riêng", "Bạn giao việc trong app, Telegram hay WhatsApp. Nó làm trong email, lịch, Slack và trên trang web bằng trình duyệt riêng, rồi hỏi bạn trước khi làm việc ngoài yêu cầu. Cài thẳng trên Mac, Windows hoặc đưa lên VPS.",
           ["Cài như app thường, không cần dòng lệnh", "Tự chọn model, có cả model chạy local", "Việc ngoài yêu cầu thì dừng lại hỏi"],
           ["Mới là bản thử nghiệm, còn thay đổi nhiều", "Cài trên laptop thì tắt máy là ngừng làm", "Mỗi bản cài chỉ cho một người dùng"],
-          "Muốn agent giữ dữ liệu trên máy mình mà không rành dòng lệnh.", "Cần chạy ổn định ngay, không muốn tự lo máy: dùng Claude Duet hoặc Dots.", "https://nod.n8n.io/docs/", "Không phải AI Assistant trong n8n. Nod là app riêng, không cần có n8n.")
+          "Muốn agent giữ dữ liệu trên máy mình mà không rành dòng lệnh.", "Cần chạy ổn định ngay, không muốn tự lo máy: dùng Claude Duet hoặc Dots.", "https://nod.n8n.io/docs/", "Không phải AI Assistant trong n8n. Nod là app riêng, không cần có n8n."),
+        T("openmausbot", "OpenMausBot", "Nhóm bot AI mã nguồn mở, kiểu Grok Bot trên máy bạn", "App chat mà mỗi liên hệ là một bot, có vai trò, model và bộ nhớ riêng. Nó không có model riêng: bot chạy bằng Claude Code, Codex hoặc Grok Build mà bạn đã đăng nhập. Còn gọi là MausBot.",
+          ["Dùng lại gói Claude, ChatGPT đang có", "Mỗi bot chọn model riêng, chia việc cho nhau được", "Có app cho Mac, Windows, Linux, hoặc đưa lên VPS"],
+          ["Bot mới mặc định có toàn quyền, phải tự hạ xuống mức hỏi trước", "Cài trên laptop thì tắt máy là ngừng làm", "Còn mới, chưa tới bản 1.0"],
+          "Thích kiểu nhiều bot của Grok Bot nhưng muốn giữ dữ liệu trên máy mình.", "Chỉ cần một trợ lý, muốn nó hỏi trước ngay từ đầu: dùng Nod.", "https://github.com/milind-soni/OpenMausBot", "Grok Bot: dịch vụ của xAI, chạy trên cloud của hãng. OpenMausBot là dự án độc lập, không liên quan xAI.")
       ]],
       ["Dịch vụ của hãng", [
         T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền việc cho nhau được, tắt laptop vẫn chạy. Bot chính còn tự xem lịch, email đã nối rồi đề xuất việc cho bạn.",
