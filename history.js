@@ -256,20 +256,21 @@ const APIS = ["Các kiểu API", "Kinds of API", [
 ]];
 const AGENT_RULES = ["Thế nào thì tính là agent cá nhân", "What counts as a personal agent", [
   ["Chatbot", "Hỏi gì trả lời nấy, xong là dừng. Ví dụ app chat ChatGPT, Gemini.", "Answers what you ask, then stops. Examples: the ChatGPT and Gemini chat apps."],
-  ["Agent viết code", "Cũng làm nhiều bước, nhưng chuyên sửa code trong dự án. Nằm ở tuyến AI viết code: Claude Code, Codex.", "Also works in many steps, but on the code in a project. Found on the AI coding line: Claude Code, Codex."],
+  ["Agent viết code", "Cũng làm nhiều bước, nhưng chuyên sửa code trong dự án và thường đợi bạn giao việc. Nằm ở tuyến AI viết code: Claude Code, Codex, Antigravity, Grok Build.", "Also works in many steps, but on the code in a project, and usually waits for you to hand it work. Found on the AI coding line: Claude Code, Codex, Antigravity, Grok Build."],
   ["Công cụ tự động hóa", "Chạy đúng các bước bạn vẽ sẵn. Ví dụ n8n, Zapier.", "Runs exactly the steps you drew. Examples: n8n, Zapier."],
   ["Agent cá nhân", "Nhận cả việc đời thường, tự tìm cách làm trong email, lịch, app của bạn, và chạy tiếp được khi bạn đi vắng.", "Takes on everyday tasks, works out the steps in your email, calendar and apps, and can keep going while you are away."],
   ["Một trợ lý hay cả nhóm", "Đều tính. Nod, Dots, Claude Duet, Gemini Agent là một trợ lý. Grok Bot, OpenMausBot là nhóm bot bạn tự lập và chia vai.", "Both count. Nod, Dots, Claude Duet and Gemini Agent are one assistant. Grok Bot and OpenMausBot are teams of bots you set up with roles."],
-  ["Có chủ động nhắn trước không", "Không phải điều kiện, chỉ là điểm khác nhau giữa các ga.", "Not a condition, only a difference between stations."]
+  ["Có chủ động nhắn trước không", "Điểm hay gặp ở agent cá nhân nhưng không bắt buộc, mỗi ga một mức.", "Common in personal agents but not required, and it varies by station."]
 ]];
 const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Personal agents: run your own or just open one", [
   ["OpenClaw, Hermes Agent, Nod, OpenMausBot", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
   ["Dots", "Chạy trên máy tính cloud của OpenAI. Có trong gói ChatGPT Plus, Pro và Business.", "Runs on a cloud computer from OpenAI. Included in ChatGPT Plus, Pro and Business."],
   ["Gemini Agent", "Việc trên web chạy trong máy ảo của Google, model cố định là Gemini 4 Hydrogen. Miễn phí, nhưng mới có ở Mỹ, Canada, Úc, Hàn Quốc.", "Web tasks run on a virtual machine from Google, always with Gemini 4 Hydrogen. Free, but only in the US, Canada, Australia and South Korea so far."],
-  ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
+  ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, tự chọn được model Claude. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with a choice of Claude models. Included in Claude Pro, Max, Ultra and Team."],
   ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
   ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."],
   ["Chủ động đến đâu", "Dots, Claude Duet, Grok Bot đều tự xem app đã nối rồi đề xuất việc. Gemini Agent gửi tóm tắt mỗi sáng. Ở Grok Bot và OpenMausBot, chỉ bot chính tự tìm đến bạn, các bot còn lại làm theo việc được giao hoặc theo lịch.", "Dots, Claude Duet and Grok Bot all look through your connected apps and suggest work. Gemini Agent sends a summary every morning. In Grok Bot and OpenMausBot only the main bot reaches out to you; the others work on what they are given or on a schedule."],
+  ["Giao được việc viết code không", "Claude Duet mở được phiên Claude Code và nhắn vào phiên đang chạy, mặc định hỏi bạn trước. Dots tạo được việc trong Codex. Grok Bot giao cho agent cloud của Grok Build. OpenMausBot chạy thẳng bằng Claude Code hoặc Codex.", "Claude Duet can start a Claude Code session or message a running one, and asks you first by default. Dots can create Codex tasks. Grok Bot hands work to Grok Build cloud agents. OpenMausBot runs directly on Claude Code or Codex."],
   ["Mở ở đâu trên máy tính", "Dots: ngay trong app ChatGPT. Gemini Agent: trong app Gemini, không phải Antigravity. Claude Duet: mục Claude Duet trong Claude Desktop, hoặc bản web. Mac còn có app riêng.", "Dots: inside the ChatGPT app. Gemini Agent: inside the Gemini app, not Antigravity. Claude Duet: the Claude Duet item in Claude Desktop, or the web. Macs also have a separate app."]
 ]];
 const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
@@ -532,13 +533,13 @@ const TABLES = {
     ["App điện thoại", "Giao và theo dõi phiên cloud, hoặc điều khiển phiên trên máy bạn bằng Remote Control.", "Starts and follows cloud sessions, or steers a session on your machine through Remote Control."],
     ["Remote Control", "Mở trên web hay điện thoại nhưng code vẫn chạy ở máy bạn, nên máy phải bật.", "Opened from the web or a phone, yet the code still runs on your machine, which must stay on."],
     ["Mang việc qua lại", "Gõ claude --cloud kèm lời giao việc để mở phiên mới trên cloud. Muốn kéo phiên cloud về terminal thì gõ claude --teleport.", "Type claude --cloud with a task to start a new session in the cloud. To bring a cloud session into your terminal, type claude --teleport."]
-  ]]],
+  ]], AGENT_RULES],
   codex: [["Codex chạy ở đâu", "Where Codex runs", [
     ["Codex CLI, extension IDE", "Trên máy bạn, trong thư mục đang mở, có sandbox giới hạn quyền.", "On your machine, in the open folder, with a sandbox limiting what it may touch."],
     ["App ChatGPT trên máy tính", "Chọn Codex rồi chọn nơi làm việc: thư mục trên máy, hoặc Cloud.", "Choose Codex, then where to work: a folder on your machine, or Cloud."],
     ["Codex Cloud trên web, điện thoại", "Trong môi trường riêng trên cloud, lấy repo từ GitHub hoặc GitLab. Không thấy file chỉ có trên máy bạn. Máy tắt thì việc vẫn chạy tiếp.", "In its own cloud environment, with repos from GitHub or GitLab. It can't see files that exist only on your machine. Work continues while your computer is off."],
     ["Nên chọn", "Cần file, database hay app trên máy thì chạy local. Việc dài, chạy nhiều việc một lúc thì đưa lên cloud.", "Run locally when you need files, a database or apps on your machine. Use the cloud for long tasks or several at once."]
-  ]]],
+  ]], AGENT_RULES],
   // Giấy phép lấy theo trang model trên Hugging Face, phần còn lại theo trang của hãng, tháng 1/2027.
   comfyui: [["Model tạo ảnh, video tải về chạy trên máy được", "Image and video models you can run yourself", [
     ["FLUX", "Ảnh. Của Black Forest Labs. FLUX.2 klein 4B giấy phép Apache-2.0; bản dev và klein 9B không cho dùng thương mại nếu chưa mua phép. Cũng có API.", "Images, by Black Forest Labs. FLUX.2 klein 4B is Apache-2.0; dev and klein 9B need a paid licence for commercial use. Also has an API."],
@@ -891,7 +892,7 @@ const TABLES = {
   miniconda: [CONDAS, NAVIGATOR, ENVS],
   venv: [ENVS],
   jupyter: [NOTEBOOKS],
-  colab: [NOTEBOOKS],
+  colab: [NOTEBOOKS], cursor: [AGENT_RULES], grok: [AGENT_RULES], "antigravity-app": [AGENT_RULES],
   virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
   rest: [APIS, GRPC_REST],
   openclaw: [AGENT_RULES, AGENTS], hermes: [AGENT_RULES, AGENTS], nod: [AGENT_RULES, AGENTS], openmausbot: [AGENT_RULES, AGENTS], dots: [AGENT_RULES, AGENTS], "claude-duet": [AGENT_RULES, AGENTS], "grok-bot": [AGENT_RULES, AGENTS], "muse-agent": [AGENT_RULES, AGENTS], "gemini-agent": [AGENT_RULES, AGENTS],
@@ -962,7 +963,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
-  "Agent viết code": "Coding agent", "Công cụ tự động hóa": "Automation tool", "Agent cá nhân": "Personal agent", "Một trợ lý hay cả nhóm": "One assistant or a team", "Có chủ động nhắn trước không": "Does it message you first", "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
+  "Agent viết code": "Coding agent", "Công cụ tự động hóa": "Automation tool", "Agent cá nhân": "Personal agent", "Một trợ lý hay cả nhóm": "One assistant or a team", "Có chủ động nhắn trước không": "Does it message you first", "Giao được việc viết code không": "Can it hand off coding", "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
   "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",

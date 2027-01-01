@@ -599,7 +599,7 @@ const STAGES = [
   {
     id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
     analogy: "Người phụ bếp biết tự làm theo lời dặn.",
-    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model.",
+    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [
@@ -779,7 +779,7 @@ const STAGES = [
           ["Chưa có ở Việt Nam, mới mở ở 4 nước (tính đến 1/2027)", "Không chọn được model", "Mua hàng bằng Google Pay chỉ có ở Mỹ"],
           "Email, lịch, tài liệu đều nằm trong tài khoản Google.", "Đang ở Việt Nam: dùng Dots, Claude Duet, hoặc tự cài Nod, OpenClaw.", "https://support.google.com/gemini/answer/19051148", "Trùng tên với công cụ thử nghiệm ra tháng 11/2025 cho gói Ultra ở Mỹ. Gemini: app chat, hỏi gì trả lời nấy."),
         T("claude-duet", "Claude Duet", "Agent cá nhân của Anthropic, tự lo email, lịch, việc dở dang", "Mỗi sáng gửi bản tóm tắt ngày mới, vài giờ kiểm tra app đã nối một lần, soạn sẵn thư trả lời và nhắc những việc đang bị bỏ quên. Dùng chung bộ nhớ, skill, connector với tài khoản Claude.",
-          ["Chủ động làm trước khi bạn hỏi", "Dùng lại skill, connector đã có trong Claude", "Hỏi trước khi gửi thư hay thanh toán"],
+          ["Chủ động làm trước khi bạn hỏi", "Mở và nhắn được vào phiên Claude Code", "Hỏi trước khi gửi thư hay thanh toán"],
           ["Cần gói Claude trả phí", "Chưa có ở Anh, Thụy Sĩ, EEA (tính đến 12/2026)", "App riêng mới có cho Mac, Windows mở từ Claude Desktop"],
           "Công việc văn phòng nhiều email, lịch họp, tài liệu.", "Viết code trong repo: Claude Code. Muốn chọn model khác: OpenClaw, Hermes Agent.", "https://claude.com/product/claude-duet", "Claude Code: viết code. Claude Desktop: app chat, làm việc với file trên máy."),
         T("dots", "Dots", "Agent cá nhân của OpenAI, nằm trong ChatGPT", "Mỗi người có một dot với máy tính cloud riêng. Bạn giao mục tiêu, nó tự nghiên cứu, soạn tài liệu, viết code rồi báo lại. Gọi được từ ChatGPT, Slack, Teams, nối hơn 4.000 app qua plugin.",
