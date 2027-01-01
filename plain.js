@@ -74,6 +74,7 @@ const PLAIN = {
   yaml: ["Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.", "A way to write settings as indented lines that people can read too."],
   toml: ["Cách ghi cấu hình thành từng dòng tên = giá trị, dễ đọc, ít nhầm.", "A way to write settings as name = value lines, easy to read and hard to get wrong."],
   csv: ["Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.", "A table saved as text that opens in Excel or even Notepad."],
+  typst: ["Viết như ghi chú, ra file PDF dàn trang đẹp, dễ học hơn LaTeX.", "Write as if taking notes and get a well-laid-out PDF. Easier to learn than LaTeX."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
@@ -132,6 +133,7 @@ const PLAIN = {
   "claude-desktop": ["App Claude trên máy tính, để hỏi đáp và giao việc với file của bạn.", "The Claude app for your computer, for questions and for work on your files."],
   chatgpt: ["App ChatGPT trên máy tính, để hỏi đáp và nhờ viết code.", "The ChatGPT app for your computer, for questions and coding help."],
   gemini: ["App trợ lý AI của Google trên máy tính.", "Google's AI assistant app for your computer."],
+  "pi-roam": ["Phòng làm việc chung để nhiều người cùng sai một trợ lý AI.", "A shared workroom where several people direct the same AI helper."],
   "cherry-studio": ["Một app để hỏi nhiều AI khác nhau và so câu trả lời.", "One app for asking many different AIs and comparing their answers."],
 
   html: ["Phần nội dung của trang web: chữ, ảnh, link, ô nhập.", "The content of a web page: text, images, links and input fields."],

@@ -5,7 +5,7 @@ const TOGETHER = new Set([
   "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "pi/pi-roam", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
   "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot", "wordpress/mysql", "wordpress/mariadb", "ai-sdk/nextjs", "redux/tanstack-query", "zustand/tanstack-query",
   "figma/blender", "figma/framer", "figma/illustrator", "photoshop/illustrator", "gimp/inkscape", "blender/photoshop", "blender/krita", "maya/unreal", "maya/unity", "3dsmax/unreal", "3dsmax/unity"
 ]);
@@ -175,6 +175,8 @@ const VERSUS = {
   "swift/dart": ["Cần API mới nhất của Apple, giao diện native","Một codebase Flutter cho cả iOS và Android","You need Apple's latest APIs and native UI","You want one Flutter codebase for iOS and Android"],
   "kotlin/dart": ["Android native, dùng lại thư viện Java","Giao diện giống hệt nhau trên nhiều nền tảng bằng Flutter","You build native Android apps and reuse Java libraries","You want identical UI on several platforms with Flutter"],
   "r/julia": ["Cần package thống kê có sẵn trên CRAN, vẽ biểu đồ, viết báo cáo","Giải phương trình vi phân, tối ưu hóa, vòng lặp số tự viết phải nhanh","You need ready-made statistics packages from CRAN, charts and reports","You solve differential equations or optimisation problems and need fast hand-written loops"],
+  "typst/latex": ["Tự chọn công cụ, muốn cú pháp gọn và xem kết quả nhanh","Tạp chí, trường bắt nộp file LaTeX hoặc có sẵn template","You choose the tool and want simple syntax and fast previews","A journal or school requires LaTeX or provides a template"],
+  "typst/markdown": ["Cần PDF dàn trang đẹp để in hoặc nộp","README, ghi chú, nội dung đọc trên web","You need a well-laid-out PDF to print or hand in","READMEs, notes and content read on the web"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -305,6 +307,9 @@ const VERSUS = {
   "claude-desktop/chatgpt": ["Dùng model Claude, nối công cụ local qua MCP","Dùng gói ChatGPT, muốn chế độ Codex có giao diện","You use Claude models and connect local tools through MCP","You have a ChatGPT plan and want Codex with an interface"],
   "claude-desktop/gemini": ["Cần agent làm việc với file và repo trên máy","Cần trợ lý gọi nhanh, gắn với tài khoản Google","You need an agent that works with local files and repos","You want a quick-access assistant tied to your Google account"],
   "chatgpt/gemini": ["Cần coding agent đi kèm app chat","Làm việc chủ yếu trong Gmail, Docs, Drive","You want a coding agent alongside chat","You mostly work in Gmail, Docs and Drive"],
+  "pi/pi-roam": ["Làm một mình trong terminal, cần bản ổn định hơn","Nhiều người cùng làm, mở bằng trình duyệt hoặc điện thoại","You work alone in a terminal and want something more settled","Several people work together, in a browser or on a phone"],
+  "pi-roam/claude-desktop": ["Cần nhiều người chung một phiên, tự giữ dữ liệu, tự chọn model","Muốn cài xong là dùng, có hỏi duyệt trước khi làm","You want shared sessions, your own data and a choice of models","You want it ready to use, with approval prompts"],
+  "pi-roam/cherry-studio": ["Cần agent làm việc cùng cả nhóm","Cần hỏi và so nhiều model một mình","You want an agent working with the whole group","You ask and compare several models on your own"],
   "cherry-studio/chatgpt": ["Muốn dùng và so model của nhiều hãng, trả theo token","Chỉ dùng GPT, trả gói tháng, cài xong là dùng","You use and compare several vendors' models and pay per token","You only use GPT, on a monthly plan, with nothing to set up"],
   "cherry-studio/claude-desktop": ["Cần nhiều hãng model hoặc model trên máy","Chỉ dùng Claude, cần Claude Code có giao diện","You need several vendors or local models","You only use Claude and want Claude Code with an interface"],
   "cherry-studio/lmstudio": ["Cần một giao diện chung cho cả model cloud và local","Chỉ cần tải và chạy model ngay trên máy","You want one interface for cloud and local models","You only need to download and run models on your machine"],
@@ -566,5 +571,5 @@ const PEERS = [
   ["express", "nestjs"],
   ["json", "yaml", "toml", "csv", "xml"],
   ["svg", "xml"],
-  ["markdown", "latex"]
+  ["markdown", "latex", "typst"]
 ];

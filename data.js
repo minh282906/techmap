@@ -217,6 +217,10 @@ const STAGES = [
           ["Công thức toán đẹp và chuẩn", "Tự đánh số, mục lục, trích dẫn", "Nhiều tạp chí, hội nghị có sẵn template"],
           ["Thông báo lỗi khó đọc", "Bộ cài đầy đủ nặng vài GB", "Chỉnh vị trí hình và bảng mất công"],
           "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org"),
+        T("typst", "Typst", "Soạn tài liệu ra PDF, gọn hơn LaTeX", "Viết văn bản kèm ký hiệu nhẹ gần giống Markdown, compiler dàn trang rồi xuất PDF. Có sẵn công thức toán, trích dẫn, biến, hàm, vòng lặp. Dùng bằng lệnh typst trên máy hoặc soạn chung trên web typst.app.",
+          ["Cú pháp dễ học, báo lỗi dễ hiểu", "Sửa xong thấy kết quả gần như ngay", "Viết được logic ngay trong tài liệu, đọc được JSON, CSV"],
+          ["Chưa tới bản 1.0, cú pháp còn thay đổi", "Ít template hơn LaTeX, nhiều tạp chí chưa nhận", "Xuất HTML mới ở mức thử nghiệm"],
+          "Báo cáo, luận văn, CV, hóa đơn in hàng loạt từ dữ liệu.", "Nơi nhận bài bắt nộp file LaTeX: dùng LaTeX. README, ghi chú: dùng Markdown.", "https://typst.app/docs/"),
         T("xml", "XML", "Ngôn ngữ đánh dấu tự đặt tên thẻ", "Không phải ngôn ngữ lập trình: là cách ghi nội dung và dữ liệu bằng thẻ mở, thẻ đóng như HTML, nhưng tên thẻ do bạn đặt. SVG, RSS, file Word và Excel, pom.xml của Maven đều dựa trên XML.",
           ["Hợp với tài liệu trộn chữ và cấu trúc", "Kiểm tra được chặt bằng schema", "Công cụ đọc, ghi có ở mọi nền tảng"],
           ["Dài dòng, thẻ đóng lặp lại tên", "Mọi giá trị đều là chữ, tự đổi sang số, ngày", "Đọc file lạ mà cấu hình sai thì dính lỗi bảo mật"],
@@ -537,7 +541,11 @@ const STAGES = [
         T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
           ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
           ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
-          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model.")
+          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model."),
+        T("pi-roam", "Pi Roam", "Chỗ làm việc chung của nhiều người với AI agent", "Của Earendil, nhóm làm ra Pi, đang là bản alpha. Một server chạy trên máy của bạn, mở bằng app hoặc trình duyệt, cả trên điện thoại. Mời người khác vào cùng làm với agent. Mở ra là viết code được, thêm plugin thì làm được việc khác.",
+          ["Nhiều người cùng xem và làm trong một phiên", "Hội thoại, tài liệu, mật khẩu nằm trên máy của bạn", "Mã nguồn mở, agent tự viết được plugin cho nó"],
+          ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
+          "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi.")
       ]],
       ["IDE có AI, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
