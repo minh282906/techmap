@@ -11,21 +11,9 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 - Bản đồ toàn mạng phóng to, thu nhỏ được
 - Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D, game 3D...
 
-## Chạy trên máy
-
-Web tĩnh, không cần cài gì. Mở `index.html`, hoặc chạy một server tĩnh:
-
-```sh
-python -m http.server 8765
-```
-
-Sửa nội dung xong thì chạy lệnh này để cập nhật bản chữ, dành cho chatbot AI và máy tìm kiếm không chạy JavaScript:
-
-```sh
-node tao-trang.cjs
-```
-
 ## Các file
+
+Ghi chú cho mình: sửa nội dung xong thì chạy `node tao-trang.cjs` rồi mới đẩy lên.
 
 | File | Nội dung |
 | --- | --- |
