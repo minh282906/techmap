@@ -216,7 +216,7 @@ const STAGES = [
         T("latex", "LaTeX", "Hệ thống soạn thảo, dàn trang tài liệu", "Bộ macro trên engine TeX. Bạn viết nội dung kèm lệnh, compiler dàn trang rồi xuất PDF. Tự đánh số chương, hình, công thức, tham chiếu chéo và tài liệu tham khảo.",
           ["Công thức toán đẹp và chuẩn", "Tự đánh số, mục lục, trích dẫn", "Nhiều tạp chí, hội nghị có sẵn template"],
           ["Thông báo lỗi khó đọc", "Bộ cài đầy đủ nặng vài GB", "Chỉnh vị trí hình và bảng mất công"],
-          "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org"),
+          "Bài báo khoa học, luận văn, tài liệu nhiều công thức.", "README và ghi chú hằng ngày: dùng Markdown.", "https://www.latex-project.org", "TeX: chương trình dàn trang gốc. LaTeX: bộ lệnh chạy trên TeX. Đuôi .tex: file nguồn, dùng chung cho cả hai."),
         T("typst", "Typst", "Soạn tài liệu ra PDF, gọn hơn LaTeX", "Viết văn bản kèm ký hiệu nhẹ gần giống Markdown, compiler dàn trang rồi xuất PDF. Có sẵn công thức toán, trích dẫn, biến, hàm, vòng lặp. Dùng bằng lệnh typst trên máy hoặc soạn chung trên web typst.app.",
           ["Cú pháp dễ học, báo lỗi dễ hiểu", "Sửa xong thấy kết quả gần như ngay", "Viết được logic ngay trong tài liệu, đọc được JSON, CSV"],
           ["Chưa tới bản 1.0, cú pháp còn thay đổi", "Ít template hơn LaTeX, nhiều tạp chí chưa nhận", "Xuất HTML mới ở mức thử nghiệm"],
