@@ -317,6 +317,23 @@ const BRIEF = {
 // Đặt lệnh của các công cụ làm cùng một việc cạnh nhau, hiện trong trang đọc kỹ. Theo tài liệu chính thức tháng 1/2027: Node.js 26, Deno 2.9, Bun 1.5.
 // Mỗi dòng: [tên việc vi, en], rồi một ô cho mỗi công cụ. Ô có hai tiếng thì viết [vi, en].
 const SAME_JOB = [
+  [["pip", "uv", "conda"], ["pip, uv, conda: khác nhau ở đâu", "How pip, uv and conda differ", ["pip", "uv", "conda"], [
+    [["Tải gói từ", "Downloads from"], "PyPI", "PyPI", ["Kho của Anaconda hoặc conda-forge", "Anaconda's own store or conda-forge"]],
+    [["Cài thư viện", "Install a library"], "`pip install requests`", ["`uv add requests`, hoặc `uv pip install requests`", "`uv add requests`, or `uv pip install requests`"], "`conda install requests`"],
+    [["Tạo môi trường ảo", "Create a virtual environment"], ["Không, dùng venv", "No, use venv"], ["Có, `uv venv`", "Yes, `uv venv`"], ["Có, `conda create -n web`", "Yes, `conda create -n web`"]],
+    [["Cài phiên bản Python khác", "Install another Python version"], ["Không", "No"], ["Có, `uv python install 3.13`", "Yes, `uv python install 3.13`"], ["Có, `conda create -n py312 python=3.12`", "Yes, `conda create -n py312 python=3.12`"]],
+    [["Cài phần mềm ngoài Python", "Install non-Python software"], ["Chỉ phần đã đóng kèm trong gói", "Only what a package bundles"], ["Chỉ phần đã đóng kèm trong gói", "Only what a package bundles"], ["Có, như CUDA, GDAL, compiler", "Yes, such as CUDA, GDAL and compilers"]],
+    [["Hợp khi", "Good for"], ["Dự án nhỏ, máy đã có sẵn Python", "Small projects where Python is already installed"], ["Dự án mới, muốn một công cụ lo hết và cài nhanh", "New projects that want one fast tool for everything"], ["Khoa học dữ liệu, cần thư viện ngoài Python", "Data science that needs non-Python libraries"]]
+  ]]],
+  [["conda", "miniconda", "anaconda"], ["Kho Anaconda và conda-forge khác nhau thế nào", "How Anaconda's store and conda-forge differ", [["Kho Anaconda (defaults)", "Anaconda's store (defaults)"], "conda-forge"], [
+    [["Ai quản lý", "Who runs it"], ["Công ty Anaconda", "Anaconda, the company"], ["Cộng đồng, ai cũng góp gói được", "A community; anyone can contribute packages"]],
+    [["Chi phí", "Cost"], ["Miễn phí cho cá nhân dùng riêng và công ty từ 200 người trở xuống. Lớn hơn thì phải mua gói, trừ vài trường hợp như trường học", "Free for personal use and companies of up to 200 people. Larger ones need a paid plan, though schools and some others are exempt"], ["Miễn phí cho mọi tổ chức", "Free for every organisation"]],
+    [["Bộ cài dùng sẵn", "Default in"], "Anaconda, Miniconda", "Miniforge"],
+    [["Lấy gói từ kho này", "Install from it"], "`conda install gdal`", "`conda install -c conda-forge gdal`"],
+    [["Dùng lẫn hai kho", "Mixing the two"], ["Dễ lỗi vì thư viện không khớp nhau", "Likely to break, as the libraries don't match"], ["Không hỗ trợ. Nên để conda-forge là kho ưu tiên nhất, hoặc cài Miniforge", "Not supported. Give conda-forge top priority, or install Miniforge"]],
+    [["Xem gói đến từ kho nào", "See where packages came from"], "`conda list --show-channel-urls`", "`conda list --show-channel-urls`"],
+    [["Vì sao dễ nhầm", "Why they get confused"], ["Tên công ty, tên bộ cài và tên kho đều là Anaconda", "The company, the installer and the store are all called Anaconda"], ["Gói cũng nằm trên trang anaconda.org, nhưng cộng đồng quản lý", "Its packages also sit on anaconda.org, but the community runs them"]]
+  ]]],
   [["nodejs", "deno", "bun"], ["Node.js, Deno, Bun: cùng việc, lệnh nào", "Node.js, Deno, Bun: same job, which command", ["Node.js", "Deno", "Bun"], [
     [["Engine", "Engine"], "V8", "V8", "JavaScriptCore"],
     [["Ra đời", "First release"], "2009", ["Bản 1.0 năm 2020", "Version 1.0 in 2020"], ["Bản 1.0 năm 2023", "Version 1.0 in 2023"]],
