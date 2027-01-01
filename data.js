@@ -620,7 +620,7 @@ const STAGES = [
           ["Phải tự lo API key và chi phí", "Kết quả tùy model"],
           "Tự động hóa việc trên máy, muốn công cụ trung lập.", "Đã có gói Claude, ChatGPT: dùng agent của hãng đó.", "https://goose-docs.ai")
       ]],
-      ["App desktop", [
+      ["App chat, app desktop", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
           ["Claude Code có UI xem diff, chạy nhiều session", "Kết nối công cụ local bằng MCP"],
           ["Cowork và Code cần gói trả phí", "Chỉ dùng model Claude"],
@@ -634,10 +634,14 @@ const STAGES = [
           ["Mã nguồn đóng, cần tài khoản Google", "Gói miễn phí bị giới hạn theo tuần, ít model hơn", "Sản phẩm mới, thay đổi nhanh"],
           "Giao việc lớn cho nhiều agent rồi duyệt plan và diff bằng giao diện.", "Tự gõ code là chính: Antigravity IDE. Chạy trong script hoặc CI: Antigravity CLI.", "https://antigravity.google/product/antigravity-2/",
           "Antigravity IDE: editor để tự viết code. Gemini: trợ lý chat, không sửa code trong repo."),
-        T("gemini", "Gemini", "App desktop của Google, thiên về trợ lý", "App native cho macOS (từ tháng 4/2026) và Windows, gọi nhanh bằng phím tắt toàn cục. Đồng bộ lịch sử chat qua tài khoản Google.",
-          ["Gọi nhanh từ mọi nơi bằng phím tắt", "Gắn với hệ sinh thái Google"],
-          ["Là trợ lý chat, không phải coding agent", "Bản Windows ít tính năng hơn macOS"],
-          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App.", "https://gemini.google/desktop/"),
+        T("gemini", "Gemini", "Trợ lý AI của Google, dùng ngay trên web", "Mở gemini.google.com là dùng, có cả app điện thoại và app desktop cho macOS, Windows. Hỏi đáp, đọc ảnh và file, tra cứu sâu, viết và xem thử trang web nhỏ trong Canvas. Lịch sử chat đồng bộ qua tài khoản Google.",
+          ["Không cần cài, có bản miễn phí", "Gắn với Gmail, Drive, Docs", "Mở được notebook của Gemini Notebook"],
+          ["Là trợ lý chat, không sửa code trong repo", "App desktop bản Windows ít tính năng hơn macOS"],
+          "Hỏi nhanh, tra cứu, làm việc với Google Workspace.", "Để agent sửa code trong repo: Antigravity App. Gọi model từ app của mình: Gemini API.", "https://gemini.google.com"),
+        T("gemini-notebook", "Gemini Notebook", "Hỏi đáp trên chính tài liệu của bạn, tên cũ là NotebookLM", "Web của Google: đưa PDF, Google Docs, trang web, video YouTube vào rồi hỏi. Câu trả lời dẫn về đúng đoạn trong nguồn. Từ tháng 7/2026, mỗi notebook có một máy tính trên cloud để viết và chạy code phân tích dữ liệu.",
+          ["Trả lời có dẫn nguồn, dễ kiểm lại", "Đọc được nhiều tài liệu dài cùng lúc", "Biến tài liệu thành audio, video tóm tắt"],
+          ["Phần chạy code mở cho gói trả phí trước", "Không tự viết từng ô code như Jupyter, Colab", "Tài liệu phải đưa lên Google"],
+          "Đọc tài liệu kỹ thuật, bài báo, đặc tả dài; hỏi nhanh trên file dữ liệu.", "Cần tự viết code và chạy lại được: Google Colab, Jupyter. Đưa hỏi đáp tài liệu vào app của mình: Gemini API, LlamaIndex.", "https://support.google.com/gemininotebook", "Chữ \"Notebook\" ở đây là sổ tài liệu. Notebook của Jupyter, Colab là file .ipynb gồm các ô code."),
         T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
           ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
           ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],

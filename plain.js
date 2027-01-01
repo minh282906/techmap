@@ -170,6 +170,7 @@ const PLAIN = {
   msys2: ["Cửa hàng đồ nghề C cho máy Windows.", "A C toolshop for Windows."],
   gcc: ["Máy dịch code C thành chương trình.", "Translates C code into programs."],
   llvm: ["Động cơ chung bên trong nhiều ngôn ngữ.", "The shared engine inside many languages."],
+  "gemini-notebook": ["Đưa tài liệu cho AI đọc rồi hỏi, nó chỉ ra câu trả lời nằm ở đâu.", "Give AI your documents, ask, and it shows where the answer came from."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
@@ -227,7 +228,7 @@ const PLAIN = {
   cline: ["AI sửa code trong VS Code, hỏi bạn trước mỗi bước.", "AI that edits code in VS Code and asks before each step."],
   "claude-desktop": ["App Claude trên máy tính, để hỏi đáp và giao việc với file của bạn.", "The Claude app for your computer, for questions and for work on your files."],
   chatgpt: ["App ChatGPT trên máy tính, để hỏi đáp và nhờ viết code.", "The ChatGPT app for your computer, for questions and coding help."],
-  gemini: ["App trợ lý AI của Google trên máy tính.", "Google's AI assistant app for your computer."],
+  gemini: ["Trợ lý AI của Google, mở trình duyệt là hỏi được.", "Google's AI assistant, ready in your browser."],
   "pi-roam": ["Phòng làm việc chung để nhiều người cùng sai một trợ lý AI.", "A shared workroom where several people direct the same AI helper."],
   "cherry-studio": ["Một app để hỏi nhiều AI khác nhau và so câu trả lời.", "One app for asking many different AIs and comparing their answers."],
 
