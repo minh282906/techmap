@@ -194,6 +194,7 @@ const HISTORY = {
   webhook: ["Jeff Lindsay đặt ra tên webhook năm 2007, mượn từ chữ hook trong lập trình.", "Jeff Lindsay coined the name in 2007, borrowing the programming term hook."],
   jwt: ["Thành chuẩn RFC 7519 tháng 5/2015, do người của Microsoft, Ping Identity và NRI viết. Năm 2020 có thêm RFC 8725 chỉ cách dùng cho an toàn.", "It became RFC 7519 in May 2015, written by people from Microsoft, Ping Identity and NRI. RFC 8725 followed in 2020 with advice on using it safely."],
   webgpu: ["Nhóm GPU for the Web của W3C bắt đầu năm 2017, có Apple, Google, Mozilla và Microsoft. Chrome bật sẵn đầu tiên vào năm 2023, tới năm 2025 thì có thêm Safari và Firefox.", "The W3C's GPU for the Web group began in 2017 with Apple, Google, Mozilla and Microsoft. Chrome turned it on first, in 2023; Safari and Firefox followed in 2025."],
+  nod: ["n8n Labs, nhóm thử nghiệm của n8n, công bố ngày 10/11/2026. Mã nguồn mở theo Apache 2.0, thoáng hơn giấy phép của chính n8n.", "Announced on 10 November 2026 by n8n Labs, the experimental team at n8n. It is open source under Apache 2.0, a freer licence than the one n8n itself uses."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -248,6 +249,13 @@ const APIS = ["Các kiểu API", "Kinds of API", [
   ["Webhook", "Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.", "The other way round: when something happens, a service calls your address, for example to report a payment."],
   ["tRPC", "Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.", "Client and server both in TypeScript, sharing types with no separate schema."],
   ["SOAP", "Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.", "The older generation, with XML and strict standards. Still found in banks, insurers and government."]
+]];
+const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Personal agents: run your own or just open one", [
+  ["OpenClaw, Hermes Agent, Nod", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
+  ["Dots", "Chạy trên máy tính cloud của OpenAI. Có trong gói ChatGPT Plus, Pro và Business.", "Runs on a cloud computer from OpenAI. Included in ChatGPT Plus, Pro and Business."],
+  ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
+  ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
+  ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."]
 ]];
 const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
   ["Kích thước", "Thường nhỏ hơn. Một sản phẩm gồm id, tên, giá: JSON 32 byte, Protocol Buffers 9 byte.", "Usually smaller. A product with id, name and price takes 32 bytes in JSON and 9 in Protocol Buffers."],
@@ -871,6 +879,7 @@ const TABLES = {
   colab: [NOTEBOOKS],
   virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
   rest: [APIS, GRPC_REST],
+  openclaw: [AGENTS], hermes: [AGENTS], nod: [AGENTS], dots: [AGENTS], "claude-duet": [AGENTS], "grok-bot": [AGENTS], "muse-agent": [AGENTS],
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
   websocket: [APIS], sse: [APIS], webhook: [APIS],

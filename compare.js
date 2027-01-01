@@ -380,6 +380,9 @@ const VERSUS = {
   "rest/webhook": ["Bạn hỏi, họ trả lời","Có việc thì họ tự gọi bạn","You ask, they answer","They call you when something happens"],
   "jwt/oauth": ["Định dạng của tấm thẻ","Quy trình xin và cấp quyền, hay dùng JWT làm thẻ","The format of the pass","The process of granting access, often using JWTs as the pass"],
   "threejs/webgpu": ["Muốn có cảnh 3D nhanh, code ngắn","Tự viết engine hoặc tính toán trên GPU","You want a 3D scene quickly with little code","You're writing an engine or computing on the GPU"],
+  "openclaw/nod": ["Muốn nối nhiều app nhắn tin, quen dòng lệnh","Muốn cài như app thường, có bước hỏi trước khi làm","You want many chat apps and know the command line","You want a normal app that asks before it acts"],
+  "nod/n8n": ["Việc mỗi lần một khác, AI tự tìm cách làm","Các bước cố định, cần chạy giống nhau mọi lần","The task varies and AI works out how","The steps are fixed and must run the same way every time"],
+  "nod/claude-duet": ["Tự giữ dữ liệu, tự chọn model","Mở lên là dùng, không phải lo máy","You keep the data and choose the model","Ready to use, with no machine to look after"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -733,6 +736,7 @@ const VERSUS = {
 // lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. cloud: là dịch vụ của cloud nào. tool: phục vụ cho cái gì.
 const LINKS = {
   lang: {
+    "nod": "typescript",
     "cargo": "rust", "composer": "php", "nuget": "csharp dotnet", "bundler": "ruby", "swiftpm": "swift", "vcpkg": "cpp c",
     "gcc": "c cpp", "llvm": "c cpp",
     "kmp": "kotlin", "maui": "csharp", "pygame": "python", "raylib": "c", "helix": "rust", "junit": "java",
@@ -754,6 +758,7 @@ const LINKS = {
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
   base: {
+    "nod": "pi",
     "esp-idf": "freertos", "node-red": "nodejs",
     "tailscale": "wireguard", "jwt": "json", "auth0": "oauth", "keycloak": "oauth",
     "msys2": "windows",

@@ -745,7 +745,7 @@ const STAGES = [
     analogy: "Người trợ lý cầm chìa khóa nhà: giúp được nhiều, nên phải chọn kỹ.",
     what: "Chatbot đợi bạn hỏi rồi trả lời. Agent cá nhân chạy liên tục trên một máy riêng, đọc email, lịch, mở trình duyệt, tự làm tiếp và chỉ hỏi khi cần. Có loại mã nguồn mở tự cài, có loại là dịch vụ của hãng.",
     need: "Tùy chọn. Nhưng làm web hay app thì nên hiểu, vì khách của bạn có thể sẽ là agent thay cho người.",
-    pick: "Muốn dùng ngay thì chọn dịch vụ của hãng bạn đang dùng. Muốn giữ dữ liệu và tự chọn model thì cài OpenClaw hoặc Hermes Agent. Bài học ở ga OpenClaw có chương về rủi ro và cách làm app cho agent gọi vào.",
+    pick: "Muốn dùng ngay thì chọn dịch vụ của hãng bạn đang dùng. Muốn giữ dữ liệu và tự chọn model thì cài OpenClaw, Hermes Agent hoặc Nod. Bài học ở ga OpenClaw có chương về rủi ro và cách làm app cho agent gọi vào.",
     groups: [
       ["Tự cài, mã nguồn mở", [
         T("openclaw", "OpenClaw", "Agent cá nhân mã nguồn mở, chạy trên máy của bạn", "Bạn nhắn cho nó qua Telegram, WhatsApp, Slack, Discord như nhắn cho một người. Một tiến trình tên Gateway chạy trên máy bạn, giữ bộ nhớ, mật khẩu và nối tới model bạn chọn: Claude, GPT hoặc model local.",
@@ -755,12 +755,16 @@ const STAGES = [
         T("hermes", "Hermes Agent", "Agent cá nhân mã nguồn mở, tự rút kinh nghiệm thành skill", "Agent của Nous Research. Làm xong một việc khó, nó ghi cách làm thành skill để lần sau dùng lại. Chạy trên laptop, VPS hoặc trong Docker, nhắn việc qua terminal, Telegram, Discord, Slack.",
           ["Tự viết skill từ việc đã làm", "Đổi model bằng một lệnh, không khóa vào hãng nào", "Có sẵn lịch chạy định kỳ và agent phụ"],
           ["Tự lo server và bảo mật", "Skill tự viết có thể sai, cần xem lại", "Tốn token khi chạy nền thường xuyên"],
-          "Việc lặp lại hằng ngày trên server, thử nhiều model khác nhau.", "Chỉ cần tự động hóa các bước cố định: n8n rẻ và chắc hơn.", "https://hermesagent.com/docs/", "Hermes còn là tên engine JavaScript của React Native và tên dòng model của chính Nous Research.")
+          "Việc lặp lại hằng ngày trên server, thử nhiều model khác nhau.", "Chỉ cần tự động hóa các bước cố định: n8n rẻ và chắc hơn.", "https://hermesagent.com/docs/", "Hermes còn là tên engine JavaScript của React Native và tên dòng model của chính Nous Research."),
+        T("nod", "Nod", "Agent cá nhân mã nguồn mở của n8n, có máy tính riêng", "Bạn giao việc trong app, Telegram hay WhatsApp. Nó làm trong email, lịch, Slack và trên trang web bằng trình duyệt riêng, rồi hỏi bạn trước khi làm việc ngoài yêu cầu. Cài thẳng trên Mac, Windows hoặc đưa lên VPS.",
+          ["Cài như app thường, không cần dòng lệnh", "Tự chọn model, có cả model chạy local", "Việc ngoài yêu cầu thì dừng lại hỏi"],
+          ["Mới là bản thử nghiệm, còn thay đổi nhiều", "Cài trên laptop thì tắt máy là ngừng làm", "Mỗi bản cài chỉ cho một người dùng"],
+          "Muốn agent giữ dữ liệu trên máy mình mà không rành dòng lệnh.", "Cần chạy ổn định ngay, không muốn tự lo máy: dùng Claude Duet hoặc Dots.", "https://nod.n8n.io/docs/", "Không phải AI Assistant trong n8n. Nod là app riêng, không cần có n8n.")
       ]],
       ["Dịch vụ của hãng", [
         T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền file và việc cho nhau được, tắt laptop vẫn chạy.",
           ["Nhiều bot làm song song, tự phối hợp", "Có app cho cả máy tính và điện thoại", "Đặt được luật: việc nào phải hỏi trước"],
-          ["Các bot dùng chung file và đăng nhập", "Cần gói trả phí của xAI, X hoặc Cursor", "Nhiều trang web chặn máy tính trên cloud"],
+          ["Các bot dùng chung file và đăng nhập", "Người mới cần The X Subscription từ gói Premium", "Nhiều trang web chặn máy tính trên cloud"],
           "Công việc nhiều vai, cần vài bot chạy cùng lúc.", "Cần tách hẳn dữ liệu giữa các bot: tự cài OpenClaw trên các máy riêng.", "https://docs.x.ai/grok-bot/overview", "Grok Build: agent viết code trong terminal. Grok: app chat."),
         T("muse-agent", "Muse", "Agent cá nhân của Meta, dùng miễn phí, có trên WhatsApp", "Lo việc đời thường: gửi email, đặt chỗ, mua sắm, theo dõi mục tiêu. Mỗi người có một máy ảo riêng gọi là Muse Secure VM, bên trong có trình duyệt mà bạn vào xem được.",
           ["Dùng miễn phí, muốn dùng nhiều mới trả tiền", "Nhắn thẳng trong WhatsApp", "Mua hàng bằng thẻ dùng một lần, giấu số thẻ thật"],
