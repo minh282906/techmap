@@ -30,7 +30,8 @@ module.exports = {
     if (data.title && !data.slug) {
       data.slug = data.title
         .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        .toLowerCase().replace(/đ/g, "d")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     }
   },
 };`, "", "js"]]]

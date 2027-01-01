@@ -44,8 +44,8 @@ Figure~\\ref{fig:loss} follows the method of~\\cite{vaswani2017}.
 \\bibliographystyle{plain}
 \\bibliography{refs}   % reads refs.bib`, "", "text"]]],
       ["Cài gì để viết LaTeX", "What to install",
-        "Cần hai thứ: một bộ cài LaTeX và một chỗ để gõ. TeX Live và MiKTeX là bộ cài, chọn một. latexmk tự biên dịch đủ số lần. LaTeX Workshop (VS Code) và VimTeX (Vim, Neovim) chỉ là phần nối editor với bộ cài. Overleaf có sẵn tất cả trên web.",
-        "You need two things: a LaTeX distribution and somewhere to type. TeX Live and MiKTeX are distributions; pick one. latexmk compiles as many times as needed. LaTeX Workshop (VS Code) and VimTeX (Vim, Neovim) only connect an editor to the distribution. Overleaf has everything on the web.",
+        "Cần hai thứ: một bộ cài LaTeX và một chỗ để gõ. TeX Live và MiKTeX là bộ cài, chọn một. latexmk tự biên dịch đủ số lần. Nó viết bằng Perl: TeX Live trên Windows kèm sẵn Perl, còn MiKTeX thì phải cài thêm Strawberry Perl. LaTeX Workshop (VS Code) và VimTeX (Vim, Neovim) chỉ là phần nối editor với bộ cài. Overleaf có sẵn tất cả trên web.",
+        "You need two things: a LaTeX distribution and somewhere to type. TeX Live and MiKTeX are distributions; pick one. latexmk compiles as many times as needed. It is written in Perl: TeX Live on Windows includes Perl, but MiKTeX needs Strawberry Perl as well. LaTeX Workshop (VS Code) and VimTeX (Vim, Neovim) only connect an editor to the distribution. Overleaf has everything on the web.",
         [[`Overleaf          no install, easy to share
 TeX Live          Linux, Windows; the full version is several GB
 MacTeX            TeX Live packaged for macOS

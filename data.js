@@ -83,7 +83,21 @@ const STAGES = [
         T("3dsmax", "3ds Max", "Phần mềm 3D mạnh về dựng hình, kiến trúc", "Phần mềm 3D của Autodesk cho Windows, mạnh ở dựng hình bằng modifier và phối cảnh kiến trúc. Nhiều studio game dùng để làm vật thể, bối cảnh. Tự động hóa bằng MAXScript hoặc Python.",
           ["Modifier stack giúp quay lại sửa từng bước","Kho model, plugin cho kiến trúc, nội thất rất lớn","MAXScript dễ viết, có Python"],
           ["Chỉ chạy trên Windows","Giá thuê bao cao"],
-          "Phối cảnh kiến trúc, nội thất, dựng vật thể và bối cảnh game.", "Dùng macOS, Linux, hoặc chuyên animation nhân vật.", "https://www.autodesk.com/products/3ds-max")
+          "Phối cảnh kiến trúc, nội thất, dựng vật thể và bối cảnh game.", "Dùng macOS, Linux, hoặc chuyên animation nhân vật.", "https://www.autodesk.com/products/3ds-max"),
+        T("cinema4d", "Cinema 4D", "3D cho quảng cáo, hình chuyển động", "Của Maxon, trả phí thuê bao. Bộ MoGraph nhân bản, sắp xếp, cho hàng nghìn vật thể chuyển động rất nhanh. Đi cùng After Effects và Redshift.",
+          ["Dễ học hơn Maya", "MoGraph rất mạnh cho hình chuyển động", "Nối tốt với After Effects"],
+          ["Trả phí thuê bao", "Ít dùng trong game"],
+          "Quảng cáo, đồ họa truyền hình, video sản phẩm.", "Học 3D miễn phí, làm model cho game: Blender.", "https://www.maxon.net/cinema-4d")
+      ]],
+      ["Pixel art, hoạt họa tương tác", [
+        T("aseprite", "Aseprite", "Vẽ pixel art và hình động cho game", "Vẽ từng điểm ảnh, làm hoạt họa theo khung, xuất sprite sheet cho engine game. Mã nguồn công khai, tự build thì miễn phí, mua bản cài sẵn thì trả một lần.",
+          ["Làm đúng một việc và làm rất tốt", "Timeline, lớp, bảng màu đầy đủ", "Có dòng lệnh để xuất tự động"],
+          ["Chỉ hợp pixel art", "Không phải mã nguồn mở hoàn toàn"],
+          "Nhân vật, ô gạch, biểu tượng cho game 2D.", "Vẽ tranh, ảnh lớn: Krita. Muốn miễn phí hẳn: LibreSprite, Piskel.", "https://www.aseprite.org/docs/", "Giấy phép cho xem và tự build mã nguồn để dùng, nhưng không cho phát tán lại."),
+        T("rive", "Rive", "Hoạt họa tương tác cho app, web, game", "Vẽ và diễn hoạt ngay trên trình duyệt, gắn state machine để hình phản ứng khi rê chuột, bấm, kéo. File nhỏ, chạy trên web, iOS, Android, Flutter, Unity.",
+          ["Người thiết kế làm luôn phần phản ứng", "File nhỏ hơn video, GIF nhiều", "Một file dùng cho mọi nền tảng"],
+          ["Editor trả phí khi cần xuất file, làm nhóm", "Thêm một runtime vào app"],
+          "Nhân vật, nút, biểu tượng biết phản ứng.", "Chuyển động đơn giản: CSS, Motion. Hoạt họa chỉ chạy một lượt: Lottie.", "https://rive.app/docs", "Runtime mã nguồn mở (MIT), editor là dịch vụ trả phí có gói miễn phí.")
       ]]
     ]
   },
@@ -134,7 +148,7 @@ const STAGES = [
         T("perl", "Perl", "Ngôn ngữ kịch bản mạnh về xử lý văn bản", "Ra đời năm 1987, nổi tiếng với regex gắn thẳng vào cú pháp. Từng là ngôn ngữ chính của web đời đầu, nay chủ yếu gặp trong script quản trị server và phần mềm cũ.",
           ["Xử lý văn bản, log rất gọn", "Có sẵn trên hầu hết máy Linux", "Kho thư viện CPAN lớn"],
           ["Nhiều cách viết cho một việc, code người khác khó đọc", "Ít dự án mới và ít việc làm"],
-          "Bảo trì script cũ, xử lý văn bản một lần trên server.", "Dự án mới: dùng Python.", "https://www.perl.org", "Raku: trước gọi là Perl 6, nay là ngôn ngữ riêng. Perl vẫn dùng dòng bản 5.")
+          "Bảo trì script cũ, xử lý văn bản một lần trên server.", "Dự án mới: dùng Python.", "https://www.perl.org", "Raku: trước gọi là Perl 6, nay là ngôn ngữ riêng. Strawberry Perl: bản Perl đóng gói cho Windows, kèm sẵn GCC.")
       ]],
       ["Biên dịch ra mã máy", [
         T("go", "Go", "Ngôn ngữ biên dịch, static typing, có GC", "Biên dịch AOT ra static binary, concurrency theo CSP với goroutine và channel trên scheduler M:N. GC concurrent ưu tiên độ trễ thấp.",
@@ -395,7 +409,11 @@ const STAGES = [
         T("flatpak", "Flatpak", "Cài app đồ họa chạy được trên mọi bản Linux", "App đóng gói kèm thư viện cần dùng và chạy trong sandbox. Flathub là kho app chính. Fedora, Linux Mint và nhiều bản Linux khác hỗ trợ sẵn.",
           ["Một bản app cho mọi distro", "App mới mà không phải nâng cấp cả hệ thống", "Giới hạn quyền của từng app"],
           ["Tốn ổ cứng hơn gói của distro", "Không hợp với công cụ dòng lệnh", "Có app xin quyền quá rộng"],
-          "App đồ họa trên Linux, cần bản mới.", "Công cụ dòng lệnh, server: APT, DNF hoặc container.", "https://docs.flatpak.org", "Snap: cách làm tương tự của Ubuntu, dùng kho riêng của Canonical.")
+          "App đồ họa trên Linux, cần bản mới.", "Công cụ dòng lệnh, server: APT, DNF hoặc container.", "https://docs.flatpak.org", "Snap: cách làm tương tự của Ubuntu, dùng kho riêng của Canonical."),
+        T("msys2", "MSYS2", "Có GCC và công cụ Unix trên Windows", "Cho bạn một terminal kiểu Linux và lệnh pacman để cài GCC, GDB, Make, thư viện C. Chương trình biên dịch ra là file .exe chạy thẳng trên Windows.",
+          ["GCC luôn là bản mới", "Cài thư viện C bằng một lệnh", "File .exe chạy được ở máy khác"],
+          ["Có nhiều môi trường, dễ chọn nhầm", "Phải tự thêm vào PATH"],
+          "Học C, C++ với VS Code trên Windows.", "Cần Linux thật: WSL. Muốn cài một lần xong hết: Visual Studio, Code::Blocks.", "https://www.msys2.org", "MinGW-w64 là bộ GCC cho Windows. MSYS2 là nơi tải và cập nhật bộ đó.")
       ]],
       ["Shell và tiện ích khác", [
         T("fish", "fish", "Shell gợi ý sẵn lệnh, không cần cấu hình", "Vừa gõ vừa hiện gợi ý từ lịch sử, tô màu lệnh sai, hiểu tham số của từng lệnh. Cài xong là dùng được ngay. Từ bản 4 viết lại bằng Rust.",
@@ -405,7 +423,11 @@ const STAGES = [
         T("fzf", "fzf", "Tìm nhanh trong mọi danh sách ngay ở terminal", "Gõ vài chữ là lọc được danh sách bất kỳ: file, lịch sử lệnh, nhánh Git, process. Nhận dữ liệu từ lệnh khác rồi trả lại dòng bạn chọn.",
           ["Không cần gõ đúng từng chữ", "Ghép với mọi lệnh khác", "Nhanh kể cả với hàng trăm nghìn dòng"],
           ["Phải tự ghép mới thấy hết cái hay", "Cần nối vào shell để dùng phím tắt"],
-          "Tìm lệnh cũ, mở file, đổi nhánh Git.", "Tìm chữ bên trong file: ripgrep.", "https://junegunn.github.io/fzf/")
+          "Tìm lệnh cũ, mở file, đổi nhánh Git.", "Tìm chữ bên trong file: ripgrep.", "https://junegunn.github.io/fzf/"),
+        T("github-cli", "GitHub CLI", "Làm việc với GitHub ngay trong terminal", "Lệnh gh: tạo và merge pull request, xem issue, theo dõi GitHub Actions, tải bản phát hành mà không mở trình duyệt. AI viết code cũng hay dùng lệnh này.",
+          ["Khỏi chuyển qua lại với trình duyệt", "Viết được thành script", "Lo luôn phần đăng nhập cho Git"],
+          ["Chỉ dùng với GitHub", "Xem thay đổi lớn vẫn tiện hơn trên web"],
+          "Làm việc với GitHub mỗi ngày, tự động hóa.", "Chưa quen terminal: GitHub Desktop.", "https://cli.github.com/manual/", "gh không thay Git: git lo commit, nhánh; gh lo pull request, issue, Actions.")
       ]],
       ["Cửa sổ terminal, Linux trong Windows", [
         T("windows-terminal", "Windows Terminal", "Cửa sổ terminal mặc định của Windows 11", "Mở PowerShell, Command Prompt, WSL, SSH trong các tab của một cửa sổ. Chia ô, đổi màu, đổi phím được. Microsoft làm, mã nguồn mở.",
@@ -536,7 +558,11 @@ const STAGES = [
         T("nano", "nano", "Editor đơn giản trong terminal", "Editor GNU không chia chế độ như Vim: gõ là ra chữ, lệnh dùng Ctrl hoặc Alt. Có tô màu cú pháp, tìm bằng regex, undo. Có sẵn trên nhiều distro Linux.",
           ["Không cần học trước, phím tắt hiện ngay dưới màn hình", "Nhẹ, có sẵn trên nhiều distro", "Chạy tốt qua SSH"],
           ["Ít tính năng, không có LSP", "Chậm tay hơn Vim khi sửa nhiều"],
-          "Sửa nhanh file cấu hình trên server, người mới dùng Linux.", "Viết code cả ngày trong terminal: Neovim, Vim hoặc Emacs.", "https://www.nano-editor.org")
+          "Sửa nhanh file cấu hình trên server, người mới dùng Linux.", "Viết code cả ngày trong terminal: Neovim, Vim hoặc Emacs.", "https://www.nano-editor.org"),
+        T("helix", "Helix", "Editor trong terminal, mở lên là dùng được", "Viết bằng Rust. Có sẵn gợi ý code, tô màu theo cú pháp, tìm file, nhiều con trỏ, không phải cài plugin. Chọn trước, làm sau, ngược với Vim.",
+          ["Không cần cấu hình", "Bấm phím nào cũng có bảng nhắc", "Rất nhanh"],
+          ["Chưa có hệ thống plugin chính thức", "Phím khác Vim, phải học lại"],
+          "Muốn editor terminal hiện đại mà không mất công cài.", "Cần tùy biến sâu, nhiều plugin: Neovim.", "https://docs.helix-editor.com")
       ]]
     ]
   },
@@ -903,6 +929,20 @@ const STAGES = [
           ["Hiệu năng native, chạy cả trên thiết bị nhúng", "Bộ thư viện đầy đủ: network, multimedia, 3D"],
           ["License LGPL, thương mại phải đọc kỹ", "C++ và moc làm build phức tạp"],
           "Phần mềm kỹ thuật, HMI ô tô, desktop hiệu năng cao.", "Đội web làm app nhỏ: Tauri, Electron.", "https://www.qt.io")
+      ]],
+      ["Di động và máy tính chung code", [
+        T("capacitor", "Capacitor", "Đóng gói web thành app iOS, Android", "Của nhóm Ionic. Giữ nguyên web viết bằng React, Vue, Svelte rồi chạy trong một app native, gọi camera, thông báo, file qua plugin.",
+          ["Dùng lại gần hết web đang có", "Gắn được vào mọi framework web", "Vẫn sửa được phần native khi cần"],
+          ["Giao diện chạy trong WebView, không mượt bằng native", "Vẫn cần Xcode, Android Studio để đóng gói"],
+          "Đã có web, muốn lên App Store, Google Play nhanh.", "App nặng hình ảnh, chuyển động: Flutter, React Native.", "https://capacitorjs.com/docs"),
+        T("kmp", "Kotlin Multiplatform", "Dùng chung code Kotlin giữa Android, iOS, máy tính", "Viết phần xử lý một lần bằng Kotlin, mỗi nền tảng vẫn là app native. Giao diện thì tùy: viết riêng bằng SwiftUI, Jetpack Compose, hoặc dùng chung bằng Compose Multiplatform.",
+          ["Chọn được phần nào dùng chung", "Phần iOS dịch ra mã máy, chạy nhanh", "Google chính thức hỗ trợ trên Android"],
+          ["Phải biết cả iOS lẫn Android", "Ít thư viện dùng chung hơn Flutter"],
+          "App Android Kotlin có sẵn, muốn làm thêm iOS.", "Người mới, muốn một giao diện cho tất cả: Flutter.", "https://kotlinlang.org/docs/multiplatform/get-started.html"),
+        T("maui", ".NET MAUI", "App di động, máy tính bằng C#", "Của Microsoft, kế tiếp Xamarin. Một dự án C# ra app Android, iOS, macOS, Windows, dùng nút và ô nhập thật của từng hệ điều hành.",
+          ["Một ngôn ngữ C# cho cả app lẫn server", "Dùng control native", "Nhúng được giao diện Blazor"],
+          ["Cộng đồng nhỏ hơn Flutter, React Native", "Không hỗ trợ Linux chính thức"],
+          "Công ty đã dùng .NET, app nội bộ.", "App cho người dùng phổ thông cần nhiều thư viện: Flutter, React Native.", "https://learn.microsoft.com/dotnet/maui/", "Xamarin ngừng hỗ trợ từ 1/5/2024, MAUI là bản thay thế.")
       ]]
     ]
   },
@@ -943,7 +983,15 @@ const STAGES = [
         T("bevy", "Bevy", "Game engine ECS viết bằng Rust", "Engine viết bằng Rust, kiến trúc ECS xuyên suốt, render qua wgpu. Toàn bộ bằng code, mọi tính năng là plugin.",
           ["ECS tự chạy song song các system", "Mã nguồn mở, không royalty", "Memory safety của Rust"],
           ["API đổi mạnh giữa các bản 0.x", "Chưa có editor hoàn chỉnh", "Compile lâu"],
-          "Game mô phỏng nhiều entity, người thích Rust.", "Cần editor trực quan hoặc phát hành sớm: Godot, Unity.", "https://bevyengine.org")
+          "Game mô phỏng nhiều entity, người thích Rust.", "Cần editor trực quan hoặc phát hành sớm: Godot, Unity.", "https://bevyengine.org"),
+        T("pygame", "pygame", "Làm game 2D bằng Python", "Thư viện để vẽ hình, phát âm thanh, đọc bàn phím. Bạn tự viết vòng lặp của game nên hiểu rõ game chạy thế nào. Rất hợp để học lập trình.",
+          ["Dễ cho người mới học Python", "Nhiều bài hướng dẫn", "Miễn phí"],
+          ["Chậm khi có nhiều hình", "Không có editor, tự làm mọi thứ"],
+          "Học lập trình qua game, game nhỏ, thử ý tưởng.", "Game để bán: Godot, Unity.", "https://pyga.me/docs/", "pygame-ce là bản do cộng đồng tách ra, cập nhật đều hơn. Code dùng gần như giống hệt."),
+        T("raylib", "raylib", "Thư viện làm game nhỏ gọn bằng C", "Gọi hàm thẳng để vẽ 2D, 3D, phát âm thanh, không cần cài gì thêm. Có bản nối cho hơn 70 ngôn ngữ. Nhiều trường dùng để dạy đồ họa.",
+          ["Học nhanh, một trang tóm tắt đủ hàm", "Chạy trên Windows, Linux, macOS, web, Raspberry Pi", "Nhẹ, không phụ thuộc gì"],
+          ["Không có editor", "Tự lo vật lý, quản lý màn chơi"],
+          "Học C, C++ qua game, thích tự viết từ đầu.", "Muốn làm nhanh, có editor: Godot.", "https://www.raylib.com/cheatsheet/cheatsheet.html")
       ]]
     ]
   },
@@ -1521,7 +1569,7 @@ const STAGES = [
     need: "Build tool cần ngay khi có dependency hoặc bước biên dịch. Test nên có từ lúc có người dùng thật.",
     pick: "Web thì dùng Vite, Vitest và Playwright. Java thì dùng Maven hoặc Gradle. C++ thì dùng CMake.",
     groups: [
-      ["Build tool cho JVM, C++", [
+      ["Build tool, trình biên dịch cho JVM, C, C++", [
         T("maven", "Maven", "Build tool và quản lý dependency cho Java", "Build theo lifecycle cố định, khai báo bằng pom.xml. Đặt ra quy ước thư mục và repository Maven Central mà cả hệ JVM dùng.",
           ["Quy ước chặt, dễ đoán", "Hỗ trợ IDE, CI ở mọi nơi"],
           ["XML dài dòng", "Khó tùy biến, build chậm hơn Gradle"],
@@ -1530,6 +1578,14 @@ const STAGES = [
           ["Incremental build và cache mạnh", "Linh hoạt, chuẩn của Android"],
           ["Script khó hiểu khi phình to", "Nâng cấp hay vỡ plugin"],
           "Android, Kotlin, monorepo JVM lớn.", "Dự án Java đơn giản cần dễ đoán: Maven.", "https://gradle.org"),
+        T("gcc", "GCC", "Trình biên dịch C, C++ của dự án GNU", "Dịch code C, C++, Fortran thành chương trình chạy được. Có sẵn hoặc cài một lệnh trên Linux, Windows thì lấy qua MSYS2. Nhân Linux được biên dịch bằng GCC.",
+          ["Hỗ trợ rất nhiều loại chip", "Tối ưu tốt", "Miễn phí, tài liệu khắp nơi"],
+          ["Báo lỗi C++ dài, khó đọc", "Trên Windows phải cài qua MSYS2"],
+          "Học C, C++, build phần mềm trên Linux, nhúng.", "App Windows dùng thư viện của Microsoft: MSVC trong Visual Studio.", "https://gcc.gnu.org/onlinedocs/", "Lệnh gcc cho C, g++ cho C++, gfortran cho Fortran."),
+        T("llvm", "LLVM, Clang", "Nền để làm trình biên dịch, kèm Clang cho C, C++", "LLVM là bộ phần tối ưu và sinh mã máy mà Rust, Swift, Julia, Zig dùng chung. Clang là trình biên dịch C, C++ xây trên đó, báo lỗi rất dễ hiểu. Apple, Google dùng chính.",
+          ["Lỗi chỉ đúng chỗ, gợi ý cách sửa", "Nhiều công cụ kèm theo: clangd, clang-format, clang-tidy", "Dễ dùng lại để làm ngôn ngữ mới"],
+          ["Bộ cài lớn", "Hỗ trợ ít chip lạ hơn GCC"],
+          "macOS, dự án C++ lớn, tự viết ngôn ngữ lập trình.", "Chip hiếm, nhân Linux mặc định: GCC.", "https://clang.llvm.org/docs/", "Trên macOS, gõ gcc thật ra vẫn chạy Clang của Apple."),
         T("cmake", "CMake", "Công cụ sinh cấu hình build cho C, C++", "Đọc CMakeLists.txt rồi sinh file build cho Ninja, Make, Visual Studio, Xcode. Chuẩn chung trên thực tế của C++ đa nền tảng.",
           ["Hỗ trợ mọi compiler, IDE, nền tảng", "Hầu hết thư viện C++ đều dùng"],
           ["Ngôn ngữ script kỳ quặc", "Nhiều hướng dẫn cũ sai cách"],
@@ -1547,9 +1603,21 @@ const STAGES = [
         T("prettier", "Prettier", "Công cụ tự định dạng code", "Đọc code rồi in lại theo một kiểu thống nhất: thụt lề, xuống dòng, dấu nháy. Hỗ trợ JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML. Cố tình có rất ít tùy chọn.",
           ["Hết tranh cãi về cách trình bày code", "Diff chỉ còn thay đổi thật", "Tự chạy khi lưu file"],
           ["Ít tùy chọn, có chỗ xuống dòng khó ưa", "Lần đầu chạy trên repo cũ tạo diff rất lớn"],
-          "Dự án web nhiều người cùng viết.", "Python dùng Ruff, Go có gofmt, Rust có rustfmt.", "https://prettier.io")
+          "Dự án web nhiều người cùng viết.", "Python dùng Ruff, Go có gofmt, Rust có rustfmt.", "https://prettier.io"),
+        T("biome", "Biome", "Định dạng và kiểm tra code web trong một công cụ", "Viết bằng Rust, thay cho cả Prettier lẫn ESLint ở nhiều dự án. Một file cấu hình, chạy cực nhanh. Hỗ trợ JavaScript, TypeScript, JSX, JSON, CSS, GraphQL.",
+          ["Nhanh hơn Prettier, ESLint nhiều lần", "Một công cụ, một file cấu hình", "Lệnh chuyển sẵn từ ESLint, Prettier"],
+          ["Ít quy tắc, plugin hơn ESLint", "Hỗ trợ Vue, Svelte chưa đầy đủ"],
+          "Dự án TypeScript mới, repo lớn cần nhanh.", "Cần quy tắc riêng của framework: ESLint.", "https://biomejs.dev/guides/getting-started/"),
+        T("sonarqube", "SonarQube", "Chấm chất lượng code cho cả nhóm", "Quét code tìm lỗi, lỗ hổng, đoạn lặp, phần chưa có test, rồi chặn merge nếu không đạt. Hơn 20 ngôn ngữ. Có bản tự cài và bản cloud.",
+          ["Một chỗ xem chất lượng mọi dự án", "Chặn code kém ngay ở pull request", "Giải thích vì sao là lỗi"],
+          ["Bản miễn phí thiếu tính năng cho nhánh, pull request", "Server cần nhiều RAM", "Có báo nhầm"],
+          "Công ty nhiều dự án, cần tiêu chuẩn chung.", "Dự án nhỏ: linter của ngôn ngữ là đủ.", "https://docs.sonarsource.com")
       ]],
       ["Build tool cho web", [
+        T("turborepo", "Turborepo", "Chạy build, test nhanh trong monorepo", "Nhiều app, thư viện nằm chung một repo. Turborepo biết cái nào phụ thuộc cái nào, chạy song song, phần không đổi thì lấy lại kết quả cũ. Của Vercel.",
+          ["Không làm lại việc đã làm", "Thêm vào dự án có sẵn dễ dàng", "Chia sẻ cache giữa máy và CI"],
+          ["Chỉ có ích khi có nhiều gói", "Khai báo sai đầu ra là cache sai"],
+          "Monorepo JavaScript, TypeScript.", "Một app duy nhất: Vite là đủ.", "https://turborepo.com/docs", "Cùng loại: Nx, Bazel."),
         T("webpack", "webpack", "Module bundler cấu hình sâu", "Bundler dựng dependency graph từ entry, xử lý mọi loại file bằng loader và mở rộng bằng plugin. Module Federation chia sẻ code giữa các app lúc runtime.",
           ["Tùy biến gần như mọi bước", "Module Federation cho micro-frontend"],
           ["Cấu hình phức tạp", "Build và HMR chậm hơn Vite, Rspack"],
@@ -1575,7 +1643,11 @@ const STAGES = [
         T("pytest", "pytest", "Framework test cho Python", "Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.",
           ["Cú pháp gọn, không cần class", "Thông báo lỗi chi tiết", "Plugin cho Django, asyncio, coverage"],
           ["Fixture nhiều tầng khó lần ra nguồn", "Là package ngoài, không có sẵn trong Python"],
-          "Test mọi dự án Python, từ thư viện tới API.", "Script nhỏ không muốn thêm dependency: `unittest` có sẵn.", "https://pytest.org")
+          "Test mọi dự án Python, từ thư viện tới API.", "Script nhỏ không muốn thêm dependency: `unittest` có sẵn.", "https://pytest.org"),
+        T("junit", "JUnit", "Thư viện test chuẩn của Java", "Viết hàm test, gắn @Test, chạy trong IDE, Maven hoặc Gradle. Bản 6 cần Java 17 trở lên. Spring Boot có sẵn.",
+          ["Gần như dự án Java nào cũng dùng", "IDE chạy, gỡ lỗi từng test", "Test nhiều bộ dữ liệu bằng một hàm"],
+          ["Cần thêm Mockito để giả đối tượng", "Nhiều hướng dẫn còn dùng bản 4 cũ"],
+          "Mọi dự án Java, Kotlin.", "Thử giao diện web: Playwright, Selenium.", "https://docs.junit.org")
       ]],
       ["E2E, test API", [
         T("playwright", "Playwright", "E2E testing trên Chromium, Firefox, WebKit", "Framework của Microsoft điều khiển ba engine bằng một API, tự chờ phần tử sẵn sàng. Có trace viewer, codegen, chạy song song miễn phí.",
@@ -1593,7 +1665,11 @@ const STAGES = [
         T("postman", "Postman", "API client và nền tảng test API", "Gửi request, lưu thành collection, viết test bằng JavaScript, tạo mock server và tài liệu. Newman chạy collection trong CI.",
           ["Collection, environment, test trong một chỗ", "Chia sẻ trong đội, sinh tài liệu"],
           ["Cần tài khoản, dữ liệu đồng bộ cloud", "Ngày càng nặng, tính năng nhóm trả phí"],
-          "Khám phá và test API theo nhóm.", "Muốn lưu request trong Git, offline: Bruno.", "https://www.postman.com")
+          "Khám phá và test API theo nhóm.", "Muốn lưu request trong Git, offline: Bruno.", "https://www.postman.com"),
+        T("k6", "k6", "Thử tải: web chịu được bao nhiêu người", "Của Grafana. Viết kịch bản bằng JavaScript, giả lập hàng trăm, hàng nghìn người dùng cùng lúc, rồi báo thời gian phản hồi và tỉ lệ lỗi.",
+          ["Kịch bản là code, lưu trong Git", "Nhẹ, một máy giả được nhiều người", "Đặt ngưỡng để CI tự báo hỏng"],
+          ["Không phải Node.js nên nhiều gói npm không chạy", "Mặc định không mở trình duyệt thật"],
+          "Trước khi ra mắt, bán hàng đợt lớn, đổi hạ tầng.", "Kiểm tra chức năng đúng sai: Postman, Playwright.", "https://grafana.com/docs/k6/latest/", "Chỉ thử tải hệ thống của mình hoặc được cho phép.")
       ]]
     ]
   },
@@ -1655,6 +1731,12 @@ const STAGES = [
           "Nhiều service, nhiều node, cần high availability và scale tự động.", "Vài container trên một VPS: Docker Compose đủ dùng.", "https://kubernetes.io",
           "Docker Compose: Compose chạy nhiều container trên một host, Kubernetes điều phối trên cả cluster.")
       ]],
+      ["Git có giao diện", [
+        T("github-desktop", "GitHub Desktop", "Dùng Git bằng chuột, không cần nhớ lệnh", "App miễn phí cho Windows, macOS. Thấy rõ file nào đổi, chọn từng dòng để commit, tạo nhánh, đẩy lên GitHub bằng nút bấm.",
+          ["Hợp người mới, người không viết code", "Thấy thay đổi trước khi commit", "Mở được cả repo ngoài GitHub"],
+          ["Không có bản Linux chính thức", "Thiếu các lệnh Git nâng cao"],
+          "Mới học Git, người viết tài liệu, thiết kế.", "Cần rebase phức tạp, tìm commit lỗi: git trong terminal.", "https://docs.github.com/desktop", "Cùng loại: GitKraken, Sourcetree, Fork, và phần Source Control có sẵn trong VS Code.")
+      ]],
       ["CI/CD", [
         T("github-actions", "GitHub Actions", "CI/CD theo event, tích hợp GitHub", "Workflow YAML kích hoạt bởi event của repo, chạy job trên hosted hoặc self-hosted runner. Hỗ trợ matrix, cache, reusable workflow và OIDC tới cloud.",
           ["Tích hợp trực tiếp với pull request", "Marketplace action lớn", "OIDC, không cần lưu cloud key dài hạn"],
@@ -1663,17 +1745,39 @@ const STAGES = [
         T("jenkins", "Jenkins", "Automation server CI/CD tự host", "Controller-agent, pipeline viết bằng Groovy DSL trong Jenkinsfile. Hơn nghìn plugin tích hợp SCM, build tool, cloud.",
           ["Self-host, kiểm soát hoàn toàn", "Plugin cho hầu hết hệ thống", "Pipeline phức tạp, agent tùy biến"],
           ["Vận hành và vá plugin tốn công", "Plugin là nguồn lỗ hổng thường gặp", "Groovy sandbox khó debug"],
-          "Mạng nội bộ, hệ thống legacy, yêu cầu build đặc thù.", "Repo trên GitHub, GitLab với nhu cầu thông thường: dùng CI tích hợp.", "https://www.jenkins.io")
+          "Mạng nội bộ, hệ thống legacy, yêu cầu build đặc thù.", "Repo trên GitHub, GitLab với nhu cầu thông thường: dùng CI tích hợp.", "https://www.jenkins.io"),
+        T("argocd", "Argo CD", "Đưa app lên Kubernetes theo Git (GitOps)", "Chạy trong cụm Kubernetes, liên tục so cấu hình trong Git với thứ đang chạy. Lệch thì báo hoặc tự sửa. Muốn đổi gì thì commit, muốn lùi thì revert.",
+          ["Git là nơi duy nhất quyết định", "Thấy rõ app nào đang lệch", "CI không cần giữ khóa vào cụm"],
+          ["Chỉ dành cho Kubernetes", "Phải tính cách cất secret riêng"],
+          "Nhiều app, nhiều cụm Kubernetes.", "Không dùng Kubernetes: GitHub Actions.", "https://argo-cd.readthedocs.io")
       ]],
       ["Hạ tầng dạng code (IaC)", [
         T("terraform", "Terraform", "Infrastructure as code dạng declarative", "Khai báo hạ tầng bằng HCL, so với state rồi tạo plan trước khi apply. Provider cho hầu hết cloud và SaaS. OpenTofu là fork mã nguồn mở.",
           ["Xem trước thay đổi bằng plan", "Một workflow cho nhiều cloud", "Kho provider, module lớn"],
           ["State là điểm nhạy cảm, phải lock và bảo vệ", "Giấy phép BUSL từ 2023"],
           "Hạ tầng cloud nhiều môi trường, cần review và tái lập.", "Cấu hình bên trong máy chủ: Ansible.", "https://developer.hashicorp.com/terraform"),
+        T("opentofu", "OpenTofu", "Bản mã nguồn mở tách ra từ Terraform", "Dùng cùng ngôn ngữ HCL, cùng provider, đổi lệnh terraform thành tofu là chạy. Có thêm mã hóa file state. Do Linux Foundation quản lý.",
+          ["Mã nguồn mở thật sự", "Gần như thay thẳng Terraform", "Mã hóa state có sẵn"],
+          ["Tính năng mới hai bên bắt đầu khác nhau", "Không dùng được HCP Terraform"],
+          "Dự án hạ tầng mới, muốn tránh giấy phép BSL.", "Công ty đã trả tiền cho HCP Terraform.", "https://opentofu.org/docs/"),
         T("ansible", "Ansible", "Configuration management không cần agent", "Chạy playbook YAML qua SSH để cài đặt và cấu hình server. Module idempotent nên chạy lại không đổi gì nếu đã đúng trạng thái.",
           ["Không cần cài agent, chỉ cần SSH và Python", "YAML dễ đọc, kho role lớn"],
           ["Chậm khi nhiều host", "Logic phức tạp trong YAML khó đọc"],
           "Cấu hình VPS, triển khai app, vá lỗi hàng loạt.", "Tạo tài nguyên cloud: Terraform.", "https://docs.ansible.com")
+      ]],
+      ["Secret, máy ảo", [
+        T("vault", "HashiCorp Vault", "Két giữ mật khẩu, khóa API cho hệ thống", "App hỏi Vault để lấy secret, Vault kiểm tra quyền và ghi lại ai đã lấy. Tạo được mật khẩu database dùng tạm, hết giờ tự hủy.",
+          ["Secret nằm một chỗ, có nhật ký", "Mật khẩu tạm, lộ cũng ít hại", "Mã hóa hộ dữ liệu của app"],
+          ["Vận hành khó, hỏng là mọi app dừng", "Quá lớn cho dự án nhỏ"],
+          "Công ty nhiều service, yêu cầu bảo mật cao.", "Dự án nhỏ: secret của GitHub Actions, của nơi hosting.", "https://developer.hashicorp.com/vault/docs", "Từ bản 1.15 dùng giấy phép BSL. OpenBao là bản mã nguồn mở tách ra."),
+        T("virtualbox", "VirtualBox", "Chạy một hệ điều hành khác trong cửa sổ", "Của Oracle, miễn phí. Cài Linux trong Windows, thử phần mềm lạ, học mạng mà không ảnh hưởng máy thật. Chụp lại trạng thái (snapshot), hỏng thì quay về.",
+          ["Miễn phí, chạy trên Windows, Linux, macOS", "Snapshot quay lại trong vài giây", "Dễ dùng cho người mới"],
+          ["Đồ họa chậm, không hợp chơi game", "Tốn RAM, ổ cứng"],
+          "Học Linux, mạng, bảo mật, thử phần mềm.", "Chỉ cần lệnh Linux trên Windows: WSL. Chạy app đóng gói: Docker.", "https://www.virtualbox.org/wiki/Documentation", "Extension Pack có giấy phép riêng, chỉ miễn phí cho cá nhân và học tập."),
+        T("proxmox", "Proxmox VE", "Biến một máy thành nhiều server ảo", "Hệ điều hành cài thẳng lên server, quản lý máy ảo và container qua trang web. Nhiều máy gộp thành cụm, chuyển máy ảo qua lại khi đang chạy.",
+          ["Miễn phí, đủ tính năng", "Quản lý qua trình duyệt", "Sao lưu, snapshot, cụm có sẵn"],
+          ["Chiếm cả máy, không cài chung với Windows", "Cần hiểu mạng và ổ đĩa"],
+          "Server ở nhà (homelab), công ty tự giữ máy chủ.", "Chỉ thử một máy ảo trên laptop: VirtualBox.", "https://pve.proxmox.com/pve-docs/", "Nhiều nơi chuyển sang đây sau khi VMware đổi cách tính phí năm 2024.")
       ]]
     ]
   },
@@ -1701,6 +1805,18 @@ const STAGES = [
           ["CDN, DNS, DDoS protection ở gói miễn phí", "Workers cold start gần bằng 0", "R2 không tính phí egress"],
           ["Workers không phải Node.js đầy đủ, giới hạn CPU time", "Sự cố Cloudflare ảnh hưởng toàn bộ traffic đi qua"],
           "Đặt trước origin để cache và bảo vệ, edge function, static site.", "Workload cần runtime tùy ý, CPU nặng.", "https://www.cloudflare.com"),
+        T("render", "Render", "Đưa web, API, database lên từ Git", "Nối repo, mỗi lần push là tự build và chạy. Có web service, trang tĩnh, việc định kỳ, PostgreSQL. Hay được chọn thay Heroku.",
+          ["Dễ dùng, không cần biết server", "Có gói miễn phí để thử", "Chạy được Docker"],
+          ["Gói miễn phí ngủ khi không có khách", "Lớn lên thì đắt hơn VPS"],
+          "Dự án cá nhân, backend nhỏ cần chạy lâu dài.", "Chỉ có trang tĩnh: Cloudflare Pages, GitHub Pages.", "https://render.com/docs"),
+        T("railway", "Railway", "Dựng app và database trên một bảng trực quan", "Kéo repo, database, cache vào cùng một khung, chúng tự nối với nhau. Tính tiền theo lượng dùng thật.",
+          ["Thấy cả hệ thống trong một màn hình", "Thêm PostgreSQL, Redis bằng một cú bấm", "Nhận ra ngôn ngữ, tự build"],
+          ["Không có gói miễn phí lâu dài", "Khó đoán chi phí nếu app ăn nhiều RAM"],
+          "Bản thử nhanh, dự án có nhiều phần nhỏ.", "Cần miễn phí hẳn: Render, Cloudflare.", "https://docs.railway.com"),
+        T("fly-io", "Fly.io", "Chạy app gần người dùng ở nhiều nơi trên thế giới", "Biến Docker image thành máy ảo siêu nhẹ, đặt ở nhiều vùng. Khách ở đâu thì vào máy gần đó. Không có khách thì tắt, có khách thì bật lại.",
+          ["Nhiều vùng, độ trễ thấp", "Máy bật lên rất nhanh", "Hợp WebSocket, kết nối lâu"],
+          ["Phải hiểu về máy, ổ đĩa, vùng", "Không có gói miễn phí cho người mới"],
+          "App thời gian thực, người dùng ở nhiều nước.", "Người mới muốn đơn giản: Render, Railway.", "https://fly.io/docs/"),
         T("heroku", "Heroku", "PaaS đời đầu, deploy bằng git push", "PaaS chạy app trong dyno, build bằng buildpack hoặc container, database qua add-on. Đặt nền cho mô hình twelve-factor. Từ 2026 chỉ còn duy trì, ít tính năng mới.",
           ["Deploy đơn giản bằng git push", "Add-on PostgreSQL, Redis có sẵn"],
           ["Đã chuyển sang giai đoạn duy trì", "Không có gói miễn phí, giá cao so với VPS"],
@@ -1721,6 +1837,14 @@ const STAGES = [
           "App mobile, web cần backend nhanh và tự chủ dữ liệu.", "Cần SQL và quan hệ phức tạp: Supabase.", "https://appwrite.io")
       ]],
       ["Tự quản lý (IaaS)", [
+        T("digitalocean", "DigitalOcean", "Cloud gọn cho lập trình viên và công ty nhỏ", "Nổi tiếng với Droplet, tức VPS thuê theo giờ. Có thêm database, kho lưu file, Kubernetes, App Platform. Giá rõ ràng, bài hướng dẫn rất nhiều.",
+          ["Dễ hiểu hơn AWS nhiều", "Giá cố định, dễ tính", "Kho bài hướng dẫn Linux nổi tiếng"],
+          ["Ít dịch vụ hơn AWS, Google Cloud", "Thuê VPS thì vẫn tự lo bảo mật"],
+          "Dự án nhỏ và vừa cần server riêng.", "Hệ thống lớn, nhiều dịch vụ đặc thù: AWS, Google Cloud.", "https://docs.digitalocean.com", "Cùng loại: Hetzner, Vultr, Linode (Akamai)."),
+        T("coolify", "Coolify", "Tự dựng \"Heroku\" trên server của mình", "Cài lên một VPS, từ đó nối repo Git, bấm là có web, database, chứng chỉ HTTPS. Mã nguồn mở, không giới hạn số app.",
+          ["Chỉ trả tiền server", "Cài sẵn được hàng trăm dịch vụ", "Dữ liệu ở máy mình"],
+          ["Server hỏng thì tự sửa", "Cần ít nhất 2 GB RAM cho riêng nó"],
+          "Nhiều dự án nhỏ gom vào một VPS.", "Không muốn tự lo server: Render, Railway.", "https://coolify.io/docs", "Cùng loại: Dokploy, CapRover, Dokku."),
         T("vps", "VPS", "Máy ảo IaaS, quyền root", "Virtual machine trên hypervisor KVM với CPU, RAM, disk, IP công khai riêng. Tự quản lý OS, reverse proxy, TLS, firewall, backup, monitoring.",
           ["Quyền root, chạy được mọi runtime", "Chi phí cố định, dễ dự đoán", "Nhiều app trên một máy"],
           ["Tự chịu trách nhiệm patching, hardening, backup", "Máy hỏng là cả hệ thống dừng", "Scale dọc cần downtime"],
@@ -1857,14 +1981,22 @@ const STAGES = [
           [".htaccess cho phép cấu hình theo thư mục", "Module phong phú, trưởng thành"],
           ["Tốn RAM hơn Nginx khi nhiều connection đồng thời", ".htaccess thêm I/O cho mỗi request"],
           "Shared hosting, ứng dụng PHP legacy, cần .htaccess.", "Dự án mới cần reverse proxy tải cao.", "https://httpd.apache.org",
-          "Apache Tomcat: phần mềm khác của cùng tổ chức, dùng để chạy ứng dụng Java. Chữ Apache nói trống thường là chỉ HTTP Server.")
+          "Apache Tomcat: phần mềm khác của cùng tổ chức, dùng để chạy ứng dụng Java. Chữ Apache nói trống thường là chỉ HTTP Server."),
+        T("iis", "IIS", "Web server có sẵn trong Windows", "Của Microsoft, bật lên là dùng, quản lý bằng cửa sổ. Hợp chạy ASP.NET và web nội bộ đăng nhập bằng tài khoản Windows.",
+          ["Có sẵn trong Windows, Windows Server", "Đăng nhập bằng tài khoản công ty (Windows Authentication)", "Có giao diện quản lý"],
+          ["Chỉ chạy trên Windows", "Ít dùng cho web mới"],
+          "Công ty dùng Windows Server, app ASP.NET cũ.", "Server Linux, dự án mới: Nginx, Caddy.", "https://learn.microsoft.com/iis/", "Tên đầy đủ: Internet Information Services.")
       ]],
-      ["Server chạy ứng dụng Java", [
+      ["Server chạy ứng dụng Java, Python", [
         T("tomcat", "Apache Tomcat", "Servlet container, web server cho Java", "Nhận request HTTP rồi gọi code Java (Servlet, JSP) xử lý và trả kết quả. Triển khai bằng file .war. Spring Boot nhúng sẵn Tomcat, nên nhiều app Java đang dùng nó mà không cần cài riêng.",
           ["Nhẹ, ổn định, tài liệu nhiều", "Nhúng thẳng vào app, đi kèm Spring Boot", "Chạy được nhiều app .war trên một server"],
           ["Chỉ chạy ứng dụng Java", "Không có đủ Jakarta EE như WildFly, GlassFish", "Từ bản 10 đổi javax sang jakarta, app cũ phải chuyển đổi"],
           "Web app Java: Spring Boot, Spring MVC, Servlet, JSP.", "Chỉ có file tĩnh hoặc app không viết bằng Java: Nginx, Caddy.", "https://tomcat.apache.org",
-          "Apache HTTP Server: cùng tổ chức Apache nhưng là phần mềm khác, web server đa năng viết bằng C. Hai cái hay chạy chung, Apache HTTP Server đứng trước.")
+          "Apache HTTP Server: cùng tổ chức Apache nhưng là phần mềm khác, web server đa năng viết bằng C. Hai cái hay chạy chung, Apache HTTP Server đứng trước."),
+        T("gunicorn", "Gunicorn", "Server chạy app Python trên Linux", "Flask, Django chỉ là code, Gunicorn mới là thứ nhận request rồi gọi code đó, chia cho nhiều tiến trình. Thường đứng sau Nginx.",
+          ["Cấu hình ít, chạy ổn định", "Chạy được mọi app WSGI", "Tiến trình chết thì tự mở lại"],
+          ["Không chạy trên Windows", "Cần thêm Nginx để phục vụ file, HTTPS"],
+          "Đưa Django, Flask lên server thật.", "App async như FastAPI: Uvicorn.", "https://gunicorn.org", "WSGI là chuẩn nối server với app Python. ASGI là bản cho code async, Uvicorn thuộc loại này.")
       ]],
       ["Reverse proxy và cân bằng tải", [
         T("traefik", "Traefik", "Reverse proxy cloud-native, tự cập nhật cấu hình", "Provider theo dõi Docker, Kubernetes, Consul và sinh router, middleware, service theo label hoặc CRD, không cần reload. ACME tích hợp, có metrics và tracing.",
@@ -1880,6 +2012,10 @@ const STAGES = [
           ["Không phải server cài xong là chạy, phải tự viết và build", "Chưa có bản 1.0, API còn đổi, phần cache còn thử nghiệm", "Ưu tiên Linux, Windows chỉ hỗ trợ sơ bộ"],
           "Tự xây CDN, API gateway, load balancer có logic riêng mà Nginx không đáp ứng.", "Chỉ cần reverse proxy cho vài app: Caddy hoặc Nginx.", "https://github.com/cloudflare/pingora",
           "Cloudflare: Pingora là thư viện mã nguồn mở, chạy ở server nào cũng được, không cần tài khoản Cloudflare."),
+        T("kong", "Kong", "Cổng chung cho mọi API (API gateway)", "Đứng trước các service: kiểm tra khóa, giới hạn số lần gọi, ghi log, đổi đường dẫn, nhờ đó từng service khỏi phải tự làm. Dựng trên Nginx.",
+          ["Nhiều plugin có sẵn", "Cấu hình bằng file, lưu Git được", "Nhanh, chịu tải cao"],
+          ["Nhiều tính năng chỉ có ở bản trả phí", "Thêm một thứ phải vận hành"],
+          "Nhiều service, nhiều bên gọi API.", "Một app duy nhất: Nginx, Caddy là đủ.", "https://developer.konghq.com", "Từ bản 3.10, Kong không còn phát hành image Docker dựng sẵn cho bản mã nguồn mở."),
         T("envoy", "Envoy", "Proxy L7 cho service mesh, cấu hình qua xDS", "Proxy C++ với filter chain, HTTP/2, gRPC native, circuit breaking, retry, outlier detection. Control plane đẩy cấu hình động qua xDS. Data plane của Istio.",
           ["Cấu hình động qua xDS, không reload", "Observability chi tiết: metrics, tracing", "gRPC và HTTP/2 hai chiều"],
           ["Cấu hình thủ công dài, phức tạp", "Cần control plane để khai thác hết"],
@@ -1939,7 +2075,7 @@ const STAGES = [
     need: "Dự án có người dùng thật thì nên có, bắt đầu từ báo lỗi.",
     pick: "Gắn Sentry để biết lỗi và Uptime Kuma để biết web có sập không. Chừng đó đủ cho dự án nhỏ.",
     groups: [
-      ["Metrics, phân tích", [
+      ["Metrics, log, trace, phân tích", [
         T("prometheus", "Prometheus", "Time-series metrics và alerting", "Scrape endpoint /metrics theo mô hình pull, lưu vào TSDB, truy vấn bằng PromQL, cảnh báo qua Alertmanager. Chuẩn chung trên thực tế trong Kubernetes.",
           ["PromQL và label đa chiều mạnh", "Exporter cho hầu hết hệ thống"],
           ["High cardinality làm cạn RAM", "Lưu trữ dài hạn cần Thanos hoặc Mimir"],
@@ -1948,10 +2084,26 @@ const STAGES = [
           ["Gộp nhiều data source vào một dashboard", "Dashboard cộng đồng dùng lại được"],
           ["Cần nguồn dữ liệu riêng phía sau", "Dashboard dễ phình, khó bảo trì khi sửa tay"],
           "Quan sát hệ thống, dashboard chung cho đội vận hành.", "Phân tích kinh doanh, báo cáo: Metabase, Superset.", "https://grafana.com/oss/grafana/"),
+        T("loki", "Grafana Loki", "Gom log của mọi server về một chỗ", "Chỉ đánh chỉ mục theo nhãn như tên app, môi trường, còn nội dung log nén lại, nên rẻ hơn Elasticsearch nhiều. Xem và tìm ngay trong Grafana.",
+          ["Rẻ, lưu được lâu", "Xem chung với biểu đồ trong Grafana", "Cú pháp giống Prometheus"],
+          ["Tìm chữ trong lượng log lớn chậm hơn", "Đặt nhãn sai là chậm hẳn"],
+          "Đã dùng Grafana, Prometheus.", "Cần tìm kiếm toàn văn mạnh: Elasticsearch.", "https://grafana.com/docs/loki/latest/"),
+        T("jaeger", "Jaeger", "Theo dấu một request qua nhiều service", "Hiện từng chặng của request dưới dạng thanh thời gian: service nào chậm, lỗi bắt đầu từ đâu. Nhận dữ liệu từ OpenTelemetry.",
+          ["Thấy ngay chỗ chậm", "Vẽ được sơ đồ service gọi nhau", "Miễn phí, tự chạy được"],
+          ["Phải gắn OpenTelemetry vào từng service", "Cần nơi lưu riêng khi chạy thật"],
+          "Hệ thống nhiều service gọi nhau.", "Một app duy nhất: log và Sentry là đủ.", "https://www.jaegertracing.io/docs/latest/"),
+        T("datadog", "Datadog", "Theo dõi mọi thứ trong một dịch vụ trả phí", "Gom số liệu, log, trace, lỗi trình duyệt, bảo mật vào một trang. Cài agent lên máy là có dữ liệu. Nối sẵn hàng trăm dịch vụ.",
+          ["Đủ hết trong một nơi", "Cài nhanh, có sẵn dashboard", "Cảnh báo thông minh"],
+          ["Rất đắt khi hệ thống lớn", "Giá nhiều khoản, khó đoán"],
+          "Công ty không muốn tự vận hành hệ thống giám sát.", "Muốn tiết kiệm, tự dựng: Prometheus, Grafana, Loki.", "https://docs.datadoghq.com", "Cùng loại: New Relic, Dynatrace, Grafana Cloud."),
         T("google-analytics", "Google Analytics", "Web và product analytics theo event", "GA4 dùng event-based data model, thu thập qua gtag.js, Firebase SDK hoặc Measurement Protocol. Export dữ liệu thô sang BigQuery.",
           ["Miễn phí, export raw event sang BigQuery", "Attribution tích hợp Google Ads"],
           ["Báo cáo có thể bị sampling, thresholding", "Ad blocker làm hụt số liệu", "Nghĩa vụ consent theo GDPR"],
           "Đo acquisition, conversion, hiệu quả quảng cáo.", "Ưu tiên riêng tư, không cookie: Plausible, Umami.", "https://marketingplatform.google.com/about/analytics/"),
+        T("posthog", "PostHog", "Hiểu người dùng làm gì trong app", "Đếm sự kiện, xem phễu, xem lại màn hình người dùng, bật tắt tính năng, thử A/B trong một chỗ. Dành cho người làm sản phẩm và lập trình viên.",
+          ["Nhiều công cụ trong một", "Gói miễn phí rộng", "Mã nguồn mở, có máy chủ ở EU"],
+          ["Nhiều mục, lúc đầu dễ rối", "Tự cài chỉ hợp quy mô nhỏ"],
+          "App, phần mềm online cần biết người dùng bỏ đi ở đâu.", "Chỉ cần đếm lượt xem trang: Google Analytics, Plausible.", "https://posthog.com/docs"),
         T("opentelemetry", "OpenTelemetry", "Chuẩn mở để thu trace, metric, log", "Bộ API, SDK và giao thức OTLP để ứng dụng gửi dữ liệu theo dõi theo một chuẩn chung. Collector nhận, lọc rồi chuyển tới Grafana, Jaeger, Datadog hay nơi khác. Bản thân nó không lưu và không vẽ biểu đồ.",
           ["Đổi nơi xem dữ liệu mà không sửa ứng dụng", "Trace đi xuyên qua nhiều service", "Tự gắn vào nhiều framework phổ biến"],
           ["Nhiều khái niệm, mất công cài lần đầu", "Vẫn cần thêm nơi lưu và xem"],

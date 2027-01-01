@@ -2,7 +2,7 @@
 // Mỗi ga: mã ga, 1 nếu tàu tốc hành cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
 const JOURNEYS = {
   cv: ["Web giới thiệu cá nhân", "A personal website", "Vài trang tĩnh về bạn và dự án đã làm, không tốn tiền server.", "A few static pages about you and your projects, with no server to pay for.", [
-    ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change."],
+    ["git", 1, "Lưu từng bước, sửa hỏng thì quay lại được.", "Saves each step, so you can undo a bad change.", ["github-desktop"]],
     ["github", 1, "Nơi lưu code. Nhà tuyển dụng cũng hay xem ở đây.", "Holds the code, and recruiters often look here too."],
     ["figma", 0, "Vẽ nháp một trang trước, đỡ phải sửa code nhiều lần.", "Sketch one page first and you'll rewrite less code.", ["penpot"]],
     ["vscode", 1, "Nơi viết code, bấm lưu là xem lại được trên trình duyệt.", "Where you write the code, then check it in the browser."],
@@ -23,13 +23,15 @@ const JOURNEYS = {
     ["docker", 0, "Máy bạn và server chạy giống nhau.", "Your machine and the server behave the same."],
     ["postgresql", 1, "Lưu sản phẩm, đơn hàng, tồn kho.", "Stores products, orders and stock.", ["mysql"]],
     ["redis", 0, "Giữ phiên đăng nhập và cache khi khách đông.", "Holds sessions and cache once traffic grows."],
+    ["stripe", 0, "Nhận thẻ của khách nước ngoài. Bán trong nước thì gắn VNPAY, MoMo.", "Takes cards from customers abroad. For Vietnam, connect VNPAY or MoMo."],
     ["playwright", 0, "Tự thử luồng đặt hàng sau mỗi lần sửa.", "Tries the checkout flow for you after each change.", ["cypress"]],
-    ["vps", 1, "Nơi web chạy thật.", "Where the site really runs.", ["heroku"]],
+    ["vps", 1, "Nơi web chạy thật.", "Where the site really runs.", ["render", "heroku"]],
     ["caddy", 1, "Nhận tên miền và tự lo HTTPS.", "Answers on your domain and handles HTTPS by itself.", ["nginx"]],
     ["sentry", 0, "Báo cho bạn khi khách gặp lỗi.", "Tells you when a customer hits an error."]
   ]],
   data: ["Web quản lý dữ liệu", "A data management site", "Nhập từ Excel, lọc, phân quyền, xuất báo cáo cho nội bộ.", "Import from Excel, filter, set permissions and export reports for a team.", [
     ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
+    ["sql", 1, "Hiểu bảng và cách lọc, gộp trước, vì cả web xoay quanh database.", "Learn tables, filters and joins first, since the whole site revolves around the database."],
     ["python", 1, "Một ngôn ngữ cho cả xử lý dữ liệu lẫn server.", "One language for both data work and the server."],
     ["uv", 1, "Khóa phiên bản thư viện, máy nào cài cũng giống nhau.", "Pins library versions so every machine installs the same.", ["pip"]],
     ["pandas", 1, "Đọc và làm sạch file Excel, CSV trước khi đưa vào database.", "Reads and cleans Excel and CSV files before they reach the database."],
@@ -38,7 +40,7 @@ const JOURNEYS = {
     ["html", 1, "Dựng bảng, bộ lọc và biểu mẫu.", "Builds the tables, filters and forms."],
     ["css", 1, "Cho bảng nhiều cột vẫn dễ đọc.", "Keeps wide tables easy to read."],
     ["htmx", 0, "Lọc, phân trang không tải lại trang mà vẫn ít JavaScript.", "Filters and pages without reloading, with little JavaScript.", ["alpinejs"]],
-    ["d3", 0, "Khi cần biểu đồ vẽ riêng.", "For custom charts."],
+    ["chartjs", 0, "Vẽ biểu đồ từ số liệu đã lọc.", "Draws charts from the filtered numbers.", ["d3"]],
     ["playwright", 0, "Thử đăng nhập và phân quyền sau mỗi lần sửa.", "Checks sign-in and permissions after each change."],
     ["vps", 1, "Nơi web chạy thật, dữ liệu nằm trên server của mình.", "Where the site runs, with the data on your own server."],
     ["caddy", 1, "Nhận tên miền và tự lo HTTPS.", "Answers on your domain and handles HTTPS by itself.", ["nginx"]],
@@ -48,9 +50,10 @@ const JOURNEYS = {
     ["python", 1, "Đọc file PDF, Word và gọi AI API đều có sẵn thư viện.", "Has libraries for reading PDF and Word files and for calling AI APIs."],
     ["git", 1, "Tạo repo trước khi viết code. API key để ngoài repo.", "Create the repo before coding, and keep API keys out of it."],
     ["claude-api", 1, "Thử vài câu hỏi thật trước khi dựng app. Đặt hạn mức chi tiêu và chốt dữ liệu nào không được gửi đi.", "Try a few real questions before building. Set a spending limit and decide which data must never be sent.", ["openai-api", "gemini-api"]],
-    ["postgresql", 1, "Lưu tài liệu đã chia đoạn và quyền xem. Thêm extension pgvector để tìm đoạn có nghĩa gần với câu hỏi.", "Stores documents in pieces, along with who may see them. The pgvector extension finds pieces close in meaning to the question."],
+    ["postgresql", 1, "Lưu tài liệu đã chia đoạn và quyền xem. Thêm extension pgvector để tìm đoạn có nghĩa gần với câu hỏi.", "Stores documents in pieces, along with who may see them. The pgvector extension finds pieces close in meaning to the question.", ["qdrant"]],
     ["llamaindex", 0, "Khi nhiều loại tài liệu, đỡ phải tự viết phần đọc và chia đoạn.", "For many document types, saves writing the reading and splitting yourself.", ["langchain"]],
     ["fastapi", 1, "Server giữ API key, kiểm tra quyền rồi mới gọi AI. Đừng gọi thẳng từ trình duyệt.", "The server holds the API key and checks permissions before calling the AI. Never call it straight from the browser.", ["django"]],
+    ["mcp", 0, "Khi trợ lý cần tra thêm lịch, kho, CRM. Cho quyền chỉ đọc trước.", "When the assistant also needs calendars, stock or a CRM. Give it read-only access first."],
     ["pytest", 1, "Chạy lại một bộ câu hỏi mẫu mỗi lần đổi prompt hoặc model, xem có trả lời sai đi không.", "Reruns a set of sample questions whenever the prompt or model changes, to catch worse answers."],
     ["react", 0, "Khi cần khung chat hiện chữ dần. Bản đầu dùng HTML thường cũng đủ.", "For a chat box that shows text as it arrives. Plain HTML is enough for a first version.", ["vue", "htmx"]],
     ["docker", 0, "Máy bạn và server chạy giống nhau.", "Your machine and the server behave the same."],
@@ -73,7 +76,7 @@ const JOURNEYS = {
     ["git", 1, "Tạo repo trước khi viết code, để luôn quay lại được.", "Create the repo before coding, so you can always go back."],
     ["figma", 0, "Vẽ các màn hình và luồng bấm.", "Sketch the screens and how they connect.", ["penpot"]],
     ["dart", 1, "Ngôn ngữ của Flutter.", "The language Flutter uses."],
-    ["flutter", 1, "Dựng giao diện cho cả hai hệ máy.", "Builds the interface for both systems.", ["react-native"]],
+    ["flutter", 1, "Dựng giao diện cho cả hai hệ máy.", "Builds the interface for both systems.", ["react-native", "kmp"]],
     ["android-studio", 1, "Có máy ảo để chạy thử app và bộ công cụ Android.", "Gives you an emulator to try the app and the Android tools."],
     ["sqlite", 1, "Lưu dữ liệu ngay trên điện thoại.", "Keeps data on the phone itself."],
     ["github-actions", 0, "Tự chạy test mỗi lần push.", "Runs the tests on every push."],
@@ -88,6 +91,7 @@ const JOURNEYS = {
     ["uv", 1, "Cài đúng bản thư viện, máy nào cũng giống nhau.", "Installs exact library versions on every machine.", ["pip"]],
     ["numpy", 1, "Ảnh và kết quả của model đều là mảng số.", "Images and model outputs are all arrays of numbers."],
     ["opencv", 1, "Cắt, xoay, làm sạch ảnh trước khi đưa vào model.", "Crops, rotates and cleans images before the model sees them."],
+    ["yolo", 0, "Khi cần tìm và khoanh vật trong ảnh. Xem giấy phép AGPL trước khi bán app.", "For finding and boxing objects in images. Check its AGPL licence before selling the app."],
     ["pytorch", 0, "Chỉ cần khi muốn train hoặc chỉnh model.", "Only needed to train or tune a model."],
     ["huggingface", 1, "Tìm model có sẵn thay vì tự train.", "Find a ready model instead of training one."],
     ["cuda", 0, "Chạy nhanh hơn trên card NVIDIA.", "Runs faster on NVIDIA cards."],
@@ -108,7 +112,8 @@ const JOURNEYS = {
   ]],
   game: ["Game 2D đầu tay", "A first 2D game", "Một màn chơi hoàn chỉnh, đăng cho mọi người thử.", "One finished level, published for people to try.", [
     ["git", 1, "Tạo repo trước khi làm, để thử ý tưởng mà không sợ hỏng.", "Create the repo first, so you can try ideas without fear."],
-    ["godot", 1, "Nhẹ, miễn phí, làm 2D thuận tay.", "Light, free and comfortable for 2D.", ["unity", "gamemaker"]],
+    ["aseprite", 0, "Vẽ nhân vật, ô gạch kiểu pixel. Chưa vẽ được thì dùng hình có sẵn.", "Draws pixel characters and tiles. Ready-made art is fine at first.", ["krita"]],
+    ["godot", 1, "Nhẹ, miễn phí, làm 2D thuận tay.", "Light, free and comfortable for 2D.", ["unity", "gamemaker", "pygame"]],
     ["itch", 1, "Đăng miễn phí, chơi được ngay trên trình duyệt.", "Publish for free and let people play in the browser."],
     ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell."]
   ]],
