@@ -11,4 +11,12 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 - Bản đồ toàn mạng phóng to, thu nhỏ được
 - Lộ trình theo thứ muốn làm: web bán hàng, app điện thoại, game 2D, game 3D...
 
-Logo lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org) và trang hoặc repo chính thức của từng dự án, riêng Flash Player, Chromium, WebKit, Gecko, Microsoft Store, Chrome Web Store, ROCm, IBM Cloud và WebSocket lấy từ Wikipedia, Wikimedia Commons, Pingora lấy từ bài của PythonHunter, Miniconda lấy từ bài của Vietnix. Assembly, Pascal, VPS, SSH, ripgrep, apt và WinGet dùng hình tự vẽ, không phải logo chính thức. Tên và logo thuộc về chủ sở hữu của chúng.
+## Nguồn logo
+
+- Phần lớn lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org), [LobeHub Icons](https://github.com/lobehub/lobe-icons) và trang hoặc repo chính thức của từng dự án
+- Wikipedia, Wikimedia Commons: Flash Player, Chromium, WebKit, Gecko, Microsoft Store, Chrome Web Store, ROCm, IBM Cloud, WebSocket
+- Bài viết của PythonHunter: Pingora
+- Bài viết của Vietnix: Miniconda
+- Hình tự vẽ, không phải logo chính thức: Assembly, Pascal, VPS, SSH, ripgrep, apt, WinGet
+
+Tên và logo thuộc về chủ sở hữu của chúng.
