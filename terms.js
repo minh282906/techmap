@@ -419,7 +419,7 @@ const TERMS = {
   postman: ["API client and testing platform", "Proprietary (free plan)", "collection, environment, test script, Newman, mock server, OpenAPI"],
   git: ["Distributed version control system", "GPLv2", "commit, branch, merge, rebase, staging area, remote, HEAD, cherry-pick, Git LFS, trunk-based development"],
   github: ["Git hosting, collaboration platform", "Proprietary (SaaS)", "repository, fork, pull request, code review, branch protection, issue, GitHub CLI, webhook"],
-  gitlab: ["DevSecOps platform, Git hosting", "MIT (CE), Proprietary (EE)", "merge request, GitLab CI, runner, container registry, self-managed"],
+  gitlab: ["DevSecOps platform, Git hosting", "MIT (CE), Proprietary (EE)", "merge request, GitLab CI/CD, GitLab Runner, .gitlab-ci.yml, pipeline, container registry, self-managed"],
   bitbucket: ["Git hosting by Atlassian", "Proprietary", "pull request, Pipelines, Jira integration, workspace, Data Center"],
   gitbucket: ["Self-hosted Git platform in Scala", "Apache-2.0", "gitbucket.war, JVM, H2, plugin, GitHub API compatibility, Git LFS, LDAP"],
   docker: ["Container platform", "Apache-2.0 (Engine)", "image, container, layer, Dockerfile, multi-stage build, registry, volume, bridge network, Compose, OCI, namespaces/cgroups"],
