@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGPU | Bản đồ công nghệ</title>
+  <meta name="description" content="Mở khóa sức mạnh card màn hình cho trang web.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/webgpu.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/webgpu.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/webgpu.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WebGPU | Bản đồ công nghệ">
+  <meta property="og:description" content="Mở khóa sức mạnh card màn hình cho trang web.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/webgpu.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">WebGPU</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebGPU</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/gpuweb/gpuweb@375fd01398683db48c8b2fadab482d0abce0a9d9/logo/webgpu-notext.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブジーピーユー</p>
+      <p class="lead">Mở khóa sức mạnh card màn hình cho trang web.</p>
+<p class="open-app"><a href="../#doc-webgpu">Mở ga này trên bản đồ công nghệ</a> <a href="../en/webgpu.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">API có sẵn trong trình duyệt để vẽ 3D và tính toán song song bằng GPU, kể cả chạy model AI ngay trên máy người xem. Đây là đời sau của WebGL.</p>
+      <section><h2>Lịch sử</h2><p>Nhóm GPU for the Web của W3C bắt đầu năm 2017, có Apple, Google, Mozilla và Microsoft. Chrome bật sẵn đầu tiên vào năm 2023, tới năm 2025 thì có thêm Safari và Firefox.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng WebGPU</a><p>Kiểm tra máy có hỗ trợ không; Nhân đôi một dãy số trên GPU; Dùng qua thư viện</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Trình duyệt dịch lệnh sang Vulkan, Metal hoặc Direct3D 12 tùy máy. Bạn chuẩn bị sẵn pipeline và buffer, gom lệnh thành một gói rồi gửi cho GPU. Shader viết bằng ngôn ngữ WGSL.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn kiểm tra <code>navigator.gpu</code> và chuẩn bị cách thay thế. Chrome và Edge có từ bản 113, Safari từ bản 26, Firefox trên Windows từ bản 141. Trên Android và Linux còn tùy loại GPU.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Engine 3D, chỉnh ảnh và video, chạy model AI trong trình duyệt.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần vài vật thể 3D: dùng Three.js, nó lo phần này cho bạn.</dd></div><div><dt>Lưu ý</dt><dd>WebGL là bản cũ hơn, dựa trên OpenGL ES, máy nào cũng chạy. Nhiều thư viện dùng WebGPU và tự lùi về WebGL khi không có.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh hơn WebGL khi cảnh nhiều vật thể</li><li>Tính toán chung được, không chỉ vẽ</li><li>Chạy AI mà dữ liệu không rời máy</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chưa có trên mọi máy, nhất là Linux và máy cũ</li><li>Viết trực tiếp thì dài và khó</li><li>Chỉ chạy trên trang HTTPS</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Dùng card màn hình từ trang web</dd></div><div><dt>License</dt><dd>Open standard (W3C)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WGSL, WebGL, compute shader, pipeline, buffer, Vulkan, Metal, Direct3D 12, Transformers.js, Dawn, wgpu</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.mozilla.org/docs/Web/API/WebGPU_API" target="_blank" rel="noopener">developer.mozilla.org/docs/Web/API/WebGPU_API</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WebGPU khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="threejs.html"><span class="code" aria-hidden="true">F<b>24</b></span><span>Three.js</span></a></th>
+        <td data-l="Chọn WebGPU khi">Tự viết engine hoặc tính toán trên GPU</td><td data-l="Chọn Three.js khi">Muốn có cảnh 3D nhanh, code ngắn</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng WebGPU</h2>
+  <section class="lesson"><h2>Kiểm tra máy có hỗ trợ không</h2><p>Dán vào Console của trình duyệt, trên một trang HTTPS hoặc localhost.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> adapter = <i class="k">await</i> navigator.gpu?.<i class="f">requestAdapter</i>();
+<i class="k">if</i> (!adapter) {
+  console.<i class="f">log</i>(<i class="s">'No WebGPU here, fall back to WebGL'</i>);
+} <i class="k">else</i> {
+  console.<i class="f">log</i>(adapter.info.vendor, adapter.info.architecture);
+}</code></pre></figure></section><section class="lesson"><h2>Nhân đôi một dãy số trên GPU</h2><p>Chương trình tính toán nhỏ nhất: đưa dữ liệu lên, chạy shader, đọc kết quả về.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> device = <i class="k">await</i> (<i class="k">await</i> navigator.gpu.<i class="f">requestAdapter</i>()).<i class="f">requestDevice</i>();
+<i class="k">const</i> input = <i class="k">new</i> <i class="f">Float32Array</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>]);
+<i class="k">const</i> data = device.<i class="f">createBuffer</i>({
+  size: input.byteLength,
+  usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST,
+});
+device.queue.<i class="f">writeBuffer</i>(data, <i class="n">0</i>, input);
+<i class="k">const</i> out = device.<i class="f">createBuffer</i>({
+  size: input.byteLength,
+  usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST,
+});
+<i class="k">const</i> pipeline = device.<i class="f">createComputePipeline</i>({
+  layout: <i class="s">'auto'</i>,
+  compute: {
+    module: device.<i class="f">createShaderModule</i>({
+      code: <i class="s">`
+        @group(0) @binding(0) var&lt;storage, read_write> v: array&lt;f32>;
+        @compute @workgroup_size(4)
+        fn main(@builtin(global_invocation_id) id: vec3u) {
+          if (id.x &lt; arrayLength(&amp;v)) { v[id.x] = v[id.x] * 2.0; }
+        }`</i>,
+    }),
+  },
+});
+<i class="k">const</i> commands = device.<i class="f">createCommandEncoder</i>();
+<i class="k">const</i> <i class="k">pass</i> = commands.<i class="f">beginComputePass</i>();
+<i class="k">pass</i>.<i class="f">setPipeline</i>(pipeline);
+<i class="k">pass</i>.<i class="f">setBindGroup</i>(<i class="n">0</i>, device.<i class="f">createBindGroup</i>({
+  layout: pipeline.<i class="f">getBindGroupLayout</i>(<i class="n">0</i>),
+  entries: [{ binding: <i class="n">0</i>, resource: { buffer: data } }],
+}));
+<i class="k">pass</i>.<i class="f">dispatchWorkgroups</i>(<i class="t">Math</i>.<i class="f">ceil</i>(input.length / <i class="n">4</i>));
+<i class="k">pass</i>.<i class="f">end</i>();
+commands.<i class="f">copyBufferToBuffer</i>(data, <i class="n">0</i>, out, <i class="n">0</i>, input.byteLength);
+device.queue.<i class="f">submit</i>([commands.<i class="f">finish</i>()]);
+<i class="k">await</i> out.<i class="f">mapAsync</i>(GPUMapMode.READ);
+console.<i class="f">log</i>([...new <i class="f">Float32Array</i>(out.<i class="f">getMappedRange</i>())]); <i class="c">// [2, 4, 6, 8]</i></code></pre></figure></section><section class="lesson"><h2>Dùng qua thư viện</h2><p>Đa số dự án không viết WebGPU trực tiếp. Three.js có renderer riêng và tự lùi về WebGL 2 khi máy không hỗ trợ.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> THREE <i class="k">from</i> <i class="s">'three/webgpu'</i>;
+<i class="k">const</i> renderer = <i class="k">new</i> THREE.<i class="f">WebGPURenderer</i>({ antialias: <i class="k">true</i> });
+<i class="k">await</i> renderer.<i class="f">init</i>();
+renderer.<i class="f">setSize</i>(innerWidth, innerHeight);
+document.body.<i class="f">append</i>(renderer.domElement);</code></pre></figure></section>
+      <nav class="turn"><a href="threejs.html">Ga trước<b>Three.js</b></a><a href="d3.html">Ga sau<b>D3.js</b></a></nav></div>
+</article>
+</body>
+</html>

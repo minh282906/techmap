@@ -38,7 +38,13 @@
         <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không đưa mật khẩu cho app lạ</li><li>Giới hạn được quyền, thu hồi lúc nào cũng được</li><li>Chuẩn mở, hãng nào cũng hỗ trợ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều bước, tự làm dễ sai</li><li>Bị gọi lẫn với đăng nhập</li></ul></section></div></section>
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chuẩn đứng sau nút Đăng nhập bằng Google</dd></div><div><dt>License</dt><dd>Chuẩn mở IETF, OpenID</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>OIDC, access token, refresh token, ID token, JWT, PKCE, scope, SSO, RFC 6749, RFC 9700, authorization code</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://oauth.net/2/" target="_blank" rel="noopener">oauth.net/2/</a></dd></div></dl></section>
-      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>38</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>39</b></span><span>Auth0</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OAuth 2.0 & OpenID Connect khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jwt.html"><span class="code" aria-hidden="true">Z<b>21</b></span><span>JWT</span></a></th>
+        <td data-l="Chọn OAuth 2.0 & OpenID Connect khi">Quy trình xin và cấp quyền, hay dùng JWT làm thẻ</td><td data-l="Chọn JWT khi">Định dạng của tấm thẻ</td></tr></tbody>
+    </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Hiểu OAuth</h2>
   <section class="lesson"><h2>Đường đi của một lần đăng nhập</h2><p>Để ý rằng app không bao giờ thấy mật khẩu Google.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>1. App      sends you to accounts.google.com
 2. You      sign in there and press Allow
@@ -56,7 +62,7 @@
 <i class="k">const</i> challenge = <i class="f">createHash</i>(<i class="s">'sha256'</i>).<i class="f">update</i>(verifier).<i class="f">digest</i>(<i class="s">'base64url'</i>);</code></pre></figure></section><section class="lesson"><h2>Nên tự viết không</h2><p>Hiểu để dùng cho đúng, còn chạy thật thì dùng thư viện hoặc dịch vụ đã được kiểm tra.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>Auth0      hosted service
 Keycloak   self-hosted, open source
 Library    Auth.js, Passport, Spring Security</code></pre></figure></section>
-      <nav class="turn"><a href="tailscale.html">Ga trước<b>Tailscale</b></a><a href="passkey.html">Ga sau<b>Passkey</b></a></nav></div>
+      <nav class="turn"><a href="tailscale.html">Ga trước<b>Tailscale</b></a><a href="jwt.html">Ga sau<b>JWT</b></a></nav></div>
 </article>
 </body>
 </html>

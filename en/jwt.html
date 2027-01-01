@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JWT | Tech map</title>
+  <meta name="description" content="Like a cinema ticket: check the stamp, no need for a guest list.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jwt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jwt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jwt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="JWT | Tech map">
+  <meta property="og:description" content="Like a cinema ticket: check the stamp, no need for a guest list.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jwt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">JWT</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JWT</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/jsonwebtokens.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジョット</p>
+      <p class="lead">Like a cinema ticket: check the stamp, no need for a guest list.</p>
+<p class="open-app"><a href="../?lang=en#doc-jwt">Open this station on the tech map</a> <a href="../vi/jwt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">JSON Web Token. The server writes a few facts, such as the user id and an expiry time, and signs them. Next time, checking the signature tells it who is calling without asking the database.</p>
+      <section><h2>History</h2><p>It became RFC 7519 in May 2015, written by people from Microsoft, Ping Identity and NRI. RFC 8725 followed in 2020 with advice on using it safely.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using JWT</a><p>What's inside; Creating and checking with a library; Making the secret; Choosing the algorithm</p></li></ol></section>
+      <section><h2>How it works</h2><p>A token has three parts joined by dots: a header naming the algorithm, the contents, and the signature. The first two are just JSON in Base64url. Change one letter of the contents and the signature no longer matches.</p></section>
+      <section><h2>In practice</h2><p>Fix the list of accepted algorithms; never trust the one written in the token. Keep lifetimes short, around 15 minutes, with a refresh token you can cancel. In browsers, store tokens in an <code>HttpOnly</code> cookie, not localStorage.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>APIs made of several services, and tokens in OAuth and OpenID Connect.</dd></div><div><dt>Avoid it when</dt><dd>An ordinary site on one server: a server-side session with a cookie is simpler and can be cancelled at once.</dd></div><div><dt>Note</dt><dd>A JWT is usually signed, not encrypted. Never put passwords or private details inside.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Many servers can verify it</li><li>No session storage needed</li><li>Libraries in every language</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to cancel before it expires</li><li>Anyone holding it can read the contents</li><li>A wrong algorithm setting opens a hole</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Signed token format</dd></div><div><dt>License</dt><dd>Open standard (RFC 7519)</dd></div><div><dt>Technical keywords</dt><dd>JSON Web Token, bearer token, claim, HS256, RS256, ES256, JWKS, refresh token, session, jose, RFC 8725</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">www.rfc-editor.org/rfc/rfc7519</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>JSON</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick JWT when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="oauth.html"><span class="code" aria-hidden="true">Z<b>20</b></span><span>OAuth 2.0 & OpenID Connect</span></a></th>
+        <td data-l="Pick JWT when">The format of the pass</td><td data-l="Pick OAuth 2.0 & OpenID Connect when">The process of granting access, often using JWTs as the pass</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using JWT</h2>
+  <section class="lesson"><h2>What's inside</h2><p>Build a token with Node.js's own modules to see how it works. Use a library in real projects.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { createHmac } <i class="k">from</i> <i class="s">'node:crypto'</i>;
+<i class="k">const</i> b64 = (v) => <i class="t">Buffer</i>.<i class="f">from</i>(JSON.<i class="f">stringify</i>(v)).<i class="f">toString</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> head = <i class="f">b64</i>({ alg: <i class="s">'HS256'</i>, typ: <i class="s">'JWT'</i> });
+<i class="k">const</i> body = <i class="f">b64</i>({ sub: <i class="s">'user-42'</i>, exp: <i class="n">1900000000</i> });
+<i class="k">const</i> sign = <i class="f">createHmac</i>(<i class="s">'sha256'</i>, <i class="s">'demo-secret'</i>).<i class="f">update</i>(<i class="s">`${head}.${body}`</i>).<i class="f">digest</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> token = <i class="s">`${head}.${body}.${sign}`</i>;
+console.<i class="f">log</i>(token);
+<i class="c">// anyone can read the contents without the secret</i>
+console.<i class="f">log</i>(<i class="t">Buffer</i>.<i class="f">from</i>(token.<i class="f">split</i>(<i class="s">'.'</i>)[<i class="n">1</i>], <i class="s">'base64url'</i>).<i class="f">toString</i>());</code></pre></figure></section><section class="lesson"><h2>Creating and checking with a library</h2><p>The <code>jose</code> library runs on Node.js, Bun, Deno and browsers. The <code>algorithms</code> line matters most.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">SignJWT</i>, jwtVerify } <i class="k">from</i> <i class="s">'jose'</i>;
+<i class="k">const</i> key = <i class="k">new</i> <i class="f">TextEncoder</i>().<i class="f">encode</i>(process.env.JWT_SECRET); <i class="c">// 32+ random bytes</i>
+<i class="k">export</i> <i class="k">const</i> issue = (userId) =>
+  <i class="k">new</i> <i class="f">SignJWT</i>({})
+    .<i class="f">setProtectedHeader</i>({ alg: <i class="s">'HS256'</i> })
+    .<i class="f">setSubject</i>(userId)
+    .<i class="f">setIssuer</i>(<i class="s">'my-app'</i>)
+    .<i class="f">setExpirationTime</i>(<i class="s">'15m'</i>)
+    .<i class="f">sign</i>(key);
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">check</i>(token) {
+  <i class="k">const</i> { payload } = <i class="k">await</i> <i class="f">jwtVerify</i>(token, key, {
+    algorithms: [<i class="s">'HS256'</i>],
+    issuer: <i class="s">'my-app'</i>,
+  });
+  <i class="k">return</i> payload.sub;
+}</code></pre></figure></section><section class="lesson"><h2>Making the secret</h2><p>Don't use a password you made up; attackers can guess it. Keep the key in an environment variable.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl rand -base64 <i class="n">32</i></code></pre></figure></section><section class="lesson"><h2>Choosing the algorithm</h2><p>HS256 is enough when one server both signs and checks. Use a key pair when several parties check.</p><figure><figcaption>JWT</figcaption><pre tabindex="0"><code>HS256   one shared secret         same server signs and checks
+RS256   private + public key      widely supported, large tokens
+ES256   private + public key      smaller tokens
+none    no signature              always reject</code></pre></figure></section>
+      <nav class="turn"><a href="oauth.html">Previous station<b>OAuth 2.0 & OpenID Connect</b></a><a href="passkey.html">Next station<b>Passkey</b></a></nav></div>
+</article>
+</body>
+</html>

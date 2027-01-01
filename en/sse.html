@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server-Sent Events | Tech map</title>
+  <meta name="description" content="Like listening to the radio: the server talks, the browser listens.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Server-Sent Events | Tech map">
+  <meta property="og:description" content="Like listening to the radio: the server talks, the browser listens.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Server-Sent Events</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Server-Sent Events</h1></div>
+      <p class="kana" lang="ja">サーバーセントイベント</p>
+      <p class="lead">Like listening to the radio: the server talks, the browser listens.</p>
+<p class="open-app"><a href="../?lang=en#doc-sse">Open this station on the tech map</a> <a href="../vi/sse.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The browser opens one HTTP request; the server keeps it open and sends message after message. Text that appears bit by bit in AI chats usually travels this way.</p>
+      <section><h2>History</h2><p>Opera was the first browser to try it, in 2006, and it later became part of the HTML standard. AI chats have made it popular again.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Server-Sent Events</a><p>A server in Node.js; Receiving in the browser; What travels over the wire; Behind Nginx</p></li></ol></section>
+      <section><h2>Kinds of API</h2><dl><div><dt>REST</dt><dd>One address per thing, HTTP methods, usually JSON. The most common.</dd></div><div><dt>GraphQL</dt><dd>Clients write a query and get exactly the fields they asked for.</dd></div><div><dt>gRPC</dt><dd>Remote function calls with binary data. Common between services.</dd></div><div><dt>WebSocket</dt><dd>An open connection where both sides send.</dd></div><div><dt>Server-Sent Events</dt><dd>One-way updates from the server over plain HTTP. AI chats often stream text this way.</dd></div><div><dt>Webhook</dt><dd>The other way round: when something happens, a service calls your address, for example to report a payment.</dd></div><div><dt>tRPC</dt><dd>Client and server both in TypeScript, sharing types with no separate schema.</dd></div><div><dt>SOAP</dt><dd>The older generation, with XML and strict standards. Still found in banks, insurers and government.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The server answers with the type <code>text/event-stream</code> and never closes the connection. Each message is a few lines of text starting with data: and ending with a blank line. On reconnect, the browser sends the id of the last message so the server can carry on from there.</p></section>
+      <section><h2>In practice</h2><p>Turn off buffering in your reverse proxy, or messages pile up and arrive in one lump. Send a comment line about every 15 seconds to keep the connection alive. Run on HTTP/2 to avoid the 6-connection limit.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Streaming AI replies, notifications, progress bars and live figures.</dd></div><div><dt>Avoid it when</dt><dd>Both sides sending all the time, as in group chat or games: WebSocket.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Plain HTTP, no new protocol</li><li>The browser reconnects by itself</li><li>Very little code on either side</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>One way only, from the server</li><li>Text only</li><li>HTTP/1.1 allows just 6 connections per browser and domain</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>One-way streaming over HTTP</dd></div><div><dt>License</dt><dd>Open standard (WHATWG)</dd></div><div><dt>Technical keywords</dt><dd>SSE, EventSource, text/event-stream, streaming, Last-Event-ID, retry, real-time, chunked</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.mozilla.org/docs/Web/API/Server-sent_events" target="_blank" rel="noopener">developer.mozilla.org/docs/Web/API/Server-sent_events</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Server-Sent Events when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Pick Server-Sent Events when">Only the server sends: streaming AI text, notifications</td><td data-l="Pick WebSocket when">Both sides send: chat, games</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Server-Sent Events</h2>
+  <section class="lesson"><h2>A server in Node.js</h2><p>No library needed. Mind the blank line after each message; without it the browser receives nothing.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">'node:http'</i>;
+<i class="f">createServer</i>((req, res) => {
+  res.<i class="f">writeHead</i>(<i class="n">200</i>, {
+    <i class="s">'Content-Type'</i>: <i class="s">'text/event-stream'</i>,
+    <i class="s">'Cache-Control'</i>: <i class="s">'no-cache'</i>,
+  });
+  <i class="k">let</i> id = <i class="n">0</i>;
+  <i class="k">const</i> timer = <i class="f">setInterval</i>(() => {
+    id++;
+    res.<i class="f">write</i>(<i class="s">`id: ${id}\ndata: ${JSON.stringify({ tick: id })}\n\n`</i>);
+  }, <i class="n">1000</i>);
+  req.<i class="f">on</i>(<i class="s">'close'</i>, () => <i class="f">clearInterval</i>(timer));
+}).<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Receiving in the browser</h2><p><code>EventSource</code> is built into every browser and reconnects by itself.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> events = <i class="k">new</i> <i class="f">EventSource</i>(<i class="s">'/events'</i>);
+events.onmessage = (e) => {
+  <i class="k">const</i> { tick } = JSON.<i class="f">parse</i>(e.data);
+  document.title = <i class="s">`Tick ${tick}`</i>;
+};
+<i class="c">// stop listening</i>
+<i class="c">// events.close();</i></code></pre></figure></section><section class="lesson"><h2>What travels over the wire</h2><p>It is only text, so curl can show it. A line starting with a colon is a comment.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -N http://localhost:<i class="n">3000</i></code></pre></figure><figure><figcaption>Server-Sent Events</figcaption><pre tabindex="0"><code>id: 1
+data: {"tick":1}
+: keep-alive
+event: done
+data: bye
+</code></pre></figure></section><section class="lesson"><h2>Behind Nginx</h2><p>Nginx collects the response before sending it. Turn that off for this path.</p><figure><figcaption>Server-Sent Events</figcaption><pre tabindex="0"><code>location /events {
+  proxy_pass http://localhost:3000;
+  proxy_http_version 1.1;
+  proxy_buffering off;
+  proxy_read_timeout 1h;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="websocket.html">Previous station<b>WebSocket</b></a><a href="webhook.html">Next station<b>Webhook</b></a></nav></div>
+</article>
+</body>
+</html>

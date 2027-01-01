@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server-Sent Events | Bản đồ công nghệ</title>
+  <meta name="description" content="Như nghe đài: server nói, trình duyệt chỉ việc nghe.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/sse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Server-Sent Events | Bản đồ công nghệ">
+  <meta property="og:description" content="Như nghe đài: server nói, trình duyệt chỉ việc nghe.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/sse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Server-Sent Events</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Server-Sent Events</h1></div>
+      <p class="kana" lang="ja">サーバーセントイベント</p>
+      <p class="lead">Như nghe đài: server nói, trình duyệt chỉ việc nghe.</p>
+<p class="open-app"><a href="../#doc-sse">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sse.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Trình duyệt mở một request HTTP, server giữ kết nối đó và gửi từng mẩu tin. Chữ hiện dần khi chat với AI thường đi bằng cách này.</p>
+      <section><h2>Lịch sử</h2><p>Trình duyệt Opera thử nghiệm đầu tiên năm 2006, sau đó thành một phần của chuẩn HTML. Từ khi chat AI phổ biến, cách này được dùng nhiều trở lại.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Server-Sent Events</a><p>Server bằng Node.js; Nhận ở trình duyệt; Tin gửi đi trông thế nào; Sau Nginx</p></li></ol></section>
+      <section><h2>Các kiểu API</h2><dl><div><dt>REST</dt><dd>Mỗi thứ một địa chỉ, dùng phương thức HTTP, thường trả JSON. Phổ biến nhất.</dd></div><div><dt>GraphQL</dt><dd>Client viết câu truy vấn, nhận đúng field đã hỏi.</dd></div><div><dt>gRPC</dt><dd>Gọi hàm từ xa, dữ liệu nhị phân. Hay dùng giữa các service.</dd></div><div><dt>WebSocket</dt><dd>Kết nối giữ mở, hai bên cùng gửi.</dd></div><div><dt>Server-Sent Events</dt><dd>Server gửi một chiều qua HTTP thường. Chữ hiện dần khi chat với AI hay dùng cách này.</dd></div><div><dt>Webhook</dt><dd>Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.</dd></div><div><dt>tRPC</dt><dd>Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.</dd></div><div><dt>SOAP</dt><dd>Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Server trả về kiểu <code>text/event-stream</code> và không đóng kết nối. Mỗi tin là vài dòng chữ bắt đầu bằng data:, kết thúc bằng một dòng trống. Khi nối lại, trình duyệt gửi kèm id của tin cuối để server gửi tiếp phần còn thiếu.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tắt bộ đệm của reverse proxy, không thì tin bị gom lại rồi mới gửi một cục. Cứ khoảng 15 giây gửi một dòng chú thích để kết nối không bị ngắt. Nên chạy trên HTTP/2 để khỏi vướng giới hạn 6 kết nối.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Câu trả lời AI hiện dần, thông báo, thanh tiến độ, bảng số liệu trực tiếp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Hai bên cùng gửi liên tục như chat nhóm, game: WebSocket.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chỉ là HTTP, không cần giao thức mới</li><li>Rớt mạng thì trình duyệt tự nối lại</li><li>Code rất ngắn ở cả hai phía</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ đi một chiều, từ server về</li><li>Chỉ gửi được chữ</li><li>HTTP/1.1 giới hạn 6 kết nối mỗi trình duyệt cho một tên miền</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Server gửi tin dần về trình duyệt</dd></div><div><dt>License</dt><dd>Open standard (WHATWG)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>SSE, EventSource, text/event-stream, streaming, Last-Event-ID, retry, real-time, chunked</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.mozilla.org/docs/Web/API/Server-sent_events" target="_blank" rel="noopener">developer.mozilla.org/docs/Web/API/Server-sent_events</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Server-Sent Events khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Chọn Server-Sent Events khi">Chỉ server gửi: chữ AI hiện dần, thông báo</td><td data-l="Chọn WebSocket khi">Hai bên cùng gửi: chat, game</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Server-Sent Events</h2>
+  <section class="lesson"><h2>Server bằng Node.js</h2><p>Không cần thư viện. Để ý dòng trống ở cuối mỗi tin, thiếu nó thì trình duyệt không nhận.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">'node:http'</i>;
+<i class="f">createServer</i>((req, res) => {
+  res.<i class="f">writeHead</i>(<i class="n">200</i>, {
+    <i class="s">'Content-Type'</i>: <i class="s">'text/event-stream'</i>,
+    <i class="s">'Cache-Control'</i>: <i class="s">'no-cache'</i>,
+  });
+  <i class="k">let</i> id = <i class="n">0</i>;
+  <i class="k">const</i> timer = <i class="f">setInterval</i>(() => {
+    id++;
+    res.<i class="f">write</i>(<i class="s">`id: ${id}\ndata: ${JSON.stringify({ tick: id })}\n\n`</i>);
+  }, <i class="n">1000</i>);
+  req.<i class="f">on</i>(<i class="s">'close'</i>, () => <i class="f">clearInterval</i>(timer));
+}).<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Nhận ở trình duyệt</h2><p><code>EventSource</code> có sẵn trong mọi trình duyệt và tự nối lại khi rớt mạng.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> events = <i class="k">new</i> <i class="f">EventSource</i>(<i class="s">'/events'</i>);
+events.onmessage = (e) => {
+  <i class="k">const</i> { tick } = JSON.<i class="f">parse</i>(e.data);
+  document.title = <i class="s">`Tick ${tick}`</i>;
+};
+<i class="c">// stop listening</i>
+<i class="c">// events.close();</i></code></pre></figure></section><section class="lesson"><h2>Tin gửi đi trông thế nào</h2><p>Chỉ là chữ, nên xem thẳng bằng curl được. Dòng bắt đầu bằng dấu hai chấm là chú thích.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -N http://localhost:<i class="n">3000</i></code></pre></figure><figure><figcaption>Server-Sent Events</figcaption><pre tabindex="0"><code>id: 1
+data: {"tick":1}
+: keep-alive
+event: done
+data: bye
+</code></pre></figure></section><section class="lesson"><h2>Sau Nginx</h2><p>Nginx mặc định gom dữ liệu trả về rồi mới gửi. Tắt đi cho đường dẫn này.</p><figure><figcaption>Server-Sent Events</figcaption><pre tabindex="0"><code>location /events {
+  proxy_pass http://localhost:3000;
+  proxy_http_version 1.1;
+  proxy_buffering off;
+  proxy_read_timeout 1h;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="websocket.html">Ga trước<b>WebSocket</b></a><a href="webhook.html">Ga sau<b>Webhook</b></a></nav></div>
+</article>
+</body>
+</html>

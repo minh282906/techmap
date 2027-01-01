@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JWT | Bản đồ công nghệ</title>
+  <meta name="description" content="Như vé xem phim: soát chữ ký trên vé, khỏi tra danh sách.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/jwt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jwt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jwt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="JWT | Bản đồ công nghệ">
+  <meta property="og:description" content="Như vé xem phim: soát chữ ký trên vé, khỏi tra danh sách.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/jwt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">JWT</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JWT</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/jsonwebtokens.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジョット</p>
+      <p class="lead">Như vé xem phim: soát chữ ký trên vé, khỏi tra danh sách.</p>
+<p class="open-app"><a href="../#doc-jwt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jwt.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">JSON Web Token. Server ghi vài thông tin như mã người dùng, hạn dùng rồi ký lại. Lần sau chỉ cần kiểm tra chữ ký là biết ai đang gọi, không phải hỏi database.</p>
+      <section><h2>Lịch sử</h2><p>Thành chuẩn RFC 7519 tháng 5/2015, do người của Microsoft, Ping Identity và NRI viết. Năm 2020 có thêm RFC 8725 chỉ cách dùng cho an toàn.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng JWT</a><p>Bên trong có gì; Tạo và kiểm tra bằng thư viện; Tạo khóa bí mật; Chọn thuật toán</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Token gồm ba phần nối bằng dấu chấm: header ghi thuật toán, phần nội dung, và chữ ký. Hai phần đầu chỉ là JSON viết bằng Base64url. Sửa một chữ trong nội dung thì chữ ký không còn khớp.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghi cứng thuật toán được chấp nhận, đừng tin thuật toán ghi trong token. Cho hạn ngắn, khoảng 15 phút, kèm refresh token thu hồi được. Trong trình duyệt, để token ở cookie <code>HttpOnly</code> thay vì localStorage.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>API có nhiều service, token của OAuth và OpenID Connect.</dd></div><div><dt>Không nên dùng khi</dt><dd>Một web bình thường một server: phiên đăng nhập lưu ở server và cookie đơn giản hơn, thu hồi được ngay.</dd></div><div><dt>Lưu ý</dt><dd>JWT thường chỉ được ký, không được mã hóa. Đừng để mật khẩu hay thông tin riêng bên trong.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhiều server cùng kiểm tra được</li><li>Không cần lưu phiên đăng nhập</li><li>Ngôn ngữ nào cũng có thư viện</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó thu hồi trước khi hết hạn</li><li>Ai cầm token cũng đọc được nội dung</li><li>Cấu hình sai thuật toán là có lỗ hổng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thẻ đăng nhập có chữ ký</dd></div><div><dt>License</dt><dd>Open standard (RFC 7519)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>JSON Web Token, bearer token, claim, HS256, RS256, ES256, JWKS, refresh token, session, jose, RFC 8725</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">www.rfc-editor.org/rfc/rfc7519</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>JSON</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn JWT khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="oauth.html"><span class="code" aria-hidden="true">Z<b>20</b></span><span>OAuth 2.0 & OpenID Connect</span></a></th>
+        <td data-l="Chọn JWT khi">Định dạng của tấm thẻ</td><td data-l="Chọn OAuth 2.0 & OpenID Connect khi">Quy trình xin và cấp quyền, hay dùng JWT làm thẻ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng JWT</h2>
+  <section class="lesson"><h2>Bên trong có gì</h2><p>Tự làm một token bằng module có sẵn của Node.js để hiểu cấu tạo. Dự án thật thì dùng thư viện.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { createHmac } <i class="k">from</i> <i class="s">'node:crypto'</i>;
+<i class="k">const</i> b64 = (v) => <i class="t">Buffer</i>.<i class="f">from</i>(JSON.<i class="f">stringify</i>(v)).<i class="f">toString</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> head = <i class="f">b64</i>({ alg: <i class="s">'HS256'</i>, typ: <i class="s">'JWT'</i> });
+<i class="k">const</i> body = <i class="f">b64</i>({ sub: <i class="s">'user-42'</i>, exp: <i class="n">1900000000</i> });
+<i class="k">const</i> sign = <i class="f">createHmac</i>(<i class="s">'sha256'</i>, <i class="s">'demo-secret'</i>).<i class="f">update</i>(<i class="s">`${head}.${body}`</i>).<i class="f">digest</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> token = <i class="s">`${head}.${body}.${sign}`</i>;
+console.<i class="f">log</i>(token);
+<i class="c">// anyone can read the contents without the secret</i>
+console.<i class="f">log</i>(<i class="t">Buffer</i>.<i class="f">from</i>(token.<i class="f">split</i>(<i class="s">'.'</i>)[<i class="n">1</i>], <i class="s">'base64url'</i>).<i class="f">toString</i>());</code></pre></figure></section><section class="lesson"><h2>Tạo và kiểm tra bằng thư viện</h2><p>Thư viện <code>jose</code> chạy trên Node.js, Bun, Deno và trình duyệt. Dòng <code>algorithms</code> là dòng quan trọng nhất.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">SignJWT</i>, jwtVerify } <i class="k">from</i> <i class="s">'jose'</i>;
+<i class="k">const</i> key = <i class="k">new</i> <i class="f">TextEncoder</i>().<i class="f">encode</i>(process.env.JWT_SECRET); <i class="c">// 32+ random bytes</i>
+<i class="k">export</i> <i class="k">const</i> issue = (userId) =>
+  <i class="k">new</i> <i class="f">SignJWT</i>({})
+    .<i class="f">setProtectedHeader</i>({ alg: <i class="s">'HS256'</i> })
+    .<i class="f">setSubject</i>(userId)
+    .<i class="f">setIssuer</i>(<i class="s">'my-app'</i>)
+    .<i class="f">setExpirationTime</i>(<i class="s">'15m'</i>)
+    .<i class="f">sign</i>(key);
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">check</i>(token) {
+  <i class="k">const</i> { payload } = <i class="k">await</i> <i class="f">jwtVerify</i>(token, key, {
+    algorithms: [<i class="s">'HS256'</i>],
+    issuer: <i class="s">'my-app'</i>,
+  });
+  <i class="k">return</i> payload.sub;
+}</code></pre></figure></section><section class="lesson"><h2>Tạo khóa bí mật</h2><p>Đừng dùng mật khẩu tự nghĩ, kẻ xấu đoán được. Cất khóa trong biến môi trường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl rand -base64 <i class="n">32</i></code></pre></figure></section><section class="lesson"><h2>Chọn thuật toán</h2><p>Một server vừa ký vừa kiểm tra thì HS256 là đủ. Nhiều bên cùng kiểm tra thì dùng cặp khóa.</p><figure><figcaption>JWT</figcaption><pre tabindex="0"><code>HS256   one shared secret         same server signs and checks
+RS256   private + public key      widely supported, large tokens
+ES256   private + public key      smaller tokens
+none    no signature              always reject</code></pre></figure></section>
+      <nav class="turn"><a href="oauth.html">Ga trước<b>OAuth 2.0 & OpenID Connect</b></a><a href="passkey.html">Ga sau<b>Passkey</b></a></nav></div>
+</article>
+</body>
+</html>

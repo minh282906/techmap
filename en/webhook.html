@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webhook | Tech map</title>
+  <meta name="description" content="Leave your number and they call you.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/webhook.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/webhook.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/webhook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Webhook | Tech map">
+  <meta property="og:description" content="Leave your number and they call you.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/webhook.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Webhook</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Webhook</h1></div>
+      <p class="kana" lang="ja">ウェブフック</p>
+      <p class="lead">Leave your number and they call you.</p>
+<p class="open-app"><a href="../?lang=en#doc-webhook">Open this station on the tech map</a> <a href="../vi/webhook.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">You give a service a web address of yours. When something happens, such as a customer paying, it sends a POST request there. No more asking again and again.</p>
+      <section><h2>History</h2><p>Jeff Lindsay coined the name in 2007, borrowing the programming term hook.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using webhooks</a><p>Receiving and checking the signature; Sending a test locally; Handling each event once; No public address at home yet</p></li></ol></section>
+      <section><h2>Kinds of API</h2><dl><div><dt>REST</dt><dd>One address per thing, HTTP methods, usually JSON. The most common.</dd></div><div><dt>GraphQL</dt><dd>Clients write a query and get exactly the fields they asked for.</dd></div><div><dt>gRPC</dt><dd>Remote function calls with binary data. Common between services.</dd></div><div><dt>WebSocket</dt><dd>An open connection where both sides send.</dd></div><div><dt>Server-Sent Events</dt><dd>One-way updates from the server over plain HTTP. AI chats often stream text this way.</dd></div><div><dt>Webhook</dt><dd>The other way round: when something happens, a service calls your address, for example to report a payment.</dd></div><div><dt>tRPC</dt><dd>Client and server both in TypeScript, sharing types with no separate schema.</dd></div><div><dt>SOAP</dt><dd>The older generation, with XML and strict standards. Still found in banks, insurers and government.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The sender signs the content with a shared secret and puts the signature in a header. You compute it again from the raw content and compare. Many services send again if they get no 2xx code.</p></section>
+      <section><h2>In practice</h2><p>Reply fast and do the work later through a queue: GitHub waits only 10 seconds. Store each event's id so a repeated message is handled once. Check the signature on the raw content, before parsing the JSON.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Payment notices, deploying on push, connecting services.</dd></div><div><dt>Avoid it when</dt><dd>You need the answer at the moment you ask: call the API normally.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>You know almost at once</li><li>No wasted polling requests</li><li>Nearly every service offers it</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs a public address on the Internet</li><li>Messages can arrive twice or out of order</li><li>Anyone who knows the address can send fakes, so check signatures</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Event callback over HTTP</dd></div><div><dt>Technical keywords</dt><dd>callback URL, POST, signature, HMAC, retry, idempotent, event, payload, Stripe, GitHub, ngrok, polling</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.standardwebhooks.com" target="_blank" rel="noopener">www.standardwebhooks.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Webhook when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Pick Webhook when">They call you when something happens</td><td data-l="Pick REST when">You ask, they answer</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using webhooks</h2>
+  <section class="lesson"><h2>Receiving and checking the signature</h2><p>An example with GitHub webhooks. Compare with <code>timingSafeEqual</code>, never a plain equals sign.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">'node:http'</i>;
+<i class="k">import</i> { createHmac, timingSafeEqual } <i class="k">from</i> <i class="s">'node:crypto'</i>;
+<i class="k">const</i> secret = process.env.WEBHOOK_SECRET;
+<i class="k">function</i> <i class="f">valid</i>(body, header = <i class="s">''</i>) {
+  <i class="k">const</i> mine = <i class="s">'sha256='</i> + <i class="f">createHmac</i>(<i class="s">'sha256'</i>, secret).<i class="f">update</i>(body).<i class="f">digest</i>(<i class="s">'hex'</i>);
+  <i class="k">const</i> a = <i class="t">Buffer</i>.<i class="f">from</i>(mine), b = <i class="t">Buffer</i>.<i class="f">from</i>(header);
+  <i class="k">return</i> a.length === b.length &amp;&amp; <i class="f">timingSafeEqual</i>(a, b);
+}
+<i class="f">createServer</i>(<i class="k">async</i> (req, res) => {
+  <i class="k">const</i> chunks = [];
+  <i class="k">for</i> <i class="k">await</i> (<i class="k">const</i> c <i class="k">of</i> req) chunks.<i class="f">push</i>(c);
+  <i class="k">const</i> body = <i class="t">Buffer</i>.<i class="f">concat</i>(chunks);
+  <i class="k">if</i> (!<i class="f">valid</i>(body, req.headers[<i class="s">'x-hub-signature-256'</i>])) {
+    res.<i class="f">writeHead</i>(<i class="n">401</i>).<i class="f">end</i>();
+    <i class="k">return</i>;
+  }
+  res.<i class="f">writeHead</i>(<i class="n">202</i>).<i class="f">end</i>();            <i class="c">// answer first</i>
+  console.<i class="f">log</i>(JSON.<i class="f">parse</i>(body).action); <i class="c">// then do the work</i>
+}).<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Sending a test locally</h2><p>Sign some content yourself and send it to the server above. With the wrong secret you get 401.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>BODY=<i class="s">'{"action":"opened"}'</i>
+SIG=$(printf %s <i class="s">"$BODY"</i> | openssl dgst -sha256 -hmac <i class="s">"$WEBHOOK_SECRET"</i> | sed <i class="s">'s/.* //'</i>)
+curl -i http://localhost:<i class="n">3000</i> -H <i class="s">"X-Hub-Signature-256: sha256=$SIG"</i> -d <i class="s">"$BODY"</i></code></pre></figure></section><section class="lesson"><h2>Handling each event once</h2><p>Make the event id the primary key. A repeated message inserts no row, so you skip it.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> webhook_events (
+  id text <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  received_at timestamptz DEFAULT <i class="f">now</i>()
+);
+<i class="k">INSERT</i> <i class="k">INTO</i> webhook_events (id) <i class="k">VALUES</i> ($<i class="n">1</i>)
+<i class="k">ON</i> CONFLICT DO NOTHING;  <i class="c">-- 0 rows: already handled</i></code></pre></figure></section><section class="lesson"><h2>No public address at home yet</h2><p>Open a temporary tunnel while developing. In production, use your own server.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cloudflared tunnel --url http://localhost:<i class="n">3000</i></code></pre></figure></section>
+      <nav class="turn"><a href="sse.html">Previous station<b>Server-Sent Events</b></a><a href="prisma.html">Next station<b>Prisma</b></a></nav></div>
+</article>
+</body>
+</html>

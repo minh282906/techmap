@@ -38,7 +38,13 @@
         <div class="two"><section><h3>Strengths</h3><ul><li>No password handed to an unfamiliar app</li><li>Limited permissions that you can revoke at any time</li><li>An open standard every big company supports</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many steps, easy to get wrong by hand</li><li>Often confused with sign-in itself</li></ul></section></div></section>
       <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Authorization and identity standards</dd></div><div><dt>License</dt><dd>Open standards from IETF and OpenID</dd></div><div><dt>Technical keywords</dt><dd>OIDC, access token, refresh token, ID token, JWT, PKCE, scope, SSO, RFC 6749, RFC 9700, authorization code</dd></div>
         <div><dt>Official site</dt><dd><a href="https://oauth.net/2/" target="_blank" rel="noopener">oauth.net/2/</a></dd></div></dl></section>
-      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>38</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>39</b></span><span>Auth0</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OAuth 2.0 & OpenID Connect when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jwt.html"><span class="code" aria-hidden="true">Z<b>21</b></span><span>JWT</span></a></th>
+        <td data-l="Pick OAuth 2.0 & OpenID Connect when">The process of granting access, often using JWTs as the pass</td><td data-l="Pick JWT when">The format of the pass</td></tr></tbody>
+    </table></section>
     <h2 class="name" id="chuong-1">Chapter 1: Understanding OAuth</h2>
   <section class="lesson"><h2>The path of one sign-in</h2><p>Notice that the app never sees the Google password.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>1. App      sends you to accounts.google.com
 2. You      sign in there and press Allow
@@ -56,7 +62,7 @@
 <i class="k">const</i> challenge = <i class="f">createHash</i>(<i class="s">'sha256'</i>).<i class="f">update</i>(verifier).<i class="f">digest</i>(<i class="s">'base64url'</i>);</code></pre></figure></section><section class="lesson"><h2>Should you write it yourself</h2><p>Learn it so you use it well, but in production rely on a reviewed library or service.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>Auth0      hosted service
 Keycloak   self-hosted, open source
 Library    Auth.js, Passport, Spring Security</code></pre></figure></section>
-      <nav class="turn"><a href="tailscale.html">Previous station<b>Tailscale</b></a><a href="passkey.html">Next station<b>Passkey</b></a></nav></div>
+      <nav class="turn"><a href="tailscale.html">Previous station<b>Tailscale</b></a><a href="jwt.html">Next station<b>JWT</b></a></nav></div>
 </article>
 </body>
 </html>
