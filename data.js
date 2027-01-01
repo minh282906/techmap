@@ -599,7 +599,7 @@ const STAGES = [
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [
-      ["Agent trong terminal (CLI)", [
+      ["Agent trong terminal (CLI), đi kèm model của hãng", [
         T("claude-code", "Claude Code", "AI coding agent của Anthropic, chạy trong terminal", "Agent harness chạy vòng lặp gọi tool: đọc, sửa file, chạy lệnh, tìm kiếm. Mở rộng bằng CLAUDE.md, skill, hook, subagent, MCP server. Có CLI, desktop, web, IDE extension và Agent SDK.",
           ["Xử lý tác vụ nhiều file, nhiều bước", "Mở rộng bằng hook, skill, subagent, MCP", "Chạy headless trong CI, có Agent SDK"],
           ["Mã nguồn đóng, chỉ dùng model Claude", "Chi phí token cao với tác vụ dài", "Kết quả vẫn cần review"],
@@ -609,14 +609,6 @@ const STAGES = [
           ["Tối ưu cho model của OpenAI", "Sandbox chặn mạng gây vướng khi cài dependency", "Kết quả vẫn cần review"],
           "Đội dùng ChatGPT, OpenAI; cần agent CLI có sandbox chặt.", "Muốn tự do đổi nhiều nhà cung cấp model: OpenCode.", "https://developers.openai.com/codex",
           "Model Codex năm 2021 của OpenAI: cùng tên, nhưng Codex hiện nay là coding agent."),
-        T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.",
-          ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
-          ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
-          "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
-        T("pi", "Pi", "Harness tối giản, tự ghép thêm phần mình cần", "Agent terminal mã nguồn mở, gõ lệnh pi. Lõi giữ thật gọn, cố ý không có sẵn subagent và plan mode. Cần gì thì thêm bằng extension, skill, prompt template, hoặc nhờ chính Pi viết. Dùng được model của nhiều hãng.",
-          ["Lõi nhỏ, dễ đọc và dễ sửa theo ý mình", "Có SDK TypeScript và RPC để nhúng vào app", "Mã nguồn mở, giấy phép MIT"],
-          ["Không hỏi duyệt trước mỗi lệnh, phải tự chạy trong sandbox", "Không có sẵn plan mode, subagent", "Phải tự ghép và bảo trì phần mở rộng"],
-          "Muốn hiểu và tự chỉnh harness, hoặc dựng agent riêng trên nền có sẵn.", "Muốn cài xong là đủ tính năng, có bước duyệt lệnh: Claude Code, Codex.", "https://pi.dev/docs/latest", "OpenClaw: sản phẩm khác, dùng Pi làm nền. Raspberry Pi: máy tính nhỏ, không liên quan."),
         T("agy", "Antigravity CLI", "AI coding agent của Google trong terminal, lệnh là agy", "Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent với Antigravity App nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.",
           ["Dùng chung agent, skill và đăng nhập với App", "Nhẹ, chạy tốt qua SSH", "Headless xuất JSON, ép được theo JSON Schema"],
           ["Mã nguồn đóng, cần tài khoản Google", "Sản phẩm mới, lệnh và cờ đổi nhanh", "Hạn mức sử dụng theo gói"],
@@ -640,7 +632,17 @@ const STAGES = [
         T("qwen-code", "Qwen Code", "AI coding agent của Alibaba trong terminal", "Mã nguồn mở, phát triển từ Gemini CLI và chỉnh cho model Qwen. Nối được model của hãng khác qua API kiểu OpenAI, Anthropic, Gemini, hoặc model chạy trên máy.",
           ["Mã nguồn mở, chọn được model", "Hợp với model Qwen giá rẻ", "Lệnh giống Gemini CLI, dễ quen"],
           ["Kết quả phụ thuộc model bạn nối", "Ít người dùng hơn Claude Code, Codex"],
-          "Muốn dùng model Qwen hoặc model chạy trên máy.", "Cần kết quả tốt nhất cho việc khó: Claude Code, Codex.", "https://qwenlm.github.io/qwen-code-docs/", "Qwen: model AI. Qwen Code: công cụ dùng model đó để sửa code."),
+          "Muốn dùng model Qwen hoặc model chạy trên máy.", "Cần kết quả tốt nhất cho việc khó: Claude Code, Codex.", "https://qwenlm.github.io/qwen-code-docs/", "Qwen: model AI. Qwen Code: công cụ dùng model đó để sửa code.")
+      ]],
+      ["Agent trong terminal (CLI), tự chọn model", [
+        T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.",
+          ["Mã nguồn mở, không khóa vào một provider", "Dùng được model local", "Tích hợp LSP, MCP"],
+          ["Chất lượng phụ thuộc model bạn chọn", "Tự quản lý API key và chi phí", "Thay đổi nhanh"],
+          "Cần đổi model linh hoạt, dùng model local, tránh lock-in.", "Muốn gói trọn gói có hỗ trợ doanh nghiệp.", "https://opencode.ai"),
+        T("pi", "Pi", "Harness tối giản, tự ghép thêm phần mình cần", "Agent terminal mã nguồn mở, gõ lệnh pi. Lõi giữ thật gọn, cố ý không có sẵn subagent và plan mode. Cần gì thì thêm bằng extension, skill, prompt template, hoặc nhờ chính Pi viết. Dùng được model của nhiều hãng.",
+          ["Lõi nhỏ, dễ đọc và dễ sửa theo ý mình", "Có SDK TypeScript và RPC để nhúng vào app", "Mã nguồn mở, giấy phép MIT"],
+          ["Không hỏi duyệt trước mỗi lệnh, phải tự chạy trong sandbox", "Không có sẵn plan mode, subagent", "Phải tự ghép và bảo trì phần mở rộng"],
+          "Muốn hiểu và tự chỉnh harness, hoặc dựng agent riêng trên nền có sẵn.", "Muốn cài xong là đủ tính năng, có bước duyệt lệnh: Claude Code, Codex.", "https://pi.dev/docs/latest", "OpenClaw: sản phẩm khác, dùng Pi làm nền. Raspberry Pi: máy tính nhỏ, không liên quan."),
         T("goose", "goose", "AI agent mã nguồn mở, không riêng cho lập trình", "Do Block làm ra, nay thuộc Agentic AI Foundation. Có cả app desktop và dòng lệnh, nối được nhiều hãng model, mở rộng bằng MCP.",
           ["Dùng được hầu hết model, kể cả trên máy", "Mọi phần mở rộng đều là MCP", "Lưu việc lặp lại thành recipe"],
           ["Phải tự lo API key và chi phí", "Kết quả tùy model"],
