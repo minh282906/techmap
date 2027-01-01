@@ -142,7 +142,7 @@ const POS = {
   electron: [49, 3.7, "l"], tauri: [49, 4.9, "l"], qt: [49, 6.1, "l"], swift: [47.2, 2, "ar"], kotlin: [43.9, 2, "a"], dart: [40.6, 2, "a"], markdown: [52.4, 8.7, "r"], latex: [52.4, 7.9, "r"], typst: [52.4, 7.1, "r"], xml: [52.4, 6.3, "r"], svg: [52.4, 5.5, "r"], json: [52.4, 4.7, "r"], yaml: [52.4, 3.9, "r"], toml: [52.4, 3.1, "r"], csv: [50.9, 2, "a"],
   venv: [6, 11.5, "b"], conda: [7, 11.5, "b"], uv: [7.95, 11.5, "b"], pnpm: [7.8, 7, "a"], yarn: [6.1, 7, "a"],
   postman: [13.2, 8, "a"], selenium: [14.6, 8, "a"], cypress: [18.5, 8, "a"], playwright: [19.8, 8, "a"], vitest: [25.15, 6.9, "b"], jest: [24.15, 6.9, "b"], rollup: [28.2, 6.9, "b"], webpack: [30.3, 6.9, "b"], vite: [26.3, 6.9, "b"], maven: [38.9, 12.75, "b"], gradle: [41, 12.75, "b"], cmake: [49.4, 11.9, "r"],
-  solidity: [51.1, 10, "a"], julia: [7.8, 10, "a"], r: [6.3, 10, "a"], python: [4, 10, "l"], javascript: [10, 10, "arr"], typescript: [19.5, 10, "al"], php: [20.7, 10, "b"], ruby: [21.6, 10, "a"], lua: [22.45, 10, "a"], go: [24.1, 10, "a"], rust: [24.9, 10, "a"], c: [25.65, 10, "a"], zig: [26.4, 10, "a"], blood: [27.2, 10, "a"], rattle: [28.15, 10, "a"], assembly: [30.45, 10, "a"], wasm: [32.1, 10, "a"], java: [38.9, 10, "ar"], scala: [41, 10, "a"], elixir: [42.75, 10, "a"], haskell: [44.42, 10, "a"], pascal: [29.2, 10, "a"], csharp: [46, 10, "a"], cpp: [49.4, 10, "a"],
+  solidity: [51.1, 10, "a"], julia: [7.8, 10, "a"], r: [6.3, 10, "a"], python: [4, 10, "l"], javascript: [10, 10, "arr"], typescript: [19.5, 10, "al"], php: [20.7, 10, "b"], ruby: [21.6, 10, "a"], lua: [22.45, 10, "a"], go: [24.1, 10, "a"], rust: [24.9, 10, "a"], c: [25.65, 10, "a"], zig: [26.4, 10, "a"], blood: [27.2, 10, "a"], rattle: [28.15, 10, "a"], assembly: [30.45, 10, "a"], wasm: [32.1, 10, "a"], java: [38.9, 10, "ar"], scala: [40.66, 10, "a"], elixir: [42.32, 10, "a"], haskell: [43.93, 10, "a"], pascal: [29.2, 10, "a"], csharp: [46, 10, "a"], cpp: [49.4, 10, "a"],
   numpy: [0.35, 11.8, "b"], pandas: [-0.7, 11.8, "b"], matplotlib: [-1.87, 11.8, "b"], seaborn: [-3.15, 11.8, "b"], scipy: [-4.1, 11.8, "b"], sklearn: [-7.25, 11.8, "b"], opencv: [-9.6, 16.4, "b"],
   pytorch: [-6.9, 16.4, "b"], tensorflow: [-5.7, 16.4, "b"], keras: [-4.6, 16.4, "b"], jax: [-3.8, 16.4, "b"], huggingface: [-2.65, 16.4, "b"], cuda: [1.2, 19.2, "b"], cudnn: [-0.7, 19.2, "b"], tensorrt: [-2.6, 19.2, "b"], rocm: [-4.5, 19.2, "b"], openvino: [-6.4, 19.2, "b"],
   "muse-glimmer": [1.5, 22, "b"], "gpt-oss": [3.1, 22, "b"], minimax: [8.4, 22, "b"], hy: [9.9, 22, "b"], ollama: [-9.4, 22, "b"], lmstudio: [-8.2, 22, "b"], llamacpp: [-6.85, 22, "b"], vllm: [-5.75, 22, "b"], deepseek: [4.5, 22, "b"], qwen: [-3.6, 22, "b"], gemma: [-2.5, 22, "b"],
@@ -166,8 +166,8 @@ const POS = {
   matlab: [34.5, 10, "a"],
   fortran: [35.7, 10, "a"],
   cobol: [36.9, 10, "a"],
-  clojure: [41.95, 10, "a"],
-  erlang: [43.5, 10, "a"],
+  clojure: [41.54, 10, "a"],
+  erlang: [43.06, 10, "a"],
   "objective-c": [49.5, 2, "a"],
   "oracle-db": [22.3, 12.4, "a"],
   valkey: [15, 13.7, "a"],
@@ -269,7 +269,8 @@ const POS = {
   parallels: [21.75, 24.9, "a"],
   copilot: [51.1, 24.7, "a"],
   "copilot-cli": [41.55, 26, "b"],
-  "ms-copilot": [54.35, 24.7, "a"]
+  "ms-copilot": [54.35, 24.7, "a"],
+  lean: [44.69, 10, "a"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
@@ -281,7 +282,7 @@ for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o
 // Đường đi: mã ga, [x, y] là điểm rẽ, [mã ga, dx, dy] là đi lệch một chút vì chạy song song tuyến khác.
 const s = 0.09;
 const ROUTES = {
-  "ngon-ngu": ["python","r","julia","javascript","typescript","php","ruby","lua","perl","go","rust","c","zig","blood","rattle","pascal","assembly","wasm","sql","matlab","fortran","cobol","java","scala","clojure","elixir","erlang","haskell",[45.1,10],[45.2,9.91],["csharp",0,-0.09],["cpp",0,-0.09],["solidity",0,-0.09],[51.8,9.91],[52.4,9.31],"markdown","latex","typst","xml","svg","json","yaml","toml",[52.4,2.51],[51.8,1.91],["csv",0,-0.09],["objective-c",0,-0.09],["swift",0,-0.09],["kotlin",0,-0.09],["dart",0,-0.09]],
+  "ngon-ngu": ["python","r","julia","javascript","typescript","php","ruby","lua","perl","go","rust","c","zig","blood","rattle","pascal","assembly","wasm","sql","matlab","fortran","cobol","java","scala","clojure","elixir","erlang","haskell","lean",[45.1,10],[45.2,9.91],["csharp",0,-0.09],["cpp",0,-0.09],["solidity",0,-0.09],[51.8,9.91],[52.4,9.31],"markdown","latex","typst","xml","svg","json","yaml","toml",[52.4,2.51],[51.8,1.91],["csv",0,-0.09],["objective-c",0,-0.09],["swift",0,-0.09],["kotlin",0,-0.09],["dart",0,-0.09]],
   "terminal": ["bash","zsh","pwsh","curl","jq",[14.4,17.5],[13.3,18.6],["ssh",-0.476,0],[11.024,20.1],"ripgrep",[6.7,20.1],[5.7,19.1],[5.7,17.7],"tmux",[2.5,14.5],[2.5,10.786],["pip",-0.714,0],"pip",[5.5,11.5],"venv","conda","uv",[8.5,11.5],"npm",[10.238,9.762],[10.238,8.6],[8.638,7],"pnpm","yarn",[5.5,7],[4.238,5.74],["apt",0.238,0],"homebrew",[4.238,2.1],[5.238,1.1],[6.662,1.1],["winget",-0.238,0],[7.762,-1.2],[8.562,-2],"chocolatey","flatpak","msys2","fish","fzf","github-cli","windows-terminal","ghostty","wsl","cargo","composer","nuget","bundler","swiftpm","vcpkg"],
   "giao-dien-web": [["html",0.714,0],"css","tailwind",[10.714,6],[11.314,5.4],"sass","bootstrap","mui","shadcn","react","vue","angular","svelte","solidjs","alpinejs","htmx","jquery","nextjs","nuxt","remix","astro","sveltekit",[44,5.4],[44,3.6],"redux","zustand","tanstack-query","threejs","d3","chartjs","motion","storybook","wordpress","webflow","strapi","shopify"],
   "app": [["react-native",0.238,0],[21.838,2.5],[22.338,2],"expo",[39.4,2],[39.5,2.09],["flutter",0,0.09],["jetpack-compose",0,0.09],["swiftui",0,0.09],[48.4,2.09],[49,2.69],"electron","tauri","qt","capacitor","kmp","maui"],

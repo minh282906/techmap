@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết chứng minh, máy soi từng bước.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/lean.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/lean.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lean.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Lean | Bản đồ công nghệ">
+  <meta property="og:description" content="Viết chứng minh, máy soi từng bước.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/lean.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Lean</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Lean</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/leanprover/vscode-lean4@7a1bb55441807380aa710fd39141971dc532298b/vscode-lean4/images/lean_logo.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リーン</p>
+      <p class="lead">Viết chứng minh, máy soi từng bước.</p>
+<p class="open-app"><a href="../#doc-lean">Mở ga này trên bản đồ công nghệ</a> <a href="../en/lean.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Viết chương trình và viết luôn chứng minh rằng nó đúng, Lean kiểm tra từng bước. Dùng cho toán học, kiểm chứng phần mềm, và để kiểm tra lời giải toán của AI. Bản hiện tại là Lean 4.</p>
+      <section><h2>Lịch sử</h2><p>Leonardo de Moura bắt đầu viết Lean năm 2013. Lean 4 được làm từ năm 2018, bản 4.0 chính thức ra tháng 9/2023. Cũng năm 2023, tổ chức phi lợi nhuận Lean FRO ra đời để phát triển Lean. AWS dùng Lean để kiểm chứng Cedar, ngôn ngữ phân quyền của họ, còn AlphaProof của Google DeepMind dùng Lean để giải toán.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Lean</a><p>Chạy thử vài dòng; Tự tạo kiểu; Chứng minh đầu tiên; Chứng minh hàm chạy đúng; Khi chứng minh sai; Bắt lỗi trước khi chạy; sorry: để đó làm sau; Viết chương trình chạy được</p></li></ol></section>
+      <section><h2>Những tên hay gặp quanh Lean</h2><dl><div><dt>Lean 4</dt><dd>Bản hiện tại. Nói Lean bây giờ là nói Lean 4.</dd></div><div><dt>Lean 3</dt><dd>Bản cũ, cú pháp khác. Bài viết, code từ trước năm 2023 thường là bản này, chép sang Lean 4 không chạy.</dd></div><div><dt>Mathlib</dt><dd>Thư viện toán do cộng đồng viết, hơn một triệu dòng.</dd></div><div><dt>elan</dt><dd>Giữ cho mỗi dự án dùng đúng bản Lean của nó. Giống rustup của Rust.</dd></div><div><dt>Lake</dt><dd>Tạo dự án, tải thư viện, build. Có sẵn khi cài Lean.</dd></div><div><dt>Tactic</dt><dd>Lệnh giải từng bước chứng minh, như omega, simp, exact.</dd></div><div><dt>Rocq, Isabelle, Agda</dt><dd>Các công cụ chứng minh khác. Rocq là tên mới của Coq.</dd></div><div><dt>Cài ở đâu</dt><dd>Cài VS Code rồi thêm extension Lean 4, nó hướng dẫn cài phần còn lại. Muốn thử ngay thì mở live.lean-lang.org.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Trong Lean, một mệnh đề là một kiểu, còn chứng minh là một giá trị thuộc kiểu đó. Nên kiểm tra chứng minh cũng chính là kiểm tra kiểu. Tactic chỉ giúp dựng ra chứng minh, phần quyết định đúng sai là kernel, một lõi nhỏ. Tactic có lỗi thì kernel vẫn chặn được.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Lean chỉ bảo đảm đúng điều bạn viết ra. Mô tả sai yêu cầu thì chứng minh vẫn qua mà phần mềm vẫn sai, nên đọc kỹ phần phát biểu trước khi tin. Dự án dùng Mathlib thì chạy <code>lake exe cache get</code> để tải bản build sẵn, khỏi build lại từ đầu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Hình thức hóa toán, phần mềm mà sai một lỗi là hậu quả lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>App, web thông thường: test là đủ.</dd></div><div><dt>Lưu ý</dt><dd>Lean trong quản lý, Lean Startup: cách làm việc tinh gọn, không liên quan.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chứng minh đúng với mọi trường hợp, không chỉ vài test</li><li>Thư viện toán Mathlib rất lớn</li><li>Editor cho thấy còn phải chứng minh gì</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học, cần vững toán và lập luận</li><li>Viết chứng minh tốn công hơn viết test nhiều</li><li>Ít thư viện cho app, web thông thường</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ hàm kiêm công cụ chứng minh</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Lean 4, theorem prover, proof assistant, formal verification, dependent types, tactic, Mathlib, Lake, elan, sorry, InfoView, Curry-Howard</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://lean-lang.org" target="_blank" rel="noopener">lean-lang.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Lean khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="haskell.html"><span class="code" aria-hidden="true">N<b>28</b></span><span>Haskell</span></a></th>
+        <td data-l="Chọn Lean khi">Cần chứng minh chương trình hay định lý là đúng</td><td data-l="Chọn Haskell khi">Viết phần mềm thật bằng ngôn ngữ hàm, cần nhiều thư viện</td></tr><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Chọn Lean khi">Cần chứng minh cả logic, không chỉ an toàn bộ nhớ</td><td data-l="Chọn Rust khi">Cần nhanh, an toàn bộ nhớ, hệ sinh thái lớn</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Lean</h2>
+  <section class="lesson"><h2>Chạy thử vài dòng</h2><p>Viết code như ngôn ngữ hàm bình thường. <code>#eval</code> tính ngay trong editor, <code>#check</code> cho xem kiểu. Số mặc định là <code>Nat</code>, số tự nhiên, nên 7 / 2 ra 3.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> greet (name : <i class="t">String</i>) : <i class="t">String</i> :=
+  s!<i class="s">"Hello {name}"</i>
+#eval greet <i class="s">"Lean"</i>
+#eval <i class="n">7</i> / <i class="n">2</i>
+#check greet</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>"Hello Lean"
+3
+greet (name : String) : String</samp></pre></figure></section><section class="lesson"><h2>Tự tạo kiểu</h2><p><code>inductive</code> liệt kê mọi dạng của một kiểu. Hàm xử lý từng dạng, bỏ sót dạng nào là Lean báo lỗi.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">inductive</i> <i class="t">Shape</i> <i class="k">where</i>
+  | circle (r : <i class="t">Nat</i>)
+  | rect (w h : <i class="t">Nat</i>)
+<i class="k">def</i> area : <i class="t">Shape</i> → <i class="t">Nat</i>
+  | .circle r => <i class="n">3</i> * r * r
+  | .rect w h => w * h
+#eval area (.rect <i class="n">3</i> <i class="n">4</i>)
+#eval [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>].map (<i class="k">fun</i> n => n * n)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>12
+[1, 4, 9]</samp></pre></figure></section><section class="lesson"><h2>Chứng minh đầu tiên</h2><p>Đề bài: nếu p và q đều đúng thì q và p đều đúng. Sau <code>by</code> là các tactic, mỗi dòng giải một bước. <code>constructor</code> tách thành hai việc nhỏ, <code>exact</code> đưa ra đúng thứ cần. Không có lỗi nghĩa là chứng minh đúng.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> swap (p q : <i class="t">Prop</i>) (h : p ∧ q) : q ∧ p := <i class="k">by</i>
+  <i class="k">constructor</i>
+  · <i class="k">exact</i> h.right
+  · <i class="k">exact</i> h.left</code></pre></figure></section><section class="lesson"><h2>Chứng minh hàm chạy đúng</h2><p>Test chỉ thử vài số. Ở đây Lean chứng minh <code>double</code> đúng với mọi số tự nhiên. <code>omega</code> tự giải các phép cộng, nhân với hằng số, so sánh trên số nguyên.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> double (n : <i class="t">Nat</i>) : <i class="t">Nat</i> := n + n
+<i class="k">theorem</i> double_eq (n : <i class="t">Nat</i>) : double n = <i class="n">2</i> * n := <i class="k">by</i>
+  <i class="k">unfold</i> double
+  <i class="k">omega</i></code></pre></figure></section><section class="lesson"><h2>Khi chứng minh sai</h2><p>Điều sai thì không qua được. Lean chỉ luôn một trường hợp có thể làm nó sai.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> wrong (n : <i class="t">Nat</i>) : n + <i class="n">1</i> = n := <i class="k">by</i>
+  <i class="k">omega</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑n</samp></pre></figure></section><section class="lesson"><h2>Bắt lỗi trước khi chạy</h2><p>Hàm này đòi bằng chứng rằng danh sách không rỗng. Gọi mà không chứng minh được thì code không biên dịch.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> first (xs : <i class="t">List</i> <i class="t">Nat</i>) (h : xs ≠ []) : <i class="t">Nat</i> :=
+  xs.head h
+#eval first [<i class="n">5</i>, <i class="n">6</i>] (<i class="k">by</i> decide)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>5</samp></pre></figure></section><section class="lesson"><h2>sorry: để đó làm sau</h2><p><code>sorry</code> cho qua một chứng minh còn thiếu, Lean chỉ cảnh báo. Nhận chứng minh từ người khác hay từ AI thì tìm <code>sorry</code> trước, rồi gõ <code>#print axioms</code> kèm tên định lý: thấy <code>sorryAx</code> là chưa xong.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> later (a b : <i class="t">Nat</i>) : a * b = b * a := <i class="k">by</i>
+  <i class="k">sorry</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>warning: declaration uses `sorry`</samp></pre></figure></section><section class="lesson"><h2>Viết chương trình chạy được</h2><p>Lean cũng biên dịch ra file chạy. Việc có tác dụng phụ như in ra màn hình nằm trong <code>IO</code>. Lake là công cụ tạo và build dự án, có sẵn khi cài Lean.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> main : IO <i class="t">Unit</i> := <i class="k">do</i>
+  <i class="k">let</i> total := [<i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>].foldl (· + ·) <i class="n">0</i>
+  IO.println s!<i class="s">"Total: {total}"</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Total: 12</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>lake <i class="k">new</i> hello
+cd hello
+lake build</code></pre></figure></section>
+      <nav class="turn"><a href="haskell.html">Ga trước<b>Haskell</b></a><a href="csharp.html">Ga sau<b>C#</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -301,13 +301,14 @@ const MORE = {
   dart: "abstract base bool double external extension factory final get hide int late mixin num on operator part required rethrow sealed set show sync when dynamic",
   scala: "abstract derives do end extension final given implicit lazy object override sealed then trait using val with",
   elixir: "alias cond defimpl defmodule defp defprotocol defstruct do end fn import quote raise receive rescue require unless unquote use when",
+  lean: "abbrev axiom by constructor def deriving do end example exact fun have inductive instance namespace omega open rfl show simp sorry structure theorem then unfold where",
   haskell: "data deriving do infixl infixr instance module newtype of qualified then where",
   r: "repeat next TRUE FALSE NULL NA Inf library",
   julia: "abstract begin baremodule do end elseif global isa local macro module mutable nothing primitive quote using where",
   solidity: "address anonymous bool bytes32 calldata constant constructor contract emit error event external immutable int256 internal is mapping memory modifier payable pragma pure returns revert solidity storage uint uint96 uint256 unchecked view virtual override"
 };
 const HASH = "(?<=^|\\s)#.*", DASH = "(?<=^|\\s)--.*";
-const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assembly: ";(?= ).*|(?<![:\\w])\\/\\/.*", ruby: HASH, r: HASH, rstudio: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH };
+const NOTES = { pascal: "(?<![:\\w])\\/\\/.*|\\{[^}]*\\}", python: "#.*", assembly: ";(?= ).*|(?<![:\\w])\\/\\/.*", ruby: HASH, r: HASH, rstudio: HASH, julia: HASH, elixir: HASH, lua: DASH, haskell: DASH, lean: DASH };
 for (const id of ["numpy", "pandas", "pytorch", "tensorflow", "keras", "jax", "huggingface", "sklearn", "opencv", "cudnn", "tensorrt", "matplotlib", "scipy", "llamaindex", "spyder", "thonny", "grpc", "colab", "seaborn"]) NOTES[id] = NOTES.python;
 MORE.rstudio = MORE.r;
 MORE.tomcat = MORE.java;

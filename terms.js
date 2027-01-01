@@ -194,6 +194,7 @@ const TERMS = {
   parallels: ["Desktop hypervisor (macOS)", "Proprietary", "Coherence, Parallels Tools, prlctl, Windows on Arm, Apple silicon, Pro Edition, snapshot"],
   "copilot-cli": ["Terminal coding agent", "Proprietary", "copilot, plan mode, Autopilot, sandbox, MCP, LSP, custom instructions, BYOK, /model, /compact, allow-tool, ACP"],
   "ms-copilot": ["AI assistant app", "Proprietary, free tier", "Copilot key, Windows + C, Hey Copilot, quick view, Microsoft 365 Copilot, Cowork, Researcher, Copilot Studio, Bing Chat"],
+  lean: ["Functional language, proof assistant", "Apache-2.0", "Lean 4, theorem prover, proof assistant, formal verification, dependent types, tactic, Mathlib, Lake, elan, sorry, InfoView, Curry-Howard"],
   latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, TeX Live, MiKTeX, MacTeX, latexmk, LaTeX Workshop, VimTeX, Overleaf, BibTeX, biber, .aux, .bib, TikZ, Beamer, KaTeX"],
   neo4j: ["Graph database", "GPL-3.0 (Community)", "node, relationship, property, label, Cypher, traversal, GraphRAG"],
   clickhouse: ["Column-oriented OLAP database", "Apache-2.0", "OLAP, MergeTree, columnar storage, materialized view, partition, sorting key"],

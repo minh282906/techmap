@@ -150,6 +150,7 @@ const HISTORY = {
   parallels: ["Ra mắt năm 2006, ngay khi Apple chuyển Mac sang chip Intel. Bản cho Mac chip Apple ra năm 2021.", "Launched in 2006, just as Apple moved Macs to Intel chips. The version for Apple silicon arrived in 2021."],
   "copilot-cli": ["Ra bản thử tháng 9/2025, thay cho gh copilot, tiện ích cũ chỉ gợi ý và giải thích lệnh.", "Previewed in September 2025, replacing gh copilot, an older add-on that only suggested and explained commands."],
   "ms-copilot": ["Bắt đầu là Bing Chat tháng 2/2023, đổi tên thành Copilot tháng 11/2023. Cuối 2026, Microsoft gộp bản cá nhân với app Microsoft 365 Copilot thành một app.", "It began as Bing Chat in February 2023 and was renamed Copilot in November 2023. In late 2026 Microsoft merged the personal version and the Microsoft 365 Copilot app into one."],
+  lean: ["Leonardo de Moura bắt đầu viết Lean năm 2013. Lean 4 được làm từ năm 2018, bản 4.0 chính thức ra tháng 9/2023. Cũng năm 2023, tổ chức phi lợi nhuận Lean FRO ra đời để phát triển Lean. AWS dùng Lean để kiểm chứng Cedar, ngôn ngữ phân quyền của họ, còn AlphaProof của Google DeepMind dùng Lean để giải toán.", "Leonardo de Moura started Lean in 2013. Work on Lean 4 began in 2018, and version 4.0 was officially released in September 2023. The non-profit Lean FRO was founded that same year to develop it. AWS uses Lean to verify Cedar, its authorisation language, and Google DeepMind's AlphaProof uses Lean to solve maths problems."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -784,6 +785,18 @@ const TABLES = {
       ["Lazarus", "IDE mã nguồn mở đi kèm Free Pascal, kéo thả giao diện giống Delphi.", "Open-source IDE for Free Pascal with Delphi-style drag-and-drop design."]
     ]]
   ],
+  lean: [
+    ["Những tên hay gặp quanh Lean", "Names you will meet around Lean", [
+      ["Lean 4", "Bản hiện tại. Nói Lean bây giờ là nói Lean 4.", "The current version. Lean now means Lean 4."],
+      ["Lean 3", "Bản cũ, cú pháp khác. Bài viết, code từ trước năm 2023 thường là bản này, chép sang Lean 4 không chạy.", "The old version, with different syntax. Articles and code from before 2023 are often Lean 3 and won't run in Lean 4."],
+      ["Mathlib", "Thư viện toán do cộng đồng viết, hơn một triệu dòng.", "The community's maths library, over a million lines."],
+      ["elan", "Giữ cho mỗi dự án dùng đúng bản Lean của nó. Giống rustup của Rust.", "Manages Lean versions so each project gets the right one, like rustup for Rust."],
+      ["Lake", "Tạo dự án, tải thư viện, build. Có sẵn khi cài Lean.", "Creates projects, fetches libraries and builds. Comes with Lean."],
+      ["Tactic", "Lệnh giải từng bước chứng minh, như omega, simp, exact.", "A command that solves one step of a proof, such as omega, simp or exact."],
+      ["Rocq, Isabelle, Agda", "Các công cụ chứng minh khác. Rocq là tên mới của Coq.", "Other proof assistants. Rocq is the new name for Coq."],
+      ["Cài ở đâu", "Cài VS Code rồi thêm extension Lean 4, nó hướng dẫn cài phần còn lại. Muốn thử ngay thì mở live.lean-lang.org.", "Install VS Code and add the Lean 4 extension, which guides you through the rest. To try it right away, open live.lean-lang.org."]
+    ]]
+  ],
   haskell: [
     ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
       ["Web, API", "Servant mô tả API bằng kiểu, Yesod, IHP.", "Servant describes APIs as types; also Yesod and IHP."],
@@ -826,6 +839,7 @@ const TABLES = {
 const TABLE_EN = {
   "Mới học, máy nào cũng được": "Learning, on any computer", "Windows, cần desktop Linux mượt": "Windows, smooth Linux desktop", "Windows Pro, chạy nền, viết script": "Windows Pro, background or scripted", "Windows, chỉ cần gõ lệnh Linux": "Windows, Linux commands only", "Mac, cần Windows": "Mac, needs Windows", "Một máy để riêng làm server": "A spare machine as a server", "Cả nhóm cần máy ảo giống nhau": "A team needing identical machines",
   "App điện thoại": "Phone app", "Mang việc qua lại": "Moving work across", "Codex CLI, extension IDE": "Codex CLI, IDE extension", "App ChatGPT trên máy tính": "ChatGPT desktop app", "Codex Cloud trên web, điện thoại": "Codex Cloud on web and phone", "Nên chọn": "Which to choose",
+  "Cài ở đâu": "Where to install it",
   "Kích thước": "Size", "Kết nối": "Connection", "Khi nào thấy rõ": "When it shows", "Khi nào không đáng kể": "When it barely matters", "Cái giá": "The price",
   "Dùng chung với JavaScript": "Shared with JavaScript",
   "Điểm chung": "In common", ".NET 5 trở đi": ".NET 5 and later",

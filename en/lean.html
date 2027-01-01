@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean | Tech map</title>
+  <meta name="description" content="You write the proof, the machine checks every step.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/lean.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/lean.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lean.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Lean | Tech map">
+  <meta property="og:description" content="You write the proof, the machine checks every step.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/lean.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Lean</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Lean</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/leanprover/vscode-lean4@7a1bb55441807380aa710fd39141971dc532298b/vscode-lean4/images/lean_logo.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リーン</p>
+      <p class="lead">You write the proof, the machine checks every step.</p>
+<p class="open-app"><a href="../?lang=en#doc-lean">Open this station on the tech map</a> <a href="../vi/lean.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write a program along with a proof that it is correct, and Lean checks every step. Used for mathematics, software verification and checking AI-written maths. The current version is Lean 4.</p>
+      <section><h2>History</h2><p>Leonardo de Moura started Lean in 2013. Work on Lean 4 began in 2018, and version 4.0 was officially released in September 2023. The non-profit Lean FRO was founded that same year to develop it. AWS uses Lean to verify Cedar, its authorisation language, and Google DeepMind's AlphaProof uses Lean to solve maths problems.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Lean</a><p>Trying a few lines; Making your own types; A first proof; Proving a function correct; When a proof is wrong; Catching errors before running; sorry: leaving it for later; Writing a real program</p></li></ol></section>
+      <section><h2>Names you will meet around Lean</h2><dl><div><dt>Lean 4</dt><dd>The current version. Lean now means Lean 4.</dd></div><div><dt>Lean 3</dt><dd>The old version, with different syntax. Articles and code from before 2023 are often Lean 3 and won't run in Lean 4.</dd></div><div><dt>Mathlib</dt><dd>The community's maths library, over a million lines.</dd></div><div><dt>elan</dt><dd>Manages Lean versions so each project gets the right one, like rustup for Rust.</dd></div><div><dt>Lake</dt><dd>Creates projects, fetches libraries and builds. Comes with Lean.</dd></div><div><dt>Tactic</dt><dd>A command that solves one step of a proof, such as omega, simp or exact.</dd></div><div><dt>Rocq, Isabelle, Agda</dt><dd>Other proof assistants. Rocq is the new name for Coq.</dd></div><div><dt>Where to install it</dt><dd>Install VS Code and add the Lean 4 extension, which guides you through the rest. To try it right away, open live.lean-lang.org.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>In Lean a statement is a type and a proof is a value of that type, so checking a proof is the same as checking types. Tactics only help build the proof; what decides is the kernel, a small core. Even if a tactic has a bug, the kernel still catches a bad proof.</p></section>
+      <section><h2>In practice</h2><p>Lean only guarantees what you wrote down. If the statement misses the real requirement, the proof passes and the software is still wrong, so read the statement carefully before trusting it. In a Mathlib project, run <code>lake exe cache get</code> to download prebuilt files instead of building everything.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Formalising maths, and software where a single bug has serious consequences.</dd></div><div><dt>Avoid it when</dt><dd>Everyday apps and websites: tests are enough.</dd></div><div><dt>Note</dt><dd>Lean management and Lean Startup: ways of working, unrelated to the language.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Proves every case, not just a few tests</li><li>Mathlib, a very large maths library</li><li>The editor shows what is left to prove</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to learn; takes some logic and maths</li><li>Proofs take far more work than tests</li><li>Few libraries for everyday apps and websites</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Functional language, proof assistant</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Lean 4, theorem prover, proof assistant, formal verification, dependent types, tactic, Mathlib, Lake, elan, sorry, InfoView, Curry-Howard</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://lean-lang.org" target="_blank" rel="noopener">lean-lang.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Lean when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="haskell.html"><span class="code" aria-hidden="true">N<b>28</b></span><span>Haskell</span></a></th>
+        <td data-l="Pick Lean when">You need to prove a program or theorem correct</td><td data-l="Pick Haskell when">You write real software in a functional language and need libraries</td></tr><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Pick Lean when">You need the logic itself proved, not just memory safety</td><td data-l="Pick Rust when">You need speed, memory safety and a large ecosystem</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Lean</h2>
+  <section class="lesson"><h2>Trying a few lines</h2><p>You write code as in any functional language. <code>#eval</code> computes right in the editor and <code>#check</code> shows a type. Numbers default to <code>Nat</code>, the natural numbers, so 7 / 2 gives 3.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> greet (name : <i class="t">String</i>) : <i class="t">String</i> :=
+  s!<i class="s">"Hello {name}"</i>
+#eval greet <i class="s">"Lean"</i>
+#eval <i class="n">7</i> / <i class="n">2</i>
+#check greet</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>"Hello Lean"
+3
+greet (name : String) : String</samp></pre></figure></section><section class="lesson"><h2>Making your own types</h2><p><code>inductive</code> lists every form a type can take. A function handles each form, and Lean reports an error if you miss one.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">inductive</i> <i class="t">Shape</i> <i class="k">where</i>
+  | circle (r : <i class="t">Nat</i>)
+  | rect (w h : <i class="t">Nat</i>)
+<i class="k">def</i> area : <i class="t">Shape</i> → <i class="t">Nat</i>
+  | .circle r => <i class="n">3</i> * r * r
+  | .rect w h => w * h
+#eval area (.rect <i class="n">3</i> <i class="n">4</i>)
+#eval [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>].map (<i class="k">fun</i> n => n * n)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>12
+[1, 4, 9]</samp></pre></figure></section><section class="lesson"><h2>A first proof</h2><p>The claim: if p and q both hold, then q and p both hold. After <code>by</code> come tactics, each line solving one step. <code>constructor</code> splits the goal in two and <code>exact</code> supplies what is needed. No error means the proof is correct.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> swap (p q : <i class="t">Prop</i>) (h : p ∧ q) : q ∧ p := <i class="k">by</i>
+  <i class="k">constructor</i>
+  · <i class="k">exact</i> h.right
+  · <i class="k">exact</i> h.left</code></pre></figure></section><section class="lesson"><h2>Proving a function correct</h2><p>A test tries a few numbers. Here Lean proves <code>double</code> correct for every natural number. <code>omega</code> solves integer addition, multiplication by constants and comparisons on its own.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> double (n : <i class="t">Nat</i>) : <i class="t">Nat</i> := n + n
+<i class="k">theorem</i> double_eq (n : <i class="t">Nat</i>) : double n = <i class="n">2</i> * n := <i class="k">by</i>
+  <i class="k">unfold</i> double
+  <i class="k">omega</i></code></pre></figure></section><section class="lesson"><h2>When a proof is wrong</h2><p>A false claim does not get through. Lean even points to a case that may break it.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> wrong (n : <i class="t">Nat</i>) : n + <i class="n">1</i> = n := <i class="k">by</i>
+  <i class="k">omega</i></code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑n</samp></pre></figure></section><section class="lesson"><h2>Catching errors before running</h2><p>This function demands evidence that the list isn't empty. If the caller can't prove it, the code doesn't compile.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> first (xs : <i class="t">List</i> <i class="t">Nat</i>) (h : xs ≠ []) : <i class="t">Nat</i> :=
+  xs.head h
+#eval first [<i class="n">5</i>, <i class="n">6</i>] (<i class="k">by</i> decide)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>5</samp></pre></figure></section><section class="lesson"><h2>sorry: leaving it for later</h2><p><code>sorry</code> lets a missing proof through with only a warning. When you get a proof from someone else or from AI, search for <code>sorry</code> first, then run <code>#print axioms</code> with the theorem's name: <code>sorryAx</code> means it isn't finished.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">theorem</i> later (a b : <i class="t">Nat</i>) : a * b = b * a := <i class="k">by</i>
+  <i class="k">sorry</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>warning: declaration uses `sorry`</samp></pre></figure></section><section class="lesson"><h2>Writing a real program</h2><p>Lean also compiles to an executable. Side effects such as printing live in <code>IO</code>. Lake creates and builds projects and comes with Lean.</p><figure><figcaption>Lean</figcaption><pre tabindex="0"><code><i class="k">def</i> main : IO <i class="t">Unit</i> := <i class="k">do</i>
+  <i class="k">let</i> total := [<i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>].foldl (· + ·) <i class="n">0</i>
+  IO.println s!<i class="s">"Total: {total}"</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Total: 12</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>lake <i class="k">new</i> hello
+cd hello
+lake build</code></pre></figure></section>
+      <nav class="turn"><a href="haskell.html">Previous station<b>Haskell</b></a><a href="csharp.html">Next station<b>C#</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -234,7 +234,11 @@ const STAGES = [
         T("haskell", "Haskell", "Ngôn ngữ hàm thuần túy", "Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.",
           ["Type system bắt được nhiều lỗi logic", "Hàm không có side effect nên dễ suy luận và test"],
           ["Rất khó học", "Lazy evaluation gây space leak khó đoán", "Ít thư viện, ít việc làm"],
-          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org")
+          "Compiler, DSL, hệ thống cần tính đúng đắn cao, học FP.", "Dự án cần tuyển nhanh hoặc hệ sinh thái rộng.", "https://www.haskell.org"),
+        T("lean", "Lean", "Ngôn ngữ hàm kiêm công cụ chứng minh", "Viết chương trình và viết luôn chứng minh rằng nó đúng, Lean kiểm tra từng bước. Dùng cho toán học, kiểm chứng phần mềm, và để kiểm tra lời giải toán của AI. Bản hiện tại là Lean 4.",
+          ["Chứng minh đúng với mọi trường hợp, không chỉ vài test", "Thư viện toán Mathlib rất lớn", "Editor cho thấy còn phải chứng minh gì"],
+          ["Khó học, cần vững toán và lập luận", "Viết chứng minh tốn công hơn viết test nhiều", "Ít thư viện cho app, web thông thường"],
+          "Hình thức hóa toán, phần mềm mà sai một lỗi là hậu quả lớn.", "App, web thông thường: test là đủ.", "https://lean-lang.org", "Lean trong quản lý, Lean Startup: cách làm việc tinh gọn, không liên quan.")
       ]],
       ["Desktop, game", [
         T("csharp", "C#", "Ngôn ngữ OOP, static typing, chạy trên .NET", "Biên dịch ra IL chạy trên CLR với JIT, hoặc Native AOT. Có LINQ, async/await, struct và Span để kiểm soát cấp phát bộ nhớ.",

@@ -183,6 +183,7 @@ const PLAIN = {
   parallels: ["Mở app Windows ngay trên máy Mac.", "Opens Windows apps right on a Mac."],
   "copilot-cli": ["Giao việc cho Copilot ngay trong terminal.", "Hand work to Copilot right in the terminal."],
   "ms-copilot": ["Trợ lý AI có sẵn trong Windows, bấm Windows + C là mở.", "The AI assistant built into Windows. Press Windows + C to open it."],
+  lean: ["Viết chứng minh, máy soi từng bước.", "You write the proof, the machine checks every step."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

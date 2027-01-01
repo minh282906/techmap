@@ -360,6 +360,8 @@ const VERSUS = {
   "gemini/ms-copilot": ["Dùng Gmail, Drive, Google Docs","Dùng Windows, Outlook, Word, Excel","You use Gmail, Drive and Google Docs","You use Windows, Outlook, Word and Excel"],
   "copilot/ms-copilot": ["Viết code trong repo, mở pull request","Hỏi đáp, soạn thảo, làm việc văn phòng","Writing code in a repo and opening pull requests","Questions, writing and office work"],
   "chatgpt/ms-copilot": ["Muốn chat và Codex trong một app","Muốn trợ lý có sẵn trong Windows, nối với Microsoft 365","You want chat and Codex in one app","You want the assistant built into Windows, connected to Microsoft 365"],
+  "haskell/lean": ["Viết phần mềm thật bằng ngôn ngữ hàm, cần nhiều thư viện","Cần chứng minh chương trình hay định lý là đúng","You write real software in a functional language and need libraries","You need to prove a program or theorem correct"],
+  "rust/lean": ["Cần nhanh, an toàn bộ nhớ, hệ sinh thái lớn","Cần chứng minh cả logic, không chỉ an toàn bộ nhớ","You need speed, memory safety and a large ecosystem","You need the logic itself proved, not just memory safety"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -788,7 +790,7 @@ const MAKERS = {
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
 const PEERS = [
   ["python", "javascript", "typescript", "php", "ruby", "lua", "perl"],
-  ["go", "java", "csharp", "scala", "clojure", "elixir", "erlang", "haskell", "pascal", "cobol"],
+  ["go", "java", "csharp", "scala", "clojure", "elixir", "erlang", "haskell", "lean", "pascal", "cobol"],
   ["c", "cpp", "rust", "zig", "blood", "rattle"],
   ["r", "julia", "matlab", "fortran", "solidity"],
   ["express", "nestjs"],
