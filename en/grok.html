@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grok Build | Tech map</title>
+  <title>Grok Build CLI | Tech map</title>
   <meta name="description" content="xAI's coding helper for the terminal.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/en/grok.html">
   <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/grok.html">
   <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grok.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tech map">
-  <meta property="og:title" content="Grok Build | Tech map">
+  <meta property="og:title" content="Grok Build CLI | Tech map">
   <meta property="og:description" content="xAI's coding helper for the terminal.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/en/grok.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -23,47 +23,49 @@
 <body class="reading">
 <article id="reader" class="plain-page" style="--c:#3366ff">
 
-    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Grok Build</span></nav></div>
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Grok Build CLI</span></nav></div>
     <div class="text">
-      <div class="name"><h1>Grok Build</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
-      <p class="kana" lang="ja">グロックビルド</p>
+      <div class="name"><h1>Grok Build CLI</h1><img class="logo" src="../icons/grok-build.png" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グロックビルド・シーエルアイ</p>
       <p class="lead">xAI's coding helper for the terminal.</p>
 <p class="open-app"><a href="../?lang=en#doc-grok">Open this station on the tech map</a> <a href="../vi/grok.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
-      <p class="what">The terminal agent from xAI, now SpaceXAI, written in Rust with public source. Runs interactively, headless in scripts, or inside editors through the Agent Client Protocol.</p>
-      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Grok Build</a><p>Installing and signing in; Turning the sandbox on; Allow and deny rules; Running in scripts</p></li></ol></section>
+      <p class="what">The terminal version of Grok Build, also called the TUI. Written in Rust with public source. In late 2026 it was merged with the old Cursor CLI, so it can use other vendors' models too. Runs interactively, headless in scripts, or inside editors through the Agent Client Protocol.</p>
+      <section><h2>History</h2><p>It began as Grok Build, a terminal-only tool. Since 30 November 2026 it shares that name with the desktop app, formerly Cursor, and has been merged with the old Cursor CLI.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Grok Build CLI</a><p>Installing and signing in; Turning the sandbox on; Allow and deny rules; Running in scripts</p></li></ol></section>
       <section><h2>How it works</h2><p>Every command passes two layers. Permissions decide whether it may run, and the sandbox limits which files it can touch. In auto mode a classifier approves safe tools, while dangerous ones may still ask.</p></section>
       <section><h2>In practice</h2><p>Turn the sandbox on before using always-approve, since it is off by default. A deny rule always beats allow. In CI, sign in with XAI_API_KEY and add --no-auto-update.</p></section>
       <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>cd shop
 grok --sandbox workspace</code></pre></figure></section>
-      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You use a Grok plan or API and want an agent in the terminal.</dd></div><div><dt>Avoid it when</dt><dd>You want a sandbox that is on from the start: Codex, Muse Code.</dd></div><div><dt>Note</dt><dd>Grok: the chatbot and model name. A community project called grok-cli also installs a grok command.</dd></div></dl>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You use a Grok plan or API and want an agent in the terminal.</dd></div><div><dt>Avoid it when</dt><dd>You want a sandbox that is on from the start: Codex, Muse Code.</dd></div><div><dt>Note</dt><dd>Grok Build: the desktop app from the same company, formerly Cursor. Grok: the chatbot and model name. A community project called grok-cli also installs a grok command.</dd></div></dl>
         <div class="two"><section><h3>Strengths</h3><ul><li>Public source under Apache-2.0</li><li>Reads existing AGENTS.md and CLAUDE.md files</li><li>Embeds in editors through ACP</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The sandbox is off by default</li><li>Doesn't accept outside contributions</li><li>New and changing fast</li></ul></section></div></section>
-      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI)</dd></div><div><dt>License</dt><dd>Apache-2.0 (CLI source)</dd></div><div><dt>Technical keywords</dt><dd>grok, TUI, plan mode, headless, ACP, AGENTS.md, sandbox profile, permission rule, Rust</dd></div>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI)</dd></div><div><dt>License</dt><dd>Apache-2.0 (CLI source)</dd></div><div><dt>Technical keywords</dt><dd>grok, Grok CLI, grok-cli, TUI, cursor-agent, Cursor CLI, plan mode, headless, ACP, AGENTS.md, sandbox profile, permission rule, Rust</dd></div>
         <div><dt>Official site</dt><dd><a href="https://docs.x.ai/build/overview" target="_blank" rel="noopener">docs.x.ai/build/overview</a></dd></div></dl></section>
-      <section><h2>Related stations</h2><dl class="near"><div><dt>Also from xAI</dt><dd><a href="grok-api.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a><a href="grok-bot.html"><span style="--c:#b074d6" class="code" aria-hidden="true">K<b>04</b></span><span>Grok Bot</span></a></dd></div></dl>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Also from xAI</dt><dd><a href="grok-api.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a><a href="grok-bot.html"><span style="--c:#b074d6" class="code" aria-hidden="true">K<b>04</b></span><span>Grok Bot</span></a><a href="cursor.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>25</b></span><span>Grok Build</span></a></dd></div></dl>
     <table class="versus">
-      <thead><tr><td></td><th scope="col">Use Grok Build to</th><th scope="col">Use the other to</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Use Grok Build CLI to</th><th scope="col">Use the other to</th></tr></thead>
       <tbody><tr><th scope="row"><a href="grok-api.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
-        <td data-l="Use Grok Build to">Have an agent edit code in the terminal</td><td data-l="Use Grok API to">Put Grok inside the app you are building</td></tr></tbody>
+        <td data-l="Use Grok Build CLI to">Have an agent edit code in the terminal</td><td data-l="Use Grok API to">Put Grok inside the app you are building</td></tr></tbody>
     </table></section>
       <section><h2>Or another station?</h2>
     <table class="versus">
-      <thead><tr><td></td><th scope="col">Pick Grok Build when</th><th scope="col">Pick the other when</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Pick Grok Build CLI when</th><th scope="col">Pick the other when</th></tr></thead>
       <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
-        <td data-l="Pick Grok Build when">You have a Grok plan and want to read the tool's source</td><td data-l="Pick Claude Code when">You use Claude models and want deep customisation with hooks, skills and subagents</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
-        <td data-l="Pick Grok Build when">You use Grok models and will turn the sandbox on yourself</td><td data-l="Pick Codex when">You want the sandbox and network block on by default</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
-        <td data-l="Pick Grok Build when">You use a Grok plan or API</td><td data-l="Pick Antigravity CLI when">You have a Google plan and use Gemini models</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
-        <td data-l="Pick Grok Build when">You want ACP editor integration and readable source</td><td data-l="Pick Muse Code when">You want approval and a sandbox on from the first run</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
-        <td data-l="Pick Grok Build when">You mainly use Grok models</td><td data-l="Pick OpenCode when">You want many model vendors and a project that takes contributions</td></tr></tbody>
+        <td data-l="Pick Grok Build CLI when">You have a Grok plan and want to read the tool's source</td><td data-l="Pick Claude Code when">You use Claude models and want deep customisation with hooks, skills and subagents</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Pick Grok Build CLI when">You use Grok models and will turn the sandbox on yourself</td><td data-l="Pick Codex when">You want the sandbox and network block on by default</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Pick Grok Build CLI when">You use a Grok plan or API</td><td data-l="Pick Antigravity CLI when">You have a Google plan and use Gemini models</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Pick Grok Build CLI when">You want ACP editor integration and readable source</td><td data-l="Pick Muse Code when">You want approval and a sandbox on from the first run</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Grok Build CLI when">You mainly use Grok models</td><td data-l="Pick OpenCode when">You want many model vendors and a project that takes contributions</td></tr><tr><th scope="row"><a href="cursor.html"><span class="code" aria-hidden="true">V<b>25</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick Grok Build CLI when">You live in the terminal, or need scripts and CI</td><td data-l="Pick Grok Build when">You want an editor and a visual diff</td></tr></tbody>
     </table></section>
-    <h2 class="name" id="chuong-1">Chapter 1: Using Grok Build</h2>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Grok Build CLI</h2>
   <section class="lesson"><h2>Installing and signing in</h2><p>The first start opens a browser to sign in. On a remote machine use a device code. Update with <code>grok update</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://x.ai/cli/unified/install.sh -o install.sh
 less install.sh &amp;&amp; bash install.sh
 grok login --device-auth      <i class="c"># over SSH</i>
-cd shop &amp;&amp; grok</code></pre></figure></section><section class="lesson"><h2>Turning the sandbox on</h2><p>By default the agent can write wherever you can. <code>workspace</code> limits writes to the project folder. For unfamiliar repos use <code>strict</code>. The sandbox relies on Landlock on Linux and Seatbelt on macOS.</p><figure><figcaption>Grok Build</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/sandbox.toml</i>
+cd shop &amp;&amp; grok</code></pre></figure></section><section class="lesson"><h2>Turning the sandbox on</h2><p>By default the agent can write wherever you can. <code>workspace</code> limits writes to the project folder. For unfamiliar repos use <code>strict</code>. The sandbox relies on Landlock on Linux and Seatbelt on macOS.</p><figure><figcaption>Grok Build CLI</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/sandbox.toml</i>
 [profiles.shop]
 <i class="k">extends</i> = <i class="s">"workspace"</i>
 restrict_network = <i class="k">true</i>
-deny = [<i class="s">"**/.env"</i>, <i class="s">"**/*.pem"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grok --sandbox shop</code></pre></figure></section><section class="lesson"><h2>Allow and deny rules</h2><p><code>deny</code> always wins. Keep <code>git push</code> denied or on ask, since it sends code out.</p><figure><figcaption>Grok Build</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/config.toml</i>
+deny = [<i class="s">"**/.env"</i>, <i class="s">"**/*.pem"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grok --sandbox shop</code></pre></figure></section><section class="lesson"><h2>Allow and deny rules</h2><p><code>deny</code> always wins. Keep <code>git push</code> denied or on ask, since it sends code out.</p><figure><figcaption>Grok Build CLI</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/config.toml</i>
 [permission]
 rules = [
   { action = <i class="s">"allow"</i>, tool = <i class="s">"bash"</i>, pattern = <i class="s">"npm test*"</i> },

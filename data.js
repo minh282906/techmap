@@ -623,11 +623,11 @@ const STAGES = [
           ["Tài khoản cá nhân không đăng nhập dùng được nữa", "Không tinh chỉnh cho Gemini 4 trở lên", "Google hướng người dùng mới sang Antigravity CLI"],
           "Công ty đã có license Gemini Code Assist Standard hoặc Enterprise.", "Dùng tài khoản Google cá nhân: Antigravity CLI.", "https://geminicli.com/docs/",
           "Antigravity CLI: công cụ thay thế, lệnh là agy. Gemini: app trợ lý. Gemini API: cho code của bạn gọi model."),
-        T("grok", "Grok Build", "AI coding agent của xAI trong terminal, lệnh là grok", "Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.",
+        T("grok", "Grok Build CLI", "AI coding agent của xAI trong terminal, lệnh là grok", "Bản terminal của Grok Build, hãng còn gọi là TUI. Viết bằng Rust, công khai mã nguồn. Cuối 2026 được gộp với CLI cũ của Cursor nên dùng được cả model hãng khác. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.",
           ["Mã nguồn công khai, Apache-2.0","Đọc sẵn AGENTS.md và CLAUDE.md","Nhúng được vào editor qua ACP"],
           ["Sandbox mặc định tắt","Không nhận đóng góp từ bên ngoài","Sản phẩm mới, đổi nhanh"],
           "Dùng gói hoặc API của Grok, muốn agent trong terminal.", "Cần sandbox bật sẵn từ đầu: Codex, Muse Code.", "https://docs.x.ai/build/overview",
-          "Grok: chatbot và tên model. Có dự án cộng đồng tên grok-cli cũng dùng lệnh grok."),
+          "Grok Build: app desktop cùng hãng, trước là Cursor. Grok: chatbot và tên model. Có dự án cộng đồng tên grok-cli cũng dùng lệnh grok."),
         T("muse", "Muse Code", "AI coding agent của Meta, lệnh là muse", "Agent của Meta cho terminal và CI, làm riêng cho dòng model Muse Spark. Cơ chế duyệt lệnh và sandbox mức OS đều bật ngay từ lần chạy đầu. Có SDK TypeScript để điều khiển từ chương trình khác.",
           ["Duyệt lệnh và sandbox bật sẵn","Chạy được trên macOS, Linux, Windows","Có SDK TypeScript và chế độ headless"],
           ["Gắn với model Muse của Meta","Một số tính năng chưa có trên Windows","Sản phẩm mới, đổi nhanh"],
@@ -716,10 +716,10 @@ const STAGES = [
           "Học lập trình, làm bản mẫu, công cụ nhỏ.", "Dự án lớn, dữ liệu nhạy cảm.", "https://docs.replit.com")
       ]],
       ["IDE có AI, extension", [
-        T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
+        T("cursor", "Grok Build", "Tên mới của Cursor, AI code editor fork từ VS Code", "App desktop trước đây tên Cursor, nay thuộc xAI. Có editor với completion nhiều dòng, và Agents Window để giao việc cho nhiều agent, chạy trên máy hoặc cloud. Rule khai báo theo dự án, chọn được nhiều model.",
           ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
-          ["Mã nguồn đóng, giá theo mức dùng", "Extension Microsoft độc quyền không dùng được", "Cập nhật chậm hơn VS Code gốc"],
-          "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://cursor.com"),
+          ["Mã nguồn đóng", "Model hãng khác cần gói Premium trở lên và trả thêm theo mức dùng", "Extension Microsoft độc quyền không dùng được"],
+          "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://docs.grok.com/build", "Grok Build CLI: bản chạy trong terminal, gõ lệnh grok."),
         T("antigravity", "Antigravity IDE", "AI IDE độc lập của Google", "Editor riêng có completion nhiều dòng, bảng agent bên cạnh và duyệt diff ngay trong file. Ra mắt tháng 11/2025, dùng chung agent với Antigravity App và CLI. Không muốn đổi editor thì cài extension cho VS Code, JetBrains, Xcode hay Zed.",
           ["Agent và completion nằm sẵn trong editor", "Dùng chung agent với Antigravity App, CLI", "Tích hợp model Gemini"],
           ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],
@@ -736,7 +736,7 @@ const STAGES = [
         T("cline", "Cline", "Coding agent mã nguồn mở, bắt đầu từ VS Code", "Extension cho VS Code và JetBrains, có thêm CLI, app desktop và SDK. Plan mode để bàn cách làm, Act mode để sửa. Mặc định mỗi lần sửa file hay chạy lệnh đều hỏi bạn. Chọn model của nhiều hãng hoặc model trên máy.",
           ["Tự chọn hãng model, kể cả model local", "Hỏi duyệt từng bước, xem diff trong editor", "Có checkpoint để quay lại trước khi sửa"],
           ["Trả tiền theo token nên việc dài dễ tốn", "Duyệt từng bước thì chậm, tự duyệt thì rủi ro", "Credit và gói ClinePass dừng ngày 15/1/2027, phải nối hãng model khác"],
-          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Cursor.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Cursor: một editor riêng.")
+          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Grok Build.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Grok Build (trước là Cursor): một editor riêng.")
       ]]
     ]
   },
@@ -765,7 +765,7 @@ const STAGES = [
         T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền file và việc cho nhau được, tắt laptop vẫn chạy.",
           ["Nhiều bot làm song song, tự phối hợp", "Có app cho cả máy tính và điện thoại", "Đặt được luật: việc nào phải hỏi trước"],
           ["Các bot dùng chung file và đăng nhập", "Người mới cần The X Subscription từ gói Premium", "Nhiều trang web chặn máy tính trên cloud"],
-          "Công việc nhiều vai, cần vài bot chạy cùng lúc.", "Cần tách hẳn dữ liệu giữa các bot: tự cài OpenClaw trên các máy riêng.", "https://docs.x.ai/grok-bot/overview", "Grok Build: agent viết code trong terminal. Grok: app chat."),
+          "Công việc nhiều vai, cần vài bot chạy cùng lúc.", "Cần tách hẳn dữ liệu giữa các bot: tự cài OpenClaw trên các máy riêng.", "https://docs.x.ai/grok-bot/overview", "Grok Build: agent viết code, có app desktop và CLI. Grok: app chat."),
         T("muse-agent", "Muse", "Agent cá nhân của Meta, dùng miễn phí, có trên WhatsApp", "Lo việc đời thường: gửi email, đặt chỗ, mua sắm, theo dõi mục tiêu. Mỗi người có một máy ảo riêng gọi là Muse Secure VM, bên trong có trình duyệt mà bạn vào xem được.",
           ["Dùng miễn phí, muốn dùng nhiều mới trả tiền", "Nhắn thẳng trong WhatsApp", "Mua hàng bằng thẻ dùng một lần, giấu số thẻ thật"],
           ["Chỉ dùng model Muse Spark của Meta", "Chưa có ở mọi nước", "Dữ liệu nằm trên hạ tầng của Meta"],
@@ -1584,7 +1584,7 @@ const STAGES = [
           ["Chỉ có cho JavaScript, TypeScript", "API đổi qua từng bản lớn, bài cũ dễ sai", "Ghi tên model dạng chuỗi thì mặc định đi qua Vercel AI Gateway"],
           "Web hoặc backend TypeScript cần chat, sinh nội dung, agent có tool.", "Viết bằng Python: LangChain. Chỉ dùng một hãng và cần tính năng riêng của hãng đó: SDK của hãng.", "https://ai-sdk.dev/docs/introduction",
           "Hay được gọi là Vercel AI SDK. Vercel: dịch vụ hosting cùng công ty, không cần có để dùng thư viện này."),
-        T("mcp", "MCP", "Chuẩn chung để nối AI với công cụ, dữ liệu", "Model Context Protocol. Viết một MCP server cho hệ thống của bạn, rồi Claude, ChatGPT, Cursor, VS Code và nhiều app khác đều dùng được. Anthropic công bố năm 2024, nay do một quỹ thuộc Linux Foundation quản lý.",
+        T("mcp", "MCP", "Chuẩn chung để nối AI với công cụ, dữ liệu", "Model Context Protocol. Viết một MCP server cho hệ thống của bạn, rồi Claude, ChatGPT, Grok Build, VS Code và nhiều app khác đều dùng được. Anthropic công bố năm 2024, nay do một quỹ thuộc Linux Foundation quản lý.",
           ["Viết một lần, nhiều app AI dùng", "Có SDK cho hầu hết ngôn ngữ", "Rất nhiều server làm sẵn"],
           ["Server lạ có thể đánh cắp dữ liệu", "Nối quá nhiều công cụ làm AI rối và tốn token"],
           "Cho AI đọc database, file, dịch vụ của công ty.", "App chỉ có một hai công cụ: gọi tool thẳng qua API.", "https://modelcontextprotocol.io")
@@ -1609,7 +1609,7 @@ const STAGES = [
           ["Dùng lại được thư viện OpenAI", "Có model tạo ảnh, video và giọng nói", "Giá token đầu ra thấp so với các model cùng hạng"],
           ["Phải nạp tiền trước khi gọi", "Muốn có tin mới thì phải bật công cụ tìm kiếm", "Prompt dài trên 200 nghìn token tính giá gấp đôi"],
           "App cần chat, code, hoặc tạo ảnh và video qua cùng một API.", "Muốn thử miễn phí: Gemini API. Dữ liệu không được ra khỏi máy: Ollama.", "https://docs.x.ai/docs/models",
-          "Grok Build: agent sửa code trong terminal. Grok API: cho code của bạn gọi."),
+          "Grok Build CLI: agent sửa code trong terminal. Grok API: cho code của bạn gọi."),
         T("model-studio", "Alibaba Cloud Model Studio", "Nền tảng để gọi và tinh chỉnh model Qwen trên cloud", "Trang quản lý các model AI trên Alibaba Cloud: xem model, tạo API key, tinh chỉnh model bằng dữ liệu riêng, đánh giá rồi chạy trên máy dành riêng. Code của bạn gọi model tại đây qua API nhận kiểu gọi của OpenAI. Ngoài Qwen còn có model tạo ảnh, video, giọng nói và một số model hãng khác như DeepSeek, Kimi, GLM.",
           ["Có các bản Qwen lớn, không cần máy mạnh", "Dùng lại được thư viện OpenAI", "Tinh chỉnh và chạy model riêng ngay trên nền tảng", "Vùng Singapore có hạn mức miễn phí cho người mới"],
           ["API key gắn với từng vùng, đem sang vùng khác là bị từ chối", "Hạn mức miễn phí chỉ có ở Singapore và có thời hạn", "Model có sẵn khác nhau theo vùng"],

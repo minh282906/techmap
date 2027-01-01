@@ -169,11 +169,12 @@ function drawTracks() {
 // Hạng 0 là trùng tên, 1 là tên bắt đầu bằng từ đang gõ, 2 là tên có chứa, 3 là chỉ khớp từ khóa. Cùng hạng thì giữ thứ tự tuyến.
 function filter() {
   const q = plain($("search").value.trim()), t = tight(q);
+  const FORMER = { cursor: "Cursor" }; // renamed apps, still found first by the old name
   const rank = (name) => { const n = tight(name); return !t || n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3; };
   const best = (els) => Math.min(4, ...els.filter((e) => !e.hidden).map((e) => e.rank));
   for (const { el, s, stops, groups } of board) {
     const whole = s.find.includes(q);
-    [...s.techs, ...s.closed].forEach((o, j) => { stops[j].rank = rank(o.name); stops[j].hidden = !(whole || o.find.includes(q) || (t && stops[j].rank < 3)); });
+    [...s.techs, ...s.closed].forEach((o, j) => { stops[j].rank = Math.min(rank(o.name), FORMER[o.id] ? rank(FORMER[o.id]) : 4); stops[j].hidden = !(whole || o.find.includes(q) || (t && stops[j].rank < 3)); });
     for (const g of groups) {
       const own = stops.filter((a) => g.contains(a));
       g.rank = best(own);

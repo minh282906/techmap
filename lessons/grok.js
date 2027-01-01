@@ -1,5 +1,5 @@
 LESSONS["grok"] = [
-    ["Dùng Grok Build", "Using Grok Build", [
+    ["Dùng Grok Build CLI", "Using Grok Build CLI", [
       ["Cài và đăng nhập", "Installing and signing in",
         "Lần đầu mở, trình duyệt hiện ra để đăng nhập. Máy ở xa thì dùng mã thiết bị. Cập nhật bằng `grok update`.",
         "The first start opens a browser to sign in. On a remote machine use a device code. Update with `grok update`.",

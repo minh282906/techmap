@@ -1,5 +1,5 @@
 LESSONS["cursor"] = [
-    ["Dùng Cursor", "Using Cursor", [
+    ["Dùng Grok Build (trước là Cursor)", "Using Grok Build (formerly Cursor)", [
       ["Tab và agent", "Tab and the agent",
         "Tab gợi ý chỗ sửa kế tiếp, không chỉ phần đang gõ. Agent dành cho việc nhiều file. Dùng `@` để đưa đúng file vào yêu cầu, và xem từng phần diff trước khi nhận.",
         "Tab suggests the next edit, not just the text you're typing. The agent handles multi-file work. Use `@` to attach the right files, and read each diff before accepting it.",
@@ -16,8 +16,8 @@ alwaysApply: false
 - Validate input with zod before touching the database.
 - Return errors as { error: string } with the right status code.`, ""]]],
       ["Giữ quyền kiểm soát", "Staying in control",
-        "Commit trước khi giao việc lớn để lùi lại dễ dàng. Chia thành bước nhỏ có test. Thêm file nhạy cảm vào `.cursorignore`, nhưng vẫn đừng để khóa thật trong repo.",
-        "Commit before handing over a big job so you can roll back. Split work into small steps with tests. List sensitive files in `.cursorignore`, and still keep real keys out of the repo.",
+        "Commit trước khi giao việc lớn để lùi lại dễ dàng. Chia thành bước nhỏ có test. Thêm file nhạy cảm vào `.cursorignore`, nhưng vẫn đừng để khóa thật trong repo, vì lệnh terminal của agent vẫn có thể đọc được.",
+        "Commit before handing over a big job so you can roll back. Split work into small steps with tests. List sensitive files in `.cursorignore`, and still keep real keys out of the repo, because the agent's terminal commands can read them anyway.",
         [[`.env*
 secrets/
 *.pem`, ""]]]
