@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSSL | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần lớn ổ khóa HTTPS có nó ở bên trong.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/openssl.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/openssl.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openssl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenSSL | Bản đồ công nghệ">
+  <meta property="og:description" content="Phần lớn ổ khóa HTTPS có nó ở bên trong.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/openssl.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">OpenSSL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenSSL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/openssl.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンエスエスエル</p>
+      <p class="lead">Phần lớn ổ khóa HTTPS có nó ở bên trong.</p>
+<p class="open-app"><a href="../#doc-openssl">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openssl.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Thư viện C cho TLS và các thuật toán mã hóa, nằm trong rất nhiều server, ngôn ngữ và hệ điều hành. Kèm lệnh `openssl` để tạo khóa, xem chứng chỉ, thử kết nối.</p>
+      <section><h2>Lịch sử</h2><p>Ra đời năm 1998 từ thư viện SSLeay. Lỗ hổng Heartbleed năm 2014 làm lộ bộ nhớ của rất nhiều server và khiến thế giới chú ý tới việc tài trợ cho mã nguồn mở.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Lệnh openssl hay dùng</a><p>Xem chứng chỉ của một web; Tạo chuỗi bí mật; Kiểm tra file tải về</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>TLS dùng mã hóa bất đối xứng để hai bên thống nhất một khóa chung, rồi dùng khóa đó mã hóa dữ liệu bằng thuật toán đối xứng cho nhanh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chọn bản LTS cho server: 3.5 được hỗ trợ tới tháng 4/2030, còn 3.0 đã hết hạn tháng 9/2026. Khóa riêng đừng bao giờ gửi qua chat hay commit.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Xem chứng chỉ, tạo khóa, gỡ lỗi TLS.</dd></div><div><dt>Không nên dùng khi</dt><dd>Tự viết phần mã hóa trong app: dùng thư viện cấp cao của ngôn ngữ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có ở gần như mọi máy Linux</li><li>Đủ thuật toán, được kiểm tra kỹ</li><li>Lệnh rất tiện để gỡ lỗi HTTPS</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>API khó, dễ dùng sai</li><li>Lỗ hổng ở đây ảnh hưởng cả Internet</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện mã hóa đứng sau HTTPS</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>TLS, SSL, certificate, private key, Heartbleed, LibreSSL, BoringSSL, AES, RSA, SHA-256</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.openssl.org" target="_blank" rel="noopener">docs.openssl.org</a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Lệnh openssl hay dùng</h2>
+  <section class="lesson"><h2>Xem chứng chỉ của một web</h2><p>In ra ngày hết hạn và nơi cấp.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>openssl s_client -connect example.com:<i class="n">443</i> -servername example.com &lt;/dev/<i class="k">null</i> \
+  | openssl x509 -noout -dates -issuer</code></pre></figure></section><section class="lesson"><h2>Tạo chuỗi bí mật</h2><p>Dùng cho khóa phiên, khóa ký token. Đừng tự nghĩ ra chuỗi.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl rand -base64 <i class="n">32</i></code></pre></figure></section><section class="lesson"><h2>Kiểm tra file tải về</h2><p>So kết quả với mã SHA-256 mà trang chính thức công bố. Khác nhau thì đừng chạy file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl dgst -sha256 installer.zip</code></pre></figure></section>
+      <nav class="turn"><a href="letsencrypt.html">Ga trước<b>Let's Encrypt</b></a><a href="wireguard.html">Ga sau<b>WireGuard</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeQL | Bản đồ công nghệ</title>
+  <meta name="description" content="Hỏi code của bạn như hỏi một database.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/codeql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/codeql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/codeql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="CodeQL | Bản đồ công nghệ">
+  <meta property="og:description" content="Hỏi code của bạn như hỏi một database.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/codeql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">CodeQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CodeQL</h1></div>
+      <p class="kana" lang="ja">コードキューエル</p>
+      <p class="lead">Hỏi code của bạn như hỏi một database.</p>
+<p class="open-app"><a href="../#doc-codeql">Mở ga này trên bản đồ công nghệ</a> <a href="../en/codeql.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Biến mã nguồn thành một database rồi truy vấn để tìm lỗ hổng, ví dụ dữ liệu người dùng đi tới câu SQL mà không qua bước nào làm sạch. Chạy sẵn trong mục code scanning của GitHub.</p>
+      <section><h2>Lịch sử</h2><p>Do công ty Semmle, tách ra từ Đại học Oxford, làm ra. GitHub mua Semmle năm 2019.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng CodeQL</a><p>Bật trên GitHub; Chạy bằng workflow; Đọc một cảnh báo</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Truy vấn khai báo nguồn (dữ liệu người dùng), đích (chỗ nguy hiểm) và bước làm sạch. CodeQL tìm mọi đường từ nguồn tới đích mà không qua bước làm sạch.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật default setup trước. Khi cần thêm truy vấn hoặc build riêng thì chuyển sang advanced setup bằng GitHub Actions.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án trên GitHub muốn bật quét bảo mật mà không dựng gì thêm.</dd></div><div><dt>Không nên dùng khi</dt><dd>Code không nằm trên GitHub, hoặc cần kết quả trong vài giây: Semgrep.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Lần theo dữ liệu qua nhiều hàm, nhiều file</li><li>Repo công khai dùng miễn phí, bật vài cú bấm</li><li>Truy vấn là mã nguồn mở</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Repo riêng tư của tổ chức cần gói trả phí</li><li>Chậm hơn Semgrep, không hỗ trợ PHP</li><li>Viết truy vấn riêng khó</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ phân tích code của GitHub</dd></div><div><dt>License</dt><dd>CodeQL Terms, truy vấn MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>GitHub code scanning, SAST, QL, taint tracking, data flow, Semmle, Advanced Security</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://codeql.github.com" target="_blank" rel="noopener">codeql.github.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="github.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn CodeQL khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="semgrep.html"><span class="code" aria-hidden="true">Z<b>09</b></span><span>Semgrep</span></a></th>
+        <td data-l="Chọn CodeQL khi">Repo công khai trên GitHub, cần phân tích sâu</td><td data-l="Chọn Semgrep khi">Cần nhanh, muốn tự viết luật</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng CodeQL</h2>
+  <section class="lesson"><h2>Bật trên GitHub</h2><p>Vào repo, mở Settings, phần bảo mật, chọn CodeQL rồi Default setup. Kết quả nằm ở tab Security.</p><figure><figcaption>CodeQL</figcaption><pre tabindex="0"><code>Settings > Advanced Security > Code scanning
+  CodeQL analysis > Set up > Default</code></pre></figure></section><section class="lesson"><h2>Chạy bằng workflow</h2><p>Cách này cho chọn ngôn ngữ, lịch chạy và bộ truy vấn.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: <i class="t">CodeQL</i>
+on: [push, pull_request]
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3</code></pre></figure></section><section class="lesson"><h2>Đọc một cảnh báo</h2><p>Cảnh báo vẽ đường đi của dữ liệu. Ở đây tên người dùng đi thẳng vào HTML, tức XSS. Dùng <code>textContent</code> là hết.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> name = <i class="k">new</i> <i class="f">URLSearchParams</i>(location.search).<i class="f">get</i>(<i class="s">'name'</i>);
+box.innerHTML = <i class="s">'Hi '</i> + name;     <i class="c">// alert</i>
+box.textContent = <i class="s">'Hi '</i> + name;   <i class="c">// fixed</i></code></pre></figure></section>
+      <nav class="turn"><a href="semgrep.html">Ga trước<b>Semgrep</b></a><a href="snyk.html">Ga sau<b>Snyk</b></a></nav></div>
+</article>
+</body>
+</html>

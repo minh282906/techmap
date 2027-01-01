@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkey | Tech map</title>
+  <meta name="description" content="Sign in with a fingerprint, with nothing left to leak.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/passkey.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/passkey.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/passkey.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Passkey | Tech map">
+  <meta property="og:description" content="Sign in with a fingerprint, with nothing left to leak.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/passkey.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Passkey</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Passkey</h1></div>
+      <p class="kana" lang="ja">パスキー</p>
+      <p class="lead">Sign in with a fingerprint, with nothing left to leak.</p>
+<p class="open-app"><a href="../?lang=en#doc-passkey">Open this station on the tech map</a> <a href="../vi/passkey.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Replaces the password with a key pair kept on a phone, computer or security key, unlocked by fingerprint, face or PIN. Browsers support it through the WebAuthn API.</p>
+      <section><h2>History</h2><p>WebAuthn became a W3C standard in 2019. In 2022 Apple, Google and Microsoft jointly committed to support it, and the name passkey caught on.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Adding passkeys to a site</a><p>Registering; Signing in; Why fake sites lose</p></li></ol></section>
+      <section><h2>How it works</h2><p>The private key stays on your device or in your key vault. The server sends a random challenge and the device signs it. The signature is tied to the domain, so a fake site gains nothing.</p></section>
+      <section><h2>In practice</h2><p>Add passkeys next to the old sign-in and invite people to create one after signing in. Allow several per account so a lost device isn't a lockout.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Websites and apps with accounts, above all where money is involved.</dd></div><div><dt>Avoid it when</dt><dd>Internal tools that already use the company's single sign-on.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fake sites can't trick it</li><li>The server holds nothing worth stealing</li><li>Quicker than typing a password</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You need a recovery route if every device is lost</li><li>Moving between ecosystems is still awkward</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Passwordless sign-in (FIDO2)</dd></div><div><dt>License</dt><dd>Open standards from FIDO and W3C</dd></div><div><dt>Technical keywords</dt><dd>Passkeys, WebAuthn, FIDO2, CTAP, security key, YubiKey, biometrics, phishing, 2FA, MFA</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API" target="_blank" rel="noopener">developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Passkey when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bitwarden.html"><span class="code" aria-hidden="true">Z<b>22</b></span><span>Bitwarden</span></a></th>
+        <td data-l="Pick Passkey when">Use it first wherever a site supports it</td><td data-l="Pick Bitwarden when">Many sites still accept only passwords</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Adding passkeys to a site</h2>
+  <section class="lesson"><h2>Registering</h2><p>The browser shows the device's dialog. The server stores the public key for next time. It works only over HTTPS or on localhost.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> cred = <i class="k">await</i> navigator.credentials.<i class="f">create</i>({
+  publicKey: {
+    challenge,                       <i class="c">// random bytes from your server</i>
+    rp: { name: <i class="s">'My shop'</i>, id: <i class="s">'example.com'</i> },
+    user: { id: userId, name: <i class="s">'an@example.com'</i>, displayName: <i class="s">'An'</i> },
+    pubKeyCredParams: [{ type: <i class="s">'public-key'</i>, alg: -<i class="n">7</i> }],
+  },
+});</code></pre></figure></section><section class="lesson"><h2>Signing in</h2><p>The device signs the challenge. The server checks the signature, the challenge and the domain.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> assertion = <i class="k">await</i> navigator.credentials.<i class="f">get</i>({
+  publicKey: { challenge, rpId: <i class="s">'example.com'</i> },
+});
+<i class="k">await</i> <i class="f">fetch</i>(<i class="s">'/login/passkey'</i>, {
+  method: <i class="s">'POST'</i>,
+  headers: { <i class="s">'content-type'</i>: <i class="s">'application/json'</i> },
+  body: JSON.<i class="f">stringify</i>(assertion),
+});</code></pre></figure></section><section class="lesson"><h2>Why fake sites lose</h2><p>People can type a password anywhere. With a passkey, the browser compares the domain itself.</p><figure><figcaption>Passkey</figcaption><pre tabindex="0"><code>example.com         passkey found, sign in
+examp1e.com         no passkey for this domain, nothing happens</code></pre></figure></section>
+      <nav class="turn"><a href="oauth.html">Previous station<b>OAuth 2.0 & OpenID Connect</b></a><a href="bitwarden.html">Next station<b>Bitwarden</b></a></nav></div>
+</article>
+</body>
+</html>

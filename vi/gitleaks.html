@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gitleaks | Bản đồ công nghệ</title>
+  <meta name="description" content="Bắt mật khẩu trước khi nó lên GitHub.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/gitleaks.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/gitleaks.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gitleaks.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Gitleaks | Bản đồ công nghệ">
+  <meta property="og:description" content="Bắt mật khẩu trước khi nó lên GitHub.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/gitleaks.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Gitleaks</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gitleaks</h1></div>
+      <p class="kana" lang="ja">ギットリークス</p>
+      <p class="lead">Bắt mật khẩu trước khi nó lên GitHub.</p>
+<p class="open-app"><a href="../#doc-gitleaks">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gitleaks.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Quét toàn bộ lịch sử Git để tìm khóa API, mật khẩu, token. Gắn vào pre-commit thì chặn được ngay trước khi commit.</p>
+      <section><h2>Lịch sử</h2><p>Zach Rice viết Gitleaks năm 2018. Giờ tác giả coi nó đã đủ tính năng, chỉ phát hành bản vá bảo mật và chuyển sức sang Betterleaks.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gitleaks</a><p>Quét repo; Chặn trước khi commit; Lỡ đẩy khóa lên rồi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi luật là một biểu thức chính quy cho một loại khóa, kèm phép đo độ ngẫu nhiên của chuỗi để bớt báo nhầm.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khóa đã đẩy lên thì coi như lộ: thu hồi và tạo khóa mới trước, dọn lịch sử Git sau. Xóa ở commit mới không đủ vì commit cũ vẫn còn.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi repo, nhất là repo sắp công khai.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỗ cất secret cho app: Vault hoặc secret của nơi hosting.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh, một file chạy</li><li>Quét cả commit cũ</li><li>Gắn vào pre-commit dễ dàng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tìm ra chứ không thu hồi khóa giúp bạn</li><li>Chỉ còn vá bảo mật, tác giả chuyển sang Betterleaks</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ tìm mật khẩu lỡ commit</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Secret scanning, API key, pre-commit, Betterleaks, TruffleHog, .env, token</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">github.com/gitleaks/gitleaks</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Gitleaks</h2>
+  <section class="lesson"><h2>Quét repo</h2><p>Lệnh đầu quét lịch sử commit, lệnh sau quét file trong thư mục.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gitleaks git -v
+gitleaks dir -v .</code></pre></figure></section><section class="lesson"><h2>Chặn trước khi commit</h2><p>Thêm file dưới vào gốc repo rồi chạy <code>pre-commit install</code> một lần.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># .pre-commit-config.yaml</i>
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.<i class="n">30.1</i>
+    hooks:
+      - id: gitleaks</code></pre></figure></section><section class="lesson"><h2>Lỡ đẩy khóa lên rồi</h2><p>Làm đúng thứ tự này. Bot dò khóa lộ trên GitHub chỉ mất vài phút.</p><figure><figcaption>Gitleaks</figcaption><pre tabindex="0"><code>1. Revoke the key at the provider
+2. Create a new key, store it outside the repo
+3. Check the provider's logs for strange use
+4. Remove it from Git history
+5. Add .env to .gitignore</code></pre></figure></section>
+      <nav class="turn"><a href="trivy.html">Ga trước<b>Trivy</b></a><a href="wazuh.html">Ga sau<b>Wazuh</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WireGuard | Bản đồ công nghệ</title>
+  <meta name="description" content="Đường hầm riêng giữa các máy của bạn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/wireguard.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/wireguard.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wireguard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WireGuard | Bản đồ công nghệ">
+  <meta property="og:description" content="Đường hầm riêng giữa các máy của bạn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/wireguard.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">WireGuard</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WireGuard</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/wireguard.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ワイヤーガード</p>
+      <p class="lead">Đường hầm riêng giữa các máy của bạn.</p>
+<p class="open-app"><a href="../#doc-wireguard">Mở ga này trên bản đồ công nghệ</a> <a href="../en/wireguard.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Nối các máy thành một mạng riêng đã mã hóa qua Internet. Mỗi máy có một cặp khóa, máy nào có khóa của nhau thì nói chuyện được.</p>
+      <section><h2>Lịch sử</h2><p>Jason Donenfeld thiết kế. Được đưa vào nhân Linux từ bản 5.6, tháng 3/2020.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dựng WireGuard</a><p>Tạo khóa; Cấu hình máy chủ; Cấu hình laptop và bật</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>WireGuard chạy trên UDP và chỉ dùng một bộ thuật toán cố định, nên không có phần thương lượng dễ bị lợi dụng. Gói tin từ khóa lạ thì nó im lặng, máy quét không thấy gì.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Máy nằm sau NAT thì đặt PersistentKeepalive = 25. AllowedIPs vừa là bảng định tuyến vừa là danh sách được phép, nên ghi càng hẹp càng tốt.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Vào server, database nội bộ mà không mở cổng ra Internet.</dd></div><div><dt>Không nên dùng khi</dt><dd>Nhiều người, nhiều thiết bị, ngại tự chia khóa: Tailscale.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất nhanh, nằm trong nhân Linux</li><li>Cấu hình chỉ vài dòng</li><li>Ít code nên dễ kiểm tra</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tự chia khóa và địa chỉ cho từng máy</li><li>Cần một máy có địa chỉ công khai</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>VPN hiện đại, gọn và nhanh</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>VPN, wg, wg-quick, tunnel, peer, public key, UDP, OpenVPN, IPsec</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.wireguard.com" target="_blank" rel="noopener">www.wireguard.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên WireGuard</dt><dd><a href="tailscale.html"><span style="--c:#a52f5d" class="code" aria-hidden="true">Z<b>19</b></span><span>Tailscale</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WireGuard khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tailscale.html"><span class="code" aria-hidden="true">Z<b>19</b></span><span>Tailscale</span></a></th>
+        <td data-l="Chọn WireGuard khi">Vài máy, muốn tự làm chủ hoàn toàn</td><td data-l="Chọn Tailscale khi">Nhiều thiết bị, muốn chạy ngay</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dựng WireGuard</h2>
+  <section class="lesson"><h2>Tạo khóa</h2><p>Làm trên từng máy. Khóa riêng ở lại máy đó, chỉ đưa khóa công khai cho máy kia.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo apt install wireguard
+umask <i class="n">077</i>
+wg genkey | tee privatekey | wg pubkey > publickey</code></pre></figure></section><section class="lesson"><h2>Cấu hình máy chủ</h2><p>Lưu vào <code>/etc/wireguard/wg0.conf</code>. Mỗi máy khách là một mục Peer.</p><figure><figcaption>WireGuard</figcaption><pre tabindex="0"><code>[<i class="t">Interface</i>]
+<i class="t">Address</i> = <i class="n">10.8.0.1</i>/<i class="n">24</i>
+<i class="t">ListenPort</i> = <i class="n">51820</i>
+<i class="t">PrivateKey</i> = &lt;server <i class="k">private</i> key>
+[<i class="t">Peer</i>]
+<i class="t">PublicKey</i> = &lt;laptop <i class="k">public</i> key>
+<i class="t">AllowedIPs</i> = <i class="n">10.8.0.2</i>/<i class="n">32</i></code></pre></figure></section><section class="lesson"><h2>Cấu hình laptop và bật</h2><p>Bật xong gõ <code>sudo wg show</code>, thấy dòng latest handshake là đã nối.</p><figure><figcaption>WireGuard</figcaption><pre tabindex="0"><code>[<i class="t">Interface</i>]
+<i class="t">Address</i> = <i class="n">10.8.0.2</i>/<i class="n">24</i>
+<i class="t">PrivateKey</i> = &lt;laptop <i class="k">private</i> key>
+[<i class="t">Peer</i>]
+<i class="t">PublicKey</i> = &lt;server <i class="k">public</i> key>
+<i class="t">Endpoint</i> = vpn.example.com:<i class="n">51820</i>
+<i class="t">AllowedIPs</i> = <i class="n">10.8.0.0</i>/<i class="n">24</i>
+<i class="t">PersistentKeepalive</i> = <i class="n">25</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo wg-quick up wg0
+sudo wg show</code></pre></figure></section>
+      <nav class="turn"><a href="openssl.html">Ga trước<b>OpenSSL</b></a><a href="tailscale.html">Ga sau<b>Tailscale</b></a></nav></div>
+</article>
+</body>
+</html>

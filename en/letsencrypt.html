@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's Encrypt | Tech map</title>
+  <meta name="description" content="The free HTTPS padlock for every website.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/letsencrypt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/letsencrypt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/letsencrypt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Let's Encrypt | Tech map">
+  <meta property="og:description" content="The free HTTPS padlock for every website.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/letsencrypt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Let's Encrypt</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Let's Encrypt</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/letsencrypt.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レッツエンクリプト</p>
+      <p class="lead">The free HTTPS padlock for every website.</p>
+<p class="open-app"><a href="../?lang=en#doc-letsencrypt">Open this station on the tech map</a> <a href="../vi/letsencrypt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A non-profit that issues TLS certificates automatically. Thanks to it, even a personal page gets the HTTPS padlock at no cost.</p>
+      <section><h2>History</h2><p>The non-profit ISRG announced it in 2014 and opened it to the public at the end of 2015. Before that, certificates usually cost money.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Turning on HTTPS</a><p>Certbot with Nginx; Testing renewal; Lifetimes are shrinking</p></li></ol></section>
+      <section><h2>How it works</h2><p>Under the ACME protocol, a server proves it controls the domain by placing a file on the site or a DNS record. If that checks out, it gets a certificate.</p></section>
+      <section><h2>In practice</h2><p>Let the tool renew about two-thirds of the way through the lifetime. From 10 February 2027 default certificates last only 64 days, so a fixed 60-day schedule cuts it too close.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any website you host on your own VPS.</dd></div><div><dt>Avoid it when</dt><dd>On Vercel, Netlify, Cloudflare or Caddy: they already handle certificates.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free for everyone</li><li>Issued and renewed automatically</li><li>Trusted by every browser</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Certificates are short-lived, so renewal must be automatic</li><li>Confirms the domain, not the company</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Certificate authority</dd></div><div><dt>License</dt><dd>Free service</dd></div><div><dt>Technical keywords</dt><dd>HTTPS, TLS, SSL, certificate, ACME, Certbot, ISRG, CA, wildcard</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://letsencrypt.org" target="_blank" rel="noopener">letsencrypt.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="nginx.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a><a href="apache.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Turning on HTTPS</h2>
+  <section class="lesson"><h2>Certbot with Nginx</h2><p>The site must already run on port 80 with the domain pointing to the server. Certbot edits the Nginx config for you.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo snap install --classic certbot
+sudo certbot --nginx -d example.com -d www.example.com</code></pre></figure></section><section class="lesson"><h2>Testing renewal</h2><p>A rehearsal that changes nothing. If it passes, you're fine.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo certbot renew --dry-run</code></pre></figure></section><section class="lesson"><h2>Lifetimes are shrinking</h2><p>The schedule Let's Encrypt published in December 2025. With short lifetimes, a leaked key soon becomes worthless.</p><figure><figcaption>Let's Encrypt</figcaption><pre tabindex="0"><code>Until now       90 days
+10 Feb 2027     64 days
+16 Feb 2028     45 days</code></pre></figure></section>
+      <nav class="turn"><a href="fail2ban.html">Previous station<b>Fail2ban</b></a><a href="openssl.html">Next station<b>OpenSSL</b></a></nav></div>
+</article>
+</body>
+</html>

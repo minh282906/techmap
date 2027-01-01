@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghidra | Bản đồ công nghệ</title>
+  <meta name="description" content="Đọc phần mềm khi không ai đưa mã nguồn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/ghidra.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ghidra.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ghidra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Ghidra | Bản đồ công nghệ">
+  <meta property="og:description" content="Đọc phần mềm khi không ai đưa mã nguồn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/ghidra.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Ghidra</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ghidra</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ghidra/ghidra-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギドラ</p>
+      <p class="lead">Đọc phần mềm khi không ai đưa mã nguồn.</p>
+<p class="open-app"><a href="../#doc-ghidra">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ghidra.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Mở một file chạy không có mã nguồn rồi dịch mã máy về assembly và về code gần giống C. Dùng để phân tích mã độc, tìm lỗ hổng trong firmware, hiểu phần mềm cũ mất mã nguồn.</p>
+      <section><h2>Lịch sử</h2><p>Cơ quan An ninh Quốc gia Mỹ (NSA) viết để dùng nội bộ, công bố miễn phí tháng 3/2019 rồi mở mã nguồn.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Ghidra</a><p>Cài và mở; Tập với chương trình của mình; Bài học cho người viết app</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Ghidra chuyển lệnh của từng loại CPU về một ngôn ngữ trung gian tên P-code, nên một decompiler dùng chung được cho nhiều CPU.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Mở file lạ trong máy ảo không nối mạng. Đổi tên biến, hàm ngay khi hiểu ra, code sẽ dễ đọc dần.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Phân tích mã độc trong máy ảo, kiểm tra firmware, thi CTF.</dd></div><div><dt>Không nên dùng khi</dt><dd>Gỡ lỗi code của chính mình: debugger tiện hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có decompiler miễn phí, hiếm công cụ nào có</li><li>Đọc được nhiều loại CPU</li><li>Viết script bằng Java, Python</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học, cần biết assembly và C</li><li>Một số phần mềm cấm dịch ngược trong điều khoản</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ dịch ngược phần mềm</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Decompiler, disassembler, malware analysis, firmware, NSA, binary, CTF</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener">github.com/NationalSecurityAgency/ghidra</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Ghidra</h2>
+  <section class="lesson"><h2>Cài và mở</h2><p>Cần JDK bản 64-bit theo yêu cầu ghi trong trang phát hành. Giải nén file zip rồi chạy, không có bộ cài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./ghidraRun          <i class="c"># Linux, macOS</i>
+ghidraRun.bat        <i class="c"># Windows</i></code></pre></figure></section><section class="lesson"><h2>Tập với chương trình của mình</h2><p>Viết một chương trình C nhỏ, biên dịch rồi mở bằng Ghidra. So code nó dịch ra với bản gốc là cách học nhanh nhất.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+<i class="k">int</i> <i class="f">check</i>(<i class="k">int</i> pin) { <i class="k">return</i> pin * <i class="n">3</i> == <i class="n">3702</i>; }
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    <i class="k">int</i> pin;
+    <i class="f">scanf</i>(<i class="s">"%d"</i>, &amp;pin);
+    <i class="f">puts</i>(<i class="f">check</i>(pin) ? <i class="s">"OK"</i> : <i class="s">"No"</i>);
+}</code></pre></figure></section><section class="lesson"><h2>Bài học cho người viết app</h2><p>Giấu khóa bí mật trong app không có tác dụng, vì ai cũng mở file ra đọc được. Hàm <code>check</code> ở trên lộ mã PIN ngay: 3702 chia 3.</p><figure><figcaption>Ghidra</figcaption><pre tabindex="0"><code>App      holds no secret, sends the user's token
+Server   holds the API key, calls the paid service</code></pre></figure></section>
+      <nav class="turn"><a href="hashcat.html">Ga trước<b>hashcat</b></a><a href="semgrep.html">Ga sau<b>Semgrep</b></a></nav></div>
+</article>
+</body>
+</html>

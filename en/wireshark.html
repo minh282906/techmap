@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireshark | Tech map</title>
+  <meta name="description" content="A microscope for network packets.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/wireshark.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/wireshark.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wireshark.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Wireshark | Tech map">
+  <meta property="og:description" content="A microscope for network packets.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/wireshark.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Wireshark</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Wireshark</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/wireshark.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ワイヤーシャーク</p>
+      <p class="lead">A microscope for network packets.</p>
+<p class="open-app"><a href="../?lang=en#doc-wireshark">Open this station on the tech map</a> <a href="../vi/wireshark.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Records the packets passing through a network card and splits them into layers you can read: addresses, ports, protocols, contents. Use it to find out why a connection is slow or failing, or whether an app sends unencrypted data.</p>
+      <section><h2>History</h2><p>Gerald Combs released it in 1998 as Ethereal. It became Wireshark in 2006 because of trademark rights.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Wireshark</a><p>Filtering; Seeing why HTTPS matters; On a server</p></li></ol></section>
+      <section><h2>How it works</h2><p>The network card's packets reach Wireshark through Npcap on Windows or libpcap on Linux and macOS. A dissector for each protocol turns bytes into readable fields.</p></section>
+      <section><h2>In practice</h2><p>Set a capture filter from the start to keep files small. Captures may hold passwords and cookies, so don't send them to strangers.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Debugging networks, learning protocols and checking what your app sends.</dd></div><div><dt>Avoid it when</dt><dd>Only looking at a web page's requests: the browser's Network tab is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Understands a huge number of protocols</li><li>Strong filters for searching millions of packets</li><li>Free and open source</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to read without networking knowledge</li><li>With HTTPS you only see the outside unless you have the keys</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Network protocol analyzer</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>Packet capture, pcap, TShark, TCP, TLS, DNS, Ethereal, display filter</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.wireshark.org" target="_blank" rel="noopener">www.wireshark.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Wireshark when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nmap.html"><span class="code" aria-hidden="true">Z<b>04</b></span><span>Nmap</span></a></th>
+        <td data-l="Pick Wireshark when">See inside the packets being sent</td><td data-l="Pick Nmap when">See which machines have which ports open</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Wireshark</h2>
+  <section class="lesson"><h2>Filtering</h2><p>Type into the filter bar at the top. Only capture on machines and networks you're allowed to.</p><figure><figcaption>Wireshark</figcaption><pre tabindex="0"><code>dns                              name lookups only
+ip.addr == 192.168.1.10          one machine
+tcp.port == 443                  HTTPS connections
+http.request.method == "POST"    unencrypted form posts</code></pre></figure></section><section class="lesson"><h2>Seeing why HTTPS matters</h2><p>Post a form over HTTP to an app on your machine and choose Follow TCP Stream: the password is right there. Switch to HTTPS and only noise remains.</p><figure><figcaption>Wireshark</figcaption><pre tabindex="0"><code>POST /login HTTP/1.1
+Host: localhost:3000
+email=an@example.com&amp;password=mypassword</code></pre></figure></section><section class="lesson"><h2>On a server</h2><p>On a server without a screen, use TShark, which comes with Wireshark. Save to a file and open it on your own machine.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo tshark -i eth0 -f <i class="s">"port 53"</i> -c <i class="n">100</i> -w dns.pcapng</code></pre></figure></section>
+      <nav class="turn"><a href="nmap.html">Previous station<b>Nmap</b></a><a href="metasploit.html">Next station<b>Metasploit</b></a></nav></div>
+</article>
+</body>
+</html>

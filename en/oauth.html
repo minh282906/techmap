@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth 2.0 &amp; OpenID Connect | Tech map</title>
+  <meta name="description" content="Lend an app a spare key, never the house key.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/oauth.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/oauth.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/oauth.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OAuth 2.0 &amp; OpenID Connect | Tech map">
+  <meta property="og:description" content="Lend an app a spare key, never the house key.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/oauth.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">OAuth 2.0 & OpenID Connect</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OAuth 2.0 & OpenID Connect</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oauth/oauth-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オーオース</p>
+      <p class="lead">Lend an app a spare key, never the house key.</p>
+<p class="open-app"><a href="../?lang=en#doc-oauth">Open this station on the tech map</a> <a href="../vi/oauth.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">OAuth lets an app use part of your account elsewhere without learning your password. OpenID Connect adds a layer on top that tells the app who you are.</p>
+      <section><h2>History</h2><p>OAuth 1.0 appeared in 2007, 2.0 became RFC 6749 in 2012 and OpenID Connect followed in 2014. OAuth 2.1, which folds in the security advice, is still a draft.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Understanding OAuth</a><p>The path of one sign-in; Step 1: sending the user; Creating PKCE values; Should you write it yourself</p></li></ol></section>
+      <section><h2>How it works</h2><p>The user agrees on Google's page, and the app gets a one-time code that it trades for a token. PKCE ties the code to the app that asked, so a stolen code can't be exchanged.</p></section>
+      <section><h2>In practice</h2><p>RFC 9700 (January 2025) says: use the authorization code flow with PKCE, never the password grant, and avoid implicit. Redirect URIs must match exactly.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Sign in with Google or GitHub, and apps that read a user's calendar or files.</dd></div><div><dt>Avoid it when</dt><dd>Two of your own servers talking on a private network: something simpler will do.</dd></div><div><dt>Note</dt><dd>OAuth answers what the app may do. OpenID Connect answers who you are.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No password handed to an unfamiliar app</li><li>Limited permissions that you can revoke at any time</li><li>An open standard every big company supports</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many steps, easy to get wrong by hand</li><li>Often confused with sign-in itself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Authorization and identity standards</dd></div><div><dt>License</dt><dd>Open standards from IETF and OpenID</dd></div><div><dt>Technical keywords</dt><dd>OIDC, access token, refresh token, ID token, JWT, PKCE, scope, SSO, RFC 6749, RFC 9700, authorization code</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://oauth.net/2/" target="_blank" rel="noopener">oauth.net/2/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Understanding OAuth</h2>
+  <section class="lesson"><h2>The path of one sign-in</h2><p>Notice that the app never sees the Google password.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>1. App      sends you to accounts.google.com
+2. You      sign in there and press Allow
+3. Google   sends you back with a one-time code
+4. Server   trades code + PKCE verifier for tokens
+5. App      reads the ID token: this is An</code></pre></figure></section><section class="lesson"><h2>Step 1: sending the user</h2><p><code>state</code> stops forged requests, <code>code_challenge</code> belongs to PKCE and <code>scope</code> says what you ask for.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>https://accounts.google.com/o/oauth2/v2/auth
+  ?client_id=YOUR_CLIENT_ID
+  &amp;redirect_uri=https://app.example.com/callback
+  &amp;response_type=code
+  &amp;scope=openid email
+  &amp;state=RANDOM
+  &amp;code_challenge=HASH_OF_VERIFIER
+  &amp;code_challenge_method=S256</code></pre></figure></section><section class="lesson"><h2>Creating PKCE values</h2><p>Keep the <code>verifier</code> and send only its hash. Reveal the <code>verifier</code> when exchanging the code.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { randomBytes, createHash } <i class="k">from</i> <i class="s">'node:crypto'</i>;
+<i class="k">const</i> verifier = <i class="f">randomBytes</i>(<i class="n">32</i>).<i class="f">toString</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> challenge = <i class="f">createHash</i>(<i class="s">'sha256'</i>).<i class="f">update</i>(verifier).<i class="f">digest</i>(<i class="s">'base64url'</i>);</code></pre></figure></section><section class="lesson"><h2>Should you write it yourself</h2><p>Learn it so you use it well, but in production rely on a reviewed library or service.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>Auth0      hosted service
+Keycloak   self-hosted, open source
+Library    Auth.js, Passport, Spring Security</code></pre></figure></section>
+      <nav class="turn"><a href="tailscale.html">Previous station<b>Tailscale</b></a><a href="passkey.html">Next station<b>Passkey</b></a></nav></div>
+</article>
+</body>
+</html>

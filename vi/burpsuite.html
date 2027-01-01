@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burp Suite | Bản đồ công nghệ</title>
+  <meta name="description" content="Chặn request giữa đường để xem web hở chỗ nào.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/burpsuite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/burpsuite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/burpsuite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Burp Suite | Bản đồ công nghệ">
+  <meta property="og:description" content="Chặn request giữa đường để xem web hở chỗ nào.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/burpsuite.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Burp Suite</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Burp Suite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/burpsuite.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">バープ・スイート</p>
+      <p class="lead">Chặn request giữa đường để xem web hở chỗ nào.</p>
+<p class="open-app"><a href="../#doc-burpsuite">Mở ga này trên bản đồ công nghệ</a> <a href="../en/burpsuite.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Đứng giữa trình duyệt và website, bắt từng request để bạn xem, sửa rồi gửi lại. Nhờ vậy thấy được server phản ứng ra sao với dữ liệu mà giao diện không cho nhập.</p>
+      <section><h2>Lịch sử</h2><p>Dafydd Stuttard viết Burp từ đầu những năm 2000, sau đó lập công ty PortSwigger để phát triển nó.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Burp Suite</a><p>Chỉ thử nơi được phép; Xem một request; Lỗi phổ biến nhất: xem được đồ của người khác; Viết báo cáo lỗi</p></li></ol></section>
+      <section><h2>Ngành bảo mật chia thế nào</h2><dl><div><dt>An toàn thông tin</dt><dd>Khái niệm rộng nhất: giữ thông tin bí mật, đúng và luôn dùng được, kể cả giấy tờ.</dd></div><div><dt>An ninh mạng</dt><dd>Phần lo cho hệ thống, mạng và dữ liệu số. Ngoài đời hai tên hay dùng lẫn.</dd></div><div><dt>NIST CSF 2.0</dt><dd>Chia theo việc: quản trị, nhận diện, bảo vệ, phát hiện, ứng phó, khôi phục.</dd></div><div><dt>CISSP</dt><dd>Chứng chỉ của ISC2, chia 8 mảng: quản lý rủi ro, tài sản, kiến trúc, mạng, danh tính và quyền, kiểm thử, vận hành, phát triển phần mềm.</dd></div></dl></section><section><h2>Các vai hay gặp</h2><dl><div><dt>Mũ trắng</dt><dd>Thử tấn công khi được phép rồi báo để sửa.</dd></div><div><dt>Mũ đen</dt><dd>Tấn công trái phép để trục lợi hoặc phá.</dd></div><div><dt>Red team</dt><dd>Đóng vai kẻ tấn công để thử cả tổ chức.</dd></div><div><dt>Blue team</dt><dd>Canh gác, phát hiện và ứng phó.</dd></div><div><dt>Bug bounty</dt><dd>Công ty trả thưởng cho người báo lỗ hổng theo luật họ đặt ra.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Burp chạy một proxy trên máy bạn và dùng chứng chỉ riêng để đọc được HTTPS. Request nào đáng ngờ thì chuyển sang Repeater để sửa và gửi lại nhiều lần.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng trình duyệt có sẵn trong Burp để khỏi cài chứng chỉ vào trình duyệt hằng ngày. Khai báo phạm vi (scope) trước khi thử để không lỡ gửi request sang trang khác.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Học và làm kiểm thử bảo mật web, API bằng tay.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần quét tự động miễn phí trong CI: ZAP.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhìn và sửa được mọi request</li><li>Bản Community miễn phí đủ để học</li><li>Kèm Web Security Academy, khóa học miễn phí có bài thực hành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Quét lỗ hổng tự động chỉ có ở bản trả phí</li><li>Nhiều chức năng, lúc đầu dễ rối</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bộ công cụ kiểm thử bảo mật web</dd></div><div><dt>License</dt><dd>Thương mại, có bản miễn phí</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Proxy, Repeater, Intruder, Decoder, Collaborator, PortSwigger, pentest, DAST, BApp</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://portswigger.net/burp" target="_blank" rel="noopener">portswigger.net/burp</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Burp Suite khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zap.html"><span class="code" aria-hidden="true">Z<b>02</b></span><span>ZAP</span></a></th>
+        <td data-l="Chọn Burp Suite khi">Kiểm thử bằng tay, đi làm pentest</td><td data-l="Chọn ZAP khi">Miễn phí hoàn toàn, chạy tự động trong CI</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Burp Suite</h2>
+  <section class="lesson"><h2>Chỉ thử nơi được phép</h2><p>Thử tấn công hệ thống của người khác khi chưa được phép là phạm luật ở nhiều nước, kể cả khi bạn không phá gì. Chỗ thử an toàn: app chạy trên máy bạn, Web Security Academy, hoặc hệ thống có giấy đồng ý ghi rõ phạm vi.</p><figure><figcaption>Burp Suite</figcaption><pre tabindex="0"><code>Allowed   http://localhost:3000        your own app
+Allowed   Web Security Academy labs    made for practice
+Allowed   staging.example.com          owner agreed in writing
+Never     any other site               no permission</code></pre></figure></section><section class="lesson"><h2>Xem một request</h2><p>Mở trình duyệt có sẵn trong Burp, vào app của bạn rồi xem tab Proxy. Mỗi thao tác trên trang hiện ra thành một request như dưới.</p><figure><figcaption>Burp Suite</figcaption><pre tabindex="0"><code>GET /api/orders/1042 HTTP/1.1
+Host: localhost:3000
+Cookie: session=abc123</code></pre></figure></section><section class="lesson"><h2>Lỗi phổ biến nhất: xem được đồ của người khác</h2><p>Gửi request sang Repeater, đổi 1042 thành 1043. Nếu hiện đơn hàng của người khác thì server quên kiểm tra quyền. Đây là nhóm đứng đầu OWASP Top 10.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// Hole: anyone signed in can read any order</i>
+app.<i class="f">get</i>(<i class="s">'/api/orders/:id'</i>, <i class="k">async</i> (req, res) => {
+  res.<i class="f">json</i>(<i class="k">await</i> db.order.<i class="f">findById</i>(req.params.id));
+});
+<i class="c">// Fix: ask for the order AND its owner</i>
+app.<i class="f">get</i>(<i class="s">'/api/orders/:id'</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> order = <i class="k">await</i> db.order.<i class="f">findOne</i>({ id: req.params.id, userId: req.user.id });
+  <i class="k">if</i> (!order) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">404</i>).<i class="f">end</i>();
+  res.<i class="f">json</i>(order);
+});</code></pre></figure></section><section class="lesson"><h2>Viết báo cáo lỗi</h2><p>Một báo cáo tốt giúp người sửa lặp lại được lỗi, hiểu hậu quả và biết cách vá. Không kèm dữ liệu thật của người dùng.</p><figure><figcaption>Burp Suite</figcaption><pre tabindex="0"><code>Title:   Any user can read other users' orders
+Steps:   1. Sign in as user A  2. GET /api/orders/&lt;id of user B>
+Impact:  names, addresses and phone numbers are exposed
+Fix:     check that the order belongs to the signed-in user</code></pre></figure></section>
+      <nav class="turn"><a href="zap.html">Ga sau<b>ZAP</b></a></nav></div>
+</article>
+</body>
+</html>

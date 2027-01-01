@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snyk | Tech map</title>
+  <meta name="description" content="Tells you which of your libraries have known holes.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/snyk.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/snyk.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/snyk.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Snyk | Tech map">
+  <meta property="og:description" content="Tells you which of your libraries have known holes.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/snyk.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Snyk</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Snyk</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/snyk.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スニーク</p>
+      <p class="lead">Tells you which of your libraries have known holes.</p>
+<p class="open-app"><a href="../?lang=en#doc-snyk">Open this station on the tech map</a> <a href="../vi/snyk.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads your project's list of libraries, compares it with a vulnerability database and suggests the smallest upgrade that fixes the problem. It also scans code, containers and infrastructure files.</p>
+      <section><h2>History</h2><p>Founded in 2015, with Guy Podjarny among the founders.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Snyk</a><p>Installing and signing in; Scanning a project; Without Snyk</p></li></ol></section>
+      <section><h2>How it works</h2><p>Snyk builds the full dependency tree, including libraries your libraries pull in, and shows the path to the affected package.</p></section>
+      <section><h2>In practice</h2><p>Use <code>snyk test</code> to block in CI and <code>snyk monitor</code> to hear about new holes. Fix the ones with a real exploit first instead of chasing the count.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies tracking vulnerabilities across many repos in one place.</dd></div><div><dt>Avoid it when</dt><dd>Free and local: Trivy. Upgrade reminders on GitHub only: Dependabot.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Opens upgrade pull requests for you</li><li>Explains problems clearly</li><li>One tool for libraries, code and containers</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The free plan limits scans per month</li><li>Needs an account and sends project data to the service</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Developer security platform (SCA)</dd></div><div><dt>License</dt><dd>Thương mại, có gói miễn phí</dd></div><div><dt>Technical keywords</dt><dd>SCA, CVE, Snyk Code, Snyk Container, Dependabot, supply chain, license</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.snyk.io" target="_blank" rel="noopener">docs.snyk.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Snyk when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="trivy.html"><span class="code" aria-hidden="true">Z<b>12</b></span><span>Trivy</span></a></th>
+        <td data-l="Pick Snyk when">Tracking many repos with suggested fixes</td><td data-l="Pick Trivy when">Free, local and strong on containers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Snyk</h2>
+  <section class="lesson"><h2>Installing and signing in</h2><p>The CLI installs through npm. The auth command opens a browser to sign in.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g snyk
+snyk auth</code></pre></figure></section><section class="lesson"><h2>Scanning a project</h2><p>Each command covers one part. <code>monitor</code> stores the list of libraries and alerts you about new holes.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>snyk test              <i class="c"># libraries</i>
+snyk code test         <i class="c"># your own code</i>
+snyk container test my-app:latest
+snyk monitor</code></pre></figure></section><section class="lesson"><h2>Without Snyk</h2><p>Package managers have their own audit command. GitHub's Dependabot opens upgrade pull requests by itself.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm audit
+npm audit fix</code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># .github/dependabot.yml</i>
+version: <i class="n">2</i>
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly</code></pre></figure></section>
+      <nav class="turn"><a href="codeql.html">Previous station<b>CodeQL</b></a><a href="trivy.html">Next station<b>Trivy</b></a></nav></div>
+</article>
+</body>
+</html>

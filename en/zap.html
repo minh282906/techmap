@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAP | Tech map</title>
+  <meta name="description" content="Walks through your whole site and notes what's open.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/zap.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/zap.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ZAP | Tech map">
+  <meta property="og:description" content="Walks through your whole site and notes what's open.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/zap.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">ZAP</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ZAP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/zap.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ザップ</p>
+      <p class="lead">Walks through your whole site and notes what's open.</p>
+<p class="open-app"><a href="../?lang=en#doc-zap">Open this station on the tech map</a> <a href="../vi/zap.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Zed Attack Proxy. It crawls your site and reports weak configuration, missing protective headers and places where code could be injected. It is also a manual proxy like Burp Suite.</p>
+      <section><h2>History</h2><p>Simon Bennetts released ZAP in 2010 and it spent years as an OWASP project. It left OWASP in 2023 and has been backed by Checkmarx since 2024, hence the name ZAP by Checkmarx.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ZAP</a><p>A light scan with Docker; Reading the exit code; Fixing a common finding: missing headers</p></li></ol></section>
+      <section><h2>OWASP Top 10, 2025 edition</h2><dl><div><dt>A01 Broken Access Control</dt><dd>Reading or changing things you have no right to.</dd></div><div><dt>A02 Security Misconfiguration</dt><dd>Defaults left on, too much exposed, debug mode forgotten.</dd></div><div><dt>A03 Software Supply Chain Failures</dt><dd>Libraries or build tools that are flawed or poisoned.</dd></div><div><dt>A04 Cryptographic Failures</dt><dd>No encryption, or outdated methods such as MD5.</dd></div><div><dt>A05 Injection</dt><dd>User data that runs as commands: SQL injection, XSS.</dd></div><div><dt>A06 Insecure Design</dt><dd>Wrong by design, so correct code can't save it.</dd></div><div><dt>A07 Authentication Failures</dt><dd>Weak sign-in that allows endless guessing.</dd></div><div><dt>A08 Software or Data Integrity Failures</dt><dd>Trusting updates or data without checking the source.</dd></div><div><dt>A09 Security Logging and Alerting Failures</dt><dd>Attacks leave no log and alert no one.</dd></div><div><dt>A10 Mishandling of Exceptional Conditions</dt><dd>Errors that leave things open or reveal details.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A spider finds the pages, then the passive scan reads the responses. An active scan sends real attack data, so it can create junk or damage data.</p></section>
+      <section><h2>In practice</h2><p>Run the baseline scan in CI. Run active scans only on staging with fake data. Record false alarms in the config file so they are skipped next time.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Scanning your own site automatically after each deploy to staging.</dd></div><div><dt>Avoid it when</dt><dd>In-depth manual pentests: Burp Suite is the usual choice.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open source with every feature included</li><li>Docker image ready for CI</li><li>The baseline scan only observes and never attacks</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>False alarms are common, so read the results</li><li>Can't understand permission bugs specific to your app</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Web vulnerability scanner</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>OWASP ZAP, Zed Attack Proxy, DAST, spider, baseline scan, Checkmarx, proxy</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.zaproxy.org" target="_blank" rel="noopener">www.zaproxy.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ZAP when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="burpsuite.html"><span class="code" aria-hidden="true">Z<b>01</b></span><span>Burp Suite</span></a></th>
+        <td data-l="Pick ZAP when">Completely free and automated in CI</td><td data-l="Pick Burp Suite when">Manual testing and professional pentests</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ZAP</h2>
+  <section class="lesson"><h2>A light scan with Docker</h2><p>The baseline scan crawls for about a minute and only reads. Replace the address with your own site.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+  -t https://staging.example.com</code></pre></figure></section><section class="lesson"><h2>Reading the exit code</h2><p>CI uses this number to pass or stop.</p><figure><figcaption>ZAP</figcaption><pre tabindex="0"><code>0   no problems
+1   at least one FAIL
+2   at least one WARN, no FAIL
+3   the scan itself went wrong</code></pre></figure></section><section class="lesson"><h2>Fixing a common finding: missing headers</h2><p>A few Nginx lines clear many warnings. Test the CSP carefully, because it can block your own scripts.</p><figure><figcaption>ZAP</figcaption><pre tabindex="0"><code>add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Content-Security-Policy "default-src 'self'" always;</code></pre></figure></section>
+      <nav class="turn"><a href="burpsuite.html">Previous station<b>Burp Suite</b></a><a href="sqlmap.html">Next station<b>sqlmap</b></a></nav></div>
+</article>
+</body>
+</html>

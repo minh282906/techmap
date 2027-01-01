@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth 2.0 &amp; OpenID Connect | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho app mượn chìa khóa phụ, không đưa chìa khóa nhà.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/oauth.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/oauth.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/oauth.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OAuth 2.0 &amp; OpenID Connect | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho app mượn chìa khóa phụ, không đưa chìa khóa nhà.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/oauth.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">OAuth 2.0 & OpenID Connect</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OAuth 2.0 & OpenID Connect</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oauth/oauth-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オーオース</p>
+      <p class="lead">Cho app mượn chìa khóa phụ, không đưa chìa khóa nhà.</p>
+<p class="open-app"><a href="../#doc-oauth">Mở ga này trên bản đồ công nghệ</a> <a href="../en/oauth.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">OAuth cho một app được dùng một phần tài khoản của bạn ở nơi khác mà không cần biết mật khẩu. OpenID Connect thêm một lớp bên trên để app biết bạn là ai.</p>
+      <section><h2>Lịch sử</h2><p>OAuth 1.0 ra năm 2007, bản 2.0 thành chuẩn RFC 6749 năm 2012, OpenID Connect ra năm 2014. OAuth 2.1 gom các khuyến nghị bảo mật vào một bản, hiện vẫn là bản nháp.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Hiểu OAuth</a><p>Đường đi của một lần đăng nhập; Bước 1: gửi người dùng đi; Tạo PKCE; Nên tự viết không</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Người dùng đồng ý trên trang của Google, app nhận một mã dùng một lần rồi đổi lấy token. PKCE gắn mã đó với đúng app đã xin, nên kẻ lấy trộm mã cũng không đổi được.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Theo RFC 9700 (1/2025): dùng authorization code kèm PKCE, không dùng password grant, tránh implicit. Redirect URI phải khớp từng ký tự.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nút đăng nhập bằng Google, GitHub; app cần đọc lịch, file của người dùng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Hai server của chính bạn nói chuyện trong mạng riêng: cách đơn giản hơn cũng đủ.</dd></div><div><dt>Lưu ý</dt><dd>OAuth trả lời app được làm gì, OpenID Connect trả lời bạn là ai.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không đưa mật khẩu cho app lạ</li><li>Giới hạn được quyền, thu hồi lúc nào cũng được</li><li>Chuẩn mở, hãng nào cũng hỗ trợ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều bước, tự làm dễ sai</li><li>Bị gọi lẫn với đăng nhập</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Chuẩn đứng sau nút Đăng nhập bằng Google</dd></div><div><dt>License</dt><dd>Chuẩn mở IETF, OpenID</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>OIDC, access token, refresh token, ID token, JWT, PKCE, scope, SSO, RFC 6749, RFC 9700, authorization code</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://oauth.net/2/" target="_blank" rel="noopener">oauth.net/2/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên OAuth 2.0 & OpenID Connect</dt><dd><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Hiểu OAuth</h2>
+  <section class="lesson"><h2>Đường đi của một lần đăng nhập</h2><p>Để ý rằng app không bao giờ thấy mật khẩu Google.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>1. App      sends you to accounts.google.com
+2. You      sign in there and press Allow
+3. Google   sends you back with a one-time code
+4. Server   trades code + PKCE verifier for tokens
+5. App      reads the ID token: this is An</code></pre></figure></section><section class="lesson"><h2>Bước 1: gửi người dùng đi</h2><p><code>state</code> chống giả mạo yêu cầu, <code>code_challenge</code> là phần của PKCE, <code>scope</code> nói rõ xin quyền gì.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>https://accounts.google.com/o/oauth2/v2/auth
+  ?client_id=YOUR_CLIENT_ID
+  &amp;redirect_uri=https://app.example.com/callback
+  &amp;response_type=code
+  &amp;scope=openid email
+  &amp;state=RANDOM
+  &amp;code_challenge=HASH_OF_VERIFIER
+  &amp;code_challenge_method=S256</code></pre></figure></section><section class="lesson"><h2>Tạo PKCE</h2><p>Giữ <code>verifier</code> lại, chỉ gửi bản băm đi. Lúc đổi mã mới đưa <code>verifier</code> ra.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { randomBytes, createHash } <i class="k">from</i> <i class="s">'node:crypto'</i>;
+<i class="k">const</i> verifier = <i class="f">randomBytes</i>(<i class="n">32</i>).<i class="f">toString</i>(<i class="s">'base64url'</i>);
+<i class="k">const</i> challenge = <i class="f">createHash</i>(<i class="s">'sha256'</i>).<i class="f">update</i>(verifier).<i class="f">digest</i>(<i class="s">'base64url'</i>);</code></pre></figure></section><section class="lesson"><h2>Nên tự viết không</h2><p>Hiểu để dùng cho đúng, còn chạy thật thì dùng thư viện hoặc dịch vụ đã được kiểm tra.</p><figure><figcaption>OAuth 2.0 & OpenID Connect</figcaption><pre tabindex="0"><code>Auth0      hosted service
+Keycloak   self-hosted, open source
+Library    Auth.js, Passport, Spring Security</code></pre></figure></section>
+      <nav class="turn"><a href="tailscale.html">Ga trước<b>Tailscale</b></a><a href="passkey.html">Ga sau<b>Passkey</b></a></nav></div>
+</article>
+</body>
+</html>

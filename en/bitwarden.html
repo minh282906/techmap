@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitwarden | Tech map</title>
+  <meta name="description" content="Remember one password; it remembers the rest.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/bitwarden.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/bitwarden.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bitwarden.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Bitwarden | Tech map">
+  <meta property="og:description" content="Remember one password; it remembers the rest.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/bitwarden.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Bitwarden</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bitwarden</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/bitwarden.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ビットウォーデン</p>
+      <p class="lead">Remember one password; it remembers the rest.</p>
+<p class="open-app"><a href="../?lang=en#doc-bitwarden">Open this station on the tech map</a> <a href="../vi/bitwarden.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Remembers passwords, passkeys and secret notes, and fills them in on browsers and phones. Data is encrypted on your machine before it goes to the server.</p>
+      <section><h2>History</h2><p>Kyle Spearrin launched it in 2016.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Bitwarden</a><p>Cleaning up old passwords; In the terminal; Generating strong passwords</p></li></ol></section>
+      <section><h2>How it works</h2><p>The master password produces a key on your device, and the server holds only encrypted data. Even if the server is robbed, the thief must still guess the master password.</p></section>
+      <section><h2>In practice</h2><p>Use a long sentence as the master password, turn on two-factor sign-in and keep a printed recovery code at home. Vaultwarden is a light self-hosted server written by the community.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Everyone, and small teams that share passwords.</dd></div><div><dt>Avoid it when</dt><dd>Secrets for servers and apps: Vault.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A free plan you can stay on</li><li>Open source, and you can host the server</li><li>A CLI for scripts</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Forget the master password and the vault is as good as gone</li><li>Less polished than some paid rivals</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Password manager</dd></div><div><dt>License</dt><dd>GPL-3.0, AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>Password manager, vault, autofill, passkey, 2FA, Vaultwarden, 1Password, KeePass</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://bitwarden.com/help/" target="_blank" rel="noopener">bitwarden.com/help/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Bitwarden when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="passkey.html"><span class="code" aria-hidden="true">Z<b>21</b></span><span>Passkey</span></a></th>
+        <td data-l="Pick Bitwarden when">Many sites still accept only passwords</td><td data-l="Pick Passkey when">Use it first wherever a site supports it</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Bitwarden</h2>
+  <section class="lesson"><h2>Cleaning up old passwords</h2><p>Go in order of importance. Email comes first, because whoever gets in can reset everything else.</p><figure><figcaption>Bitwarden</figcaption><pre tabindex="0"><code>1. Email
+2. Bank, payment
+3. GitHub, hosting, domain
+4. Everything that reused the same password</code></pre></figure></section><section class="lesson"><h2>In the terminal</h2><p><code>unlock</code> prints a session key. Run <code>bw lock</code> when you're done.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>npm install -g @bitwarden/cli
+bw login
+<i class="k">export</i> BW_SESSION=<i class="s">"$(bw unlock --raw)"</i>
+bw get password <i class="t">GitHub</i>
+bw lock</code></pre></figure></section><section class="lesson"><h2>Generating strong passwords</h2><p>A separate long password for each site, and none to remember.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bw generate -ulns --length <i class="n">24</i></code></pre></figure></section>
+      <nav class="turn"><a href="passkey.html">Previous station<b>Passkey</b></a></nav></div>
+</article>
+</body>
+</html>

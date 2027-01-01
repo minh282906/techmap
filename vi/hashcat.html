@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hashcat | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho biết mật khẩu của bạn trụ được bao lâu.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/hashcat.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/hashcat.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hashcat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="hashcat | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho biết mật khẩu của bạn trụ được bao lâu.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/hashcat.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">hashcat</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>hashcat</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/hashcat.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハッシュキャット</p>
+      <p class="lead">Cho biết mật khẩu của bạn trụ được bao lâu.</p>
+<p class="open-app"><a href="../#doc-hashcat">Mở ga này trên bản đồ công nghệ</a> <a href="../en/hashcat.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Database không lưu mật khẩu mà lưu bản băm. hashcat dùng GPU băm thử hàng loạt mật khẩu rồi so lại, cho thấy mật khẩu yếu hoặc cách băm cũ bị lộ nhanh đến đâu.</p>
+      <section><h2>Lịch sử</h2><p>Jens Steube phát triển hashcat và mở mã nguồn cuối năm 2015.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Mật khẩu bền hay yếu</a><p>Đo tốc độ trên máy bạn; Lưu mật khẩu cho đúng; Quy tắc đặt mật khẩu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Băm là phép tính một chiều, nên cách duy nhất là đoán rồi băm lại. MD5 tính quá nhanh nên đoán được hàng tỉ lần mỗi giây, còn Argon2id cố tình chậm và tốn RAM.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Nếu app đang dùng MD5 hay SHA-1, hãy chuyển sang Argon2id khi người dùng đăng nhập lần tới. Mật khẩu dài quan trọng hơn mật khẩu nhiều ký tự lạ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Kiểm tra chính sách mật khẩu của tổ chức, lấy lại mật khẩu file của mình.</dd></div><div><dt>Không nên dùng khi</dt><dd>Lưu mật khẩu cho app: việc đó cần Argon2id hoặc bcrypt.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất nhanh nhờ GPU</li><li>Hỗ trợ hàng trăm kiểu băm</li><li>Mã nguồn mở</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần GPU mạnh mới thấy hiệu quả</li><li>Chỉ được dùng với dữ liệu của mình hoặc khi được giao</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ thử độ bền của mật khẩu đã băm</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Hash, GPU, wordlist, brute force, Argon2, bcrypt, salt, MD5</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://hashcat.net/hashcat/" target="_blank" rel="noopener">hashcat.net/hashcat/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Mật khẩu bền hay yếu</h2>
+  <section class="lesson"><h2>Đo tốc độ trên máy bạn</h2><p>Chạy thử hai kiểu băm. Số lần thử mỗi giây của MD5 cao hơn bcrypt rất nhiều, đó là lý do không dùng MD5 cho mật khẩu.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>hashcat -b -m <i class="n">0</i>       <i class="c"># MD5</i>
+hashcat -b -m <i class="n">3200</i>    <i class="c"># bcrypt</i></code></pre></figure></section><section class="lesson"><h2>Lưu mật khẩu cho đúng</h2><p>Dùng thư viện có sẵn, đừng tự viết. Argon2id tự thêm salt, nên hai người cùng mật khẩu vẫn ra hai bản băm khác nhau.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> argon2 <i class="k">import</i> <i class="t">PasswordHasher</i>
+ph = <i class="f">PasswordHasher</i>()
+stored = ph.<i class="f">hash</i>(<i class="s">"correct horse battery staple"</i>)
+ph.<i class="f">verify</i>(stored, <i class="s">"correct horse battery staple"</i>)</code></pre></figure></section><section class="lesson"><h2>Quy tắc đặt mật khẩu</h2><p>Cho phép mật khẩu dài, chặn mật khẩu đã lộ, không bắt đổi định kỳ vô cớ.</p><figure><figcaption>hashcat</figcaption><pre tabindex="0"><code>Good   at least 15 characters, or a passkey
+Good   check against a list of leaked passwords
+Avoid  "must contain 1 symbol" on an 8-character password
+Avoid  forced change every 90 days</code></pre></figure></section>
+      <nav class="turn"><a href="metasploit.html">Ga trước<b>Metasploit</b></a><a href="ghidra.html">Ga sau<b>Ghidra</b></a></nav></div>
+</article>
+</body>
+</html>

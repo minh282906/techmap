@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's Encrypt | Bản đồ công nghệ</title>
+  <meta name="description" content="Ổ khóa HTTPS miễn phí cho mọi website.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/letsencrypt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/letsencrypt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/letsencrypt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Let's Encrypt | Bản đồ công nghệ">
+  <meta property="og:description" content="Ổ khóa HTTPS miễn phí cho mọi website.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/letsencrypt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Let's Encrypt</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Let's Encrypt</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/letsencrypt.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レッツエンクリプト</p>
+      <p class="lead">Ổ khóa HTTPS miễn phí cho mọi website.</p>
+<p class="open-app"><a href="../#doc-letsencrypt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/letsencrypt.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Tổ chức phi lợi nhuận cấp chứng chỉ TLS tự động. Nhờ nó trang cá nhân cũng có ổ khóa HTTPS mà không mất tiền.</p>
+      <section><h2>Lịch sử</h2><p>Tổ chức phi lợi nhuận ISRG công bố năm 2014, mở cho công chúng cuối năm 2015. Trước đó chứng chỉ thường phải mua.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Bật HTTPS</a><p>Dùng Certbot với Nginx; Thử gia hạn; Thời hạn đang ngắn dần</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Theo giao thức ACME, máy chủ phải chứng minh mình giữ tên miền bằng cách đặt một file trên web hoặc một bản ghi DNS. Đúng thì nhận chứng chỉ.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để công cụ tự gia hạn khi hết khoảng hai phần ba thời hạn. Từ 10/2/2027 chứng chỉ mặc định chỉ còn 64 ngày, nên lịch gia hạn cứng 60 ngày một lần là quá sát.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi website tự dựng trên VPS.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dùng Vercel, Netlify, Cloudflare, Caddy: họ tự lo chứng chỉ rồi.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Miễn phí cho mọi người</li><li>Cấp và gia hạn tự động</li><li>Mọi trình duyệt đều tin</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chứng chỉ ngắn hạn, phải tự động gia hạn</li><li>Chỉ xác nhận tên miền, không xác nhận công ty</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nơi cấp chứng chỉ HTTPS miễn phí</dd></div><div><dt>License</dt><dd>Dịch vụ miễn phí</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>HTTPS, TLS, SSL, certificate, ACME, Certbot, ISRG, CA, wildcard</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://letsencrypt.org" target="_blank" rel="noopener">letsencrypt.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="nginx.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a><a href="apache.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Bật HTTPS</h2>
+  <section class="lesson"><h2>Dùng Certbot với Nginx</h2><p>Web phải đang chạy ở cổng 80 và tên miền đã trỏ về server. Certbot sửa luôn cấu hình Nginx giúp bạn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo snap install --classic certbot
+sudo certbot --nginx -d example.com -d www.example.com</code></pre></figure></section><section class="lesson"><h2>Thử gia hạn</h2><p>Chạy thử không đổi gì. Lệnh này qua được thì yên tâm.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo certbot renew --dry-run</code></pre></figure></section><section class="lesson"><h2>Thời hạn đang ngắn dần</h2><p>Lịch Let's Encrypt công bố tháng 12/2025. Chứng chỉ ngắn hạn thì khóa bị lộ cũng mau hết giá trị.</p><figure><figcaption>Let's Encrypt</figcaption><pre tabindex="0"><code>Until now       90 days
+10 Feb 2027     64 days
+16 Feb 2028     45 days</code></pre></figure></section>
+      <nav class="turn"><a href="fail2ban.html">Ga trước<b>Fail2ban</b></a><a href="openssl.html">Ga sau<b>OpenSSL</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAP | Bản đồ công nghệ</title>
+  <meta name="description" content="Tự đi dạo khắp web của bạn và ghi lại chỗ hở.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/zap.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/zap.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ZAP | Bản đồ công nghệ">
+  <meta property="og:description" content="Tự đi dạo khắp web của bạn và ghi lại chỗ hở.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/zap.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">ZAP</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ZAP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/zap.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ザップ</p>
+      <p class="lead">Tự đi dạo khắp web của bạn và ghi lại chỗ hở.</p>
+<p class="open-app"><a href="../#doc-zap">Mở ga này trên bản đồ công nghệ</a> <a href="../en/zap.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Zed Attack Proxy. Tự đi qua các trang của web rồi báo chỗ cấu hình hở, thiếu header bảo vệ, có thể chèn mã. Cũng làm proxy để thử bằng tay như Burp Suite.</p>
+      <section><h2>Lịch sử</h2><p>Simon Bennetts ra mắt ZAP năm 2010 và dự án nhiều năm thuộc OWASP. Năm 2023 ZAP rời OWASP, từ năm 2024 được Checkmarx hỗ trợ nên giờ ghi là ZAP by Checkmarx.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ZAP</a><p>Quét nhẹ bằng Docker; Đọc mã kết thúc; Vá lỗi hay gặp: thiếu header</p></li></ol></section>
+      <section><h2>OWASP Top 10 bản 2025</h2><dl><div><dt>A01 Broken Access Control</dt><dd>Xem hoặc sửa được thứ không thuộc quyền mình.</dd></div><div><dt>A02 Security Misconfiguration</dt><dd>Để mặc định, mở thừa, quên tắt chế độ debug.</dd></div><div><dt>A03 Software Supply Chain Failures</dt><dd>Thư viện, công cụ build bị lỗi hoặc bị cài mã độc.</dd></div><div><dt>A04 Cryptographic Failures</dt><dd>Không mã hóa, hoặc dùng cách cũ như MD5.</dd></div><div><dt>A05 Injection</dt><dd>Dữ liệu người dùng chạy thành lệnh: SQL injection, XSS.</dd></div><div><dt>A06 Insecure Design</dt><dd>Sai từ lúc thiết kế, code đúng cũng không cứu được.</dd></div><div><dt>A07 Authentication Failures</dt><dd>Đăng nhập yếu, cho đoán mật khẩu thoải mái.</dd></div><div><dt>A08 Software or Data Integrity Failures</dt><dd>Tin bản cập nhật hoặc dữ liệu mà không kiểm tra nguồn.</dd></div><div><dt>A09 Security Logging and Alerting Failures</dt><dd>Bị tấn công mà không có log, không ai được báo.</dd></div><div><dt>A10 Mishandling of Exceptional Conditions</dt><dd>Gặp lỗi thì mở toang hoặc lộ thông tin.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Spider tìm các trang, rồi passive scan đọc các response. Active scan thì gửi dữ liệu tấn công thật, nên có thể tạo rác hoặc làm hỏng dữ liệu.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chạy baseline trong CI. Active scan chỉ chạy trên bản staging có dữ liệu giả. Báo nhầm thì ghi vào file cấu hình để lần sau bỏ qua.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quét web của mình tự động sau mỗi lần deploy lên staging.</dd></div><div><dt>Không nên dùng khi</dt><dd>Pentest chuyên sâu bằng tay: Burp Suite quen dùng hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn mở, đủ tính năng</li><li>Có sẵn image Docker để chạy trong CI</li><li>Kiểu quét baseline chỉ quan sát, không tấn công</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hay báo nhầm, phải đọc lại</li><li>Không tự hiểu lỗi phân quyền của riêng app bạn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ quét lỗ hổng web miễn phí</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>OWASP ZAP, Zed Attack Proxy, DAST, spider, baseline scan, Checkmarx, proxy</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.zaproxy.org" target="_blank" rel="noopener">www.zaproxy.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ZAP khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="burpsuite.html"><span class="code" aria-hidden="true">Z<b>01</b></span><span>Burp Suite</span></a></th>
+        <td data-l="Chọn ZAP khi">Miễn phí hoàn toàn, chạy tự động trong CI</td><td data-l="Chọn Burp Suite khi">Kiểm thử bằng tay, đi làm pentest</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ZAP</h2>
+  <section class="lesson"><h2>Quét nhẹ bằng Docker</h2><p>Baseline đi qua web khoảng một phút, chỉ đọc chứ không tấn công. Đổi địa chỉ thành web của bạn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+  -t https://staging.example.com</code></pre></figure></section><section class="lesson"><h2>Đọc mã kết thúc</h2><p>CI dựa vào số này để cho qua hay dừng lại.</p><figure><figcaption>ZAP</figcaption><pre tabindex="0"><code>0   no problems
+1   at least one FAIL
+2   at least one WARN, no FAIL
+3   the scan itself went wrong</code></pre></figure></section><section class="lesson"><h2>Vá lỗi hay gặp: thiếu header</h2><p>Vài dòng trong Nginx xử lý được nhiều cảnh báo. CSP cần thử kỹ vì có thể chặn nhầm script của chính bạn.</p><figure><figcaption>ZAP</figcaption><pre tabindex="0"><code>add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Content-Security-Policy "default-src 'self'" always;</code></pre></figure></section>
+      <nav class="turn"><a href="burpsuite.html">Ga trước<b>Burp Suite</b></a><a href="sqlmap.html">Ga sau<b>sqlmap</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailscale | Tech map</title>
+  <meta name="description" content="All your machines, as if in the same room.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tailscale.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/tailscale.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tailscale.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Tailscale | Tech map">
+  <meta property="og:description" content="All your machines, as if in the same room.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tailscale.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Tailscale</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Tailscale</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/tailscale.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">テイルスケール</p>
+      <p class="lead">All your machines, as if in the same room.</p>
+<p class="open-app"><a href="../?lang=en#doc-tailscale">Open this station on the tech map</a> <a href="../vi/tailscale.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Built on WireGuard, but it handles the keys, finds a way through NAT and takes care of sign-in. Install it on a laptop, phone and server and they see each other as if on one network.</p>
+      <section><h2>History</h2><p>Founded in Toronto in 2019 by former Google employees.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Tailscale</a><p>Installing on Linux; Reaching another machine; Closing SSH to the Internet</p></li></ol></section>
+      <section><h2>How it works</h2><p>The company's server only exchanges public keys and addresses. Data travels directly between machines, or through a relay when it can't, still encrypted end to end.</p></section>
+      <section><h2>In practice</h2><p>Write access rules so each person reaches only what they need. Turn on two-factor sign-in, because losing that account means losing the whole network.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reaching a home PC, private server or AI machine from anywhere.</dd></div><div><dt>Avoid it when</dt><dd>Keeping everything yourself: plain WireGuard, or Headscale.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No ports to open</li><li>Sign in with an account you already have</li><li>A free Personal plan for up to 6 people</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Coordination is the company's service</li><li>The free plan is for non-commercial use</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Mesh VPN</dd></div><div><dt>License</dt><dd>BSD-3-Clause, commercial service</dd></div><div><dt>Technical keywords</dt><dd>VPN, tailnet, WireGuard, MagicDNS, exit node, Headscale, ACL, zero trust, NAT traversal</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://tailscale.com/docs" target="_blank" rel="noopener">tailscale.com/docs</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="wireguard.html"><span style="--c:#a52f5d" class="code" aria-hidden="true">Z<b>18</b></span><span>WireGuard</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Tailscale when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wireguard.html"><span class="code" aria-hidden="true">Z<b>18</b></span><span>WireGuard</span></a></th>
+        <td data-l="Pick Tailscale when">Many devices, working right away</td><td data-l="Pick WireGuard when">A few machines under your full control</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Tailscale</h2>
+  <section class="lesson"><h2>Installing on Linux</h2><p>The <code>up</code> command prints a sign-in link. On Windows, macOS and phones, install the app.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre></figure></section><section class="lesson"><h2>Reaching another machine</h2><p>Use the machine's name; no address to remember.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tailscale status
+ssh me@home-server
+curl http://home-server:<i class="n">3000</i></code></pre></figure></section><section class="lesson"><h2>Closing SSH to the Internet</h2><p>Once you can reach the server over Tailscale, allow SSH only from the private network. Keep one session open while testing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo ufw allow <i class="k">in</i> on tailscale0 to any port <i class="n">22</i>
+sudo ufw delete allow <i class="t">OpenSSH</i>
+sudo ufw status</code></pre></figure></section>
+      <nav class="turn"><a href="wireguard.html">Previous station<b>WireGuard</b></a><a href="oauth.html">Next station<b>OAuth 2.0 & OpenID Connect</b></a></nav></div>
+</article>
+</body>
+</html>

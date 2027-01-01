@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gitleaks | Tech map</title>
+  <meta name="description" content="Catches passwords before they reach GitHub.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gitleaks.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/gitleaks.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gitleaks.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gitleaks | Tech map">
+  <meta property="og:description" content="Catches passwords before they reach GitHub.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gitleaks.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Gitleaks</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gitleaks</h1></div>
+      <p class="kana" lang="ja">ギットリークス</p>
+      <p class="lead">Catches passwords before they reach GitHub.</p>
+<p class="open-app"><a href="../?lang=en#doc-gitleaks">Open this station on the tech map</a> <a href="../vi/gitleaks.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Scans the whole Git history for API keys, passwords and tokens. As a pre-commit hook it stops them before they are committed.</p>
+      <section><h2>History</h2><p>Zach Rice wrote Gitleaks in 2018. He now considers it feature complete, ships only security patches and has moved his effort to Betterleaks.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Gitleaks</a><p>Scanning a repo; Blocking before the commit; When a key is already pushed</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each rule is a regular expression for one kind of key, plus a measure of how random the string is to cut false alarms.</p></section>
+      <section><h2>In practice</h2><p>Treat a pushed key as leaked: revoke it and create a new one first, then clean the Git history. Deleting it in a new commit isn't enough, because the old commit remains.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Every repo, especially one about to go public.</dd></div><div><dt>Avoid it when</dt><dd>Somewhere to store an app's secrets: Vault or your host's secrets.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast, a single binary</li><li>Checks old commits too</li><li>Easy to add to pre-commit</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Finds keys but can't revoke them for you</li><li>Security fixes only; the author moved on to Betterleaks</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Secret scanner</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Secret scanning, API key, pre-commit, Betterleaks, TruffleHog, .env, token</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">github.com/gitleaks/gitleaks</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Gitleaks</h2>
+  <section class="lesson"><h2>Scanning a repo</h2><p>The first command scans commit history, the second scans files in a folder.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gitleaks git -v
+gitleaks dir -v .</code></pre></figure></section><section class="lesson"><h2>Blocking before the commit</h2><p>Add this file to the repo root and run <code>pre-commit install</code> once.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># .pre-commit-config.yaml</i>
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.<i class="n">30.1</i>
+    hooks:
+      - id: gitleaks</code></pre></figure></section><section class="lesson"><h2>When a key is already pushed</h2><p>Follow this order. Bots find leaked keys on GitHub within minutes.</p><figure><figcaption>Gitleaks</figcaption><pre tabindex="0"><code>1. Revoke the key at the provider
+2. Create a new key, store it outside the repo
+3. Check the provider's logs for strange use
+4. Remove it from Git history
+5. Add .env to .gitignore</code></pre></figure></section>
+      <nav class="turn"><a href="trivy.html">Previous station<b>Trivy</b></a><a href="wazuh.html">Next station<b>Wazuh</b></a></nav></div>
+</article>
+</body>
+</html>

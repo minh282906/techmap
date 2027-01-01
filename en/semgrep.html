@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semgrep | Tech map</title>
+  <meta name="description" content="Searches for risky code like text search that knows syntax.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/semgrep.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/semgrep.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/semgrep.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Semgrep | Tech map">
+  <meta property="og:description" content="Searches for risky code like text search that knows syntax.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/semgrep.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Semgrep</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Semgrep</h1></div>
+      <p class="kana" lang="ja">セムグレップ</p>
+      <p class="lead">Searches for risky code like text search that knows syntax.</p>
+<p class="open-app"><a href="../?lang=en#doc-semgrep">Open this station on the tech map</a> <a href="../vi/semgrep.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads source code without running it and compares it with rules to find security bugs. Rules look much like real code, so adding your own is fairly easy.</p>
+      <section><h2>History</h2><p>It grew out of an internal Facebook tool. The company r2c turned it into Semgrep in 2020 and later took the product's name.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Semgrep</a><p>Installing and scanning; Writing your own rule; Fixing what it finds</p></li></ol></section>
+      <section><h2>How it works</h2><p>Semgrep parses code into a syntax tree and matches patterns against it, so different spacing or variable names still match.</p></section>
+      <section><h2>In practice</h2><p>Start with ready-made rules and report only on new code. Each time you fix a security bug, add a rule so it can't come back.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Blocking recurring mistakes as soon as a pull request opens.</dd></div><div><dt>Avoid it when</dt><dd>A public GitHub repo that needs deep data-flow analysis: CodeQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast, on your machine or in CI</li><li>Rules are easy to read and write</li><li>Supports many languages</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Analysis across files is in the paid version</li><li>Some false alarms</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Static analysis (SAST)</dd></div><div><dt>License</dt><dd>LGPL-2.1</dd></div><div><dt>Technical keywords</dt><dd>SAST, static analysis, rule, pattern, Semgrep Community Edition, Opengrep, CI</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.semgrep.dev" target="_blank" rel="noopener">docs.semgrep.dev</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Semgrep when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="codeql.html"><span class="code" aria-hidden="true">Z<b>10</b></span><span>CodeQL</span></a></th>
+        <td data-l="Pick Semgrep when">You want speed and your own rules</td><td data-l="Pick CodeQL when">You have a public GitHub repo and want deep analysis</td></tr><tr><th scope="row"><a href="sonarqube.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>10</b></span><span>SonarQube</span></a></th>
+        <td data-l="Pick Semgrep when">Security first, with your own rules</td><td data-l="Pick SonarQube when">Overall code quality with a dashboard</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Semgrep</h2>
+  <section class="lesson"><h2>Installing and scanning</h2><p>Run it from the project root. The first run downloads the rules.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pipx install semgrep
+semgrep scan --config auto</code></pre></figure></section><section class="lesson"><h2>Writing your own rule</h2><p>This rule catches every <code>subprocess</code> call with <code>shell=True</code>. <code>...</code> stands for any arguments.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>rules:
+  - id: no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: <i class="t">User</i> input could run <i class="k">as</i> a command. <i class="t">Pass</i> a list instead.
+    pattern: subprocess.$<i class="f">FUNC</i>(..., shell=<i class="k">True</i>, ...)</code></pre></figure></section><section class="lesson"><h2>Fixing what it finds</h2><p>Pass a list instead of one command string, and a strange file name can no longer become a command.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Found</i>
+subprocess.<i class="f">run</i>(f<i class="s">"convert {name} out.png"</i>, shell=<i class="k">True</i>)
+<i class="c"># Fixed</i>
+subprocess.<i class="f">run</i>([<i class="s">"convert"</i>, name, <i class="s">"out.png"</i>], check=<i class="k">True</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="ghidra.html">Previous station<b>Ghidra</b></a><a href="codeql.html">Next station<b>CodeQL</b></a></nav></div>
+</article>
+</body>
+</html>

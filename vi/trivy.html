@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivy | Bản đồ công nghệ</title>
+  <meta name="description" content="Soi image Docker trước khi mang đi chạy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/trivy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/trivy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/trivy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Trivy | Bản đồ công nghệ">
+  <meta property="og:description" content="Soi image Docker trước khi mang đi chạy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/trivy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Trivy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Trivy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/trivy.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トリビー</p>
+      <p class="lead">Soi image Docker trước khi mang đi chạy.</p>
+<p class="open-app"><a href="../#doc-trivy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/trivy.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Một lệnh để tìm lỗ hổng trong image Docker, thư mục dự án, repo Git và cụm Kubernetes. Cũng tìm secret bị lộ, cấu hình sai và xuất được danh sách thành phần SBOM.</p>
+      <section><h2>Lịch sử</h2><p>Teppei Fukuda viết Trivy năm 2019, Aqua Security nhận về phát triển. Ngày 19/3/2026 kẻ tấn công phát hành bản 0.69.4 chứa mã độc và đổi các tag của GitHub Action, sau vài giờ thì bị gỡ.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Trivy</a><p>Quét image và thư mục; Chỉ chặn lỗi đáng chặn; Giảm lỗ hổng từ gốc; Bài học chuỗi cung ứng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Trivy đọc danh sách gói trong từng lớp của image rồi so với database lỗ hổng tải về máy. Nó không cần chạy image.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng <code>--ignore-unfixed</code> để chỉ thấy lỗi vá được. Trong CI, ghim action theo mã commit đầy đủ chứ không theo tag, vì tag có thể bị người khác đổi.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quét image trước khi đẩy lên registry.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần gợi ý sửa và theo dõi tập trung: Snyk.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Một file chạy, không cần tài khoản</li><li>Quét được rất nhiều loại đối tượng</li><li>Dễ đưa vào CI</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Báo cả lỗi chưa có bản vá, phải lọc</li><li>Từng bị tấn công chuỗi cung ứng tháng 3/2026</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Máy quét container, thư viện, cấu hình</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Container scanning, CVE, SBOM, IaC, misconfiguration, Aqua Security, Kubernetes, tfsec</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener">github.com/aquasecurity/trivy</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Trivy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="snyk.html"><span class="code" aria-hidden="true">Z<b>11</b></span><span>Snyk</span></a></th>
+        <td data-l="Chọn Trivy khi">Miễn phí, chạy tại chỗ, mạnh về container</td><td data-l="Chọn Snyk khi">Theo dõi nhiều repo, có gợi ý sửa</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Trivy</h2>
+  <section class="lesson"><h2>Quét image và thư mục</h2><p>Lần đầu Trivy tải database lỗ hổng nên hơi lâu.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>trivy image my-app:latest
+trivy fs --scanners vuln,secret,misconfig .</code></pre></figure></section><section class="lesson"><h2>Chỉ chặn lỗi đáng chặn</h2><p>Mức cao, đã có bản vá thì mới làm CI dừng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code <i class="n">1</i> my-app:latest</code></pre></figure></section><section class="lesson"><h2>Giảm lỗ hổng từ gốc</h2><p>Image nền càng nhỏ càng ít thứ để hở. Chạy bằng người dùng thường thay vì root.</p><figure><figcaption>Trivy</figcaption><pre tabindex="0"><code><i class="k">FROM</i> node:<i class="n">24</i>-alpine
+<i class="k">WORKDIR</i> /app
+<i class="k">COPY</i> <i class="k">package</i>*.json ./
+<i class="k">RUN</i> npm ci --omit=dev
+<i class="k">COPY</i> . .
+USER node
+<i class="k">CMD</i> [<i class="s">"node"</i>, <i class="s">"server.js"</i>]</code></pre></figure></section><section class="lesson"><h2>Bài học chuỗi cung ứng</h2><p>Công cụ bảo mật cũng có thể bị đầu độc. Ghim theo mã commit thì tag bị đổi cũng không ảnh hưởng bạn.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># A tag can be moved to other code</i>
+- uses: some-org/some-action@v1
+<i class="c"># A full commit hash always means the same code</i>
+- uses: some-org/some-action@&lt;<i class="n">40</i>-character commit hash></code></pre></figure></section>
+      <nav class="turn"><a href="snyk.html">Ga trước<b>Snyk</b></a><a href="gitleaks.html">Ga sau<b>Gitleaks</b></a></nav></div>
+</article>
+</body>
+</html>

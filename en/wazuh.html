@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wazuh | Tech map</title>
+  <meta name="description" content="A guard room with every machine's camera on one screen.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/wazuh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/wazuh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wazuh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Wazuh | Tech map">
+  <meta property="og:description" content="A guard room with every machine's camera on one screen.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/wazuh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Wazuh</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Wazuh</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ワズー</p>
+      <p class="lead">A guard room with every machine's camera on one screen.</p>
+<p class="open-app"><a href="../?lang=en#doc-wazuh">Open this station on the tech map</a> <a href="../vi/wazuh.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Installs a small agent on each machine, gathers logs in one place and alerts you to odd signs: repeated failed logins, changed system files, vulnerable software.</p>
+      <section><h2>History</h2><p>Forked from the OSSEC project in 2015. Version 5.0 came out in December 2026.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Understanding Wazuh</a><p>Four parts; How big a server; When an alert comes in</p></li></ol></section>
+      <section><h2>How it works</h2><p>Agents send events to the manager, which checks them against rules. The indexer stores them for searching and the dashboard shows them.</p></section>
+      <section><h2>In practice</h2><p>Start with a few important machines, silence noisy rules and then expand. An alert nobody reads is no alert at all.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies with many machines that need evidence for security audits.</dd></div><div><dt>Avoid it when</dt><dd>A single VPS: Fail2ban and regular updates are enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free, self-hosted, and the data stays with you</li><li>SIEM and XDR in one package</li><li>Covers Linux, Windows, macOS and cloud</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs a decent server and time to tune</li><li>Default settings produce many needless alerts</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>SIEM and XDR platform</dd></div><div><dt>License</dt><dd>GPL-2.0, AGPL-3.0, Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>SIEM, XDR, agent, log, file integrity monitoring, OSSEC, SOC, compliance</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://documentation.wazuh.com" target="_blank" rel="noopener">documentation.wazuh.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Wazuh when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fail2ban.html"><span class="code" aria-hidden="true">Z<b>15</b></span><span>Fail2ban</span></a></th>
+        <td data-l="Pick Wazuh when">Many machines seen from one place</td><td data-l="Pick Fail2ban when">One server that only needs password guessing blocked</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Understanding Wazuh</h2>
+  <section class="lesson"><h2>Four parts</h2><p>Three central parts live on a server, and an agent lives on each machine you watch.</p><figure><figcaption>Wazuh</figcaption><pre tabindex="0"><code>agent       on each machine, sends events
+manager     checks events against rules
+indexer     stores and searches
+dashboard   web page on port 443</code></pre></figure></section><section class="lesson"><h2>How big a server</h2><p>For up to 25 agents on one server, the docs suggest 4 vCPU, 8 GB RAM and 120 GB of disk. Ubuntu 24.04 or later is the easy choice.</p><figure><figcaption>Wazuh</figcaption><pre tabindex="0"><code>Agents    vCPU   RAM     Disk
+1-25      4      8 GB    120 GB
+26-50     8      16 GB   160 GB
+51-100    8      16 GB   230 GB</code></pre></figure></section><section class="lesson"><h2>When an alert comes in</h2><p>With the steps ready you won't panic. Don't switch the machine off at once, because traces in memory would be lost.</p><figure><figcaption>Wazuh</figcaption><pre tabindex="0"><code>1. Is it real? Check who, when, from where
+2. Contain: cut the machine off the network
+3. Keep evidence: copy logs and a disk snapshot
+4. Fix the cause, change affected passwords
+5. Write down what happened and what changes</code></pre></figure></section>
+      <nav class="turn"><a href="gitleaks.html">Previous station<b>Gitleaks</b></a><a href="fail2ban.html">Next station<b>Fail2ban</b></a></nav></div>
+</article>
+</body>
+</html>

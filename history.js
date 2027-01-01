@@ -151,6 +151,29 @@ const HISTORY = {
   "copilot-cli": ["Ra bản thử tháng 9/2025, thay cho gh copilot, tiện ích cũ chỉ gợi ý và giải thích lệnh.", "Previewed in September 2025, replacing gh copilot, an older add-on that only suggested and explained commands."],
   "ms-copilot": ["Bắt đầu là Bing Chat tháng 2/2023, đổi tên thành Copilot tháng 11/2023. Cuối 2026, Microsoft gộp bản cá nhân với app Microsoft 365 Copilot thành một app.", "It began as Bing Chat in February 2023 and was renamed Copilot in November 2023. In late 2026 Microsoft merged the personal version and the Microsoft 365 Copilot app into one."],
   lean: ["Leonardo de Moura bắt đầu viết Lean năm 2013. Lean 4 được làm từ năm 2018, bản 4.0 chính thức ra tháng 9/2023. Cũng năm 2023, tổ chức phi lợi nhuận Lean FRO ra đời để phát triển Lean. AWS dùng Lean để kiểm chứng Cedar, ngôn ngữ phân quyền của họ, còn AlphaProof của Google DeepMind dùng Lean để giải toán.", "Leonardo de Moura started Lean in 2013. Work on Lean 4 began in 2018, and version 4.0 was officially released in September 2023. The non-profit Lean FRO was founded that same year to develop it. AWS uses Lean to verify Cedar, its authorisation language, and Google DeepMind's AlphaProof uses Lean to solve maths problems."],
+  burpsuite: ["Dafydd Stuttard viết Burp từ đầu những năm 2000, sau đó lập công ty PortSwigger để phát triển nó.", "Dafydd Stuttard wrote Burp in the early 2000s and later founded PortSwigger to develop it."],
+  zap: ["Simon Bennetts ra mắt ZAP năm 2010 và dự án nhiều năm thuộc OWASP. Năm 2023 ZAP rời OWASP, từ năm 2024 được Checkmarx hỗ trợ nên giờ ghi là ZAP by Checkmarx.", "Simon Bennetts released ZAP in 2010 and it spent years as an OWASP project. It left OWASP in 2023 and has been backed by Checkmarx since 2024, hence the name ZAP by Checkmarx."],
+  sqlmap: ["Dự án bắt đầu năm 2006, do Bernardo Damele và Miroslav Stampar phát triển.", "The project began in 2006 and was developed by Bernardo Damele and Miroslav Stampar."],
+  nmap: ["Gordon Lyon, biệt danh Fyodor, công bố Nmap năm 1997 trên tạp chí Phrack.", "Gordon Lyon, known as Fyodor, published Nmap in Phrack magazine in 1997."],
+  wireshark: ["Gerald Combs phát hành năm 1998 với tên Ethereal, đổi thành Wireshark năm 2006 vì vướng quyền thương hiệu.", "Gerald Combs released it in 1998 as Ethereal. It became Wireshark in 2006 because of trademark rights."],
+  metasploit: ["HD Moore bắt đầu dự án năm 2003. Rapid7 mua lại năm 2009 và tiếp tục duy trì bản mã nguồn mở.", "HD Moore started the project in 2003. Rapid7 bought it in 2009 and still maintains the open-source version."],
+  hashcat: ["Jens Steube phát triển hashcat và mở mã nguồn cuối năm 2015.", "Jens Steube developed hashcat and made it open source at the end of 2015."],
+  ghidra: ["Cơ quan An ninh Quốc gia Mỹ (NSA) viết để dùng nội bộ, công bố miễn phí tháng 3/2019 rồi mở mã nguồn.", "The US National Security Agency wrote it for internal use, released it free in March 2019 and then opened the source."],
+  semgrep: ["Bắt nguồn từ một công cụ nội bộ của Facebook. Công ty r2c phát triển thành Semgrep từ năm 2020, sau đổi tên công ty theo sản phẩm.", "It grew out of an internal Facebook tool. The company r2c turned it into Semgrep in 2020 and later took the product's name."],
+  codeql: ["Do công ty Semmle, tách ra từ Đại học Oxford, làm ra. GitHub mua Semmle năm 2019.", "Built by Semmle, a spin-off from the University of Oxford. GitHub bought Semmle in 2019."],
+  snyk: ["Thành lập năm 2015, Guy Podjarny là một trong các nhà sáng lập.", "Founded in 2015, with Guy Podjarny among the founders."],
+  trivy: ["Teppei Fukuda viết Trivy năm 2019, Aqua Security nhận về phát triển. Ngày 19/3/2026 kẻ tấn công phát hành bản 0.69.4 chứa mã độc và đổi các tag của GitHub Action, sau vài giờ thì bị gỡ.", "Teppei Fukuda wrote Trivy in 2019 and Aqua Security took over development. On 19 March 2026 attackers published a malicious version 0.69.4 and moved the GitHub Action's tags. Both were removed within hours."],
+  gitleaks: ["Zach Rice viết Gitleaks năm 2018. Giờ tác giả coi nó đã đủ tính năng, chỉ phát hành bản vá bảo mật và chuyển sức sang Betterleaks.", "Zach Rice wrote Gitleaks in 2018. He now considers it feature complete, ships only security patches and has moved his effort to Betterleaks."],
+  wazuh: ["Tách ra từ dự án OSSEC năm 2015. Bản 5.0 ra tháng 12/2026.", "Forked from the OSSEC project in 2015. Version 5.0 came out in December 2026."],
+  fail2ban: ["Cyril Jaquier viết bản đầu năm 2004, nay do cộng đồng duy trì.", "Cyril Jaquier wrote the first version in 2004. The community maintains it now."],
+  letsencrypt: ["Tổ chức phi lợi nhuận ISRG công bố năm 2014, mở cho công chúng cuối năm 2015. Trước đó chứng chỉ thường phải mua.", "The non-profit ISRG announced it in 2014 and opened it to the public at the end of 2015. Before that, certificates usually cost money."],
+  openssl: ["Ra đời năm 1998 từ thư viện SSLeay. Lỗ hổng Heartbleed năm 2014 làm lộ bộ nhớ của rất nhiều server và khiến thế giới chú ý tới việc tài trợ cho mã nguồn mở.", "It began in 1998 from the SSLeay library. The Heartbleed bug of 2014 exposed the memory of a great many servers and drew attention to funding open source."],
+  wireguard: ["Jason Donenfeld thiết kế. Được đưa vào nhân Linux từ bản 5.6, tháng 3/2020.", "Designed by Jason Donenfeld. It has been part of the Linux kernel since version 5.6 in March 2020."],
+  tailscale: ["Công ty thành lập năm 2019 ở Toronto, các nhà sáng lập từng làm ở Google.", "Founded in Toronto in 2019 by former Google employees."],
+  oauth: ["OAuth 1.0 ra năm 2007, bản 2.0 thành chuẩn RFC 6749 năm 2012, OpenID Connect ra năm 2014. OAuth 2.1 gom các khuyến nghị bảo mật vào một bản, hiện vẫn là bản nháp.", "OAuth 1.0 appeared in 2007, 2.0 became RFC 6749 in 2012 and OpenID Connect followed in 2014. OAuth 2.1, which folds in the security advice, is still a draft."],
+  passkey: ["WebAuthn thành chuẩn W3C năm 2019. Năm 2022 Apple, Google và Microsoft cùng cam kết hỗ trợ, tên passkey phổ biến từ đó.", "WebAuthn became a W3C standard in 2019. In 2022 Apple, Google and Microsoft jointly committed to support it, and the name passkey caught on."],
+  bitwarden: ["Kyle Spearrin ra mắt năm 2016.", "Kyle Spearrin launched it in 2016."],
+  hostinger: ["Bắt đầu tháng 11/2004 ở Kaunas, Litva với tên Hosting Media. Trụ sở nay ở Vilnius. Công cụ Hostinger Horizons đã gộp vào Hostinger AI Builder.", "It started in November 2004 in Kaunas, Lithuania, as Hosting Media and is now based in Vilnius. Its Hostinger Horizons tool has been merged into Hostinger AI Builder."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -385,6 +408,40 @@ const SAME_JOB = [
   ]]]
 ];
 const TABLES = {
+  "burpsuite": [["Ngành bảo mật chia thế nào", "How the security field is divided", [
+    ["An toàn thông tin", "Khái niệm rộng nhất: giữ thông tin bí mật, đúng và luôn dùng được, kể cả giấy tờ.", "The widest idea: keeping information secret, correct and available, paper included."],
+    ["An ninh mạng", "Phần lo cho hệ thống, mạng và dữ liệu số. Ngoài đời hai tên hay dùng lẫn.", "The part covering systems, networks and digital data. People often mix the two names."],
+    ["NIST CSF 2.0", "Chia theo việc: quản trị, nhận diện, bảo vệ, phát hiện, ứng phó, khôi phục.", "Divides by activity: Govern, Identify, Protect, Detect, Respond, Recover."],
+    ["CISSP", "Chứng chỉ của ISC2, chia 8 mảng: quản lý rủi ro, tài sản, kiến trúc, mạng, danh tính và quyền, kiểm thử, vận hành, phát triển phần mềm.", "An ISC2 certificate with 8 domains: risk management, assets, architecture, networks, identity and access, testing, operations, software development."]
+  ]], ["Các vai hay gặp", "Common roles", [
+    ["Mũ trắng", "Thử tấn công khi được phép rồi báo để sửa.", "Attacks with permission and reports what to fix."],
+    ["Mũ đen", "Tấn công trái phép để trục lợi hoặc phá.", "Attacks illegally for profit or damage."],
+    ["Red team", "Đóng vai kẻ tấn công để thử cả tổ chức.", "Plays the attacker to test a whole organisation."],
+    ["Blue team", "Canh gác, phát hiện và ứng phó.", "Watches, detects and responds."],
+    ["Bug bounty", "Công ty trả thưởng cho người báo lỗ hổng theo luật họ đặt ra.", "Companies pay people who report holes under published rules."]
+  ]]],
+  "zap": [["OWASP Top 10 bản 2025", "OWASP Top 10, 2025 edition", [
+    ["A01 Broken Access Control", "Xem hoặc sửa được thứ không thuộc quyền mình.", "Reading or changing things you have no right to."],
+    ["A02 Security Misconfiguration", "Để mặc định, mở thừa, quên tắt chế độ debug.", "Defaults left on, too much exposed, debug mode forgotten."],
+    ["A03 Software Supply Chain Failures", "Thư viện, công cụ build bị lỗi hoặc bị cài mã độc.", "Libraries or build tools that are flawed or poisoned."],
+    ["A04 Cryptographic Failures", "Không mã hóa, hoặc dùng cách cũ như MD5.", "No encryption, or outdated methods such as MD5."],
+    ["A05 Injection", "Dữ liệu người dùng chạy thành lệnh: SQL injection, XSS.", "User data that runs as commands: SQL injection, XSS."],
+    ["A06 Insecure Design", "Sai từ lúc thiết kế, code đúng cũng không cứu được.", "Wrong by design, so correct code can't save it."],
+    ["A07 Authentication Failures", "Đăng nhập yếu, cho đoán mật khẩu thoải mái.", "Weak sign-in that allows endless guessing."],
+    ["A08 Software or Data Integrity Failures", "Tin bản cập nhật hoặc dữ liệu mà không kiểm tra nguồn.", "Trusting updates or data without checking the source."],
+    ["A09 Security Logging and Alerting Failures", "Bị tấn công mà không có log, không ai được báo.", "Attacks leave no log and alert no one."],
+    ["A10 Mishandling of Exceptional Conditions", "Gặp lỗi thì mở toang hoặc lộ thông tin.", "Errors that leave things open or reveal details."]
+  ]]],
+  "openrouter": [["Các nơi bán API chạy nhiều model", "Services that sell one API for many models", [
+    ["OpenRouter", "Cổng trung gian: một khóa API, chuyển request tới nhiều hãng và so giá.", "A gateway: one API key, requests passed to many providers, prices compared."],
+    ["Together AI, Fireworks AI, DeepInfra", "Tự chạy model mở trên GPU của họ, có cả tinh chỉnh model.", "Run open models on their own GPUs and offer fine-tuning."],
+    ["Groq, Cerebras", "Chip tự làm, mạnh về tốc độ trả lời. Groq khác Grok của xAI.", "Their own chips, known for fast replies. Groq is not xAI's Grok."],
+    ["Replicate", "Mạnh về model ảnh, video, âm thanh, trả theo lượt chạy.", "Strong on image, video and audio models, paid per run."],
+    ["Venice", "Thiên về riêng tư. Có 11 mục GLM, chỉ 2 mục gắn nhãn Unrestricted (ít từ chối hơn).", "Focused on privacy. Lists 11 GLM entries; only 2 are labelled Unrestricted, meaning they refuse less."],
+    ["Hugging Face Inference Providers", "Gọi nhiều nhà cung cấp qua tài khoản Hugging Face.", "Reach many providers through a Hugging Face account."],
+    ["Amazon Bedrock, Google Cloud, Microsoft Foundry", "Nhiều model trong cloud lớn, tiện khi công ty đã dùng cloud đó.", "Many models inside a big cloud, handy if your company already uses it."],
+    ["Khi chọn", "So giá, tốc độ, nơi đặt máy và việc họ có lưu câu hỏi của bạn không. Model bị gỡ bớt từ chối thì app của bạn phải tự lo phần kiểm duyệt.", "Compare price, speed, location and whether your prompts are stored. With a model that refuses less, moderation becomes your app's job."]
+  ]]],
   aistudio: [["Các loại model thử được", "Models you can try", [
     ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
     ["Live", "Nói chuyện và dịch trực tiếp bằng giọng nói: Gemini Live 1, Gemini 4 Live Translate.", "Real-time voice conversation and translation: Gemini Live 1, Gemini 4 Live Translate."],
@@ -837,6 +894,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",
   "Mới học, máy nào cũng được": "Learning, on any computer", "Windows, cần desktop Linux mượt": "Windows, smooth Linux desktop", "Windows Pro, chạy nền, viết script": "Windows Pro, background or scripted", "Windows, chỉ cần gõ lệnh Linux": "Windows, Linux commands only", "Mac, cần Windows": "Mac, needs Windows", "Một máy để riêng làm server": "A spare machine as a server", "Cả nhóm cần máy ảo giống nhau": "A team needing identical machines",
   "App điện thoại": "Phone app", "Mang việc qua lại": "Moving work across", "Codex CLI, extension IDE": "Codex CLI, IDE extension", "App ChatGPT trên máy tính": "ChatGPT desktop app", "Codex Cloud trên web, điện thoại": "Codex Cloud on web and phone", "Nên chọn": "Which to choose",
   "Cài ở đâu": "Where to install it",

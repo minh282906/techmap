@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sqlmap | Tech map</title>
+  <meta name="description" content="Checks whether your input box leads straight to the database.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sqlmap.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sqlmap.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlmap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="sqlmap | Tech map">
+  <meta property="og:description" content="Checks whether your input box leads straight to the database.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sqlmap.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">sqlmap</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>sqlmap</h1></div>
+      <p class="kana" lang="ja">エスキューエルマップ</p>
+      <p class="lead">Checks whether your input box leads straight to the database.</p>
+<p class="open-app"><a href="../?lang=en#doc-sqlmap">Open this station on the tech map</a> <a href="../vi/sqlmap.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Tries many ways of injecting SQL into a parameter to see whether outsiders can control the database. Site owners use it to prove a bug is real and to check that the fix works.</p>
+      <section><h2>History</h2><p>The project began in 2006 and was developed by Bernardo Damele and Miroslav Stampar.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Understanding and fixing SQL injection</a><p>Where the bug is; The fix; Testing it on your own machine</p></li></ol></section>
+      <section><h2>How it works</h2><p>SQL injection happens when an app pastes user input into an SQL string. sqlmap compares responses as the parameter changes to infer whether the SQL changed too.</p></section>
+      <section><h2>In practice</h2><p>The real fix is parameterised queries everywhere, not filtering characters. Give the app's database account only the rights it needs, so a hole does less damage.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Checking your own app locally or on staging with fake data.</dd></div><div><dt>Avoid it when</dt><dd>Running it against production, or any site that isn't yours.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Recognises many kinds of database</li><li>Open source and runs from the command line</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Sends a lot of requests and can slow things down or damage data</li><li>Covers only one kind of bug</li><li>Illegal to use without permission</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>SQL injection testing tool</dd></div><div><dt>License</dt><dd>GPL-2.0 or commercial</dd></div><div><dt>Technical keywords</dt><dd>SQL injection, SQLi, parameterized query, prepared statement, pentest</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://sqlmap.org" target="_blank" rel="noopener">sqlmap.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Understanding and fixing SQL injection</h2>
+  <section class="lesson"><h2>Where the bug is</h2><p>User input is pasted straight into the SQL. Typing a single quote changes what the statement means.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Hole</i>
+cur.<i class="f">execute</i>(<i class="s">"SELECT * FROM users WHERE email = '"</i> + email + <i class="s">"'"</i>)</code></pre></figure></section><section class="lesson"><h2>The fix</h2><p>Send the SQL and the data separately. The database always treats data as data, never as commands.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Python, psycopg</i>
+cur.<i class="f">execute</i>(<i class="s">"SELECT * FROM users WHERE email = %s"</i>, (email,))</code></pre></figure><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// Node.js, pg</i>
+<i class="k">await</i> pool.<i class="f">query</i>(<i class="s">'SELECT * FROM users WHERE email = $1'</i>, [email]);</code></pre></figure></section><section class="lesson"><h2>Testing it on your own machine</h2><p>Run the app with fake data and let sqlmap try. Before the fix it reports the parameter as injectable; afterwards it doesn't.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sqlmap -u <i class="s">"http://localhost:3000/users?email=a@example.com"</i> --batch</code></pre></figure></section>
+      <nav class="turn"><a href="zap.html">Previous station<b>ZAP</b></a><a href="nmap.html">Next station<b>Nmap</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sqlmap | Bản đồ công nghệ</title>
+  <meta name="description" content="Kiểm tra ô nhập của bạn có dẫn thẳng vào database không.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/sqlmap.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sqlmap.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlmap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="sqlmap | Bản đồ công nghệ">
+  <meta property="og:description" content="Kiểm tra ô nhập của bạn có dẫn thẳng vào database không.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/sqlmap.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">sqlmap</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>sqlmap</h1></div>
+      <p class="kana" lang="ja">エスキューエルマップ</p>
+      <p class="lead">Kiểm tra ô nhập của bạn có dẫn thẳng vào database không.</p>
+<p class="open-app"><a href="../#doc-sqlmap">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sqlmap.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Thử nhiều kiểu chèn SQL vào một tham số để xem database có bị điều khiển từ ngoài không. Chủ web dùng nó để chứng minh lỗi có thật và kiểm tra đã vá xong chưa.</p>
+      <section><h2>Lịch sử</h2><p>Dự án bắt đầu năm 2006, do Bernardo Damele và Miroslav Stampar phát triển.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Hiểu và vá SQL injection</a><p>Lỗi nằm ở đâu; Cách vá; Thử lại trên máy mình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>SQL injection xảy ra khi app ghép chữ người dùng gõ vào câu SQL. sqlmap so sánh response khi đổi tham số để đoán câu SQL có bị thay đổi không.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Vá tận gốc là dùng câu lệnh có tham số ở mọi chỗ, không phải lọc ký tự. Cho tài khoản database của app quyền vừa đủ để lỡ hở thì thiệt hại nhỏ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Kiểm tra app của mình trên máy hoặc staging có dữ liệu giả.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chạy vào production, hoặc vào web không phải của bạn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhận ra rất nhiều loại database</li><li>Mã nguồn mở, chạy bằng dòng lệnh</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Gửi rất nhiều request, có thể làm chậm hoặc hỏng dữ liệu</li><li>Chỉ lo một loại lỗi</li><li>Dùng khi chưa được phép là phạm luật</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ dò lỗi SQL injection</dd></div><div><dt>License</dt><dd>GPL-2.0 hoặc thương mại</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>SQL injection, SQLi, parameterized query, prepared statement, pentest</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://sqlmap.org" target="_blank" rel="noopener">sqlmap.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Hiểu và vá SQL injection</h2>
+  <section class="lesson"><h2>Lỗi nằm ở đâu</h2><p>Chữ người dùng gõ bị ghép thẳng vào câu SQL. Gõ dấu nháy đơn là câu lệnh đổi nghĩa.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Hole</i>
+cur.<i class="f">execute</i>(<i class="s">"SELECT * FROM users WHERE email = '"</i> + email + <i class="s">"'"</i>)</code></pre></figure></section><section class="lesson"><h2>Cách vá</h2><p>Gửi câu SQL và dữ liệu riêng nhau. Database luôn coi dữ liệu là dữ liệu, không bao giờ là lệnh.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Python, psycopg</i>
+cur.<i class="f">execute</i>(<i class="s">"SELECT * FROM users WHERE email = %s"</i>, (email,))</code></pre></figure><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// Node.js, pg</i>
+<i class="k">await</i> pool.<i class="f">query</i>(<i class="s">'SELECT * FROM users WHERE email = $1'</i>, [email]);</code></pre></figure></section><section class="lesson"><h2>Thử lại trên máy mình</h2><p>Chạy app với dữ liệu giả rồi cho sqlmap thử. Trước khi vá nó báo tham số có lỗi, sau khi vá thì không.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sqlmap -u <i class="s">"http://localhost:3000/users?email=a@example.com"</i> --batch</code></pre></figure></section>
+      <nav class="turn"><a href="zap.html">Ga trước<b>ZAP</b></a><a href="nmap.html">Ga sau<b>Nmap</b></a></nav></div>
+</article>
+</body>
+</html>

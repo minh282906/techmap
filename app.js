@@ -12,7 +12,7 @@ const UI = {
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
     where: "Bạn muốn đi đâu?", whereNote: "Không cần vội. Cứ đi từng ga một, tới ga nào chắc ga đó.",
-    trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày"]
+    trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày", "Giữ sản phẩm an toàn"]
   },
   en: {
     title: "Tech map", network: "See the network map",
@@ -26,7 +26,7 @@ const UI = {
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
     where: "Where are you going?", whereNote: "No need to rush. Take it one station at a time, and get to know each stop before the next.",
-    trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit"]
+    trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit", "Keep a product secure"]
   }
 };
 const TRIPS = [
@@ -36,7 +36,8 @@ const TRIPS = [
   ["thiet-ke", "ngon-ngu", "game", "phat-hanh"],
   ["ngon-ngu", "ai", "backend", "database", "ha-tang"],
   ["dong-goi", "ha-tang", "he-dieu-hanh", "cong-vao", "theo-doi"],
-  ["terminal", "editor", "ai-code", "kiem-thu", "dong-goi"]
+  ["terminal", "editor", "ai-code", "kiem-thu", "dong-goi"],
+  ["backend", "kiem-thu", "bao-mat", "ha-tang", "theo-doi"]
 ];
 
 const $ = (id) => document.getElementById(id);

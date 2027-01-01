@@ -362,6 +362,15 @@ const VERSUS = {
   "chatgpt/ms-copilot": ["Muốn chat và Codex trong một app","Muốn trợ lý có sẵn trong Windows, nối với Microsoft 365","You want chat and Codex in one app","You want the assistant built into Windows, connected to Microsoft 365"],
   "haskell/lean": ["Viết phần mềm thật bằng ngôn ngữ hàm, cần nhiều thư viện","Cần chứng minh chương trình hay định lý là đúng","You write real software in a functional language and need libraries","You need to prove a program or theorem correct"],
   "rust/lean": ["Cần nhanh, an toàn bộ nhớ, hệ sinh thái lớn","Cần chứng minh cả logic, không chỉ an toàn bộ nhớ","You need speed, memory safety and a large ecosystem","You need the logic itself proved, not just memory safety"],
+  "burpsuite/zap": ["Kiểm thử bằng tay, đi làm pentest","Miễn phí hoàn toàn, chạy tự động trong CI","Manual testing and professional pentests","Completely free and automated in CI"],
+  "nmap/wireshark": ["Xem máy nào mở cổng nào","Xem bên trong gói tin đang chạy","See which machines have which ports open","See inside the packets being sent"],
+  "semgrep/codeql": ["Cần nhanh, muốn tự viết luật","Repo công khai trên GitHub, cần phân tích sâu","You want speed and your own rules","You have a public GitHub repo and want deep analysis"],
+  "sonarqube/semgrep": ["Chất lượng code nói chung, có dashboard","Tập trung bảo mật, luật tự viết","Overall code quality with a dashboard","Security first, with your own rules"],
+  "snyk/trivy": ["Theo dõi nhiều repo, có gợi ý sửa","Miễn phí, chạy tại chỗ, mạnh về container","Tracking many repos with suggested fixes","Free, local and strong on containers"],
+  "wazuh/fail2ban": ["Nhiều máy, cần xem tập trung","Một server, chỉ cần chặn dò mật khẩu","Many machines seen from one place","One server that only needs password guessing blocked"],
+  "wireguard/tailscale": ["Vài máy, muốn tự làm chủ hoàn toàn","Nhiều thiết bị, muốn chạy ngay","A few machines under your full control","Many devices, working right away"],
+  "passkey/bitwarden": ["Web hỗ trợ passkey thì dùng trước","Vẫn còn nhiều web chỉ nhận mật khẩu","Use it first wherever a site supports it","Many sites still accept only passwords"],
+  "digitalocean/hostinger": ["VPS và dịch vụ cho lập trình viên, trả theo giờ","Web WordPress, cần tên miền và email kèm theo","Servers and developer services billed by the hour","A WordPress site with domain and email included"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -736,6 +745,7 @@ const LINKS = {
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
   base: {
+    "tailscale": "wireguard", "auth0": "oauth", "keycloak": "oauth",
     "msys2": "windows",
     "opentofu": "terraform", "gunicorn": "python", "kong": "nginx", "coolify": "docker", "argocd": "kubernetes",
     "capacitor": "html",
@@ -752,6 +762,7 @@ const LINKS = {
   },
   cloud: { "dynamodb": "aws", "bigquery": "gcp" },
   tool: {
+    "nmap": "kali", "metasploit": "kali", "burpsuite": "kali", "sqlmap": "kali", "wireshark": "kali", "hashcat": "kali", "ghidra": "kali", "codeql": "github", "trivy": "docker kubernetes", "gitleaks": "git", "fail2ban": "linux", "wireguard": "linux", "letsencrypt": "nginx apache",
     "mcp": "claude-code claude-desktop chatgpt cursor",
     "wsl": "windows linux", "windows-terminal": "windows", "chocolatey": "windows", "flatpak": "linux",
     "pip": "python", "venv": "python", "uv": "python", "conda": "python r", "jupyter": "python r julia", "spyder": "python", "thonny": "python", "npm": "javascript typescript", "pnpm": "javascript typescript", "yarn": "javascript typescript", "vite": "javascript typescript", "webpack": "javascript typescript", "rollup": "javascript typescript", "eslint": "javascript typescript", "prettier": "javascript typescript html css", "gradle": "java kotlin android", "maven": "java", "cmake": "c cpp", "gnu-make": "c cpp",
@@ -789,6 +800,8 @@ const MAKERS = {
 
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
 const PEERS = [
+  ["semgrep", "codeql", "snyk", "trivy", "sonarqube"],
+  ["oauth", "passkey", "keycloak", "auth0"],
   ["python", "javascript", "typescript", "php", "ruby", "lua", "perl"],
   ["go", "java", "csharp", "scala", "clojure", "elixir", "erlang", "haskell", "lean", "pascal", "cobol"],
   ["c", "cpp", "rust", "zig", "blood", "rattle"],

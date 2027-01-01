@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghidra | Tech map</title>
+  <meta name="description" content="Reads software when nobody gives you the source.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ghidra.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ghidra.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ghidra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ghidra | Tech map">
+  <meta property="og:description" content="Reads software when nobody gives you the source.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ghidra.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Ghidra</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ghidra</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ghidra/ghidra-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギドラ</p>
+      <p class="lead">Reads software when nobody gives you the source.</p>
+<p class="open-app"><a href="../?lang=en#doc-ghidra">Open this station on the tech map</a> <a href="../vi/ghidra.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Opens an executable without its source and turns machine code back into assembly and C-like code. Used to study malware, find holes in firmware and understand old software whose source is lost.</p>
+      <section><h2>History</h2><p>The US National Security Agency wrote it for internal use, released it free in March 2019 and then opened the source.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ghidra</a><p>Installing and opening; Practising on your own program; The lesson for app developers</p></li></ol></section>
+      <section><h2>How it works</h2><p>Ghidra lifts each CPU's instructions into an intermediate language called P-code, so one decompiler serves many CPUs.</p></section>
+      <section><h2>In practice</h2><p>Open unknown files in a virtual machine with no network. Rename variables and functions as soon as you understand them, and the code gets easier to read.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Analysing malware in a virtual machine, checking firmware, CTFs.</dd></div><div><dt>Avoid it when</dt><dd>Debugging your own code: a debugger is easier.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A free decompiler, which few tools offer</li><li>Reads many kinds of CPU</li><li>Scriptable in Java and Python</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to learn; takes assembly and C</li><li>Some software licences forbid reverse engineering</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Reverse engineering framework</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Decompiler, disassembler, malware analysis, firmware, NSA, binary, CTF</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener">github.com/NationalSecurityAgency/ghidra</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ghidra</h2>
+  <section class="lesson"><h2>Installing and opening</h2><p>You need the 64-bit JDK named on the release page. Unzip and run; there is no installer.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./ghidraRun          <i class="c"># Linux, macOS</i>
+ghidraRun.bat        <i class="c"># Windows</i></code></pre></figure></section><section class="lesson"><h2>Practising on your own program</h2><p>Write a small C program, compile it and open it in Ghidra. Comparing its output with your original is the quickest way to learn.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+<i class="k">int</i> <i class="f">check</i>(<i class="k">int</i> pin) { <i class="k">return</i> pin * <i class="n">3</i> == <i class="n">3702</i>; }
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    <i class="k">int</i> pin;
+    <i class="f">scanf</i>(<i class="s">"%d"</i>, &amp;pin);
+    <i class="f">puts</i>(<i class="f">check</i>(pin) ? <i class="s">"OK"</i> : <i class="s">"No"</i>);
+}</code></pre></figure></section><section class="lesson"><h2>The lesson for app developers</h2><p>Hiding a secret key in an app doesn't work, because anyone can open the file and read it. The <code>check</code> function above gives the PIN away at once: 3702 divided by 3.</p><figure><figcaption>Ghidra</figcaption><pre tabindex="0"><code>App      holds no secret, sends the user's token
+Server   holds the API key, calls the paid service</code></pre></figure></section>
+      <nav class="turn"><a href="hashcat.html">Previous station<b>hashcat</b></a><a href="semgrep.html">Next station<b>Semgrep</b></a></nav></div>
+</article>
+</body>
+</html>

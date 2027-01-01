@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semgrep | Bản đồ công nghệ</title>
+  <meta name="description" content="Tìm code nguy hiểm như tìm chữ, nhưng hiểu cú pháp.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/semgrep.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/semgrep.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/semgrep.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Semgrep | Bản đồ công nghệ">
+  <meta property="og:description" content="Tìm code nguy hiểm như tìm chữ, nhưng hiểu cú pháp.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/semgrep.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-bao-mat">Bảo mật</a><span aria-current="page">Semgrep</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Semgrep</h1></div>
+      <p class="kana" lang="ja">セムグレップ</p>
+      <p class="lead">Tìm code nguy hiểm như tìm chữ, nhưng hiểu cú pháp.</p>
+<p class="open-app"><a href="../#doc-semgrep">Mở ga này trên bản đồ công nghệ</a> <a href="../en/semgrep.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Đọc mã nguồn mà không cần chạy, so với bộ luật để tìm lỗi bảo mật. Luật viết gần giống code thật, nên tự thêm luật cho dự án khá dễ.</p>
+      <section><h2>Lịch sử</h2><p>Bắt nguồn từ một công cụ nội bộ của Facebook. Công ty r2c phát triển thành Semgrep từ năm 2020, sau đổi tên công ty theo sản phẩm.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Semgrep</a><p>Cài và quét; Tự viết một luật; Sửa lỗi nó tìm ra</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Semgrep phân tích code thành cây cú pháp rồi so với mẫu, nên khoảng trắng hay tên biến khác nhau vẫn khớp.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu với bộ luật có sẵn, chỉ báo lỗi trên code mới. Mỗi khi sửa một lỗi bảo mật, viết thêm một luật để nó không quay lại.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chặn lỗi hay lặp lại ngay khi mở pull request.</dd></div><div><dt>Không nên dùng khi</dt><dd>Repo công khai trên GitHub cần phân tích sâu luồng dữ liệu: CodeQL.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh, chạy được trên máy và trong CI</li><li>Luật dễ đọc, dễ tự viết</li><li>Hỗ trợ nhiều ngôn ngữ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phân tích qua nhiều file nằm ở bản trả phí</li><li>Có báo nhầm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ tìm đoạn code nguy hiểm theo mẫu</dd></div><div><dt>License</dt><dd>LGPL-2.1</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>SAST, static analysis, rule, pattern, Semgrep Community Edition, Opengrep, CI</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.semgrep.dev" target="_blank" rel="noopener">docs.semgrep.dev</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Semgrep khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="codeql.html"><span class="code" aria-hidden="true">Z<b>10</b></span><span>CodeQL</span></a></th>
+        <td data-l="Chọn Semgrep khi">Cần nhanh, muốn tự viết luật</td><td data-l="Chọn CodeQL khi">Repo công khai trên GitHub, cần phân tích sâu</td></tr><tr><th scope="row"><a href="sonarqube.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>10</b></span><span>SonarQube</span></a></th>
+        <td data-l="Chọn Semgrep khi">Tập trung bảo mật, luật tự viết</td><td data-l="Chọn SonarQube khi">Chất lượng code nói chung, có dashboard</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Semgrep</h2>
+  <section class="lesson"><h2>Cài và quét</h2><p>Đứng ở thư mục gốc của dự án rồi chạy. Lần đầu nó tải bộ luật về.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pipx install semgrep
+semgrep scan --config auto</code></pre></figure></section><section class="lesson"><h2>Tự viết một luật</h2><p>Luật này bắt mọi chỗ gọi <code>subprocess</code> kèm <code>shell=True</code>. <code>...</code> nghĩa là tham số gì cũng được.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>rules:
+  - id: no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: <i class="t">User</i> input could run <i class="k">as</i> a command. <i class="t">Pass</i> a list instead.
+    pattern: subprocess.$<i class="f">FUNC</i>(..., shell=<i class="k">True</i>, ...)</code></pre></figure></section><section class="lesson"><h2>Sửa lỗi nó tìm ra</h2><p>Truyền danh sách thay cho một chuỗi lệnh, tên file có ký tự lạ cũng không thành lệnh.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># Found</i>
+subprocess.<i class="f">run</i>(f<i class="s">"convert {name} out.png"</i>, shell=<i class="k">True</i>)
+<i class="c"># Fixed</i>
+subprocess.<i class="f">run</i>([<i class="s">"convert"</i>, name, <i class="s">"out.png"</i>], check=<i class="k">True</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="ghidra.html">Ga trước<b>Ghidra</b></a><a href="codeql.html">Ga sau<b>CodeQL</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hashcat | Tech map</title>
+  <meta name="description" content="Shows how long your password would last.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/hashcat.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/hashcat.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hashcat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="hashcat | Tech map">
+  <meta property="og:description" content="Shows how long your password would last.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/hashcat.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">hashcat</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>hashcat</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/hashcat.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハッシュキャット</p>
+      <p class="lead">Shows how long your password would last.</p>
+<p class="open-app"><a href="../?lang=en#doc-hashcat">Open this station on the tech map</a> <a href="../vi/hashcat.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Databases store a hash rather than the password. hashcat uses the GPU to hash huge numbers of guesses and compare them, showing how quickly weak passwords or old hashing methods give way.</p>
+      <section><h2>History</h2><p>Jens Steube developed hashcat and made it open source at the end of 2015.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Strong and weak passwords</a><p>Measuring speed on your machine; Storing passwords properly; Password rules</p></li></ol></section>
+      <section><h2>How it works</h2><p>Hashing runs one way, so the only approach is to guess and hash again. MD5 is so fast that billions of guesses a second are possible, while Argon2id is slow and memory-hungry on purpose.</p></section>
+      <section><h2>In practice</h2><p>If an app still uses MD5 or SHA-1, move each user to Argon2id at their next sign-in. Length matters more than unusual characters.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Auditing an organisation's password policy, or recovering the password to your own file.</dd></div><div><dt>Avoid it when</dt><dd>Storing passwords in an app: that takes Argon2id or bcrypt.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast thanks to the GPU</li><li>Supports hundreds of hash types</li><li>Open source</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs a strong GPU to shine</li><li>Only for your own data or work you've been assigned</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Password recovery tool</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Hash, GPU, wordlist, brute force, Argon2, bcrypt, salt, MD5</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://hashcat.net/hashcat/" target="_blank" rel="noopener">hashcat.net/hashcat/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Strong and weak passwords</h2>
+  <section class="lesson"><h2>Measuring speed on your machine</h2><p>Benchmark two hash types. MD5 allows vastly more guesses per second than bcrypt, which is why it must not be used for passwords.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>hashcat -b -m <i class="n">0</i>       <i class="c"># MD5</i>
+hashcat -b -m <i class="n">3200</i>    <i class="c"># bcrypt</i></code></pre></figure></section><section class="lesson"><h2>Storing passwords properly</h2><p>Use an existing library, never your own. Argon2id adds a salt by itself, so two people with the same password get different hashes.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> argon2 <i class="k">import</i> <i class="t">PasswordHasher</i>
+ph = <i class="f">PasswordHasher</i>()
+stored = ph.<i class="f">hash</i>(<i class="s">"correct horse battery staple"</i>)
+ph.<i class="f">verify</i>(stored, <i class="s">"correct horse battery staple"</i>)</code></pre></figure></section><section class="lesson"><h2>Password rules</h2><p>Allow long passwords, block leaked ones and don't force regular changes for no reason.</p><figure><figcaption>hashcat</figcaption><pre tabindex="0"><code>Good   at least 15 characters, or a passkey
+Good   check against a list of leaked passwords
+Avoid  "must contain 1 symbol" on an 8-character password
+Avoid  forced change every 90 days</code></pre></figure></section>
+      <nav class="turn"><a href="metasploit.html">Previous station<b>Metasploit</b></a><a href="ghidra.html">Next station<b>Ghidra</b></a></nav></div>
+</article>
+</body>
+</html>

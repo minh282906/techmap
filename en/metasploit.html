@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metasploit | Tech map</title>
+  <meta name="description" content="Proves whether a hole is dangerous or only looks it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/metasploit.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/metasploit.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/metasploit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Metasploit | Tech map">
+  <meta property="og:description" content="Proves whether a hole is dangerous or only looks it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/metasploit.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">Metasploit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Metasploit</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/metasploit.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メタスプロイト</p>
+      <p class="lead">Proves whether a hole is dangerous or only looks it.</p>
+<p class="open-app"><a href="../?lang=en#doc-metasploit">Open this station on the tech map</a> <a href="../vi/metasploit.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Collects code that exploits published vulnerabilities so testers can prove which ones are really dangerous. Defenders use it to check whether their systems notice an attack.</p>
+      <section><h2>History</h2><p>HD Moore started the project in 2003. Rapid7 bought it in 2009 and still maintains the open-source version.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Learning with Metasploit</a><p>Building a lab; Looking up a vulnerability; Finishing with a fix</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each module is a piece of Ruby with a description, options and a reliability rank. Auxiliary modules only check; exploit modules actually exploit.</p></section>
+      <section><h2>In practice</h2><p>Build the lab on an isolated virtual network with no Internet access. Take a snapshot of the virtual machine first so you can go back quickly.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Contracted pentests, labs and learning how holes are abused.</dd></div><div><dt>Avoid it when</dt><dd>Only finding out which libraries are vulnerable: Trivy or Snyk.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A very large, regularly updated module library</li><li>The Framework is free and preinstalled in Kali Linux</li><li>Metasploitable, a virtual machine to practise on</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Misuse can take a system down</li><li>Illegal to use without permission</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Penetration testing framework</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>msfconsole, exploit, payload, Metasploitable, Rapid7, CVE, pentest</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.metasploit.com" target="_blank" rel="noopener">docs.metasploit.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="kali.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>09</b></span><span>Kali Linux</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Learning with Metasploit</h2>
+  <section class="lesson"><h2>Building a lab</h2><p>Metasploitable 2 is an Ubuntu virtual machine left vulnerable on purpose. Connect it only to an internal virtual network and never to the Internet.</p><figure><figcaption>Metasploit</figcaption><pre tabindex="0"><code>VirtualBox > Settings > Network
+  Kali            Host-only Adapter
+  Metasploitable  Host-only Adapter</code></pre></figure></section><section class="lesson"><h2>Looking up a vulnerability</h2><p>Before trying anything, read the module's details to see which versions are affected and what sources it cites.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>msfconsole -q
+search cve:<i class="n">2021</i> type:auxiliary
+info <i class="n">0</i></code></pre></figure></section><section class="lesson"><h2>Finishing with a fix</h2><p>The goal is to fix. For each proven hole, record the remedy and test again to be sure it's gone.</p><figure><figcaption>Metasploit</figcaption><pre tabindex="0"><code>Finding    Old FTP service with a published vulnerability
+Proof      Reproduced in the lab on 10.0.0.5
+Fix        Remove FTP, use SFTP over SSH
+Retest     Port 21 closed, module reports not vulnerable</code></pre></figure></section>
+      <nav class="turn"><a href="wireshark.html">Previous station<b>Wireshark</b></a><a href="hashcat.html">Next station<b>hashcat</b></a></nav></div>
+</article>
+</body>
+</html>

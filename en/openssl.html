@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSSL | Tech map</title>
+  <meta name="description" content="What's inside many of the Internet's HTTPS locks.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/openssl.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/openssl.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openssl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenSSL | Tech map">
+  <meta property="og:description" content="What's inside many of the Internet's HTTPS locks.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/openssl.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a52f5d">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-bao-mat">Security</a><span aria-current="page">OpenSSL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenSSL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/openssl.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンエスエスエル</p>
+      <p class="lead">What's inside many of the Internet's HTTPS locks.</p>
+<p class="open-app"><a href="../?lang=en#doc-openssl">Open this station on the tech map</a> <a href="../vi/openssl.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A C library for TLS and cryptographic algorithms, found inside countless servers, languages and operating systems. Its `openssl` command creates keys, reads certificates and tests connections.</p>
+      <section><h2>History</h2><p>It began in 1998 from the SSLeay library. The Heartbleed bug of 2014 exposed the memory of a great many servers and drew attention to funding open source.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Useful openssl commands</a><p>Reading a site's certificate; Making a secret; Checking a download</p></li></ol></section>
+      <section><h2>How it works</h2><p>TLS uses asymmetric cryptography to agree on a shared key, then encrypts the data with a faster symmetric algorithm.</p></section>
+      <section><h2>In practice</h2><p>Choose an LTS release for servers: 3.5 is supported until April 2030, while 3.0 ended in September 2026. Never send a private key over chat or commit it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reading certificates, creating keys and debugging TLS.</dd></div><div><dt>Avoid it when</dt><dd>Writing your own encryption in an app: use your language's high-level library.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Present on almost every Linux machine</li><li>A full set of well-reviewed algorithms</li><li>The command is handy for debugging HTTPS</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A difficult API that is easy to misuse</li><li>A hole here affects the whole Internet</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cryptography and TLS library</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>TLS, SSL, certificate, private key, Heartbleed, LibreSSL, BoringSSL, AES, RSA, SHA-256</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.openssl.org" target="_blank" rel="noopener">docs.openssl.org</a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Useful openssl commands</h2>
+  <section class="lesson"><h2>Reading a site's certificate</h2><p>Prints the expiry date and the issuer.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>openssl s_client -connect example.com:<i class="n">443</i> -servername example.com &lt;/dev/<i class="k">null</i> \
+  | openssl x509 -noout -dates -issuer</code></pre></figure></section><section class="lesson"><h2>Making a secret</h2><p>For session keys and token signing. Don't make one up yourself.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl rand -base64 <i class="n">32</i></code></pre></figure></section><section class="lesson"><h2>Checking a download</h2><p>Compare the result with the SHA-256 published on the official page. If they differ, don't run the file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openssl dgst -sha256 installer.zip</code></pre></figure></section>
+      <nav class="turn"><a href="letsencrypt.html">Previous station<b>Let's Encrypt</b></a><a href="wireguard.html">Next station<b>WireGuard</b></a></nav></div>
+</article>
+</body>
+</html>
