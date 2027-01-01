@@ -383,6 +383,9 @@ const VERSUS = {
   "openclaw/nod": ["Muốn nối nhiều app nhắn tin, quen dòng lệnh","Muốn cài như app thường, có bước hỏi trước khi làm","You want many chat apps and know the command line","You want a normal app that asks before it acts"],
   "nod/n8n": ["Việc mỗi lần một khác, AI tự tìm cách làm","Các bước cố định, cần chạy giống nhau mọi lần","The task varies and AI works out how","The steps are fixed and must run the same way every time"],
   "nod/claude-duet": ["Tự giữ dữ liệu, tự chọn model","Mở lên là dùng, không phải lo máy","You keep the data and choose the model","Ready to use, with no machine to look after"],
+  "gemini/gemini-agent": ["Hỏi đáp, tra cứu từng chuyện một","Giao việc để nó làm ngầm và tự nhắc bạn","You ask and look things up one topic at a time","You hand over work and want it to keep going and remind you"],
+  "gemini-agent/dots": ["Email, lịch, tài liệu nằm trong Google","Đang trả gói ChatGPT, hoặc ở nước chưa có Gemini Agent","Your email, calendar and documents are in Google","You pay for ChatGPT, or Gemini Agent has not reached your country"],
+  "muse-agent/gemini-agent": ["Muốn nhắn việc qua WhatsApp","Muốn nó làm thẳng trong Gmail, Calendar, Drive","You want to send tasks through WhatsApp","You want it working inside Gmail, Calendar and Drive"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -792,7 +795,7 @@ const LINKS = {
 // Dự án đã giao cho quỹ độc lập thì không tính: React, PyTorch, Kubernetes, gRPC, MCP.
 const MAKERS = {
   "Amazon": "aws dynamodb kiro freertos",
-  "Google": "gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
+  "Google": "gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-agent gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
   "Microsoft": "windows azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
   "Apple": "macos ios swift swiftui swiftpm xcode app-store safari",
   "Meta": "llama muse-glimmer muse muse-agent",

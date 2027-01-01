@@ -195,6 +195,7 @@ const HISTORY = {
   jwt: ["Thành chuẩn RFC 7519 tháng 5/2015, do người của Microsoft, Ping Identity và NRI viết. Năm 2020 có thêm RFC 8725 chỉ cách dùng cho an toàn.", "It became RFC 7519 in May 2015, written by people from Microsoft, Ping Identity and NRI. RFC 8725 followed in 2020 with advice on using it safely."],
   webgpu: ["Nhóm GPU for the Web của W3C bắt đầu năm 2017, có Apple, Google, Mozilla và Microsoft. Chrome bật sẵn đầu tiên vào năm 2023, tới năm 2025 thì có thêm Safari và Firefox.", "The W3C's GPU for the Web group began in 2017 with Apple, Google, Mozilla and Microsoft. Chrome turned it on first, in 2023; Safari and Firefox followed in 2025."],
   nod: ["n8n Labs, nhóm thử nghiệm của n8n, công bố ngày 10/11/2026. Mã nguồn mở theo Apache 2.0, thoáng hơn giấy phép của chính n8n.", "Announced on 10 November 2026 by n8n Labs, the experimental team at n8n. It is open source under Apache 2.0, a freer licence than the one n8n itself uses."],
+  "gemini-agent": ["Google ra công cụ thử nghiệm Gemini Agent tháng 11/2025 cho gói Ultra ở Mỹ, rồi Gemini Spark tháng 5/2026, sau đổi tên thành Tasks in Gemini. Ngày 14/12/2026 ra bản Gemini Agent mới, miễn phí.", "Google released an experimental Gemini Agent in November 2025 for Ultra subscribers in the US, then Gemini Spark in May 2026, later renamed Tasks in Gemini. The new, free Gemini Agent arrived on 14 December 2026."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -253,6 +254,7 @@ const APIS = ["Các kiểu API", "Kinds of API", [
 const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Personal agents: run your own or just open one", [
   ["OpenClaw, Hermes Agent, Nod", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
   ["Dots", "Chạy trên máy tính cloud của OpenAI. Có trong gói ChatGPT Plus, Pro và Business.", "Runs on a cloud computer from OpenAI. Included in ChatGPT Plus, Pro and Business."],
+  ["Gemini Agent", "Việc trên web chạy trong máy ảo của Google, model cố định là Gemini 4 Hydrogen. Miễn phí, nhưng mới có ở Mỹ, Canada, Úc, Hàn Quốc.", "Web tasks run on a virtual machine from Google, always with Gemini 4 Hydrogen. Free, but only in the US, Canada, Australia and South Korea so far."],
   ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
   ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
   ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."]
@@ -879,7 +881,7 @@ const TABLES = {
   colab: [NOTEBOOKS],
   virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
   rest: [APIS, GRPC_REST],
-  openclaw: [AGENTS], hermes: [AGENTS], nod: [AGENTS], dots: [AGENTS], "claude-duet": [AGENTS], "grok-bot": [AGENTS], "muse-agent": [AGENTS],
+  openclaw: [AGENTS], hermes: [AGENTS], nod: [AGENTS], dots: [AGENTS], "claude-duet": [AGENTS], "grok-bot": [AGENTS], "muse-agent": [AGENTS], "gemini-agent": [AGENTS],
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
   websocket: [APIS], sse: [APIS], webhook: [APIS],

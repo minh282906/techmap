@@ -228,6 +228,7 @@ const PLAIN = {
   jwt: ["Như vé xem phim: soát chữ ký trên vé, khỏi tra danh sách.", "Like a cinema ticket: check the stamp, no need for a guest list."],
   webgpu: ["Mở khóa sức mạnh card màn hình cho trang web.", "Unlocks the graphics card for web pages."],
   nod: ["Trợ lý AI ở ngay máy bạn, gật đầu thì nó mới làm.", "An AI assistant on your own machine that waits for your nod."],
+  "gemini-agent": ["Trợ lý AI của Google, lo email và lịch trong lúc bạn nói chuyện khác.", "Google's AI assistant, handling email and calendar while you talk."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
