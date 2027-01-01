@@ -984,7 +984,7 @@ const EN_TECHS = {
   deno: ["A V8 runtime written in Rust that runs TypeScript directly. File, network and env access are denied until granted. Formatter, linter and tests included.",
     ["Permission-based security", "Complete toolchain with TypeScript built in", "Follows web APIs"], ["Smaller ecosystem and hosting than Node.js", "Some native npm packages don't run well"],
     "TypeScript scripts, edge functions and lean new projects.", "Large Node.js codebases relying on native addons."],
-  bun: ["A JavaScriptCore runtime that combines a package manager, bundler and test runner. Compatible with most Node.js APIs. Acquired by Anthropic in late 2025, still MIT.",
+  bun: ["A JavaScriptCore runtime that combines a package manager, bundler and test runner. Version 1.5 adds a type checker, linter and formatter. Compatible with most Node.js APIs. Acquired by Anthropic in late 2025, still MIT.",
     ["Very fast startup and installs", "One binary replaces many tools", "Runs TypeScript and JSX directly"], ["Node.js compatibility isn't complete", "Less proven in production than Node.js"],
     "Scripts, CLIs, fast CI and new projects.", "Critical systems relying on unusual Node.js packages."],
   express: ["A thin router and middleware chain over Node.js's http module. Imposes no architecture; you choose validation and ORM.",

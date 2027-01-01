@@ -1070,7 +1070,7 @@ const STAGES = [
           ["Bảo mật theo permission", "Toolchain trọn bộ, TypeScript sẵn", "Bám chuẩn web API"],
           ["Hệ sinh thái và hosting ít hơn Node.js", "Một số package npm native chưa chạy tốt"],
           "Script TypeScript, edge function, dự án mới gọn.", "Codebase Node.js lớn phụ thuộc native addon.", "https://deno.com"),
-        T("bun", "Bun", "Runtime JavaScript trọn bộ", "Runtime trên JavaScriptCore, gộp package manager, bundler, test runner. Tương thích phần lớn API Node.js. Anthropic mua lại cuối 2025, vẫn là MIT.",
+        T("bun", "Bun", "Runtime JavaScript trọn bộ", "Runtime trên JavaScriptCore, gộp package manager, bundler, test runner. Từ bản 1.5 có thêm kiểm tra kiểu, linter, formatter. Tương thích phần lớn API Node.js. Anthropic mua lại cuối 2025, vẫn là MIT.",
           ["Khởi động và cài package rất nhanh", "Một binary thay nhiều tool", "Chạy TypeScript, JSX trực tiếp"],
           ["Tương thích Node.js chưa trọn vẹn", "Ít được kiểm chứng ở production hơn Node.js"],
           "Script, CLI, CI cần nhanh, dự án mới.", "Hệ thống quan trọng phụ thuộc package Node.js đặc thù.", "https://bun.com")

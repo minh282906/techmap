@@ -248,6 +248,15 @@ function versusTable(s, t, to = "doc-", together = false) {
         <td data-l="${mineIs}">${escape(mine)}</td><td data-l="${theirsIs(label(o))}">${escape(theirs)}</td></tr>`).join("")}</tbody>
     </table>` : "";
 }
+// Cùng một việc thì mỗi công cụ gõ lệnh gì. Cột của ga đang mở được tô đậm.
+function sameJob(tools, rows, mine) {
+  // Mỗi từ trong lệnh nằm trọn một dòng, để cờ như --allow-net không bị ngắt giữa chừng.
+  const cell = (x) => md(Array.isArray(x) ? say(...x) : x).replace(/<code>(.*?)<\/code>/g, (_, c) => `<code>${c.split(" ").map((w) => `<span>${w}</span>`).join(" ")}</code>`);
+  return `<table class="jobs">
+      <thead><tr><td></td>${tools.map((n) => `<th scope="col"${n === mine ? ' class="mine"' : ""}>${n}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([job, ...cells]) => `<tr><th scope="row">${say(...job)}</th>${cells.map((x, i) => `<td data-l="${tools[i]}"${tools[i] === mine ? ' class="mine"' : ""}>${cell(x)}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table>`;
+}
 // Các ga có quan hệ một chiều với ga đang mở: ngôn ngữ và framework, nền và thứ xây trên nó, công cụ và nơi dùng.
 function linkRows(t, to) {
   const all = lines.flatMap((l) => l.techs.map((o) => ({ ...o, line: l }))), rows = Object.entries(LINKS).flatMap(([kind, map]) => {
@@ -357,6 +366,7 @@ function readerView(s, t, n) {
       <p class="what">${t.what}</p>
       ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
       ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : part(ui.lessons, `<p>${ui.noLessons} <button type="button" class="retry">${ui.retry}</button></p>`)}
+      ${SAME_JOB.filter(([ids]) => ids.includes(t.id)).map(([, grid]) => part(say(grid[0], grid[1]), sameJob(grid[2], grid[3], t.name))).join("")}
       ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(say(name, TABLE_EN[name] || name), escape(say(v, e)))).join("")}</dl>`)).join("")}
       ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
       ${how ? part(ui.how, `<p>${md(how)}</p>`) : ""}

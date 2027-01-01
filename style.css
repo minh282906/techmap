@@ -209,6 +209,18 @@ tbody th a:hover { text-decoration: underline; }
 .versus tbody th { width: auto; padding-right: 8px; }
 .versus tbody th a > span:last-child { min-width: 0; overflow-wrap: break-word; }
 
+/* Bảng lệnh: nhiều cột, không có đường tàu vì các dòng là việc chứ không phải ga */
+.jobs { margin-top: 12px; table-layout: fixed; }
+.jobs th, .jobs td { padding: 10px 12px 10px 0; overflow-wrap: break-word; }
+.jobs td { vertical-align: top; }
+.jobs :is(th, td):nth-child(3) { border-left: 0; }
+.jobs thead th, .jobs thead th:last-child { border-bottom: 2px solid var(--rule); }
+.jobs thead th.mine, .jobs thead th.mine:last-child { border-bottom-color: var(--c); }
+.jobs tbody th { width: auto; height: auto; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.jobs tbody th::before { display: none; }
+.jobs code { font-size: 0.875em; }
+.jobs code span { white-space: nowrap; }
+
 /* Lộ trình gợi ý ở trang đầu */
 .term { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted #8d939c 2px; text-underline-offset: 4px; cursor: help; }
 .term:hover { text-decoration-color: #fff; }
@@ -372,6 +384,10 @@ pre { margin: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent
   .versus tbody th, .versus tbody td { width: auto; }
   .versus tbody tr:first-child::before { top: 10px; }
   .versus tbody td, .versus tbody td:nth-child(3) { grid-template-columns: 1fr; gap: 0; }
+  .jobs tbody tr { padding: 0 0 20px; }
+  .jobs tbody tr::before { display: none; }
+  .jobs tbody th { min-height: 0; border-bottom: 0; }
+  .jobs tbody td, .jobs tbody td:nth-child(3) { grid-template-columns: 6.5em 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) { .stop .code, .near .code { transition: none; } }

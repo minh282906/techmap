@@ -70,8 +70,8 @@ const HISTORY = {
   wasm: ["Mozilla, Google, Microsoft và Apple cùng công bố năm 2015, thay cho asm.js, một tập con của JavaScript dùng làm đích biên dịch cho C++. Cuối năm 2017 cả bốn trình duyệt lớn đều chạy được, và W3C nhận làm chuẩn web năm 2019.", "Mozilla, Google, Microsoft and Apple announced it together in 2015 to replace asm.js, a JavaScript subset used as a compile target for C++. All four major browsers supported it by the end of 2017, and it became a W3C standard in 2019."],
   blood: ["Anomaly, nhóm làm OpenCode, công bố tháng 12/2026. Compiler và thư viện chuẩn đều viết bằng chính Blood. Chỉ sau vài ngày kho mã đã được rất nhiều người đánh dấu sao, nhưng số bản phát hành vẫn ở mức 0.0.x.", "Anomaly, the team behind OpenCode, announced it in December 2026. Its compiler and standard library are written in Blood itself. The repository gathered many stars within days, though releases are still numbered 0.0.x."],
   rattle: ["Anthropic đưa mã nguồn lên GitHub ngày 17/12/2026 dưới dạng bản nghiên cứu. Cú pháp và cách quản lý bộ nhớ theo Rust, phần chứng minh dựa trên nhiều năm nghiên cứu của giới học thuật như RustBelt và Iris.", "Anthropic put the source on GitHub on 17 December 2026 as a research preview. Its syntax and memory rules follow Rust, and its proofs build on years of academic work such as RustBelt and Iris."],
-  zig: ["Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. Bun và TigerBeetle là hai dự án nổi tiếng từng xây trên Zig.",
-    "Andrew Kelley announced it in 2016, wanting a replacement for C without macros or hidden behaviour. The nonprofit Zig Software Foundation formed in 2020. The compiler began in C++ and is now written in Zig. Bun and TigerBeetle are two well-known projects built with it."],
+  zig: ["Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. TigerBeetle và Ghostty là hai dự án nổi tiếng viết bằng Zig. Bun cũng từng viết bằng Zig, tới bản 1.4 thì chuyển sang Rust.",
+    "Andrew Kelley announced it in 2016, wanting a replacement for C without macros or hidden behaviour. The nonprofit Zig Software Foundation formed in 2020. The compiler began in C++ and is now written in Zig. TigerBeetle and Ghostty are two well-known projects written in it. Bun was too, until version 1.4 moved to Rust."],
   swift: ["Chris Lattner, tác giả LLVM, bắt đầu tại Apple năm 2010. Apple công bố ở WWDC 2014 để thay Objective-C và mở mã nguồn cuối năm 2015. Từ Swift 5 (2019) ABI đã ổn định. Compiler viết bằng C++ và Swift, dùng LLVM.",
     "Chris Lattner, author of LLVM, started it at Apple in 2010. Apple announced it at WWDC 2014 to replace Objective-C and open-sourced it in late 2015. The ABI has been stable since Swift 5 (2019). The compiler is written in C++ and Swift on LLVM."],
   kotlin: ["JetBrains công bố năm 2011 vì muốn một ngôn ngữ gọn hơn Java cho chính sản phẩm của họ. Tên theo đảo Kotlin gần Saint Petersburg. Bản 1.0 ra năm 2016, Google hỗ trợ chính thức trên Android từ 2017 và ưu tiên Kotlin từ 2019.",
@@ -311,6 +311,42 @@ const BRIEF = {
     ["Codex Cloud", "Codex Cloud", "Trên cloud, lấy code từ GitHub, GitLab. Không thấy file trên máy bạn, nhưng tắt máy vẫn chạy.", "In the cloud, with code from GitHub or GitLab. It can't see your local files, but keeps going when your computer is off."]
   ]]
 };
+// Đặt lệnh của các công cụ làm cùng một việc cạnh nhau, hiện trong trang đọc kỹ. Theo tài liệu chính thức tháng 1/2027: Node.js 26, Deno 2.9, Bun 1.5.
+// Mỗi dòng: [tên việc vi, en], rồi một ô cho mỗi công cụ. Ô có hai tiếng thì viết [vi, en].
+const SAME_JOB = [
+  [["nodejs", "deno", "bun"], ["Node.js, Deno, Bun: cùng việc, lệnh nào", "Node.js, Deno, Bun: same job, which command", ["Node.js", "Deno", "Bun"], [
+    [["Engine", "Engine"], "V8", "V8", "JavaScriptCore"],
+    [["Ra đời", "First release"], "2009", ["Bản 1.0 năm 2020", "Version 1.0 in 2020"], ["Bản 1.0 năm 2023", "Version 1.0 in 2023"]],
+    [["Chạy file", "Run a file"], "`node demo.js`", "`deno run demo.js`", "`bun demo.js`"],
+    [["Chạy file .ts", "Run a .ts file"], ["Được, trừ vài cú pháp như `enum`", "Yes, except some syntax such as `enum`"], ["Được", "Yes"], ["Được", "Yes"]],
+    [["Đọc file, vào mạng", "Files and network"], ["Được sẵn", "Allowed"], ["Phải cho phép, như `--allow-read`, `--allow-net`", "Needs permission, such as `--allow-read`, `--allow-net`"], ["Được sẵn", "Allowed"]],
+    [["Chạy script của dự án", "Run a project script"], "`npm run dev`", "`deno task dev`", "`bun run dev`"],
+    [["Thêm thư viện", "Add a library"], "`npm install express`", "`deno add npm:express`", "`bun add express`"],
+    [["Chạy test", "Run tests"], "`node --test`", "`deno test`", "`bun test`"],
+    [["Kiểm tra kiểu", "Check types"], ["Cài TypeScript, chạy `tsc`", "Install TypeScript, run `tsc`"], "`deno check`", "`bun check`"],
+    [["Định dạng, tìm lỗi", "Format and lint"], ["Cài thêm, như Prettier, ESLint", "Install extras such as Prettier and ESLint"], "`deno fmt`, `deno lint`", "`bun fmt`, `bun lint`"],
+    [["Đóng thành một file chạy", "Build one executable"], ["Có, còn đang hoàn thiện", "Yes, still in development"], "`deno compile demo.js`", "`bun build --compile demo.js`"]
+  ]]],
+  [["npm", "pnpm", "yarn"], ["npm, pnpm, Yarn, Bun: cùng việc, lệnh nào", "npm, pnpm, Yarn, Bun: same job, which command", ["npm", "pnpm", "Yarn", "Bun"], [
+    [["Cài mọi thư viện của dự án", "Install everything"], "`npm install`", "`pnpm install`", "`yarn install`", "`bun install`"],
+    [["Thêm thư viện", "Add a library"], "`npm install zod`", "`pnpm add zod`", "`yarn add zod`", "`bun add zod`"],
+    [["Thêm, chỉ dùng lúc phát triển", "Add for development only"], "`npm install -D vite`", "`pnpm add -D vite`", "`yarn add -D vite`", "`bun add --dev vite`"],
+    [["Bỏ thư viện", "Remove a library"], "`npm uninstall zod`", "`pnpm remove zod`", "`yarn remove zod`", "`bun remove zod`"],
+    [["Chạy script của dự án", "Run a project script"], "`npm run dev`", "`pnpm run dev`", "`yarn run dev`", "`bun run dev`"],
+    [["Chạy thử công cụ, không cài", "Run a tool without adding it"], "`npx cowsay hi`", "`pnpm dlx cowsay hi`", ["`yarn dlx cowsay hi`, từ Yarn 2", "`yarn dlx cowsay hi`, since Yarn 2"], "`bunx cowsay hi`"],
+    [["Cài đúng file khóa, cho CI", "Install exactly the lock file, for CI"], "`npm ci`", "`pnpm install --frozen-lockfile`", ["`yarn install --immutable`, từ Yarn 2", "`yarn install --immutable`, since Yarn 2"], "`bun ci`"],
+    [["File khóa phiên bản", "Lock file"], "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock"]
+  ]]],
+  [["apt", "homebrew", "winget", "chocolatey"], ["APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào", "APT, Homebrew, WinGet, Chocolatey: same job, which command", ["APT", "Homebrew", "WinGet", "Chocolatey"], [
+    [["Chạy trên", "Runs on"], "Debian, Ubuntu", "macOS, Linux", "Windows", "Windows"],
+    [["Tìm phần mềm", "Search"], "`apt search git`", "`brew search git`", "`winget search git`", "`choco search git`"],
+    [["Cài", "Install"], "`sudo apt install git`", "`brew install git`", "`winget install Git.Git`", "`choco install git`"],
+    [["Cập nhật một phần mềm", "Update one program"], "`sudo apt install --only-upgrade git`", "`brew upgrade git`", "`winget upgrade Git.Git`", "`choco upgrade git`"],
+    [["Cập nhật tất cả", "Update everything"], ["`sudo apt update`, rồi `sudo apt upgrade`", "`sudo apt update`, then `sudo apt upgrade`"], "`brew upgrade`", "`winget upgrade --all`", "`choco upgrade all`"],
+    [["Gỡ", "Uninstall"], "`sudo apt remove git`", "`brew uninstall git`", "`winget uninstall Git.Git`", "`choco uninstall git`"],
+    [["Xem đã cài gì", "List what is installed"], "`apt list --installed`", "`brew list`", "`winget list`", "`choco list`"]
+  ]]]
+];
 const TABLES = {
   aistudio: [["Các loại model thử được", "Models you can try", [
     ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
@@ -592,7 +628,7 @@ const TABLES = {
     ["Hệ sinh thái theo việc cần làm", "Ecosystem by task", [
       ["Build", "zig build thay CMake và Make, biên dịch chéo có sẵn.", "zig build replaces CMake and Make, with cross-compilation included."],
       ["Biên dịch C, C++", "zig cc dùng thay GCC, nhiều dự án dùng riêng phần này.", "zig cc stands in for GCC, and many projects use only that part."],
-      ["Dự án viết bằng Zig", "Ghostty, TigerBeetle, và một phần lớn của Bun.", "Ghostty, TigerBeetle, and much of Bun."],
+      ["Dự án viết bằng Zig", "Ghostty, TigerBeetle. Bun từng viết bằng Zig, từ bản 1.4 chuyển sang Rust.", "Ghostty and TigerBeetle. Bun was written in Zig until version 1.4 moved to Rust."],
       ["Công cụ", "ZLS là language server, zig fmt để format.", "ZLS is the language server and zig fmt formats code."]
     ]]
   ],
