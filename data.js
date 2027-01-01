@@ -1257,7 +1257,7 @@ const STAGES = [
     ]
   },
   {
-    id: "database", name: "Database", ask: "Dữ liệu được cất ở đâu để không mất?",
+    id: "database", name: "Cơ sở dữ liệu", ask: "Dữ liệu được cất ở đâu để không mất?",
     analogy: "Kho nguyên liệu và sổ sách của nhà hàng.",
     what: "Nơi lưu dữ liệu lâu dài. SQL lưu thành bảng có quan hệ rõ ràng. NoSQL là tên gọi chung cho các kiểu lưu khác, như tài liệu JSON hoặc cặp khóa và giá trị.",
     need: "Cần khi người dùng tạo ra dữ liệu. Nội dung cố định chỉ cần lưu trong file.",
@@ -1365,9 +1365,9 @@ const STAGES = [
     ]
   },
   {
-    id: "ai", name: "AI & Machine Learning", ask: "Dạy máy nhận biết và dự đoán bằng gì?",
+    id: "ai", name: "AI & Học máy", ask: "Dạy máy nhận biết và dự đoán bằng gì?",
     analogy: "Người nếm món, nếm đủ nhiều thì đoán được khách sẽ thích gì.",
-    what: "Các thư viện để xử lý dữ liệu, train và chạy model. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA. Model gọi qua API còn gọi là cloud model vì chạy trên server của hãng, còn local model chạy trên máy bạn. Model open-weight dùng được cả hai cách.",
+    what: "Các thư viện để xử lý dữ liệu, train và chạy model. AI là vòng rộng nhất, học máy (machine learning) nằm trong AI, deep learning nằm trong học máy, còn LLM là một loại model deep learning. Phần lớn viết bằng Python ở lớp ngoài, bên trong là C++ và CUDA. Model gọi qua API còn gọi là cloud model vì chạy trên server của hãng, còn local model chạy trên máy bạn. Model open-weight dùng được cả hai cách.",
     need: "Cần khi sản phẩm có tính năng AI. Dùng model có sẵn thì chỉ cần nhánh \"Gắn AI của hãng vào app của bạn\" và tuyến Backend, các nhánh còn lại dành cho người tự train hoặc tự chạy model.",
     pick: "Dữ liệu dạng bảng thì bắt đầu với scikit-learn. Deep learning hoặc fine-tune LLM thì dùng PyTorch. Chỉ muốn chạy LLM trên máy thì bắt đầu với Ollama.",
     groups: [
@@ -1637,7 +1637,7 @@ const STAGES = [
     ]
   },
   {
-    id: "kiem-thu", name: "Build & Test", ask: "Làm sao đóng gói code và biết chắc nó chạy đúng?",
+    id: "kiem-thu", name: "Build & Kiểm thử", ask: "Làm sao đóng gói code và biết chắc nó chạy đúng?",
     analogy: "Khâu bày món và người thử món trước khi bưng ra bàn.",
     what: "Build tool gom, biên dịch và tối ưu mã nguồn thành bản chạy được. Công cụ test kiểm tra tự động từ từng hàm cho tới cả luồng trên trình duyệt.",
     need: "Build tool cần ngay khi có dependency hoặc bước biên dịch. Test nên có từ lúc có người dùng thật.",
@@ -2181,7 +2181,7 @@ const STAGES = [
     ]
   },
   {
-    id: "theo-doi", name: "Monitoring & Observability", ask: "Làm sao biết sản phẩm đang lỗi hay chạy tốt?",
+    id: "theo-doi", name: "Giám sát & Observability", ask: "Làm sao biết sản phẩm đang lỗi hay chạy tốt?",
     analogy: "Camera, chuông báo cháy và sổ góp ý của nhà hàng.",
     what: "Ra mắt chưa phải là xong. Bạn cần biết khi nào có lỗi, máy chủ có quá tải không và người dùng đang làm gì.",
     need: "Dự án có người dùng thật thì nên có, bắt đầu từ báo lỗi.",
