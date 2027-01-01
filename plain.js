@@ -171,6 +171,12 @@ const PLAIN = {
   gcc: ["Máy dịch code C thành chương trình.", "Translates C code into programs."],
   llvm: ["Động cơ chung bên trong nhiều ngôn ngữ.", "The shared engine inside many languages."],
   "gemini-notebook": ["Đưa tài liệu cho AI đọc rồi hỏi, nó chỉ ra câu trả lời nằm ở đâu.", "Give AI your documents, ask, and it shows where the answer came from."],
+  cargo: ["Tải thư viện và build cho Rust, gõ một lệnh là xong.", "Fetches libraries and builds Rust projects with one command."],
+  composer: ["Tải thư viện về cho dự án PHP.", "Fetches libraries for PHP projects."],
+  nuget: ["Tải thư viện về cho dự án C#, .NET.", "Fetches libraries for C# and .NET projects."],
+  bundler: ["Tải đúng bộ thư viện cho dự án Ruby.", "Fetches the right set of libraries for a Ruby project."],
+  swiftpm: ["Tải thư viện về cho app iPhone, Mac.", "Fetches libraries for iPhone and Mac apps."],
+  vcpkg: ["Tải và build thư viện cho C, C++.", "Fetches and builds libraries for C and C++."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

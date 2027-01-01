@@ -340,6 +340,14 @@ const VERSUS = {
   "gemini-notebook/gemini": ["Hỏi trên một bộ tài liệu cố định, cần dẫn nguồn","Hỏi đáp chung, không cần chuẩn bị tài liệu","Questions about a fixed set of documents, with citations","General questions with nothing to prepare"],
   "gemini-notebook/colab": ["Đọc hiểu tài liệu, để AI tự chạy code","Tự viết, tự chạy và chia sẻ code Python","Understanding documents while AI runs the code","Writing, running and sharing your own Python"],
   "gemini-notebook/jupyter": ["Hỏi bằng lời","Kiểm soát từng dòng code, dữ liệu ở máy mình","Asking in plain words","Control of every line, with data on your machine"],
+  "cargo/npm": ["Dự án Rust, có sẵn cả build và test","Dự án JavaScript, TypeScript","Rust projects, with build and test built in","JavaScript and TypeScript projects"],
+  "cargo/cmake": ["Code Rust, tải thư viện tự động","Code C, C++","Rust code, with libraries fetched for you","C and C++ code"],
+  "composer/npm": ["Thư viện PHP chạy trên server","Thư viện JavaScript, gồm cả phần giao diện của web PHP","PHP libraries on the server","JavaScript libraries, including a PHP site's front end"],
+  "nuget/vcpkg": ["Dự án C#, F#","Dự án C, C++","C# and F# projects","C and C++ projects"],
+  "bundler/composer": ["Dự án Ruby","Dự án PHP","Ruby projects","PHP projects"],
+  "swiftpm/cargo": ["Dự án Swift, app Apple","Dự án Rust","Swift projects and Apple apps","Rust projects"],
+  "vcpkg/msys2": ["Thư viện ghi theo dự án, hợp cả MSVC","Cần cả GCC lẫn thư viện đã build sẵn trên Windows","Libraries listed per project, MSVC included","GCC plus prebuilt libraries on Windows"],
+  "vcpkg/cmake": ["Tải thư viện về","Điều khiển việc build","Fetching libraries","Steering the build"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -693,6 +701,7 @@ const VERSUS = {
 // lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. tool: phục vụ cho cái gì.
 const LINKS = {
   lang: {
+    "cargo": "rust", "composer": "php", "nuget": "csharp dotnet", "bundler": "ruby", "swiftpm": "swift", "vcpkg": "cpp c",
     "gcc": "c cpp", "llvm": "c cpp",
     "kmp": "kotlin", "maui": "csharp", "pygame": "python", "raylib": "c", "helix": "rust", "junit": "java",
     "phoenix": "elixir", "strapi": "javascript typescript", "hono": "typescript javascript", "drizzle": "typescript",

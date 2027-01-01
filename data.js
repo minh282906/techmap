@@ -442,6 +442,32 @@ const STAGES = [
           ["Cài bằng một lệnh, không phải chia ổ cứng", "Gần như mọi công cụ Linux đều chạy", "VS Code mở thẳng thư mục trong WSL"],
           ["Đọc ghi file nằm trên ổ Windows rất chậm", "Ăn nhiều RAM", "Không thay được server Linux thật"],
           "Lập trình viên dùng Windows mà chạy code trên server Linux.", "Chỉ viết app Windows, hoặc máy ít RAM.", "https://learn.microsoft.com/windows/wsl/")
+      ]],
+      ["Cài thư viện cho ngôn ngữ khác", [
+        T("cargo", "Cargo", "Cài thư viện, build và test cho Rust", "Đi kèm khi cài Rust. Một lệnh cargo lo hết: tạo dự án, tải thư viện (gọi là crate) từ crates.io, build, chạy, test và đăng thư viện của mình.",
+          ["Một công cụ cho mọi việc", "Dự án Rust nào cũng dùng như nhau", "Khóa phiên bản trong Cargo.lock"],
+          ["Build từ mã nguồn nên lần đầu lâu", "Thư mục target dễ phình tới nhiều GB"],
+          "Mọi dự án Rust.", "Dự án trộn nhiều ngôn ngữ, rất lớn: cân nhắc Bazel, Buck2.", "https://doc.rust-lang.org/cargo/", "cargo không phải trình biên dịch. Nó gọi rustc để biên dịch. rustup thì để cài và cập nhật Rust."),
+        T("composer", "Composer", "Cài thư viện cho PHP", "Ghi thư viện dự án cần vào composer.json rồi tải từ Packagist. Laravel, Symfony và hầu hết dự án PHP hiện đại đều dùng. Còn tự nạp class nên khỏi viết require từng file.",
+          ["Chuẩn chung của PHP", "Tự nạp class (autoload)", "Khóa phiên bản trong composer.lock"],
+          ["Giải phiên bản tốn RAM ở dự án lớn", "Plugin có thể chạy code lúc cài"],
+          "Mọi dự án PHP có dùng thư viện.", "Plugin WordPress nhỏ, không cần thư viện ngoài.", "https://getcomposer.org/doc/"),
+        T("nuget", "NuGet", "Cài thư viện cho .NET", "Kho thư viện và cách đóng gói của .NET, dùng cho C#, F#, VB. Có sẵn trong lệnh dotnet và Visual Studio. Thư viện ghi ngay trong file .csproj.",
+          ["Có sẵn trong .NET SDK", "Bấm chuột trong Visual Studio cũng được", "Báo thư viện có lỗ hổng khi tải về"],
+          ["Mặc định không có file khóa phiên bản", "Dự án .NET Framework cũ dùng cách ghi khác"],
+          "Mọi dự án .NET có dùng thư viện.", "Thư viện C++: vcpkg hợp hơn.", "https://learn.microsoft.com/nuget/"),
+        T("bundler", "Bundler", "Cài thư viện cho Ruby", "Ghi các gem dự án cần vào Gemfile, cài đúng phiên bản và chạy chương trình với đúng các bản đó. Có sẵn khi cài Ruby. Dự án Rails nào cũng dùng.",
+          ["Có sẵn cùng Ruby", "Máy nào cũng chạy cùng phiên bản", "Ý tưởng file khóa được nhiều ngôn ngữ học theo"],
+          ["Gem có phần viết bằng C cần trình biên dịch", "Hay quên gõ bundle exec"],
+          "Mọi dự án Ruby, Rails.", "Chỉ cài một công cụ dòng lệnh: gem install là đủ.", "https://bundler.io", "gem cài một thư viện cho cả máy. Bundler quản lý cả bộ thư viện của một dự án."),
+        T("swiftpm", "Swift Package Manager", "Cài thư viện cho Swift, app Apple", "Công cụ của Apple, có sẵn trong Swift và Xcode. Dán link repo vào Xcode là thêm được thư viện. Nay là lựa chọn chính, vì kho chung của CocoaPods đã ngừng nhận bản mới từ 02/12/2026.",
+          ["Có sẵn, không phải cài thêm", "Dùng được cho cả Swift trên Linux", "Nối thẳng với Git, không cần kho riêng"],
+          ["Xcode tải lại thư viện đôi khi lâu", "Vài thư viện cũ chỉ có trên CocoaPods"],
+          "App iOS, macOS và dự án Swift mới.", "Dự án cũ còn pod chưa có bản SwiftPM: giữ CocoaPods rồi chuyển dần.", "https://docs.swift.org/latest/documentation/packagemanagerdocs/", "CocoaPods: dự án đang chạy vẫn cài được pod cũ, chỉ là kho chung không nhận bản mới. Carthage cũng là công cụ đời trước."),
+        T("vcpkg", "vcpkg", "Cài thư viện cho C, C++", "Của Microsoft, mã nguồn mở, chạy trên Windows, Linux, macOS. Tải mã nguồn thư viện về build cho đúng máy bạn, rồi CMake hoặc Visual Studio tìm thấy ngay.",
+          ["Hàng nghìn thư viện C, C++", "Hợp với CMake và Visual Studio", "Cùng cách làm trên ba hệ điều hành"],
+          ["Build từ mã nguồn nên lần đầu rất lâu", "Tốn ổ đĩa"],
+          "Dự án C, C++ cần vài thư viện ngoài.", "Cần kho thư viện riêng có sẵn bản đã build cho cả công ty: Conan. Chỉ dùng trên Windows với GCC: MSYS2.", "https://learn.microsoft.com/vcpkg/", "Conan: cùng việc, mạnh hơn về chia sẻ bản đã build. C và C++ không có công cụ chính thức nào như Cargo.")
       ]]
     ]
   },

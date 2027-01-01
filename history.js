@@ -134,6 +134,12 @@ const HISTORY = {
   llvm: ["Chris Lattner bắt đầu LLVM năm 2000 ở Đại học Illinois. Apple tuyển ông năm 2005, Clang ra mã nguồn mở năm 2007.", "Chris Lattner began LLVM in 2000 at the University of Illinois. Apple hired him in 2005, and Clang was open-sourced in 2007."],
   "gemini-notebook": ["Google giới thiệu tại I/O 2023 với tên Project Tailwind, rồi đổi thành NotebookLM cùng năm. Ngày 16/07/2026 đổi tên thành Gemini Notebook và bắt đầu chạy được code.", "Google showed it at I/O 2023 as Project Tailwind and renamed it NotebookLM that year. On 16 July 2026 it became Gemini Notebook and began running code."],
   gemini: ["Google mở Bard trên web tháng 3/2023 và đổi tên thành Gemini tháng 2/2024. App native cho macOS ra tháng 4/2026, sau đó mới có bản Windows.", "Google opened Bard on the web in March 2023 and renamed it Gemini in February 2024. The native macOS app came in April 2026, followed by Windows."],
+  cargo: ["Yehuda Katz và Carl Lerche, hai người từng làm Bundler của Ruby, viết Cargo năm 2014. Kho crates.io mở cuối năm đó.", "Yehuda Katz and Carl Lerche, who had built Ruby's Bundler, wrote Cargo in 2014. The crates.io registry opened late that year."],
+  composer: ["Nils Adermann và Jordi Boggiano phát hành năm 2012, lấy ý tưởng từ npm và Bundler. Trước đó PHP dùng PEAR, cài chung cho cả máy.", "Nils Adermann and Jordi Boggiano released it in 2012, inspired by npm and Bundler. PHP had used PEAR before, which installed for the whole machine."],
+  nuget: ["Ra mắt năm 2010 với tên NuPack rồi đổi thành NuGet vì trùng tên phần mềm khác. Từ Visual Studio 2012 có sẵn trong IDE.", "Launched in 2010 as NuPack, then renamed NuGet because the name was taken. It has shipped with the IDE since Visual Studio 2012."],
+  bundler: ["Bản 1.0 ra năm 2010. Từ Ruby 2.6 (2018) được cài kèm Ruby. Cuối năm 2025 nhảy từ bản 2.7 lên 4.0 để cùng số với RubyGems.", "Version 1.0 came out in 2010, and it has shipped with Ruby since 2.6 (2018). In late 2025 it jumped from 2.7 to 4.0 to match RubyGems."],
+  swiftpm: ["Ra cùng lúc Swift mở mã nguồn cuối năm 2015, có trong Xcode từ bản 11 (2019). CocoaPods ra trước, từ năm 2011, và là cách chính suốt nhiều năm.", "Released when Swift was open-sourced in late 2015 and built into Xcode since version 11 (2019). CocoaPods came earlier, in 2011, and was the main way for many years."],
+  vcpkg: ["Microsoft ra mắt năm 2016 cho Windows, năm 2018 thêm Linux và macOS.", "Microsoft launched it for Windows in 2016 and added Linux and macOS in 2018."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -269,6 +275,21 @@ const FORMATS = [
     ["Protocol Buffers", "Dạng nhị phân có khai báo kiểu trước, nhỏ và nhanh hơn JSON. gRPC dùng cái này.", "A binary format with types declared up front, smaller and faster than JSON. Used by gRPC."]
   ]]
 ];
+const INSTALLERS = ["Ngôn ngữ nào cài thư viện bằng gì", "Which language uses which tool", [
+  ["Python", "pip, uv, conda. Poetry cũng phổ biến, quản lý cả dự án và môi trường ảo.", "pip, uv and conda. Poetry is popular too, managing the project and its virtual environment."],
+  ["JavaScript, TypeScript", "npm, pnpm, Yarn, Bun.", "npm, pnpm, Yarn and Bun."],
+  ["Java, Kotlin, Scala", "Maven, Gradle. Scala còn có sbt.", "Maven and Gradle. Scala also has sbt."],
+  ["Rust", "Cargo, đi kèm Rust.", "Cargo, included with Rust."],
+  ["Go", "go get, go mod, có sẵn trong Go.", "go get and go mod, built into Go."],
+  ["PHP", "Composer.", "Composer."],
+  ["C#, F#", "NuGet, qua lệnh dotnet.", "NuGet, through the dotnet command."],
+  ["Ruby", "Bundler, RubyGems.", "Bundler and RubyGems."],
+  ["Swift", "Swift Package Manager. Dự án cũ dùng CocoaPods.", "Swift Package Manager. Older projects use CocoaPods."],
+  ["Dart, Flutter", "dart pub, flutter pub, có sẵn.", "dart pub and flutter pub, built in."],
+  ["C, C++", "vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.", "vcpkg, Conan or the operating system's packages. There is no official tool."],
+  ["Elixir, Erlang", "Mix và Rebar3, lấy gói từ Hex.", "Mix and Rebar3, with packages from Hex."],
+  ["Perl, Lua, R", "Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.", "Perl uses CPAN, Lua uses LuaRocks, R uses CRAN."]
+]];
 const LOWLEVEL = ["Assembly và WebAssembly khác gì nhau", "Assembly versus WebAssembly", [
   ["Bản chất", "Assembly là ngôn ngữ dạng chữ, assembler dịch sang mã máy. WebAssembly là định dạng nhị phân, dạng chữ của nó gọi là WAT.", "Assembly is a text language that an assembler turns into machine code. WebAssembly is a binary format; its text form is called WAT."],
   ["Chạy trên", "Assembly chạy thẳng trên CPU thật. WebAssembly chạy trên máy ảo, rồi máy ảo dịch tiếp sang lệnh của CPU đang dùng.", "Assembly runs directly on a real CPU. WebAssembly runs on a virtual machine, which translates it to the CPU at hand."],
@@ -672,6 +693,7 @@ const TABLES = {
   venv: [ENVS],
   jupyter: [NOTEBOOKS],
   colab: [NOTEBOOKS],
+  cargo: [INSTALLERS], composer: [INSTALLERS], nuget: [INSTALLERS], bundler: [INSTALLERS], swiftpm: [INSTALLERS], vcpkg: [INSTALLERS], npm: [INSTALLERS],
   rest: [APIS, GRPC_REST],
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
