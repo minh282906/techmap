@@ -35,6 +35,9 @@ const LOGO_NAMES = {
   assembly: "icons/assembly.svg", pascal: "icons/pascal.svg", blood: "icons/blood.svg", rattle: "", vps: "icons/vps.svg", ssh: "icons/ssh.svg", ripgrep: "icons/ripgrep.svg", apt: "icons/apt.svg", winget: "icons/winget.svg"
 };
 
+// Logo từng sản phẩm trong bảng FAMILY (hiện chỉ có họ JetBrains), lấy từ trang của hãng.
+const familyLogo = (name) => `https://resources.jetbrains.com/storage/products/company/brand/logos/${name.replace(" ", "_")}_icon.svg`;
+
 function logoUrl(id) {
   const name = id in LOGO_NAMES ? LOGO_NAMES[id] : id;
   if (!name) return "";

@@ -14,6 +14,7 @@ Sổ tay công nghệ cá nhân, vẽ theo kiểu bản đồ tàu điện Nhậ
 ## Nguồn logo
 
 - Phần lớn lấy từ [Devicon](https://devicon.dev), [Simple Icons](https://simpleicons.org), [LobeHub Icons](https://github.com/lobehub/lobe-icons) và trang hoặc repo chính thức của từng dự án
+- Trang của JetBrains: các IDE trong họ JetBrains
 - Wikipedia, Wikimedia Commons: Flash Player, Chromium, WebKit, Gecko, Microsoft Store, Chrome Web Store, ROCm, IBM Cloud, WebSocket
 - Bài viết của PythonHunter: Pingora
 - Bài viết của Vietnix: Miniconda

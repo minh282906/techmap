@@ -270,7 +270,7 @@ function linkRows(t, to) {
   }).join("");
   return rows && `<dl class="near">${rows}</dl>`;
 }
-const family = (t) => `<dl>${FAMILY[t.id].map(([name, vi, en]) => row(name, lang === "en" ? en : vi)).join("")}</dl>`;
+const family = (t) => `<dl>${FAMILY[t.id].map(([name, vi, en]) => row(`<img src="${familyLogo(name)}" alt="" width="28" height="28" decoding="sync" referrerpolicy="no-referrer">${name}`, lang === "en" ? en : vi)).join("")}</dl>`;
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const md = (text) => escape(text).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -562,7 +562,7 @@ for (const type of ["pointerover", "pointerdown", "focusin"]) document.addEventL
 const loadLogos = async () => {
   const net = navigator.connection;
   if (net && (net.saveData || /2g/.test(net.effectiveType))) return;
-  const ids = lines.flatMap((l) => [...l.techs, ...l.closed].map((t) => t.id));
+  const ids = [...lines.flatMap((l) => [...l.techs, ...l.closed].map((t) => t.id)), ...Object.values(FAMILY).flat().map(([name]) => familyLogo(name))];
   await Promise.all(Array.from({ length: 6 }, async () => { while (ids.length) await loadLogo(ids.shift(), "low"); }));
 };
 if (document.readyState === "complete") loadLogos(); else addEventListener("load", loadLogos);
