@@ -776,7 +776,7 @@ const STAGES = [
           "Email, lịch, tài liệu đều nằm trong tài khoản Google.", "Đang ở Việt Nam: dùng Dots, Claude Duet, hoặc tự cài Nod, OpenClaw.", "https://support.google.com/gemini/answer/19051148", "Trùng tên với công cụ thử nghiệm ra tháng 11/2025 cho gói Ultra ở Mỹ. Gemini: app chat, hỏi gì trả lời nấy."),
         T("claude-duet", "Claude Duet", "Agent cá nhân của Anthropic, tự lo email, lịch, việc dở dang", "Mỗi sáng gửi bản tóm tắt ngày mới, vài giờ kiểm tra app đã nối một lần, soạn sẵn thư trả lời và nhắc những việc đang bị bỏ quên. Dùng chung bộ nhớ, skill, connector với tài khoản Claude.",
           ["Chủ động làm trước khi bạn hỏi", "Dùng lại skill, connector đã có trong Claude", "Hỏi trước khi gửi thư hay thanh toán"],
-          ["Cần gói Claude trả phí", "Chưa có ở Anh, Thụy Sĩ, EEA (tính đến 12/2026)", "Chưa có app riêng cho Windows, dùng bản web"],
+          ["Cần gói Claude trả phí", "Chưa có ở Anh, Thụy Sĩ, EEA (tính đến 12/2026)", "App riêng mới có cho Mac, Windows mở từ Claude Desktop"],
           "Công việc văn phòng nhiều email, lịch họp, tài liệu.", "Viết code trong repo: Claude Code. Muốn chọn model khác: OpenClaw, Hermes Agent.", "https://claude.com/product/claude-duet", "Claude Code: viết code. Claude Desktop: app chat, làm việc với file trên máy."),
         T("dots", "Dots", "Agent cá nhân của OpenAI, nằm trong ChatGPT", "Mỗi người có một dot với máy tính cloud riêng. Bạn giao mục tiêu, nó tự nghiên cứu, soạn tài liệu, viết code rồi báo lại. Gọi được từ ChatGPT, Slack, Teams, nối hơn 4.000 app qua plugin.",
           ["Có sẵn trong gói ChatGPT Plus", "Giao việc được cho ChatGPT Work và Codex", "Nối rất nhiều app qua plugin"],
