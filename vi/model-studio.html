@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alibaba Cloud Model Studio | Bản đồ công nghệ</title>
+  <meta name="description" content="Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/model-studio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/model-studio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/model-studio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Alibaba Cloud Model Studio | Bản đồ công nghệ">
+  <meta property="og:description" content="Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/model-studio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Alibaba Cloud Model Studio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Alibaba Cloud Model Studio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bailian-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">モデルスタジオ</p>
+      <p class="lead">Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.</p>
+<p class="open-app"><a href="../#doc-model-studio">Mở ga này trên bản đồ công nghệ</a> <a href="../en/model-studio.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Trang quản lý các model AI trên Alibaba Cloud: xem model, tạo API key, tinh chỉnh model bằng dữ liệu riêng, đánh giá rồi chạy trên máy dành riêng. Code của bạn gọi model tại đây qua API nhận kiểu gọi của OpenAI. Ngoài Qwen còn có model tạo ảnh, video, giọng nói và một số model hãng khác như DeepSeek, Kimi, GLM.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Model Studio</a><p>Chọn vùng và lấy khóa; Chọn model; Lời gọi đầu tiên</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi vùng như Singapore, Bắc Kinh, Virginia có địa chỉ API và khóa riêng. Địa chỉ ở phần lớn các vùng chứa mã workspace của bạn. API nhận cùng kiểu request với OpenAI, nên chỉ cần đổi <code>base_url</code>, khóa và tên model.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>DASHSCOPE_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Bật Free Quota Only khi mới thử: hết phần miễn phí thì API báo lỗi thay vì tính tiền. Mục này mặc định tắt.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App cần Qwen bản lớn, hoặc đang dùng sẵn Alibaba Cloud.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu không được ra khỏi máy: tải Qwen về chạy bằng Ollama. Chỉ cần thử nhanh, không muốn chọn vùng: Google AI Studio.</dd></div><div><dt>Lưu ý</dt><dd>Qwen: tên dòng model. Model Studio: nơi dùng Qwen trên cloud. Alibaba Cloud: cả bộ dịch vụ, Model Studio là một phần.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có các bản Qwen lớn, không cần máy mạnh</li><li>Dùng lại được thư viện OpenAI</li><li>Tinh chỉnh và chạy model riêng ngay trên nền tảng</li><li>Vùng Singapore có hạn mức miễn phí cho người mới</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>API key gắn với từng vùng, đem sang vùng khác là bị từ chối</li><li>Hạn mức miễn phí chỉ có ở Singapore và có thời hạn</li><li>Model có sẵn khác nhau theo vùng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền tảng để gọi và tinh chỉnh model Qwen trên cloud</dd></div><div><dt>License</dt><dd>Proprietary (pay per token)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Qwen, API key, workspace ID, region, OpenAI-compatible API, Responses API, fine-tuning, model evaluation, dedicated deployment, batch inference</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio" target="_blank" rel="noopener">www.alibabacloud.com/help/en/model-studio/what-is-model-studio</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Alibaba Cloud Model Studio để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qwen.html"><span class="code" aria-hidden="true">L<b>33</b></span><span>Qwen</span></a></th>
+        <td data-l="Dùng Alibaba Cloud Model Studio để">Gọi các bản Qwen lớn qua API, không cần máy mạnh</td><td data-l="Dùng Qwen để">Tải model về chạy trên máy mình</td></tr><tr><th scope="row"><a href="alibaba-cloud.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>18</b></span><span>Alibaba Cloud</span></a></th>
+        <td data-l="Dùng Alibaba Cloud Model Studio để">Dùng model AI trong cùng tài khoản đó</td><td data-l="Dùng Alibaba Cloud để">Thuê máy ảo, database, chỗ lưu file</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Alibaba Cloud Model Studio khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn Alibaba Cloud Model Studio khi">Muốn dùng Qwen mà ít phải sửa code đang gọi OpenAI</td><td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều bài hướng dẫn</td></tr><tr><th scope="row"><a href="aistudio.html"><span class="code" aria-hidden="true">L<b>50</b></span><span>Google AI Studio</span></a></th>
+        <td data-l="Chọn Alibaba Cloud Model Studio khi">Cần Qwen, muốn tinh chỉnh và chạy model riêng</td><td data-l="Chọn Google AI Studio khi">Cần Gemini, muốn thử ngay trên trình duyệt</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Chọn Alibaba Cloud Model Studio khi">Cần tinh chỉnh Qwen và chạy bản riêng</td><td data-l="Chọn OpenRouter khi">Muốn thử nhanh nhiều hãng, không chọn vùng</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn Alibaba Cloud Model Studio khi">Đang dùng Alibaba Cloud, cần Qwen</td><td data-l="Chọn Claude API khi">Ưu tiên code và việc nhiều bước</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Model Studio</h2>
+  <section class="lesson"><h2>Chọn vùng và lấy khóa</h2><p>Chọn vùng trước, vì khóa và địa chỉ API đi theo vùng. Mới thử thì chọn Singapore để có hạn mức miễn phí: thường 1 triệu token cho mỗi model, dùng trong 90 ngày. Sau đó tạo API key và chép mã workspace.</p></section><section class="lesson"><h2>Chọn model</h2><p>Danh sách lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất.</p><figure><figcaption>Alibaba Cloud Model Studio</figcaption><pre tabindex="0"><code>qwen4-max        best quality, hard reasoning and code
+qwen3.7-plus     balance of quality, speed and cost
+qwen3.8-flash    fast and cheap</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ, khóa và tên model. Thay <code>YOUR_WORKSPACE_ID</code> bằng mã workspace của bạn. Địa chỉ dưới đây là của vùng Singapore.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"DASHSCOPE_API_KEY"</i>],
+    base_url=<i class="s">"https://YOUR_WORKSPACE_ID.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"</i>,
+)
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"qwen4-max"</i>,
+    input=<i class="s">"Explain a database index in one sentence."</i>,
+)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section>
+      <nav class="turn"><a href="grok-api.html">Ga trước<b>Grok API</b></a><a href="openrouter.html">Ga sau<b>OpenRouter</b></a></nav></div>
+</article>
+</body>
+</html>

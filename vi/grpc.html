@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gRPC | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/grpc.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/grpc.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grpc.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="gRPC | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/grpc.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">gRPC</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>gRPC</h1><img class="logo" src="../icons/grpc.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジーアールピーシー</p>
+      <p class="lead">Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.</p>
+<p class="open-app"><a href="../#doc-grpc">Mở ga này trên bản đồ công nghệ</a> <a href="../en/grpc.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Khai báo hàm và dữ liệu trong file .proto rồi sinh code cho cả hai bên. Dữ liệu ở dạng nhị phân Protocol Buffers, truyền qua HTTP/2, có streaming hai chiều.</p>
+      <section><h2>Lịch sử</h2><p>Google dùng hệ thống nội bộ tên Stubby nhiều năm để các service gọi nhau. Năm 2015 hãng mở mã nguồn bản làm lại trên HTTP/2, gọi là gRPC, và ra bản 1.0 tháng 8/2016. Nay dự án thuộc CNCF, cùng nhà với Kubernetes.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng gRPC</a><p>Khai báo trong file .proto; Viết server; Gọi từ client</p></li></ol></section>
+      <section><h2>gRPC có nhanh hơn REST không</h2><dl><div><dt>Kích thước</dt><dd>Thường nhỏ hơn. Một sản phẩm gồm id, tên, giá: JSON 32 byte, Protocol Buffers 9 byte.</dd></div><div><dt>Kết nối</dt><dd>gRPC luôn dùng HTTP/2, gửi nhiều lời gọi trên một kết nối. REST cũng chạy được trên HTTP/2.</dd></div><div><dt>Khi nào thấy rõ</dt><dd>Service gọi nhau hàng nghìn lần mỗi giây.</dd></div><div><dt>Khi nào không đáng kể</dt><dd>Khi phần lớn thời gian nằm ở database. Thêm cache hay index lúc đó lợi hơn đổi sang gRPC.</dd></div><div><dt>Cái giá</dt><dd>Trình duyệt không gọi trực tiếp được, khó xem dữ liệu bằng mắt, phải sinh code.</dd></div></dl></section><section><h2>Các kiểu API</h2><dl><div><dt>REST</dt><dd>Mỗi thứ một địa chỉ, dùng phương thức HTTP, thường trả JSON. Phổ biến nhất.</dd></div><div><dt>GraphQL</dt><dd>Client viết câu truy vấn, nhận đúng field đã hỏi.</dd></div><div><dt>gRPC</dt><dd>Gọi hàm từ xa, dữ liệu nhị phân. Hay dùng giữa các service.</dd></div><div><dt>WebSocket</dt><dd>Kết nối giữ mở, hai bên cùng gửi.</dd></div><div><dt>Server-Sent Events</dt><dd>Server gửi một chiều qua HTTP thường. Chữ hiện dần khi chat với AI hay dùng cách này.</dd></div><div><dt>Webhook</dt><dd>Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.</dd></div><div><dt>tRPC</dt><dd>Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.</dd></div><div><dt>SOAP</dt><dd>Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Compiler protoc đọc file .proto rồi sinh lớp dữ liệu và stub. Gọi stub trông như gọi hàm thường, bên dưới là một stream HTTP/2. Mỗi field được ghi bằng số thứ tự thay vì tên, nên dữ liệu nhỏ hơn JSON.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đừng đổi hay dùng lại số của field, vì client cũ dựa vào số đó. Lần gọi nào cũng đặt timeout. Load balancer phải hiểu HTTP/2, nếu không mọi request dồn vào một server vì kết nối được giữ lâu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Microservice gọi nhau nhiều, cần độ trễ thấp, nhiều ngôn ngữ.</dd></div><div><dt>Không nên dùng khi</dt><dd>API công khai, gọi từ trình duyệt: REST.</dd></div><div><dt>Lưu ý</dt><dd>Muốn gọi từ trình duyệt phải dùng gRPC-Web, thường kèm một proxy như Envoy.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dữ liệu gọn, thường nhanh hơn REST dùng JSON</li><li>Kiểu chặt chẽ, sinh code cho nhiều ngôn ngữ</li><li>Streaming có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Trình duyệt không gọi trực tiếp được</li><li>Dữ liệu nhị phân, khó đọc bằng mắt</li><li>Thêm bước sinh code</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework gọi hàm từ xa giữa các service</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Protocol Buffers, .proto, protoc, stub, HTTP/2, unary, streaming, deadline, gRPC-Web, microservices</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://grpc.io" target="_blank" rel="noopener">grpc.io</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn gRPC khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Chọn gRPC khi">Service nội bộ gọi nhau nhiều, cần nhanh và kiểu chặt</td><td data-l="Chọn REST khi">Trình duyệt hoặc bên ngoài gọi vào</td></tr><tr><th scope="row"><a href="graphql.html"><span class="code" aria-hidden="true">B<b>15</b></span><span>GraphQL</span></a></th>
+        <td data-l="Chọn gRPC khi">Server gọi server</td><td data-l="Chọn GraphQL khi">Web, app lấy dữ liệu từ server</td></tr><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Chọn gRPC khi">Streaming giữa các service, có kiểu rõ ràng</td><td data-l="Chọn WebSocket khi">Tin thời gian thực tới trình duyệt</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng gRPC</h2>
+  <section class="lesson"><h2>Khai báo trong file .proto</h2><p>Số sau dấu <code>=</code> là mã của field khi truyền đi, không phải giá trị. <code>stream</code> nghĩa là trả về nhiều lần. Lệnh bên dưới sinh code Python.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code>syntax = <i class="s">"proto3"</i>;
+<i class="k">package</i> shop;
+service <i class="t">Shop</i> {
+  rpc <i class="t">GetProduct</i> (<i class="t">ProductRequest</i>) returns (<i class="t">Product</i>);
+  rpc <i class="t">WatchPrice</i> (<i class="t">ProductRequest</i>) returns (stream <i class="t">Product</i>);
+}
+message <i class="t">ProductRequest</i> { int32 id = <i class="n">1</i>; }
+message <i class="t">Product</i> {
+  int32 id = <i class="n">1</i>;
+  string name = <i class="n">2</i>;
+  int32 price = <i class="n">3</i>;
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install grpcio grpcio-tools
+python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. shop.proto</code></pre></figure></section><section class="lesson"><h2>Viết server</h2><p>Kế thừa lớp <code>ShopServicer</code> đã sinh ra và viết nội dung từng hàm. Dùng <code>yield</code> để gửi nhiều lần. Cổng <code>insecure</code> chỉ để thử trên máy.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code><i class="k">from</i> concurrent <i class="k">import</i> futures
+<i class="k">import</i> grpc
+<i class="k">import</i> shop_pb2
+<i class="k">import</i> shop_pb2_grpc
+<i class="k">class</i> <i class="f">Shop</i>(shop_pb2_grpc.<i class="t">ShopServicer</i>):
+    <i class="k">def</i> <i class="f">GetProduct</i>(<i class="k">self</i>, request, context):
+        <i class="k">if</i> request.id != <i class="n">1</i>:
+            context.<i class="f">abort</i>(grpc.<i class="t">StatusCode</i>.NOT_FOUND, <i class="s">"no such product"</i>)
+        <i class="k">return</i> shop_pb2.<i class="f">Product</i>(id=<i class="n">1</i>, name=<i class="s">"Tea"</i>, price=<i class="n">30</i>)
+    <i class="k">def</i> <i class="f">WatchPrice</i>(<i class="k">self</i>, request, context):
+        <i class="k">for</i> price <i class="k">in</i> [<i class="n">30</i>, <i class="n">28</i>, <i class="n">25</i>]:
+            <i class="k">yield</i> shop_pb2.<i class="f">Product</i>(id=request.id, name=<i class="s">"Tea"</i>, price=price)
+server = grpc.<i class="f">server</i>(futures.<i class="f">ThreadPoolExecutor</i>(max_workers=<i class="n">4</i>))
+shop_pb2_grpc.<i class="f">add_ShopServicer_to_server</i>(<i class="f">Shop</i>(), server)
+server.<i class="f">add_insecure_port</i>(<i class="s">"127.0.0.1:50051"</i>)
+server.<i class="f">start</i>()
+server.<i class="f">wait_for_termination</i>()</code></pre></figure></section><section class="lesson"><h2>Gọi từ client</h2><p>Stub gọi như hàm thường. Luôn đặt <code>timeout</code> để không chờ mãi khi server treo.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code><i class="k">import</i> grpc
+<i class="k">import</i> shop_pb2
+<i class="k">import</i> shop_pb2_grpc
+<i class="k">with</i> grpc.<i class="f">insecure_channel</i>(<i class="s">"127.0.0.1:50051"</i>) <i class="k">as</i> channel:
+    shop = shop_pb2_grpc.<i class="f">ShopStub</i>(channel)
+    tea = shop.<i class="f">GetProduct</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">1</i>), timeout=<i class="n">2</i>)
+    <i class="f">print</i>(tea.name, tea.price)
+    <i class="k">for</i> update <i class="k">in</i> shop.<i class="f">WatchPrice</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">1</i>)):
+        <i class="f">print</i>(update.price)
+    <i class="k">try</i>:
+        shop.<i class="f">GetProduct</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">9</i>), timeout=<i class="n">2</i>)
+    <i class="k">except</i> grpc.<i class="t">RpcError</i> <i class="k">as</i> error:
+        <i class="f">print</i>(error.<i class="f">code</i>().name)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Tea 30
+30
+28
+25
+NOT_FOUND</samp></pre></figure></section>
+      <nav class="turn"><a href="graphql.html">Ga trước<b>GraphQL</b></a><a href="websocket.html">Ga sau<b>WebSocket</b></a></nav></div>
+</article>
+</body>
+</html>

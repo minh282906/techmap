@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitLab | Bản đồ công nghệ</title>
+  <meta name="description" content="Giống GitHub nhưng tự cài lên server của mình được.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/gitlab.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/gitlab.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gitlab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="GitLab | Bản đồ công nghệ">
+  <meta property="og:description" content="Giống GitHub nhưng tự cài lên server của mình được.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/gitlab.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">GitLab</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitLab</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/gitlab/gitlab-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギットラボ</p>
+      <p class="lead">Giống GitHub nhưng tự cài lên server của mình được.</p>
+<p class="open-app"><a href="../#doc-gitlab">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gitlab.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Git hosting, merge request, CI/CD, registry, security scan trong một ứng dụng. Có bản SaaS và bản self-managed miễn phí.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GitLab</a><p>Pipeline; Merge request; Registry và tự host</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Push kích hoạt pipeline gồm nhiều stage, runner nhận job và chạy trong container, VM hoặc shell. Từ khóa needs biến pipeline thành DAG.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Không dùng chung runner privileged cho repo không tin cậy. Đặt secret dạng masked và protected. Sao lưu cả file gitlab-secrets.json.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Công ty cần self-host, pipeline phức tạp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án mã nguồn mở cần nhiều người đóng góp: GitHub.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Self-host miễn phí với bản CE</li><li>CI/CD tích hợp mạnh, .gitlab-ci.yml</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Self-host tốn tài nguyên, nâng cấp phải theo bước</li><li>Cộng đồng mã nguồn mở nhỏ hơn GitHub</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền tảng Git hosting kèm CI/CD, tự host được</dd></div><div><dt>License</dt><dd>MIT (CE), Proprietary (EE)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>merge request, GitLab CI, runner, container registry, self-managed</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://gitlab.com" target="_blank" rel="noopener">gitlab.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn GitLab khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github.html"><span class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></th>
+        <td data-l="Chọn GitLab khi">Muốn tự host, CI/CD và registry trong một sản phẩm</td><td data-l="Chọn GitHub khi">Dự án mã nguồn mở, cần cộng đồng, Copilot, Actions</td></tr><tr><th scope="row"><a href="bitbucket.html"><span class="code" aria-hidden="true">C<b>04</b></span><span>Bitbucket</span></a></th>
+        <td data-l="Chọn GitLab khi">Muốn cả vòng đời DevOps ở một chỗ</td><td data-l="Chọn Bitbucket khi">Chỉ cần lưu code gắn với Jira, pipeline đơn giản</td></tr><tr><th scope="row"><a href="gitbucket.html"><span class="code" aria-hidden="true">C<b>05</b></span><span>GitBucket</span></a></th>
+        <td data-l="Chọn GitLab khi">Cần CI/CD, registry, phân quyền chi tiết, có server đủ mạnh</td><td data-l="Chọn GitBucket khi">Server nhỏ, chỉ cần Git, pull request và issue</td></tr><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Chọn GitLab khi">Muốn repo, CI/CD và registry cùng một chỗ, tự host được</td><td data-l="Chọn GitHub Actions khi">Repo đang ở GitHub, muốn dùng action có sẵn</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng GitLab</h2>
+  <section class="lesson"><h2>Pipeline</h2><p>Mọi thứ khai trong <code>.gitlab-ci.yml</code>. Job cùng stage chạy song song, <code>needs</code> cho job chạy sớm mà không chờ cả stage.</p><figure><figcaption>GitLab</figcaption><pre tabindex="0"><code>stages: [test, build, deploy]
+test:
+  stage: test
+  image: node:<i class="n">22</i>
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm
+    - npm test
+deploy:
+  stage: deploy
+  script: ./deploy.sh
+  environment: { name: production, url: https://shop.example.com }
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual</code></pre></figure></section><section class="lesson"><h2>Merge request</h2><p>Tạo merge request ngay khi push. Thêm <code>workflow</code> để không bị chạy hai pipeline cho cùng một commit.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git push -o merge_request.create -o merge_request.target=main
+glab mr checkout <i class="n">42</i>
+glab ci lint</code></pre></figure><figure><figcaption>GitLab</figcaption><pre tabindex="0"><code>workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == <i class="s">"merge_request_event"</i>
+    - if: $CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH</code></pre></figure></section><section class="lesson"><h2>Registry và tự host</h2><p>Mỗi dự án có sẵn container registry. Bản tự host cần nhiều RAM và phải sao lưu cả file cấu hình bí mật, thiếu file đó thì không giải mã được biến CI.</p><figure><figcaption>GitLab</figcaption><pre tabindex="0"><code>build:
+  image: docker:<i class="n">28</i>
+  services: [docker:<i class="n">28</i>-dind]
+  script:
+    - echo <i class="s">"$CI_REGISTRY_PASSWORD"</i> | docker login -u <i class="s">"$CI_REGISTRY_USER"</i> --password-stdin <i class="s">"$CI_REGISTRY"</i>
+    - docker build -t <i class="s">"$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"</i> .
+    - docker push <i class="s">"$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"</i></code></pre></figure></section>
+      <nav class="turn"><a href="github.html">Ga trước<b>GitHub</b></a><a href="bitbucket.html">Ga sau<b>Bitbucket</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elasticsearch | Bản đồ công nghệ</title>
+  <meta name="description" content="Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/elasticsearch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/elasticsearch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elasticsearch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Elasticsearch | Bản đồ công nghệ">
+  <meta property="og:description" content="Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/elasticsearch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Elasticsearch</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Elasticsearch</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elasticsearch/elasticsearch-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エラスティックサーチ</p>
+      <p class="lead">Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.</p>
+<p class="open-app"><a href="../#doc-elasticsearch">Mở ga này trên bản đồ công nghệ</a> <a href="../en/elasticsearch.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Full-text search trên inverted index của Lucene, xếp hạng BM25, aggregation và vector search. Truy cập qua REST và JSON.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Elasticsearch</a><p>Mapping; Tìm kiếm; Đưa dữ liệu vào</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Analyzer tách văn bản thành token rồi ghi vào inverted index. Index chia thành shard, truy vấn chạy trên mọi shard rồi gộp kết quả. Document mới tìm được sau khi refresh, mặc định một giây.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khai báo mapping rõ ràng, đừng để dynamic mapping sinh quá nhiều field. Không mở cổng 9200 ra Internet. Giữ database gốc để reindex được.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tìm kiếm sản phẩm, log analytics với Kibana.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu ít: full-text của PostgreSQL hoặc Meilisearch.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Full-text search, facet, fuzzy mạnh</li><li>Aggregation gần real-time cho log</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tốn RAM, vận hành shard phức tạp</li><li>Không phải primary database, thiếu transaction</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Search engine phân tán trên Lucene</dd></div><div><dt>License</dt><dd>AGPL-3.0 / SSPL / Elastic License 2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>inverted index, Lucene, BM25, mapping, shard, Kibana, vector search</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.elastic.co/elasticsearch" target="_blank" rel="noopener">www.elastic.co/elasticsearch</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Elasticsearch để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Dùng Elasticsearch để">Tìm theo nội dung chữ, xếp hạng kết quả, phân tích log</td><td data-l="Dùng MongoDB để">Lưu dữ liệu chính của app</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Dùng Elasticsearch để">Tìm kiếm chuyên sâu, nhiều ngôn ngữ, dữ liệu lớn</td><td data-l="Dùng PostgreSQL để">Lưu dữ liệu gốc, tìm kiếm ở mức vừa phải</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Elasticsearch khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qdrant.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Qdrant</span></a></th>
+        <td data-l="Chọn Elasticsearch khi">Chủ yếu tìm theo từ khóa, log</td><td data-l="Chọn Qdrant khi">Chủ yếu tìm theo ý nghĩa</td></tr><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Chọn Elasticsearch khi">Tìm theo nội dung chữ, xếp hạng độ liên quan</td><td data-l="Chọn ClickHouse khi">Tổng hợp số liệu, log có cấu trúc, muốn tốn ít ổ đĩa</td></tr><tr><th scope="row"><a href="loki.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>03</b></span><span>Grafana Loki</span></a></th>
+        <td data-l="Chọn Elasticsearch khi">Tìm kiếm toàn văn, phân tích sâu</td><td data-l="Chọn Grafana Loki khi">Log hệ thống, chi phí thấp</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Elasticsearch</h2>
+  <section class="lesson"><h2>Mapping</h2><p><code>text</code> được tách từ để tìm kiếm, <code>keyword</code> giữ nguyên để lọc và gom nhóm. Kiểu của trường đã có không đổi được, phải tạo index mới rồi reindex.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>PUT /products
+{
+  <i class="s">"mappings"</i>: { <i class="s">"properties"</i>: {
+    <i class="s">"name"</i>:  { <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"fields"</i>: { <i class="s">"raw"</i>: { <i class="s">"type"</i>: <i class="s">"keyword"</i> } } },
+    <i class="s">"brand"</i>: { <i class="s">"type"</i>: <i class="s">"keyword"</i> },
+    <i class="s">"price"</i>: { <i class="s">"type"</i>: <i class="s">"double"</i> }
+  } }
+}</code></pre></figure></section><section class="lesson"><h2>Tìm kiếm</h2><p><code>must</code> tính điểm liên quan, <code>filter</code> chỉ lọc nên nhanh hơn và cache được. <code>fuzziness</code> chấp nhận gõ sai.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>GET /products/_search
+{
+  <i class="s">"query"</i>: { <i class="s">"bool"</i>: {
+    <i class="s">"must"</i>:   [{ <i class="s">"match"</i>: { <i class="s">"name"</i>: { <i class="s">"query"</i>: <i class="s">"wireles mouse"</i>, <i class="s">"fuzziness"</i>: <i class="s">"AUTO"</i> } } }],
+    <i class="s">"filter"</i>: [{ <i class="s">"term"</i>: { <i class="s">"brand"</i>: <i class="s">"logi"</i> } }, { <i class="s">"range"</i>: { <i class="s">"price"</i>: { <i class="s">"lte"</i>: <i class="n">50</i> } } }]
+  } },
+  <i class="s">"aggs"</i>: { <i class="s">"brands"</i>: { <i class="s">"terms"</i>: { <i class="s">"field"</i>: <i class="s">"brand"</i> } } }
+}</code></pre></figure></section><section class="lesson"><h2>Đưa dữ liệu vào</h2><p>Dùng <code>_bulk</code> cho nhiều document. Dữ liệu mới tìm thấy sau khoảng một giây. Giữ dữ liệu gốc ở database chính, Elasticsearch là bản sao để tìm.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>POST /_bulk
+{ <i class="s">"index"</i>: { <i class="s">"_index"</i>: <i class="s">"products"</i>, <i class="s">"_id"</i>: <i class="s">"1"</i> } }
+{ <i class="s">"name"</i>: <i class="s">"Wireless mouse"</i>, <i class="s">"brand"</i>: <i class="s">"logi"</i>, <i class="s">"price"</i>: <i class="n">25</i> }
+{ <i class="s">"delete"</i>: { <i class="s">"_index"</i>: <i class="s">"products"</i>, <i class="s">"_id"</i>: <i class="s">"2"</i> } }</code></pre></figure></section>
+      <nav class="turn"><a href="influxdb.html">Ga trước<b>InfluxDB</b></a><a href="qdrant.html">Ga sau<b>Qdrant</b></a></nav></div>
+</article>
+</body>
+</html>

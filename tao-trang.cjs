@@ -1,5 +1,5 @@
 // Tạo bản chữ của web cho công cụ không chạy JavaScript (chatbot AI, máy tìm kiếm):
-// ga/<mã ga>.html, bản tiếng Anh en/<mã ga>.html, danh sách ga trong index.html, en/index.html và sitemap.xml. Sửa nội dung xong thì chạy lại: node tao-trang.cjs
+// vi/<mã ga>.html, bản tiếng Anh en/<mã ga>.html, danh sách ga trong index.html, en/index.html và sitemap.xml. Sửa nội dung xong thì chạy lại: node tao-trang.cjs
 const fs = require("fs"), vm = require("vm"), path = require("path");
 process.chdir(__dirname);
 const SITE = "https://minh282906.github.io/techmap/";
@@ -17,7 +17,7 @@ this.use = (l) => { lang = l; ui = UI[l]; lines = build(l); return { lines, ui }
 this.out = { say, PLAIN, LESSONS, readerView, closedView, chapterView };`, ctx);
 const { say, PLAIN, LESSONS, readerView, closedView, chapterView } = ctx.out;
 let lang, lines, ui, dir;
-const use = (l) => { lang = l; dir = l === "en" ? "en" : "ga"; ({ lines, ui } = ctx.use(l)); };
+const use = (l) => { lang = l; dir = l === "en" ? "en" : "vi"; ({ lines, ui } = ctx.use(l)); };
 // Link về web chính: bản tiếng Anh mở web bằng tiếng Anh.
 const main = () => lang === "en" ? "../?lang=en" : "../";
 
@@ -62,8 +62,8 @@ ${body}
 </body>
 </html>
 `;
-const station = (s, t, intro, body) => page(`${t.name} | ${ui.title}`, intro, [`ga/${t.id}.html`, `en/${t.id}.html`], s.color, body);
-const open = (t) => `<p class="open-app"><a href="${main()}#${t.shut ? "" : "doc-"}${t.id}">${say("Mở ga này trên bản đồ công nghệ", "Open this station on the tech map")}</a> <a href="../${say("en", "ga")}/${t.id}.html" lang="${say("en", "vi")}" hreflang="${say("en", "vi")}">${say("English", "Tiếng Việt")}</a></p>`;
+const station = (s, t, intro, body) => page(`${t.name} | ${ui.title}`, intro, [`vi/${t.id}.html`, `en/${t.id}.html`], s.color, body);
+const open = (t) => `<p class="open-app"><a href="${main()}#${t.shut ? "" : "doc-"}${t.id}">${say("Mở ga này trên bản đồ công nghệ", "Open this station on the tech map")}</a> <a href="../${say("en", "vi")}/${t.id}.html" lang="${say("en", "vi")}" hreflang="${say("en", "vi")}">${say("English", "Tiếng Việt")}</a></p>`;
 
 function stations() {
   const made = new Map();
@@ -104,7 +104,7 @@ use("vi");
 const ids = stations();
 // Trang chủ: app.js vẽ đè lên danh sách này ngay khi chạy, style.css giấu nó khi trình duyệt có JavaScript.
 const block = `<div class="no-js"><p>${intro()} <a href="en/" hreflang="en" lang="en">English</a></p>
-${list("ga/")}
+${list("vi/")}
 </div>`;
 const home = read("index.html"), filled = home.replace(/<div id="lines">.*?<\/div>(?=\s*<\/main>)/s, () => `<div id="lines">${block}</div>`);
 if (!filled.includes(block)) throw new Error("index.html đã đổi, không tìm thấy #lines");
@@ -119,7 +119,7 @@ fs.writeFileSync("en/index.html", page(ui.title, intro(), ["", "en/"], "#ff9500"
 
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "en/", "ban-do.html", ...["ga", "en"].flatMap((d) => ids.map((id) => `${d}/${id}.html`))].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
+${["", "en/", "ban-do.html", ...["vi", "en"].flatMap((d) => ids.map((id) => `${d}/${id}.html`))].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
 console.log(`${ids.length} trang mỗi thứ tiếng, ${count()} ga`);

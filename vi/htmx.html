@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>htmx | Bản đồ công nghệ</title>
+  <meta name="description" content="Cập nhật từng phần trang web mà gần như không phải viết JavaScript.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/htmx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/htmx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/htmx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="htmx | Bản đồ công nghệ">
+  <meta property="og:description" content="Cập nhật từng phần trang web mà gần như không phải viết JavaScript.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/htmx.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">htmx</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>htmx</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/htmx/htmx-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エイチティーエムエックス</p>
+      <p class="lead">Cập nhật từng phần trang web mà gần như không phải viết JavaScript.</p>
+<p class="open-app"><a href="../#doc-htmx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/htmx.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Cho phép mọi phần tử HTML gửi request và thay một phần trang bằng HTML server trả về, qua các thuộc tính như hx-get, hx-target.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng htmx</a><p>Gửi request bằng thuộc tính; Trigger và chỉ báo tải; Phía server</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Sự kiện trên phần tử kích hoạt request AJAX, server trả về một mảnh HTML, htmx chèn vào target theo kiểu swap. Header HX-Request cho server biết để chỉ render mảnh cần thiết.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Vẫn phải escape dữ liệu người dùng ở server vì HTML được chèn thẳng. Gửi kèm CSRF token qua hx-headers.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>CRUD, trang quản trị, app render ở server bằng Django, Rails, Go.</dd></div><div><dt>Không nên dùng khi</dt><dd>Ứng dụng offline hoặc nhiều state client.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tương tác động mà gần như không viết JavaScript</li><li>Logic nằm một chỗ ở server</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mỗi tương tác tốn một round-trip</li><li>Không hợp state phức tạp phía client</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện gọi server bằng thuộc tính HTML</dd></div><div><dt>License</dt><dd>0BSD</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>hx-get, hx-swap, hypermedia, HATEOAS, partial HTML, SSE</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://htmx.org" target="_blank" rel="noopener">htmx.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn htmx khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="alpinejs.html"><span class="code" aria-hidden="true">F<b>13</b></span><span>Alpine.js</span></a></th>
+        <td data-l="Chọn htmx khi">Server trả về mảnh HTML, trang cập nhật từng phần</td><td data-l="Chọn Alpine.js khi">Tương tác nhỏ ở client: dropdown, tab, modal</td></tr><tr><th scope="row"><a href="jquery.html"><span class="code" aria-hidden="true">F<b>15</b></span><span>jQuery</span></a></th>
+        <td data-l="Chọn htmx khi">Muốn gọi AJAX bằng attribute, gần như không viết JavaScript</td><td data-l="Chọn jQuery khi">Cần thao tác DOM tùy ý trên codebase cũ</td></tr><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Chọn htmx khi">Backend render HTML, app dạng form và danh sách</td><td data-l="Chọn React khi">Giao diện nhiều tương tác phía client, offline, kéo thả</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng htmx</h2>
+  <section class="lesson"><h2>Gửi request bằng thuộc tính</h2><p><code>hx-post</code> gửi request, <code>hx-target</code> chọn nơi nhận, <code>hx-swap</code> chọn cách chèn. Server trả về một mảnh HTML, không phải JSON.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;form hx-post=<i class="s">"/todos"</i> hx-target=<i class="s">"#todos"</i> hx-swap=<i class="s">"beforeend"</i> hx-on::after-request=<i class="s">"this.reset()"</i>>
+  &lt;input name=<i class="s">"title"</i> required>
+  &lt;button><i class="t">Add</i>&lt;/button>
+&lt;/form>
+&lt;ul id=<i class="s">"todos"</i>>&lt;/ul></code></pre></figure></section><section class="lesson"><h2>Trigger và chỉ báo tải</h2><p><code>hx-trigger</code> đổi sự kiện kích hoạt, kèm <code>delay</code> để chờ người dùng gõ xong. <code>hx-indicator</code> hiện phần tử trong lúc chờ.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;input type=<i class="s">"search"</i> name=<i class="s">"q"</i> hx-get=<i class="s">"/search"</i> hx-target=<i class="s">"#results"</i>
+       hx-trigger=<i class="s">"input changed delay:300ms, keyup[key=='Enter']"</i> hx-indicator=<i class="s">"#spin"</i>>
+&lt;span id=<i class="s">"spin"</i> class=<i class="s">"htmx-indicator"</i>><i class="t">Loading</i>&lt;/span>
+&lt;div id=<i class="s">"results"</i>>&lt;/div></code></pre></figure></section><section class="lesson"><h2>Phía server</h2><p>Header <code>HX-Request</code> cho biết request đến từ htmx, nên trả mảnh hoặc cả trang tùy trường hợp. Luôn escape dữ liệu người dùng và giữ kiểm tra CSRF như form thường.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/search"</i>)
+<i class="k">def</i> <i class="f">search</i>():
+    rows = <i class="f">find</i>(request.args.<i class="f">get</i>(<i class="s">"q"</i>, <i class="s">""</i>))
+    template = <i class="s">"_rows.html"</i> <i class="k">if</i> request.headers.<i class="f">get</i>(<i class="s">"HX-Request"</i>) <i class="k">else</i> <i class="s">"search.html"</i>
+    <i class="k">return</i> <i class="f">render_template</i>(template, rows=rows)</code></pre></figure></section>
+      <nav class="turn"><a href="alpinejs.html">Ga trước<b>Alpine.js</b></a><a href="jquery.html">Ga sau<b>jQuery</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine Linux | Bản đồ công nghệ</title>
+  <meta name="description" content="Linux bé xíu, chỉ vài MB, để đóng gói app.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/alpine.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/alpine.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/alpine.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Alpine Linux | Bản đồ công nghệ">
+  <meta property="og:description" content="Linux bé xíu, chỉ vài MB, để đóng gói app.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/alpine.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-he-dieu-hanh">Hệ điều hành</a><span aria-current="page">Alpine Linux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Alpine Linux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/alpinelinux.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アルパインリナックス</p>
+      <p class="lead">Linux bé xíu, chỉ vài MB, để đóng gói app.</p>
+<p class="open-app"><a href="../#doc-alpine">Mở ga này trên bản đồ công nghệ</a> <a href="../en/alpine.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Image container chỉ vài MB vì dùng musl và BusyBox thay cho bộ thư viện, công cụ quen thuộc. Mặc định ít thứ nên ít lỗ hổng phải vá.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Alpine</a><p>Vào thử; Image nhỏ cho app Go; Lỗi "not found" dù file có đó</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>BusyBox gộp hàng trăm lệnh Unix vào một file. musl là thư viện C nhỏ gọn, khác glibc ở vài chi tiết, nên chương trình biên dịch cho glibc không chạy thẳng được.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghim phiên bản image, ví dụ alpine:3.23, đừng dùng latest. Shell mặc định là ash, không phải bash. Dùng multi-stage build: dựng ở image lớn, chép kết quả sang Alpine.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Container cho Go, Rust, Nginx, thiết bị nhúng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Python nhiều thư viện C: image debian-slim ít rắc rối hơn.</dd></div><div><dt>Lưu ý</dt><dd>Alpine.js: thư viện JavaScript, không liên quan.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Image rất nhỏ, tải nhanh</li><li>Cài ít thứ nên bớt bề mặt bị tấn công</li><li>Chạy được trên router, thiết bị yếu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dùng musl nên một số chương trình không chạy</li><li>Gói Python có phần C có khi phải tự build</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Linux siêu nhỏ, hay dùng trong container</dd></div><div><dt>License</dt><dd>Mã nguồn mở, nhiều giấy phép</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>musl, BusyBox, apk, OpenRC, ash, apk add --no-cache, diskless mode, edge, multi-stage build</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.alpinelinux.org" target="_blank" rel="noopener">docs.alpinelinux.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Alpine Linux khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="debian.html"><span class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a></th>
+        <td data-l="Chọn Alpine Linux khi">Chương trình một file, cần image thật nhỏ</td><td data-l="Chọn Debian khi">Cần tương thích rộng, nhiều thư viện C</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Alpine</h2>
+  <section class="lesson"><h2>Vào thử</h2><p><code>--rm</code> xóa container khi thoát. <code>apk</code> là lệnh cài gói.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -it alpine:<i class="n">3.23</i> sh</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/alpine-release
+apk add --no-cache curl git
+apk info</code></pre></figure></section><section class="lesson"><h2>Image nhỏ cho app Go</h2><p>Dựng ở bước đầu, bước sau chỉ chép đúng một file. <code>CGO_ENABLED=0</code> để không cần thư viện C.</p><figure><figcaption>Alpine Linux</figcaption><pre tabindex="0"><code>FROM golang:1.26-alpine AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /app .
+FROM alpine:3.23
+RUN adduser -D web
+USER web
+COPY --from=build /app /app
+CMD ["/app"]</code></pre></figure></section><section class="lesson"><h2>Lỗi "not found" dù file có đó</h2><p>Thường do chương trình cần glibc. Xem nó đòi thư viện nào, rồi build lại cho musl hoặc đổi sang Debian.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ldd ./app
+<i class="c"># /lib64/ld-linux-x86-64.so.2 (not found)  -> built for glibc</i></code></pre></figure></section>
+      <nav class="turn"><a href="nixos.html">Ga trước<b>NixOS</b></a><a href="kali.html">Ga sau<b>Kali Linux</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valkey | Bản đồ công nghệ</title>
+  <meta name="description" content="Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/valkey.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/valkey.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/valkey.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Valkey | Bản đồ công nghệ">
+  <meta property="og:description" content="Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/valkey.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Valkey</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Valkey</h1></div>
+      <p class="kana" lang="ja">ヴァルキー</p>
+      <p class="lead">Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.</p>
+<p class="open-app"><a href="../#doc-valkey">Mở ga này trên bản đồ công nghệ</a> <a href="../en/valkey.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Tách ra tháng 3/2024 khi Redis đổi giấy phép, do Linux Foundation quản lý, AWS, Google Cloud, Oracle cùng góp sức. Dùng chung lệnh và thư viện với Redis.</p>
+      <section><h2>Lịch sử</h2><p>Tháng 3/2024, Redis bỏ giấy phép BSD. Chỉ vài ngày sau, nhiều người từng phát triển Redis lập Valkey từ bản 7.2.4. Redis thêm lại một giấy phép mở là AGPL vào năm 2025.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Valkey</a><p>Chạy thử; Nối từ Python; Dùng làm cache</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong RAM, lệnh chạy lần lượt trên một luồng chính nên mỗi lệnh là trọn vẹn. Việc đọc ghi mạng chia cho nhiều luồng khác để nhanh hơn.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chuyển từ Redis 7.2 trở về trước thì dễ, từ bản mới hơn phải thử file dữ liệu trước. Đặt maxmemory và cách xóa key cũ ngay từ đầu. Đừng mở cổng 6379 ra internet.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cache, phiên đăng nhập, hàng đợi khi cần giấy phép mở.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đang dùng tính năng mới chỉ Redis có.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Giấy phép BSD, dùng vào việc gì cũng được</li><li>Thay Redis gần như không phải sửa code</li><li>Có sẵn ở dịch vụ của các cloud lớn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tính năng mới dần khác Redis</li><li>Tài liệu, bài viết ít hơn Redis</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bản tách từ Redis, mã nguồn mở hoàn toàn</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>valkey-cli, valkey-server, RESP, string, hash, list, set, stream, TTL, cluster, replication</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://valkey.io" target="_blank" rel="noopener">valkey.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="redis.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Valkey khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
+        <td data-l="Chọn Valkey khi">Cần giấy phép BSD, dùng dịch vụ của AWS, Google Cloud</td><td data-l="Chọn Redis khi">Cần tính năng mới nhất và hỗ trợ từ hãng Redis</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Valkey</h2>
+  <section class="lesson"><h2>Chạy thử</h2><p>Lệnh y như Redis. <code>EX 60</code> là tự xóa sau 60 giây.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name valkey -p <i class="n">127.0.0.1</i>:<i class="n">6379</i>:<i class="n">6379</i> valkey/valkey
+docker exec -it valkey valkey-cli</code></pre></figure><figure><figcaption>Valkey</figcaption><pre tabindex="0"><code>SET session:42 "an" EX 60
+TTL session:42
+INCR visits
+HSET user:1 name "An" city "Hanoi"
+HGETALL user:1</code></pre></figure></section><section class="lesson"><h2>Nối từ Python</h2><p>Thư viện <code>valkey</code> viết giống <code>redis</code>. Code cũ dùng thư viện <code>redis</code> cũng nối vào được.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> valkey
+db = valkey.<i class="f">Valkey</i>(host=<i class="s">"localhost"</i>, port=<i class="n">6379</i>, decode_responses=<i class="k">True</i>)
+db.<i class="f">set</i>(<i class="s">"greeting"</i>, <i class="s">"xin chao"</i>, ex=<i class="n">60</i>)
+<i class="f">print</i>(db.<i class="f">get</i>(<i class="s">"greeting"</i>))</code></pre></figure></section><section class="lesson"><h2>Dùng làm cache</h2><p>Hỏi cache trước, không có mới hỏi database rồi cất lại. Giới hạn RAM và cho xóa key ít dùng.</p><figure><figcaption>Valkey</figcaption><pre tabindex="0"><code>CONFIG SET maxmemory 256mb
+CONFIG SET maxmemory-policy allkeys-lru</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">def</i> <i class="f">get_product</i>(db, cache, id):
+    key = f<i class="s">"product:{id}"</i>
+    <i class="k">if</i> (hit := cache.<i class="f">get</i>(key)) <i class="k">is</i> <i class="k">not</i> <i class="k">None</i>:
+        <i class="k">return</i> json.<i class="f">loads</i>(hit)
+    row = db.<i class="f">find_product</i>(id)
+    cache.<i class="f">set</i>(key, json.<i class="f">dumps</i>(row), ex=<i class="n">300</i>)
+    <i class="k">return</i> row</code></pre></figure></section>
+      <nav class="turn"><a href="redis.html">Ga trước<b>Redis</b></a><a href="cassandra.html">Ga sau<b>Cassandra</b></a></nav></div>
+</article>
+</body>
+</html>

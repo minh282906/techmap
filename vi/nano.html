@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nano | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/nano.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/nano.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nano.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="nano | Bản đồ công nghệ">
+  <meta property="og:description" content="Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/nano.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-editor">Editor & IDE</a><span aria-current="page">nano</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>nano</h1><img class="logo" src="../icons/nano.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ナノ</p>
+      <p class="lead">Phần mềm sửa file ngay trong terminal, mở ra là gõ được, phím tắt ghi sẵn bên dưới.</p>
+<p class="open-app"><a href="../#doc-nano">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nano.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Editor GNU không chia chế độ như Vim: gõ là ra chữ, lệnh dùng Ctrl hoặc Alt. Có tô màu cú pháp, tìm bằng regex, undo. Có sẵn trên nhiều distro Linux.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng nano</a><p>Lưu, thoát, tìm; Cấu hình nanorc; Sửa file hệ thống</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>nano nạp cả file vào bộ nhớ và chỉ ghi ra đĩa khi bạn lưu. Tô màu dựa trên regex khai báo trong file .nanorc, không phân tích cú pháp thật.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>File của hệ thống nên mở bằng sudoedit thay vì sudo nano, để editor không chạy với quyền root. Chép file cấu hình ra bản dự phòng trước khi sửa.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Sửa nhanh file cấu hình trên server, người mới dùng Linux.</dd></div><div><dt>Không nên dùng khi</dt><dd>Viết code cả ngày trong terminal: Neovim, Vim hoặc Emacs.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không cần học trước, phím tắt hiện ngay dưới màn hình</li><li>Nhẹ, có sẵn trên nhiều distro</li><li>Chạy tốt qua SSH</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Ít tính năng, không có LSP</li><li>Chậm tay hơn Vim khi sửa nhiều</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Editor đơn giản trong terminal</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>GNU, nanorc, cut buffer, sudoedit, $EDITOR, syntax highlighting</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.nano-editor.org" target="_blank" rel="noopener">www.nano-editor.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn nano khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vim.html"><span class="code" aria-hidden="true">E<b>19</b></span><span>Vim</span></a></th>
+        <td data-l="Chọn nano khi">Thỉnh thoảng sửa vài dòng cấu hình, muốn dùng được ngay</td><td data-l="Chọn Vim khi">Sửa file trong terminal hằng ngày, chịu học phím tắt</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng nano</h2>
+  <section class="lesson"><h2>Lưu, thoát, tìm</h2><p>Dấu <code>^</code> ở cuối màn hình nghĩa là <code>Ctrl</code>, <code>M-</code> nghĩa là <code>Alt</code>.</p><figure><figcaption>nano</figcaption><pre tabindex="0"><code>Ctrl+O, Enter   save
+Ctrl+X          quit
+Ctrl+W          search
+Ctrl+\          replace
+Ctrl+K          cut the line
+Ctrl+U          paste
+Alt+U           undo
+Alt+E           redo</code></pre></figure></section><section class="lesson"><h2>Cấu hình nanorc</h2><p>Đặt trong <code>~/.nanorc</code>. Dòng <code>include</code> bật tô màu cho các ngôn ngữ có sẵn, đường dẫn có thể khác tùy distro.</p><figure><figcaption>nano</figcaption><pre tabindex="0"><code>set linenumbers
+set autoindent
+set tabsize 4
+set tabstospaces
+include "/usr/share/nano/*.nanorc"</code></pre></figure></section><section class="lesson"><h2>Sửa file hệ thống</h2><p><code>+20</code> mở thẳng dòng 20. <code>sudoedit</code> sửa trên bản tạm rồi mới ghi lại bằng quyền root.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code><i class="k">export</i> EDITOR=nano
+nano -l +<i class="n">20</i> app.conf
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudoedit /etc/ssh/sshd_config
+git config --global core.editor nano</code></pre></figure></section>
+      <nav class="turn"><a href="emacs.html">Ga trước<b>Emacs</b></a><a href="helix.html">Ga sau<b>Helix</b></a></nav></div>
+</article>
+</body>
+</html>

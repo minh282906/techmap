@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appwrite | Bản đồ công nghệ</title>
+  <meta name="description" content="Giống Firebase nhưng tự cài lên server của mình được.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/appwrite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/appwrite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/appwrite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Appwrite | Bản đồ công nghệ">
+  <meta property="og:description" content="Giống Firebase nhưng tự cài lên server của mình được.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/appwrite.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Appwrite</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Appwrite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/appwrite/appwrite-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アップライト</p>
+      <p class="lead">Giống Firebase nhưng tự cài lên server của mình được.</p>
+<p class="open-app"><a href="../#doc-appwrite">Mở ga này trên bản đồ công nghệ</a> <a href="../en/appwrite.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Auth, database, storage, function, realtime, messaging qua REST, GraphQL và SDK. Self-host bằng Docker hoặc dùng bản cloud.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Appwrite</a><p>Tự host và nối client; Quyền</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Các dịch vụ chạy thành nhiều container sau một API chung. Quyền đặt trên collection hoặc document theo user, team, role.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Mặc định không ai có quyền, nên khai báo tối thiểu cần thiết. Khi self-host phải tự lo backup, SMTP và nâng cấp từng phiên bản.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App mobile, web cần backend nhanh và tự chủ dữ liệu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần SQL và quan hệ phức tạp: Supabase.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Self-host bằng một lệnh Docker</li><li>SDK cho web, mobile, Flutter</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không truy cập SQL trực tiếp như Supabase</li><li>Cộng đồng nhỏ hơn Firebase</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Backend-as-a-Service mã nguồn mở</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>auth, database, storage, functions, self-hosted, Docker</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://appwrite.io" target="_blank" rel="noopener">appwrite.io</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Appwrite khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="supabase.html"><span class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Chọn Appwrite khi">Muốn API qua SDK, tự host bằng Docker, không cần viết SQL</td><td data-l="Chọn Supabase khi">Dữ liệu nhiều quan hệ, muốn truy cập SQL trực tiếp</td></tr><tr><th scope="row"><a href="firebase.html"><span class="code" aria-hidden="true">H<b>10</b></span><span>Firebase</span></a></th>
+        <td data-l="Chọn Appwrite khi">Cần mã nguồn mở, tự giữ dữ liệu</td><td data-l="Chọn Firebase khi">Muốn dịch vụ managed trưởng thành của Google</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Appwrite</h2>
+  <section class="lesson"><h2>Tự host và nối client</h2><p>Appwrite có bản cloud và bản tự host bằng Docker. Web phải được thêm vào danh sách platform trong Console, nếu không sẽ bị chặn CORS.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Client</i>, <i class="t">Account</i>, ID } <i class="k">from</i> <i class="s">"appwrite"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">Client</i>().<i class="f">setEndpoint</i>(<i class="s">"https://cloud.appwrite.io/v1"</i>).<i class="f">setProject</i>(<i class="s">"shop"</i>);
+<i class="k">const</i> account = <i class="k">new</i> <i class="f">Account</i>(client);
+<i class="k">await</i> account.<i class="f">create</i>({ userId: ID.<i class="f">unique</i>(), email, password, name });
+<i class="k">await</i> account.<i class="f">createEmailPasswordSession</i>({ email, password });</code></pre></figure></section><section class="lesson"><h2>Quyền</h2><p>Quyền gắn vào bảng hoặc từng dòng theo vai trò: <code>any</code>, <code>users</code>, <code>user:ID</code>, <code>team:ID</code>. Khóa API của server bỏ qua các quyền này nên không đưa xuống client.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Permission</i>, <i class="t">Role</i> } <i class="k">from</i> <i class="s">"appwrite"</i>;
+<i class="k">const</i> permissions = [
+  <i class="t">Permission</i>.<i class="f">read</i>(<i class="t">Role</i>.<i class="f">any</i>()),
+  <i class="t">Permission</i>.<i class="f">update</i>(<i class="t">Role</i>.<i class="f">user</i>(userId)),
+  <i class="t">Permission</i>.<i class="f">delete</i>(<i class="t">Role</i>.<i class="f">team</i>(<i class="s">"admins"</i>))
+];</code></pre></figure></section>
+      <nav class="turn"><a href="firebase.html">Ga trước<b>Firebase</b></a><a href="digitalocean.html">Ga sau<b>DigitalOcean</b></a></nav></div>
+</article>
+</body>
+</html>

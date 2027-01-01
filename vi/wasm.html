@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebAssembly | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/wasm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/wasm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wasm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WebAssembly | Bản đồ công nghệ">
+  <meta property="og:description" content="Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/wasm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">WebAssembly</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebAssembly</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/wasm/wasm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブアセンブリ</p>
+      <p class="lead">Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.</p>
+<p class="open-app"><a href="../#doc-wasm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/wasm.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Đích biên dịch chung cho C, C++, Rust, Zig, Go, ít ai viết tay. Chạy trên máy ảo dạng stack trong sandbox, gọi qua lại với JavaScript bằng import và export. Ngoài trình duyệt có WASI để dùng file, mạng.</p>
+      <section><h2>Lịch sử</h2><p>Mozilla, Google, Microsoft và Apple cùng công bố năm 2015, thay cho asm.js, một tập con của JavaScript dùng làm đích biên dịch cho C++. Cuối năm 2017 cả bốn trình duyệt lớn đều chạy được, và W3C nhận làm chuẩn web năm 2019.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Đưa WebAssembly vào trang web</a><p>Bên trong một module; Nạp và gọi từ JavaScript; Truyền mảng và chuỗi</p></li><li><a class="" href="#chuong-2">Biên dịch sang WebAssembly</a><p>Từ Rust; Từ C và C++; Chạy ngoài trình duyệt</p></li></ol></section>
+      <section><h2>Assembly và WebAssembly khác gì nhau</h2><dl><div><dt>Bản chất</dt><dd>Assembly là ngôn ngữ dạng chữ, assembler dịch sang mã máy. WebAssembly là định dạng nhị phân, dạng chữ của nó gọi là WAT.</dd></div><div><dt>Chạy trên</dt><dd>Assembly chạy thẳng trên CPU thật. WebAssembly chạy trên máy ảo, rồi máy ảo dịch tiếp sang lệnh của CPU đang dùng.</dd></div><div><dt>Mang sang máy khác</dt><dd>Assembly viết cho x86 không chạy trên ARM. Một file .wasm chạy được trên cả hai.</dd></div><div><dt>Cách tính</dt><dd>Assembly dùng thanh ghi có tên của CPU. WebAssembly dùng stack và biến cục bộ.</dd></div><div><dt>Quyền</dt><dd>Assembly làm được mọi thứ hệ điều hành cho phép. WebAssembly bị nhốt trong sandbox, chỉ gọi được hàm bên ngoài đưa vào.</dd></div><div><dt>Ai viết</dt><dd>Assembly vẫn có người viết tay ở kernel, codec, mã hóa. WebAssembly gần như luôn do compiler sinh ra.</dd></div></dl></section><section><h2>Các phiên bản</h2><dl><div><dt>Wasm 1.0</dt><dd>2019. Số nguyên, số thực, bộ nhớ tuyến tính, gọi qua lại với JavaScript.</dd></div><div><dt>Wasm 2.0</dt><dd>03/2025. Gộp SIMD, trả nhiều giá trị, tham chiếu tới object của JavaScript.</dd></div><div><dt>Wasm 3.0</dt><dd>09/2025, bản hiện tại. Có garbage collection, bộ nhớ 64-bit, exception, nên hợp hơn với Kotlin, Dart, Java.</dd></div></dl></section><section><h2>Biên dịch từ ngôn ngữ nào</h2><dl><div><dt>C, C++</dt><dd>Emscripten, thay cho GCC hay Clang khi build.</dd></div><div><dt>Rust</dt><dd>wasm-bindgen và wasm-pack, sinh luôn phần nối với JavaScript.</dd></div><div><dt>Zig, Go</dt><dd>Có sẵn trong compiler, chỉ cần đổi target.</dd></div><div><dt>C#, Kotlin, Dart</dt><dd>Blazor, Compose for Web, Flutter web.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Compiler biến code nguồn thành file .wasm, trình duyệt kiểm tra tính hợp lệ rồi dịch tiếp sang mã máy. Module chỉ thấy một vùng nhớ của riêng nó và những hàm được JavaScript đưa vào. Muốn vẽ, gọi mạng hay sửa trang thì phải nhờ các hàm đó.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đo trước khi chuyển: việc nhẹ mà gọi qua lại nhiều lần có khi chậm hơn JavaScript thuần. Gom dữ liệu rồi gọi một lần. Server phải trả đúng kiểu application/wasm, và nên nén file vì bản build C++ hay Rust khá nặng.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>add.wat</figcaption><pre tabindex="0"><code>(module
+  (<i class="k">func</i> (<i class="k">export</i> <i class="s">"add"</i>) (param i32 i32) (result i32)
+    local.get <i class="n">0</i>
+    local.get <i class="n">1</i>
+    i32.add))</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game, sửa ảnh và video, CAD, chạy model AI trong trình duyệt.</dd></div><div><dt>Không nên dùng khi</dt><dd>Web form, blog, bán hàng: JavaScript là đủ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tính toán nặng gần nhanh như app cài trên máy</li><li>Mang code C++, Rust có sẵn lên web</li><li>Sandbox: không tự chạm được vào máy</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không tự sửa được trang, phải gọi qua JavaScript</li><li>Truyền chuỗi, mảng phải qua bộ nhớ chung</li><li>Debug khó hơn JavaScript</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Mã nhị phân chạy trong trình duyệt</dd></div><div><dt>License</dt><dd>W3C open standard</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WASM, module, linear memory, import, export, WAT, WASI, Component Model, Emscripten, wasm-bindgen, sandbox</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://webassembly.org" target="_blank" rel="noopener">webassembly.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng WebAssembly để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="javascript.html"><span class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a></th>
+        <td data-l="Dùng WebAssembly để">Gánh phần tính toán nặng rồi trả kết quả</td><td data-l="Dùng JavaScript để">Điều khiển trang, xử lý nút bấm, gọi API</td></tr><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Dùng WebAssembly để">Chạy phần đó trong trình duyệt</td><td data-l="Dùng Rust để">Viết phần tính toán, kiểm tra lỗi lúc biên dịch</td></tr><tr><th scope="row"><a href="cpp.html"><span class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></th>
+        <td data-l="Dùng WebAssembly để">Đưa chúng lên web mà không viết lại</td><td data-l="Dùng C++ để">Giữ lại engine, thư viện đã có</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WebAssembly khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="assembly.html"><span class="code" aria-hidden="true">N<b>17</b></span><span>Assembly</span></a></th>
+        <td data-l="Chọn WebAssembly khi">Cần chạy trong trình duyệt hoặc trên nhiều loại máy</td><td data-l="Chọn Assembly khi">Cần đúng từng lệnh của một loại CPU</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Đưa WebAssembly vào trang web</h2>
+  <section class="lesson"><h2>Bên trong một module</h2><p>File <code>.wasm</code> là dạng nhị phân, còn <code>.wat</code> là dạng chữ của cùng nội dung để người đọc được. Máy ảo dùng stack: đẩy hai số vào, lệnh <code>i32.add</code> lấy ra cộng rồi đẩy kết quả lại.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code>(module
+  (func (export "add") (param i32 i32) (result i32)
+    local.get 0
+    local.get 1
+    i32.add))</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>wat2wasm add.wat -o add.wasm</code></pre></figure></section><section class="lesson"><h2>Nạp và gọi từ JavaScript</h2><p><code>instantiateStreaming</code> vừa tải vừa biên dịch. Server phải trả <code>Content-Type: application/wasm</code>, sai kiểu là lỗi hay gặp nhất. Tham số thứ hai là các hàm JavaScript cho module gọi ngược lại.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">const</i> { instance } = <i class="k">await</i> <i class="t">WebAssembly</i>.<i class="f">instantiateStreaming</i>(<i class="f">fetch</i>(<i class="s">"add.wasm"</i>), {});
+console.<i class="f">log</i>(instance.exports.<i class="f">add</i>(<i class="n">2</i>, <i class="n">3</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>5</samp></pre></figure></section><section class="lesson"><h2>Truyền mảng và chuỗi</h2><p>Hàm của module nhận số. Mảng hay chuỗi phải chép vào bộ nhớ của module rồi đưa vị trí bắt đầu và độ dài. Bộ nhớ nở ra thì view cũ mất tác dụng, nên tạo view mới ngay trước khi dùng.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">const</i> { memory, alloc, sum } = instance.exports;
+<i class="k">const</i> data = [<i class="n">1.5</i>, <i class="n">2.5</i>, <i class="n">4</i>];
+<i class="k">const</i> at = <i class="f">alloc</i>(data.length * <i class="n">4</i>);
+<i class="k">new</i> <i class="f">Float32Array</i>(memory.buffer, at, data.length).<i class="f">set</i>(data);
+console.<i class="f">log</i>(<i class="f">sum</i>(at, data.length));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>8</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Biên dịch sang WebAssembly</h2>
+  <section class="lesson"><h2>Từ Rust</h2><p><code>#[wasm_bindgen]</code> đánh dấu hàm cho JavaScript gọi, và tự lo việc chép chuỗi, mảng. <code>wasm-pack</code> build ra một thư mục <code>pkg</code> import được như module thường.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">use</i> wasm_bindgen::prelude::*;
+#[wasm_bindgen]
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">greet</i>(name: &amp;str) -> <i class="t">String</i> {
+    format!(<i class="s">"Hello {name}"</i>)
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>wasm-pack build --target web</code></pre></figure><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">import</i> init, { greet } <i class="k">from</i> <i class="s">"./pkg/app.js"</i>;
+<i class="k">await</i> <i class="f">init</i>();
+console.<i class="f">log</i>(<i class="f">greet</i>(<i class="s">"An"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello An</samp></pre></figure></section><section class="lesson"><h2>Từ C và C++</h2><p>Emscripten thay cho GCC, Clang và giả lập luôn file, bàn phím, OpenGL. Build ra <code>.html</code> thì có sẵn trang để thử. Phải mở qua một web server, không mở thẳng từ ổ đĩa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>emcc main.cpp -O2 -o index.html
+python -m http.server</code></pre></figure></section><section class="lesson"><h2>Chạy ngoài trình duyệt</h2><p>WASI cho module dùng file, đồng hồ, mạng, nhưng chỉ những gì bạn cho phép. Nhờ vậy nó hợp để chạy plugin của người khác.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rustup target add wasm32-wasip2
+cargo build --release --target wasm32-wasip2
+wasmtime run --dir=./data target/wasm32-wasip2/release/app.wasm</code></pre></figure></section>
+      <nav class="turn"><a href="assembly.html">Ga trước<b>Assembly</b></a><a href="sql.html">Ga sau<b>SQL</b></a></nav></div>
+</article>
+</body>
+</html>

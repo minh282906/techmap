@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jest | Bản đồ công nghệ</title>
+  <meta name="description" content="Tự kiểm tra code JavaScript có chạy đúng không.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/jest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Jest | Bản đồ công nghệ">
+  <meta property="og:description" content="Tự kiểm tra code JavaScript có chạy đúng không.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/jest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">Jest</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jest</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jest/jest-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェスト</p>
+      <p class="lead">Tự kiểm tra code JavaScript có chạy đúng không.</p>
+<p class="open-app"><a href="../#doc-jest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jest.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Test runner trọn bộ: assertion, mock, snapshot, coverage. Chạy song song theo file trong môi trường cô lập.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jest</a><p>Test và matcher; Mock; Dòng lệnh</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi file test chạy trong một vm context riêng với module registry riêng. jest.mock được Babel đưa lên đầu file, trước các import.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Giữ snapshot nhỏ và review như code. Gọi restoreAllMocks sau mỗi test để tránh test ảnh hưởng nhau.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Codebase có sẵn, React Native, Node.js.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án dùng Vite: Vitest.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Trọn bộ, gần như không cần cấu hình</li><li>Cộng đồng lớn, mặc định của React Native</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hỗ trợ ESM còn vướng</li><li>Chậm hơn Vitest ở dự án Vite</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework test cho JavaScript</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>snapshot, mock, jsdom, coverage, assertion, watch mode</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://jestjs.io" target="_blank" rel="noopener">jestjs.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Jest khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vitest.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Vitest</span></a></th>
+        <td data-l="Chọn Jest khi">React Native hoặc codebase đã có sẵn test Jest</td><td data-l="Chọn Vitest khi">Dự án dùng Vite, ESM, TypeScript</td></tr><tr><th scope="row"><a href="pytest.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>pytest</span></a></th>
+        <td data-l="Chọn Jest khi">Code JavaScript, TypeScript</td><td data-l="Chọn pytest khi">Code Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Jest</h2>
+  <section class="lesson"><h2>Test và matcher</h2><p><code>toBe</code> so bằng <code>Object.is</code>, <code>toEqual</code> so nội dung. Test bất đồng bộ phải <code>await</code>, nếu quên thì test luôn qua.</p><figure><figcaption>Jest</figcaption><pre tabindex="0"><code><i class="f">describe</i>(<i class="s">"cart"</i>, () => {
+  <i class="f">test</i>(<i class="s">"adds up prices"</i>, () => {
+    <i class="f">expect</i>(<i class="f">total</i>([{ price: <i class="n">2</i> }, { price: <i class="n">3</i> }])).<i class="f">toBe</i>(<i class="n">5</i>);
+  });
+  test.<i class="f">each</i>([[<i class="n">0</i>, <i class="s">"0.00"</i>], [<i class="n">1.5</i>, <i class="s">"1.50"</i>]])(<i class="s">"formats %p"</i>, (value, text) => {
+    <i class="f">expect</i>(<i class="f">format</i>(value)).<i class="f">toBe</i>(text);
+  });
+  <i class="f">test</i>(<i class="s">"rejects an unknown id"</i>, <i class="k">async</i> () => {
+    <i class="k">await</i> <i class="f">expect</i>(<i class="f">load</i>(<i class="s">"nope"</i>)).rejects.<i class="f">toThrow</i>(<i class="s">"Not found"</i>);
+  });
+});</code></pre></figure></section><section class="lesson"><h2>Mock</h2><p><code>jest.fn</code> ghi lại lần gọi, <code>jest.mock</code> thay cả module. Chỉ giả phần ở ranh giới như mạng và thời gian, giả quá nhiều thì test không còn ý nghĩa.</p><figure><figcaption>Jest</figcaption><pre tabindex="0"><code>jest.<i class="f">mock</i>(<i class="s">"./mailer"</i>);
+<i class="k">const</i> { send } = <i class="f">require</i>(<i class="s">"./mailer"</i>);
+<i class="f">test</i>(<i class="s">"emails the buyer"</i>, <i class="k">async</i> () => {
+  send.<i class="f">mockResolvedValue</i>({ ok: <i class="k">true</i> });
+  <i class="k">await</i> <i class="f">checkout</i>({ email: <i class="s">"an@example.com"</i> });
+  <i class="f">expect</i>(send).<i class="f">toHaveBeenCalledWith</i>(<i class="s">"an@example.com"</i>, expect.<i class="f">any</i>(<i class="t">String</i>));
+});
+<i class="f">afterEach</i>(() => jest.<i class="f">clearAllMocks</i>());</code></pre></figure></section><section class="lesson"><h2>Dòng lệnh</h2><p><code>--watch</code> chỉ chạy test liên quan tới file vừa sửa. Kiểm tra kỹ snapshot trước khi cập nhật bằng <code>-u</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx jest --watch
+npx jest cart -t <i class="s">"adds up"</i>
+npx jest --coverage
+npx jest -u</code></pre></figure></section>
+      <nav class="turn"><a href="vitest.html">Ga trước<b>Vitest</b></a><a href="pytest.html">Ga sau<b>pytest</b></a></nav></div>
+</article>
+</body>
+</html>

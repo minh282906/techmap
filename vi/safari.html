@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebKit | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ máy bên trong Safari và gần như mọi trình duyệt trên iPhone, hay có chỗ hiển thị khác Chrome nên phải thử riêng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/safari.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/safari.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/safari.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="WebKit | Bản đồ công nghệ">
+  <meta property="og:description" content="Bộ máy bên trong Safari và gần như mọi trình duyệt trên iPhone, hay có chỗ hiển thị khác Chrome nên phải thử riêng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/safari.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-he-dieu-hanh">Hệ điều hành</a><span aria-current="page">WebKit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebKit</h1><img class="logo" src="../icons/webkit.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブキット</p>
+      <p class="lead">Bộ máy bên trong Safari và gần như mọi trình duyệt trên iPhone, hay có chỗ hiển thị khác Chrome nên phải thử riêng.</p>
+<p class="open-app"><a href="../#doc-safari">Mở ga này trên bản đồ công nghệ</a> <a href="../en/safari.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm web cho WebKit</a><p>Web Inspector; Lỗi hay gặp trên iPhone; Web app trên màn hình chính</p></li></ol></section>
+      <section><h2>Trình duyệt dùng nhân này</h2><dl><div><dt>Safari</dt><dd>Của Apple, có sẵn trên iPhone, iPad, Mac.</dd></div><div><dt>Chrome, Firefox, Edge trên iPhone</dt><dd>Cùng tên với bản máy tính nhưng bên trong là WebKit.</dd></div><div><dt>GNOME Web</dt><dd>Trình duyệt của môi trường GNOME trên Linux, dùng bản WebKitGTK.</dd></div><div><dt>Orion</dt><dd>Của Kagi, cho Mac và iPhone.</dd></div></dl></section><section><h2>Browser engine: phần dựng trang</h2><dl><div><dt>Browser engine</dt><dd>Đọc HTML, CSS rồi vẽ thành trang. Mỗi engine đi kèm một engine JavaScript riêng. Cùng một trang có thể hiện hơi khác nhau giữa các engine, nên phải thử trên cả ba.</dd></div><div><dt>Blink</dt><dd>Google tách từ WebKit năm 2013. Chạy trong Chrome, Edge, Opera, Brave và các app Electron, đi cùng V8.</dd></div><div><dt>WebKit</dt><dd>Của Apple, tách từ KHTML của dự án KDE. Chạy trong Safari, đi cùng JavaScriptCore.</dd></div><div><dt>Gecko</dt><dd>Của Mozilla, không chung gốc với hai engine kia. Chạy trong Firefox, đi cùng SpiderMonkey.</dd></div><div><dt>Trên iPhone, iPad</dt><dd>Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.</dd></div><div><dt>Engine đã ngừng</dt><dd>Trident chạy trong Internet Explorer. EdgeHTML là bản tách từ Trident cho Edge đời đầu, tới năm 2020 Edge chuyển sang Chromium. Presto là của Opera, tới năm 2013 Opera cũng chuyển sang Chromium.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>WebKit dựng trang, JavaScriptCore chạy JavaScript. Trên iPhone, hầu hết trình duyệt khác cũng dùng WebKit bên dưới, nên lỗi ở Safari thường xuất hiện cả trên Chrome của iOS. Intelligent Tracking Prevention giới hạn cookie và bộ nhớ của bên thứ ba.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng 100dvh thay cho 100vh vì thanh địa chỉ thay đổi chiều cao. Ô nhập có cỡ chữ dưới 16px sẽ bị tự phóng to. Để debug trên iPhone cần nối với Web Inspector trên máy Mac.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>safari.css</figcaption><pre tabindex="0"><code>.screen { min-height: 100vh; min-height: 100dvh; }
+input   { font-size: 16px; }
+.bar    { padding-bottom: <i class="f">env</i>(safe-area-inset-bottom); }</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bắt buộc test khi có người dùng iPhone.</dd></div><div><dt>Không nên dùng khi</dt><dd>Target cho API chỉ có trên Chromium.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Tối ưu pin và hiệu năng trên Apple silicon</li><li>ITP bảo vệ riêng tư mặc định</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Một số web API hỗ trợ chậm hơn Chromium</li><li>Phát hành theo bản OS</li><li>Debug cần máy Mac</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nhân của Safari và trình duyệt trên iPhone</dd></div><div><dt>License</dt><dd>LGPL / BSD</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Safari, Intelligent Tracking Prevention, Web Inspector, PWA support, vendor prefix</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://webkit.org" target="_blank" rel="noopener">webkit.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn WebKit khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="chrome.html"><span class="code" aria-hidden="true">O<b>10</b></span><span>Chromium</span></a></th>
+        <td data-l="Chọn WebKit khi">Phải kiểm tra WebKit và người dùng iPhone, Mac</td><td data-l="Chọn Chromium khi">Cần DevTools đầy đủ, kiểm tra trên engine phổ biến nhất</td></tr><tr><th scope="row"><a href="firefox.html"><span class="code" aria-hidden="true">O<b>12</b></span><span>Gecko</span></a></th>
+        <td data-l="Chọn WebKit khi">Debug trang trên iPhone qua cáp</td><td data-l="Chọn Gecko khi">Dùng Windows, Linux, ưu tiên chặn tracking</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Làm web cho WebKit</h2>
+  <section class="lesson"><h2>Web Inspector</h2><p>Bật menu Develop trong phần Advanced của Settings. Trên iPhone bật Web Inspector rồi cắm cáp vào Mac để debug trang đang mở. Không có Mac thì dùng dịch vụ máy thật trên cloud.</p></section><section class="lesson"><h2>Lỗi hay gặp trên iPhone</h2><p>Dùng <code>dvh</code> thay <code>vh</code> vì thanh địa chỉ co giãn. Ô nhập có chữ dưới 16px khiến trang tự phóng to. Video tự chạy cần <code>muted</code> và <code>playsinline</code>.</p><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>.screen { min-height: 100dvh; padding-bottom: <i class="f">env</i>(safe-area-inset-bottom); }
+input, select, textarea { font-size: 16px; }</code></pre></figure><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>&lt;meta name=<i class="s">"viewport"</i> content=<i class="s">"width=device-width, initial-scale=1, viewport-fit=cover"</i>>
+&lt;video autoplay muted loop playsinline src=<i class="s">"intro.mp4"</i>>&lt;/video></code></pre></figure></section><section class="lesson"><h2>Web app trên màn hình chính</h2><p>Push chỉ chạy khi người dùng đã thêm trang vào màn hình chính, và phải xin quyền sau một lần bấm. Dữ liệu lưu bằng script có thể bị xóa sau bảy ngày không dùng.</p><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>{
+  <i class="s">"name"</i>: <i class="s">"Shop"</i>,
+  <i class="s">"start_url"</i>: <i class="s">"/"</i>,
+  <i class="s">"display"</i>: <i class="s">"standalone"</i>,
+  <i class="s">"icons"</i>: [{ <i class="s">"src"</i>: <i class="s">"/icon-512.png"</i>, <i class="s">"sizes"</i>: <i class="s">"512x512"</i>, <i class="s">"type"</i>: <i class="s">"image/png"</i> }]
+}</code></pre></figure></section>
+      <nav class="turn"><a href="chrome.html">Ga trước<b>Chromium</b></a><a href="firefox.html">Ga sau<b>Gecko</b></a></nav></div>
+</article>
+</body>
+</html>

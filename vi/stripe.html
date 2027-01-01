@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe | Bản đồ công nghệ</title>
+  <meta name="description" content="Quầy thu ngân cho web bán hàng quốc tế.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/stripe.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/stripe.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/stripe.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Stripe | Bản đồ công nghệ">
+  <meta property="og:description" content="Quầy thu ngân cho web bán hàng quốc tế.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/stripe.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Stripe</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Stripe</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/stripe.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ストライプ</p>
+      <p class="lead">Quầy thu ngân cho web bán hàng quốc tế.</p>
+<p class="open-app"><a href="../#doc-stripe">Mở ga này trên bản đồ công nghệ</a> <a href="../en/stripe.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Nhận thẻ, Apple Pay, Google Pay, thu tiền định kỳ, xuất hóa đơn ở nhiều nước. Có trang thanh toán làm sẵn, tài liệu và môi trường thử rất tốt. Doanh nghiệp đăng ký ở Việt Nam chưa mở tài khoản được.</p>
+      <section><h2>Lịch sử</h2><p>Anh em Patrick và John Collison lập công ty năm 2010, ra mắt công khai tháng 9/2011, nổi tiếng nhờ gắn thanh toán chỉ bằng vài dòng code.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Stripe ở chế độ thử</a><p>Tạo trang thanh toán; Xác nhận đã trả tiền; Thử trên máy mình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Khách nhập thẻ trên trang hoặc khung của Stripe, server của bạn không thấy số thẻ. Khi tiền về, Stripe gọi webhook sang server, đó mới là lúc chắc chắn đã trả.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chỉ giao hàng khi nhận webhook đã kiểm tra chữ ký, đừng tin trang "cảm ơn". Giá lấy từ server, không lấy từ trình duyệt. Gửi idempotency key để bấm hai lần không trừ tiền hai lần.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bán hàng quốc tế, phần mềm thu phí tháng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Bán ở Việt Nam: VNPAY, MoMo, ZaloPay, payOS.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>API và tài liệu dễ dùng</li><li>Không phải tự giữ số thẻ</li><li>Có thẻ thử để test</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Trả phí mỗi giao dịch</li><li>Chưa hỗ trợ tài khoản ở Việt Nam</li><li>Có thể khóa tài khoản rủi ro cao</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nhận thanh toán online bằng vài dòng code</dd></div><div><dt>License</dt><dd>Dịch vụ trả phí theo giao dịch</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Checkout, Payment Intent, webhook, Price, Subscription, idempotency key, test mode, PCI DSS, Stripe CLI</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.stripe.com" target="_blank" rel="noopener">docs.stripe.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Stripe khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="shopify.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>32</b></span><span>Shopify</span></a></th>
+        <td data-l="Chọn Stripe khi">Gắn thanh toán vào app của mình</td><td data-l="Chọn Shopify khi">Muốn cả cửa hàng dựng sẵn</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Stripe ở chế độ thử</h2>
+  <section class="lesson"><h2>Tạo trang thanh toán</h2><p>Khóa <code>sk_test_</code> để ở biến môi trường. Giá lấy từ server.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Stripe</i> <i class="k">from</i> <i class="s">"stripe"</i>;
+<i class="k">const</i> stripe = <i class="k">new</i> <i class="f">Stripe</i>(process.env.STRIPE_SECRET_KEY);
+<i class="k">const</i> PRICES = { pen: <i class="s">"price_123"</i>, bag: <i class="s">"price_456"</i> };
+app.<i class="f">post</i>(<i class="s">"/checkout"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> price = PRICES[req.body.item];
+  <i class="k">if</i> (!price) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">400</i>).<i class="f">send</i>(<i class="s">"Unknown item"</i>);
+  <i class="k">const</i> session = <i class="k">await</i> stripe.checkout.sessions.<i class="f">create</i>({
+    mode: <i class="s">"payment"</i>,
+    line_items: [{ price, quantity: <i class="n">1</i> }],
+    success_url: <i class="s">"http://localhost:3000/thanks"</i>,
+    cancel_url: <i class="s">"http://localhost:3000/cart"</i>,
+  });
+  res.<i class="f">redirect</i>(<i class="n">303</i>, session.url);
+});</code></pre></figure></section><section class="lesson"><h2>Xác nhận đã trả tiền</h2><p>Phải đọc body thô thì mới kiểm tra được chữ ký. Một sự kiện có thể tới hai lần, nên ghi nhớ mã đã xử lý.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>app.<i class="f">post</i>(<i class="s">"/webhook"</i>, express.<i class="f">raw</i>({ type: <i class="s">"application/json"</i> }), <i class="k">async</i> (req, res) => {
+  <i class="k">let</i> event;
+  <i class="k">try</i> {
+    event = stripe.webhooks.<i class="f">constructEvent</i>(
+      req.body, req.headers[<i class="s">"stripe-signature"</i>], process.env.STRIPE_WEBHOOK_SECRET
+    );
+  } <i class="k">catch</i> {
+    <i class="k">return</i> res.<i class="f">sendStatus</i>(<i class="n">400</i>);
+  }
+  <i class="k">if</i> (event.type === <i class="s">"checkout.session.completed"</i>) {
+    <i class="k">await</i> <i class="f">markPaidOnce</i>(event.id, event.data.object.id);
+  }
+  res.<i class="f">sendStatus</i>(<i class="n">200</i>);
+});</code></pre></figure></section><section class="lesson"><h2>Thử trên máy mình</h2><p><code>stripe listen</code> chuyển webhook về máy bạn. Thẻ thử không trừ tiền thật.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>stripe login
+stripe listen --forward-to localhost:<i class="n">3000</i>/webhook
+stripe trigger checkout.session.completed</code></pre></figure><figure><figcaption>Stripe</figcaption><pre tabindex="0"><code>4242 4242 4242 4242   succeeds
+4000 0000 0000 9995   declined: insufficient funds
+4000 0025 0000 3155   asks for extra authentication</code></pre></figure></section>
+      <nav class="turn"><a href="auth0.html">Ga trước<b>Auth0</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache HTTP Server | Bản đồ công nghệ</title>
+  <meta name="description" content="Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/apache.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/apache.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/apache.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Apache HTTP Server | Bản đồ công nghệ">
+  <meta property="og:description" content="Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/apache.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Apache HTTP Server</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache HTTP Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apache/apache-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アパッチ</p>
+      <p class="lead">Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.</p>
+<p class="open-app"><a href="../#doc-apache">Mở ga này trên bản đồ công nghệ</a> <a href="../en/apache.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">HTTP server với MPM chọn được (event, worker, prefork), cấu hình theo thư mục qua .htaccess, module cho proxy, rewrite, auth.</p>
+      <section><h2>Lịch sử</h2><p>Ra đời năm 1995 từ các bản vá mà một nhóm quản trị web viết thêm cho NCSA HTTPd. Chỉ khoảng một năm sau, nó thành web server được dùng nhiều nhất và giữ vị trí đó rất lâu. Nhóm này lập ra Apache Software Foundation năm 1999, nay quản lý hàng trăm dự án như Tomcat, Kafka, Maven, nên chữ Apache đứng trước tên phần mềm chỉ cho biết nó thuộc tổ chức này.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Apache HTTP Server</a><p>Virtual host; .htaccess và rewrite; Reverse proxy và MPM</p></li></ol></section>
+      <section><h2>Apache HTTP Server và Tomcat khác gì nhau</h2><dl><div><dt>Là gì</dt><dd>HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói "Apache", họ thường nói về HTTP Server.</dd></div><div><dt>Viết bằng</dt><dd>HTTP Server viết bằng C. Tomcat viết bằng Java, cần cài Java mới chạy.</dd></div><div><dt>Chạy được</dt><dd>HTTP Server: file tĩnh, PHP qua module, chuyển tiếp cho app khác. Tomcat: Servlet, JSP, file .war, cũng trả được file tĩnh.</dd></div><div><dt>Cổng mặc định</dt><dd>HTTP Server dùng 80 và 443. Tomcat dùng 8080.</dd></div><div><dt>File cấu hình</dt><dd>HTTP Server: httpd.conf hoặc apache2.conf, .htaccess. Tomcat: server.xml, web.xml.</dd></div><div><dt>Vị trí thường gặp</dt><dd>HTTP Server đứng ngoài nhận khách, Tomcat đứng sau chạy code Java.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Cách xử lý kết nối phụ thuộc MPM: prefork dùng một process cho mỗi kết nối, còn event dùng thread và xử lý keep-alive hiệu quả hơn. Tính năng đến từ module. File .htaccess được đọc lại theo thư mục ở mỗi request.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng MPM event với PHP-FPM thay cho prefork với mod_php. Nếu có quyền sửa cấu hình chính thì đặt AllowOverride None để khỏi tốn công đọc .htaccess.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>app1.conf</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
+    <i class="t">ServerName</i> app1.example.com
+    <i class="t">ProxyPreserveHost</i> <i class="t">On</i>
+    <i class="t">ProxyPass</i>        / http://<i class="n">127.0.0.1</i>:<i class="n">8000</i>/
+    <i class="t">ProxyPassReverse</i> / http://<i class="n">127.0.0.1</i>:<i class="n">8000</i>/
+&lt;/<i class="t">VirtualHost</i>></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Shared hosting, ứng dụng PHP legacy, cần .htaccess.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án mới cần reverse proxy tải cao.</dd></div><div><dt>Lưu ý</dt><dd>Apache Tomcat: phần mềm khác của cùng tổ chức, dùng để chạy ứng dụng Java. Chữ Apache nói trống thường là chỉ HTTP Server.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>.htaccess cho phép cấu hình theo thư mục</li><li>Module phong phú, trưởng thành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Tốn RAM hơn Nginx khi nhiều connection đồng thời</li><li>.htaccess thêm I/O cho mỗi request</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>HTTP server kiến trúc module</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>MPM (prefork/worker/event), virtual host, .htaccess, mod_rewrite, mod_php, mod_proxy</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://httpd.apache.org" target="_blank" rel="noopener">httpd.apache.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Apache HTTP Server để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Dùng Apache HTTP Server để">Nhận khách từ ngoài: HTTPS, file tĩnh, nhiều tên miền</td><td data-l="Dùng Apache Tomcat để">Chạy code Java phía sau, ở cổng 8080</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Apache HTTP Server khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Chọn Apache HTTP Server khi">Shared hosting cần .htaccess, app PHP cũ</td><td data-l="Chọn Nginx khi">Nhiều kết nối đồng thời, reverse proxy, file tĩnh</td></tr><tr><th scope="row"><a href="caddy.html"><span class="code" aria-hidden="true">W<b>02</b></span><span>Caddy</span></a></th>
+        <td data-l="Chọn Apache HTTP Server khi">Phụ thuộc module và cấu hình Apache có sẵn</td><td data-l="Chọn Caddy khi">Dựng server mới, ít thời gian cấu hình</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Apache HTTP Server</h2>
+  <section class="lesson"><h2>Virtual host</h2><p>Một server phục vụ nhiều tên miền. Trên Debian, bật site bằng <code>a2ensite</code>, bật module bằng <code>a2enmod</code>.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
+    <i class="t">ServerName</i> shop.example.com
+    <i class="t">DocumentRoot</i> /srv/shop/<i class="k">public</i>
+    &lt;<i class="t">Directory</i> /srv/shop/<i class="k">public</i>>
+        <i class="t">AllowOverride</i> <i class="k">None</i>
+        <i class="t">Require</i> all granted
+        <i class="t">FallbackResource</i> /index.php
+    &lt;/<i class="t">Directory</i>>
+    &lt;<i class="t">FilesMatch</i> <i class="s">"\.php$"</i>>
+        <i class="t">SetHandler</i> <i class="s">"proxy:unix:/run/php/php-fpm.sock|fcgi://localhost"</i>
+    &lt;/<i class="t">FilesMatch</i>>
+&lt;/<i class="t">VirtualHost</i>></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo a2enmod proxy_fcgi headers
+sudo a2ensite shop &amp;&amp; sudo apachectl configtest &amp;&amp; sudo systemctl reload apache2</code></pre></figure></section><section class="lesson"><h2>.htaccess và rewrite</h2><p><code>.htaccess</code> tiện cho shared hosting nhưng bị đọc lại ở mỗi request. Quản lý được server thì đưa rule vào virtual host.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code><i class="t">RewriteEngine</i> <i class="t">On</i>
+<i class="t">RewriteCond</i> %{HTTPS} off
+<i class="t">RewriteRule</i> ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=<i class="n">301</i>,L]
+&lt;<i class="t">FilesMatch</i> <i class="s">"^\.env"</i>>
+    <i class="t">Require</i> all denied
+&lt;/<i class="t">FilesMatch</i>></code></pre></figure></section><section class="lesson"><h2>Reverse proxy và MPM</h2><p>Dùng MPM <code>event</code> cùng PHP-FPM thay cho <code>mod_php</code> để chịu nhiều kết nối hơn.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code><i class="t">ProxyPreserveHost</i> <i class="t">On</i>
+<i class="t">ProxyPass</i>        /api/ http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>/
+<i class="t">ProxyPassReverse</i> /api/ http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>/</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>apachectl -V | grep MPM
+apachectl -S</code></pre></figure></section>
+      <nav class="turn"><a href="caddy.html">Ga trước<b>Caddy</b></a><a href="iis.html">Ga sau<b>IIS</b></a></nav></div>
+</article>
+</body>
+</html>

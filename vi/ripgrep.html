@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ripgrep (rg) | Bản đồ công nghệ</title>
+  <meta name="description" content="Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/ripgrep.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ripgrep.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ripgrep.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ripgrep (rg) | Bản đồ công nghệ">
+  <meta property="og:description" content="Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/ripgrep.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">ripgrep (rg)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ripgrep (rg)</h1><img class="logo" src="../icons/ripgrep.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リップグレップ</p>
+      <p class="lead">Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.</p>
+<p class="open-app"><a href="../#doc-ripgrep">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ripgrep.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Regex search đệ quy viết bằng Rust, duyệt thư mục song song, dùng SIMD và finite automata. Tôn trọng .gitignore mặc định.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ripgrep</a><p>Tìm cơ bản; Lọc file; Thay thế và regex</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>ripgrep duyệt thư mục song song trên nhiều luồng, dùng engine regex dạng automata nên thời gian tìm không bùng nổ. File nhị phân, file ẩn và file trong .gitignore được bỏ qua.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Không thấy kết quả thì thử -uuu để tắt mọi bộ lọc. Muốn tìm đúng nguyên văn thì dùng -F. Look-around và backreference cần cờ -P.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>rg <i class="s">"createUser"</i> -t ts
+rg -F <i class="s">"price * 1.1"</i> -C <i class="n">2</i>
+rg --files -g <i class="s">"*.sql"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Search codebase, làm backend tìm kiếm cho editor và AI agent.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script cần chạy được ở mọi máy theo POSIX: dùng grep.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh hơn grep -r đáng kể ở repo lớn</li><li>Tự bỏ qua file ignore, binary, hidden</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không có sẵn trên server</li><li>Look-around và backreference cần bật PCRE2</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Công cụ regex search đệ quy</dd></div><div><dt>License</dt><dd>MIT / Unlicense</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>regex, recursive search, .gitignore, glob, grep alternative, Rust</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://github.com/BurntSushi/ripgrep" target="_blank" rel="noopener">github.com/BurntSushi/ripgrep</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ripgrep (rg) khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fzf.html"><span class="code" aria-hidden="true">S<b>23</b></span><span>fzf</span></a></th>
+        <td data-l="Chọn ripgrep (rg) khi">Tìm chữ trong nội dung nhiều file</td><td data-l="Chọn fzf khi">Chọn một dòng từ danh sách</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ripgrep</h2>
+  <section class="lesson"><h2>Tìm cơ bản</h2><p>Tìm đệ quy, tự bỏ qua file trong <code>.gitignore</code>, file ẩn và file nhị phân. <code>-F</code> coi mẫu là chữ thường, không phải regex.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"useState"</i> src
+rg -i -w <i class="s">"todo"</i>
+rg -F <i class="s">"price * (1 + tax)"</i>
+rg -n -C <i class="n">3</i> <i class="s">"throw new Error"</i></code></pre></figure></section><section class="lesson"><h2>Lọc file</h2><p><code>-t</code> chọn theo loại, <code>-g</code> theo mẫu, thêm <code>!</code> để loại trừ. <code>-uuu</code> tắt mọi bộ lọc khi không tìm ra thứ chắc chắn có.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"SELECT"</i> -t py -g <i class="s">'!tests/**'</i>
+rg -l <i class="s">"deprecated"</i> | wc -l
+rg --files -g <i class="s">'*.env*'</i> --hidden</code></pre></figure></section><section class="lesson"><h2>Thay thế và regex</h2><p><code>-r</code> chỉ đổi phần in ra, không sửa file. Muốn sửa thì nối với <code>sed</code>. Lookaround cần <code>-P</code>, tìm qua nhiều dòng cần <code>-U</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"getUser\((\w+)\)"</i> -r <i class="s">'fetchUser($1)'</i>
+rg -l <i class="s">"getUser"</i> | xargs sed -i <i class="s">'s/getUser/fetchUser/g'</i>
+rg -U <i class="s">"try \{\s*\}"</i></code></pre></figure></section>
+      <nav class="turn"><a href="ssh.html">Ga trước<b>SSH (OpenSSH)</b></a><a href="tmux.html">Ga sau<b>tmux</b></a></nav></div>
+</article>
+</body>
+</html>

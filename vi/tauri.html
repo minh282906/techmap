@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tauri | Bản đồ công nghệ</title>
+  <meta name="description" content="Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/tauri.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/tauri.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tauri.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Tauri | Bản đồ công nghệ">
+  <meta property="og:description" content="Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/tauri.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-app">App</a><span aria-current="page">Tauri</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Tauri</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tauri/tauri-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">タウリ</p>
+      <p class="lead">Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.</p>
+<p class="open-app"><a href="../#doc-tauri">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tauri.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">UI chạy trên WebView hệ thống, core bằng Rust expose command qua IPC. Quyền khai báo theo capability, từ chối mặc định. Hỗ trợ desktop và mobile.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Tauri</a><p>Command; Quyền; Chạy và đóng gói</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Tauri dùng WebView có sẵn của hệ điều hành: WebView2 trên Windows, WKWebView trên macOS, WebKitGTK trên Linux. Giao diện gọi các command viết bằng Rust qua IPC, và mỗi quyền truy cập hệ thống phải được khai báo trong capability.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Phải test giao diện trên từng hệ điều hành vì engine khác nhau. Build cho một hệ điều hành thường cần chạy trên chính hệ đó, hãy dùng CI với nhiều runner.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>lib.rs</figcaption><pre tabindex="0"><code>#[tauri::command]
+<i class="k">fn</i> <i class="f">greet</i>(name: &amp;str) -> <i class="t">String</i> {
+    format!(<i class="s">"Xin chào, {name}"</i>)
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App desktop nhẹ, chú trọng bảo mật.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần render giống hệt trên mọi OS, hoặc dựa nhiều vào Node.js.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Binary chỉ vài MB, ít RAM</li><li>Mô hình quyền deny-by-default</li><li>Core Rust hiệu năng cao</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>WebView khác engine giữa các OS, phải test riêng</li><li>Logic native phải viết Rust</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework app dùng WebView của OS, core Rust</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WebView2, WKWebView, Rust backend, IPC command, capability-based permissions, small bundle</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://tauri.app" target="_blank" rel="noopener">tauri.app</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Tauri khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Chọn Tauri khi">Cần file cài nhỏ, ít RAM, chấp nhận webview khác nhau giữa các OS</td><td data-l="Chọn Electron khi">Cần render giống nhau trên mọi máy, dùng nhiều module Node.js</td></tr><tr><th scope="row"><a href="qt.html"><span class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a></th>
+        <td data-l="Chọn Tauri khi">Giao diện làm bằng web, phần lõi viết Rust</td><td data-l="Chọn Qt khi">Cần widget native lâu đời, chạy cả trên thiết bị nhúng</td></tr><tr><th scope="row"><a href="capacitor.html"><span class="code" aria-hidden="true">A<b>09</b></span><span>Capacitor</span></a></th>
+        <td data-l="Chọn Tauri khi">Lên máy tính là chính</td><td data-l="Chọn Capacitor khi">Lên điện thoại là chính</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Tauri</h2>
+  <section class="lesson"><h2>Command</h2><p>Phần lõi viết bằng Rust, giao diện là web chạy trong webview của hệ điều hành. Hàm gắn <code>#[tauri::command]</code> gọi được từ JavaScript, <code>Err</code> trả về thành Promise bị reject.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>#[tauri::command]
+<i class="k">fn</i> <i class="f">read_note</i>(name: <i class="t">String</i>) -> <i class="t">Result</i>&lt;<i class="t">String</i>, <i class="t">String</i>> {
+    std::fs::<i class="f">read_to_string</i>(format!(<i class="s">"notes/{name}.md"</i>)).<i class="f">map_err</i>(|e| e.<i class="f">to_string</i>())
+}
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">run</i>() {
+    tauri::<i class="t">Builder</i>::<i class="f">default</i>()
+        .<i class="f">invoke_handler</i>(tauri::generate_handler![read_note])
+        .<i class="f">run</i>(tauri::generate_context!())
+        .<i class="f">expect</i>(<i class="s">"failed to start"</i>);
+}</code></pre></figure><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code><i class="k">import</i> { invoke } <i class="k">from</i> <i class="s">"@tauri-apps/api/core"</i>;
+<i class="k">const</i> text = <i class="k">await</i> <i class="f">invoke</i>(<i class="s">"read_note"</i>, { name: <i class="s">"todo"</i> });</code></pre></figure></section><section class="lesson"><h2>Quyền</h2><p>Từ Tauri 2, mỗi cửa sổ chỉ được dùng API của plugin đã khai trong file capability. Cấp đúng quyền cần, giới hạn đường dẫn khi mở filesystem.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>{
+  <i class="s">"identifier"</i>: <i class="s">"main"</i>,
+  <i class="s">"windows"</i>: [<i class="s">"main"</i>],
+  <i class="s">"permissions"</i>: [
+    <i class="s">"core:default"</i>,
+    { <i class="s">"identifier"</i>: <i class="s">"fs:allow-read-text-file"</i>, <i class="s">"allow"</i>: [{ <i class="s">"path"</i>: <i class="s">"$APPDATA/notes/*"</i> }] }
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Chạy và đóng gói</h2><p>Bộ cài nhỏ vì không kèm trình duyệt. Đổi lại phải thử trên từng hệ: WebView2 ở Windows, WebKit ở macOS và Linux.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create tauri-app@latest
+npm run tauri dev
+npm run tauri build</code></pre></figure></section>
+      <nav class="turn"><a href="electron.html">Ga trước<b>Electron</b></a><a href="qt.html">Ga sau<b>Qt</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bundler | Bản đồ công nghệ</title>
+  <meta name="description" content="Tải đúng bộ thư viện cho dự án Ruby.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/bundler.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/bundler.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bundler.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Bundler | Bản đồ công nghệ">
+  <meta property="og:description" content="Tải đúng bộ thư viện cho dự án Ruby.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/bundler.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">Bundler</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bundler</h1></div>
+      <p class="kana" lang="ja">バンドラー</p>
+      <p class="lead">Tải đúng bộ thư viện cho dự án Ruby.</p>
+<p class="open-app"><a href="../#doc-bundler">Mở ga này trên bản đồ công nghệ</a> <a href="../en/bundler.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Ghi các gem dự án cần vào Gemfile, cài đúng phiên bản và chạy chương trình với đúng các bản đó. Có sẵn khi cài Ruby. Dự án Rails nào cũng dùng.</p>
+      <section><h2>Lịch sử</h2><p>Bản 1.0 ra năm 2010. Từ Ruby 2.6 (2018) được cài kèm Ruby. Cuối năm 2025 nhảy từ bản 2.7 lên 4.0 để cùng số với RubyGems.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Bundler</a><p>Bắt đầu; Đọc Gemfile; Cập nhật</p></li></ol></section>
+      <section><h2>Ngôn ngữ nào cài thư viện bằng gì</h2><dl><div><dt>Python</dt><dd>pip, uv, conda. Poetry cũng phổ biến, quản lý cả dự án và môi trường ảo.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn, Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven, Gradle. Scala còn có sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, đi kèm Rust.</dd></div><div><dt>Go</dt><dd>go get, go mod, có sẵn trong Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, qua lệnh dotnet.</dd></div><div><dt>Ruby</dt><dd>Bundler, RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Dự án cũ dùng CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub, flutter pub, có sẵn.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix và Rebar3, lấy gói từ Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Bundler đọc Gemfile, tìm bộ phiên bản hợp nhau rồi ghi vào Gemfile.lock. bundle exec chỉ cho chương trình thấy đúng những gem trong file khóa đó.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Commit cả Gemfile và Gemfile.lock. Nâng từng gem bằng bundle update tên-gem thay vì nâng tất cả. Trên server đặt BUNDLE_DEPLOYMENT=true để không tự đổi file khóa.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi dự án Ruby, Rails.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cài một công cụ dòng lệnh: gem install là đủ.</dd></div><div><dt>Lưu ý</dt><dd>gem cài một thư viện cho cả máy. Bundler quản lý cả bộ thư viện của một dự án.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có sẵn cùng Ruby</li><li>Máy nào cũng chạy cùng phiên bản</li><li>Ý tưởng file khóa được nhiều ngôn ngữ học theo</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Gem có phần viết bằng C cần trình biên dịch</li><li>Hay quên gõ bundle exec</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Cài thư viện cho Ruby</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Gemfile, Gemfile.lock, RubyGems, gem, bundle exec, rubygems.org, group, binstub, native extension</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://bundler.io" target="_blank" rel="noopener">bundler.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="ruby.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>07</b></span><span>Ruby</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Bundler khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="composer.html"><span class="code" aria-hidden="true">S<b>29</b></span><span>Composer</span></a></th>
+        <td data-l="Chọn Bundler khi">Dự án Ruby</td><td data-l="Chọn Composer khi">Dự án PHP</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Bundler</h2>
+  <section class="lesson"><h2>Bắt đầu</h2><p><code>bundle init</code> tạo Gemfile trống.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bundle init
+bundle add sinatra rackup puma
+bundle exec ruby app.rb</code></pre></figure></section><section class="lesson"><h2>Đọc Gemfile</h2><p><code>~> 4.1</code> nhận 4.1 tới dưới 5.0.</p><figure><figcaption>Bundler</figcaption><pre tabindex="0"><code>source <i class="s">"https://rubygems.org"</i>
+gem <i class="s">"sinatra"</i>, <i class="s">"~> 4.1"</i>
+group :development, :test <i class="k">do</i>
+  gem <i class="s">"rspec"</i>
+end</code></pre></figure></section><section class="lesson"><h2>Cập nhật</h2><p>Xem trước bản nào cũ rồi nâng từng cái.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bundle outdated
+bundle update sinatra
+bundle install</code></pre></figure></section>
+      <nav class="turn"><a href="nuget.html">Ga trước<b>NuGet</b></a><a href="swiftpm.html">Ga sau<b>Swift Package Manager</b></a></nav></div>
+</article>
+</body>
+</html>

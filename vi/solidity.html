@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solidity | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/solidity.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/solidity.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Solidity | Bản đồ công nghệ">
+  <meta property="og:description" content="Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/solidity.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Solidity</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Solidity</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidity/solidity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ソリディティ</p>
+      <p class="lead">Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.</p>
+<p class="open-app"><a href="../#doc-solidity">Mở ga này trên bản đồ công nghệ</a> <a href="../en/solidity.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Static typing, biên dịch ra bytecode EVM chạy trên Ethereum và các chain tương thích. Mỗi lệnh tốn gas, contract gần như bất biến sau khi deploy.</p>
+      <section><h2>Lịch sử</h2><p>Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Hợp đồng đầu tiên; Kiểu dữ liệu; Struct, mapping, mảng; storage, memory, calldata</p></li><li><a class="" href="#chuong-2">Hàm và quyền</a><p>Hàm và visibility; Kiểm tra và báo lỗi; Event; Kế thừa và interface</p></li><li><a class="" href="#chuong-3">Tiền và bảo mật</a><p>Nhận và gửi ETH; Reentrancy; Lỗi bảo mật hay gặp</p></li><li><a class="" href="#chuong-4">Công cụ</a><p>Test với Foundry; Gọi từ web</p></li></ol></section>
+      <section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Phát triển, test</dt><dd>Foundry viết test bằng Solidity, Hardhat dùng TypeScript, Remix chạy trên trình duyệt.</dd></div><div><dt>Thư viện contract</dt><dd>OpenZeppelin, Solady.</dd></div><div><dt>Kiểm tra bảo mật</dt><dd>Slither phân tích tĩnh, Echidna thử dữ liệu ngẫu nhiên.</dd></div><div><dt>Nối với web</dt><dd>viem, wagmi, ethers.</dd></div><div><dt>Dữ liệu ngoài chuỗi</dt><dd>Chainlink cung cấp giá và số ngẫu nhiên, The Graph để truy vấn.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Contract có storage bền vững theo slot 32 byte, đọc ghi storage là phần tốn gas nhất. Giao dịch lỗi sẽ revert toàn bộ thay đổi. ABI mô tả cách client mã hóa lời gọi hàm.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Theo mẫu checks-effects-interactions để tránh reentrancy. Chạy fuzz test, thử trên testnet và audit độc lập trước khi giữ tài sản thật.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Token, DeFi, logic on-chain cần minh bạch.</dd></div><div><dt>Không nên dùng khi</dt><dd>Ứng dụng không cần đồng thuận phi tập trung.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chuẩn của hệ EVM</li><li>Tooling tốt: Foundry, Hardhat</li><li>Thư viện audit sẵn OpenZeppelin</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Lỗi sau deploy khó sửa, mất tiền thật</li><li>Gas giới hạn cách thiết kế</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ smart contract cho EVM</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>EVM, gas, ABI, ERC-20, Foundry, Hardhat, reentrancy</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://soliditylang.org" target="_blank" rel="noopener">soliditylang.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Solidity khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Chọn Solidity khi">Viết smart contract cho Ethereum và các chain chạy EVM</td><td data-l="Chọn Rust khi">Viết program cho Solana, hoặc phần mềm ngoài blockchain</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
+  <section class="lesson"><h2>Hợp đồng đầu tiên</h2><p>Solidity viết smart contract chạy trên EVM: Ethereum và các chuỗi tương thích như Base, Arbitrum, Polygon. Contract đã triển khai thì không sửa được, và mỗi lệnh ghi đều tốn phí gas. Cách học nhanh nhất là Remix, chạy ngay trên trình duyệt.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// SPDX-License-Identifier: MIT</i>
+<i class="k">pragma</i> <i class="k">solidity</i> ^<i class="n">0.8.24</i>;
+<i class="k">contract</i> <i class="t">Counter</i> {
+    <i class="k">uint256</i> <i class="k">public</i> count;
+    <i class="k">function</i> <i class="f">increment</i>() <i class="k">external</i> {
+        count += <i class="n">1</i>;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Kiểu dữ liệu</h2><p>Không có số thực: tiền tính bằng đơn vị nhỏ nhất, <code>1 ether</code> là <code>10^18</code> wei. Biến chưa gán có giá trị 0. Từ bản 0.8, tràn số tự làm giao dịch thất bại.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Types</i> {
+    <i class="k">uint256</i> <i class="k">public</i> total = <i class="n">100</i>;       <i class="c">// 0 to 2^256 - 1</i>
+    <i class="k">int256</i> <i class="k">public</i> delta = -<i class="n">5</i>;
+    <i class="k">bool</i> <i class="k">public</i> open = <i class="k">true</i>;
+    <i class="k">address</i> <i class="k">public</i> owner = msg.sender;
+    <i class="k">bytes32</i> <i class="k">public</i> id = <i class="f">keccak256</i>(<i class="s">"order-1"</i>);
+    string <i class="k">public</i> name = <i class="s">"Shop"</i>;
+    <i class="k">uint256</i> <i class="k">public</i> <i class="k">constant</i> FEE = <i class="n">0.01</i> ether;
+    <i class="k">uint256</i> <i class="k">public</i> <i class="k">immutable</i> startedAt = block.timestamp;
+    <i class="k">enum</i> <i class="t">Status</i> { <i class="t">Pending</i>, <i class="t">Paid</i>, <i class="t">Shipped</i> }
+    <i class="t">Status</i> <i class="k">public</i> status = <i class="t">Status</i>.<i class="t">Paid</i>;
+}</code></pre></figure></section><section class="lesson"><h2>Struct, mapping, mảng</h2><p><code>mapping</code> tra theo khóa, không duyệt được và không biết có bao nhiêu khóa. Tránh lặp qua mảng dài không giới hạn vì có thể hết gas và kẹt vĩnh viễn.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Orders</i> {
+    <i class="k">struct</i> <i class="t">Order</i> {
+        <i class="k">address</i> buyer;
+        <i class="k">uint96</i> amount;
+        <i class="k">bool</i> paid;
+    }
+    <i class="t">Order</i>[] <i class="k">public</i> orders;
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">uint256</i>) <i class="k">public</i> spent;
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">bool</i>)) <i class="k">public</i> trusted;
+    <i class="k">function</i> <i class="f">add</i>(<i class="k">uint96</i> amount) <i class="k">external</i> <i class="k">returns</i> (<i class="k">uint256</i> id) {
+        id = orders.length;
+        orders.<i class="f">push</i>(<i class="f">Order</i>({buyer: msg.sender, amount: amount, paid: <i class="k">false</i>}));
+        spent[msg.sender] += amount;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>storage, memory, calldata</h2><p><code>storage</code> nằm trên blockchain, ghi rất đắt. <code>memory</code> là bộ nhớ tạm trong lúc gọi. <code>calldata</code> là tham số chỉ đọc, rẻ nhất cho hàm <code>external</code>.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Locations</i> {
+    <i class="k">uint256</i>[] <i class="k">private</i> items;
+    <i class="k">function</i> <i class="f">sum</i>(<i class="k">uint256</i>[] <i class="k">calldata</i> input) <i class="k">external</i> <i class="k">pure</i> <i class="k">returns</i> (<i class="k">uint256</i> total) {
+        <i class="k">for</i> (<i class="k">uint256</i> i = <i class="n">0</i>; i &lt; input.length; i++) total += input[i];
+    }
+    <i class="k">function</i> <i class="f">firstToZero</i>() <i class="k">external</i> {
+        <i class="k">uint256</i>[] <i class="k">storage</i> ref = items;    <i class="c">// points at the real data</i>
+        ref[<i class="n">0</i>] = <i class="n">0</i>;
+    }
+    <i class="k">function</i> <i class="f">copyFirst</i>() <i class="k">external</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">uint256</i>[] <i class="k">memory</i> copy = items;    <i class="c">// full copy, changes are lost</i>
+        copy[<i class="n">0</i>] = <i class="n">0</i>;
+        <i class="k">return</i> items[<i class="n">0</i>];
+    }
+}</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Hàm và quyền</h2>
+  <section class="lesson"><h2>Hàm và visibility</h2><p><code>external</code> gọi từ ngoài, <code>public</code> cả hai, <code>internal</code> cho contract con, <code>private</code> chỉ trong contract. <code>view</code> chỉ đọc, <code>pure</code> không đụng tới state. <code>private</code> không giấu được dữ liệu: ai cũng đọc được storage trên chuỗi.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Pricing</i> {
+    <i class="k">uint256</i> <i class="k">private</i> base = <i class="n">100</i>;
+    <i class="k">function</i> <i class="f">price</i>(<i class="k">uint256</i> qty) <i class="k">public</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">return</i> <i class="f">_discount</i>(base * qty, qty);
+    }
+    <i class="k">function</i> <i class="f">_discount</i>(<i class="k">uint256</i> total, <i class="k">uint256</i> qty) <i class="k">internal</i> <i class="k">pure</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">return</i> qty >= <i class="n">10</i> ? (total * <i class="n">90</i>) / <i class="n">100</i> : total;   <i class="c">// multiply before dividing</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Kiểm tra và báo lỗi</h2><p><code>require</code> và <code>revert</code> hủy toàn bộ giao dịch, trả lại mọi thay đổi. Lỗi tự định nghĩa rẻ gas hơn chuỗi thông báo. <code>modifier</code> dùng lại điều kiện cho nhiều hàm.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Vault</i> {
+    <i class="k">error</i> <i class="f">NotOwner</i>(<i class="k">address</i> caller);
+    <i class="k">error</i> <i class="f">TooMuch</i>(<i class="k">uint256</i> asked, <i class="k">uint256</i> available);
+    <i class="k">address</i> <i class="k">public</i> <i class="k">immutable</i> owner = msg.sender;
+    <i class="k">uint256</i> <i class="k">public</i> limit = <i class="n">10</i> ether;
+    <i class="k">modifier</i> <i class="f">onlyOwner</i>() {
+        <i class="k">if</i> (msg.sender != owner) <i class="k">revert</i> <i class="f">NotOwner</i>(msg.sender);
+        _;
+    }
+    <i class="k">function</i> <i class="f">setLimit</i>(<i class="k">uint256</i> value) <i class="k">external</i> onlyOwner {
+        <i class="f">require</i>(value > <i class="n">0</i>, <i class="s">"limit is zero"</i>);
+        <i class="k">if</i> (value > <i class="n">100</i> ether) <i class="k">revert</i> <i class="f">TooMuch</i>(value, <i class="n">100</i> ether);
+        limit = value;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Event</h2><p>Event ghi log để ứng dụng bên ngoài theo dõi, rẻ hơn storage nhiều nhưng contract không đọc lại được. Tham số <code>indexed</code> lọc được khi tìm, tối đa ba.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Shop</i> {
+    <i class="k">event</i> <i class="f">Purchased</i>(<i class="k">address</i> indexed buyer, <i class="k">uint256</i> indexed itemId, <i class="k">uint256</i> price);
+    <i class="k">function</i> <i class="f">buy</i>(<i class="k">uint256</i> itemId) <i class="k">external</i> <i class="k">payable</i> {
+        <i class="k">emit</i> <i class="f">Purchased</i>(msg.sender, itemId, msg.value);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Kế thừa và interface</h2><p>Kế thừa bằng <code>is</code>, hàm muốn ghi đè được phải có <code>virtual</code>. Interface dùng để gọi contract khác. Đừng tự viết token hay phân quyền từ đầu, hãy kế thừa OpenZeppelin đã được kiểm tra kỹ.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {ERC20} <i class="k">from</i> <i class="s">"@openzeppelin/contracts/token/ERC20/ERC20.sol"</i>;
+<i class="k">import</i> {<i class="t">Ownable</i>} <i class="k">from</i> <i class="s">"@openzeppelin/contracts/access/Ownable.sol"</i>;
+<i class="k">contract</i> <i class="t">Points</i> <i class="k">is</i> ERC20, <i class="t">Ownable</i> {
+    <i class="f">constructor</i>() <i class="f">ERC20</i>(<i class="s">"Points"</i>, <i class="s">"PTS"</i>) <i class="f">Ownable</i>(msg.sender) {
+        <i class="f">_mint</i>(msg.sender, <i class="n">1_000</i> * <i class="n">10</i> ** <i class="f">decimals</i>());
+    }
+    <i class="k">function</i> <i class="f">mint</i>(<i class="k">address</i> to, <i class="k">uint256</i> amount) <i class="k">external</i> onlyOwner {
+        <i class="f">_mint</i>(to, amount);
+    }
+}
+<i class="k">interface</i> IPrice {
+    <i class="k">function</i> <i class="f">latest</i>() <i class="k">external</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>);
+}</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Tiền và bảo mật</h2>
+  <section class="lesson"><h2>Nhận và gửi ETH</h2><p>Hàm nhận tiền phải có <code>payable</code>, số tiền nằm trong <code>msg.value</code>. Gửi bằng <code>call</code> và luôn kiểm tra kết quả. Nên để người dùng tự rút thay vì tự động gửi cho nhiều người.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Bank</i> {
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">uint256</i>) <i class="k">public</i> balances;
+    <i class="f">receive</i>() <i class="k">external</i> <i class="k">payable</i> {
+        balances[msg.sender] += msg.value;
+    }
+    <i class="k">function</i> <i class="f">withdraw</i>(<i class="k">uint256</i> amount) <i class="k">external</i> {
+        <i class="f">require</i>(balances[msg.sender] >= amount, <i class="s">"not enough"</i>);
+        balances[msg.sender] -= amount;                      <i class="c">// update first</i>
+        (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);    <i class="c">// then send</i>
+        <i class="f">require</i>(ok, <i class="s">"send failed"</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Reentrancy</h2><p>Khi bạn gửi tiền cho một contract, nó có thể gọi ngược lại hàm của bạn trước khi hàm chạy xong. Nếu số dư chưa trừ, nó rút được nhiều lần. Thứ tự đúng: kiểm tra, cập nhật state, rồi mới gọi ra ngoài; thêm <code>ReentrancyGuard</code> cho chắc.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// WRONG: sends before updating the balance</i>
+<i class="k">function</i> <i class="f">withdrawAll</i>() <i class="k">external</i> {
+    <i class="k">uint256</i> amount = balances[msg.sender];
+    (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);
+    <i class="f">require</i>(ok);
+    balances[msg.sender] = <i class="n">0</i>;
+}
+<i class="c">// RIGHT</i>
+<i class="k">function</i> <i class="f">withdrawAllSafe</i>() <i class="k">external</i> nonReentrant {
+    <i class="k">uint256</i> amount = balances[msg.sender];
+    balances[msg.sender] = <i class="n">0</i>;
+    (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);
+    <i class="f">require</i>(ok, <i class="s">"send failed"</i>);
+}</code></pre></figure></section><section class="lesson"><h2>Lỗi bảo mật hay gặp</h2><p>Contract giữ tiền thật nên phải được kiểm tra độc lập trước khi chạy. Các lỗi thường gặp: quên phân quyền, dùng <code>tx.origin</code> để xác thực, lấy số ngẫu nhiên từ dữ liệu block, tin vào giá từ một sàn duy nhất.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// WRONG: a malicious contract in the middle passes this check</i>
+<i class="f">require</i>(tx.origin == owner);
+<i class="c">// RIGHT</i>
+<i class="f">require</i>(msg.sender == owner);
+<i class="c">// WRONG: block producers can influence this</i>
+<i class="k">uint256</i> winner = <i class="f">uint256</i>(<i class="f">keccak256</i>(abi.<i class="f">encode</i>(block.timestamp))) % players.length;
+<i class="c">// RIGHT: use a verifiable random function such as Chainlink VRF</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Công cụ</h2>
+  <section class="lesson"><h2>Test với Foundry</h2><p>Foundry viết test bằng chính Solidity và chạy rất nhanh. Hàm test có tham số sẽ được thử với nhiều giá trị ngẫu nhiên. Hardhat là lựa chọn nếu muốn viết test bằng TypeScript.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {<i class="t">Test</i>} <i class="k">from</i> <i class="s">"forge-std/Test.sol"</i>;
+<i class="k">import</i> {<i class="t">Bank</i>} <i class="k">from</i> <i class="s">"../src/Bank.sol"</i>;
+<i class="k">contract</i> <i class="t">BankTest</i> <i class="k">is</i> <i class="t">Test</i> {
+    <i class="t">Bank</i> bank = <i class="k">new</i> <i class="f">Bank</i>();
+    <i class="k">address</i> user = <i class="f">makeAddr</i>(<i class="s">"user"</i>);
+    <i class="k">function</i> <i class="f">testFuzz_DepositThenWithdraw</i>(<i class="k">uint96</i> amount) <i class="k">public</i> {
+        vm.<i class="f">deal</i>(user, amount);
+        vm.<i class="f">startPrank</i>(user);
+        (<i class="k">bool</i> ok, ) = <i class="f">address</i>(bank).call{value: amount}(<i class="s">""</i>);
+        <i class="f">assertTrue</i>(ok);
+        bank.<i class="f">withdraw</i>(amount);
+        <i class="f">assertEq</i>(user.balance, amount);
+    }
+    <i class="k">function</i> <i class="f">test_RevertWhen_NotEnough</i>() <i class="k">public</i> {
+        vm.<i class="f">expectRevert</i>(<i class="s">"not enough"</i>);
+        bank.<i class="f">withdraw</i>(<i class="n">1</i>);
+    }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>forge init shop
+forge test -vvv
+anvil                    <i class="c"># local test chain</i></code></pre></figure></section><section class="lesson"><h2>Gọi từ web</h2><p>Giao diện web nói chuyện với contract qua địa chỉ và ABI. Thư viện hay dùng là viem và ethers. Đọc thì miễn phí, ghi thì người dùng phải ký bằng ví. Thử trên testnet như Sepolia trước.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> { createPublicClient, createWalletClient, custom, http, parseEther } <i class="k">from</i> <i class="s">"viem"</i>;
+<i class="k">import</i> { sepolia } <i class="k">from</i> <i class="s">"viem/chains"</i>;
+<i class="k">const</i> reader = <i class="f">createPublicClient</i>({ chain: sepolia, transport: <i class="f">http</i>() });
+<i class="k">const</i> balance = <i class="k">await</i> reader.<i class="f">readContract</i>({
+  <i class="k">address</i>, abi, functionName: <i class="s">"balances"</i>, args: [user],
+});
+<i class="k">const</i> wallet = <i class="f">createWalletClient</i>({ chain: sepolia, transport: <i class="f">custom</i>(window.ethereum) });
+<i class="k">const</i> [account] = <i class="k">await</i> wallet.<i class="f">requestAddresses</i>();
+<i class="k">const</i> hash = <i class="k">await</i> wallet.<i class="f">writeContract</i>({
+  <i class="k">address</i>, abi, functionName: <i class="s">"withdraw"</i>, args: [<i class="f">parseEther</i>(<i class="s">"0.1"</i>)], account,
+});
+<i class="k">await</i> reader.<i class="f">waitForTransactionReceipt</i>({ hash });</code></pre></figure></section>
+      <nav class="turn"><a href="cpp.html">Ga trước<b>C++</b></a><a href="markdown.html">Ga sau<b>Markdown</b></a></nav></div>
+</article>
+</body>
+</html>

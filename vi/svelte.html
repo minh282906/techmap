@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svelte | Bản đồ công nghệ</title>
+  <meta name="description" content="Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/svelte.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/svelte.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/svelte.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Svelte | Bản đồ công nghệ">
+  <meta property="og:description" content="Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/svelte.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Svelte</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Svelte</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/svelte/svelte-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スベルト</p>
+      <p class="lead">Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.</p>
+<p class="open-app"><a href="../#doc-svelte">Mở ga này trên bản đồ công nghệ</a> <a href="../en/svelte.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Compile component thành lệnh cập nhật DOM trực tiếp. Reactivity khai báo bằng rune ($state, $derived, $effect). SvelteKit lo routing và SSR.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Svelte</a><p>Rune; Props và snippet; SvelteKit</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Svelte là trình biên dịch: component được chuyển thành JavaScript cập nhật DOM trực tiếp, không cần virtual DOM. Từ Svelte 5, reactivity được khai báo bằng rune như $state và $derived.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ví dụ trên mạng lẫn lộn cú pháp Svelte 4 (let, $:) và Svelte 5 (rune), hãy xem phiên bản trước khi chép. Cần định tuyến và SSR thì dùng SvelteKit.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Counter.svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> n = $<i class="f">state</i>(<i class="n">0</i>);
+  <i class="k">let</i> double = $<i class="f">derived</i>(n * <i class="n">2</i>);
+&lt;/script>
+&lt;button onclick={() => n++}>{n} x <i class="n">2</i> = {double}&lt;/button></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Ứng dụng nhạy với kích thước bundle, widget nhúng.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần thư viện enterprise UI phong phú.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Bundle nhỏ, không cần virtual DOM</li><li>Rune cho fine-grained reactivity ít boilerplate</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hệ sinh thái component nhỏ hơn React</li><li>Svelte 4 và 5 khác cú pháp, tài liệu lẫn lộn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework UI dạng compiler, không virtual DOM</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>compile-time, no virtual DOM, runes, reactivity, scoped CSS, SvelteKit</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://svelte.dev" target="_blank" rel="noopener">svelte.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Các ga dựa trên Svelte</dt><dd><a href="sveltekit.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Svelte khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Chọn Svelte khi">Muốn bundle nhỏ, ít boilerplate, app gọn</td><td data-l="Chọn React khi">Cần nhiều thư viện component và dễ tuyển người</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Chọn Svelte khi">Ưu tiên bundle nhỏ và cú pháp ngắn</td><td data-l="Chọn Vue khi">Cần hệ sinh thái chín hơn, nhiều UI kit</td></tr><tr><th scope="row"><a href="angular.html"><span class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a></th>
+        <td data-l="Chọn Svelte khi">Đội nhỏ muốn ít code và bundle nhỏ</td><td data-l="Chọn Angular khi">Đội lớn cần khung đầy đủ, quy ước cố định</td></tr><tr><th scope="row"><a href="solidjs.html"><span class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a></th>
+        <td data-l="Chọn Svelte khi">Thích viết gần HTML, dùng SvelteKit</td><td data-l="Chọn SolidJS khi">Quen React, muốn giữ JSX</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Svelte</h2>
+  <section class="lesson"><h2>Rune</h2><p>Svelte 5 dùng rune để đánh dấu state. <code>$state</code> theo dõi cả thao tác sửa object và mảng, <code>$derived</code> tự tính lại, <code>$effect</code> cho side effect.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> items = $<i class="f">state</i>([]);
+  <i class="k">let</i> left = $<i class="f">derived</i>(items.<i class="f">filter</i>((t) => !t.done).length);
+  <i class="k">const</i> add = (title) => items.<i class="f">push</i>({ id: crypto.<i class="f">randomUUID</i>(), title, done: <i class="k">false</i> });
+&lt;/script>
+{#each items <i class="k">as</i> t (t.id)}
+  &lt;label>&lt;input type=<i class="s">"checkbox"</i> bind:checked={t.done}> {t.title}&lt;/label>
+{:<i class="k">else</i>}
+  &lt;p><i class="t">Nothing</i> to <i class="k">do</i>.&lt;/p>
+{/each}
+&lt;p>{left} left&lt;/p></code></pre></figure></section><section class="lesson"><h2>Props và snippet</h2><p><code>$props</code> nhận giá trị từ cha, sự kiện chỉ là props dạng hàm. Snippet thay cho slot, truyền được tham số.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> { title, onclose, children } = $<i class="f">props</i>();
+&lt;/script>
+&lt;section>
+  &lt;h2>{title}&lt;/h2>
+  {@render <i class="f">children</i>()}
+  &lt;button onclick={onclose}><i class="t">Close</i>&lt;/button>
+&lt;/section></code></pre></figure></section><section class="lesson"><h2>SvelteKit</h2><p>Thư mục trong <code>src/routes</code> là URL. <code>load</code> trong <code>+page.server.js</code> chạy ở server, <code>actions</code> xử lý form và vẫn chạy khi tắt JavaScript.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code><i class="c">// src/routes/todos/+page.server.js</i>
+<i class="k">export</i> <i class="k">const</i> load = <i class="k">async</i> ({ locals }) => ({ todos: <i class="k">await</i> locals.db.<i class="f">todos</i>() });
+<i class="k">export</i> <i class="k">const</i> actions = {
+  <i class="k">default</i>: <i class="k">async</i> ({ request, locals }) => {
+    <i class="k">const</i> form = <i class="k">await</i> request.<i class="f">formData</i>();
+    <i class="k">await</i> locals.db.<i class="f">add</i>(form.<i class="f">get</i>(<i class="s">"title"</i>));
+  }
+};</code></pre></figure></section>
+      <nav class="turn"><a href="angular.html">Ga trước<b>Angular</b></a><a href="solidjs.html">Ga sau<b>SolidJS</b></a></nav></div>
+</article>
+</body>
+</html>

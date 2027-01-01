@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neo4j | Bản đồ công nghệ</title>
+  <meta name="description" content="Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/neo4j.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/neo4j.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/neo4j.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Neo4j | Bản đồ công nghệ">
+  <meta property="og:description" content="Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/neo4j.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Neo4j</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Neo4j</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/neo4j/neo4j-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネオフォージェイ</p>
+      <p class="lead">Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.</p>
+<p class="open-app"><a href="../#doc-neo4j">Mở ga này trên bản đồ công nghệ</a> <a href="../en/neo4j.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Lưu dữ liệu thành node và relationship, cả hai đều gắn được property. Quan hệ được lưu sẵn nên đi từ node này sang node kia không cần join. Truy vấn bằng Cypher, có index, constraint và transaction ACID.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Neo4j</a><p>Node và relationship; Truy vấn quan hệ; Đường đi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi node trỏ thẳng tới các relationship của nó, nên thời gian đi một bước phụ thuộc số quan hệ của node đó chứ không phụ thuộc kích thước cả graph. Index chỉ dùng để tìm node xuất phát.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Tạo constraint unique trước khi nạp dữ liệu, thiếu nó thì <code>MERGE</code> chậm và dễ sinh node trùng. Đặt giới hạn số bước khi duyệt đường dài. Tránh node có hàng triệu quan hệ. Luôn truyền tham số, đừng ghép chuỗi Cypher.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mạng xã hội, gợi ý, phát hiện gian lận, phân quyền, knowledge graph.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu dạng bảng, ít tầng quan hệ: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Truy vấn quan hệ nhiều tầng nhanh và ngắn gọn</li><li>Cypher vẽ pattern giống sơ đồ, dễ đọc</li><li>Có vector index, hay dùng cho GraphRAG</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không hợp với báo cáo quét toàn bộ dữ liệu</li><li>Cluster và nhiều tính năng vận hành nằm ở bản trả phí</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Graph database, ngôn ngữ truy vấn Cypher</dd></div><div><dt>License</dt><dd>GPL-3.0 (Community)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>node, relationship, property, label, Cypher, traversal, GraphRAG</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://neo4j.com" target="_blank" rel="noopener">neo4j.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Neo4j khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Chọn Neo4j khi">Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận</td><td data-l="Chọn PostgreSQL khi">Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo</td></tr><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Chọn Neo4j khi">Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng</td><td data-l="Chọn MongoDB khi">Mỗi document gần như độc lập, ít nối với nhau</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Neo4j</h2>
+  <section class="lesson"><h2>Node và relationship</h2><p>Ngoặc tròn là node, mũi tên là relationship. <code>MERGE</code> tìm trước, chưa có mới tạo, nên chạy lại không bị trùng.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> CONSTRAINT person_id IF <i class="k">NOT</i> EXISTS
+FOR (p:<i class="t">Person</i>) REQUIRE p.id IS UNIQUE;
+MERGE (an:<i class="t">Person</i> {id: <i class="n">1</i>}) <i class="k">SET</i> an.name = <i class="s">'An'</i>
+MERGE (binh:<i class="t">Person</i> {id: <i class="n">2</i>}) <i class="k">SET</i> binh.name = <i class="s">'Binh'</i>
+MERGE (an)-[:FOLLOWS {since: <i class="n">2026</i>}]->(binh);</code></pre></figure></section><section class="lesson"><h2>Truy vấn quan hệ</h2><p>Vẽ ra hình dạng cần tìm rồi lấy kết quả. Ví dụ này gợi ý người mà bạn bè của An theo dõi nhưng An chưa theo dõi.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code>MATCH (me:<i class="t">Person</i> {id: $id})-[:FOLLOWS]->()-[:FOLLOWS]->(other)
+<i class="k">WHERE</i> other &lt;> me <i class="k">AND</i> <i class="k">NOT</i> (me)-[:FOLLOWS]->(other)
+RETURN other.name AS name, <i class="f">count</i>(*) AS mutual
+<i class="k">ORDER</i> <i class="k">BY</i> mutual DESC
+<i class="k">LIMIT</i> <i class="n">10</i>;</code></pre></figure></section><section class="lesson"><h2>Đường đi</h2><p><code>{1,4}</code> nghĩa là đi từ một tới bốn bước. Luôn đặt giới hạn trên, vì số đường tăng rất nhanh theo mỗi bước.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code>MATCH p = SHORTEST <i class="n">1</i> (a:<i class="t">Person</i> {id: <i class="n">1</i>})-[:FOLLOWS]->{<i class="n">1</i>,<i class="n">4</i>}(b:<i class="t">Person</i> {id: <i class="n">9</i>})
+RETURN [n IN <i class="f">nodes</i>(p) | n.name] AS route;</code></pre></figure></section>
+      <nav class="turn"><a href="qdrant.html">Ga trước<b>Qdrant</b></a><a href="clickhouse.html">Ga sau<b>ClickHouse</b></a></nav></div>
+</article>
+</body>
+</html>

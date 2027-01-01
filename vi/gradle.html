@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradle | Bản đồ công nghệ</title>
+  <meta name="description" content="Biến code Android, Java thành app hoàn chỉnh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/gradle.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/gradle.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gradle.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Gradle | Bản đồ công nghệ">
+  <meta property="og:description" content="Biến code Android, Java thành app hoàn chỉnh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/gradle.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">Gradle</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gradle</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/gradle/gradle-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グレイドル</p>
+      <p class="lead">Biến code Android, Java thành app hoàn chỉnh.</p>
+<p class="open-app"><a href="../#doc-gradle">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gradle.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Build tool dùng Kotlin hoặc Groovy DSL, chạy theo task graph với incremental build, build cache. Chính thức cho Android.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gradle</a><p>File build; Lệnh và dependency; Task và cache</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Pha configuration dựng task graph, pha execution chạy task cần thiết. Mỗi task khai báo input, output, không đổi thì bỏ qua. Daemon giữ JVM sống giữa các lần build.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn chạy qua ./gradlew để cố định phiên bản. Bật configuration cache và tránh làm việc nặng trong pha configuration.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Android, Kotlin, monorepo JVM lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án Java đơn giản cần dễ đoán: Maven.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Incremental build và cache mạnh</li><li>Linh hoạt, chuẩn của Android</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Script khó hiểu khi phình to</li><li>Nâng cấp hay vỡ plugin</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Build tool cho JVM và Android</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Kotlin DSL, task graph, build cache, wrapper, version catalog</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://gradle.org" target="_blank" rel="noopener">gradle.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Gradle khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="maven.html"><span class="code" aria-hidden="true">Q<b>01</b></span><span>Maven</span></a></th>
+        <td data-l="Chọn Gradle khi">App Android, build nhiều module cần cache và tùy biến</td><td data-l="Chọn Maven khi">Muốn build theo chuẩn, cấu hình XML dễ đoán</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Gradle</h2>
+  <section class="lesson"><h2>File build</h2><p>Luôn chạy qua wrapper <code>./gradlew</code> để cả đội dùng cùng phiên bản. <code>toolchain</code> chọn bản JDK riêng cho dự án.</p><figure><figcaption>Gradle</figcaption><pre tabindex="0"><code>plugins {
+    java
+    application
+}
+repositories { <i class="f">mavenCentral</i>() }
+dependencies {
+    <i class="f">implementation</i>(<i class="s">"com.google.guava:guava:33.4.0-jre"</i>)
+    <i class="f">testImplementation</i>(<i class="f">platform</i>(<i class="s">"org.junit:junit-bom:5.11.4"</i>))
+    <i class="f">testImplementation</i>(<i class="s">"org.junit.jupiter:junit-jupiter"</i>)
+    <i class="f">testRuntimeOnly</i>(<i class="s">"org.junit.platform:junit-platform-launcher"</i>)
+}
+java { toolchain { languageVersion = <i class="t">JavaLanguageVersion</i>.<i class="f">of</i>(<i class="n">21</i>) } }
+application { mainClass = <i class="s">"com.example.App"</i> }
+tasks.test { <i class="f">useJUnitPlatform</i>() }</code></pre></figure></section><section class="lesson"><h2>Lệnh và dependency</h2><p><code>implementation</code> giấu dependency khỏi người dùng thư viện, <code>api</code> thì lộ ra. Xung đột phiên bản được chọn theo bản cao nhất.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./gradlew build
+./gradlew test --tests <i class="s">"*UserTest"</i>
+./gradlew dependencies --configuration runtimeClasspath
+./gradlew dependencyInsight --dependency guava</code></pre></figure></section><section class="lesson"><h2>Task và cache</h2><p>Khai rõ input và output thì Gradle bỏ qua task không đổi. Phiên bản dùng chung để trong <code>gradle/libs.versions.toml</code>.</p><figure><figcaption>Gradle</figcaption><pre tabindex="0"><code>tasks.<i class="f">register</i>(<i class="s">"writeVersion"</i>) {
+    val out = layout.buildDirectory.<i class="f">file</i>(<i class="s">"version.txt"</i>)
+    val v = version.<i class="f">toString</i>()
+    inputs.<i class="f">property</i>(<i class="s">"version"</i>, v)
+    outputs.<i class="f">file</i>(out)
+    doLast { out.<i class="f">get</i>().asFile.<i class="f">writeText</i>(v) }
+}</code></pre></figure><figure><figcaption>Gradle</figcaption><pre tabindex="0"><code>org.gradle.caching=<i class="k">true</i>
+org.gradle.parallel=<i class="k">true</i>
+org.gradle.configuration-cache=<i class="k">true</i></code></pre></figure></section>
+      <nav class="turn"><a href="maven.html">Ga trước<b>Maven</b></a><a href="gcc.html">Ga sau<b>GCC</b></a></nav></div>
+</article>
+</body>
+</html>

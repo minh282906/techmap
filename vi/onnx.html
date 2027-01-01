@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ONNX | Bản đồ công nghệ</title>
+  <meta name="description" content="Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/onnx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/onnx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/onnx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ONNX | Bản đồ công nghệ">
+  <meta property="og:description" content="Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/onnx.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">ONNX</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ONNX</h1><img class="logo" src="../icons/onnx.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オニキス</p>
+      <p class="lead">Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.</p>
+<p class="open-app"><a href="../#doc-onnx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/onnx.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Định dạng file chung để mang model giữa các framework. ONNX Runtime chạy file đó trên CPU, GPU, điện thoại và trình duyệt, gọi được từ Python, C++, C#, Java, JavaScript.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ONNX</a><p>Xuất từ PyTorch; Chạy bằng ONNX Runtime</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>File chứa graph các operator kèm trọng số, theo một phiên bản opset. ONNX Runtime tối ưu graph rồi giao từng phần cho execution provider như CUDA, DirectML, CoreML; phần không hỗ trợ sẽ chạy bằng CPU.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>So kết quả với model gốc trên cùng đầu vào sau khi xuất. Khai báo chiều thay đổi được như batch. Đóng gói cả bước tiền xử lý, sai lệch hay nằm ở đó. Mở file bằng Netron để xem tên và shape của đầu vào.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đưa model vào app desktop, mobile, web, backend không phải Python.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chạy LLM lớn trên server: vLLM. Chỉ dùng GPU NVIDIA và cần nhanh nhất: TensorRT.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Train bằng PyTorch, chạy ở nơi không có Python</li><li>Bản cài nhẹ hơn nhiều so với PyTorch</li><li>Một file dùng cho nhiều loại phần cứng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Có model xuất ra bị lỗi hoặc thiếu operator</li><li>Chỉ hợp để chạy, không phải để nghiên cứu</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Định dạng model mở, chạy bằng ONNX Runtime</dd></div><div><dt>License</dt><dd>Apache-2.0 (ONNX), MIT (ONNX Runtime)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>opset, operator, execution provider, quantization, graph optimization, Netron</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://onnx.ai" target="_blank" rel="noopener">onnx.ai</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ONNX khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tensorrt.html"><span class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></th>
+        <td data-l="Chọn ONNX khi">Một file chạy trên nhiều loại phần cứng, cả CPU</td><td data-l="Chọn TensorRT khi">Chỉ chạy trên GPU NVIDIA và cần độ trễ thấp nhất</td></tr><tr><th scope="row"><a href="openvino.html"><span class="code" aria-hidden="true">L<b>26</b></span><span>OpenVINO</span></a></th>
+        <td data-l="Chọn ONNX khi">Một file cho nhiều hãng chip và nhiều ngôn ngữ lập trình</td><td data-l="Chọn OpenVINO khi">Máy đích chắc chắn dùng chip Intel, muốn khai thác hết</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ONNX</h2>
+  <section class="lesson"><h2>Xuất từ PyTorch</h2><p>Đưa một đầu vào mẫu để PyTorch ghi lại graph. <code>dynamic_shapes</code> cho phép batch thay đổi khi chạy. Cần cài thêm <code>onnx</code> và <code>onnxscript</code>.</p><figure><figcaption>ONNX</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+model = torch.nn.<i class="f">Linear</i>(<i class="n">4</i>, <i class="n">2</i>).<i class="f">eval</i>()
+sample = torch.<i class="f">randn</i>(<i class="n">2</i>, <i class="n">4</i>)
+torch.onnx.<i class="f">export</i>(
+    model, (sample,), <i class="s">"model.onnx"</i>,
+    input_names=[<i class="s">"x"</i>], output_names=[<i class="s">"y"</i>],
+    dynamic_shapes=({<i class="n">0</i>: torch.export.<i class="f">Dim</i>(<i class="s">"batch"</i>)},),
+    dynamo=<i class="k">True</i>,
+)</code></pre></figure></section><section class="lesson"><h2>Chạy bằng ONNX Runtime</h2><p>Máy chạy chỉ cần <code>onnxruntime</code> và NumPy. Các provider được thử theo thứ tự bạn ghi, không có CUDA thì dùng CPU.</p><figure><figcaption>ONNX</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">import</i> onnxruntime <i class="k">as</i> ort
+wanted = [<i class="s">"CUDAExecutionProvider"</i>, <i class="s">"CPUExecutionProvider"</i>]
+usable = [p <i class="k">for</i> p <i class="k">in</i> wanted <i class="k">if</i> p <i class="k">in</i> ort.<i class="f">get_available_providers</i>()]
+session = ort.<i class="f">InferenceSession</i>(<i class="s">"model.onnx"</i>, providers=usable)
+x = np.random.<i class="f">rand</i>(<i class="n">3</i>, <i class="n">4</i>).<i class="f">astype</i>(np.float32)
+(y,) = session.<i class="f">run</i>([<i class="s">"y"</i>], {<i class="s">"x"</i>: x})
+<i class="f">print</i>(y.shape)   <i class="c"># (3, 2)</i></code></pre></figure></section>
+      <nav class="turn"><a href="openvino.html">Ga trước<b>OpenVINO</b></a><a href="ollama.html">Ga sau<b>Ollama</b></a></nav></div>
+</article>
+</body>
+</html>

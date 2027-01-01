@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heroku | Bản đồ công nghệ</title>
+  <meta name="description" content="Đưa code lên là chạy, không phải lo server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/heroku.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/heroku.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/heroku.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Heroku | Bản đồ công nghệ">
+  <meta property="og:description" content="Đưa code lên là chạy, không phải lo server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/heroku.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Heroku</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Heroku</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/heroku/heroku-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヘロク</p>
+      <p class="lead">Đưa code lên là chạy, không phải lo server.</p>
+<p class="open-app"><a href="../#doc-heroku">Mở ga này trên bản đồ công nghệ</a> <a href="../en/heroku.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">PaaS chạy app trong dyno, build bằng buildpack hoặc container, database qua add-on. Đặt nền cho mô hình twelve-factor. Từ 2026 chỉ còn duy trì, ít tính năng mới.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Heroku</a><p>Deploy bằng Git; Cấu hình và add-on; Ổ đĩa tạm</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Buildpack nhận diện ngôn ngữ và đóng gói thành slug, Procfile khai báo process web, worker. Router phân request tới các dyno.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Filesystem của dyno là tạm thời, file upload phải đưa ra S3. Dyno khởi động lại hằng ngày, nên app phải tắt sạch khi nhận SIGTERM.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App cũ đang chạy ổn trên Heroku.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án mới: Render, Railway, Fly.io hoặc VPS.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Deploy đơn giản bằng git push</li><li>Add-on PostgreSQL, Redis có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Đã chuyển sang giai đoạn duy trì</li><li>Không có gói miễn phí, giá cao so với VPS</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>PaaS đời đầu, deploy bằng git push</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>dyno, buildpack, Procfile, add-on, git push, twelve-factor</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.heroku.com" target="_blank" rel="noopener">www.heroku.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="aws.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Heroku khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Chọn Heroku khi">App cũ có process chạy liên tục đang nằm trên Heroku</td><td data-l="Chọn Vercel khi">Dự án mới, frontend và serverless function</td></tr><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Chọn Heroku khi">App cũ đã chạy trên Heroku</td><td data-l="Chọn Render khi">Dự án mới, có gói miễn phí</td></tr><tr><th scope="row"><a href="coolify.html"><span class="code" aria-hidden="true">H<b>13</b></span><span>Coolify</span></a></th>
+        <td data-l="Chọn Heroku khi">Không muốn vận hành gì</td><td data-l="Chọn Coolify khi">Tự giữ server, chi phí thấp</td></tr><tr><th scope="row"><a href="vps.html"><span class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Chọn Heroku khi">App cũ đang chạy ổn, không muốn tự quản server</td><td data-l="Chọn VPS khi">Muốn chi phí thấp, toàn quyền cấu hình</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Heroku</h2>
+  <section class="lesson"><h2>Deploy bằng Git</h2><p>Heroku nhận diện ngôn ngữ rồi tự build. <code>Procfile</code> khai lệnh chạy, app phải nghe ở cổng trong biến <code>PORT</code>.</p><figure><figcaption>Heroku</figcaption><pre tabindex="0"><code>web: node server.js
+worker: node worker.js
+release: npx prisma migrate deploy</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>heroku create my-shop
+git push heroku main
+heroku logs --tail
+heroku ps:scale web=<i class="n">1</i> worker=<i class="n">1</i></code></pre></figure></section><section class="lesson"><h2>Cấu hình và add-on</h2><p>Khóa để ở config vars. Đổi biến là app khởi động lại. Database thêm bằng add-on, địa chỉ nằm trong <code>DATABASE_URL</code> và có thể thay đổi, nên luôn đọc từ biến.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>heroku addons:create heroku-postgresql:essential-<i class="n">0</i>
+heroku config:set API_KEY=change-me
+heroku pg:psql
+heroku rollback</code></pre></figure></section><section class="lesson"><h2>Ổ đĩa tạm</h2><p>Dyno khởi động lại ít nhất mỗi ngày một lần và mất mọi file đã ghi. File người dùng tải lên phải để ở S3 hoặc dịch vụ tương đương.</p></section>
+      <nav class="turn"><a href="fly-io.html">Ga trước<b>Fly.io</b></a><a href="supabase.html">Ga sau<b>Supabase</b></a></nav></div>
+</article>
+</body>
+</html>

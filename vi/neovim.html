@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neovim | Bản đồ công nghệ</title>
+  <meta name="description" content="Vim đời mới, dễ tùy biến và gắn thêm tính năng hơn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/neovim.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/neovim.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/neovim.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Neovim | Bản đồ công nghệ">
+  <meta property="og:description" content="Vim đời mới, dễ tùy biến và gắn thêm tính năng hơn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/neovim.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-editor">Editor & IDE</a><span aria-current="page">Neovim</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Neovim</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/neovim/neovim-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネオビム</p>
+      <p class="lead">Vim đời mới, dễ tùy biến và gắn thêm tính năng hơn.</p>
+<p class="open-app"><a href="../#doc-neovim">Mở ga này trên bản đồ công nghệ</a> <a href="../en/neovim.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Fork của Vim với API msgpack-RPC, Lua (LuaJIT) làm ngôn ngữ cấu hình, LSP client và Tree-sitter tích hợp. UI tách khỏi core nên nhúng được.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Neovim</a><p>init.lua; LSP có sẵn; Plugin</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Core giữ buffer, window và state, UI kết nối qua msgpack-RPC nên terminal, GUI hay plugin VS Code đều dùng chung một core. LSP client gửi yêu cầu bất đồng bộ tới language server. Cấu hình là Lua thuần trong init.lua.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt cấu hình trong Git và commit lockfile của plugin manager để rollback được. Chạy :checkhealth khi clipboard, LSP hoặc Tree-sitter lỗi. API thay đổi giữa các bản minor, nên đọc :help news trước khi nâng cấp.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>~/.config/nvim/init.lua</figcaption><pre tabindex="0"><code>vim.g.mapleader = <i class="s">" "</i>
+vim.o.number = <i class="k">true</i>
+vim.o.expandtab = <i class="k">true</i>
+vim.o.shiftwidth = <i class="n">2</i>
+vim.keymap.<i class="f">set</i>(<i class="s">"n"</i>, <i class="s">"&lt;leader>w"</i>, <i class="s">"&lt;cmd>write&lt;cr>"</i>)</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Làm việc trong terminal, server remote, thích tùy biến sâu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần dùng được ngay không cấu hình: LazyVim hoặc VS Code.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Modal editing, thao tác hoàn toàn bằng bàn phím</li><li>LSP client, Tree-sitter có sẵn trong core</li><li>Chạy trong terminal, hợp SSH và tmux</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học lúc đầu</li><li>Tự dựng và bảo trì cấu hình</li><li>Plugin có thể vỡ khi nâng cấp</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Modal editor cho terminal, cấu hình bằng Lua</dd></div><div><dt>License</dt><dd>Apache-2.0 / Vim License</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>modal editing, Lua, LuaJIT, vim.lsp, Tree-sitter, msgpack-RPC, quickfix, headless</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://neovim.io" target="_blank" rel="noopener">neovim.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="lua.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>08</b></span><span>Lua</span></a></dd></div><div><dt>Các ga dựa trên Neovim</dt><dd><a href="lazyvim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>21</b></span><span>LazyVim</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Neovim khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vim.html"><span class="code" aria-hidden="true">E<b>19</b></span><span>Vim</span></a></th>
+        <td data-l="Chọn Neovim khi">Dùng làm editor chính với LSP, Tree-sitter và cấu hình Lua</td><td data-l="Chọn Vim khi">Sửa file trên server, nơi thường có sẵn vi hoặc Vim</td></tr><tr><th scope="row"><a href="lazyvim.html"><span class="code" aria-hidden="true">E<b>21</b></span><span>LazyVim</span></a></th>
+        <td data-l="Chọn Neovim khi">Muốn tự viết cấu hình và hiểu từng plugin</td><td data-l="Chọn LazyVim khi">Muốn dùng Neovim như IDE ngay, sửa dần sau</td></tr><tr><th scope="row"><a href="emacs.html"><span class="code" aria-hidden="true">E<b>22</b></span><span>Emacs</span></a></th>
+        <td data-l="Chọn Neovim khi">Thích phím tắt kiểu Vim, cấu hình Lua, chạy trong terminal</td><td data-l="Chọn Emacs khi">Muốn mở rộng gần như mọi hành vi của editor bằng Emacs Lisp</td></tr><tr><th scope="row"><a href="helix.html"><span class="code" aria-hidden="true">E<b>24</b></span><span>Helix</span></a></th>
+        <td data-l="Chọn Neovim khi">Tùy biến mọi thứ, nhiều plugin</td><td data-l="Chọn Helix khi">Dùng ngay, không cấu hình</td></tr><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Chọn Neovim khi">Làm việc qua SSH, thích modal editing và tự dựng môi trường</td><td data-l="Chọn VS Code khi">Muốn dùng ngay, ít phải cấu hình, giao diện đồ họa</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Neovim</h2>
+  <section class="lesson"><h2>init.lua</h2><p>Neovim cấu hình bằng Lua ở <code>~/.config/nvim/init.lua</code>, trên Windows là <code>~/AppData/Local/nvim</code>. Phím của Vim giữ nguyên.</p><figure><figcaption>Neovim</figcaption><pre tabindex="0"><code>vim.g.mapleader = <i class="s">" "</i>
+vim.opt.number = <i class="k">true</i>
+vim.opt.expandtab = <i class="k">true</i>
+vim.opt.shiftwidth = <i class="n">2</i>
+vim.opt.clipboard = <i class="s">"unnamedplus"</i>
+vim.keymap.<i class="f">set</i>(<i class="s">"n"</i>, <i class="s">"&lt;leader>w"</i>, <i class="s">"&lt;cmd>write&lt;cr>"</i>, { desc = <i class="s">"Save"</i> })
+vim.api.<i class="f">nvim_create_autocmd</i>(<i class="s">"TextYankPost"</i>, {
+  callback = <i class="f">function</i>() vim.hl.<i class="f">on_yank</i>() end,
+})</code></pre></figure></section><section class="lesson"><h2>LSP có sẵn</h2><p>Từ bản 0.11, khai báo server bằng <code>vim.lsp.config</code> rồi bật bằng <code>vim.lsp.enable</code>. Phải tự cài chương trình language server. Lệnh <code>:checkhealth vim.lsp</code> cho biết vì sao server không chạy.</p><figure><figcaption>Neovim</figcaption><pre tabindex="0"><code>vim.lsp.<i class="f">config</i>(<i class="s">"ts_ls"</i>, {
+  cmd = { <i class="s">"typescript-language-server"</i>, <i class="s">"--stdio"</i> },
+  filetypes = { <i class="s">"typescript"</i>, <i class="s">"typescriptreact"</i>, <i class="s">"javascript"</i> },
+  root_markers = { <i class="s">"tsconfig.json"</i>, <i class="s">"package.json"</i>, <i class="s">".git"</i> },
+})
+vim.lsp.<i class="f">enable</i>(<i class="s">"ts_ls"</i>)
+vim.keymap.<i class="f">set</i>(<i class="s">"n"</i>, <i class="s">"gd"</i>, vim.lsp.buf.definition)
+<i class="c">-- defaults: K hover, grn rename, grr references, gra code action</i></code></pre></figure></section><section class="lesson"><h2>Plugin</h2><p>lazy.nvim tải plugin khi cần và khóa phiên bản trong <code>lazy-lock.json</code>. Bắt đầu với vài plugin rồi thêm dần.</p><figure><figcaption>Neovim</figcaption><pre tabindex="0"><code><i class="f">require</i>(<i class="s">"lazy"</i>).<i class="f">setup</i>({
+  { <i class="s">"nvim-telescope/telescope.nvim"</i>, dependencies = { <i class="s">"nvim-lua/plenary.nvim"</i> },
+    keys = { { <i class="s">"&lt;leader>f"</i>, <i class="s">"&lt;cmd>Telescope find_files&lt;cr>"</i> } } },
+  { <i class="s">"lewis6991/gitsigns.nvim"</i>, opts = {} },
+})</code></pre></figure></section>
+      <nav class="turn"><a href="vim.html">Ga trước<b>Vim</b></a><a href="lazyvim.html">Ga sau<b>LazyVim</b></a></nav></div>
+</article>
+</body>
+</html>

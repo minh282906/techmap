@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub CLI | Bản đồ công nghệ</title>
+  <meta name="description" content="Điều khiển GitHub bằng cách gõ lệnh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/github-cli.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/github-cli.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-cli.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="GitHub CLI | Bản đồ công nghệ">
+  <meta property="og:description" content="Điều khiển GitHub bằng cách gõ lệnh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/github-cli.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">GitHub CLI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitHub CLI</h1></div>
+      <p class="kana" lang="ja">ギットハブシーエルアイ</p>
+      <p class="lead">Điều khiển GitHub bằng cách gõ lệnh.</p>
+<p class="open-app"><a href="../#doc-github-cli">Mở ga này trên bản đồ công nghệ</a> <a href="../en/github-cli.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Lệnh gh: tạo và merge pull request, xem issue, theo dõi GitHub Actions, tải bản phát hành mà không mở trình duyệt. AI viết code cũng hay dùng lệnh này.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GitHub CLI</a><p>Đăng nhập, lấy repo; Một vòng pull request; Xem Actions và lấy dữ liệu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>gh gọi API của GitHub hộ bạn. Nó đọc remote của thư mục đang đứng để biết repo nào, nên không phải gõ tên.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thêm --json và --jq để lấy đúng dữ liệu cho script. Trong GitHub Actions đặt GH_TOKEN là dùng được ngay. Chỉ cấp quyền vừa đủ cho token.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Làm việc với GitHub mỗi ngày, tự động hóa.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chưa quen terminal: GitHub Desktop.</dd></div><div><dt>Lưu ý</dt><dd>gh không thay Git: git lo commit, nhánh; gh lo pull request, issue, Actions.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Khỏi chuyển qua lại với trình duyệt</li><li>Viết được thành script</li><li>Lo luôn phần đăng nhập cho Git</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ dùng với GitHub</li><li>Xem thay đổi lớn vẫn tiện hơn trên web</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Làm việc với GitHub ngay trong terminal</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>gh, pull request, issue, workflow run, release, gh api, alias, extension, auth, codespace</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://cli.github.com/manual/" target="_blank" rel="noopener">cli.github.com/manual/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn GitHub CLI khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></th>
+        <td data-l="Chọn GitHub CLI khi">Pull request, issue, Actions</td><td data-l="Chọn Git khi">Commit, nhánh, lịch sử</td></tr><tr><th scope="row"><a href="github-desktop.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>12</b></span><span>GitHub Desktop</span></a></th>
+        <td data-l="Chọn GitHub CLI khi">Quen gõ lệnh, viết script</td><td data-l="Chọn GitHub Desktop khi">Thích bấm chuột, xem thay đổi</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng GitHub CLI</h2>
+  <section class="lesson"><h2>Đăng nhập, lấy repo</h2><p><code>gh auth login</code> mở trình duyệt để xác nhận, không phải tạo khóa bằng tay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gh auth login
+gh repo clone cli/cli
+gh repo create my-app --private --source=. --push</code></pre></figure></section><section class="lesson"><h2>Một vòng pull request</h2><p><code>--fill</code> lấy tiêu đề, mô tả từ commit.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c fix-login
+git commit -am <i class="s">"Fix login redirect"</i>
+git push -u origin fix-login
+gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch</code></pre></figure></section><section class="lesson"><h2>Xem Actions và lấy dữ liệu</h2><p>Xem đúng phần log bị lỗi, khỏi kéo cả trang.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gh run list --limit <i class="n">5</i>
+gh run view --log-failed
+gh issue list --label bug --json number,title \
+  --jq <i class="s">'.[] | "\(.number) \(.title)"'</i></code></pre></figure></section>
+      <nav class="turn"><a href="fzf.html">Ga trước<b>fzf</b></a><a href="windows-terminal.html">Ga sau<b>Windows Terminal</b></a></nav></div>
+</article>
+</body>
+</html>

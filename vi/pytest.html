@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pytest | Bản đồ công nghệ</title>
+  <meta name="description" content="Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/pytest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/pytest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pytest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="pytest | Bản đồ công nghệ">
+  <meta property="og:description" content="Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/pytest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">pytest</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pytest</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pytest/pytest-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パイテスト</p>
+      <p class="lead">Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.</p>
+<p class="open-app"><a href="../#doc-pytest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pytest.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng pytest</a><p>Test đầu tiên; Fixture; Chạy chọn lọc</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>pytest tìm file <code>test_*.py</code>, viết lại câu <code>assert</code> lúc import để lấy được giá trị trung gian. Fixture được truyền vào theo tên tham số, phần sau <code>yield</code> chạy khi test xong.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để fixture dùng chung trong <code>conftest.py</code>. Test không được phụ thuộc thứ tự chạy. Dùng <code>tmp_path</code> và <code>monkeypatch</code> thay vì đụng file, biến môi trường thật. Chạy trong CI với <code>-q</code>.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Test mọi dự án Python, từ thư viện tới API.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script nhỏ không muốn thêm dependency: `unittest` có sẵn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cú pháp gọn, không cần class</li><li>Thông báo lỗi chi tiết</li><li>Plugin cho Django, asyncio, coverage</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Fixture nhiều tầng khó lần ra nguồn</li><li>Là package ngoài, không có sẵn trong Python</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework test cho Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>fixture, parametrize, conftest.py, marker, monkeypatch, coverage</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://pytest.org" target="_blank" rel="noopener">pytest.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn pytest khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jest.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>Jest</span></a></th>
+        <td data-l="Chọn pytest khi">Code Python</td><td data-l="Chọn Jest khi">Code JavaScript, TypeScript</td></tr><tr><th scope="row"><a href="junit.html"><span class="code" aria-hidden="true">Q<b>18</b></span><span>JUnit</span></a></th>
+        <td data-l="Chọn pytest khi">Python</td><td data-l="Chọn JUnit khi">Java, Kotlin</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng pytest</h2>
+  <section class="lesson"><h2>Test đầu tiên</h2><p>File tên <code>test_*.py</code>, hàm tên <code>test_*</code>. <code>parametrize</code> biến một hàm thành nhiều test, mỗi bộ dữ liệu báo kết quả riêng.</p><figure><figcaption>pytest</figcaption><pre tabindex="0"><code><i class="k">import</i> pytest
+<i class="k">def</i> <i class="f">total</i>(prices, discount=<i class="n">0</i>):
+    <i class="k">if</i> <i class="k">not</i> <i class="n">0</i> &lt;= discount &lt;= <i class="n">1</i>:
+        <i class="k">raise</i> <i class="f">ValueError</i>(<i class="s">"discount must be between 0 and 1"</i>)
+    <i class="k">return</i> <i class="f">sum</i>(prices) * (<i class="n">1</i> - discount)
+@pytest.mark.<i class="f">parametrize</i>(<i class="s">"prices, discount, expected"</i>, [
+    ([], <i class="n">0</i>, <i class="n">0</i>),
+    ([<i class="n">10</i>, <i class="n">20</i>], <i class="n">0</i>, <i class="n">30</i>),
+    ([<i class="n">100</i>], <i class="n">0.25</i>, <i class="n">75</i>),
+])
+<i class="k">def</i> <i class="f">test_total</i>(prices, discount, expected):
+    <i class="k">assert</i> <i class="f">total</i>(prices, discount) == pytest.<i class="f">approx</i>(expected)
+<i class="k">def</i> <i class="f">test_rejects_bad_discount</i>():
+    <i class="k">with</i> pytest.<i class="f">raises</i>(<i class="t">ValueError</i>, match=<i class="s">"between 0 and 1"</i>):
+        <i class="f">total</i>([<i class="n">10</i>], <i class="n">2</i>)</code></pre></figure></section><section class="lesson"><h2>Fixture</h2><p>Test nhận fixture qua tên tham số. <code>tmp_path</code> có sẵn, cho một thư mục tạm riêng cho mỗi test.</p><figure><figcaption>pytest</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">import</i> pytest
+@pytest.fixture
+<i class="k">def</i> <i class="f">cart_file</i>(tmp_path):
+    path = tmp_path / <i class="s">"cart.json"</i>
+    path.<i class="f">write_text</i>(json.<i class="f">dumps</i>({<i class="s">"items"</i>: [<i class="s">"mouse"</i>]}))
+    <i class="k">yield</i> path
+    <i class="c"># code here runs after the test, even if it failed</i>
+<i class="k">def</i> <i class="f">test_reads_cart</i>(cart_file):
+    <i class="k">assert</i> json.<i class="f">loads</i>(cart_file.<i class="f">read_text</i>())[<i class="s">"items"</i>] == [<i class="s">"mouse"</i>]</code></pre></figure></section><section class="lesson"><h2>Chạy chọn lọc</h2><p>Khi sửa lỗi, <code>--lf</code> chỉ chạy lại những test vừa hỏng nên đỡ phải chờ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pytest                   <i class="c"># everything</i>
+pytest -k discount       <i class="c"># names containing "discount"</i>
+pytest --lf              <i class="c"># only the last failures</i>
+pytest -x                <i class="c"># stop at the first failure</i></code></pre></figure></section>
+      <nav class="turn"><a href="jest.html">Ga trước<b>Jest</b></a><a href="junit.html">Ga sau<b>JUnit</b></a></nav></div>
+</article>
+</body>
+</html>

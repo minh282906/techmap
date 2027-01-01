@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Express | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ khung nhỏ nhất để viết server bằng JavaScript.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/express.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/express.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/express.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Express | Bản đồ công nghệ">
+  <meta property="og:description" content="Bộ khung nhỏ nhất để viết server bằng JavaScript.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/express.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Express</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Express</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/express/express-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エクスプレス</p>
+      <p class="lead">Bộ khung nhỏ nhất để viết server bằng JavaScript.</p>
+<p class="open-app"><a href="../#doc-express">Mở ga này trên bản đồ công nghệ</a> <a href="../en/express.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Router và chuỗi middleware mỏng trên module http của Node.js. Không áp đặt kiến trúc, validation, ORM do bạn chọn.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Express</a><p>Route và middleware; Xử lý lỗi; Kiểm tra dữ liệu</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Express là một chuỗi middleware. Mỗi hàm nhận (req, res, next), có thể trả response hoặc gọi next() để đi tiếp. Thứ tự khai báo quyết định thứ tự chạy. Middleware xử lý lỗi có bốn tham số và đặt cuối cùng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Từ Express 5, lỗi trong handler async được tự chuyển tới middleware lỗi, còn Express 4 phải tự bắt và gọi next(err). Đứng sau proxy thì cấu hình trust proxy để lấy đúng IP của client.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>server.js</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+<i class="k">const</i> app = <i class="f">express</i>();
+app.<i class="f">use</i>(express.<i class="f">json</i>());
+app.<i class="f">get</i>(<i class="s">"/users/:id"</i>, <i class="k">async</i> (req, res) => {
+  res.<i class="f">json</i>(<i class="k">await</i> <i class="f">findUser</i>(req.params.id));
+});
+app.<i class="f">use</i>((err, req, res, next) => res.<i class="f">status</i>(<i class="n">500</i>).<i class="f">json</i>({ error: <i class="s">"Internal error"</i> }));
+app.<i class="f">listen</i>(<i class="n">3000</i>, <i class="s">"127.0.0.1"</i>);</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>API nhỏ, BFF, prototype Node.js.</dd></div><div><dt>Không nên dùng khi</dt><dd>Codebase lớn cần cấu trúc: NestJS.</dd></div><div><dt>Lưu ý</dt><dd>Node.js: Node.js là runtime, Express là framework chạy trên runtime đó.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có rất nhiều middleware</li><li>API nhỏ, dễ hiểu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không có quy ước chung, codebase lớn dễ rối</li><li>Throughput thấp hơn Fastify</li><li>Thiếu validation và type sẵn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web framework tối giản cho Node.js</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>middleware, routing, request/response cycle, non-blocking I/O, REST API</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://expressjs.com" target="_blank" rel="noopener">expressjs.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div><div><dt>Các ga dựa trên Express</dt><dd><a href="nestjs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Express khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nestjs.html"><span class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></th>
+        <td data-l="Chọn Express khi">API nhỏ, muốn tự quyết cấu trúc</td><td data-l="Chọn NestJS khi">Đội lớn cần module, dependency injection, quy ước chung</td></tr><tr><th scope="row"><a href="fastapi.html"><span class="code" aria-hidden="true">B<b>02</b></span><span>FastAPI</span></a></th>
+        <td data-l="Chọn Express khi">Đội JavaScript, dùng chung code với frontend</td><td data-l="Chọn FastAPI khi">Đội Python, cần validation và OpenAPI sinh từ type hint</td></tr><tr><th scope="row"><a href="fastify.html"><span class="code" aria-hidden="true">B<b>05</b></span><span>Fastify</span></a></th>
+        <td data-l="Chọn Express khi">Dự án có sẵn, cần nhiều middleware và hướng dẫn</td><td data-l="Chọn Fastify khi">API mới, cần nhanh, kiểm tra dữ liệu sẵn</td></tr><tr><th scope="row"><a href="hono.html"><span class="code" aria-hidden="true">B<b>06</b></span><span>Hono</span></a></th>
+        <td data-l="Chọn Express khi">Chỉ chạy Node.js, cần nhiều middleware</td><td data-l="Chọn Hono khi">Chạy ở edge, nhiều runtime</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Express</h2>
+  <section class="lesson"><h2>Route và middleware</h2><p>Request đi qua middleware theo đúng thứ tự khai báo. Middleware hoặc trả lời, hoặc gọi <code>next()</code>. Nhóm route bằng <code>Router</code>.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+<i class="k">const</i> app = <i class="f">express</i>();
+app.<i class="f">use</i>(express.<i class="f">json</i>({ limit: <i class="s">"100kb"</i> }));
+<i class="k">const</i> users = express.<i class="f">Router</i>();
+users.<i class="f">get</i>(<i class="s">"/:id"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> user = <i class="k">await</i> db.<i class="f">findUser</i>(req.params.id);
+  <i class="k">if</i> (!user) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">404</i>).<i class="f">json</i>({ error: <i class="s">"Not found"</i> });
+  res.<i class="f">json</i>(user);
+});
+app.<i class="f">use</i>(<i class="s">"/users"</i>, users);
+app.<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Xử lý lỗi</h2><p>Express 5 tự chuyển lỗi của handler async vào middleware lỗi. Middleware này có đủ bốn tham số và đặt sau cùng. Không trả stack trace cho client.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code>app.<i class="f">use</i>((err, req, res, next) => {
+  console.<i class="f">error</i>(err);
+  res.<i class="f">status</i>(err.status ?? <i class="n">500</i>).<i class="f">json</i>({ error: err.expose ? err.message : <i class="s">"Internal error"</i> });
+});</code></pre></figure></section><section class="lesson"><h2>Kiểm tra dữ liệu</h2><p>Express không kiểm tra body. Dùng Zod hoặc thư viện tương đương trước khi đụng tới database.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">NewUser</i> = z.<i class="f">object</i>({ email: z.<i class="f">email</i>(), age: z.<i class="f">number</i>().<i class="f">int</i>().<i class="f">min</i>(<i class="n">13</i>) });
+app.<i class="f">post</i>(<i class="s">"/users"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> parsed = <i class="t">NewUser</i>.<i class="f">safeParse</i>(req.body);
+  <i class="k">if</i> (!parsed.success) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">400</i>).<i class="f">json</i>({ errors: parsed.error.issues });
+  res.<i class="f">status</i>(<i class="n">201</i>).<i class="f">json</i>(<i class="k">await</i> db.<i class="f">createUser</i>(parsed.data));
+});</code></pre></figure></section>
+      <nav class="turn"><a href="flask.html">Ga trước<b>Flask</b></a><a href="fastify.html">Ga sau<b>Fastify</b></a></nav></div>
+</article>
+</body>
+</html>

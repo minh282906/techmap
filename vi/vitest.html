@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitest | Bản đồ công nghệ</title>
+  <meta name="description" content="Giống Jest nhưng nhanh hơn trong dự án dùng Vite.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/vitest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/vitest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vitest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Vitest | Bản đồ công nghệ">
+  <meta property="og:description" content="Giống Jest nhưng nhanh hơn trong dự án dùng Vite.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/vitest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">Vitest</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Vitest</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vitest/vitest-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヴィテスト</p>
+      <p class="lead">Giống Jest nhưng nhanh hơn trong dự án dùng Vite.</p>
+<p class="open-app"><a href="../#doc-vitest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vitest.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Dùng chung config, plugin, transform với Vite. API tương thích Jest, hỗ trợ ESM và TypeScript sẵn, có browser mode.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Vitest</a><p>Viết test; Test component; Cấu hình và lệnh</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Vitest dùng module graph của Vite để biết test nào bị ảnh hưởng khi một file đổi, rồi chỉ chạy lại các test đó trong worker.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chuyển từ Jest thường chỉ cần đổi jest thành vi. Component phụ thuộc layout thật nên test bằng browser mode, vì jsdom không tính layout.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Vite, thư viện TypeScript hiện đại.</dd></div><div><dt>Không nên dùng khi</dt><dd>React Native: Jest.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Watch mode rất nhanh</li><li>ESM, TypeScript không cần cấu hình</li><li>API giống Jest</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Gắn với Vite</li><li>Một số plugin Jest chưa có bản tương đương</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework test chạy trên Vite</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Vite, ESM, Jest-compatible API, browser mode, watch</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://vitest.dev" target="_blank" rel="noopener">vitest.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="vite.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Vitest khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jest.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>Jest</span></a></th>
+        <td data-l="Chọn Vitest khi">Dự án dùng Vite, ESM, TypeScript</td><td data-l="Chọn Jest khi">React Native hoặc codebase đã có sẵn test Jest</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Vitest</h2>
+  <section class="lesson"><h2>Viết test</h2><p>API gần giống Jest, dùng chung cấu hình với Vite nên hiểu sẵn TypeScript, JSX và alias.</p><figure><figcaption>Vitest</figcaption><pre tabindex="0"><code><i class="k">import</i> { expect, test, vi } <i class="k">from</i> <i class="s">"vitest"</i>;
+<i class="k">import</i> { debounce } <i class="k">from</i> <i class="s">"./debounce"</i>;
+<i class="f">test</i>(<i class="s">"runs once after the delay"</i>, () => {
+  vi.<i class="f">useFakeTimers</i>();
+  <i class="k">const</i> <i class="k">fn</i> = vi.<i class="f">fn</i>();
+  <i class="k">const</i> run = <i class="f">debounce</i>(<i class="k">fn</i>, <i class="n">100</i>);
+  <i class="f">run</i>(); <i class="f">run</i>();
+  vi.<i class="f">advanceTimersByTime</i>(<i class="n">100</i>);
+  <i class="f">expect</i>(<i class="k">fn</i>).<i class="f">toHaveBeenCalledTimes</i>(<i class="n">1</i>);
+  vi.<i class="f">useRealTimers</i>();
+});</code></pre></figure></section><section class="lesson"><h2>Test component</h2><p>Chạy trong <code>jsdom</code> cùng Testing Library. Tìm phần tử theo vai trò và nhãn như người dùng thấy, không theo class.</p><figure><figcaption>Vitest</figcaption><pre tabindex="0"><code><i class="c">// @vitest-environment jsdom</i>
+<i class="k">import</i> { render, screen } <i class="k">from</i> <i class="s">"@testing-library/react"</i>;
+<i class="k">import</i> userEvent <i class="k">from</i> <i class="s">"@testing-library/user-event"</i>;
+<i class="f">test</i>(<i class="s">"counts clicks"</i>, <i class="k">async</i> () => {
+  <i class="f">render</i>(&lt;<i class="t">Counter</i> />);
+  <i class="k">await</i> userEvent.<i class="f">click</i>(screen.<i class="f">getByRole</i>(<i class="s">"button"</i>, { name: <i class="s">"Add"</i> }));
+  <i class="f">expect</i>(screen.<i class="f">getByText</i>(<i class="s">"Count: 1"</i>)).<i class="f">toBeTruthy</i>();
+});</code></pre></figure></section><section class="lesson"><h2>Cấu hình và lệnh</h2><p><code>vitest</code> ở chế độ theo dõi, <code>vitest run</code> chạy một lần cho CI.</p><figure><figcaption>Vitest</figcaption><pre tabindex="0"><code><i class="k">import</i> { defineConfig } <i class="k">from</i> <i class="s">"vitest/config"</i>;
+<i class="k">export</i> <i class="k">default</i> <i class="f">defineConfig</i>({
+  test: { setupFiles: <i class="s">"./test/setup.ts"</i>, coverage: { provider: <i class="s">"v8"</i>, thresholds: { lines: <i class="n">80</i> } } }
+});</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx vitest
+npx vitest run --coverage
+npx vitest --ui</code></pre></figure></section>
+      <nav class="turn"><a href="vite.html">Ga trước<b>Vite</b></a><a href="jest.html">Ga sau<b>Jest</b></a></nav></div>
+</article>
+</body>
+</html>

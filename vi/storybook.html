@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storybook | Bản đồ công nghệ</title>
+  <meta name="description" content="Tủ trưng bày từng nút, từng ô của giao diện.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/storybook.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/storybook.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/storybook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Storybook | Bản đồ công nghệ">
+  <meta property="og:description" content="Tủ trưng bày từng nút, từng ô của giao diện.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/storybook.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Storybook</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Storybook</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/storybook/storybook-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ストーリーブック</p>
+      <p class="lead">Tủ trưng bày từng nút, từng ô của giao diện.</p>
+<p class="open-app"><a href="../#doc-storybook">Mở ga này trên bản đồ công nghệ</a> <a href="../en/storybook.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Mỗi trạng thái của component là một "story": nút bình thường, đang tải, bị khóa. Mở ra xem, chỉnh, test và dùng luôn làm tài liệu. Chạy với React, Vue, Svelte, Angular.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Storybook</a><p>Thêm vào dự án; Viết story; Thử thao tác</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Storybook chạy một trang web riêng, nạp từng component với dữ liệu giả bạn khai báo. Vì không cần đăng nhập hay server, trạng thái khó gặp cũng mở ra được ngay.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Viết story cho trạng thái rỗng, lỗi, chữ rất dài. Dùng lại story trong test để không viết hai lần. Đăng bản build tĩnh cho designer xem.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Bộ component dùng chung, nhóm có designer.</dd></div><div><dt>Không nên dùng khi</dt><dd>App nhỏ vài trang.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thấy đủ mọi trạng thái, kể cả trạng thái hiếm</li><li>Là tài liệu sống cho cả nhóm</li><li>Test được giao diện và khả năng truy cập</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Thêm một thứ phải cấu hình, cập nhật</li><li>Dự án nhỏ thì thừa</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nơi xem và thử từng component tách khỏi app</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>story, args, controls, decorator, play function, addon, autodocs, CSF, Chromatic, visual test</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://storybook.js.org/docs" target="_blank" rel="noopener">storybook.js.org/docs</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Storybook khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="playwright.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a></th>
+        <td data-l="Chọn Storybook khi">Xem, thử từng component</td><td data-l="Chọn Playwright khi">Thử cả app như người dùng thật</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Storybook</h2>
+  <section class="lesson"><h2>Thêm vào dự án</h2><p>Lệnh tự nhận ra framework bạn đang dùng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create storybook@latest
+npm run storybook
+npm run build-storybook</code></pre></figure></section><section class="lesson"><h2>Viết story</h2><p>Mỗi <code>export</code> là một trạng thái. <code>args</code> là props, sửa được ngay trên trang.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">type</i> { <i class="t">Meta</i>, <i class="t">StoryObj</i> } <i class="k">from</i> <i class="s">"@storybook/react-vite"</i>;
+<i class="k">import</i> { <i class="t">Button</i> } <i class="k">from</i> <i class="s">"./Button"</i>;
+<i class="k">const</i> meta = { component: <i class="t">Button</i>, args: { children: <i class="s">"Save"</i> } } <i class="k">satisfies</i> <i class="t">Meta</i>&lt;<i class="k">typeof</i> <i class="t">Button</i>>;
+<i class="k">export</i> <i class="k">default</i> meta;
+<i class="k">type</i> <i class="t">Story</i> = <i class="t">StoryObj</i>&lt;<i class="k">typeof</i> meta>;
+<i class="k">export</i> <i class="k">const</i> <i class="t">Normal</i>: <i class="t">Story</i> = {};
+<i class="k">export</i> <i class="k">const</i> <i class="t">Disabled</i>: <i class="t">Story</i> = { args: { disabled: <i class="k">true</i> } };
+<i class="k">export</i> <i class="k">const</i> <i class="t">LongText</i>: <i class="t">Story</i> = { args: { children: <i class="s">"Save and send to everyone on the team"</i> } };</code></pre></figure></section><section class="lesson"><h2>Thử thao tác</h2><p>Hàm <code>play</code> chạy sau khi component hiện ra, giống người dùng bấm.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { expect, <i class="k">fn</i> } <i class="k">from</i> <i class="s">"storybook/test"</i>;
+<i class="k">export</i> <i class="k">const</i> <i class="t">Clicked</i>: <i class="t">Story</i> = {
+  args: { onClick: <i class="f">fn</i>() },
+  play: <i class="k">async</i> ({ args, canvas, userEvent }) => {
+    <i class="k">await</i> userEvent.<i class="f">click</i>(canvas.<i class="f">getByRole</i>(<i class="s">"button"</i>, { name: <i class="s">"Save"</i> }));
+    <i class="k">await</i> <i class="f">expect</i>(args.onClick).<i class="f">toHaveBeenCalledOnce</i>();
+  },
+};</code></pre></figure></section>
+      <nav class="turn"><a href="motion.html">Ga trước<b>Motion</b></a><a href="wordpress.html">Ga sau<b>WordPress</b></a></nav></div>
+</article>
+</body>
+</html>

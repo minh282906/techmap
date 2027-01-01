@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Build | Bản đồ công nghệ</title>
+  <meta name="description" content="Trợ lý viết code của xAI dùng trong terminal.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/grok.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/grok.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grok.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Grok Build | Bản đồ công nghệ">
+  <meta property="og:description" content="Trợ lý viết code của xAI dùng trong terminal.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/grok.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai-code">AI viết code</a><span aria-current="page">Grok Build</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Grok Build</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グロックビルド</p>
+      <p class="lead">Trợ lý viết code của xAI dùng trong terminal.</p>
+<p class="open-app"><a href="../#doc-grok">Mở ga này trên bản đồ công nghệ</a> <a href="../en/grok.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Grok Build</a><p>Cài và đăng nhập; Bật sandbox; Rule cho phép và cấm; Chạy trong script</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi lệnh đi qua hai lớp. Permission quyết định lệnh có được chạy không, còn sandbox giới hạn lệnh đó chạm tới file nào. Ở chế độ auto, một bộ phân loại tự duyệt các tool an toàn, lệnh nguy hiểm vẫn có thể hỏi lại.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật sandbox trước khi dùng always-approve, vì mặc định nó tắt. Rule deny luôn thắng allow. Trong CI, đăng nhập bằng XAI_API_KEY và thêm --no-auto-update.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>cd shop
+grok --sandbox workspace</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dùng gói hoặc API của Grok, muốn agent trong terminal.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần sandbox bật sẵn từ đầu: Codex, Muse Code.</dd></div><div><dt>Lưu ý</dt><dd>Grok: chatbot và tên model. Có dự án cộng đồng tên grok-cli cũng dùng lệnh grok.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn công khai, Apache-2.0</li><li>Đọc sẵn AGENTS.md và CLAUDE.md</li><li>Nhúng được vào editor qua ACP</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Sandbox mặc định tắt</li><li>Không nhận đóng góp từ bên ngoài</li><li>Sản phẩm mới, đổi nhanh</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>AI coding agent của xAI trong terminal, lệnh là grok</dd></div><div><dt>License</dt><dd>Apache-2.0 (CLI source)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>grok, TUI, plan mode, headless, ACP, AGENTS.md, sandbox profile, permission rule, Rust</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.x.ai/build/overview" target="_blank" rel="noopener">docs.x.ai/build/overview</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Grok Build để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="grok-api.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
+        <td data-l="Dùng Grok Build để">Nhờ agent sửa code trong terminal</td><td data-l="Dùng Grok API để">Đưa Grok vào app bạn đang làm</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Grok Build khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Chọn Grok Build khi">Dùng gói Grok, muốn xem được mã nguồn của công cụ</td><td data-l="Chọn Claude Code khi">Dùng model Claude, cần tùy biến sâu bằng hook, skill, subagent</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Chọn Grok Build khi">Dùng model Grok, tự bật sandbox khi cần</td><td data-l="Chọn Codex khi">Muốn sandbox và chặn mạng bật sẵn</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Chọn Grok Build khi">Dùng gói hoặc API của Grok</td><td data-l="Chọn Antigravity CLI khi">Dùng gói Google và model Gemini</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Chọn Grok Build khi">Muốn nhúng agent vào editor qua ACP, xem được mã nguồn</td><td data-l="Chọn Muse Code khi">Muốn duyệt lệnh và sandbox bật ngay từ đầu</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Chọn Grok Build khi">Chủ yếu dùng model Grok</td><td data-l="Chọn OpenCode khi">Muốn đổi nhiều hãng model, đóng góp được vào dự án</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Grok Build</h2>
+  <section class="lesson"><h2>Cài và đăng nhập</h2><p>Lần đầu mở, trình duyệt hiện ra để đăng nhập. Máy ở xa thì dùng mã thiết bị. Cập nhật bằng <code>grok update</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://x.ai/cli/unified/install.sh -o install.sh
+less install.sh &amp;&amp; bash install.sh
+grok login --device-auth      <i class="c"># over SSH</i>
+cd shop &amp;&amp; grok</code></pre></figure></section><section class="lesson"><h2>Bật sandbox</h2><p>Mặc định agent ghi được mọi nơi bạn ghi được. <code>workspace</code> chỉ cho ghi trong thư mục dự án. Repo lạ thì dùng <code>strict</code>. Sandbox dựa vào Landlock của Linux và Seatbelt của macOS.</p><figure><figcaption>Grok Build</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/sandbox.toml</i>
+[profiles.shop]
+<i class="k">extends</i> = <i class="s">"workspace"</i>
+restrict_network = <i class="k">true</i>
+deny = [<i class="s">"**/.env"</i>, <i class="s">"**/*.pem"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grok --sandbox shop</code></pre></figure></section><section class="lesson"><h2>Rule cho phép và cấm</h2><p><code>deny</code> luôn thắng. Lệnh <code>git push</code> nên để cấm hoặc phải hỏi, vì nó đưa code ra ngoài.</p><figure><figcaption>Grok Build</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/config.toml</i>
+[permission]
+rules = [
+  { action = <i class="s">"allow"</i>, tool = <i class="s">"bash"</i>, pattern = <i class="s">"npm test*"</i> },
+  { action = <i class="s">"allow"</i>, tool = <i class="s">"read"</i> },
+  { action = <i class="s">"deny"</i>,  tool = <i class="s">"bash"</i>, pattern = <i class="s">"git push*"</i> },
+]</code></pre></figure></section><section class="lesson"><h2>Chạy trong script</h2><p><code>-p</code> gửi một yêu cầu rồi thoát. Chỉ dùng <code>--always-approve</code> trong container dùng một lần.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">export</i> XAI_API_KEY=<i class="s">"xai-..."</i>
+grok --no-auto-update -p <i class="s">"List TODO comments"</i> --output-format json</code></pre></figure></section>
+      <nav class="turn"><a href="gemini-cli.html">Ga trước<b>Gemini CLI</b></a><a href="muse.html">Ga sau<b>Muse Code</b></a></nav></div>
+</article>
+</body>
+</html>

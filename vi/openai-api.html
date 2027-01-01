@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI API | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/openai-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/openai-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openai-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="OpenAI API | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/openai-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenAI API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenAI API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/openai.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンエーアイ・エーピーアイ</p>
+      <p class="lead">Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.</p>
+<p class="open-app"><a href="../#doc-openai-api">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openai-api.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi OpenAI API</a><p>Chọn dòng model; Lời gọi đầu tiên; Hỏi tiếp và chữ hiện dần</p></li></ol></section>
+      <section><h2>Các đời model</h2><dl><div><dt>GPT-3.5 Turbo, GPT-4</dt><dd>GPT-3.5 Turbo, GPT-4 và GPT-4 Turbo đóng 23/10/2026. Rất nhiều bài hướng dẫn cũ còn dùng các tên này.</dd></div><div><dt>GPT-4.5 preview</dt><dd>Đóng 14/07/2025.</dd></div><div><dt>o1, o3, o4-mini</dt><dd>o1, o3-mini và o4-mini đóng 23/10/2026, o3 đóng 11/12/2026.</dd></div><div><dt>GPT-5</dt><dd>Ra 08/2025, đóng 11/12/2026, cùng các bản mini, nano và pro.</dd></div><div><dt>DALL-E, Sora 2</dt><dd>DALL-E 2 và 3 đóng 12/05/2026, Sora 2 trên API đóng 24/09/2026.</dd></div><div><dt>GPT-4o, GPT-4.1</dt><dd>Sắp đóng, 14/01/2027. Chuyển sang GPT-6 Luna.</dd></div><div><dt>GPT-5.1</dt><dd>Sắp đóng, 01/04/2027. Chuyển sang GPT-6.2 Sol.</dd></div><div><dt>Các bản vẫn gọi được</dt><dd>GPT-5.2, 5.4, 5.5, 5.6 và các bản GPT-6 trước đó.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Responses API nhận <code>input</code> và trả về các bước model đã làm. Có thể nối lượt bằng <code>previous_response_id</code> thay vì gửi lại cả hội thoại, nhưng các lượt trước vẫn tính tiền như token đầu vào.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>OPENAI_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Đặt giới hạn chi tiêu trước khi mở cho khách. Bài cũ trên mạng hay dùng Chat Completions, code mới nên dùng Responses.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thêm chat, giọng nói, xử lý ảnh hoặc agent vào app của bạn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần hỏi đáp cho mình: ChatGPT. Dữ liệu không được ra khỏi máy: Ollama.</dd></div><div><dt>Lưu ý</dt><dd>ChatGPT: app để chat, trả theo tháng. OpenAI API: cho code gọi, trả theo token.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cộng đồng lớn, ví dụ và thư viện rất nhiều</li><li>Nhiều công cụ khác hỗ trợ API kiểu OpenAI</li><li>Có cả model giọng nói, hình ảnh</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Trả tiền theo lượng dùng, khó đoán khi nhiều khách</li><li>Phải có mạng, dữ liệu gửi ra ngoài</li><li>Phiên bản model đổi thường xuyên</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Để app của bạn gọi model GPT của OpenAI</dd></div><div><dt>License</dt><dd>Proprietary (pay per token), Apache-2.0 (SDK)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Responses API, API key, token, instructions, previous_response_id, streaming, function calling, structured outputs, GPT-4o, DALL-E, Sora</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener">developers.openai.com/api/docs/models</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng OpenAI API để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="chatgpt.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>13</b></span><span>ChatGPT</span></a></th>
+        <td data-l="Dùng OpenAI API để">Đưa GPT vào app cho người khác dùng</td><td data-l="Dùng ChatGPT để">Tự mình hỏi đáp hằng ngày</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn OpenAI API khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều ví dụ và thư viện</td><td data-l="Chọn Gemini API khi">Muốn thử miễn phí, hoặc đang dùng Google Cloud</td></tr><tr><th scope="row"><a href="grok-api.html"><span class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều dòng model để chọn</td><td data-l="Chọn Grok API khi">Cần tạo ảnh, video cùng chỗ, giá đầu ra thấp</td></tr><tr><th scope="row"><a href="model-studio.html"><span class="code" aria-hidden="true">L<b>52</b></span><span>Alibaba Cloud Model Studio</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần cộng đồng lớn, nhiều bài hướng dẫn</td><td data-l="Chọn Alibaba Cloud Model Studio khi">Muốn dùng Qwen mà ít phải sửa code đang gọi OpenAI</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Chỉ dùng model của OpenAI, cần đủ tính năng mới</td><td data-l="Chọn OpenRouter khi">Muốn thử model của nhiều hãng bằng một API key</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần thêm giọng nói, tạo ảnh, hoặc thư viện chỉ hỗ trợ OpenAI</td><td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td></tr><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần model mạnh nhất, không muốn lo phần cứng</td><td data-l="Chọn Ollama khi">Dữ liệu phải ở lại máy, chấp nhận model nhỏ hơn</td></tr><tr><th scope="row"><a href="gpt-oss.html"><span class="code" aria-hidden="true">L<b>38</b></span><span>gpt-oss</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Cần model GPT mới và mạnh nhất</td><td data-l="Chọn gpt-oss khi">Dữ liệu phải ở lại máy, không trả theo token</td></tr><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Chọn OpenAI API khi">Chỉ dùng OpenAI, cần tính năng mới ngay khi ra</td><td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Gọi OpenAI API</h2>
+  <section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Astra, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>OpenAI API</figcaption><pre tabindex="0"><code>gpt-6.3-astra   complex reasoning and coding
+gpt-6.2-sol     balance of quality and cost
+gpt-6.1-terra   fast, visual tasks, computer use
+gpt-6-luna      cheapest, high volume</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>SDK tự đọc <code>OPENAI_API_KEY</code>. <code>instructions</code> là chỉ dẫn chung, <code>output_text</code> gộp sẵn phần chữ của câu trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>()
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"gpt-6.3-astra"</i>,
+    instructions=<i class="s">"You answer customers of a small shoe shop. Be brief."</i>,
+    input=<i class="s">"Do you ship on Sundays?"</i>,
+)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section><section class="lesson"><h2>Hỏi tiếp và chữ hiện dần</h2><p><code>previous_response_id</code> nối với lượt trước. <code>stream=True</code> trả về từng sự kiện, phần chữ nằm ở <code>response.output_text.delta</code>.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>stream = client.responses.<i class="f">create</i>(
+    model=<i class="s">"gpt-6.3-astra"</i>,
+    previous_response_id=response.id,
+    input=<i class="s">"And on public holidays?"</i>,
+    stream=<i class="k">True</i>,
+)
+<i class="k">for</i> event <i class="k">in</i> stream:
+    <i class="k">if</i> event.type == <i class="s">"response.output_text.delta"</i>:
+        <i class="f">print</i>(event.delta, end=<i class="s">""</i>, flush=<i class="k">True</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="mcp.html">Ga trước<b>MCP</b></a><a href="gemini-api.html">Ga sau<b>Gemini API</b></a></nav></div>
+</article>
+</body>
+</html>

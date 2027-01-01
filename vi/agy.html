@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antigravity CLI | Bản đồ công nghệ</title>
+  <meta name="description" content="Trợ lý viết code của Google dùng ngay trong terminal.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/agy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/agy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/agy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Antigravity CLI | Bản đồ công nghệ">
+  <meta property="og:description" content="Trợ lý viết code của Google dùng ngay trong terminal.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/agy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai-code">AI viết code</a><span aria-current="page">Antigravity CLI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Antigravity CLI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/antigravity/antigravity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンチグラビティ・シーエルアイ</p>
+      <p class="lead">Trợ lý viết code của Google dùng ngay trong terminal.</p>
+<p class="open-app"><a href="../#doc-agy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/agy.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Bản terminal của Antigravity, gõ lệnh agy. Dùng chung agent với Antigravity App nhưng nhẹ hơn, hợp với SSH và thao tác bàn phím. Có plan mode, subagent, MCP, sandbox và chế độ headless.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Antigravity CLI</a><p>Cài và chạy; Chọn mức tự chủ; Cấp quyền theo lệnh; Dùng trong script và CI</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>CLI và Antigravity App chạy cùng một agent, nhưng quyền lưu riêng ở mỗi bên. Lệnh cần quyền thì hỏi bạn, trừ khi khớp một rule đã cho phép. Chế độ headless không có ai để hỏi nên việc chưa được phép sẽ bị bỏ qua.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đăng nhập một lần bằng phiên tương tác trước khi dùng headless. Trong CI, ghi rõ --mode và cấp quyền theo từng lệnh thay vì --dangerously-skip-permissions. Exit code 0 chưa chắc là xong việc: đọc cả stderr xem có tool nào bị từ chối.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>agy --mode plan
+<i class="c"># headless, JSON output</i>
+agy -p <i class="s">"explain the failing tests"</i> --output-format json</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dùng gói Google hoặc model Gemini, làm việc chủ yếu trong terminal hoặc qua SSH.</dd></div><div><dt>Không nên dùng khi</dt><dd>Muốn theo dõi nhiều agent bằng giao diện: Antigravity App.</dd></div><div><dt>Lưu ý</dt><dd>Antigravity App và Antigravity IDE: bản có giao diện, cùng hãng. Gemini CLI: công cụ terminal đời trước của Google.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dùng chung agent, skill và đăng nhập với App</li><li>Nhẹ, chạy tốt qua SSH</li><li>Headless xuất JSON, ép được theo JSON Schema</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mã nguồn đóng, cần tài khoản Google</li><li>Sản phẩm mới, lệnh và cờ đổi nhanh</li><li>Hạn mức sử dụng theo gói</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>AI coding agent của Google trong terminal, lệnh là agy</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>agy, TUI, plan mode, headless mode, sandbox, permission rule, subagent, MCP, Gemini</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://antigravity.google/docs/cli/overview/" target="_blank" rel="noopener">antigravity.google/docs/cli/overview/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Antigravity CLI khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Dùng gói Google, muốn chuyển qua lại với Antigravity App</td><td data-l="Chọn Claude Code khi">Dùng model Claude, cần tùy biến sâu bằng hook, skill và Agent SDK</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Dùng gói Google và model Gemini</td><td data-l="Chọn Codex khi">Dùng gói ChatGPT, muốn CLI mã nguồn mở, mặc định chặn mạng</td></tr><tr><th scope="row"><a href="gemini-cli.html"><span class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Tài khoản Google cá nhân, hoặc dùng Gemini 4 trở lên</td><td data-l="Chọn Gemini CLI khi">Công ty có license Gemini Code Assist, cần công cụ mã nguồn mở</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Dùng gói Google và model Gemini</td><td data-l="Chọn Grok Build khi">Dùng gói hoặc API của Grok</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Dùng gói Google, chuyển qua lại với Antigravity App</td><td data-l="Chọn Muse Code khi">Dùng model Muse, điều khiển agent bằng SDK TypeScript</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Muốn đăng nhập tài khoản Google là dùng được</td><td data-l="Chọn OpenCode khi">Muốn mã nguồn mở, tự chọn nhà cung cấp model</td></tr><tr><th scope="row"><a href="antigravity-app.html"><span class="code" aria-hidden="true">V<b>14</b></span><span>Antigravity App</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Làm trong terminal, qua SSH, script hoặc CI</td><td data-l="Chọn Antigravity App khi">Theo dõi nhiều agent, xem diff và trình duyệt bằng giao diện</td></tr><tr><th scope="row"><a href="antigravity.html"><span class="code" aria-hidden="true">V<b>26</b></span><span>Antigravity IDE</span></a></th>
+        <td data-l="Chọn Antigravity CLI khi">Làm trong terminal, qua SSH, script hoặc CI</td><td data-l="Chọn Antigravity IDE khi">Tự viết code trong editor, AI ở bên cạnh</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Antigravity CLI</h2>
+  <section class="lesson"><h2>Cài và chạy</h2><p>Tải script về đọc rồi mới chạy. Trên Windows có bản <code>install.ps1</code>. Lần đầu mở, <code>agy</code> đưa bạn sang trình duyệt để đăng nhập Google; qua SSH thì nó in link.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://antigravity.google/cli/install.sh -o install.sh
+less install.sh &amp;&amp; bash install.sh
+cd shop &amp;&amp; agy
+agy -c            <i class="c"># continue the latest conversation</i>
+agy update</code></pre></figure></section><section class="lesson"><h2>Chọn mức tự chủ</h2><p>Shift+Tab đổi giữa các chế độ. Việc lớn thì bắt đầu bằng plan để duyệt cách làm trước. Chế độ auto chỉ có khi chạy trong sandbox và không dùng được với tài khoản doanh nghiệp.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>agy --mode plan
+agy --mode accept-edits
+agy --sandbox</code></pre></figure><figure><figcaption>Antigravity CLI</figcaption><pre tabindex="0"><code>/plan add a discount field to the cart
+/diff        review what changed
+/rewind      go back to an earlier message
+/compact     free up context
+/usage       check your quota</code></pre></figure></section><section class="lesson"><h2>Cấp quyền theo lệnh</h2><p>Ghi rule vào <code>~/.gemini/antigravity-cli/settings.json</code> hoặc dùng <code>/permissions</code>. Chỉ cho phép lệnh kiểm tra, đừng cho phép cả <code>git</code> nếu không muốn agent tự push.</p><figure><figcaption>Antigravity CLI</figcaption><pre tabindex="0"><code>{
+  <i class="s">"permissions"</i>: {
+    <i class="s">"allow"</i>: [
+      <i class="s">"command(regex:npm run (build|lint|test))"</i>,
+      <i class="s">"write_file(/tmp/build-output)"</i>
+    ]
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Dùng trong script và CI</h2><p><code>--json-schema</code> ép câu trả lời theo cấu trúc bạn cần. Việc không có quyền sẽ bị bỏ qua mà exit code vẫn là 0, nên lưu stderr lại để xem.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>agy -p <i class="s">"Rate the risk of the last commit from 1 to 5"</i> \
+  --output-format json \
+  --json-schema <i class="s">'{"type":"object","properties":{"risk":{"type":"integer"}},"required":["risk"]}'</i> \
+  <i class="n">2</i>> agy.log | jq <i class="s">'.structured_output.risk'</i>
+cat agy.log</code></pre></figure></section>
+      <nav class="turn"><a href="codex.html">Ga trước<b>Codex</b></a><a href="gemini-cli.html">Ga sau<b>Gemini CLI</b></a></nav></div>
+</article>
+</body>
+</html>

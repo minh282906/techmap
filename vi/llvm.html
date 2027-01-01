@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLVM, Clang | Bản đồ công nghệ</title>
+  <meta name="description" content="Động cơ chung bên trong nhiều ngôn ngữ.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/llvm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/llvm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/llvm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="LLVM, Clang | Bản đồ công nghệ">
+  <meta property="og:description" content="Động cơ chung bên trong nhiều ngôn ngữ.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/llvm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Test</a><span aria-current="page">LLVM, Clang</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LLVM, Clang</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/llvm/llvm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エルエルブイエム</p>
+      <p class="lead">Động cơ chung bên trong nhiều ngôn ngữ.</p>
+<p class="open-app"><a href="../#doc-llvm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/llvm.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">LLVM là bộ phần tối ưu và sinh mã máy mà Rust, Swift, Julia, Zig dùng chung. Clang là trình biên dịch C, C++ xây trên đó, báo lỗi rất dễ hiểu. Apple, Google dùng chính.</p>
+      <section><h2>Lịch sử</h2><p>Chris Lattner bắt đầu LLVM năm 2000 ở Đại học Illinois. Apple tuyển ông năm 2005, Clang ra mã nguồn mở năm 2007.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Clang</a><p>Biên dịch; Định dạng và soát code; Nhìn LLVM IR</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Phần đầu (Clang, rustc) dịch code thành một dạng trung gian gọi là LLVM IR. LLVM tối ưu dạng đó rồi sinh mã máy cho từng loại chip, nên ngôn ngữ mới chỉ cần viết phần đầu.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Cài clangd để editor nào cũng có gợi ý code C++ tốt. Đặt file .clang-format ở gốc repo để cả nhóm ra cùng một kiểu. Chạy clang-tidy trong CI để bắt lỗi hay gặp.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>macOS, dự án C++ lớn, tự viết ngôn ngữ lập trình.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chip hiếm, nhân Linux mặc định: GCC.</dd></div><div><dt>Lưu ý</dt><dd>Trên macOS, gõ gcc thật ra vẫn chạy Clang của Apple.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Lỗi chỉ đúng chỗ, gợi ý cách sửa</li><li>Nhiều công cụ kèm theo: clangd, clang-format, clang-tidy</li><li>Dễ dùng lại để làm ngôn ngữ mới</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Bộ cài lớn</li><li>Hỗ trợ ít chip lạ hơn GCC</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền để làm trình biên dịch, kèm Clang cho C, C++</dd></div><div><dt>License</dt><dd>Apache-2.0 (kèm ngoại lệ LLVM)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>IR, frontend, backend, pass, SSA, clangd, clang-format, clang-tidy, LLD, LLDB, JIT, MLIR</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://clang.llvm.org/docs/" target="_blank" rel="noopener">clang.llvm.org/docs/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn LLVM, Clang khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gcc.html"><span class="code" aria-hidden="true">Q<b>03</b></span><span>GCC</span></a></th>
+        <td data-l="Chọn LLVM, Clang khi">macOS, lỗi dễ đọc, công cụ kèm theo</td><td data-l="Chọn GCC khi">Linux, nhúng, nhiều loại chip</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Clang</h2>
+  <section class="lesson"><h2>Biên dịch</h2><p>Tùy chọn gần giống GCC, đổi tên lệnh là chạy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>clang -<i class="t">Wall</i> -<i class="t">Wextra</i> -g main.c -o main
+clang++ -std=c++<i class="n">20</i> -<i class="t">Wall</i> main.cpp -o main</code></pre></figure></section><section class="lesson"><h2>Định dạng và soát code</h2><p>Dấu <code>--</code> cuối lệnh ngăn cách tùy chọn biên dịch.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>clang-format -i main.cpp
+clang-tidy main.cpp --checks=<i class="s">"bugprone-*,performance-*"</i> <i class="c">-- -std=c++20</i></code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="c"># .clang-format</i>
+<i class="t">BasedOnStyle</i>: <i class="t">Google</i>
+<i class="t">IndentWidth</i>: <i class="n">4</i>
+<i class="t">ColumnLimit</i>: <i class="n">100</i></code></pre></figure></section><section class="lesson"><h2>Nhìn LLVM IR</h2><p>So hai bản để thấy trình biên dịch tối ưu những gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>clang -S -emit-llvm -O0 main.c -o plain.ll
+clang -S -emit-llvm -O2 main.c -o optimised.ll</code></pre></figure></section>
+      <nav class="turn"><a href="gcc.html">Ga trước<b>GCC</b></a><a href="cmake.html">Ga sau<b>CMake</b></a></nav></div>
+</article>
+</body>
+</html>

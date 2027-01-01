@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết một lần, ra app cho cả Android, iPhone và máy tính.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/flutter.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/flutter.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/flutter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Flutter | Bản đồ công nghệ">
+  <meta property="og:description" content="Viết một lần, ra app cho cả Android, iPhone và máy tính.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/flutter.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-app">App</a><span aria-current="page">Flutter</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Flutter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/flutter/flutter-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フラッター</p>
+      <p class="lead">Viết một lần, ra app cho cả Android, iPhone và máy tính.</p>
+<p class="open-app"><a href="../#doc-flutter">Mở ga này trên bản đồ công nghệ</a> <a href="../en/flutter.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Widget tree bất biến render bằng engine riêng (Impeller, Skia) thay vì widget của OS. Gọi API native qua platform channel hoặc FFI.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Flutter</a><p>Widget và setState; Layout; Dữ liệu bất đồng bộ</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Dùng context sau await; Tạo mà không dọn; Khóa API trong app</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Flutter không dùng widget của hệ điều hành mà tự vẽ từng pixel bằng engine Impeller hoặc Skia. Giao diện là cây widget bất biến. Khi state đổi, Flutter dựng lại widget, so với cây element và chỉ vẽ lại phần thay đổi. Tính năng gốc được gọi qua platform channel.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng const cho widget không đổi và chia nhỏ widget để giảm phạm vi build lại. Danh sách dài phải dùng ListView.builder. Đo độ mượt ở profile mode trên máy thật.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>counter.dart</figcaption><pre tabindex="0"><code><i class="k">class</i> _CounterState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Counter</i>> {
+  int n = <i class="n">0</i>;
+  @override
+  <i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">TextButton</i>(
+        onPressed: () => <i class="f">setState</i>(() => n++),
+        child: <i class="f">Text</i>(<i class="s">'$n'</i>),
+      );
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>App mobile đa nền tảng có UI tùy biến cao.</dd></div><div><dt>Không nên dùng khi</dt><dd>App dựa nhiều vào API native mới, hoặc web cần SEO.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>UI đồng nhất từng pixel giữa các nền tảng</li><li>Hot reload giữ state</li><li>Một codebase cho mobile, desktop, web</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>App nặng hơn native</li><li>Tính năng OS mới phải chờ plugin</li><li>Bản web nặng, SEO kém</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>UI toolkit đa nền tảng, tự render</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>widget tree, Skia/Impeller rendering, hot reload, AOT, platform channel, state management (Riverpod, BLoC)</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://flutter.dev" target="_blank" rel="noopener">flutter.dev</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="dart.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>44</b></span><span>Dart</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Flutter khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react-native.html"><span class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></th>
+        <td data-l="Chọn Flutter khi">Muốn giao diện giống hệt nhau, animation nhiều, đội chịu học Dart</td><td data-l="Chọn React Native khi">Đội biết React, muốn dùng component native và thư viện npm</td></tr><tr><th scope="row"><a href="expo.html"><span class="code" aria-hidden="true">A<b>02</b></span><span>Expo</span></a></th>
+        <td data-l="Chọn Flutter khi">Chấp nhận học Dart, muốn giao diện vẽ y hệt trên mọi máy</td><td data-l="Chọn Expo khi">Đã biết React, TypeScript</td></tr><tr><th scope="row"><a href="jetpack-compose.html"><span class="code" aria-hidden="true">A<b>04</b></span><span>Jetpack Compose</span></a></th>
+        <td data-l="Chọn Flutter khi">Cần cả iOS với một codebase</td><td data-l="Chọn Jetpack Compose khi">Chỉ làm Android, muốn tích hợp hệ thống sâu</td></tr><tr><th scope="row"><a href="swiftui.html"><span class="code" aria-hidden="true">A<b>05</b></span><span>SwiftUI</span></a></th>
+        <td data-l="Chọn Flutter khi">Một đội làm cả iOS và Android</td><td data-l="Chọn SwiftUI khi">Chỉ làm cho Apple, cần widget, Live Activities, API mới ngay</td></tr><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Chọn Flutter khi">App di động là chính, có thêm bản desktop</td><td data-l="Chọn Electron khi">Chỉ làm desktop, đã có sẵn web app</td></tr><tr><th scope="row"><a href="kmp.html"><span class="code" aria-hidden="true">A<b>10</b></span><span>Kotlin Multiplatform</span></a></th>
+        <td data-l="Chọn Flutter khi">Muốn một giao diện cho tất cả</td><td data-l="Chọn Kotlin Multiplatform khi">Muốn app native, chia sẻ phần xử lý</td></tr><tr><th scope="row"><a href="maui.html"><span class="code" aria-hidden="true">A<b>11</b></span><span>.NET MAUI</span></a></th>
+        <td data-l="Chọn Flutter khi">App cho nhiều người dùng, giao diện riêng</td><td data-l="Chọn .NET MAUI khi">Nhóm C#, app nội bộ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Flutter</h2>
+  <section class="lesson"><h2>Widget và setState</h2><p>Giao diện là cây widget bất biến. State nằm trong lớp <code>State</code>, gọi <code>setState</code> thì Flutter dựng lại phần cây đó. Thêm <code>const</code> cho widget không đổi để bỏ qua việc dựng lại.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Counter</i> <i class="k">extends</i> <i class="t">StatefulWidget</i> {
+  <i class="k">const</i> <i class="f">Counter</i>({<i class="k">super</i>.key});
+  @override
+  <i class="t">State</i>&lt;<i class="t">Counter</i>> <i class="f">createState</i>() => <i class="f">_CounterState</i>();
+}
+<i class="k">class</i> _CounterState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Counter</i>> {
+  int count = <i class="n">0</i>;
+  @override
+  <i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">Column</i>(children: [
+        <i class="f">Text</i>(<i class="s">'$count'</i>),
+        <i class="f">FilledButton</i>(onPressed: () => <i class="f">setState</i>(() => count++), child: <i class="k">const</i> <i class="f">Text</i>(<i class="s">'Add'</i>)),
+      ]);
+}</code></pre></figure></section><section class="lesson"><h2>Layout</h2><p>Quy tắc: cha đưa giới hạn xuống, con chọn kích thước, cha đặt vị trí. Lỗi tràn vạch vàng đen thường sửa bằng <code>Expanded</code> trong <code>Row</code>, <code>Column</code>. Danh sách dài dùng <code>ListView.builder</code> để chỉ dựng dòng đang thấy.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="f">Row</i>(children: [
+  <i class="k">const</i> <i class="f">Icon</i>(<i class="t">Icons</i>.person),
+  <i class="f">Expanded</i>(child: <i class="f">Text</i>(user.name, overflow: <i class="t">TextOverflow</i>.ellipsis)),
+]);
+<i class="t">ListView</i>.<i class="f">builder</i>(itemCount: users.length, itemBuilder: (context, i) => <i class="f">UserTile</i>(users[i]));</code></pre></figure></section><section class="lesson"><h2>Dữ liệu bất đồng bộ</h2><p>Tạo <code>Future</code> trong <code>initState</code>, không tạo trong <code>build</code>, nếu không mỗi lần dựng lại sẽ gọi API một lần nữa. Kiểm tra <code>mounted</code> trước khi dùng <code>context</code> sau <code>await</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code>late final <i class="t">Future</i>&lt;<i class="t">List</i>&lt;<i class="t">User</i>>> users = api.<i class="f">fetchUsers</i>();
+@override
+<i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">FutureBuilder</i>(
+      future: users,
+      builder: (context, snap) => <i class="k">switch</i> (snap) {
+        <i class="f">AsyncSnapshot</i>(hasError: <i class="k">true</i>) => <i class="f">Text</i>(<i class="s">'${snap.error}'</i>),
+        <i class="f">AsyncSnapshot</i>(hasData: <i class="k">true</i>) => <i class="f">UserList</i>(snap.data!),
+        _ => <i class="k">const</i> <i class="f">CircularProgressIndicator</i>(),
+      },
+    );</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Dùng context sau await</h2><p>Trong lúc chờ mạng, người dùng có thể đã thoát màn hình. Dùng <code>context</code> hay <code>setState</code> lúc đó sẽ gây lỗi. Sau mỗi <code>await</code> trong State phải có <code>if (!mounted) return</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="t">Future</i>&lt;<i class="k">void</i>> <i class="f">submit</i>() <i class="k">async</i> {
+  <i class="f">setState</i>(() => busy = <i class="k">true</i>);
+  final ok = <i class="k">await</i> api.<i class="f">save</i>(form);
+  <i class="k">if</i> (!mounted) <i class="k">return</i>;
+  <i class="f">setState</i>(() => busy = <i class="k">false</i>);
+  <i class="k">if</i> (ok) <i class="t">Navigator</i>.<i class="f">of</i>(context).<i class="f">pop</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Tạo mà không dọn</h2><p>Controller, animation, subscription tạo trong State phải được hủy trong <code>dispose</code>. Đọc code thì đếm: có bao nhiêu thứ được tạo thì phải có bấy nhiêu dòng dọn. Tạo controller ngay trong <code>build</code> còn tệ hơn, vì chữ đang gõ mất mỗi lần vẽ lại.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> _SearchState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Search</i>> {
+  final query = <i class="f">TextEditingController</i>();
+  late final <i class="t">StreamSubscription</i> sub = events.<i class="f">listen</i>(onEvent);
+  @override
+  <i class="k">void</i> <i class="f">dispose</i>() {
+    query.<i class="f">dispose</i>();
+    sub.<i class="f">cancel</i>();
+    <i class="k">super</i>.<i class="f">dispose</i>();
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Khóa API trong app</h2><p>File cài đặt giải nén được, nên mọi khóa nằm trong Dart hay <code>.env</code> đóng gói kèm đều bị đọc ra. <code>--dart-define</code> cũng không giấu được. Khóa bí mật phải ở server, app chỉ gọi server của mình.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grep -rnE <i class="s">"(api|secret)_?key"</i> lib/ assets/ --include=*.dart --include=*.env -i
+flutter analyze
+flutter test</code></pre></figure></section>
+      <nav class="turn"><a href="expo.html">Ga trước<b>Expo</b></a><a href="jetpack-compose.html">Ga sau<b>Jetpack Compose</b></a></nav></div>
+</article>
+</body>
+</html>

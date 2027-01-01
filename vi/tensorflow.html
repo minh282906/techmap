@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TensorFlow | Bản đồ công nghệ</title>
+  <meta name="description" content="Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/tensorflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/tensorflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tensorflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="TensorFlow | Bản đồ công nghệ">
+  <meta property="og:description" content="Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/tensorflow.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">TensorFlow</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TensorFlow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tensorflow/tensorflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">テンソルフロー</p>
+      <p class="lead">Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.</p>
+<p class="open-app"><a href="../#doc-tensorflow">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tensorflow.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Framework ML có Keras làm API chính, tf.function dịch sang graph. Mạnh ở triển khai: LiteRT cho mobile, TensorFlow.js cho trình duyệt, TF Serving.</p>
+      <section><h2>Lịch sử</h2><p>Google Brain phát triển để thay hệ thống nội bộ DistBelief, mở mã nguồn tháng 11 năm 2015. Bản 1 bắt dựng graph trước rồi mới chạy; bản 2.0 năm 2019 chuyển sang chạy từng lệnh ngay và lấy Keras làm API chính.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Tensor và Variable; GradientTape; tf.function</p></li><li><a class="" href="#chuong-2">Dữ liệu và triển khai</a><p>tf.data; Huấn luyện bằng Keras; SavedModel và TF Serving; Điện thoại và trình duyệt</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>tf.function trace hàm Python thành graph theo shape và dtype của input, sau đó chạy graph đã tối ưu. SavedModel đóng gói graph kèm trọng số để deploy.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Code Python thuần trong tf.function chỉ chạy lúc trace, nên print không như mong đợi. Input đổi shape liên tục gây retrace và chậm.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Model trên mobile, vi điều khiển, hệ thống có sẵn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Nghiên cứu, LLM: PyTorch hoặc JAX.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Triển khai tốt trên mobile, web, edge</li><li>Keras dễ bắt đầu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nghiên cứu mới đã chuyển phần lớn sang PyTorch</li><li>API cũ và mới lẫn lộn, khó debug graph</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền tảng machine learning của Google</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Keras, tf.function, LiteRT, TensorFlow.js, TPU, SavedModel</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.tensorflow.org" target="_blank" rel="noopener">www.tensorflow.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Các ga dựa trên TensorFlow</dt><dd><a href="keras.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn TensorFlow khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Chọn TensorFlow khi">Hệ thống sẵn có dùng TFX, TensorFlow Serving hoặc LiteRT</td><td data-l="Chọn PyTorch khi">Nghiên cứu, LLM, hầu hết model mới</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Chọn TensorFlow khi">Cần viết op, training loop hoặc pipeline deploy ở mức thấp</td><td data-l="Chọn Keras khi">Muốn API gọn, đổi được backend giữa TensorFlow, JAX, PyTorch</td></tr><tr><th scope="row"><a href="jax.html"><span class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></th>
+        <td data-l="Chọn TensorFlow khi">Cần pipeline deploy trưởng thành, chạy trên mobile</td><td data-l="Chọn JAX khi">Nghiên cứu, tính toán khoa học, thích code kiểu NumPy</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
+  <section class="lesson"><h2>Tensor và Variable</h2><p><code>tf.Tensor</code> không sửa được, <code>tf.Variable</code> thì được và dùng để giữ tham số model. TensorFlow 2 chạy từng lệnh ngay như PyTorch. Trên Windows, bản mới chỉ dùng được GPU qua WSL2.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">import</i> tensorflow <i class="k">as</i> tf
+x = tf.<i class="f">constant</i>([[<i class="n">1.0</i>, <i class="n">2.0</i>], [<i class="n">3.0</i>, <i class="n">4.0</i>]])
+w = tf.<i class="f">Variable</i>(tf.random.<i class="f">normal</i>((<i class="n">2</i>, <i class="n">1</i>)))
+<i class="f">print</i>(x @ w, x.shape, x.dtype)
+<i class="f">print</i>(tf.config.<i class="f">list_physical_devices</i>(<i class="s">"GPU"</i>))</code></pre></figure></section><section class="lesson"><h2>GradientTape</h2><p>Ghi lại phép toán để tính gradient. Dùng khi cần vòng lặp huấn luyện riêng; bình thường <code>model.fit</code> là đủ.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>w = tf.<i class="f">Variable</i>(<i class="n">3.0</i>)
+<i class="k">with</i> tf.<i class="f">GradientTape</i>() <i class="k">as</i> tape:
+    loss = (w * <i class="n">2</i> - <i class="n">10</i>) ** <i class="n">2</i>
+grad = tape.<i class="f">gradient</i>(loss, w)      <i class="c"># -16</i>
+w.<i class="f">assign_sub</i>(<i class="n">0.1</i> * grad)</code></pre></figure></section><section class="lesson"><h2>tf.function</h2><p>Biên dịch hàm Python thành graph để chạy nhanh và xuất đi nơi khác. Code Python như <code>print</code> chỉ chạy một lần lúc dựng graph, muốn in mỗi lần thì dùng <code>tf.print</code>.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>@tf.function
+<i class="k">def</i> <i class="f">step</i>(x, y):
+    <i class="k">with</i> tf.<i class="f">GradientTape</i>() <i class="k">as</i> tape:
+        loss = <i class="f">loss_fn</i>(y, <i class="f">model</i>(x, training=<i class="k">True</i>))
+    grads = tape.<i class="f">gradient</i>(loss, model.trainable_variables)
+    optimizer.<i class="f">apply_gradients</i>(<i class="f">zip</i>(grads, model.trainable_variables))
+    <i class="k">return</i> loss</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Dữ liệu và triển khai</h2>
+  <section class="lesson"><h2>tf.data</h2><p>Đường ống nạp dữ liệu. <code>prefetch</code> chuẩn bị batch sau trong khi GPU đang tính batch trước. Đặt <code>cache</code> trước bước tăng cường ngẫu nhiên, nếu không mọi epoch sẽ giống nhau.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">load</i>(path, label):
+    img = tf.io.<i class="f">decode_jpeg</i>(tf.io.<i class="f">read_file</i>(path), channels=<i class="n">3</i>)
+    <i class="k">return</i> tf.image.<i class="f">resize</i>(img, (<i class="n">224</i>, <i class="n">224</i>)) / <i class="n">255.0</i>, label
+data = (
+    tf.data.<i class="t">Dataset</i>.<i class="f">from_tensor_slices</i>((paths, labels))
+    .<i class="f">shuffle</i>(<i class="n">1000</i>)
+    .<i class="f">map</i>(load, num_parallel_calls=tf.data.AUTOTUNE)
+    .<i class="f">batch</i>(<i class="n">32</i>)
+    .<i class="f">prefetch</i>(tf.data.AUTOTUNE)
+)</code></pre></figure></section><section class="lesson"><h2>Huấn luyện bằng Keras</h2><p>Từ TensorFlow 2.16, <code>tf.keras</code> là Keras 3. Xem ga Keras để biết chi tiết cách dựng model.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>model = tf.keras.<i class="f">Sequential</i>([
+    tf.keras.layers.<i class="f">Input</i>((<i class="n">224</i>, <i class="n">224</i>, <i class="n">3</i>)),
+    tf.keras.layers.<i class="f">Conv2D</i>(<i class="n">32</i>, <i class="n">3</i>, activation=<i class="s">"relu"</i>),
+    tf.keras.layers.<i class="f">GlobalAveragePooling2D</i>(),
+    tf.keras.layers.<i class="f">Dense</i>(<i class="n">5</i>),
+])
+model.<i class="f">compile</i>(<i class="s">"adam"</i>, tf.keras.losses.<i class="f">SparseCategoricalCrossentropy</i>(from_logits=<i class="k">True</i>), metrics=[<i class="s">"accuracy"</i>])
+model.<i class="f">fit</i>(data, epochs=<i class="n">5</i>)</code></pre></figure></section><section class="lesson"><h2>SavedModel và TF Serving</h2><p><code>export</code> tạo thư mục SavedModel chứa cả graph lẫn trọng số, chạy được mà không cần đến code Python gốc. TF Serving phục vụ nó qua REST và gRPC.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>model.<i class="f">export</i>(<i class="s">"models/flowers/1"</i>)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -p <i class="n">8501</i>:<i class="n">8501</i> -v <i class="s">"$PWD/models/flowers:/models/flowers"</i> -e MODEL_NAME=flowers tensorflow/serving
+curl http://localhost:<i class="n">8501</i>/v1/models/flowers</code></pre></figure></section><section class="lesson"><h2>Điện thoại và trình duyệt</h2><p>TensorFlow Lite nay mang tên LiteRT, chạy trên Android, iOS và vi điều khiển. TensorFlow.js chạy trong trình duyệt. Lượng tử hóa về 8 bit làm file nhỏ đi khoảng 4 lần.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>converter = tf.lite.TFLiteConverter.<i class="f">from_saved_model</i>(<i class="s">"models/flowers/1"</i>)
+converter.optimizations = [tf.lite.<i class="t">Optimize</i>.DEFAULT]
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"flowers.tflite"</i>, <i class="s">"wb"</i>) <i class="k">as</i> f:
+    f.<i class="f">write</i>(converter.<i class="f">convert</i>())</code></pre></figure></section>
+      <nav class="turn"><a href="pytorch.html">Ga trước<b>PyTorch</b></a><a href="keras.html">Ga sau<b>Keras</b></a></nav></div>
+</article>
+</body>
+</html>

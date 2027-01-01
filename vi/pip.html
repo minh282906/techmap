@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pip | Bản đồ công nghệ</title>
+  <meta name="description" content="Gõ một lệnh để tải thư viện Python về dùng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/pip.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/pip.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="pip | Bản đồ công nghệ">
+  <meta property="og:description" content="Gõ một lệnh để tải thư viện Python về dùng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/pip.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">pip</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pip</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pypi/pypi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ピップ</p>
+      <p class="lead">Gõ một lệnh để tải thư viện Python về dùng.</p>
+<p class="open-app"><a href="../#doc-pip">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pip.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Resolver và installer cho package từ PyPI, ưu tiên wheel, fallback build từ sdist theo PEP 517. Cài vào environment của interpreter gọi nó.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng pip</a><p>Môi trường ảo; Khóa phiên bản; Cài dự án của mình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>pip tìm phiên bản thỏa mọi ràng buộc, tải wheel (gói đã build sẵn) hoặc mã nguồn, rồi chép vào site-packages của Python đang chạy nó.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Gọi python -m pip để chắc chắn cài đúng Python. Luôn cài trong virtual environment, nhiều bản Linux chặn cài vào Python hệ thống. Kiểm tra kỹ tên gói vì có gói giả đặt tên gần giống.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip list --outdated</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Image tối giản, CI đơn giản, dự án dùng requirements.txt.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án mới cần lockfile và môi trường reproducible: dùng uv.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đi kèm CPython, tương thích toàn bộ PyPI</li><li>Hoạt động với mọi virtual environment</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không quản lý venv và phiên bản Python</li><li>Lockfile chưa phải workflow mặc định</li><li>Resolve chậm hơn uv</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package installer chuẩn của Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>PyPI, wheel, requirements.txt, virtual environment, dependency resolver, editable install</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://pip.pypa.io" target="_blank" rel="noopener">pip.pypa.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng pip để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="venv.html"><span class="code" aria-hidden="true">S<b>10</b></span><span>venv</span></a></th>
+        <td data-l="Dùng pip để">Tải và cài package</td><td data-l="Dùng venv để">Tạo chỗ riêng cho từng dự án để cài vào</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn pip khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Chọn pip khi">Package có sẵn trên PyPI, cài vào môi trường có sẵn</td><td data-l="Chọn conda khi">Muốn một lệnh lo cả môi trường, Python và thư viện native</td></tr><tr><th scope="row"><a href="uv.html"><span class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Chọn pip khi">Môi trường tối giản, chỉ có sẵn Python, không muốn cài thêm công cụ</td><td data-l="Chọn uv khi">Dự án mới: cần lockfile, cài nhanh, quản lý luôn phiên bản Python</td></tr><tr><th scope="row"><a href="anaconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>01</b></span><span>Anaconda</span></a></th>
+        <td data-l="Chọn pip khi">Package có sẵn wheel trên PyPI, ứng dụng web, script</td><td data-l="Chọn Anaconda khi">Cần cả thư viện ngoài Python như CUDA, MKL, GDAL trong cùng môi trường</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng pip</h2>
+  <section class="lesson"><h2>Môi trường ảo</h2><p>Mỗi dự án một môi trường riêng. Gọi <code>python -m pip</code> để chắc chắn cài vào đúng Python đang dùng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate        <i class="c"># Windows: .venv\Scripts\Activate.ps1</i>
+python -m pip install requests
+python -m pip list --outdated</code></pre></figure></section><section class="lesson"><h2>Khóa phiên bản</h2><p><code>pip freeze</code> ghi lại tất cả gói đang cài. pip-tools tách gói bạn chọn trong <code>.in</code> khỏi file khóa đầy đủ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+pip-compile requirements.in --generate-hashes</code></pre></figure></section><section class="lesson"><h2>Cài dự án của mình</h2><p>Cài dạng <code>-e</code> để sửa code là có hiệu lực ngay. Nhóm phụ thuộc phụ khai trong <code>pyproject.toml</code>.</p><figure><figcaption>pip</figcaption><pre tabindex="0"><code>[project]
+name = <i class="s">"shop"</i>
+version = <i class="s">"0.1.0"</i>
+dependencies = [<i class="s">"httpx>=0.27"</i>]
+[project.optional-dependencies]
+dev = [<i class="s">"pytest"</i>, <i class="s">"ruff"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip install -e <i class="s">".[dev]"</i></code></pre></figure></section>
+      <nav class="turn"><a href="tmux.html">Ga trước<b>tmux</b></a><a href="venv.html">Ga sau<b>venv</b></a></nav></div>
+</article>
+</body>
+</html>

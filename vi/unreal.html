@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreal Engine | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần mềm làm game có đồ họa đẹp như phim, cần máy mạnh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/unreal.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/unreal.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/unreal.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Unreal Engine | Bản đồ công nghệ">
+  <meta property="og:description" content="Phần mềm làm game có đồ họa đẹp như phim, cần máy mạnh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/unreal.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-game">Game engine</a><span aria-current="page">Unreal Engine</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Unreal Engine</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/unrealengine/unrealengine-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンリアルエンジン</p>
+      <p class="lead">Phần mềm làm game có đồ họa đẹp như phim, cần máy mạnh.</p>
+<p class="open-app"><a href="../#doc-unreal">Mở ga này trên bản đồ công nghệ</a> <a href="../en/unreal.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Engine C++ với Gameplay Framework, Blueprint visual scripting, Nanite (virtualized geometry), Lumen (dynamic GI) và replication cho multiplayer.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Unreal Engine</a><p>Actor và macro; Blueprint và C++; Đo hiệu năng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mọi thứ trong level là Actor gắn các component. Logic viết bằng C++ hoặc Blueprint, thường kết hợp cả hai. Nanite tự chọn mức chi tiết hình học theo khoảng cách, Lumen tính ánh sáng gián tiếp động. Multiplayer dùng mô hình server có thẩm quyền và replication.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Con trỏ tới UObject phải có UPROPERTY, nếu không GC có thể thu hồi. Viết hệ thống lõi bằng C++ và để tinh chỉnh ở Blueprint. File .uasset là nhị phân, cần Git LFS hoặc Perforce.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Door.h</figcaption><pre tabindex="0"><code><i class="f">UCLASS</i>()
+<i class="k">class</i> ADoor : <i class="k">public</i> AActor
+{
+    <i class="f">GENERATED_BODY</i>()
+    <i class="f">UPROPERTY</i>(<i class="t">EditAnywhere</i>, <i class="t">BlueprintReadWrite</i>)
+    float <i class="t">OpenAngle</i> = <i class="n">90.</i>f;
+};</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game 3D AAA, góc nhìn thứ nhất và thứ ba, dựng phim ảo.</dd></div><div><dt>Không nên dùng khi</dt><dd>Game 2D hoặc mobile nhẹ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nanite và Lumen cho đồ họa cao cấp</li><li>Truy cập source engine</li><li>Có sẵn phần chơi mạng, đồng bộ giữa các người chơi</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Compile C++ và shader lâu</li><li>Yêu cầu phần cứng cao, project nặng</li><li>Thu royalty khi vượt ngưỡng doanh thu</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Game engine cho đồ họa cao cấp, C++ và Blueprint</dd></div><div><dt>License</dt><dd>Source-available (EULA, royalty)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Actor, Blueprint, Nanite, Lumen, replication, Gameplay Ability System, UObject, C++</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.unrealengine.com" target="_blank" rel="noopener">www.unrealengine.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Unreal Engine để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="blender.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>13</b></span><span>Blender</span></a></th>
+        <td data-l="Dùng Unreal Engine để">Ghép chúng thành game chạy được</td><td data-l="Dùng Blender để">Dựng model 3D và animation</td></tr><tr><th scope="row"><a href="maya.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>14</b></span><span>Maya</span></a></th>
+        <td data-l="Dùng Unreal Engine để">Ghép nhân vật vào game chạy được</td><td data-l="Dùng Maya để">Làm rig và animation nhân vật</td></tr><tr><th scope="row"><a href="3dsmax.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>15</b></span><span>3ds Max</span></a></th>
+        <td data-l="Dùng Unreal Engine để">Đưa vào game hoặc cho khách đi xem công trình 3D</td><td data-l="Dùng 3ds Max để">Dựng nhà cửa, vật thể, bối cảnh</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Unreal Engine khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Chọn Unreal Engine khi">Game 3D đồ họa cao, cần Nanite, Lumen, Blueprint</td><td data-l="Chọn Unity khi">Game mobile, 2D, indie, thích C#</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Chọn Unreal Engine khi">Đội lớn, game 3D nặng, cần công cụ điện ảnh</td><td data-l="Chọn Godot khi">Đội nhỏ, 2D hoặc 3D vừa phải, máy cấu hình thường</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Unreal Engine</h2>
+  <section class="lesson"><h2>Actor và macro</h2><p>Lớp C++ kế thừa <code>AActor</code>. <code>UPROPERTY</code> cho engine biết biến để hiện trong editor và để garbage collector theo dõi. Con trỏ tới UObject thiếu <code>UPROPERTY</code> có thể trỏ vào vùng đã bị thu hồi.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code><i class="f">UCLASS</i>()
+<i class="k">class</i> APickup : <i class="k">public</i> AActor
+{
+    <i class="f">GENERATED_BODY</i>()
+public:
+    <i class="f">APickup</i>();
+    <i class="f">UPROPERTY</i>(<i class="t">EditAnywhere</i>, <i class="t">BlueprintReadOnly</i>) int32 <i class="t">Value</i> = <i class="n">10</i>;
+    <i class="f">UPROPERTY</i>(<i class="t">VisibleAnywhere</i>) TObjectPtr&lt;UStaticMeshComponent> <i class="t">Mesh</i>;
+    <i class="f">UFUNCTION</i>(<i class="t">BlueprintCallable</i>) <i class="k">void</i> <i class="f">Collect</i>(AActor* <i class="t">By</i>);
+    virtual <i class="k">void</i> <i class="f">Tick</i>(float <i class="t">DeltaTime</i>) override;
+};</code></pre></figure></section><section class="lesson"><h2>Blueprint và C++</h2><p>Viết hệ thống lõi bằng C++ rồi mở ra cho Blueprint nối luồng, chỉnh số. <code>BlueprintImplementableEvent</code> khai báo ở C++ nhưng phần thân làm trong Blueprint.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code><i class="f">UFUNCTION</i>(<i class="t">BlueprintImplementableEvent</i>) <i class="k">void</i> <i class="f">OnCollected</i>();
+<i class="k">void</i> APickup::<i class="f">Collect</i>(AActor* <i class="t">By</i>)
+{
+    <i class="f">OnCollected</i>();      <i class="c">// effects and sound live in Blueprint</i>
+    <i class="f">Destroy</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Đo hiệu năng</h2><p>Gõ lệnh trong console để biết nghẽn ở game thread, render thread hay GPU trước khi sửa. Tắt <code>Tick</code> ở actor không cần cập nhật mỗi khung hình.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code>stat unit
+stat game
+stat gpu
+<i class="c">// in the constructor</i>
+<i class="t">PrimaryActorTick</i>.bCanEverTick = <i class="k">false</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="unity.html">Ga trước<b>Unity</b></a><a href="godot.html">Ga sau<b>Godot</b></a></nav></div>
+</article>
+</body>
+</html>

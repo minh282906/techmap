@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfluxDB | Bản đồ công nghệ</title>
+  <meta name="description" content="Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/influxdb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/influxdb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/influxdb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="InfluxDB | Bản đồ công nghệ">
+  <meta property="og:description" content="Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/influxdb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">InfluxDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>InfluxDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/influxdb/influxdb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">インフラックスデービー</p>
+      <p class="lead">Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.</p>
+<p class="open-app"><a href="../#doc-influxdb">Mở ga này trên bản đồ công nghệ</a> <a href="../en/influxdb.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Chuyên lưu số đo có kèm thời điểm: cảm biến, máy móc, server. Bản 3 viết lại bằng Rust, lưu file Parquet, truy vấn bằng SQL hoặc InfluxQL.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng InfluxDB 3</a><p>Định dạng một dòng dữ liệu; Ghi và đọc bằng lệnh; Tính trung bình theo giờ</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi dòng gồm tên bảng, tag để lọc, field là giá trị đo và thời điểm. Dữ liệu được gom theo khoảng thời gian rồi ghi thành file theo cột, nên đọc một khoảng ngắn rất nhanh.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chọn bản trước rồi mới đọc tài liệu đúng bản đó. Gửi dữ liệu theo lô thay vì từng dòng. Đặt thời hạn giữ dữ liệu ngay từ đầu để ổ cứng không đầy.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>IoT, giám sát máy móc, số liệu cảm biến.</dd></div><div><dt>Không nên dùng khi</dt><dd>Đã có PostgreSQL và số liệu ít: thêm một bảng là đủ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Ghi rất nhiều số đo mỗi giây</li><li>Nén tốt, tự xóa dữ liệu quá hạn</li><li>Nối sẵn với Telegraf và Grafana</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Bản 1, 2, 3 khác nhau nhiều, dễ đọc nhầm tài liệu</li><li>Không hợp với dữ liệu có quan hệ, sửa thường xuyên</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Database cho số liệu theo thời gian</dd></div><div><dt>License</dt><dd>MIT, Apache-2.0 (InfluxDB 3 Core)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>line protocol, measurement, tag, field, timestamp, retention, Telegraf, InfluxQL, Flux, Parquet</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.influxdata.com" target="_blank" rel="noopener">docs.influxdata.com</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn InfluxDB khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Chọn InfluxDB khi">Hàng nghìn số đo mỗi giây</td><td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, số đo ít</td></tr><tr><th scope="row"><a href="prometheus.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Chọn InfluxDB khi">Lưu lâu dài số đo từ cảm biến, máy móc</td><td data-l="Chọn Prometheus khi">Giám sát server và cảnh báo</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng InfluxDB 3</h2>
+  <section class="lesson"><h2>Định dạng một dòng dữ liệu</h2><p>Tên bảng, tag cách nhau bằng dấu phẩy, dấu cách rồi tới field, cuối cùng là thời điểm.</p><figure><figcaption>InfluxDB</figcaption><pre tabindex="0"><code>climate,room=kitchen,floor=1 temp=27.4,humidity=61 1767225600
+climate,room=office,floor=2 temp=24.9,humidity=48 1767225600</code></pre></figure></section><section class="lesson"><h2>Ghi và đọc bằng lệnh</h2><p>Tạo database, ghi vài dòng, rồi hỏi bằng SQL. Token tạo một lần lúc đầu, cất ngoài code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">export</i> INFLUXDB3_AUTH_TOKEN=<i class="s">"$(cat token.txt)"</i>
+influxdb3 create database home
+influxdb3 write --database home --file readings.lp
+influxdb3 query --database home <i class="s">"SELECT * FROM climate LIMIT 5"</i></code></pre></figure></section><section class="lesson"><h2>Tính trung bình theo giờ</h2><p><code>date_bin</code> gom thời điểm vào từng khoảng bằng nhau, đủ để vẽ biểu đồ.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="f">date_bin</i>(INTERVAL <i class="s">'1 hour'</i>, time) AS hour,
+       room, <i class="f">AVG</i>(temp) AS avg_temp
+<i class="k">FROM</i> climate
+<i class="k">WHERE</i> time >= <i class="f">now</i>() - INTERVAL <i class="s">'1 day'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> hour, room
+<i class="k">ORDER</i> <i class="k">BY</i> hour;</code></pre></figure></section>
+      <nav class="turn"><a href="dynamodb.html">Ga trước<b>DynamoDB</b></a><a href="elasticsearch.html">Ga sau<b>Elasticsearch</b></a></nav></div>
+</article>
+</body>
+</html>

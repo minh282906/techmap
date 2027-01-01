@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nginx | Bản đồ công nghệ</title>
+  <meta name="description" content="Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/nginx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/nginx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nginx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Nginx | Bản đồ công nghệ">
+  <meta property="og:description" content="Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/nginx.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Nginx</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Nginx</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nginx/nginx-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エンジンエックス</p>
+      <p class="lead">Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.</p>
+<p class="open-app"><a href="../#doc-nginx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nginx.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Kiến trúc master-worker, mỗi worker một event loop non-blocking (epoll). Phục vụ static file, TLS termination, proxy_cache, load balancing, rate limiting.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Nginx</a><p>Reverse proxy; File tĩnh và location; WebSocket và giới hạn request; Kiểm tra và tìm lỗi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Master process đọc cấu hình và quản lý worker. Mỗi worker chạy một event loop non-blocking (epoll trên Linux), nên phục vụ được hàng nghìn kết nối mà không cần một thread cho mỗi kết nối. Nginx chọn server block theo server_name, rồi chọn location khớp nhất.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn chạy nginx -t trước khi reload. Dấu / cuối proxy_pass làm thay đổi đường dẫn gửi tới upstream. Nhớ truyền Host và X-Forwarded-*, và thêm header Upgrade cho WebSocket. Upload lớn bị lỗi 413 thì chỉnh client_max_body_size.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>/etc/nginx/sites-available/app1.example.com</figcaption><pre tabindex="0"><code>server {
+    listen <i class="n">80</i>;
+    server_name app1.example.com;
+    location /<i class="k">static</i>/ {
+        alias /srv/app1/<i class="k">static</i>/;
+        expires 30d;
+    }
+    location / {
+        proxy_pass http://<i class="n">127.0.0.1</i>:<i class="n">8000</i>;
+        proxy_set_header <i class="t">Host</i> $host;
+        proxy_set_header X-<i class="t">Real</i>-IP $remote_addr;
+        proxy_set_header X-<i class="t">Forwarded</i>-<i class="t">For</i> $proxy_add_x_forwarded_for;
+        proxy_set_header X-<i class="t">Forwarded</i>-<i class="t">Proto</i> $scheme;
+    }
+}
+<i class="c"># sudo ln -s /etc/nginx/sites-available/app1.example.com /etc/nginx/sites-enabled/</i>
+<i class="c"># sudo nginx -t &amp;&amp; sudo systemctl reload nginx</i>
+<i class="c"># sudo certbot --nginx -d app1.example.com</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Reverse proxy production, static asset, cache, nhiều vhost.</dd></div><div><dt>Không nên dùng khi</dt><dd>Container thay đổi liên tục: Traefik. Cần HTTPS tự động: Caddy.</dd></div><div><dt>Lưu ý</dt><dd>Application server như Gunicorn, Node.js: Nginx không thực thi code app, chỉ proxy tới upstream.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hàng chục nghìn connection với ít RAM</li><li>proxy_cache, rate limiting tinh chỉnh sâu</li><li>Tài liệu và cộng đồng rất lớn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>ACME chưa có trong cấu hình mặc định, thường dùng Certbot</li><li>Cấu hình tĩnh, đổi upstream phải reload</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web server, reverse proxy, load balancer theo mô hình event-driven</dd></div><div><dt>License</dt><dd>BSD-2-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>event-driven, non-blocking I/O, master/worker process, server block, upstream, proxy_pass, TLS termination, L4/L7 load balancing, rate limiting</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://nginx.org" target="_blank" rel="noopener">nginx.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Nginx</dt><dd><a href="kong.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>10</b></span><span>Kong</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Nginx để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></th>
+        <td data-l="Dùng Nginx để">Nhận HTTPS, trả file tĩnh, chuyển request vào app</td><td data-l="Dùng Node.js để">Chạy code của app</td></tr><tr><th scope="row"><a href="tomcat.html"><span class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Dùng Nginx để">Lo HTTPS, file tĩnh và chia tải</td><td data-l="Dùng Apache Tomcat để">Chạy app Java phía sau</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Nginx khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="caddy.html"><span class="code" aria-hidden="true">W<b>02</b></span><span>Caddy</span></a></th>
+        <td data-l="Chọn Nginx khi">Cần hiệu năng đã kiểm chứng, cấu hình chi tiết, tài liệu nhiều</td><td data-l="Chọn Caddy khi">Muốn HTTPS tự động và file cấu hình vài dòng</td></tr><tr><th scope="row"><a href="apache.html"><span class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></th>
+        <td data-l="Chọn Nginx khi">Nhiều kết nối đồng thời, reverse proxy, file tĩnh</td><td data-l="Chọn Apache HTTP Server khi">Shared hosting cần .htaccess, app PHP cũ</td></tr><tr><th scope="row"><a href="iis.html"><span class="code" aria-hidden="true">W<b>04</b></span><span>IIS</span></a></th>
+        <td data-l="Chọn Nginx khi">Linux, web mới, nhiều kết nối</td><td data-l="Chọn IIS khi">Windows Server, ASP.NET, tài khoản công ty</td></tr><tr><th scope="row"><a href="gunicorn.html"><span class="code" aria-hidden="true">W<b>06</b></span><span>Gunicorn</span></a></th>
+        <td data-l="Chọn Nginx khi">Đón khách, phục vụ file, HTTPS</td><td data-l="Chọn Gunicorn khi">Chạy code Python</td></tr><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Chọn Nginx khi">Cấu hình tĩnh, có phục vụ file</td><td data-l="Chọn Traefik khi">Container thêm bớt liên tục, muốn tự nhận route từ label</td></tr><tr><th scope="row"><a href="haproxy.html"><span class="code" aria-hidden="true">W<b>08</b></span><span>HAProxy</span></a></th>
+        <td data-l="Chọn Nginx khi">Vừa phục vụ web vừa làm proxy</td><td data-l="Chọn HAProxy khi">Chỉ làm load balancer, cần health check và thống kê chi tiết</td></tr><tr><th scope="row"><a href="pingora.html"><span class="code" aria-hidden="true">W<b>09</b></span><span>Pingora</span></a></th>
+        <td data-l="Chọn Nginx khi">Có sẵn tính năng cần dùng, chỉ phải cấu hình</td><td data-l="Chọn Pingora khi">Logic proxy quá riêng, sẵn sàng viết và bảo trì code Rust</td></tr><tr><th scope="row"><a href="kong.html"><span class="code" aria-hidden="true">W<b>10</b></span><span>Kong</span></a></th>
+        <td data-l="Chọn Nginx khi">Web server, proxy đơn giản</td><td data-l="Chọn Kong khi">Nhiều API, cần khóa, giới hạn lượt gọi</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Nginx</h2>
+  <section class="lesson"><h2>Reverse proxy</h2><p>Nginx nhận HTTPS rồi chuyển vào app chạy ở localhost. Truyền header để app biết địa chỉ thật và giao thức gốc.</p><figure><figcaption>Nginx</figcaption><pre tabindex="0"><code>server {
+    listen <i class="n">443</i> ssl;
+    http2 on;
+    server_name shop.example.com;
+    ssl_certificate     /etc/letsencrypt/live/shop.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/shop.example.com/privkey.pem;
+    location / {
+        proxy_pass http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>;
+        proxy_set_header <i class="t">Host</i> $host;
+        proxy_set_header X-<i class="t">Forwarded</i>-<i class="t">For</i> $proxy_add_x_forwarded_for;
+        proxy_set_header X-<i class="t">Forwarded</i>-<i class="t">Proto</i> $scheme;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>File tĩnh và location</h2><p><code>=</code> khớp chính xác, <code>^~</code> ưu tiên tiền tố, <code>~</code> là regex, còn lại lấy tiền tố dài nhất. Có dấu <code>/</code> ở cuối <code>proxy_pass</code> thì phần tiền tố bị cắt đi.</p><figure><figcaption>Nginx</figcaption><pre tabindex="0"><code>root /srv/shop/dist;
+location /assets/ { expires 1y; add_header <i class="t">Cache</i>-<i class="t">Control</i> <i class="s">"public, immutable"</i>; }
+location /api/    { proxy_pass http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>/; }
+location /        { try_files $uri $uri/ /index.html; }</code></pre></figure></section><section class="lesson"><h2>WebSocket và giới hạn request</h2><p>WebSocket cần chuyển header <code>Upgrade</code>. <code>limit_req</code> chặn bớt request dồn dập theo IP.</p><figure><figcaption>Nginx</figcaption><pre tabindex="0"><code>limit_req_zone $binary_remote_addr zone=login:10m rate=5r/s;
+location /login { limit_req zone=login burst=<i class="n">10</i> nodelay; proxy_pass http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>; }
+location /ws {
+    proxy_pass http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>;
+    proxy_http_version <i class="n">1.1</i>;
+    proxy_set_header <i class="t">Upgrade</i> $http_upgrade;
+    proxy_set_header <i class="t">Connection</i> <i class="s">"upgrade"</i>;
+    proxy_read_timeout 1h;
+}</code></pre></figure></section><section class="lesson"><h2>Kiểm tra và tìm lỗi</h2><p>Luôn chạy <code>nginx -t</code> trước khi reload. 502 là app không trả lời, 504 là app quá chậm, 413 là file tải lên vượt <code>client_max_body_size</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+sudo tail -f /<i class="k">var</i>/log/nginx/error.log
+sudo certbot --nginx -d shop.example.com
+curl -I https://shop.example.com</code></pre></figure></section>
+      <nav class="turn"><a href="caddy.html">Ga sau<b>Caddy</b></a></nav></div>
+</article>
+</body>
+</html>

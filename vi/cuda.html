@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUDA | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/cuda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/cuda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cuda.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="CUDA | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/cuda.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">CUDA</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CUDA</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/nvidia-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クーダ</p>
+      <p class="lead">Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.</p>
+<p class="open-app"><a href="../#doc-cuda">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cuda.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Cho phép viết code C, C++, Fortran chạy song song trên GPU NVIDIA. Gồm compiler nvcc, runtime và các thư viện như cuBLAS, cuDNN. Ra mắt năm 2007.</p>
+      <section><h2>Lịch sử</h2><p>NVIDIA giới thiệu tháng 11 năm 2006 và phát hành bộ công cụ năm 2007, cho phép dùng GPU để tính toán thay vì chỉ vẽ hình. Năm 2012, AlexNet huấn luyện trên hai GPU GeForce thắng cuộc thi ImageNet và mở đầu làn sóng deep learning.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Khái niệm</a><p>GPU khác CPU ở đâu; Driver, Toolkit, phiên bản; Thread, block, grid</p></li><li><a class="" href="#chuong-2">Viết kernel</a><p>Kernel đầu tiên; Kiểm tra lỗi; Bộ nhớ dùng chung và atomic; Dùng thư viện trước</p></li><li><a class="" href="#chuong-3">CUDA từ Python</a><p>CuPy và Numba; Đo tốc độ đúng cách; Lỗi hay gặp</p></li></ol></section>
+      <section><h2>Chip hãng nào, dùng phần mềm nào</h2><dl><div><dt>GPU NVIDIA</dt><dd>CUDA để viết và train, cuDNN chạy phía dưới, TensorRT để chạy model nhanh nhất.</dd></div><div><dt>GPU AMD</dt><dd>ROCm, viết code bằng HIP.</dd></div><div><dt>Chip Intel</dt><dd>OpenVINO để chạy model trên CPU, GPU, NPU. oneAPI để viết code tính toán.</dd></div><div><dt>Máy Mac chip Apple</dt><dd>Metal để viết code GPU, MLX và Core ML cho AI.</dd></div><div><dt>Nhiều hãng cùng lúc</dt><dd>ONNX Runtime chạy một file trên nhiều chip. Vulkan và WebGPU cho đồ họa và tính toán chung.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>CPU gửi kernel xuống GPU, kernel chạy trên hàng nghìn thread chia thành block. Dữ liệu phải chép từ RAM sang VRAM. Lệnh xếp vào stream và chạy bất đồng bộ.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Cài PyTorch bằng pip đã kèm thư viện CUDA, chỉ cần driver mới. Chỉ cài CUDA Toolkit khi tự biên dịch code. Đo thời gian phải gọi synchronize trước.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Train và chạy model, mô phỏng, xử lý ảnh trên GPU NVIDIA.</dd></div><div><dt>Không nên dùng khi</dt><dd>GPU AMD: ROCm. Máy Mac: Metal, MLX.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mọi framework AI đều hỗ trợ tốt nhất</li><li>Hệ thư viện và công cụ đầy đủ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ chạy trên GPU NVIDIA</li><li>Dễ lệch phiên bản driver, toolkit, framework</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền tảng tính toán trên GPU NVIDIA</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>kernel, nvcc, VRAM, stream, CUDA Toolkit, driver, ROCm</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.nvidia.com/cuda-toolkit" target="_blank" rel="noopener">developer.nvidia.com/cuda-toolkit</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div><div><dt>Các ga dựa trên CUDA</dt><dd><a href="cudnn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>23</b></span><span>cuDNN</span></a><a href="tensorrt.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng CUDA để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Dùng CUDA để">Chạy phép tính trên GPU NVIDIA</td><td data-l="Dùng PyTorch để">Viết và train model</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn CUDA khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rocm.html"><span class="code" aria-hidden="true">L<b>25</b></span><span>ROCm</span></a></th>
+        <td data-l="Chọn CUDA khi">Có GPU NVIDIA, cần thư viện nào cũng chạy được</td><td data-l="Chọn ROCm khi">Có GPU AMD, muốn nền tảng mã nguồn mở</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Khái niệm</h2>
+  <section class="lesson"><h2>GPU khác CPU ở đâu</h2><p>CPU có ít nhân mạnh, GPU có hàng nghìn nhân yếu chạy cùng một lệnh trên nhiều dữ liệu. GPU thắng khi việc lặp lại đều đặn trên lượng dữ liệu lớn, thua khi rẽ nhánh nhiều hoặc dữ liệu nhỏ, vì chép qua lại giữa RAM và VRAM tốn thời gian.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nvidia-smi                    <i class="c"># driver, VRAM in use, running processes</i>
+nvidia-smi dmon               <i class="c"># live utilisation</i>
+nvcc --version                <i class="c"># CUDA Toolkit version, if installed</i></code></pre></figure></section><section class="lesson"><h2>Driver, Toolkit, phiên bản</h2><p>Số "CUDA Version" trong <code>nvidia-smi</code> là bản cao nhất driver hỗ trợ, không phải bản đã cài. Driver mới chạy được chương trình build bằng CUDA cũ hơn. Dùng PyTorch thì chỉ cần driver, vì gói pip đã kèm thư viện CUDA.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+<i class="f">print</i>(torch.cuda.<i class="f">is_available</i>(), torch.version.cuda)
+<i class="f">print</i>(torch.cuda.<i class="f">get_device_name</i>(<i class="n">0</i>))
+<i class="f">print</i>(torch.cuda.<i class="f">get_device_properties</i>(<i class="n">0</i>).total_memory / <i class="n">1e9</i>, <i class="s">"GB"</i>)</code></pre></figure></section><section class="lesson"><h2>Thread, block, grid</h2><p>Kernel là hàm chạy trên GPU. Mỗi thread xử lý một phần dữ liệu, gom thành block, các block hợp thành grid. Thread trong cùng block chia sẻ bộ nhớ nhanh và chờ nhau được; giữa các block thì không.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="c">// index of this thread across the whole grid</i>
+<i class="k">int</i> i = blockIdx.x * blockDim.x + threadIdx.x;</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Viết kernel</h2>
+  <section class="lesson"><h2>Kernel đầu tiên</h2><p>Bốn bước: cấp phát VRAM, chép dữ liệu xuống, gọi kernel bằng <code>&lt;&lt;&lt;số block, thread mỗi block>>></code>, chép kết quả về. Phải chặn chỉ số vượt quá mảng, vì số thread thường được làm tròn lên.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#include &lt;cstdio>
+#include &lt;vector>
+__global__ <i class="k">void</i> <i class="f">add</i>(<i class="k">const</i> <i class="k">float</i>* a, <i class="k">const</i> <i class="k">float</i>* b, <i class="k">float</i>* out, <i class="k">int</i> n) {
+    <i class="k">int</i> i = blockIdx.x * blockDim.x + threadIdx.x;
+    <i class="k">if</i> (i &lt; n) out[i] = a[i] + b[i];
+}
+<i class="k">int</i> <i class="f">main</i>() {
+    <i class="k">const</i> <i class="k">int</i> n = <i class="n">1000</i>, threads = <i class="n">256</i>;
+    std::vector&lt;<i class="k">float</i>> <i class="f">a</i>(n, <i class="n">1.</i>0f), <i class="f">b</i>(n, <i class="n">2.</i>0f), <i class="f">out</i>(n);
+    <i class="k">float</i> *da, *db, *dout;
+    <i class="f">cudaMalloc</i>(&amp;da, n * <i class="f">sizeof</i>(<i class="k">float</i>));
+    <i class="f">cudaMalloc</i>(&amp;db, n * <i class="f">sizeof</i>(<i class="k">float</i>));
+    <i class="f">cudaMalloc</i>(&amp;dout, n * <i class="f">sizeof</i>(<i class="k">float</i>));
+    <i class="f">cudaMemcpy</i>(da, a.<i class="f">data</i>(), n * <i class="f">sizeof</i>(<i class="k">float</i>), cudaMemcpyHostToDevice);
+    <i class="f">cudaMemcpy</i>(db, b.<i class="f">data</i>(), n * <i class="f">sizeof</i>(<i class="k">float</i>), cudaMemcpyHostToDevice);
+    add&lt;&lt;&lt;(n + threads - <i class="n">1</i>) / threads, threads>>>(da, db, dout, n);
+    <i class="f">cudaMemcpy</i>(out.<i class="f">data</i>(), dout, n * <i class="f">sizeof</i>(<i class="k">float</i>), cudaMemcpyDeviceToHost);
+    std::<i class="f">printf</i>(<i class="s">"%f\n"</i>, out[<i class="n">999</i>]);
+    <i class="f">cudaFree</i>(da); <i class="f">cudaFree</i>(db); <i class="f">cudaFree</i>(dout);
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nvcc -O3 add.cu -o add &amp;&amp; ./add</code></pre></figure></section><section class="lesson"><h2>Kiểm tra lỗi</h2><p>Hàm CUDA trả về mã lỗi chứ không ném exception. Kernel chạy bất đồng bộ nên lỗi bên trong chỉ hiện ở lời gọi sau. <code>CUDA_LAUNCH_BLOCKING=1</code> giúp tìm đúng chỗ khi debug, kể cả với PyTorch.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#include &lt;cstdio>
+#include &lt;cstdlib>
+#define <i class="f">CHECK</i>(call) <i class="k">do</i> { cudaError_t e = (call); <i class="k">if</i> (e != cudaSuccess) { \
+    std::<i class="f">fprintf</i>(stderr, <i class="s">"%s:%d %s\n"</i>, __FILE__, __LINE__, <i class="f">cudaGetErrorString</i>(e)); \
+    std::<i class="f">exit</i>(<i class="n">1</i>); } } <i class="k">while</i> (<i class="n">0</i>)
+<i class="k">int</i> <i class="f">main</i>() {
+    <i class="k">float</i>* p;
+    <i class="f">CHECK</i>(<i class="f">cudaMalloc</i>(&amp;p, <i class="n">1024</i>));
+    <i class="f">CHECK</i>(<i class="f">cudaDeviceSynchronize</i>());
+    <i class="f">CHECK</i>(<i class="f">cudaFree</i>(p));
+}</code></pre></figure></section><section class="lesson"><h2>Bộ nhớ dùng chung và atomic</h2><p><code>__shared__</code> là vùng nhớ nhanh của một block. <code>__syncthreads</code> bắt cả block chờ nhau. Nhiều thread cùng ghi một ô phải dùng phép atomic.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#define BINS <i class="n">256</i>
+__global__ <i class="k">void</i> <i class="f">histogram</i>(<i class="k">const</i> <i class="k">unsigned</i> <i class="k">char</i>* data, <i class="k">int</i> n, <i class="k">int</i>* bins) {
+    __shared__ <i class="k">int</i> local[BINS];
+    <i class="k">if</i> (threadIdx.x &lt; BINS) local[threadIdx.x] = <i class="n">0</i>;     <i class="c">// launch with 256 threads per block</i>
+    <i class="f">__syncthreads</i>();
+    <i class="k">for</i> (<i class="k">int</i> i = blockIdx.x * blockDim.x + threadIdx.x; i &lt; n; i += gridDim.x * blockDim.x)
+        <i class="f">atomicAdd</i>(&amp;local[data[i]], <i class="n">1</i>);
+    <i class="f">__syncthreads</i>();
+    <i class="k">if</i> (threadIdx.x &lt; BINS) <i class="f">atomicAdd</i>(&amp;bins[threadIdx.x], local[threadIdx.x]);
+}</code></pre></figure></section><section class="lesson"><h2>Dùng thư viện trước</h2><p>Nhân ma trận, sắp xếp, FFT đã có thư viện tối ưu sẵn: cuBLAS, Thrust, cuFFT, cuDNN. Tự viết kernel chỉ khi không có hàm phù hợp.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#include &lt;cstdio>
+#include &lt;thrust/device_vector.h>
+#include &lt;thrust/reduce.h>
+#include &lt;thrust/sort.h>
+<i class="k">int</i> <i class="f">main</i>() {
+    thrust::device_vector&lt;<i class="k">int</i>> <i class="f">v</i>(<i class="n">3</i>);
+    v[<i class="n">0</i>] = <i class="n">30</i>; v[<i class="n">1</i>] = <i class="n">4</i>; v[<i class="n">2</i>] = <i class="n">12</i>;
+    thrust::<i class="f">sort</i>(v.<i class="f">begin</i>(), v.<i class="f">end</i>());
+    <i class="k">int</i> sum = thrust::<i class="f">reduce</i>(v.<i class="f">begin</i>(), v.<i class="f">end</i>());
+    std::<i class="f">printf</i>(<i class="s">"%d %d\n"</i>, static_cast&lt;<i class="k">int</i>>(v[<i class="n">0</i>]), sum);
+}</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: CUDA từ Python</h2>
+  <section class="lesson"><h2>CuPy và Numba</h2><p>CuPy có API như NumPy nhưng chạy trên GPU. Numba biên dịch hàm Python thành kernel. Cả hai không cần viết C++.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> cupy <i class="k">as</i> cp
+x = cp.random.<i class="f">rand</i>(<i class="n">10_000</i>, <i class="n">1_000</i>)
+y = cp.linalg.<i class="f">norm</i>(x, axis=<i class="n">1</i>)
+<i class="f">print</i>(cp.<i class="f">asnumpy</i>(y[:<i class="n">3</i>]))          <i class="c"># copy back to the CPU</i></code></pre></figure></section><section class="lesson"><h2>Đo tốc độ đúng cách</h2><p>Lệnh GPU trả về trước khi tính xong, nên phải <code>synchronize</code> trước khi bấm giờ. Bỏ qua lần chạy đầu vì còn khởi tạo. Nsight Systems cho biết GPU đang bận hay đang chờ dữ liệu.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> time
+<i class="k">import</i> torch
+x = torch.<i class="f">randn</i>(<i class="n">4096</i>, <i class="n">4096</i>, device=<i class="s">"cuda"</i>)
+x @ x                              <i class="c"># warm up</i>
+torch.cuda.<i class="f">synchronize</i>()
+start = time.<i class="f">perf_counter</i>()
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">10</i>):
+    x @ x
+torch.cuda.<i class="f">synchronize</i>()
+<i class="f">print</i>((time.<i class="f">perf_counter</i>() - start) / <i class="n">10</i>)</code></pre></figure></section><section class="lesson"><h2>Lỗi hay gặp</h2><p><code>out of memory</code>: giảm batch, dùng số 16 bit, xem có process khác đang giữ VRAM. <code>no kernel image is available</code>: bản PyTorch không hỗ trợ đời GPU này. <code>device-side assert triggered</code>: thường do nhãn vượt quá số lớp, chạy lại trên CPU để thấy thông báo rõ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>CUDA_LAUNCH_BLOCKING=<i class="n">1</i> python train.py
+CUDA_VISIBLE_DEVICES=<i class="n">1</i> python train.py      <i class="c"># use only the second GPU</i></code></pre></figure></section>
+      <nav class="turn"><a href="gradio.html">Ga trước<b>Gradio</b></a><a href="cudnn.html">Ga sau<b>cuDNN</b></a></nav></div>
+</article>
+</body>
+</html>

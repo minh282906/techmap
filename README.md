@@ -40,7 +40,7 @@ node tao-trang.cjs
 | `rail.js`, `logos.js` | Màu tuyến, tên tiếng Nhật, logo |
 | `app.js`, `style.css` | Trang chính và trang đọc |
 | `ban-do.html` | Bản đồ toàn mạng |
-| `tao-trang.cjs` | Tạo `ga/`, `en/`, `sitemap.xml` và danh sách ga trong `index.html` từ nội dung ở trên |
+| `tao-trang.cjs` | Tạo `vi/`, `en/`, `sitemap.xml` và danh sách ga trong `index.html` từ nội dung ở trên |
 | `social-preview.png` | Ảnh xem trước khi chia sẻ link |
 | `icons/` | Logo không có trong kho icon, một số tự vẽ |
 | `favicon.svg`, `touch-icon.png` | Logo |

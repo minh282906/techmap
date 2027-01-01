@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart.js | Bản đồ công nghệ</title>
+  <meta name="description" content="Đưa số vào, nhận biểu đồ trên trang web.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/chartjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/chartjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/chartjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Chart.js | Bản đồ công nghệ">
+  <meta property="og:description" content="Đưa số vào, nhận biểu đồ trên trang web.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/chartjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Chart.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Chart.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/chartjs/chartjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">チャートジェイエス</p>
+      <p class="lead">Đưa số vào, nhận biểu đồ trên trang web.</p>
+<p class="open-app"><a href="../#doc-chartjs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/chartjs.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Có sẵn cột, đường, tròn, vùng và vài loại khác. Chỉ cần đưa dữ liệu, biểu đồ tự co theo màn hình và có chú thích khi rê chuột.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Chart.js</a><p>Biểu đồ đầu tiên; Cập nhật dữ liệu; Dùng trong React</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mọi thứ vẽ bằng điểm ảnh lên một thẻ canvas, nên nhanh với vài nghìn điểm nhưng không chọn từng cột bằng CSS được như SVG.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt canvas trong một khung có chiều cao cố định, không thì nó giãn mãi. Gọi destroy trước khi vẽ lại trên cùng canvas. Để thêm bảng số bên dưới cho người dùng trình đọc màn hình.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dashboard, biểu đồ thông thường trên web.</dd></div><div><dt>Không nên dùng khi</dt><dd>Hình vẽ dữ liệu theo ý riêng: D3.js.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất dễ bắt đầu</li><li>Nhẹ, đẹp sẵn</li><li>Có bản cho React, Vue, Angular</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó làm biểu đồ lạ</li><li>Vẽ trên canvas nên trình đọc màn hình không thấy số</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Vẽ biểu đồ thường gặp trên web trong vài dòng</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>canvas, dataset, scale, tooltip, legend, plugin, responsive, react-chartjs-2, tree shaking</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener">www.chartjs.org/docs/latest/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Chart.js khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="d3.html"><span class="code" aria-hidden="true">F<b>25</b></span><span>D3.js</span></a></th>
+        <td data-l="Chọn Chart.js khi">Biểu đồ quen thuộc, làm nhanh</td><td data-l="Chọn D3.js khi">Hình vẽ riêng, kiểm soát mọi chi tiết</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Chart.js</h2>
+  <section class="lesson"><h2>Biểu đồ đầu tiên</h2><p>Khung bao quanh phải có chiều cao. <code>chart.js/auto</code> nạp sẵn mọi loại.</p><figure><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div style=<i class="s">"position: relative; height: 300px"</i>>
+  &lt;canvas id=<i class="s">"orders"</i> role=<i class="s">"img"</i> aria-label=<i class="s">"Orders per day: 12, 18, 9"</i>>&lt;/canvas>
+&lt;/div></code></pre></figure><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Chart</i> <i class="k">from</i> <i class="s">"chart.js/auto"</i>;
+<i class="k">new</i> <i class="f">Chart</i>(document.<i class="f">getElementById</i>(<i class="s">"orders"</i>), {
+  type: <i class="s">"bar"</i>,
+  data: {
+    labels: [<i class="s">"Mon"</i>, <i class="s">"Tue"</i>, <i class="s">"Wed"</i>],
+    datasets: [{ label: <i class="s">"Orders"</i>, data: [<i class="n">12</i>, <i class="n">18</i>, <i class="n">9</i>], backgroundColor: <i class="s">"#2a9d8f"</i> }],
+  },
+  options: { maintainAspectRatio: <i class="k">false</i>, scales: { y: { beginAtZero: <i class="k">true</i> } } },
+});</code></pre></figure></section><section class="lesson"><h2>Cập nhật dữ liệu</h2><p>Sửa mảng rồi gọi <code>update</code>, không cần vẽ lại từ đầu.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">addDay</i>(chart, label, value) {
+  chart.data.labels.<i class="f">push</i>(label);
+  chart.data.datasets[<i class="n">0</i>].data.<i class="f">push</i>(value);
+  <i class="k">if</i> (chart.data.labels.length > <i class="n">7</i>) {
+    chart.data.labels.<i class="f">shift</i>();
+    chart.data.datasets[<i class="n">0</i>].data.<i class="f">shift</i>();
+  }
+  chart.<i class="f">update</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Dùng trong React</h2><p><code>react-chartjs-2</code> tự hủy biểu đồ khi component biến mất.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="s">"chart.js/auto"</i>;
+<i class="k">import</i> { <i class="t">Line</i> } <i class="k">from</i> <i class="s">"react-chartjs-2"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Visits</i>({ days, counts }) {
+  <i class="k">return</i> (
+    &lt;div style={{ height: <i class="n">300</i> }}>
+      &lt;<i class="t">Line</i>
+        data={{ labels: days, datasets: [{ label: <i class="s">"Visits"</i>, data: counts, tension: <i class="n">0.3</i> }] }}
+        options={{ maintainAspectRatio: <i class="k">false</i> }}
+      />
+    &lt;/div>
+  );
+}</code></pre></figure></section>
+      <nav class="turn"><a href="d3.html">Ga trước<b>D3.js</b></a><a href="motion.html">Ga sau<b>Motion</b></a></nav></div>
+</article>
+</body>
+</html>

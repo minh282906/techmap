@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerShell | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi gõ lệnh để điều khiển và tự động hóa máy Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/pwsh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/pwsh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pwsh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="PowerShell | Bản đồ công nghệ">
+  <meta property="og:description" content="Nơi gõ lệnh để điều khiển và tự động hóa máy Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/pwsh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">PowerShell</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PowerShell</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/powershell/powershell-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パワーシェル</p>
+      <p class="lead">Nơi gõ lệnh để điều khiển và tự động hóa máy Windows.</p>
+<p class="open-app"><a href="../#doc-pwsh">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pwsh.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Shell và ngôn ngữ scripting truyền object .NET qua pipeline thay vì text. Cmdlet theo quy ước Verb-Noun, đóng gói thành module. PowerShell 7 chạy đa nền tảng.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PowerShell</a><p>Pipeline truyền object; JSON, API, CSV; Hàm và xử lý lỗi; Hashtable, splatting, đếm; So khớp chuỗi và regex; Chạy song song</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Thử trước với -WhatIf; Chương trình ngoài không dừng script; Một phần tử không phải mảng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>PowerShell chạy trên .NET. Cmdlet đặt tên theo dạng Verb-Noun và đẩy object qua pipeline, nên lệnh sau đọc thẳng thuộc tính của lệnh trước. Kết quả chỉ được định dạng thành chữ khi in ra màn hình.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Dùng Get-Member để xem object có thuộc tính gì. Mặc định lỗi của cmdlet không dừng script, đặt $ErrorActionPreference = 'Stop' để dừng. Đừng tắt execution policy cho cả máy chỉ để chạy một script.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Get</i>-<i class="t">Process</i> |
+  <i class="t">Where</i>-<i class="t">Object</i> { $_.<i class="t">WorkingSet64</i> -gt 200MB } |
+  <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">WorkingSet64</i> -<i class="t">Descending</i> |
+  <i class="t">Select</i>-<i class="t">Object</i> -<i class="t">First</i> <i class="n">5</i> <i class="t">Name</i>, <i class="t">Id</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Automation trên Windows, Azure, Active Directory.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script trong image Linux tối giản.</dd></div><div><dt>Lưu ý</dt><dd>Windows PowerShell 5.1 (powershell) có sẵn trong Windows, còn PowerShell 7 (pwsh) phải cài thêm.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Pipeline truyền object có kiểu, không cần parse text</li><li>Quản trị sâu Windows, Azure, Microsoft 365</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khởi động chậm hơn Bash</li><li>Cú pháp dài, ít phổ biến trong CI Linux</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Shell hướng đối tượng trên .NET</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>cmdlet, object pipeline, Verb-Noun, module, execution policy, .NET, remoting</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://learn.microsoft.com/powershell/" target="_blank" rel="noopener">learn.microsoft.com/powershell/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn PowerShell khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Chọn PowerShell khi">Quản trị Windows, Azure, muốn pipeline truyền object thay vì text</td><td data-l="Chọn Bash khi">Môi trường Linux, nối các lệnh Unix bằng text</td></tr><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Chọn PowerShell khi">Máy Windows, hoặc cần một shell giống nhau trên cả ba hệ điều hành</td><td data-l="Chọn Zsh khi">Terminal trên macOS, Linux, quen cú pháp Unix</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng PowerShell</h2>
+  <section class="lesson"><h2>Pipeline truyền object</h2><p>Lệnh trả về object có thuộc tính, không phải text, nên lọc và sắp xếp không cần cắt chuỗi. <code>Get-Member</code> cho biết object có gì.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Get</i>-<i class="t">ChildItem</i> -<i class="t">Recurse</i> -<i class="t">File</i> |
+  <i class="t">Where</i>-<i class="t">Object</i> <i class="t">Length</i> -gt 10MB |
+  <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">Length</i> -<i class="t">Descending</i> |
+  <i class="t">Select</i>-<i class="t">Object</i> -<i class="t">First</i> <i class="n">5</i> <i class="t">Name</i>, @{ n = <i class="s">'MB'</i>; e = { [math]::<i class="f">Round</i>($_.<i class="t">Length</i> / 1MB, <i class="n">1</i>) } }
+<i class="t">Get</i>-<i class="t">Process</i> | <i class="t">Get</i>-<i class="t">Member</i></code></pre></figure></section><section class="lesson"><h2>JSON, API, CSV</h2><p><code>Invoke-RestMethod</code> đổi JSON thành object. Khi xuất JSON lồng sâu nhớ thêm <code>-Depth</code>, mặc định chỉ có 2 tầng.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$repo = <i class="t">Invoke</i>-<i class="t">RestMethod</i> https://api.github.com/repos/<i class="t">PowerShell</i>/<i class="t">PowerShell</i>
+<i class="s">"$($repo.full_name): $($repo.stargazers_count)"</i>
+<i class="t">Import</i>-<i class="t">Csv</i> users.csv | <i class="t">Where</i>-<i class="t">Object</i> <i class="t">City</i> -eq <i class="s">'Hue'</i> | <i class="t">ConvertTo</i>-<i class="t">Json</i> -<i class="t">Depth</i> <i class="n">5</i> | <i class="t">Set</i>-<i class="t">Content</i> hue.json</code></pre></figure></section><section class="lesson"><h2>Hàm và xử lý lỗi</h2><p>Nhiều lỗi mặc định không dừng script. Đặt <code>$ErrorActionPreference = 'Stop'</code> để <code>try/catch</code> bắt được. Chương trình ngoài thì kiểm tra <code>$LASTEXITCODE</code>.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$<i class="t">ErrorActionPreference</i> = <i class="s">'Stop'</i>
+<i class="k">function</i> <i class="t">Backup</i>-<i class="t">Folder</i> {
+    <i class="f">param</i>([<i class="f">Parameter</i>(<i class="t">Mandatory</i>)][string]$<i class="t">Path</i>, [string]$<i class="t">To</i> = <i class="s">"$HOME\Backup"</i>)
+    <i class="k">try</i> {
+        <i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> -<i class="t">Force</i> $<i class="t">To</i> | <i class="t">Out</i>-<i class="t">Null</i>
+        <i class="t">Compress</i>-<i class="t">Archive</i> -<i class="t">Path</i> $<i class="t">Path</i> -<i class="t">DestinationPath</i> <i class="s">"$To\$(Get-Date -Format yyyy-MM-dd).zip"</i>
+    } <i class="k">catch</i> {
+        <i class="t">Write</i>-<i class="t">Error</i> <i class="s">"Backup failed: $_"</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Hashtable, splatting, đếm</h2><p>Hashtable viết bằng <code>@{}</code>, thêm <code>[ordered]</code> để giữ thứ tự. Lệnh nhiều tham số thì gom vào hashtable rồi truyền bằng <code>@ten</code>, gọi là splatting, khỏi phải viết một dòng dài. <code>Group-Object</code> đếm và gom nhóm.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$stock = [ordered]@{ pen = <i class="n">3</i>; book = <i class="n">7</i> }
+$stock[<i class="s">'cup'</i>] = <i class="n">1</i>
+$stock.<i class="f">GetEnumerator</i>() | <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="s">"$($_.Key)=$($_.Value)"</i> }
+<i class="k">function</i> <i class="t">Show</i>-<i class="t">Trip</i> { <i class="f">param</i>([string]$<i class="t">City</i>, [int]$<i class="t">Days</i> = <i class="n">1</i>) <i class="s">"$City for $Days days"</i> }
+$options = @{ <i class="t">City</i> = <i class="s">'Kyoto'</i>; <i class="t">Days</i> = <i class="n">3</i> }
+<i class="t">Show</i>-<i class="t">Trip</i> @options
+<i class="s">'to be or not to be'</i> -split <i class="s">' '</i> | <i class="t">Group</i>-<i class="t">Object</i> | <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">Name</i> |
+    <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="s">"$($_.Name) $($_.Count)"</i> }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>pen=3
+book=7
+cup=1
+Kyoto for 3 days
+be 2
+not 1
+or 1
+to 2</samp></pre></figure></section><section class="lesson"><h2>So khớp chuỗi và regex</h2><p><code>-like</code> dùng dấu <code>*</code>, <code>-match</code> dùng regex và để kết quả trong <code>$Matches</code>, <code>-replace</code> thay thế. Mặc định đều không phân biệt hoa thường; thêm chữ <code>c</code> ở đầu, như <code>-cmatch</code>, để phân biệt.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$line = <i class="s">'09:15 ERROR disk full'</i>
+<i class="k">if</i> ($line -match <i class="s">'^(?&lt;time>\d\d:\d\d) ERROR (?&lt;text>.+)$'</i>) {
+    <i class="s">"$($Matches.time) -> $($Matches.text)"</i>
+}
+<i class="s">'photo.PNG'</i> -like <i class="s">'*.png'</i>
+<i class="s">'Tokyo'</i> -cmatch <i class="s">'tokyo'</i>
+<i class="s">'2026-12-31'</i> -replace <i class="s">'(\d+)-(\d+)-(\d+)'</i>, <i class="s">'$3/$2/$1'</i>
+<i class="s">'{0:N2} | {1,6} | {2:yyyy}'</i> -f <i class="n">3.14159</i>, <i class="s">'right'</i>, [datetime]<i class="s">'2026-12-31'</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>09:15 -> disk full
+True
+False
+31/12/2026
+3.14 |  right | 2026</samp></pre></figure></section><section class="lesson"><h2>Chạy song song</h2><p><code>ForEach-Object -Parallel</code> có từ PowerShell 7, giới hạn số việc bằng <code>-ThrottleLimit</code>. Mỗi việc chạy trong không gian riêng, nên biến bên ngoài phải viết <code>$using:ten</code>. Việc quá nhỏ thì chạy song song còn chậm hơn.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$rate = <i class="n">10</i>
+$result = <i class="n">1..4</i> | <i class="t">ForEach</i>-<i class="t">Object</i> -<i class="t">ThrottleLimit</i> <i class="n">4</i> -<i class="t">Parallel</i> {
+    <i class="t">Start</i>-<i class="t">Sleep</i> -<i class="t">Milliseconds</i> <i class="n">50</i>
+    $_ * $using:rate
+}
+($result | <i class="t">Sort</i>-<i class="t">Object</i>) -join <i class="s">' '</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>10 20 30 40</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Thử trước với -WhatIf</h2><p>Lệnh xóa, di chuyển, đổi tên đều có <code>-WhatIf</code> để in ra việc sẽ làm mà không làm. Tập thói quen chạy bản này trước với mọi lệnh AI đưa.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$dir = <i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> (<i class="t">Join</i>-<i class="t">Path</i> ([IO.<i class="t">Path</i>]::<i class="f">GetTempPath</i>()) <i class="s">"demo-$PID"</i>)
+<i class="n">1..3</i> | <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="t">New</i>-<i class="t">Item</i> (<i class="t">Join</i>-<i class="t">Path</i> $dir <i class="s">"log$_.txt"</i>) | <i class="t">Out</i>-<i class="t">Null</i> }
+<i class="t">Remove</i>-<i class="t">Item</i> <i class="s">"$dir\*.txt"</i> -<i class="t">WhatIf</i>
+<i class="s">"still there: $((Get-ChildItem $dir).Count)"</i>
+<i class="t">Remove</i>-<i class="t">Item</i> $dir -<i class="t">Recurse</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>What if: Performing the operation "Remove File" on target "C:\Temp\demo\log1.txt".
+What if: Performing the operation "Remove File" on target "C:\Temp\demo\log2.txt".
+What if: Performing the operation "Remove File" on target "C:\Temp\demo\log3.txt".
+still there: 3</samp></pre></figure></section><section class="lesson"><h2>Chương trình ngoài không dừng script</h2><p><code>$ErrorActionPreference = 'Stop'</code> không áp dụng cho <code>git</code>, <code>npm</code>, <code>python</code>. Lệnh hỏng mà script vẫn chạy tiếp và deploy. Kiểm tra <code>$LASTEXITCODE</code> hoặc bật tùy chọn dưới đây ở bản 7.4 trở lên.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$<i class="t">ErrorActionPreference</i> = <i class="s">'Stop'</i>
+$PSNativeCommandUseErrorActionPreference = $<i class="k">false</i>
+cmd /c exit <i class="n">3</i>
+<i class="s">"kept going, exit code $LASTEXITCODE"</i>
+$PSNativeCommandUseErrorActionPreference = $<i class="k">true</i>
+<i class="k">try</i> { cmd /c exit <i class="n">3</i>; <i class="s">"not reached"</i> } <i class="k">catch</i> { <i class="s">"stopped"</i> }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>kept going, exit code 3
+stopped</samp></pre></figure></section><section class="lesson"><h2>Một phần tử không phải mảng</h2><p>Kết quả có một phần tử thì PowerShell trả về chính phần tử đó, không phải mảng. Code chạy tốt với nhiều file rồi hỏng khi chỉ có một. Bọc trong <code>@()</code>.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$names = <i class="s">'an'</i>, <i class="s">'binh'</i> | <i class="t">Where</i>-<i class="t">Object</i> { $_ -like <i class="s">'b*'</i> }
+<i class="s">"first: $($names[0])"</i>
+$names = @(<i class="s">'an'</i>, <i class="s">'binh'</i> | <i class="t">Where</i>-<i class="t">Object</i> { $_ -like <i class="s">'b*'</i> })
+<i class="s">"first: $($names[0])"</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>first: b
+first: binh</samp></pre></figure></section>
+      <nav class="turn"><a href="zsh.html">Ga trước<b>Zsh</b></a><a href="curl.html">Ga sau<b>curl</b></a></nav></div>
+</article>
+</body>
+</html>

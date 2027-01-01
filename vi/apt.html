@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APT | Bản đồ công nghệ</title>
+  <meta name="description" content="Gõ một lệnh để cài và cập nhật phần mềm trên Ubuntu và Debian.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/apt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/apt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/apt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="APT | Bản đồ công nghệ">
+  <meta property="og:description" content="Gõ một lệnh để cài và cập nhật phần mềm trên Ubuntu và Debian.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/apt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">APT</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>APT</h1><img class="logo" src="../icons/apt.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーピーティー</p>
+      <p class="lead">Gõ một lệnh để cài và cập nhật phần mềm trên Ubuntu và Debian.</p>
+<p class="open-app"><a href="../#doc-apt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/apt.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Front-end của dpkg: resolve dependency, xác thực repository bằng chữ ký GPG, hỗ trợ pinning và unattended-upgrades cho security patch.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng APT</a><p>Cài và cập nhật; Tra cứu và giữ phiên bản; Kho ngoài và script</p></li></ol></section>
+      <section><h2>APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col" class="mine">APT</th><th scope="col">Homebrew</th><th scope="col">WinGet</th><th scope="col">Chocolatey</th></tr></thead>
+      <tbody><tr><th scope="row">Chạy trên</th><td data-l="APT" class="mine">Debian, Ubuntu</td><td data-l="Homebrew">macOS, Linux</td><td data-l="WinGet">Windows</td><td data-l="Chocolatey">Windows</td></tr><tr><th scope="row">Tìm phần mềm</th><td data-l="APT" class="mine"><code><span>apt</span> <span>search</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>search</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>search</span> <span>git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>search</span> <span>git</span></code></td></tr><tr><th scope="row">Cài</th><td data-l="APT" class="mine"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>install</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>install</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>install</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật một phần mềm</th><td data-l="APT" class="mine"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>--only-upgrade</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>git</span></code></td></tr><tr><th scope="row">Cập nhật tất cả</th><td data-l="APT" class="mine"><code><span>sudo</span> <span>apt</span> <span>update</span></code>, rồi <code><span>sudo</span> <span>apt</span> <span>upgrade</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>--all</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>all</span></code></td></tr><tr><th scope="row">Gỡ</th><td data-l="APT" class="mine"><code><span>sudo</span> <span>apt</span> <span>remove</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>uninstall</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>uninstall</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>uninstall</span> <span>git</span></code></td></tr><tr><th scope="row">Xem đã cài gì</th><td data-l="APT" class="mine"><code><span>apt</span> <span>list</span> <span>--installed</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>list</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>list</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>list</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>Cách hoạt động</h2><p>apt update tải danh sách gói mới, apt upgrade mới thật sự nâng cấp. APT tính phụ thuộc rồi giao cho dpkg giải nén và cấu hình. Chữ ký GPG đảm bảo gói đến từ đúng kho.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn chạy update trước install. Trong script dùng apt-get vì giao diện ổn định hơn apt. Bật unattended-upgrades trên server để tự vá bảo mật.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>sudo apt update
+sudo apt install nginx
+apt list --upgradable
+sudo apt upgrade</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Provision server Ubuntu, cài dependency hệ thống trong Dockerfile.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần runtime mới nhất: dùng repository upstream hoặc container.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Repository được ký, security patch theo distro</li><li>Pinning phiên bản, tự động vá bằng unattended-upgrades</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phiên bản package đóng băng theo release</li><li>Chỉ có trên họ Debian</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Package manager cho Debian và Ubuntu</dd></div><div><dt>License</dt><dd>GPL-2.0-or-later</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>.deb, dpkg, repository, GPG signing key, unattended-upgrades, dependency resolution</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://wiki.debian.org/Apt" target="_blank" rel="noopener">wiki.debian.org/Apt</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="debian.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn APT khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="homebrew.html"><span class="code" aria-hidden="true">S<b>17</b></span><span>Homebrew</span></a></th>
+        <td data-l="Chọn APT khi">Cài gói hệ thống trên Debian, Ubuntu, nhất là server</td><td data-l="Chọn Homebrew khi">Cài công cụ dev trên macOS, hoặc cần bản mới hơn kho của distro</td></tr><tr><th scope="row"><a href="winget.html"><span class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a></th>
+        <td data-l="Chọn APT khi">Linux, WSL, container</td><td data-l="Chọn WinGet khi">App và công cụ chạy trực tiếp trên Windows</td></tr><tr><th scope="row"><a href="flatpak.html"><span class="code" aria-hidden="true">S<b>20</b></span><span>Flatpak</span></a></th>
+        <td data-l="Chọn APT khi">Thư viện, công cụ hệ thống, server</td><td data-l="Chọn Flatpak khi">App đồ họa cần bản mới</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng APT</h2>
+  <section class="lesson"><h2>Cài và cập nhật</h2><p><code>update</code> chỉ tải danh sách gói, <code>upgrade</code> mới nâng cấp. <code>purge</code> xóa cả file cấu hình.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo apt update &amp;&amp; sudo apt upgrade
+sudo apt install nginx
+apt search postgres
+apt show nginx
+sudo apt purge nginx &amp;&amp; sudo apt autoremove</code></pre></figure></section><section class="lesson"><h2>Tra cứu và giữ phiên bản</h2><p><code>apt policy</code> cho biết có những bản nào và đến từ kho nào. <code>hold</code> giữ nguyên một gói khi nâng cấp cả máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>apt policy nginx
+sudo apt install nginx=<i class="n">1.24.0</i>-2ubuntu7
+sudo apt-mark hold nginx
+dpkg -L nginx              <i class="c"># files it installed</i>
+dpkg -S /usr/sbin/nginx    <i class="c"># package owning a file</i></code></pre></figure></section><section class="lesson"><h2>Kho ngoài và script</h2><p>Gắn khóa riêng cho từng kho bằng <code>signed-by</code>. Trong script và Dockerfile dùng <code>apt-get</code> vì giao diện ổn định, rồi xóa danh sách để image nhỏ.</p><figure><figcaption>APT</figcaption><pre tabindex="0"><code><i class="c"># /etc/apt/sources.list.d/example.sources</i>
+<i class="t">Types</i>: deb
+URIs: https://packages.example.com/apt
+<i class="t">Suites</i>: stable
+<i class="t">Components</i>: main
+<i class="t">Signed</i>-<i class="t">By</i>: /etc/apt/keyrings/example.gpg</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>apt-get update &amp;&amp; apt-get install -y --no-install-recommends curl &amp;&amp; rm -rf /<i class="k">var</i>/lib/apt/lists/*</code></pre></figure></section>
+      <nav class="turn"><a href="yarn.html">Ga trước<b>Yarn</b></a><a href="homebrew.html">Ga sau<b>Homebrew</b></a></nav></div>
+</article>
+</body>
+</html>

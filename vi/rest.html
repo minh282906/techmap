@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/rest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/rest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="REST | Bản đồ công nghệ">
+  <meta property="og:description" content="Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/rest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">REST</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>REST</h1></div>
+      <p class="kana" lang="ja">レスト</p>
+      <p class="lead">Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.</p>
+<p class="open-app"><a href="../#doc-rest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rest.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Mỗi thứ là một địa chỉ như /products/1, thao tác bằng GET, POST, PUT, DELETE, dữ liệu thường là JSON. REST là phong cách thiết kế, không phải phần mềm để cài.</p>
+      <section><h2>Lịch sử</h2><p>Roy Fielding, một trong những người viết chuẩn HTTP, đặt ra tên REST trong luận án tiến sĩ năm 2000. Trước đó các hệ thống doanh nghiệp hay dùng SOAP với XML khá nặng. REST gọn hơn nên dần thành cách làm API phổ biến nhất trên web.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng REST</a><p>Một server REST nhỏ; Gọi thử bằng curl; Gửi lại có an toàn không</p></li></ol></section>
+      <section><h2>Các kiểu API</h2><dl><div><dt>REST</dt><dd>Mỗi thứ một địa chỉ, dùng phương thức HTTP, thường trả JSON. Phổ biến nhất.</dd></div><div><dt>GraphQL</dt><dd>Client viết câu truy vấn, nhận đúng field đã hỏi.</dd></div><div><dt>gRPC</dt><dd>Gọi hàm từ xa, dữ liệu nhị phân. Hay dùng giữa các service.</dd></div><div><dt>WebSocket</dt><dd>Kết nối giữ mở, hai bên cùng gửi.</dd></div><div><dt>Server-Sent Events</dt><dd>Server gửi một chiều qua HTTP thường. Chữ hiện dần khi chat với AI hay dùng cách này.</dd></div><div><dt>Webhook</dt><dd>Chiều ngược lại: có sự kiện thì dịch vụ gọi vào địa chỉ của bạn, ví dụ báo đã thanh toán.</dd></div><div><dt>tRPC</dt><dd>Client và server cùng viết TypeScript, dùng chung kiểu, không cần schema riêng.</dd></div><div><dt>SOAP</dt><dd>Đời trước, dùng XML và chuẩn chặt chẽ. Vẫn còn trong ngân hàng, bảo hiểm, cơ quan nhà nước.</dd></div></dl></section><section><h2>gRPC có nhanh hơn REST không</h2><dl><div><dt>Kích thước</dt><dd>Thường nhỏ hơn. Một sản phẩm gồm id, tên, giá: JSON 32 byte, Protocol Buffers 9 byte.</dd></div><div><dt>Kết nối</dt><dd>gRPC luôn dùng HTTP/2, gửi nhiều lời gọi trên một kết nối. REST cũng chạy được trên HTTP/2.</dd></div><div><dt>Khi nào thấy rõ</dt><dd>Service gọi nhau hàng nghìn lần mỗi giây.</dd></div><div><dt>Khi nào không đáng kể</dt><dd>Khi phần lớn thời gian nằm ở database. Thêm cache hay index lúc đó lợi hơn đổi sang gRPC.</dd></div><div><dt>Cái giá</dt><dd>Trình duyệt không gọi trực tiếp được, khó xem dữ liệu bằng mắt, phải sinh code.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Client gửi request HTTP gồm phương thức, địa chỉ, header và nội dung. Server trả mã trạng thái kèm dữ liệu. Server không nhớ client giữa hai request, nên mỗi request phải mang đủ thông tin như token. Nhờ vậy dễ chạy nhiều server cùng lúc.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt địa chỉ bằng danh từ, để động từ cho phương thức. GET không được sửa dữ liệu. Trả đúng mã: 400 dữ liệu sai, 401 chưa đăng nhập, 403 không có quyền, 404 không có. Danh sách dài phải chia trang ngay từ đầu.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>API công khai, web và app thông thường.</dd></div><div><dt>Không nên dùng khi</dt><dd>Service nội bộ gọi nhau rất nhiều: gRPC. Dữ liệu hai chiều liên tục: WebSocket.</dd></div><div><dt>Lưu ý</dt><dd>Nhiều API tự gọi là REST nhưng chỉ là JSON qua HTTP, không theo đủ các ràng buộc gốc. Cách gọi đó nay đã thành quen.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Trình duyệt, curl, ngôn ngữ nào cũng gọi được</li><li>Dùng luôn cache của HTTP</li><li>Dễ đọc, dễ thử</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hay lấy thừa hoặc phải gọi nhiều lần</li><li>Không bắt buộc khai báo kiểu</li><li>JSON to và chậm hơn dạng nhị phân</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Kiểu thiết kế API trên HTTP</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>HTTP, resource, stateless, idempotent, status code, JSON, CRUD, pagination, cache, RESTful, SOAP</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm" target="_blank" rel="noopener">ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng REST để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openapi.html"><span class="code" aria-hidden="true">B<b>14</b></span><span>OpenAPI (Swagger)</span></a></th>
+        <td data-l="Dùng REST để">Cách thiết kế và gọi API</td><td data-l="Dùng OpenAPI (Swagger) để">File mô tả API đó để sinh tài liệu và code</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn REST khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="graphql.html"><span class="code" aria-hidden="true">B<b>15</b></span><span>GraphQL</span></a></th>
+        <td data-l="Chọn REST khi">API công khai, cần cache, dữ liệu đơn giản</td><td data-l="Chọn GraphQL khi">Nhiều màn hình cần dữ liệu khác nhau, muốn lấy đúng thứ cần</td></tr><tr><th scope="row"><a href="grpc.html"><span class="code" aria-hidden="true">B<b>16</b></span><span>gRPC</span></a></th>
+        <td data-l="Chọn REST khi">Trình duyệt hoặc bên ngoài gọi vào</td><td data-l="Chọn gRPC khi">Service nội bộ gọi nhau nhiều, cần nhanh và kiểu chặt</td></tr><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Chọn REST khi">Hỏi một lần, trả lời một lần</td><td data-l="Chọn WebSocket khi">Server cần báo tin ngay, hai bên nói liên tục</td></tr><tr><th scope="row"><a href="mcp.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>47</b></span><span>MCP</span></a></th>
+        <td data-l="Chọn REST khi">Người dùng là code thông thường</td><td data-l="Chọn MCP khi">Người dùng là app AI</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng REST</h2>
+  <section class="lesson"><h2>Một server REST nhỏ</h2><p>Chạy bằng Node.js, không cần thư viện. Để ý mỗi việc trả một mã riêng: 200 lấy được, 201 đã tạo, 204 đã xóa, 404 không có. Dự án thật thì dùng framework như Express, FastAPI.</p><figure><figcaption>REST</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
+<i class="k">const</i> products = <i class="k">new</i> <i class="f">Map</i>([[<i class="n">1</i>, { id: <i class="n">1</i>, name: <i class="s">"Tea"</i>, price: <i class="n">30</i> }]]);
+<i class="k">let</i> nextId = <i class="n">2</i>;
+<i class="f">createServer</i>(<i class="k">async</i> (req, res) => {
+  <i class="k">const</i> send = (status, body) => {
+    res.<i class="f">writeHead</i>(status, { <i class="s">"Content-Type"</i>: <i class="s">"application/json"</i> });
+    res.<i class="f">end</i>(body &amp;&amp; JSON.<i class="f">stringify</i>(body));
+  };
+  <i class="k">const</i> id = <i class="f">Number</i>(req.url.<i class="f">match</i>(/^\/products\/(\d+)$/)?.[<i class="n">1</i>]);
+  <i class="k">if</i> (req.method === <i class="s">"GET"</i> &amp;&amp; req.url === <i class="s">"/products"</i>) <i class="k">return</i> <i class="f">send</i>(<i class="n">200</i>, [...products.<i class="f">values</i>()]);
+  <i class="k">if</i> (req.method === <i class="s">"POST"</i> &amp;&amp; req.url === <i class="s">"/products"</i>) {
+    <i class="k">const</i> product = { id: nextId++, ...await <i class="k">new</i> <i class="f">Response</i>(req).<i class="f">json</i>() };
+    products.<i class="f">set</i>(product.id, product);
+    <i class="k">return</i> <i class="f">send</i>(<i class="n">201</i>, product);
+  }
+  <i class="k">if</i> (!products.<i class="f">has</i>(id)) <i class="k">return</i> <i class="f">send</i>(<i class="n">404</i>, { error: <i class="s">"not found"</i> });
+  <i class="k">if</i> (req.method === <i class="s">"GET"</i>) <i class="k">return</i> <i class="f">send</i>(<i class="n">200</i>, products.<i class="f">get</i>(id));
+  <i class="k">if</i> (req.method === <i class="s">"DELETE"</i>) { products.<i class="f">delete</i>(id); <i class="k">return</i> <i class="f">send</i>(<i class="n">204</i>); }
+  <i class="f">send</i>(<i class="n">405</i>, { error: <i class="s">"method not allowed"</i> });
+}).<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Gọi thử bằng curl</h2><p><code>-X</code> chọn phương thức, <code>-d</code> là nội dung gửi lên. Cùng một địa chỉ <code>/products/2</code> nhưng GET để xem, DELETE để xóa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl localhost:<i class="n">3000</i>/products
+curl -X POST -d <i class="s">'{"name":"Coffee","price":45}'</i> localhost:<i class="n">3000</i>/products
+curl -X <i class="k">DELETE</i> localhost:<i class="n">3000</i>/products/<i class="n">2</i>
+curl localhost:<i class="n">3000</i>/products/<i class="n">2</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>[{"id":1,"name":"Tea","price":30}]
+{"id":2,"name":"Coffee","price":45}
+{"error":"not found"}</samp></pre></figure></section><section class="lesson"><h2>Gửi lại có an toàn không</h2><p>Mạng rớt giữa chừng thì client hay gửi lại. GET, PUT, DELETE gửi hai lần vẫn ra kết quả như một lần, gọi là idempotent. POST thì có thể tạo hai đơn hàng, nên API thanh toán thường nhận thêm một khóa để nhận ra request trùng.</p><figure><figcaption>REST</figcaption><pre tabindex="0"><code>POST /orders HTTP/<i class="n">1.1</i>
+<i class="t">Idempotency</i>-<i class="t">Key</i>: 7f3c2a10
+<i class="t">Content</i>-<i class="t">Type</i>: application/json
+{<i class="s">"product"</i>: <i class="n">1</i>, <i class="s">"quantity"</i>: <i class="n">2</i>}</code></pre></figure></section>
+      <nav class="turn"><a href="actix.html">Ga trước<b>Actix Web</b></a><a href="openapi.html">Ga sau<b>OpenAPI (Swagger)</b></a></nav></div>
+</article>
+</body>
+</html>

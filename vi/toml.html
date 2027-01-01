@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOML | Bản đồ công nghệ</title>
+  <meta name="description" content="Cách ghi cấu hình thành từng dòng tên = giá trị, dễ đọc, ít nhầm.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/toml.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/toml.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/toml.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="TOML | Bản đồ công nghệ">
+  <meta property="og:description" content="Cách ghi cấu hình thành từng dòng tên = giá trị, dễ đọc, ít nhầm.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/toml.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">TOML</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TOML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/toml/toml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トムル</p>
+      <p class="lead">Cách ghi cấu hình thành từng dòng tên = giá trị, dễ đọc, ít nhầm.</p>
+<p class="open-app"><a href="../#doc-toml">Mở ga này trên bản đồ công nghệ</a> <a href="../en/toml.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Không phải ngôn ngữ lập trình: là cách ghi cấu hình thành từng dòng tên = giá trị, chia mục bằng ngoặc vuông. Kiểu dữ liệu ghi rõ, có sẵn ngày giờ, và không phụ thuộc thụt lề.</p>
+      <section><h2>Lịch sử</h2><p>Tom Preston-Werner, đồng sáng lập GitHub, công bố năm 2013. Tên viết tắt của Tom's Obvious, Minimal Language. Bản 1.0 ra tháng 1/2021, bản 1.1 ra tháng 12/2025. Python đọc được TOML mà không cần cài thêm từ bản 3.11 (2022).</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng TOML</a><p>Mục và giá trị; Đọc bằng Python; Khóa rơi nhầm mục; File pyproject.toml</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>File được đọc thành các bảng tên và giá trị. Dòng [server] mở một bảng, [server.tls] là bảng con, [[users]] thêm một phần tử vào danh sách. Thụt lề chỉ để cho đẹp.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khóa chung viết ở đầu file: khóa nằm sau dòng [mục] sẽ thuộc về mục đó. Mỗi khóa chỉ khai báo một lần. Python 3.11 trở lên đọc được bằng tomllib có sẵn, muốn ghi thì cài thêm thư viện.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>config.toml</figcaption><pre tabindex="0"><code>title = <i class="s">"Shop"</i>          <i class="c"># comment</i>
+opened = <i class="n">2026</i>-<i class="n">01</i>-<i class="n">15</i>
+[server]
+port = <i class="n">8080</i>
+hosts = [<i class="s">"a.example"</i>, <i class="s">"b.example"</i>]
+[[users]]
+name = <i class="s">"An"</i>
+[[users]]
+name = <i class="s">"Binh"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cấu hình dự án và app: Cargo.toml, pyproject.toml.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu lồng sâu, danh sách dài: YAML. Máy gửi cho máy: JSON.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đọc là hiểu, viết được comment</li><li>Không đoán kiểu: chữ luôn có ngoặc kép</li><li>Có sẵn kiểu ngày giờ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dữ liệu lồng nhiều tầng thì rườm rà</li><li>Ít công cụ dùng hơn YAML, JSON</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Định dạng dữ liệu cho file cấu hình</dd></div><div><dt>License</dt><dd>MIT (specification)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>table, array of tables, inline table, key, tomllib, Cargo.toml, pyproject.toml</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://toml.io" target="_blank" rel="noopener">toml.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="julia.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>03</b></span><span>Julia</span></a><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a><a href="pip.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a><a href="codex.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a><a href="netlify.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>03</b></span><span>Netlify</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn TOML khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Chọn TOML khi">Người viết tay file cấu hình, cần comment</td><td data-l="Chọn JSON khi">Máy gửi cho máy, dữ liệu lồng nhau</td></tr><tr><th scope="row"><a href="yaml.html"><span class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></th>
+        <td data-l="Chọn TOML khi">Cấu hình ít tầng, muốn khỏi lo thụt lề và đoán kiểu</td><td data-l="Chọn YAML khi">Công cụ bắt dùng YAML, hoặc dữ liệu lồng nhiều tầng</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng TOML</h2>
+  <section class="lesson"><h2>Mục và giá trị</h2><p>Mỗi dòng là <code>tên = giá trị</code>. Chữ phải có ngoặc kép, số và <code>true</code>, <code>false</code> thì không. <code>[server]</code> mở một mục, <code>[[users]]</code> thêm một phần tử vào danh sách.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>title = <i class="s">"Shop"</i>
+[server]
+port = <i class="n">8080</i>
+debug = <i class="k">false</i>
+[[users]]
+name = <i class="s">"An"</i>
+[[users]]
+name = <i class="s">"Binh"</i></code></pre></figure></section><section class="lesson"><h2>Đọc bằng Python</h2><p><code>tomllib</code> có sẵn từ Python 3.11. Phiên bản <code>"3.10"</code> vẫn là chữ và ngày giờ ra đúng kiểu ngày, không bị đoán nhầm như YAML.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code><i class="k">import</i> tomllib
+text = <i class="s">"""
+python = "3.10"
+opened = 2026-01-15
+[server]
+port = 8080
+"""</i>
+config = tomllib.<i class="f">loads</i>(text)
+<i class="f">print</i>(<i class="f">repr</i>(config[<i class="s">"python"</i>]))
+<i class="f">print</i>(config[<i class="s">"opened"</i>].year)
+<i class="f">print</i>(config[<i class="s">"server"</i>][<i class="s">"port"</i>] + <i class="n">1</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>'3.10'
+2026
+8081</samp></pre></figure></section><section class="lesson"><h2>Khóa rơi nhầm mục</h2><p>Dòng trống hay thụt lề không kết thúc một mục. <code>debug</code> ở đây thuộc về <code>server</code>, dù trông như nằm riêng. Khóa chung phải viết trên mục đầu tiên.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code><i class="k">import</i> tomllib
+text = <i class="s">"""
+[server]
+port = 8080
+debug = true
+"""</i>
+<i class="f">print</i>(tomllib.<i class="f">loads</i>(text))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{'server': {'port': 8080, 'debug': True}}</samp></pre></figure></section><section class="lesson"><h2>File pyproject.toml</h2><p>Dự án Python khai báo tên, phiên bản và thư viện ở đây. Mỗi công cụ có mục riêng dạng <code>[tool.tên]</code>, nên không cần nhiều file cấu hình.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>[project]
+name = <i class="s">"shop"</i>
+version = <i class="s">"1.0.0"</i>
+requires-python = <i class="s">">=3.11"</i>
+dependencies = [<i class="s">"fastapi>=0.115"</i>]
+[tool.pytest.ini_options]
+testpaths = [<i class="s">"tests"</i>]</code></pre></figure></section>
+      <nav class="turn"><a href="yaml.html">Ga trước<b>YAML</b></a><a href="csv.html">Ga sau<b>CSV</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vLLM | Bản đồ công nghệ</title>
+  <meta name="description" content="Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/vllm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/vllm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vllm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="vLLM | Bản đồ công nghệ">
+  <meta property="og:description" content="Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/vllm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">vLLM</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>vLLM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/vllm-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイエルエルエム</p>
+      <p class="lead">Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.</p>
+<p class="open-app"><a href="../#doc-vllm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vllm.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Server Python tối ưu cho nhiều người dùng cùng lúc. Gộp các yêu cầu đang chạy thành một lô liên tục và chia bộ nhớ context thành trang nhỏ để tận dụng hết VRAM. API tương thích OpenAI.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng vLLM</a><p>Mở server; Khi hết VRAM; Nên tự host hay gọi API?</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Cách thường là chờ đủ lô rồi mới chạy. vLLM thêm yêu cầu mới vào lô ngay sau mỗi token, nên GPU không phải chờ. PagedAttention cấp bộ nhớ context theo trang giống hệ điều hành, ít bị lãng phí.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Mặc định nó chiếm phần lớn VRAM để làm cache, đó không phải rò bộ nhớ. Đặt --api-key và để sau reverse proxy. Đo bằng đúng số người dùng thật, vì chạy một yêu cầu thì không thấy lợi thế.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>vllm serve <i class="t">Qwen</i>/<i class="t">Qwen2</i>.<i class="n">5</i>-<i class="n">1.</i>5B-<i class="t">Instruct</i> --api-key <i class="s">"$KEY"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Tự host LLM cho đội hoặc sản phẩm, có server GPU.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chạy một mình trên laptop hoặc Windows: Ollama, LM Studio.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thông lượng cao khi nhiều yêu cầu cùng lúc</li><li>API tương thích OpenAI</li><li>Chia model ra nhiều GPU</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần Linux và GPU đủ mạnh</li><li>Cài đặt nặng, khởi động chậm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Server chạy LLM thông lượng cao trên GPU</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>continuous batching, PagedAttention, KV cache, tensor parallel, prefix caching, throughput</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.vllm.ai" target="_blank" rel="noopener">docs.vllm.ai</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="pytorch.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn vLLM khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Chọn vLLM khi">Nhiều người dùng cùng lúc trên server GPU Linux</td><td data-l="Chọn Ollama khi">Một người dùng, máy cá nhân, Windows hoặc Mac</td></tr><tr><th scope="row"><a href="lmstudio.html"><span class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></th>
+        <td data-l="Chọn vLLM khi">Phục vụ sản phẩm có nhiều yêu cầu mỗi giây</td><td data-l="Chọn LM Studio khi">Thử model trên laptop</td></tr><tr><th scope="row"><a href="llamacpp.html"><span class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></th>
+        <td data-l="Chọn vLLM khi">Server GPU cần thông lượng cao nhất</td><td data-l="Chọn llama.cpp khi">Máy yếu, chỉ có CPU, hoặc đóng gói vào app desktop</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng vLLM</h2>
+  <section class="lesson"><h2>Mở server</h2><p>Chỉ chạy trên Linux, Windows thì qua WSL2. Bắt đầu với model nhỏ để chắc driver và CUDA ổn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv venv --python <i class="n">3.12</i>
+source .venv/bin/activate
+uv pip install vllm --torch-backend=auto
+vllm serve <i class="t">Qwen</i>/<i class="t">Qwen2</i>.<i class="n">5</i>-<i class="n">1.</i>5B-<i class="t">Instruct</i> --api-key <i class="s">"$KEY"</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">8000</i>/v1/models -H <i class="s">"Authorization: Bearer $KEY"</i></code></pre></figure></section><section class="lesson"><h2>Khi hết VRAM</h2><p>Giảm context trước vì nó tốn nhiều nhất, sau đó giảm số yêu cầu chạy cùng lúc. Có nhiều GPU thì chia model ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vllm serve MODEL --max-model-len <i class="n">8192</i> --max-num-seqs <i class="n">32</i>
+vllm serve MODEL --gpu-memory-utilization <i class="n">0.85</i>
+vllm serve MODEL --tensor-parallel-size <i class="n">2</i></code></pre></figure></section><section class="lesson"><h2>Nên tự host hay gọi API?</h2><p>Thuê GPU tính tiền cả lúc không ai dùng. Tự host hợp khi dữ liệu không được ra ngoài hoặc lượng dùng lớn và đều.</p><figure><figcaption>vLLM</figcaption><pre tabindex="0"><code>self-host cost = GPU price per hour x 730 hours
+API cost       = tokens per month x price per token
+self-host  private data, steady heavy load, your own fine-tuned model
+API        light or uneven load, the strongest models, no one to run servers</code></pre></figure></section>
+      <nav class="turn"><a href="llamacpp.html">Ga trước<b>llama.cpp</b></a><a href="comfyui.html">Ga sau<b>ComfyUI</b></a></nav></div>
+</article>
+</body>
+</html>

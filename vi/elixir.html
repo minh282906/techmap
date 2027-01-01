@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elixir | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/elixir.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/elixir.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elixir.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Elixir | Bản đồ công nghệ">
+  <meta property="og:description" content="Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/elixir.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Elixir</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Elixir</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elixir/elixir-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エリクサー</p>
+      <p class="lead">Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.</p>
+<p class="open-app"><a href="../#doc-elixir">Mở ga này trên bản đồ công nghệ</a> <a href="../en/elixir.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Functional, dynamic typing, chạy trên BEAM. Concurrency theo actor model với process siêu nhẹ, OTP supervisor tự khởi động lại process lỗi.</p>
+      <section><h2>Lịch sử</h2><p>José Valim, từng ở nhóm phát triển Rails, bắt đầu năm 2011 và ra bản 1.0 năm 2014. Elixir chạy trên máy ảo của Erlang, thứ Ericsson làm từ thập niên 1980 cho tổng đài điện thoại, nên thừa hưởng khả năng chịu lỗi.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Elixir; Kiểu dữ liệu; Pattern matching</p></li><li><a class="" href="#chuong-2">Hàm và dữ liệu</a><p>Module và hàm; Pipe và Enum; Đệ quy; if, cond, with; Struct và protocol; Enum, Stream, for; Đọc dữ liệu nhị phân</p></li><li><a class="" href="#chuong-3">Process và dự án</a><p>Process; GenServer; Supervisor; Mix và Phoenix; Chạy song song với Task; Agent giữ trạng thái</p></li></ol></section>
+      <section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Web</dt><dd>Phoenix, LiveView cho giao diện thời gian thực.</dd></div><div><dt>Database</dt><dd>Ecto viết truy vấn và kiểm tra dữ liệu đầu vào.</dd></div><div><dt>Việc chạy nền</dt><dd>Oban lưu hàng đợi trong database.</dd></div><div><dt>Dữ liệu, AI</dt><dd>Nx cho mảng số, Livebook để viết notebook.</dd></div><div><dt>Thiết bị nhúng</dt><dd>Nerves.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi process có heap và GC riêng, giao tiếp bằng message. Scheduler của BEAM chia lượt theo số reduction nên không process nào chiếm CPU quá lâu. Supervisor áp dụng chiến lược restart theo cây.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đừng dồn mọi request qua một GenServer vì nó xử lý tuần tự và thành bottleneck. Việc nặng CPU nên giao cho NIF viết bằng Rust hoặc service khác.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chat, realtime, IoT, hệ thống cần uptime cao.</dd></div><div><dt>Không nên dùng khi</dt><dd>Tính toán số nặng hoặc đội khó tuyển người.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hàng triệu process đồng thời, latency ổn định</li><li>Fault tolerance nhờ OTP supervisor</li><li>Phoenix LiveView cho UI realtime</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chậm với tính toán CPU-bound</li><li>Cộng đồng và nhân sự ít</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ hàm trên máy ảo Erlang</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>BEAM, OTP, supervisor, GenServer, Phoenix, LiveView, Ecto</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://elixir-lang.org" target="_blank" rel="noopener">elixir-lang.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="phoenix.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>29</b></span><span>Phoenix</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Elixir khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Chọn Elixir khi">Giữ rất nhiều kết nối sống, cần supervision để tự phục hồi khi lỗi</td><td data-l="Chọn Go khi">Cần tốc độ tính toán, deploy một binary, dễ tuyển người</td></tr><tr><th scope="row"><a href="scala.html"><span class="code" aria-hidden="true">N<b>24</b></span><span>Scala</span></a></th>
+        <td data-l="Chọn Elixir khi">Web realtime, cần chịu lỗi theo mô hình process của BEAM</td><td data-l="Chọn Scala khi">Xử lý dữ liệu lớn trên JVM, cần static typing</td></tr><tr><th scope="row"><a href="clojure.html"><span class="code" aria-hidden="true">N<b>25</b></span><span>Clojure</span></a></th>
+        <td data-l="Chọn Elixir khi">Cần rất nhiều kết nối cùng lúc</td><td data-l="Chọn Clojure khi">Cần thư viện Java</td></tr><tr><th scope="row"><a href="erlang.html"><span class="code" aria-hidden="true">N<b>27</b></span><span>Erlang</span></a></th>
+        <td data-l="Chọn Elixir khi">Bắt đầu dự án mới trên BEAM</td><td data-l="Chọn Erlang khi">Làm với hệ thống Erlang có sẵn</td></tr><tr><th scope="row"><a href="haskell.html"><span class="code" aria-hidden="true">N<b>28</b></span><span>Haskell</span></a></th>
+        <td data-l="Chọn Elixir khi">Hệ thống phân tán chạy liên tục, web realtime với Phoenix</td><td data-l="Chọn Haskell khi">Compiler, DSL, logic phức tạp cần type system kiểm chứng</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
+  <section class="lesson"><h2>Chạy Elixir</h2><p>Elixir chạy trên BEAM, máy ảo của Erlang vốn làm cho tổng đài điện thoại: chịu được hàng triệu process nhẹ và tự phục hồi khi lỗi. <code>iex</code> mở chế độ gõ thử. File <code>.exs</code> chạy thẳng, <code>.ex</code> thì biên dịch.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>name = <i class="s">"Elixir"</i>
+IO.<i class="f">puts</i>(<i class="s">"Hello #{name}"</i>)
+IO.<i class="f">inspect</i>([<i class="n">7</i> / <i class="n">2</i>, <i class="f">div</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="f">rem</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="n">1_000_000</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Elixir
+[3.5, 3, 1, 1000000]</samp></pre></figure></section><section class="lesson"><h2>Kiểu dữ liệu</h2><p>Mọi dữ liệu đều bất biến. Atom <code>:ok</code> là hằng số mang tên chính nó. Tuple <code>{}</code> có kích thước cố định, list <code>[]</code> là danh sách liên kết, map <code>%{}</code> tra theo khóa. Chỉ <code>nil</code> và <code>false</code> là sai.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>user = %{name: <i class="s">"An"</i>, age: <i class="n">20</i>}
+older = %{user | age: <i class="n">21</i>}
+IO.<i class="f">inspect</i>({user.age, older.age, user[:phone], <i class="t">Map</i>.<i class="f">put</i>(user, :city, <i class="s">"Hue"</i>)})
+list = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+IO.<i class="f">inspect</i>([<i class="n">0</i> | list] ++ [<i class="n">4</i>])
+IO.<i class="f">inspect</i>({<i class="f">hd</i>(list), <i class="f">tl</i>(list), <i class="f">length</i>(list), <i class="f">elem</i>({:ok, <i class="n">5</i>}, <i class="n">1</i>)})
+IO.<i class="f">inspect</i>(<i class="t">String</i>.<i class="f">upcase</i>(<i class="s">"hà nội"</i>) &lt;> <i class="s">"!"</i>)
+IO.<i class="f">inspect</i>(<i class="t">String</i>.<i class="f">split</i>(<i class="s">"a,b"</i>, <i class="s">","</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{20, 21, nil, %{name: "An", age: 20, city: "Hue"}}
+[0, 1, 2, 3, 4]
+{1, [2, 3], 3, 5}
+"HÀ NỘI!"
+["a", "b"]</samp></pre></figure></section><section class="lesson"><h2>Pattern matching</h2><p>Dấu <code>=</code> là khớp mẫu chứ không phải gán: hai bên phải khớp, và biến bên trái nhận giá trị tương ứng. <code>^x</code> dùng giá trị cũ của <code>x</code> thay vì gán lại.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>{:ok, value} = {:ok, <i class="n">42</i>}
+[first | rest] = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+%{name: name} = %{name: <i class="s">"An"</i>, age: <i class="n">20</i>}
+IO.<i class="f">inspect</i>({value, first, rest, name})
+x = <i class="n">1</i>
+result =
+  <i class="k">case</i> {<i class="n">1</i>, <i class="n">5</i>} <i class="k">do</i>
+    {^x, y} <i class="k">when</i> y > <i class="n">3</i> -> <i class="s">"matched #{y}"</i>
+    _ -> <i class="s">"no"</i>
+  <i class="k">end</i>
+IO.<i class="f">puts</i>(result)
+<i class="k">try</i> <i class="k">do</i>
+  {:ok, _} = {:error, :timeout}
+<i class="k">rescue</i>
+  e <i class="k">in</i> <i class="t">MatchError</i> -> IO.<i class="f">puts</i>(<i class="t">Exception</i>.<i class="f">message</i>(e))
+<i class="k">end</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{42, 1, [2, 3], "An"}
+matched 5
+no match of right hand side value:
+    {:error, :timeout}</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Hàm và dữ liệu</h2>
+  <section class="lesson"><h2>Module và hàm</h2><p>Hàm nằm trong module, có thể có nhiều mệnh đề chọn theo mẫu. <code>def</code> công khai, <code>defp</code> riêng tư. Tên hàm luôn đi kèm số tham số, như <code>area/1</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Geometry</i> <i class="k">do</i>
+  @pi <i class="n">3.14</i>
+  <i class="k">def</i> <i class="f">area</i>({:circle, r}), do: @pi * r * r
+  <i class="k">def</i> <i class="f">area</i>({:rect, w, h}) <i class="k">when</i> w > <i class="n">0</i> <i class="k">and</i> h > <i class="n">0</i>, do: w * h
+  <i class="k">def</i> <i class="f">area</i>(_), do: {:error, :unknown_shape}
+  <i class="k">def</i> <i class="f">greet</i>(name, prefix \\ <i class="s">"Hi"</i>), do: <i class="f">join</i>(prefix, name)
+  <i class="k">defp</i> <i class="f">join</i>(a, b), do: <i class="s">"#{a} #{b}"</i>
+<i class="k">end</i>
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">map</i>([{:circle, <i class="n">1</i>}, {:rect, <i class="n">2</i>, <i class="n">3</i>}, :line], &amp;<i class="t">Geometry</i>.area/<i class="n">1</i>))
+IO.<i class="f">puts</i>(<i class="t">Geometry</i>.<i class="f">greet</i>(<i class="s">"An"</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[3.14, 6, {:error, :unknown_shape}]
+Hi An</samp></pre></figure></section><section class="lesson"><h2>Pipe và Enum</h2><p><code>|></code> đưa kết quả bên trái vào tham số đầu của hàm bên phải, đọc từ trên xuống. <code>Enum</code> xử lý ngay, <code>Stream</code> tính lười cho dữ liệu lớn.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="s">"to be or not to be"</i>
+|> <i class="t">String</i>.<i class="f">split</i>()
+|> <i class="t">Enum</i>.<i class="f">frequencies</i>()
+|> <i class="t">Enum</i>.<i class="f">sort_by</i>(<i class="k">fn</i> {word, n} -> {-n, word} <i class="k">end</i>)
+|> IO.<i class="f">inspect</i>()
+items = [%{name: <i class="s">"pen"</i>, price: <i class="n">2</i>}, %{name: <i class="s">"lamp"</i>, price: <i class="n">30</i>}, %{name: <i class="s">"desk"</i>, price: <i class="n">90</i>}]
+items |> <i class="t">Enum</i>.<i class="f">filter</i>(&amp;(&amp;<i class="n">1.</i>price > <i class="n">10</i>)) |> <i class="t">Enum</i>.<i class="f">map</i>(&amp; &amp;<i class="n">1.</i>name) |> IO.<i class="f">inspect</i>()
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">reduce</i>(items, <i class="n">0</i>, <i class="k">fn</i> i, sum -> i.price + sum <i class="k">end</i>))
+IO.<i class="f">inspect</i>(<i class="k">for</i> x &lt;- <i class="n">1..3</i>, y &lt;- <i class="n">1..3</i>, x &lt; y, do: {x, y})
+<i class="n">1</i> |> <i class="t">Stream</i>.<i class="f">iterate</i>(&amp;(&amp;<i class="n">1</i> * <i class="n">2</i>)) |> <i class="t">Enum</i>.<i class="f">take</i>(<i class="n">6</i>) |> IO.<i class="f">inspect</i>()</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[{"be", 2}, {"to", 2}, {"not", 1}, {"or", 1}]
+["lamp", "desk"]
+122
+[{1, 2}, {1, 3}, {2, 3}]
+[1, 2, 4, 8, 16, 32]</samp></pre></figure></section><section class="lesson"><h2>Đệ quy</h2><p>Không có vòng lặp kiểu <code>while</code>; lặp bằng đệ quy hoặc <code>Enum</code>. Đệ quy đuôi với biến tích lũy không tốn stack.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Collatz</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">steps</i>(n, count \\ <i class="n">0</i>)
+  <i class="k">def</i> <i class="f">steps</i>(<i class="n">1</i>, count), do: count
+  <i class="k">def</i> <i class="f">steps</i>(n, count) <i class="k">when</i> <i class="f">rem</i>(n, <i class="n">2</i>) == <i class="n">0</i>, do: <i class="f">steps</i>(<i class="f">div</i>(n, <i class="n">2</i>), count + <i class="n">1</i>)
+  <i class="k">def</i> <i class="f">steps</i>(n, count), do: <i class="f">steps</i>(<i class="n">3</i> * n + <i class="n">1</i>, count + <i class="n">1</i>)
+<i class="k">end</i>
+IO.<i class="f">puts</i>(<i class="t">Collatz</i>.<i class="f">steps</i>(<i class="n">27</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>111</samp></pre></figure></section><section class="lesson"><h2>if, cond, with</h2><p><code>cond</code> thay chuỗi if-else. <code>with</code> nối nhiều bước có thể thất bại: bước nào không khớp thì trả về ngay giá trị đó.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Settings</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">port</i>(params) <i class="k">do</i>
+    <i class="k">with</i> {:ok, text} &lt;- <i class="t">Map</i>.<i class="f">fetch</i>(params, <i class="s">"port"</i>),
+         {n, <i class="s">""</i>} &lt;- <i class="t">Integer</i>.<i class="f">parse</i>(text),
+         <i class="k">true</i> &lt;- n <i class="k">in</i> <i class="n">1..65_535</i> <i class="k">do</i>
+      {:ok, n}
+    <i class="k">else</i>
+      :error -> {:error, :invalid}
+      <i class="k">false</i> -> {:error, :out_of_range}
+      {_, rest} -> {:error, {:extra, rest}}
+    <i class="k">end</i>
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">for</i> p &lt;- [%{<i class="s">"port"</i> => <i class="s">"80"</i>}, %{}, %{<i class="s">"port"</i> => <i class="s">"99999"</i>}, %{<i class="s">"port"</i> => <i class="s">"80x"</i>}] <i class="k">do</i>
+  IO.<i class="f">inspect</i>(<i class="t">Settings</i>.<i class="f">port</i>(p))
+<i class="k">end</i>
+score = <i class="n">72</i>
+IO.<i class="f">puts</i>(<i class="k">cond</i> <i class="k">do</i>
+  score >= <i class="n">80</i> -> <i class="s">"A"</i>
+  score >= <i class="n">65</i> -> <i class="s">"B"</i>
+  <i class="k">true</i> -> <i class="s">"C"</i>
+<i class="k">end</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{:ok, 80}
+{:error, :invalid}
+{:error, :out_of_range}
+{:error, {:extra, "x"}}
+B</samp></pre></figure></section><section class="lesson"><h2>Struct và protocol</h2><p>Struct là map có khóa cố định, thuộc một module. Protocol cho phép cùng một hàm hoạt động khác nhau theo kiểu.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">User</i> <i class="k">do</i>
+  @enforce_keys [:name]
+  <i class="k">defstruct</i> [:name, age: <i class="n">18</i>]
+<i class="k">end</i>
+<i class="k">defprotocol</i> <i class="t">Describe</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(value)
+<i class="k">end</i>
+<i class="k">defimpl</i> <i class="t">Describe</i>, for: <i class="t">User</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(u), do: <i class="s">"#{u.name} (#{u.age})"</i>
+<i class="k">end</i>
+<i class="k">defimpl</i> <i class="t">Describe</i>, for: <i class="t">Integer</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(n), do: <i class="s">"number #{n}"</i>
+<i class="k">end</i>
+<i class="k">defmodule</i> <i class="t">Main</i> <i class="k">do</i>
+  <i class="k">def</i> run <i class="k">do</i>
+    user = %<i class="t">User</i>{name: <i class="s">"An"</i>}
+    IO.<i class="f">inspect</i>(%{user | age: <i class="n">21</i>})
+    IO.<i class="f">puts</i>(<i class="t">Describe</i>.<i class="f">text</i>(user) &lt;> <i class="s">", "</i> &lt;> <i class="t">Describe</i>.<i class="f">text</i>(<i class="n">7</i>))
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="t">Main</i>.<i class="f">run</i>()</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>%User{name: "An", age: 21}
+An (18), number 7</samp></pre></figure></section><section class="lesson"><h2>Enum, Stream, for</h2><p><code>Enum</code> làm xong từng bước rồi mới sang bước sau, <code>Stream</code> đưa từng phần tử đi hết các bước nên hợp với dữ liệu lớn hoặc vô hạn. <code>for</code> lọc, ghép nhiều danh sách và đổ thẳng vào map được. Từ Elixir 1.10, dòng đếm từ viết gọn thành <code>Enum.frequencies(words)</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>words = <i class="t">String</i>.<i class="f">split</i>(<i class="s">"to be or not to be"</i>)
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">reduce</i>(words, %{}, <i class="k">fn</i> w, acc -> <i class="t">Map</i>.<i class="f">update</i>(acc, w, <i class="n">1</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>)) <i class="k">end</i>))
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">group_by</i>([<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>, <i class="s">"Osaka"</i>], &amp;<i class="t">String</i>.length/<i class="n">1</i>))
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">chunk_every</i>(<i class="n">1..5</i>, <i class="n">2</i>))
+<i class="n">1</i>
+|> <i class="t">Stream</i>.<i class="f">iterate</i>(&amp;(&amp;<i class="n">1</i> * <i class="n">2</i>))
+|> <i class="t">Stream</i>.<i class="f">filter</i>(&amp;(<i class="f">rem</i>(&amp;<i class="n">1</i>, <i class="n">3</i>) == <i class="n">1</i>))
+|> <i class="t">Enum</i>.<i class="f">take</i>(<i class="n">4</i>)
+|> IO.<i class="f">inspect</i>()
+IO.<i class="f">inspect</i>(<i class="k">for</i> x &lt;- <i class="n">1..3</i>, y &lt;- [:a, :b], x != <i class="n">2</i>, do: {x, y})
+IO.<i class="f">inspect</i>(<i class="k">for</i> {k, v} &lt;- %{a: <i class="n">1</i>, b: <i class="n">2</i>}, into: %{}, do: {k, v * <i class="n">10</i>})</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>%{"be" => 2, "not" => 1, "or" => 1, "to" => 2}
+%{4 => ["Nara"], 5 => ["Kyoto", "Osaka"]}
+[[1, 2], [3, 4], [5]]
+[1, 4, 16, 64]
+[{1, :a}, {1, :b}, {3, :a}, {3, :b}]
+%{a: 10, b: 20}</samp></pre></figure></section><section class="lesson"><h2>Đọc dữ liệu nhị phân</h2><p>Pattern matching của Elixir đi được tới từng bit, nên đọc header ảnh hay gói tin mạng chỉ cần một dòng. Đây là di sản từ Erlang, vốn viết cho tổng đài điện thoại.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>packet = &lt;&lt;<i class="n">4</i>::<i class="n">4</i>, <i class="n">5</i>::<i class="n">4</i>, <i class="n">1500</i>::<i class="n">16</i>, <i class="s">"hello"</i>>>
+&lt;&lt;version::<i class="n">4</i>, header::<i class="n">4</i>, length::<i class="n">16</i>, body::binary>> = packet
+IO.<i class="f">inspect</i>({version, header, length, body})
+<i class="s">"GET "</i> &lt;> path = <i class="s">"GET /home"</i>
+IO.<i class="f">puts</i>(path)
+&lt;&lt;r, g, b>> = <i class="t">Base</i>.decode16!(<i class="s">"FF8000"</i>)
+IO.<i class="f">inspect</i>([r, g, b])
+IO.<i class="f">inspect</i>({<i class="t">String</i>.<i class="f">length</i>(<i class="s">"Hà Nội"</i>), <i class="f">byte_size</i>(<i class="s">"Hà Nội"</i>)})</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>{4, 5, 1500, "hello"}
+/home
+[255, 128, 0]
+{6, 9}</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Process và dự án</h2>
+  <section class="lesson"><h2>Process</h2><p>Process của BEAM nhẹ hơn thread rất nhiều, không chia sẻ bộ nhớ, chỉ gửi tin nhắn cho nhau. <code>Task</code> chạy việc song song và lấy kết quả.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>parent = <i class="f">self</i>()
+<i class="f">spawn</i>(<i class="k">fn</i> -> <i class="f">send</i>(parent, {:result, <i class="t">Enum</i>.<i class="f">sum</i>(<i class="n">1..100</i>)}) <i class="k">end</i>)
+<i class="k">receive</i> <i class="k">do</i>
+  {:result, n} -> IO.<i class="f">puts</i>(<i class="s">"got #{n}"</i>)
+after
+  <i class="n">1000</i> -> IO.<i class="f">puts</i>(<i class="s">"timed out"</i>)
+<i class="k">end</i>
+<i class="n">1..4</i>
+|> <i class="t">Task</i>.<i class="f">async_stream</i>(<i class="k">fn</i> n -> <i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">10</i>); n * n <i class="k">end</i>)
+|> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> {:ok, n} -> n <i class="k">end</i>)
+|> IO.<i class="f">inspect</i>()</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>got 5050
+[1, 4, 9, 16]</samp></pre></figure></section><section class="lesson"><h2>GenServer</h2><p>Khuôn mẫu cho process giữ trạng thái. <code>call</code> chờ trả lời, <code>cast</code> thì không. Tin nhắn được xử lý lần lượt nên không cần khóa.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Counter</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">GenServer</i>
+  <i class="k">def</i> <i class="f">start_link</i>(n), do: <i class="t">GenServer</i>.<i class="f">start_link</i>(__MODULE__, n, name: __MODULE__)
+  <i class="k">def</i> <i class="f">add</i>(n), do: <i class="t">GenServer</i>.<i class="f">cast</i>(__MODULE__, {:add, n})
+  <i class="k">def</i> value, do: <i class="t">GenServer</i>.<i class="f">call</i>(__MODULE__, :value)
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">init</i>(n), do: {:ok, n}
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">handle_cast</i>({:add, n}, state), do: {:noreply, state + n}
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">handle_call</i>(:value, _from, state), do: {:reply, state, state}
+<i class="k">end</i>
+{:ok, _pid} = <i class="t">Counter</i>.<i class="f">start_link</i>(<i class="n">10</i>)
+<i class="t">Counter</i>.<i class="f">add</i>(<i class="n">5</i>)
+<i class="t">Counter</i>.<i class="f">add</i>(<i class="n">1</i>)
+IO.<i class="f">puts</i>(<i class="t">Counter</i>.<i class="f">value</i>())</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>16</samp></pre></figure></section><section class="lesson"><h2>Supervisor</h2><p>Triết lý là cứ để lỗi xảy ra: process hỏng thì supervisor khởi động lại từ trạng thái sạch, thay vì viết code phòng thủ khắp nơi.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Worker</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">Agent</i>
+  <i class="k">def</i> <i class="f">start_link</i>(_), do: <i class="t">Agent</i>.<i class="f">start_link</i>(<i class="k">fn</i> -> <i class="n">0</i> <i class="k">end</i>, name: __MODULE__)
+<i class="k">end</i>
+{:ok, _} = <i class="t">Supervisor</i>.<i class="f">start_link</i>([<i class="t">Worker</i>], strategy: :one_for_one)
+<i class="t">Agent</i>.<i class="f">update</i>(<i class="t">Worker</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">5</i>))
+old = <i class="t">Process</i>.<i class="f">whereis</i>(<i class="t">Worker</i>)
+IO.<i class="f">puts</i>(<i class="t">Agent</i>.<i class="f">get</i>(<i class="t">Worker</i>, &amp; &amp;<i class="n">1</i>))
+<i class="t">Process</i>.<i class="f">exit</i>(old, :kill)
+<i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">50</i>)
+IO.<i class="f">puts</i>(<i class="s">"restarted: #{Process.whereis(Worker) != old}, state: #{Agent.get(Worker, &amp; &amp;1)}"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>5
+restarted: true, state: 0</samp></pre></figure></section><section class="lesson"><h2>Mix và Phoenix</h2><p>Mix tạo dự án, tải thư viện từ Hex, chạy test. Phoenix là web framework chính; LiveView làm giao diện thời gian thực mà gần như không viết JavaScript.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mix <i class="k">new</i> app
+mix deps.get
+mix test
+mix phx.new shop
+mix phx.server</code></pre></figure><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">ShopWeb</i>.<i class="t">CounterLive</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">ShopWeb</i>, :live_view
+  <i class="k">def</i> <i class="f">mount</i>(_params, _session, socket), do: {:ok, <i class="f">assign</i>(socket, count: <i class="n">0</i>)}
+  <i class="k">def</i> <i class="f">handle_event</i>(<i class="s">"add"</i>, _params, socket) <i class="k">do</i>
+    {:noreply, <i class="f">update</i>(socket, :count, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>))}
+  <i class="k">end</i>
+  <i class="k">def</i> <i class="f">render</i>(assigns) <i class="k">do</i>
+    ~H<i class="s">"""
+    &lt;p>Count: {@count}&lt;/p>
+    &lt;button phx-click="add">Add&lt;/button>
+    """</i>
+  <i class="k">end</i>
+<i class="k">end</i></code></pre></figure></section><section class="lesson"><h2>Chạy song song với Task</h2><p><code>Task.async_stream</code> chia việc cho nhiều process, giới hạn số lượng cùng chạy và vẫn trả kết quả đúng thứ tự. Chỉ cần một việc thì <code>Task.async</code> rồi <code>await</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>slow = <i class="k">fn</i> n ->
+  <i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">50</i>)
+  n * n
+<i class="k">end</i>
+{time, result} =
+  :timer.<i class="f">tc</i>(<i class="k">fn</i> ->
+    <i class="n">1..8</i>
+    |> <i class="t">Task</i>.<i class="f">async_stream</i>(slow, max_concurrency: <i class="n">8</i>)
+    |> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> {:ok, value} -> value <i class="k">end</i>)
+  <i class="k">end</i>)
+IO.<i class="f">inspect</i>(result)
+IO.<i class="f">puts</i>(<i class="k">if</i> time &lt; <i class="n">300_000</i>, do: <i class="s">"ran together"</i>, <i class="k">else</i>: <i class="s">"one by one"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1, 4, 9, 16, 25, 36, 49, 64]
+ran together</samp></pre></figure></section><section class="lesson"><h2>Agent giữ trạng thái</h2><p>Dữ liệu Elixir không sửa được, nên trạng thái chung nằm trong một process. <code>Agent</code> là cách ngắn nhất cho việc đó; cần thêm logic thì dùng GenServer. Mọi lần cập nhật đi qua lần lượt nên không bị tranh nhau.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>{:ok, counter} = <i class="t">Agent</i>.<i class="f">start_link</i>(<i class="k">fn</i> -> %{} <i class="k">end</i>)
+<i class="n">1..100</i>
+|> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> n ->
+  <i class="t">Task</i>.<i class="f">async</i>(<i class="k">fn</i> ->
+    <i class="t">Agent</i>.<i class="f">update</i>(counter, <i class="k">fn</i> m -> <i class="t">Map</i>.<i class="f">update</i>(m, <i class="f">rem</i>(n, <i class="n">2</i>), <i class="n">1</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>)) <i class="k">end</i>)
+  <i class="k">end</i>)
+<i class="k">end</i>)
+|> <i class="t">Enum</i>.<i class="f">each</i>(&amp;<i class="t">Task</i>.await/<i class="n">1</i>)
+IO.<i class="f">inspect</i>(<i class="t">Agent</i>.<i class="f">get</i>(counter, &amp; &amp;<i class="n">1</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>%{0 => 50, 1 => 50}</samp></pre></figure></section>
+      <nav class="turn"><a href="clojure.html">Ga trước<b>Clojure</b></a><a href="erlang.html">Ga sau<b>Erlang</b></a></nav></div>
+</article>
+</body>
+</html>

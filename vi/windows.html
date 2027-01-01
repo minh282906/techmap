@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows | Bản đồ công nghệ</title>
+  <meta name="description" content="Hệ điều hành phổ biến nhất trên máy tính cá nhân.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/windows.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/windows.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/windows.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Windows | Bản đồ công nghệ">
+  <meta property="og:description" content="Hệ điều hành phổ biến nhất trên máy tính cá nhân.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/windows.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-he-dieu-hanh">Hệ điều hành</a><span aria-current="page">Windows</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Windows</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/windows11/windows11-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウィンドウズ</p>
+      <p class="lead">Hệ điều hành phổ biến nhất trên máy tính cá nhân.</p>
+<p class="open-app"><a href="../#doc-windows">Mở ga này trên bản đồ công nghệ</a> <a href="../en/windows.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Kernel NT với Win32, .NET, WinUI. WSL2 chạy kernel Linux thật trong VM nhẹ. Quản trị bằng PowerShell, Group Policy, Active Directory.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Windows cho dev</a><p>WSL 2; Biến môi trường và cổng; Những khác biệt hay gặp</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Windows dùng kernel NT, ứng dụng thường gọi qua Win32 API. Cấu hình hệ thống nằm trong registry. WSL2 chạy kernel Linux thật trong máy ảo nhẹ, nên Docker và công cụ Linux hoạt động gần như bản gốc.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khi dùng WSL2, để mã nguồn trong hệ thống file của Linux vì truy cập /mnt/c chậm hơn nhiều. Khác biệt CRLF và LF hay làm hỏng script, hãy khai báo trong .gitattributes.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wsl --install -d <i class="t">Ubuntu</i>
+<i class="t">Get</i>-<i class="t">NetTCPConnection</i> -<i class="t">State</i> <i class="t">Listen</i> | <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">LocalPort</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Phát triển .NET, game, phần mềm desktop doanh nghiệp.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chạy container Linux trên server production.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Thị phần desktop lớn nhất, nền tảng game chính</li><li>WSL2 cho toolchain Linux</li><li>Active Directory, Group Policy cho doanh nghiệp</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>I/O qua ranh giới WSL2 và NTFS chậm</li><li>License server trả phí</li><li>CRLF, path khác chuẩn POSIX</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>OS desktop và server của Microsoft, kernel NT</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>NT kernel, Win32 API, registry, PowerShell, WSL2, Active Directory, IIS, NTFS</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.microsoft.com/windows" target="_blank" rel="noopener">www.microsoft.com/windows</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Windows</dt><dd><a href="msys2.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="pwsh.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a><a href="winget.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a><a href="chocolatey.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>19</b></span><span>Chocolatey</span></a><a href="windows-terminal.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>25</b></span><span>Windows Terminal</span></a><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a><a href="flutter.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a><a href="electron.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a><a href="tauri.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a><a href="qt.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a><a href="microsoft-store.html"><span style="--c:#e86c4c" class="code" aria-hidden="true">P<b>04</b></span><span>Microsoft Store</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Windows khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="macos.html"><span class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></th>
+        <td data-l="Chọn Windows khi">Cần nhiều lựa chọn phần cứng, game, GPU NVIDIA</td><td data-l="Chọn macOS khi">Phải build app iOS, macOS, muốn terminal Unix sẵn có</td></tr><tr><th scope="row"><a href="linux.html"><span class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></th>
+        <td data-l="Chọn Windows khi">Game, phần mềm doanh nghiệp, .NET desktop, thêm Linux qua WSL</td><td data-l="Chọn Linux (Ubuntu) khi">Server, container, công cụ dev mã nguồn mở</td></tr><tr><th scope="row"><a href="linux-mint.html"><span class="code" aria-hidden="true">O<b>02</b></span><span>Linux Mint</span></a></th>
+        <td data-l="Chọn Windows khi">Cần Office, Photoshop, game chống gian lận</td><td data-l="Chọn Linux Mint khi">Máy cũ, muốn miễn phí, tự chủ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Windows cho dev</h2>
+  <section class="lesson"><h2>WSL 2</h2><p>WSL chạy Linux thật trong máy ảo nhẹ. Lưu code trong ổ của Linux, vì đọc ghi qua <code>/mnt/c</code> chậm hơn nhiều. Giới hạn RAM trong <code>.wslconfig</code>.</p><figure><figcaption>Windows</figcaption><pre tabindex="0"><code>wsl --install -d <i class="t">Ubuntu</i>
+wsl --list --verbose
+wsl --shutdown</code></pre></figure><figure><figcaption>Windows</figcaption><pre tabindex="0"><code><i class="c"># %UserProfile%\.wslconfig</i>
+[wsl2]
+memory=8GB
+networkingMode=mirrored</code></pre></figure></section><section class="lesson"><h2>Biến môi trường và cổng</h2><p>Biến đặt bằng <code>$env:</code> chỉ sống trong cửa sổ hiện tại. Đổi PATH lâu dài thì đặt ở mức User rồi mở terminal mới.</p><figure><figcaption>Windows</figcaption><pre tabindex="0"><code>$env:NODE_ENV = <i class="s">'development'</i>
+$path = [<i class="t">Environment</i>]::<i class="f">GetEnvironmentVariable</i>(<i class="s">'Path'</i>, <i class="s">'User'</i>)
+[<i class="t">Environment</i>]::<i class="f">SetEnvironmentVariable</i>(<i class="s">'Path'</i>, <i class="s">"$path;C:\Tools"</i>, <i class="s">'User'</i>)
+<i class="t">Get</i>-<i class="t">NetTCPConnection</i> -<i class="t">LocalPort</i> <i class="n">3000</i> -<i class="t">State</i> <i class="t">Listen</i> | <i class="t">Select</i>-<i class="t">Object</i> <i class="t">OwningProcess</i>
+<i class="t">Stop</i>-<i class="t">Process</i> -<i class="t">Id</i> <i class="n">1234</i></code></pre></figure></section><section class="lesson"><h2>Những khác biệt hay gặp</h2><p>Dòng kết thúc CRLF làm script Linux lỗi, nên commit <code>.gitattributes</code>. Đường dẫn dài hơn 260 ký tự cần bật hỗ trợ riêng. Tên file không phân biệt hoa thường, code chạy trên máy bạn có thể lỗi trên Linux.</p><figure><figcaption>Windows</figcaption><pre tabindex="0"><code>* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git config --global core.longpaths <i class="k">true</i></code></pre></figure></section>
+      <nav class="turn"><a href="firefox.html">Ga trước<b>Gecko</b></a><a href="macos.html">Ga sau<b>macOS</b></a></nav></div>
+</article>
+</body>
+</html>

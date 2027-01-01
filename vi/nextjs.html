@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next.js | Bản đồ công nghệ</title>
+  <meta name="description" content="React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/nextjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/nextjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nextjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Next.js | Bản đồ công nghệ">
+  <meta property="og:description" content="React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/nextjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">Next.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Next.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nextjs/nextjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネクストジェイエス</p>
+      <p class="lead">React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.</p>
+<p class="open-app"><a href="../#doc-nextjs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nextjs.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">File-based routing, React Server Components, streaming SSR, SSG và ISR trong một framework. Server Actions và Route Handlers chạy logic phía server.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">App Router</a><p>File và route; Server và Client Component; Server Action và cache</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Với App Router, component mặc định là Server Component: chạy trên server và không gửi JavaScript của nó xuống trình duyệt. Component có "use client" mới được hydrate. Mỗi route có thể dựng tĩnh lúc build, dựng theo request, hoặc làm mới định kỳ (ISR).</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đặt "use client" ở component lá, đừng đặt ở layout. Biến môi trường có tiền tố NEXT_PUBLIC_ sẽ lộ ra trình duyệt. Quy tắc cache khác nhau giữa các phiên bản lớn, hãy đọc đúng tài liệu phiên bản đang dùng.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>app/users/page.tsx</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> <i class="f">Page</i>() {
+  <i class="k">const</i> users = <i class="k">await</i> db.user.<i class="f">findMany</i>(); <i class="c">// runs on the server</i>
+  <i class="k">return</i> &lt;ul>{users.<i class="f">map</i>((u) => &lt;li key={u.id}>{u.name}&lt;/li>)}&lt;/ul>;
+}</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web app React cần SEO, dữ liệu động và backend nhẹ.</dd></div><div><dt>Không nên dùng khi</dt><dd>SPA nội bộ không cần SSR: Vite đơn giản hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chọn SSR, SSG, ISR theo từng route</li><li>Server Components giảm JavaScript gửi xuống client</li><li>Tối ưu ảnh, font, code splitting sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mô hình cache phức tạp, thay đổi qua từng bản lớn</li><li>Self-host thiếu một số tiện ích có trên Vercel</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Meta-framework full-stack trên React</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>SSR, SSG, ISR, App Router, Server Components, Server Actions, file-based routing, edge runtime</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://nextjs.org" target="_blank" rel="noopener">nextjs.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Dựa trên</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Next.js để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ai-sdk.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Dùng Next.js để">dựng trang và route gọi model ở server</td><td data-l="Dùng AI SDK để">gắn chat và AI vào trang</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Next.js khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nuxt.html"><span class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a></th>
+        <td data-l="Chọn Next.js khi">Đội dùng React</td><td data-l="Chọn Nuxt khi">Đội dùng Vue</td></tr><tr><th scope="row"><a href="remix.html"><span class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a></th>
+        <td data-l="Chọn Next.js khi">Cần Server Components, ISR, tối ưu ảnh có sẵn</td><td data-l="Chọn React Router khi">Muốn bám Request, Response chuẩn web, tự host không vướng</td></tr><tr><th scope="row"><a href="astro.html"><span class="code" aria-hidden="true">F<b>19</b></span><span>Astro</span></a></th>
+        <td data-l="Chọn Next.js khi">Ứng dụng có đăng nhập, dữ liệu động</td><td data-l="Chọn Astro khi">Blog, docs, landing page gửi ít JavaScript</td></tr><tr><th scope="row"><a href="sveltekit.html"><span class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></th>
+        <td data-l="Chọn Next.js khi">Dùng React, cần nhiều thư viện</td><td data-l="Chọn SvelteKit khi">Thích Svelte, muốn trang nhẹ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: App Router</h2>
+  <section class="lesson"><h2>File và route</h2><p>Thư mục trong <code>app/</code> là URL, <code>page.tsx</code> là trang, <code>layout.tsx</code> bọc các trang con và giữ nguyên khi chuyển trang. <code>[id]</code> là tham số, và <code>params</code> là Promise nên phải <code>await</code>.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="c">// app/posts/[id]/page.tsx</i>
+<i class="k">import</i> { notFound } <i class="k">from</i> <i class="s">"next/navigation"</i>;
+<i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> <i class="f">Page</i>({ params }: { params: <i class="t">Promise</i>&lt;{ id: string }> }) {
+  <i class="k">const</i> { id } = <i class="k">await</i> params;
+  <i class="k">const</i> post = <i class="k">await</i> db.post.<i class="f">findUnique</i>({ where: { id } });
+  <i class="k">if</i> (!post) <i class="f">notFound</i>();
+  <i class="k">return</i> &lt;article>&lt;h1>{post.title}&lt;/h1>{post.body}&lt;/article>;
+}</code></pre></figure></section><section class="lesson"><h2>Server và Client Component</h2><p>Component mặc định chạy ở server: đọc database được, không gửi JavaScript xuống. Cần state, sự kiện hoặc API trình duyệt thì thêm <code>"use client"</code>. Đặt ranh giới này càng gần lá càng tốt.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="s">"use client"</i>;
+<i class="k">import</i> { useState } <i class="k">from</i> <i class="s">"react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">LikeButton</i>({ initial }: { initial: number }) {
+  <i class="k">const</i> [likes, setLikes] = <i class="f">useState</i>(initial);
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">setLikes</i>(likes + <i class="n">1</i>)}>{likes}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Server Action và cache</h2><p>Server Action là hàm server gọi được từ form. Nó là một endpoint công khai, nên phải kiểm tra đăng nhập và dữ liệu ngay trong hàm. Sửa xong thì <code>revalidatePath</code> để trang lấy dữ liệu mới.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="s">"use server"</i>;
+<i class="k">import</i> { revalidatePath } <i class="k">from</i> <i class="s">"next/cache"</i>;
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">addPost</i>(form: <i class="t">FormData</i>) {
+  <i class="k">const</i> user = <i class="k">await</i> <i class="f">requireUser</i>();
+  <i class="k">const</i> title = <i class="f">String</i>(form.<i class="f">get</i>(<i class="s">"title"</i>) ?? <i class="s">""</i>).<i class="f">trim</i>();
+  <i class="k">if</i> (!title) <i class="k">return</i> { error: <i class="s">"Title is required"</i> };
+  <i class="k">await</i> db.post.<i class="f">create</i>({ data: { title, authorId: user.id } });
+  <i class="f">revalidatePath</i>(<i class="s">"/posts"</i>);
+}</code></pre></figure></section>
+      <nav class="turn"><a href="jquery.html">Ga trước<b>jQuery</b></a><a href="nuxt.html">Ga sau<b>Nuxt</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolidJS | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/solidjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/solidjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="SolidJS | Bản đồ công nghệ">
+  <meta property="og:description" content="Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/solidjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-giao-dien-web">Frontend</a><span aria-current="page">SolidJS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SolidJS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidjs/solidjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ソリッド</p>
+      <p class="lead">Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.</p>
+<p class="open-app"><a href="../#doc-solidjs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/solidjs.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Dùng JSX nhưng component chỉ chạy một lần. Signal cập nhật đúng DOM node liên quan nên không cần virtual DOM.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SolidJS</a><p>Signal; Danh sách và điều kiện; Store</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Compiler biến JSX thành lệnh tạo DOM kèm effect. Khi effect đọc một signal, nó tự đăng ký vào signal đó và chạy lại khi giá trị đổi.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đọc props trực tiếp qua props.x, không destructure. Dùng component Show và For thay cho toán tử ba ngôi và map để tránh tạo lại DOM.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>UI cập nhật dày đặc, widget cần nhẹ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Cần kho component và nhân sự dồi dào: React.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hiệu năng cập nhật hàng đầu</li><li>Fine-grained signal, không cần memo</li><li>Bundle nhỏ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Hệ sinh thái nhỏ</li><li>Giống React nhưng destructure props làm mất reactivity</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện UI dùng signal, không virtual DOM</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>signal, createEffect, JSX, no virtual DOM, SolidStart</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.solidjs.com" target="_blank" rel="noopener">www.solidjs.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn SolidJS khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Chọn SolidJS khi">Thích JSX nhưng cần cập nhật DOM chính xác, không re-render component</td><td data-l="Chọn React khi">Cần sự ổn định và thư viện có sẵn</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Chọn SolidJS khi">Muốn JSX và signal, hiệu năng cập nhật là ưu tiên</td><td data-l="Chọn Vue khi">Muốn template và tài liệu đầy đủ</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Chọn SolidJS khi">Quen React, muốn giữ JSX</td><td data-l="Chọn Svelte khi">Thích viết gần HTML, dùng SvelteKit</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng SolidJS</h2>
+  <section class="lesson"><h2>Signal</h2><p>Component chỉ chạy một lần. Đọc signal bằng cách gọi hàm, nơi nào gọi thì chỉ nơi đó cập nhật. Đọc ngoài JSX hoặc effect thì giá trị không được theo dõi.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Counter</i>() {
+  <i class="k">const</i> [count, setCount] = <i class="f">createSignal</i>(<i class="n">0</i>);
+  <i class="k">const</i> double = () => <i class="f">count</i>() * <i class="n">2</i>;
+  <i class="f">createEffect</i>(() => console.<i class="f">log</i>(<i class="s">"count is"</i>, <i class="f">count</i>()));
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">setCount</i>((c) => c + <i class="n">1</i>)}>{<i class="f">count</i>()} / {<i class="f">double</i>()}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Danh sách và điều kiện</h2><p>Dùng <code>For</code> và <code>Show</code> thay cho <code>map</code> và <code>&amp;&amp;</code> để DOM được giữ lại. Không destructure props vì sẽ mất tính phản ứng.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">List</i>(props) {
+  <i class="k">return</i> (
+    &lt;<i class="t">Show</i> when={props.items.length} fallback={&lt;p><i class="t">Empty</i>&lt;/p>}>
+      &lt;ul>&lt;<i class="t">For</i> each={props.items}>{(item) => &lt;li>{item.name}&lt;/li>}&lt;/<i class="t">For</i>>&lt;/ul>
+    &lt;/<i class="t">Show</i>>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Store</h2><p>Store dành cho object lồng nhau, cập nhật đúng một trường mà không render lại cả danh sách.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">const</i> [state, setState] = <i class="f">createStore</i>({ todos: [{ id: <i class="n">1</i>, done: <i class="k">false</i> }] });
+<i class="f">setState</i>(<i class="s">"todos"</i>, (t) => t.id === <i class="n">1</i>, <i class="s">"done"</i>, <i class="k">true</i>);
+<i class="f">setState</i>(<i class="s">"todos"</i>, state.todos.length, { id: <i class="n">2</i>, done: <i class="k">false</i> });</code></pre></figure></section>
+      <nav class="turn"><a href="svelte.html">Ga trước<b>Svelte</b></a><a href="alpinejs.html">Ga sau<b>Alpine.js</b></a></nav></div>
+</article>
+</body>
+</html>

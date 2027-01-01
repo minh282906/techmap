@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streamlit | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết Python, ra ngay trang web có nút bấm, biểu đồ.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/streamlit.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/streamlit.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/streamlit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Streamlit | Bản đồ công nghệ">
+  <meta property="og:description" content="Viết Python, ra ngay trang web có nút bấm, biểu đồ.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/streamlit.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Streamlit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Streamlit</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/streamlit/streamlit-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ストリームリット</p>
+      <p class="lead">Viết Python, ra ngay trang web có nút bấm, biểu đồ.</p>
+<p class="open-app"><a href="../#doc-streamlit">Mở ga này trên bản đồ công nghệ</a> <a href="../en/streamlit.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Viết từ trên xuống như script thường, mỗi dòng là một thành phần trên trang. Không cần HTML, CSS, JavaScript. Hay dùng để làm dashboard và demo model.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Streamlit</a><p>App đầu tiên; Không đọc lại dữ liệu mỗi lần bấm; Khung chat</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Trình duyệt giữ kết nối WebSocket với server. Khi bạn bấm, script chạy lại từ đầu với giá trị mới, rồi chỉ phần thay đổi được gửi về.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bọc phần đọc dữ liệu bằng st.cache_data để không đọc lại mỗi lần bấm. Giữ giá trị giữa các lần chạy bằng session_state. Để khóa API trong secrets, đừng ghi vào code.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dashboard nội bộ, demo model, công cụ cho nhóm.</dd></div><div><dt>Không nên dùng khi</dt><dd>Web cho khách hàng, giao diện phức tạp: React và một backend.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Có giao diện sau vài phút</li><li>Chỉ cần biết Python</li><li>Có chỗ đăng app miễn phí</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mỗi lần bấm là chạy lại cả script</li><li>Khó làm giao diện theo ý riêng</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Biến script Python thành web app</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>widget, rerun, session_state, cache_data, cache_resource, fragment, st.dataframe, Community Cloud</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.streamlit.io" target="_blank" rel="noopener">docs.streamlit.io</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Streamlit khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gradio.html"><span class="code" aria-hidden="true">L<b>21</b></span><span>Gradio</span></a></th>
+        <td data-l="Chọn Streamlit khi">Dashboard, app nhiều phần</td><td data-l="Chọn Gradio khi">Demo một model: đưa vào, lấy ra</td></tr><tr><th scope="row"><a href="django.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Chọn Streamlit khi">Công cụ nội bộ, làm trong một buổi</td><td data-l="Chọn Django khi">Web có tài khoản, dữ liệu, nhiều trang</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Streamlit</h2>
+  <section class="lesson"><h2>App đầu tiên</h2><p>Lưu thành <code>app.py</code>. Kéo thanh trượt là bảng tự lọc lại.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> streamlit <i class="k">as</i> st
+st.<i class="f">title</i>(<i class="s">"Orders"</i>)
+df = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Da Nang"</i>], <i class="s">"total"</i>: [<i class="n">50</i>, <i class="n">20</i>, <i class="n">35</i>]})
+limit = st.<i class="f">slider</i>(<i class="s">"Minimum total"</i>, <i class="n">0</i>, <i class="n">60</i>, <i class="n">10</i>)
+st.<i class="f">dataframe</i>(df[df[<i class="s">"total"</i>] >= limit])
+st.<i class="f">bar_chart</i>(df, x=<i class="s">"city"</i>, y=<i class="s">"total"</i>)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install streamlit
+streamlit run app.py</code></pre></figure></section><section class="lesson"><h2>Không đọc lại dữ liệu mỗi lần bấm</h2><p><code>ttl</code> là thời gian giữ kết quả, tính bằng giây.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> streamlit <i class="k">as</i> st
+@st.<i class="f">cache_data</i>(ttl=<i class="n">600</i>)
+<i class="k">def</i> <i class="f">load</i>(path):
+    <i class="k">return</i> pd.<i class="f">read_csv</i>(path)
+df = <i class="f">load</i>(<i class="s">"orders.csv"</i>)
+st.<i class="f">metric</i>(<i class="s">"Orders"</i>, <i class="f">len</i>(df))</code></pre></figure></section><section class="lesson"><h2>Khung chat</h2><p><code>session_state</code> giữ tin nhắn cũ, vì script chạy lại từ đầu sau mỗi lần gửi.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> streamlit <i class="k">as</i> st
+<i class="k">if</i> <i class="s">"messages"</i> <i class="k">not</i> <i class="k">in</i> st.session_state:
+    st.session_state.messages = []
+<i class="k">if</i> prompt := st.<i class="f">chat_input</i>(<i class="s">"Ask something"</i>):
+    st.session_state.messages.<i class="f">append</i>((<i class="s">"user"</i>, prompt))
+    st.session_state.messages.<i class="f">append</i>((<i class="s">"assistant"</i>, f<i class="s">"You said: {prompt}"</i>))
+<i class="k">for</i> role, text <i class="k">in</i> st.session_state.messages:
+    st.<i class="f">chat_message</i>(role).<i class="f">write</i>(text)</code></pre></figure></section>
+      <nav class="turn"><a href="mlflow.html">Ga trước<b>MLflow</b></a><a href="gradio.html">Ga sau<b>Gradio</b></a></nav></div>
+</article>
+</body>
+</html>

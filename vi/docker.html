@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker | Bản đồ công nghệ</title>
+  <meta name="description" content="Đóng app cùng mọi thứ nó cần vào một hộp, đem sang máy nào cũng chạy như nhau.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/docker.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/docker.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/docker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Docker | Bản đồ công nghệ">
+  <meta property="og:description" content="Đóng app cùng mọi thứ nó cần vào một hộp, đem sang máy nào cũng chạy như nhau.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/docker.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Docker</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Docker</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/docker/docker-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ドッカー</p>
+      <p class="lead">Đóng app cùng mọi thứ nó cần vào một hộp, đem sang máy nào cũng chạy như nhau.</p>
+<p class="open-app"><a href="../#doc-docker">Mở ga này trên bản đồ công nghệ</a> <a href="../en/docker.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Build image nhiều layer bằng BuildKit, chạy container qua containerd và runc với namespace, cgroup. Compose khai báo nhiều service trên một host.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Image và container</a><p>Chạy container; Dockerfile; Volume và .dockerignore</p></li><li><a class="" href="#chuong-2">Compose và production</a><p>Docker Compose; Dừng đúng cách và bí mật khi build; Build nhiều kiến trúc</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Đọc một file Compose; Lệnh xóa dữ liệu; Container không chạy</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Container là process bình thường trên máy chủ, được cô lập bằng namespaces và giới hạn tài nguyên bằng cgroups. Image gồm nhiều layer chỉ đọc, mỗi lệnh trong Dockerfile có thể tạo một layer và được cache. Trên Windows và Mac, container Linux chạy trong một máy ảo nhẹ.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chép file khai báo thư viện trước, mã nguồn sau, để tận dụng cache. Dữ liệu ghi trong container sẽ mất khi xóa, phải dùng volume. Không chạy bằng root và không COPY secret vào image. Port publish bằng -p có thể vượt qua ufw.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Dockerfile</figcaption><pre tabindex="0"><code><i class="k">FROM</i> python:<i class="n">3.13</i>-slim
+<i class="k">WORKDIR</i> /app
+<i class="k">COPY</i> requirements.txt .
+<i class="k">RUN</i> pip install --no-cache-dir -r requirements.txt
+<i class="k">COPY</i> . .
+<i class="k">RUN</i> useradd app
+USER app
+<i class="k">CMD</i> [<i class="s">"uvicorn"</i>, <i class="s">"main:app"</i>, <i class="s">"--host"</i>, <i class="s">"0.0.0.0"</i>, <i class="s">"--port"</i>, <i class="s">"8000"</i>]</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Đóng gói service, môi trường dev, CI, deploy một host bằng Compose.</dd></div><div><dt>Không nên dùng khi</dt><dd>Điều phối nhiều node với autoscaling: Kubernetes.</dd></div><div><dt>Lưu ý</dt><dd>Virtual machine: container dùng chung kernel với host, VM có kernel riêng trên hypervisor.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Môi trường reproducible từ dev tới production</li><li>Hệ sinh thái image và Compose lớn nhất</li><li>Layer cache, multi-stage build</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Daemon chạy quyền root theo mặc định</li><li>Docker Desktop cần license trả phí ở doanh nghiệp lớn</li><li>macOS và Windows phải chạy qua VM</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Nền tảng build và chạy container OCI</dd></div><div><dt>License</dt><dd>Apache-2.0 (Engine)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>image, container, layer, Dockerfile, multi-stage build, registry, volume, bridge network, Compose, OCI, namespaces/cgroups</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.docker.com" target="_blank" rel="noopener">www.docker.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Định dạng file</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div><div><dt>Các ga dựa trên Docker</dt><dd><a href="orbstack.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a><a href="coolify.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>13</b></span><span>Coolify</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="traefik.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Docker để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Dùng Docker để">Đóng gói app thành image</td><td data-l="Dùng GitHub Actions để">Tự build và đẩy image mỗi lần push</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Docker khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Chọn Docker khi">Đội cần Compose, tài liệu và hệ sinh thái lớn nhất</td><td data-l="Chọn Podman khi">Cần rootless, không daemon, server RHEL, Fedora</td></tr><tr><th scope="row"><a href="kiri.html"><span class="code" aria-hidden="true">C<b>08</b></span><span>Kiri</span></a></th>
+        <td data-l="Chọn Docker khi">Cần độ ổn định cho production</td><td data-l="Chọn Kiri khi">Muốn thử engine nhẹ viết bằng Rust mà vẫn dùng Docker CLI</td></tr><tr><th scope="row"><a href="orbstack.html"><span class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a></th>
+        <td data-l="Chọn Docker khi">Dùng Linux, Windows, hoặc cần đồng nhất cả đội</td><td data-l="Chọn OrbStack khi">Dev trên Mac, muốn ít tốn RAM và pin</td></tr><tr><th scope="row"><a href="kubernetes.html"><span class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></th>
+        <td data-l="Chọn Docker khi">Một host, vài service, chạy bằng Compose là đủ</td><td data-l="Chọn Kubernetes (K8s) khi">Nhiều node, cần autoscaling, rolling update, tự phục hồi</td></tr><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Chọn Docker khi">Chỉ chạy app, khởi động nhanh</td><td data-l="Chọn VirtualBox khi">Cần cả hệ điều hành</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Image và container</h2>
+  <section class="lesson"><h2>Chạy container</h2><p>Image là bản mẫu chỉ đọc, container là tiến trình chạy từ image. <code>-p 127.0.0.1:...</code> chỉ mở cổng cho máy mình, còn <code>-p 5432:5432</code> mở ra mọi địa chỉ mạng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name db -p <i class="n">127.0.0.1</i>:<i class="n">5432</i>:<i class="n">5432</i> -e POSTGRES_PASSWORD=dev -v pgdata:/<i class="k">var</i>/lib/postgresql postgres:<i class="n">18</i>
+docker logs -f db
+docker exec -it db psql -U postgres
+docker stop db &amp;&amp; docker rm db</code></pre></figure></section><section class="lesson"><h2>Dockerfile</h2><p>Mỗi lệnh tạo một layer được cache. Chép file dependency trước rồi mới chép code, sửa code sẽ không phải cài lại. Multi-stage giữ image cuối nhỏ, và chạy bằng user thường thay vì root.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code><i class="k">FROM</i> node:<i class="n">22</i>-slim AS build
+<i class="k">WORKDIR</i> /app
+<i class="k">COPY</i> <i class="k">package</i>*.json ./
+<i class="k">RUN</i> npm ci
+<i class="k">COPY</i> . .
+<i class="k">RUN</i> npm run build &amp;&amp; npm prune --omit=dev
+<i class="k">FROM</i> node:<i class="n">22</i>-slim
+<i class="k">WORKDIR</i> /app
+<i class="k">ENV</i> NODE_ENV=production
+<i class="k">COPY</i> --from=build /app/node_modules ./node_modules
+<i class="k">COPY</i> --from=build /app/dist ./dist
+USER node
+<i class="k">EXPOSE</i> <i class="n">3000</i>
+<i class="k">CMD</i> [<i class="s">"node"</i>, <i class="s">"dist/server.js"</i>]</code></pre></figure></section><section class="lesson"><h2>Volume và .dockerignore</h2><p>Dữ liệu trong container mất khi xóa container, nên để ở volume. <code>.dockerignore</code> giữ <code>node_modules</code> và khóa bí mật ngoài image.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>node_modules
+dist
+.git
+.env*</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker volume ls
+docker system df
+docker image prune</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Compose và production</h2>
+  <section class="lesson"><h2>Docker Compose</h2><p>Các service gọi nhau bằng tên, ở đây <code>api</code> nối tới host <code>db</code>. <code>depends_on</code> kèm <code>service_healthy</code> chờ tới khi database sẵn sàng thật.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  api:
+    build: .
+    ports: [<i class="s">"3000:3000"</i>]
+    environment:
+      DATABASE_URL: postgres://postgres:dev@db:<i class="n">5432</i>/postgres
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:<i class="n">18</i>
+    environment: { POSTGRES_PASSWORD: dev }
+    volumes: [<i class="s">"pgdata:/var/lib/postgresql"</i>]
+    healthcheck:
+      test: [<i class="s">"CMD-SHELL"</i>, <i class="s">"pg_isready -U postgres"</i>]
+      interval: 5s
+volumes:
+  pgdata:</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose up -d --build
+docker compose logs -f api
+docker compose down</code></pre></figure></section><section class="lesson"><h2>Dừng đúng cách và bí mật khi build</h2><p>Dùng <code>CMD</code> dạng mảng để app nhận được SIGTERM. Không truyền token qua <code>ARG</code> vì nó nằm lại trong lịch sử image, dùng secret mount.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code><i class="k">RUN</i> --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker build --secret id=npmrc,src=$HOME/.npmrc -t shop:<i class="n">1.2.0</i> .
+docker run --init --memory 512m --read-only --tmpfs /tmp shop:<i class="n">1.2.0</i></code></pre></figure></section><section class="lesson"><h2>Build nhiều kiến trúc</h2><p>Máy Mac chip ARM build ra image ARM, server x86 không chạy được. Chỉ rõ platform và gắn tag theo phiên bản, đừng chỉ dựa vào <code>latest</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/an/shop:<i class="n">1.2.0</i> --push .
+docker scout cves shop:<i class="n">1.2.0</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Đọc một file Compose</h2><p>Với mỗi service, trả lời bốn câu: image nào, cổng mở cho ai, dữ liệu lưu ở đâu, mật khẩu từ đâu tới. File dưới đây có ba vấn đề: database mở ra Internet, dữ liệu mất khi xóa container, và mật khẩu nằm trong Git.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  db:
+    image: postgres:latest          <i class="c"># which version tomorrow?</i>
+    ports: [<i class="s">"5432:5432"</i>]            <i class="c"># open on every interface</i>
+    environment:
+      POSTGRES_PASSWORD: admin123   <i class="c"># committed to Git</i>
+    <i class="c"># no volume: data is lost with the container</i></code></pre></figure><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  db:
+    image: postgres:<i class="n">18</i>
+    ports: [<i class="s">"127.0.0.1:5432:5432"</i>]
+    env_file: .env                  <i class="c"># listed in .gitignore</i>
+    volumes: [<i class="s">"pgdata:/var/lib/postgresql"</i>]
+volumes:
+  pgdata:</code></pre></figure></section><section class="lesson"><h2>Lệnh xóa dữ liệu</h2><p>AI hay đề nghị <code>down -v</code> hoặc <code>system prune</code> để "làm sạch rồi thử lại". Chữ <code>-v</code> xóa volume, tức là xóa cả database. Xem danh sách trước khi đồng ý.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose down           <i class="c"># containers only, data stays</i>
+docker compose down -v        <i class="c"># deletes the volumes too</i>
+docker volume ls
+docker run --rm -v shop_pgdata:/data -v .:/out alpine tar czf /out/pgdata.tgz /data</code></pre></figure></section><section class="lesson"><h2>Container không chạy</h2><p>Trước khi sửa Dockerfile theo cảm tính, lấy đủ thông tin: mã thoát và log. 137 là hết bộ nhớ hoặc bị kill, 127 là không thấy lệnh, 126 là không có quyền chạy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker ps -a --format <i class="s">"{{.Names}} {{.Status}}"</i>
+docker logs --tail <i class="n">50</i> api
+docker inspect api --format <i class="s">"{{.State.ExitCode}} {{.State.OOMKilled}}"</i>
+docker run --rm -it --entrypoint sh shop</code></pre></figure></section>
+      <nav class="turn"><a href="gitbucket.html">Ga trước<b>GitBucket</b></a><a href="podman.html">Ga sau<b>Podman</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruby | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ viết gọn như câu nói, nổi tiếng nhờ Rails để dựng web nhanh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/ruby.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ruby.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ruby.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Ruby | Bản đồ công nghệ">
+  <meta property="og:description" content="Ngôn ngữ viết gọn như câu nói, nổi tiếng nhờ Rails để dựng web nhanh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/ruby.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Ruby</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ruby</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ruby/ruby-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ルビー</p>
+      <p class="lead">Ngôn ngữ viết gọn như câu nói, nổi tiếng nhờ Rails để dựng web nhanh.</p>
+<p class="open-app"><a href="../#doc-ruby">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ruby.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Ngôn ngữ dynamic typing, mọi giá trị đều là object. Block, mixin và metaprogramming giúp viết DSL gọn. CRuby có YJIT.</p>
+      <section><h2>Lịch sử</h2><p>Yukihiro Matsumoto (Matz) phát hành năm 1995 tại Nhật, với mục tiêu làm lập trình viên thấy vui khi viết code. Ruby nổi tiếng toàn cầu nhờ Ruby on Rails (2004). Bản chính, CRuby, viết bằng C.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Ruby; Chuỗi và symbol; nil và truthy</p></li><li><a class="" href="#chuong-2">Điều kiện, vòng lặp, collection</a><p>if, unless, case; Vòng lặp và block; Array; Hash; Enumerable: xử lý danh sách; Pattern matching với case in</p></li><li><a class="" href="#chuong-3">Phương thức và object</a><p>Phương thức; Class; Kế thừa và module; Lỗi; Metaprogramming; Struct, Data và Comparable; Block, proc, lambda</p></li><li><a class="" href="#chuong-4">Dùng trong dự án thật</a><p>Gem và Bundler; Ruby on Rails</p></li></ol></section>
+      <section><h2>Bản hiện thực</h2><dl><div><dt>CRuby (MRI)</dt><dd>Bản chính thức, có JIT tên YJIT.</dd></div><div><dt>JRuby</dt><dd>Chạy trên JVM, nhiều thread chạy song song thật.</dd></div><div><dt>mruby</dt><dd>Bản nhỏ để nhúng vào chương trình khác.</dd></div></dl></section><section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Web</dt><dd>Ruby on Rails trọn bộ, Sinatra cho ứng dụng nhỏ, Hotwire cho giao diện động.</dd></div><div><dt>Việc chạy nền</dt><dd>Sidekiq dùng Redis, Solid Queue dùng database.</dd></div><div><dt>Test</dt><dd>RSpec, Minitest, Capybara để thử giao diện.</dd></div><div><dt>Công cụ viết bằng Ruby</dt><dd>Homebrew, Jekyll, fastlane.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>CRuby biên dịch mã nguồn ra bytecode chạy trên máy ảo YARV, YJIT dịch phần nóng ra mã máy. GVL chỉ cho một thread chạy Ruby tại một thời điểm, nhưng được nhả khi chờ I/O.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Khóa dependency bằng Gemfile.lock và quản lý phiên bản bằng rbenv hoặc mise. Bật YJIT ở production vì thường giảm latency đáng kể, đổi lại tốn thêm bộ nhớ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web app với Rails, script, DSL cấu hình.</dd></div><div><dt>Không nên dùng khi</dt><dd>ML, xử lý CPU-bound hoặc realtime mật độ cao.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cú pháp biểu cảm, hợp viết DSL</li><li>Hệ sinh thái Rails và RubyGems trưởng thành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>GVL chặn CPU-bound multithreading</li><li>Metaprogramming làm khó static analysis</li><li>Ít dùng ngoài web</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ thông dịch, thuần OOP</dd></div><div><dt>License</dt><dd>Ruby License / BSD-2-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>block, mixin, metaprogramming, RubyGems, Bundler, YJIT, JRuby</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.ruby-lang.org" target="_blank" rel="noopener">www.ruby-lang.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="bundler.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>31</b></span><span>Bundler</span></a><a href="rails.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a><a href="selenium.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>21</b></span><span>Selenium</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Ruby khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Chọn Ruby khi">Dựng web app CRUD nhanh với Rails</td><td data-l="Chọn Python khi">Cần thư viện dữ liệu, AI hoặc một ngôn ngữ dùng được ở nhiều mảng</td></tr><tr><th scope="row"><a href="php.html"><span class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></th>
+        <td data-l="Chọn Ruby khi">Thích làm theo quy ước có sẵn của Rails, đội nhỏ cần ra tính năng nhanh</td><td data-l="Chọn PHP khi">Cần hosting rẻ, CMS có sẵn, nhiều người biết để tuyển</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
+  <section class="lesson"><h2>Chạy Ruby</h2><p>Ruby đề cao code đọc như câu văn. Mọi thứ đều là object, kể cả số. Ngoặc tròn khi gọi phương thức thường bỏ được. <code>irb</code> mở chế độ gõ thử từng dòng.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>name = <i class="s">"Ruby"</i>
+puts <i class="s">"Hello #{name}"</i>
+puts <i class="n">5.</i>even?, <i class="n">3.7.</i>round, -<i class="n">4.</i>abs</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Ruby
+false
+4
+4</samp></pre></figure></section><section class="lesson"><h2>Chuỗi và symbol</h2><p>Nháy kép chèn được <code>#{}</code>, nháy đơn thì không. Symbol <code>:name</code> là tên bất biến, dùng làm khóa. Phương thức kết thúc bằng <code>!</code> thường sửa tại chỗ, bằng <code>?</code> trả về đúng sai.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>city = +<i class="s">"tokyo"</i>
+puts city.upcase, city[<i class="n">0</i>, <i class="n">3</i>], city[-<i class="n">1</i>], city.include?(<i class="s">"ky"</i>)
+city &lt;&lt; <i class="s">"!"</i>
+city.capitalize!
+puts city, city.length
+puts <i class="s">"a,b,c"</i>.<i class="f">split</i>(<i class="s">","</i>).<i class="f">join</i>(<i class="s">"-"</i>), <i class="s">"ab"</i> * <i class="n">2</i>, <i class="f">format</i>(<i class="s">"%05.1f|%03d"</i>, <i class="n">3.14159</i>, <i class="n">7</i>)
+puts :name.class, <i class="s">"42"</i>.to_i + <i class="n">1</i>, <i class="n">7</i> / <i class="n">2</i>, <i class="n">7.</i><i class="f">fdiv</i>(<i class="n">2</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>TOKYO
+tok
+o
+true
+Tokyo!
+6
+a-b-c
+abab
+003.1|007
+Symbol
+43
+3
+3.5</samp></pre></figure></section><section class="lesson"><h2>nil và truthy</h2><p>Chỉ <code>nil</code> và <code>false</code> là sai; <code>0</code> và chuỗi rỗng đều đúng. <code>&amp;.</code> gọi an toàn khi có thể là <code>nil</code>, <code>||=</code> gán nếu đang trống.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>user = <i class="k">nil</i>
+puts user&amp;.name.inspect
+title = user || <i class="s">"guest"</i>
+count ||= <i class="n">10</i>
+puts title, count
+puts <i class="s">"zero is true"</i> <i class="k">if</i> <i class="n">0</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>nil
+guest
+10
+zero is true</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Điều kiện, vòng lặp, collection</h2>
+  <section class="lesson"><h2>if, unless, case</h2><p>Điều kiện đặt được sau câu lệnh. <code>unless</code> là <code>if not</code>. <code>case ... in</code> khớp theo cấu trúc dữ liệu.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>score = <i class="n">72</i>
+grade = <i class="k">case</i> score
+        when <i class="n">80</i>.. <i class="k">then</i> <i class="s">"A"</i>
+        when <i class="n">65...80</i> <i class="k">then</i> <i class="s">"B"</i>
+        <i class="k">else</i> <i class="s">"C"</i>
+        <i class="k">end</i>
+puts grade
+puts <i class="s">"pass"</i> <i class="k">unless</i> score &lt; <i class="n">50</i>
+config = { db: { user: <i class="s">"an"</i>, port: <i class="n">5432</i> } }
+<i class="k">case</i> config
+<i class="k">in</i> { db: { user: <i class="t">String</i> => user, port: <i class="t">Integer</i> => port } } <i class="k">if</i> port > <i class="n">1000</i>
+  puts <i class="s">"#{user} #{port}"</i>
+<i class="k">end</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>B
+pass
+an 5432</samp></pre></figure></section><section class="lesson"><h2>Vòng lặp và block</h2><p>Ruby ít dùng <code>for</code>, thay vào đó gọi phương thức kèm block. Block là đoạn code trong <code>do ... end</code> hoặc <code>{ }</code>, nhận tham số giữa hai dấu gạch đứng.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="n">3.</i>times { |i| print i, <i class="s">" "</i> }
+<i class="n">1.</i><i class="f">step</i>(<i class="n">10</i>, <i class="n">3</i>) { |i| print i, <i class="s">" "</i> }
+%w[a b].each_with_index { |s, i| print i, s, <i class="s">" "</i> }
+n, steps = <i class="n">27</i>, <i class="n">0</i>
+<i class="k">until</i> n == <i class="n">1</i>
+  n = n.even? ? n / <i class="n">2</i> : <i class="n">3</i> * n + <i class="n">1</i>
+  steps += <i class="n">1</i>
+<i class="k">end</i>
+puts steps</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>0 1 2 1 4 7 10 0a 1b 111</samp></pre></figure></section><section class="lesson"><h2>Array</h2><p>Mảng chứa được mọi kiểu. <code>map</code>, <code>select</code>, <code>reject</code>, <code>sum</code>, <code>sort_by</code> có sẵn. <code>&amp;:name</code> là viết gọn cho block chỉ gọi một phương thức.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>nums = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]
+nums &lt;&lt; <i class="n">5</i>
+p nums.sort, nums.first, nums[<i class="n">1</i>..], nums.include?(<i class="n">5</i>)
+p nums.<i class="f">select</i>(&amp;:odd?).map { |n| n * n }, nums.sum, nums.max
+p nums.partition { |n| n > <i class="n">2</i> }, nums.<i class="f">each_slice</i>(<i class="n">2</i>).to_a
+first, *rest = nums
+p first, rest</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1, 2, 3, 5]
+3
+[1, 2, 5]
+true
+[9, 1, 25]
+11
+5
+[[3, 5], [1, 2]]
+[[3, 1], [2, 5]]
+3
+[1, 2, 5]</samp></pre></figure></section><section class="lesson"><h2>Hash</h2><p>Hash giữ thứ tự thêm vào. <code>fetch</code> báo lỗi khi thiếu khóa, <code>[]</code> trả về <code>nil</code>. <code>Hash.new(0)</code> đặt giá trị mặc định.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>user = { name: <i class="s">"An"</i>, age: <i class="n">20</i> }
+user[:city] = <i class="s">"Hue"</i>
+p user[:phone], user.<i class="f">fetch</i>(:phone, <i class="s">"none"</i>), user.keys
+user.each { |key, value| print key, <i class="s">"="</i>, value, <i class="s">" "</i> }
+puts
+count = <i class="t">Hash</i>.<i class="f">new</i>(<i class="n">0</i>)
+<i class="s">"to be or not to be"</i>.split.each { |w| count[w] += <i class="n">1</i> }
+p count, count.max_by { |_, n| n }, user.<i class="f">transform_values</i>(&amp;:to_s)
+p %w[a b a].tally, (<i class="n">1..4</i>).<i class="f">group_by</i>(&amp;:even?)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>nil
+"none"
+[:name, :age, :city]
+name=An age=20 city=Hue 
+{"to" => 2, "be" => 2, "or" => 1, "not" => 1}
+["to", 2]
+{name: "An", age: "20", city: "Hue"}
+{"a" => 2, "b" => 1}
+{false => [1, 3], true => [2, 4]}</samp></pre></figure></section><section class="lesson"><h2>Enumerable: xử lý danh sách</h2><p>Hầu như việc gì trên danh sách cũng có sẵn hàm: <code>group_by</code>, <code>tally</code> để đếm, <code>partition</code> chia đôi, <code>each_slice</code> cắt nhóm, <code>sum</code>, <code>minmax</code>. Viết <code>&amp;:ten</code> khi khối lệnh chỉ gọi đúng một phương thức.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code>cities = %w[<i class="t">Kyoto</i> <i class="t">Nara</i> <i class="t">Osaka</i> <i class="t">Kobe</i>]
+puts cities.<i class="f">group_by</i>(&amp;:size).to_a.inspect
+puts <i class="s">"banana"</i>.chars.tally.sort_by { |c, n| [-n, c] }.inspect
+puts (<i class="n">1..7</i>).<i class="f">each_slice</i>(<i class="n">3</i>).to_a.inspect
+even, odd = (<i class="n">1..6</i>).<i class="f">partition</i>(&amp;:even?)
+puts even.sum, odd.minmax.inspect
+puts cities.each_with_index.map { |c, i| <i class="s">"#{i + 1}.#{c}"</i> }.<i class="f">join</i>(<i class="s">" "</i>)
+puts (<i class="n">1</i>..).lazy.map { _1 * _1 }.<i class="f">select</i>(&amp;:even?).<i class="f">first</i>(<i class="n">3</i>).inspect</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[[5, ["Kyoto", "Osaka"]], [4, ["Nara", "Kobe"]]]
+[["a", 3], ["n", 2], ["b", 1]]
+[[1, 2, 3], [4, 5, 6], [7]]
+12
+[1, 5]
+1.Kyoto 2.Nara 3.Osaka 4.Kobe
+[4, 16, 36]</samp></pre></figure></section><section class="lesson"><h2>Pattern matching với case in</h2><p><code>case ... in</code> khớp theo hình dạng của hash và mảng rồi lấy giá trị ra cùng lúc, rất tiện với JSON. Không nhánh nào khớp và không có <code>else</code> thì báo lỗi.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">describe</i>(event)
+  <i class="k">case</i> event
+  <i class="k">in</i> { type: <i class="s">"click"</i>, at: [x, y] } <i class="k">then</i> <i class="s">"click at #{x},#{y}"</i>
+  <i class="k">in</i> { type: <i class="s">"key"</i>, key: <i class="s">"a"</i>..<i class="s">"z"</i> => key } <i class="k">then</i> <i class="s">"letter #{key}"</i>
+  <i class="k">in</i> { type: <i class="t">String</i> => <i class="k">type</i> } <i class="k">then</i> <i class="s">"other: #{type}"</i>
+  <i class="k">in</i> [] <i class="k">then</i> <i class="s">"empty"</i>
+  <i class="k">end</i>
+<i class="k">end</i>
+puts <i class="f">describe</i>({ type: <i class="s">"click"</i>, at: [<i class="n">3</i>, <i class="n">9</i>] })
+puts <i class="f">describe</i>({ type: <i class="s">"key"</i>, key: <i class="s">"q"</i> })
+puts <i class="f">describe</i>({ type: <i class="s">"scroll"</i>, by: <i class="n">10</i> })
+puts <i class="f">describe</i>([])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>click at 3,9
+letter q
+other: scroll
+empty</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Phương thức và object</h2>
+  <section class="lesson"><h2>Phương thức</h2><p>Giá trị của dòng cuối được trả về tự động. Tham số có tên giúp lời gọi rõ ràng. <code>yield</code> chạy block được truyền vào.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">greet</i>(name, prefix: <i class="s">"Hi"</i>, **extra)
+  <i class="s">"#{prefix} #{name} #{extra.size}"</i>
+<i class="k">end</i>
+puts <i class="f">greet</i>(<i class="s">"An"</i>), <i class="f">greet</i>(<i class="s">"Binh"</i>, prefix: <i class="s">"Yo"</i>, vip: <i class="k">true</i>)
+<i class="k">def</i> <i class="f">timed</i>(label)
+  result = <i class="k">yield</i> <i class="n">10</i>
+  <i class="s">"#{label}: #{result}"</i>
+<i class="k">end</i>
+puts <i class="f">timed</i>(<i class="s">"sum"</i>) { |n| (<i class="n">1..n</i>).sum }
+square = ->(x) { x * x }
+puts square.<i class="f">call</i>(<i class="n">5</i>), square.(<i class="n">6</i>), [<i class="n">1</i>, <i class="n">2</i>].<i class="f">map</i>(&amp;square).inspect</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hi An 0
+Yo Binh 1
+sum: 55
+25
+36
+[1, 4]</samp></pre></figure></section><section class="lesson"><h2>Class</h2><p>Biến bắt đầu bằng <code>@</code> thuộc về object và luôn kín. <code>attr_reader</code>, <code>attr_accessor</code> sinh phương thức đọc ghi. <code>self.</code> khai báo phương thức của class.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i>
+  attr_reader :owner, :balance
+  <i class="k">def</i> <i class="f">initialize</i>(owner)
+    @owner = owner
+    @balance = <i class="n">0</i>
+  <i class="k">end</i>
+  <i class="k">def</i> <i class="k">self</i>.<i class="f">open</i>(owner) = <i class="f">new</i>(owner)
+  <i class="k">def</i> <i class="f">deposit</i>(amount)
+    <i class="k">raise</i> <i class="t">ArgumentError</i>, <i class="s">"amount must be positive"</i> <i class="k">unless</i> amount.positive?
+    @balance += amount
+    <i class="k">self</i>
+  <i class="k">end</i>
+  <i class="k">def</i> to_s = <i class="s">"#{owner}: #{balance}"</i>
+<i class="k">end</i>
+puts <i class="t">Account</i>.<i class="f">open</i>(<i class="s">"An"</i>).<i class="f">deposit</i>(<i class="n">50</i>).<i class="f">deposit</i>(<i class="n">20</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An: 70</samp></pre></figure></section><section class="lesson"><h2>Kế thừa và module</h2><p>Mỗi class kế thừa một class, nhưng <code>include</code> được nhiều module (mixin). <code>Comparable</code>, <code>Enumerable</code> cho rất nhiều phương thức chỉ từ một phương thức bạn viết. <code>Data.define</code> tạo class dữ liệu bất biến.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">module</i> <i class="t">Greets</i>
+  <i class="k">def</i> hello = <i class="s">"I am #{name}"</i>
+<i class="k">end</i>
+<i class="k">class</i> <i class="t">Animal</i>
+  <i class="k">include</i> <i class="t">Greets</i>
+  <i class="k">include</i> <i class="t">Comparable</i>
+  attr_reader :name, :size
+  <i class="k">def</i> <i class="f">initialize</i>(name, size) = (@name, @size = name, size)
+  <i class="k">def</i> &lt;=>(other) = size &lt;=> other.size
+<i class="k">end</i>
+<i class="k">class</i> <i class="t">Dog</i> &lt; <i class="t">Animal</i>
+  <i class="k">def</i> hello = <i class="k">super</i> + <i class="s">", woof"</i>
+<i class="k">end</i>
+rex = <i class="t">Dog</i>.<i class="f">new</i>(<i class="s">"Rex"</i>, <i class="n">5</i>)
+puts rex.hello, rex > <i class="t">Animal</i>.<i class="f">new</i>(<i class="s">"Cat"</i>, <i class="n">3</i>)
+<i class="t">Point</i> = <i class="t">Data</i>.<i class="f">define</i>(:x, :y)
+p <i class="t">Point</i>.<i class="f">new</i>(x: <i class="n">1</i>, y: <i class="n">2</i>).<i class="f">with</i>(y: <i class="n">9</i>), <i class="t">Point</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">2</i>) == <i class="t">Point</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">2</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>I am Rex, woof
+true
+#&lt;data Point x=1, y=9>
+true</samp></pre></figure></section><section class="lesson"><h2>Lỗi</h2><p><code>begin ... rescue ... ensure</code>. Trong phương thức có thể viết thẳng <code>rescue</code>. Nên kế thừa <code>StandardError</code> khi tạo lỗi riêng; <code>rescue</code> trống chỉ bắt nhóm này.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">ConfigError</i> &lt; <i class="t">StandardError</i>; <i class="k">end</i>
+<i class="k">def</i> <i class="f">port</i>(text)
+  n = <i class="f">Integer</i>(text)
+  <i class="k">raise</i> <i class="t">ConfigError</i>, <i class="s">"#{n} is out of range"</i> <i class="k">unless</i> (<i class="n">1..65535</i>).cover?(n)
+  n
+<i class="k">rescue</i> <i class="t">ArgumentError</i>
+  <i class="s">"not a number"</i>
+<i class="k">ensure</i>
+  print <i class="s">"checked "</i>
+<i class="k">end</i>
+puts <i class="f">port</i>(<i class="s">"80"</i>), <i class="f">port</i>(<i class="s">"x"</i>)
+<i class="k">begin</i>
+  <i class="f">port</i>(<i class="s">"99999"</i>)
+<i class="k">rescue</i> <i class="t">ConfigError</i> => e
+  puts <i class="s">"error: #{e.message}"</i>
+<i class="k">end</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>checked checked 80
+not a number
+checked error: 99999 is out of range</samp></pre></figure></section><section class="lesson"><h2>Metaprogramming</h2><p>Class vẫn mở, có thể thêm phương thức cho cả kiểu có sẵn. <code>define_method</code> sinh phương thức lúc chạy. Rails dựa nhiều vào cơ chế này; trong code thường hãy dùng ít thôi vì khó tìm nguồn gốc.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Integer</i>
+  <i class="k">def</i> minutes = <i class="k">self</i> * <i class="n">60</i>
+<i class="k">end</i>
+puts <i class="n">5.</i>minutes
+<i class="k">class</i> <i class="t">Settings</i>
+  %w[host port].each <i class="k">do</i> |key|
+    <i class="f">define_method</i>(<i class="s">"#{key}="</i>) { |v| (@data ||= {})[key] = v }
+    <i class="f">define_method</i>(key) { @data&amp;.<i class="f">fetch</i>(key, <i class="k">nil</i>) }
+  <i class="k">end</i>
+<i class="k">end</i>
+s = <i class="t">Settings</i>.new
+s.host = <i class="s">"localhost"</i>
+puts s.host, s.respond_to?(:port), s.<i class="f">public_send</i>(:host)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>300
+localhost
+true
+localhost</samp></pre></figure></section><section class="lesson"><h2>Struct, Data và Comparable</h2><p><code>Data.define</code> tạo nhanh một class dữ liệu không sửa được, <code>with</code> tạo bản mới đổi vài trường. Chỉ cần viết <code>&lt;=></code> rồi thêm <code>Comparable</code> là có đủ mọi phép so sánh. <code>Struct</code> thì sửa được.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="t">Trip</i> = <i class="t">Data</i>.<i class="f">define</i>(:city, :days) <i class="k">do</i>
+  <i class="k">include</i> <i class="t">Comparable</i>
+  <i class="k">def</i> &lt;=>(other) = [days, city] &lt;=> [other.days, other.city]
+<i class="k">end</i>
+a = <i class="t">Trip</i>.<i class="f">new</i>(city: <i class="s">"Nara"</i>, days: <i class="n">1</i>)
+b = a.<i class="f">with</i>(days: <i class="n">4</i>)
+puts a &lt; b, [b, a].min.days
+<i class="k">begin</i>
+  a.<i class="f">instance_variable_set</i>(:@days, <i class="n">9</i>)
+<i class="k">rescue</i> <i class="t">FrozenError</i> => e
+  puts e.class
+<i class="k">end</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>true
+1
+FrozenError</samp></pre></figure></section><section class="lesson"><h2>Block, proc, lambda</h2><p>Block là đoạn code đưa kèm vào hàm, <code>yield</code> để chạy nó. Muốn cất vào biến thì dùng lambda. Khác biệt cần nhớ: <code>return</code> trong lambda chỉ thoát lambda, trong proc thì thoát luôn hàm bên ngoài.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">timed</i>(label)
+  result = <i class="k">yield</i> <i class="n">21</i>
+  puts <i class="s">"#{label}: #{result}"</i>
+<i class="k">end</i>
+<i class="f">timed</i>(<i class="s">"double"</i>) { |n| n * <i class="n">2</i> }
+add = ->(a, b) { a + b }
+puts add.(<i class="n">2</i>, <i class="n">3</i>), add.curry[<i class="n">10</i>][<i class="n">5</i>]
+puts (<i class="f">method</i>(:<i class="t">Integer</i>) >> ->(n) { n + <i class="n">1</i> }).<i class="f">call</i>(<i class="s">"41"</i>)
+<i class="k">def</i> with_lambda = [-> { <i class="k">return</i> <i class="n">1</i> }.call, <i class="n">2</i>].last
+<i class="k">def</i> with_proc
+  <i class="t">Proc</i>.new { <i class="k">return</i> <i class="n">1</i> }.call
+  <i class="n">2</i>
+<i class="k">end</i>
+puts with_lambda, with_proc</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>double: 42
+5
+15
+42
+2
+1</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Dùng trong dự án thật</h2>
+  <section class="lesson"><h2>Gem và Bundler</h2><p>Thư viện gọi là gem. <code>Gemfile</code> khai báo, <code>Gemfile.lock</code> ghi phiên bản chính xác và phải commit. Chạy lệnh qua <code>bundle exec</code> để dùng đúng phiên bản.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bundle init
+bundle add rspec
+bundle install
+bundle exec rspec</code></pre></figure></section><section class="lesson"><h2>Ruby on Rails</h2><p>Rails theo nguyên tắc quy ước thay cho cấu hình: đặt tên đúng thì các phần tự nối với nhau. Active Record biến mỗi bảng thành một class.</p><figure><figcaption>Ruby</figcaption><pre tabindex="0"><code><i class="c"># app/models/post.rb</i>
+<i class="k">class</i> <i class="t">Post</i> &lt; <i class="t">ApplicationRecord</i>
+  belongs_to :user
+  has_many :comments, dependent: :destroy
+  validates :title, presence: <i class="k">true</i>, length: { maximum: <i class="n">100</i> }
+  scope :recent, -> { <i class="f">order</i>(created_at: :desc).<i class="f">limit</i>(<i class="n">10</i>) }
+<i class="k">end</i>
+<i class="c"># app/controllers/posts_controller.rb</i>
+<i class="k">class</i> <i class="t">PostsController</i> &lt; <i class="t">ApplicationController</i>
+  <i class="k">def</i> create
+    @post = current_user.posts.<i class="f">build</i>(params.<i class="f">expect</i>(post: [:title, :body]))
+    <i class="k">if</i> @post.save
+      redirect_to @post
+    <i class="k">else</i>
+      render :<i class="k">new</i>, status: :unprocessable_entity
+    <i class="k">end</i>
+  <i class="k">end</i>
+<i class="k">end</i></code></pre></figure></section>
+      <nav class="turn"><a href="php.html">Ga trước<b>PHP</b></a><a href="lua.html">Ga sau<b>Lua</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS | Bản đồ công nghệ</title>
+  <meta name="description" content="Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/aws.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/aws.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aws.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="AWS | Bản đồ công nghệ">
+  <meta property="og:description" content="Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/aws.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">AWS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>AWS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーダブリューエス</p>
+      <p class="lead">Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.</p>
+<p class="open-app"><a href="../#doc-aws">Mở ga này trên bản đồ công nghệ</a> <a href="../en/aws.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">IaaS, PaaS, serverless trên nhiều region và availability zone: EC2, S3, RDS, Lambda, ECS/EKS, VPC. Phân quyền bằng IAM, khai báo qua CloudFormation, CDK, Terraform.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng AWS</a><p>Tài khoản và IAM; Chọn dịch vụ chạy app; Mạng và chi phí</p></li></ol></section>
+      <section><h2>Chọn cloud nào</h2><dl><div><dt>AWS</dt><dd>Nhiều dịch vụ nhất, dễ tìm người biết dùng.</dd></div><div><dt>Microsoft Azure</dt><dd>Công ty đã dùng Microsoft 365, Windows Server, .NET.</dd></div><div><dt>Google Cloud</dt><dd>Phân tích dữ liệu, Kubernetes, AI.</dd></div><div><dt>Alibaba Cloud</dt><dd>Có khách ở Trung Quốc, Đông Nam Á.</dd></div><div><dt>Oracle Cloud</dt><dd>Dùng Oracle Database, hoặc cần máy ảo miễn phí.</dd></div><div><dt>IBM Cloud</dt><dd>Ngân hàng, hệ thống IBM và OpenShift có sẵn.</dd></div><div><dt>Thị phần</dt><dd>Quý 3/2026 theo Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba và Oracle mỗi hãng khoảng 4%.</dd></div></dl></section><section><h2>Các nhà cung cấp khác</h2><dl><div><dt>Tencent Cloud</dt><dd>Cloud lớn của Trung Quốc, mạnh về game và video.</dd></div><div><dt>DigitalOcean, Hetzner</dt><dd>Máy ảo giá rẻ, dễ dùng, ít dịch vụ hơn. Hợp với ga VPS.</dd></div><div><dt>Cloud Việt Nam</dt><dd>Viettel, VNG, FPT, VNPT. Dữ liệu nằm trong nước, thanh toán và hỗ trợ bằng tiếng Việt.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Tài nguyên nằm trong region, mỗi region có nhiều availability zone tách biệt. VPC là mạng riêng của bạn. IAM kiểm soát mọi lời gọi API: mặc định từ chối, chỉ làm được điều policy cho phép. Phần lớn dịch vụ lớn được ghép từ EC2, S3, IAM và VPC.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Không dùng tài khoản root hằng ngày, bật MFA. Ưu tiên IAM role thay cho access key. Tạo AWS Budgets ngay ngày đầu. NAT Gateway và phí truyền dữ liệu là hai khoản hay gây bất ngờ.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>aws s3 sync ./dist s3://my-site --delete
+aws cloudfront create-invalidation --distribution-id ID --paths <i class="s">"/*"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Hệ thống production cần high availability, compliance, scale lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án cá nhân nhỏ: VPS hoặc PaaS rẻ và đơn giản hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Danh mục dịch vụ rộng, trưởng thành nhất</li><li>IAM chi tiết, nhiều chứng nhận compliance</li><li>Độ phủ region lớn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>IAM và networking phức tạp</li><li>Mô hình giá khó dự đoán, phí egress</li><li>Dễ lock-in với managed service</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Public cloud với danh mục dịch vụ rộng nhất</dd></div><div><dt>License</dt><dd>Proprietary (pay-as-you-go)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>EC2, S3, RDS, Lambda, VPC, IAM, ECS/EKS, CloudFront, region/availability zone, auto scaling</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://aws.amazon.com" target="_blank" rel="noopener">aws.amazon.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên AWS</dt><dd><a href="heroku.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="terraform.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn AWS khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gcp.html"><span class="code" aria-hidden="true">H<b>16</b></span><span>Google Cloud</span></a></th>
+        <td data-l="Chọn AWS khi">Cần nhiều dịch vụ nhất, thị trường việc làm lớn</td><td data-l="Chọn Google Cloud khi">Phân tích dữ liệu với BigQuery, Kubernetes với GKE, dùng TPU</td></tr><tr><th scope="row"><a href="azure.html"><span class="code" aria-hidden="true">H<b>17</b></span><span>Microsoft Azure</span></a></th>
+        <td data-l="Chọn AWS khi">Hạ tầng Linux, startup, không vướng license Microsoft</td><td data-l="Chọn Microsoft Azure khi">Doanh nghiệp dùng Microsoft 365, Entra ID, Windows Server</td></tr><tr><th scope="row"><a href="alibaba-cloud.html"><span class="code" aria-hidden="true">H<b>18</b></span><span>Alibaba Cloud</span></a></th>
+        <td data-l="Chọn AWS khi">Khách ở khắp thế giới, cần nhiều dịch vụ và người biết dùng</td><td data-l="Chọn Alibaba Cloud khi">Khách ở Trung Quốc đại lục hoặc Đông Nam Á</td></tr><tr><th scope="row"><a href="oracle-cloud.html"><span class="code" aria-hidden="true">H<b>19</b></span><span>Oracle Cloud</span></a></th>
+        <td data-l="Chọn AWS khi">Cần nhiều dịch vụ managed và hệ sinh thái rộng</td><td data-l="Chọn Oracle Cloud khi">Dùng Oracle Database, hoặc tải ra ngoài nhiều và muốn giảm phí egress</td></tr><tr><th scope="row"><a href="digitalocean.html"><span class="code" aria-hidden="true">H<b>12</b></span><span>DigitalOcean</span></a></th>
+        <td data-l="Chọn AWS khi">Hệ thống lớn, nhiều dịch vụ</td><td data-l="Chọn DigitalOcean khi">Dự án nhỏ, giá dễ hiểu</td></tr><tr><th scope="row"><a href="vps.html"><span class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Chọn AWS khi">Cần autoscaling, nhiều vùng, dịch vụ managed</td><td data-l="Chọn VPS khi">Một vài app, muốn giá cố định, dễ hiểu</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng AWS</h2>
+  <section class="lesson"><h2>Tài khoản và IAM</h2><p>Bật MFA cho tài khoản root rồi không dùng nó nữa. Người dùng đăng nhập qua IAM Identity Center, dịch vụ dùng role. Tránh khóa truy cập dài hạn. Đặt cảnh báo ngân sách ngay ngày đầu.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code>{
+  <i class="s">"Version"</i>: <i class="s">"2012-10-17"</i>,
+  <i class="s">"Statement"</i>: [{
+    <i class="s">"Effect"</i>: <i class="s">"Allow"</i>,
+    <i class="s">"Action"</i>: [<i class="s">"s3:GetObject"</i>, <i class="s">"s3:PutObject"</i>],
+    <i class="s">"Resource"</i>: <i class="s">"arn:aws:s3:::shop-assets/*"</i>
+  }]
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aws configure sso
+aws sts get-caller-identity</code></pre></figure></section><section class="lesson"><h2>Chọn dịch vụ chạy app</h2><p>Lambda cho việc ngắn theo sự kiện, ECS Fargate cho container chạy liên tục, EC2 khi cần toàn quyền trên máy. S3 giữ file, RDS giữ database.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code><i class="k">import</i> { S3Client, <i class="t">PutObjectCommand</i> } <i class="k">from</i> <i class="s">"@aws-sdk/client-s3"</i>;
+<i class="k">const</i> s3 = <i class="k">new</i> <i class="f">S3Client</i>({});
+<i class="k">export</i> <i class="k">const</i> handler = <i class="k">async</i> (event) => {
+  <i class="k">const</i> body = JSON.<i class="f">parse</i>(event.body ?? <i class="s">"{}"</i>);
+  <i class="k">await</i> s3.<i class="f">send</i>(<i class="k">new</i> <i class="f">PutObjectCommand</i>({ <i class="t">Bucket</i>: process.env.BUCKET, <i class="t">Key</i>: <i class="s">`${body.id}.json`</i>, <i class="t">Body</i>: event.body }));
+  <i class="k">return</i> { statusCode: <i class="n">201</i>, body: JSON.<i class="f">stringify</i>({ ok: <i class="k">true</i> }) };
+};</code></pre></figure></section><section class="lesson"><h2>Mạng và chi phí</h2><p>Security group là tường lửa cho từng tài nguyên, database chỉ nên cho phép group của app. Khoản hay bị bất ngờ: NAT Gateway, lưu lượng ra Internet, ổ đĩa và IP bỏ quên.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aws ec2 authorize-security-group-ingress --group-id sg-db --protocol tcp --port <i class="n">5432</i> --source-group sg-app
+aws ce get-cost-and-usage --time-period <i class="t">Start</i>=<i class="n">2026</i>-<i class="n">05</i>-<i class="n">01</i>,<i class="t">End</i>=<i class="n">2026</i>-<i class="n">06</i>-<i class="n">01</i> \
+  --granularity MONTHLY --metrics <i class="t">UnblendedCost</i> --group-by <i class="t">Type</i>=DIMENSION,<i class="t">Key</i>=SERVICE
+aws logs tail /aws/<i class="k">lambda</i>/shop --follow</code></pre></figure></section>
+      <nav class="turn"><a href="vps.html">Ga trước<b>VPS</b></a><a href="gcp.html">Ga sau<b>Google Cloud</b></a></nav></div>
+</article>
+</body>
+</html>

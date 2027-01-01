@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude API | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/claude-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/claude-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/claude-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Claude API | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/claude-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">Claude API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Claude API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/claude/claude-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クロード・エーピーアイ</p>
+      <p class="lead">Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.</p>
+<p class="open-app"><a href="../#doc-claude-api">Mở ga này trên bản đồ công nghệ</a> <a href="../en/claude-api.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi Claude API</a><p>Chọn dòng model; Lời gọi đầu tiên; Chữ hiện dần</p></li></ol></section>
+      <section><h2>Các đời model</h2><dl><div><dt>Claude 3, 3.5 Haiku</dt><dd>3.5 Haiku đóng 19/02/2026, 3 Haiku đóng 20/04/2026. Thay bằng dòng Haiku mới.</dd></div><div><dt>Claude 3.7 Sonnet</dt><dd>Ra 02/2025, đóng 19/02/2026.</dd></div><div><dt>Sonnet 4, Opus 4</dt><dd>Ra 05/2025, đóng 15/06/2026.</dd></div><div><dt>Opus 4.1</dt><dd>Ra 08/2025, đóng 05/08/2026.</dd></div><div><dt>Sonnet 4.5</dt><dd>Ra 09/2025, đóng 30/11/2026. Anthropic khuyên chuyển sang Sonnet 5.6.</dd></div><div><dt>Opus 4.5</dt><dd>Sắp đóng, 22/01/2027. Chuyển sang Opus 5.6 hoặc 5.5.</dd></div><div><dt>Các bản vẫn gọi được</dt><dd>Opus 4.6 đến 5.5, Sonnet 4.6 đến 5.5, Haiku 4.5, Fable 5 và 5.1.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi request gửi cả hội thoại, vì Messages API không tự nhớ lượt trước. Tiền tính riêng cho token đầu vào và đầu ra, đầu ra đắt hơn. Prompt caching giảm giá phần đầu lặp lại giữa các request.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để key trong biến môi trường <code>ANTHROPIC_API_KEY</code> ở server, không đưa vào code chạy trên trình duyệt hay lên Git. Đặt giới hạn chi tiêu trước khi mở cho khách. Luôn xem <code>stop_reason</code> trước khi dùng câu trả lời, vì model có thể dừng giữa chừng hoặc từ chối.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chatbot, tóm tắt, trích dữ liệu, agent nằm trong app của bạn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần hỏi đáp cho mình: Claude Desktop. Dữ liệu không được ra khỏi máy: Ollama.</dd></div><div><dt>Lưu ý</dt><dd>Claude Desktop, Claude Code: app để chính bạn dùng. Claude API: cho code của bạn gọi.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mạnh về code và việc nhiều bước</li><li>Nhiều dòng model, đổi dòng chỉ cần đổi tên</li><li>Có SDK chính thức cho nhiều ngôn ngữ</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Trả tiền theo lượng dùng, khó đoán khi nhiều khách</li><li>Phải có mạng, dữ liệu gửi ra ngoài</li><li>Phiên bản model đổi thường xuyên</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Để app của bạn gọi model Claude của Anthropic</dd></div><div><dt>License</dt><dd>Proprietary (pay per token), MIT (SDK)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Messages API, API key, token, max_tokens, system prompt, streaming, tool use, prompt caching, stop_reason</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">platform.claude.com/docs/en/about-claude/models/overview</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Claude API để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Dùng Claude API để">Đưa Claude vào app bạn đang làm</td><td data-l="Dùng Claude Code để">Nhờ AI viết, sửa code ngay trong dự án</td></tr><tr><th scope="row"><a href="claude-desktop.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>12</b></span><span>Claude Desktop</span></a></th>
+        <td data-l="Dùng Claude API để">Đưa Claude vào app cho người khác dùng</td><td data-l="Dùng Claude Desktop để">Tự mình hỏi đáp, soạn thảo hằng ngày</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Claude API khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td><td data-l="Chọn OpenAI API khi">Cần thêm giọng nói, tạo ảnh, hoặc thư viện chỉ hỗ trợ OpenAI</td></tr><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td><td data-l="Chọn Gemini API khi">Muốn thử miễn phí, hoặc cần hiểu video, âm thanh</td></tr><tr><th scope="row"><a href="grok-api.html"><span class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
+        <td data-l="Chọn Claude API khi">App thiên về code, agent làm việc nhiều bước</td><td data-l="Chọn Grok API khi">App cần cả ảnh, video, giọng nói</td></tr><tr><th scope="row"><a href="model-studio.html"><span class="code" aria-hidden="true">L<b>52</b></span><span>Alibaba Cloud Model Studio</span></a></th>
+        <td data-l="Chọn Claude API khi">Ưu tiên code và việc nhiều bước</td><td data-l="Chọn Alibaba Cloud Model Studio khi">Đang dùng Alibaba Cloud, cần Qwen</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Chọn Claude API khi">Chỉ dùng Claude, muốn gọi thẳng Anthropic</td><td data-l="Chọn OpenRouter khi">Muốn đổi qua lại giữa Claude và model khác</td></tr><tr><th scope="row"><a href="deepseek.html"><span class="code" aria-hidden="true">L<b>39</b></span><span>DeepSeek</span></a></th>
+        <td data-l="Chọn Claude API khi">Cần chất lượng cao cho code và agent</td><td data-l="Chọn DeepSeek khi">Muốn giá thấp, hoặc tải trọng số về server riêng</td></tr><tr><th scope="row"><a href="langchain.html"><span class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Chọn Claude API khi">Chỉ dùng một hãng, muốn phần code ít lớp và dễ debug</td><td data-l="Chọn LangChain khi">Ghép nhiều hãng model, nhiều bước, nhiều nguồn dữ liệu</td></tr><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Chọn Claude API khi">Chỉ dùng Claude, cần tính năng mới ngay khi ra</td><td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Gọi Claude API</h2>
+  <section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Opus, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>Claude API</figcaption><pre tabindex="0"><code>claude-fable-5-2    hardest reasoning, long agent runs
+claude-opus-5-6     most work, start here
+claude-sonnet-5-6   balance of speed and quality
+claude-haiku-5-5    fast and cheap: classify, extract</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>SDK tự đọc <code>ANTHROPIC_API_KEY</code>. <code>system</code> là chỉ dẫn chung, <code>messages</code> là hội thoại. Câu trả lời là một danh sách khối, nên lọc lấy khối chữ.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install anthropic</i>
+<i class="k">import</i> anthropic
+client = anthropic.<i class="f">Anthropic</i>()
+reply = client.messages.<i class="f">create</i>(
+    model=<i class="s">"claude-opus-5-6"</i>,
+    max_tokens=<i class="n">16000</i>,
+    system=<i class="s">"You answer customers of a small shoe shop. Be brief."</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Do you ship on Sundays?"</i>}],
+)
+<i class="k">if</i> reply.stop_reason == <i class="s">"end_turn"</i>:
+    <i class="f">print</i>(<i class="s">""</i>.<i class="f">join</i>(b.text <i class="k">for</i> b <i class="k">in</i> reply.content <i class="k">if</i> b.type == <i class="s">"text"</i>))
+<i class="k">else</i>:
+    <i class="f">print</i>(<i class="s">"Stopped early:"</i>, reply.stop_reason)
+<i class="f">print</i>(reply.usage.input_tokens, reply.usage.output_tokens)</code></pre></figure></section><section class="lesson"><h2>Chữ hiện dần</h2><p>Streaming cho người dùng thấy chữ ngay thay vì chờ cả câu. Muốn hỏi tiếp thì thêm câu trả lời và câu hỏi mới vào <code>messages</code> rồi gửi lại.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>messages = [{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Explain a database index."</i>}]
+<i class="k">with</i> client.messages.<i class="f">stream</i>(
+    model=<i class="s">"claude-opus-5-6"</i>, max_tokens=<i class="n">64000</i>, messages=messages
+) <i class="k">as</i> stream:
+    <i class="k">for</i> text <i class="k">in</i> stream.text_stream:
+        <i class="f">print</i>(text, end=<i class="s">""</i>, flush=<i class="k">True</i>)
+    final = stream.<i class="f">get_final_message</i>()
+messages.<i class="f">append</i>({<i class="s">"role"</i>: <i class="s">"assistant"</i>, <i class="s">"content"</i>: final.content})
+messages.<i class="f">append</i>({<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Give an example."</i>})</code></pre></figure></section>
+      <nav class="turn"><a href="openrouter.html">Ga trước<b>OpenRouter</b></a></nav></div>
+</article>
+</body>
+</html>

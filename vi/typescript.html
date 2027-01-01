@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript | Bản đồ công nghệ</title>
+  <meta name="description" content="JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/typescript.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/typescript.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/typescript.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="TypeScript | Bản đồ công nghệ">
+  <meta property="og:description" content="JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/typescript.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">TypeScript</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TypeScript</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/typescript/typescript-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">タイプスクリプト</p>
+      <p class="lead">JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.</p>
+<p class="open-app"><a href="../#doc-typescript">Mở ga này trên bản đồ công nghệ</a> <a href="../en/typescript.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Thêm structural type system vào JavaScript. Kiểu chỉ tồn tại ở compile time, bị xóa khi phát sinh JavaScript nên không có chi phí runtime.</p>
+      <section><h2>Lịch sử</h2><p>Microsoft công bố năm 2012, do Anders Hejlsberg (cha đẻ C#) dẫn dắt, để viết ứng dụng JavaScript lớn dễ hơn. Compiler ban đầu viết bằng chính TypeScript. Tháng 7/2026, bản 7.0 ra mắt với compiler viết lại bằng Go, Microsoft cho biết build đầy đủ thường nhanh hơn 8 đến 12 lần.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Bắt đầu với TypeScript</a><p>TypeScript là gì; Chạy file .ts; tsconfig.json; Suy luận kiểu</p></li><li><a class="" href="#chuong-2">Các kiểu cơ bản</a><p>Nguyên thủy, mảng, tuple; Kiểu object: type và interface; Union và literal; enum hay as const; any, unknown, never; null và undefined</p></li><li><a class="" href="#chuong-3">Thu hẹp kiểu</a><p>typeof, in, instanceof; Discriminated union; Bắt buộc xử lý đủ mọi trường hợp; Type predicate</p></li><li><a class="" href="#chuong-4">Hàm và generic</a><p>Kiểu của hàm; Generic; Ràng buộc và keyof; Hàm async; Hàm nhiều chữ ký</p></li><li><a class="" href="#chuong-5">Biến đổi kiểu</a><p>Structural typing; Utility type có sẵn; Mapped và conditional type; satisfies và as; Kiểu ghép từ chuỗi; infer: lấy kiểu ra từ kiểu khác; Kiểu gắn nhãn</p></li><li><a class="" href="#chuong-6">Class và module</a><p>Class trong TypeScript; import type và file .d.ts</p></li><li><a class="" href="#chuong-7">Dùng trong dự án thật</a><p>Kiểm tra dữ liệu lúc chạy; React với TypeScript; Chuyển dự án JavaScript sang; Đọc thông báo lỗi</p></li><li><a class="" href="#chuong-8">Đọc code AI viết</a><p>as any che lỗi; Phần tử có thể không tồn tại</p></li></ol></section>
+      <section><h2>Công cụ xử lý TypeScript</h2><dl><div><dt>tsc</dt><dd>Compiler chính thức, vừa kiểm tra kiểu vừa xuất JavaScript. Từ bản 7 viết bằng Go.</dd></div><div><dt>esbuild, SWC, Oxc</dt><dd>Chỉ xóa kiểu và chuyển đổi cú pháp, không kiểm tra kiểu. Các bundler dùng chúng bên dưới.</dd></div><div><dt>Node.js, Bun, Deno</dt><dd>Chạy thẳng file .ts, không cần bước build.</dd></div><div><dt>Zod, Valibot</dt><dd>Kiểm tra dữ liệu lúc chạy và suy ra kiểu từ schema.</dd></div><div><dt>typescript-eslint</dt><dd>Luật lint dựa trên kiểu, ví dụ phát hiện promise quên await.</dd></div></dl></section><section><h2>Hệ sinh thái theo việc cần làm</h2><dl><div><dt>Dùng chung với JavaScript</dt><dd>Mọi thư viện npm đều dùng được. Thư viện không kèm kiểu thì cài thêm gói @types.</dd></div><div><dt>Giao diện web</dt><dd>Angular viết hẳn bằng TypeScript. React, Vue, Svelte, Next.js đều hỗ trợ sẵn.</dd></div><div><dt>Server, API</dt><dd>NestJS cho dự án lớn, Hono và Fastify cho API gọn, tRPC để client và server dùng chung kiểu.</dd></div><div><dt>Database</dt><dd>Prisma, Drizzle, Kysely: câu truy vấn có kiểu, sai tên cột là báo lỗi ngay.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Trình biên dịch kiểm tra kiểu rồi xóa toàn bộ kiểu (type erasure), đầu ra là JavaScript thường. Hệ thống kiểu theo cấu trúc: hai kiểu có cùng hình dạng thì tương thích, không cần khai báo quan hệ kế thừa.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Vì kiểu không tồn tại lúc chạy, dữ liệu từ API vẫn phải được validate, ví dụ bằng Zod. Bật strict ngay từ đầu và hạn chế any, dùng unknown khi chưa rõ kiểu.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>user.ts</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">User</i> = { id: number; role: <i class="s">"admin"</i> | <i class="s">"member"</i> };
+<i class="k">function</i> <i class="f">canDelete</i>(user: <i class="t">User</i>): boolean {
+  <i class="k">return</i> user.role === <i class="s">"admin"</i>;
+}
+<i class="f">canDelete</i>({ id: <i class="n">1</i>, role: <i class="s">"guest"</i> }); <i class="c">// compile error</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Codebase JavaScript dài hạn, SDK, API có hợp đồng kiểu rõ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script ngắn dùng một lần, không cần type-check.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Bắt lỗi kiểu lúc compile, refactor an toàn</li><li>Type inference và generics mạnh</li><li>Language server cho autocomplete chính xác</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không kiểm tra kiểu lúc runtime, dữ liệu ngoài vẫn phải validate</li><li>Type phức tạp làm chậm tsc</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Superset có static typing của JavaScript</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>static typing, structural typing, type inference, generics, union type, type erasure, tsc, transpile, Zod</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.typescriptlang.org" target="_blank" rel="noopener">www.typescriptlang.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dùng trong</dt><dd><a href="openclaw.html"><span style="--c:#b074d6" class="code" aria-hidden="true">K<b>01</b></span><span>OpenClaw</span></a><a href="mui.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>06</b></span><span>Material UI</span></a><a href="shadcn.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>07</b></span><span>shadcn/ui</span></a><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a><a href="vue.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a><a href="angular.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a><a href="svelte.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a><a href="solidjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a><a href="nuxt.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a><a href="remix.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a><a href="astro.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>19</b></span><span>Astro</span></a><a href="redux.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>21</b></span><span>Redux</span></a><a href="zustand.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>22</b></span><span>Zustand</span></a><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a><a href="threejs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>24</b></span><span>Three.js</span></a><a href="d3.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>25</b></span><span>D3.js</span></a><a href="strapi.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>31</b></span><span>Strapi</span></a><a href="react-native.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a><a href="expo.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>02</b></span><span>Expo</span></a><a href="electron.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a><a href="tauri.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a><a href="phaser.html"><span style="--c:#ffa500" class="code" aria-hidden="true">G<b>06</b></span><span>Phaser</span></a><a href="express.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a><a href="hono.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>06</b></span><span>Hono</span></a><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a><a href="deno.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>08</b></span><span>Deno</span></a><a href="bun.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>09</b></span><span>Bun</span></a><a href="nestjs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a><a href="prisma.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a><a href="drizzle.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>20</b></span><span>Drizzle ORM</span></a><a href="langchain.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a><a href="ai-sdk.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a><a href="vitest.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>15</b></span><span>Vitest</span></a><a href="jest.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>16</b></span><span>Jest</span></a><a href="playwright.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a><a href="cypress.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>20</b></span><span>Cypress</span></a></dd></div><div><dt>Công cụ, dịch vụ</dt><dd><a href="npm.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a><a href="pnpm.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>14</b></span><span>pnpm</span></a><a href="yarn.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>15</b></span><span>Yarn</span></a><a href="eslint.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>07</b></span><span>ESLint</span></a><a href="prettier.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>08</b></span><span>Prettier</span></a><a href="webpack.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>12</b></span><span>webpack</span></a><a href="rollup.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>13</b></span><span>Rollup</span></a><a href="vite.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn TypeScript khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Chọn TypeScript khi">Làm web full-stack và muốn compiler bắt lỗi kiểu trước khi chạy</td><td data-l="Chọn Python khi">Cần NumPy, pandas, PyTorch hoặc viết script nhanh</td></tr><tr><th scope="row"><a href="javascript.html"><span class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a></th>
+        <td data-l="Chọn TypeScript khi">Codebase nhiều người, cần refactor an toàn và autocomplete chính xác</td><td data-l="Chọn JavaScript khi">Script nhỏ, trang tĩnh, không muốn có bước build</td></tr><tr><th scope="row"><a href="php.html"><span class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></th>
+        <td data-l="Chọn TypeScript khi">Muốn một ngôn ngữ cho cả giao diện và server, kiểu dữ liệu dùng chung</td><td data-l="Chọn PHP khi">Shared hosting, WordPress, Laravel, trang chủ yếu render ở server</td></tr><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Chọn TypeScript khi">Dùng chung kiểu dữ liệu giữa frontend và backend, việc chủ yếu là I/O</td><td data-l="Chọn Go khi">Service cần dùng nhiều nhân CPU, khởi động nhanh, RAM thấp</td></tr><tr><th scope="row"><a href="dart.html"><span class="code" aria-hidden="true">N<b>44</b></span><span>Dart</span></a></th>
+        <td data-l="Chọn TypeScript khi">Làm web, hoặc app di động bằng React Native</td><td data-l="Chọn Dart khi">Làm app bằng Flutter</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Bắt đầu với TypeScript</h2>
+  <section class="lesson"><h2>TypeScript là gì</h2><p>TypeScript là JavaScript cộng thêm kiểu. Compiler <code>tsc</code> kiểm tra kiểu trước khi chạy rồi xóa hết phần kiểu, còn lại JavaScript thường. Vì vậy kiểu không tồn tại lúc chạy và không làm chương trình nhanh hơn. Mọi kiến thức JavaScript đều dùng lại được, nên học JavaScript trước.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(name: string): string {
+  <i class="k">return</i> <i class="s">`hello ${name}`</i>;
+}
+console.<i class="f">log</i>(<i class="f">greet</i>(<i class="s">"An"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello An</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(name: string): string {
+  <i class="k">return</i> <i class="s">`hello ${name}`</i>;
+}
+<i class="f">greet</i>(<i class="n">42</i>);</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 4: error TS2345
+Argument of type 'number' is not assignable to parameter of type 'string'.</samp></pre></figure></section><section class="lesson"><h2>Chạy file .ts</h2><p>Node.js 24 trở lên, Bun và Deno chạy thẳng file <code>.ts</code> bằng cách bỏ phần kiểu, nhưng không kiểm tra kiểu. Hãy chạy <code>tsc --noEmit</code> riêng trong editor và CI. Vite cũng vậy: build vẫn thành công dù kiểu sai.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -D typescript
+npx tsc --init        <i class="c"># create tsconfig.json</i>
+npx tsc --noEmit      <i class="c"># check types only</i>
+node app.ts           <i class="c"># run, no type checking</i></code></pre></figure></section><section class="lesson"><h2>tsconfig.json</h2><p><code>strict</code> bật nhóm kiểm tra quan trọng nhất, luôn nên bật. <code>noUncheckedIndexedAccess</code> nhắc rằng <code>arr[i]</code> có thể là <code>undefined</code>. <code>skipLibCheck</code> bỏ qua kiểm tra bên trong thư viện để chạy nhanh hơn.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code>{
+  <i class="s">"compilerOptions"</i>: {
+    <i class="s">"target"</i>: <i class="s">"es2024"</i>,
+    <i class="s">"module"</i>: <i class="s">"nodenext"</i>,
+    <i class="s">"strict"</i>: <i class="k">true</i>,
+    <i class="s">"noUncheckedIndexedAccess"</i>: <i class="k">true</i>,
+    <i class="s">"verbatimModuleSyntax"</i>: <i class="k">true</i>,
+    <i class="s">"skipLibCheck"</i>: <i class="k">true</i>,
+    <i class="s">"outDir"</i>: <i class="s">"dist"</i>
+  },
+  <i class="s">"include"</i>: [<i class="s">"src"</i>]
+}</code></pre></figure></section><section class="lesson"><h2>Suy luận kiểu</h2><p>Compiler tự đoán kiểu từ giá trị, nên không cần ghi kiểu cho mọi biến. Nên ghi ở tham số hàm, kiểu trả về của hàm public, và biến khởi tạo rỗng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">let</i> count = <i class="n">1</i>;
+<i class="k">const</i> names = [<i class="s">"An"</i>, <i class="s">"Binh"</i>];
+<i class="k">const</i> scores: <i class="t">Record</i>&lt;string, number> = {};
+scores.an = <i class="n">9</i>;
+names.<i class="f">push</i>(<i class="s">"Chi"</i>);
+count = <i class="s">"two"</i>;</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 7: error TS2322
+Type 'string' is not assignable to type 'number'.</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Các kiểu cơ bản</h2>
+  <section class="lesson"><h2>Nguyên thủy, mảng, tuple</h2><p>Viết thường: <code>string</code>, <code>number</code>, <code>boolean</code>; đừng dùng <code>String</code>, <code>Number</code>. Mảng là <code>T[]</code>. Tuple là mảng có số phần tử và kiểu từng vị trí cố định. <code>readonly</code> chặn việc sửa mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> tags: string[] = [<i class="s">"a"</i>, <i class="s">"b"</i>];
+<i class="k">const</i> point: [x: number, y: number] = [<i class="n">3</i>, <i class="n">4</i>];
+<i class="k">const</i> [x, y] = point;
+<i class="k">const</i> days: <i class="k">readonly</i> string[] = [<i class="s">"Mon"</i>, <i class="s">"Tue"</i>];
+console.<i class="f">log</i>(tags.length, x + y, days[<i class="n">0</i>]);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2 7 Mon</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> days: <i class="k">readonly</i> string[] = [<i class="s">"Mon"</i>, <i class="s">"Tue"</i>];
+days.<i class="f">push</i>(<i class="s">"Wed"</i>);
+<i class="k">const</i> point: [number, number] = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 2: error TS2339
+Property 'push' does not exist on type 'readonly string[]'.
+line 3: error TS2322
+Type '[number, number, number]' is not assignable to type '[number, number]'.
+  Source has 3 element(s) but target allows only 2.</samp></pre></figure></section><section class="lesson"><h2>Kiểu object: type và interface</h2><p>Cả hai đều mô tả hình dạng object. <code>interface</code> mở rộng bằng <code>extends</code> và khai báo trùng tên thì tự gộp lại; <code>type</code> còn đặt tên được cho union, tuple. Chọn một kiểu và dùng nhất quán. <code>?</code> là thuộc tính có thể thiếu.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">User</i> {
+  <i class="k">readonly</i> id: number;
+  name: string;
+  email?: string;
+}
+<i class="k">type</i> <i class="t">Admin</i> = <i class="t">User</i> &amp; { level: number };
+<i class="k">const</i> root: <i class="t">Admin</i> = { id: <i class="n">1</i>, name: <i class="s">"An"</i>, level: <i class="n">9</i> };
+console.<i class="f">log</i>(root.name, root.email?.<i class="f">toLowerCase</i>() ?? <i class="s">"no email"</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An no email</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">User</i> { <i class="k">readonly</i> id: number; name: string }
+<i class="k">const</i> u: <i class="t">User</i> = { id: <i class="n">1</i>, name: <i class="s">"An"</i>, age: <i class="n">20</i> };
+u.id = <i class="n">2</i>;</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 2: error TS2353
+Object literal may only specify known properties, and 'age' does not exist in type 'User'.
+line 3: error TS2540
+Cannot assign to 'id' because it is a read-only property.</samp></pre></figure></section><section class="lesson"><h2>Union và literal</h2><p><code>A | B</code> nghĩa là một trong các kiểu. Kết hợp với giá trị cụ thể (literal) sẽ cho một danh sách lựa chọn, editor gợi ý được và gõ sai là báo lỗi.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Status</i> = <i class="s">"draft"</i> | <i class="s">"published"</i>;
+<i class="k">type</i> <i class="t">Id</i> = string | number;
+<i class="k">function</i> <i class="f">show</i>(id: <i class="t">Id</i>, status: <i class="t">Status</i> = <i class="s">"draft"</i>) {
+  <i class="k">return</i> <i class="s">`${id}: ${status}`</i>;
+}
+console.<i class="f">log</i>(<i class="f">show</i>(<i class="n">7</i>), <i class="f">show</i>(<i class="s">"a1"</i>, <i class="s">"published"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>7: draft a1: published</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Status</i> = <i class="s">"draft"</i> | <i class="s">"published"</i>;
+<i class="k">const</i> s: <i class="t">Status</i> = <i class="s">"publish"</i>;</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 2: error TS2820
+Type '"publish"' is not assignable to type 'Status'. Did you mean '"published"'?</samp></pre></figure></section><section class="lesson"><h2>enum hay as const</h2><p><code>enum</code> sinh ra code lúc chạy nên Node.js không chạy trực tiếp được bằng cách bỏ kiểu. Cách phổ biến hơn hiện nay là object <code>as const</code>: vừa có giá trị để duyệt, vừa lấy được kiểu.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">Role</i> = { <i class="t">Admin</i>: <i class="s">"admin"</i>, <i class="t">Guest</i>: <i class="s">"guest"</i> } <i class="k">as</i> <i class="k">const</i>;
+<i class="k">type</i> <i class="t">Role</i> = (<i class="k">typeof</i> <i class="t">Role</i>)[<i class="k">keyof</i> <i class="k">typeof</i> <i class="t">Role</i>];
+<i class="k">const</i> check = (role: <i class="t">Role</i>) => role === <i class="t">Role</i>.<i class="t">Admin</i>;
+console.<i class="f">log</i>(<i class="f">check</i>(<i class="s">"admin"</i>), <i class="f">check</i>(<i class="t">Role</i>.<i class="t">Guest</i>), <i class="t">Object</i>.<i class="f">values</i>(<i class="t">Role</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>true false [ 'admin', 'guest' ]</samp></pre></figure></section><section class="lesson"><h2>any, unknown, never</h2><p><code>any</code> tắt kiểm tra kiểu và lan sang mọi nơi nó đi qua, nên tránh. <code>unknown</code> cũng nhận mọi giá trị nhưng bắt bạn kiểm tra trước khi dùng. <code>never</code> là kiểu không có giá trị nào, dùng để phát hiện nhánh còn sót.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> a: any = <i class="s">"text"</i>;
+a.foo.<i class="f">bar</i>();            <i class="c">// no error, crashes at runtime</i>
+<i class="k">const</i> b: unknown = <i class="s">"text"</i>;
+b.<i class="f">toUpperCase</i>();
+<i class="k">if</i> (<i class="k">typeof</i> b === <i class="s">"string"</i>) b.<i class="f">toUpperCase</i>();</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 5: error TS18046
+'b' is of type 'unknown'.</samp></pre></figure></section><section class="lesson"><h2>null và undefined</h2><p>Khi bật <code>strict</code>, <code>null</code> và <code>undefined</code> phải khai báo rõ trong kiểu. Đây là phần bắt được nhiều lỗi thật nhất. Dấu <code>!</code> ép compiler tin rằng giá trị không trống, chỉ dùng khi chắc chắn.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> users = [{ name: <i class="s">"An"</i> }];
+<i class="k">const</i> found = users.<i class="f">find</i>((u) => u.name === <i class="s">"Binh"</i>);
+console.<i class="f">log</i>(found.name);
+console.<i class="f">log</i>(found?.name);</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 3: error TS18048
+'found' is possibly 'undefined'.</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Thu hẹp kiểu</h2>
+  <section class="lesson"><h2>typeof, in, instanceof</h2><p>Sau một phép kiểm tra, compiler hiểu kiểu đã hẹp lại trong nhánh đó. Dùng <code>typeof</code> cho kiểu nguyên thủy, <code>instanceof</code> cho class, <code>in</code> để xem object có thuộc tính nào, <code>Array.isArray</code> cho mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">describe</i>(value: string | number[] | <i class="t">Date</i> | <i class="k">null</i>) {
+  <i class="k">if</i> (value === <i class="k">null</i>) <i class="k">return</i> <i class="s">"empty"</i>;
+  <i class="k">if</i> (<i class="k">typeof</i> value === <i class="s">"string"</i>) <i class="k">return</i> value.<i class="f">toUpperCase</i>();
+  <i class="k">if</i> (<i class="t">Array</i>.<i class="f">isArray</i>(value)) <i class="k">return</i> <i class="s">`${value.length} items`</i>;
+  <i class="k">return</i> value.<i class="f">toISOString</i>().<i class="f">slice</i>(<i class="n">0</i>, <i class="n">10</i>);
+}
+console.<i class="f">log</i>(<i class="f">describe</i>(<i class="s">"hi"</i>), <i class="f">describe</i>([<i class="n">1</i>, <i class="n">2</i>]), <i class="f">describe</i>(<i class="k">new</i> <i class="f">Date</i>(<i class="n">0</i>)), <i class="f">describe</i>(<i class="k">null</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>HI 2 items 1970-01-01 empty</samp></pre></figure></section><section class="lesson"><h2>Discriminated union</h2><p>Mỗi dạng dữ liệu mang một trường chung có giá trị riêng, ví dụ <code>kind</code>. Kiểm tra trường đó là biết chính xác các trường còn lại. Mẫu này mô tả trạng thái tải dữ liệu, sự kiện, kết quả API rất gọn và tránh được trạng thái vô lý.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Result</i> =
+  | { kind: <i class="s">"loading"</i> }
+  | { kind: <i class="s">"ok"</i>; data: string[] }
+  | { kind: <i class="s">"error"</i>; message: string };
+<i class="k">function</i> <i class="f">render</i>(r: <i class="t">Result</i>): string {
+  <i class="k">switch</i> (r.kind) {
+    <i class="k">case</i> <i class="s">"loading"</i>: <i class="k">return</i> <i class="s">"..."</i>;
+    <i class="k">case</i> <i class="s">"ok"</i>: <i class="k">return</i> r.data.<i class="f">join</i>(<i class="s">", "</i>);
+    <i class="k">case</i> <i class="s">"error"</i>: <i class="k">return</i> <i class="s">`failed: ${r.message}`</i>;
+  }
+}
+console.<i class="f">log</i>(<i class="f">render</i>({ kind: <i class="s">"ok"</i>, data: [<i class="s">"a"</i>, <i class="s">"b"</i>] }));
+console.<i class="f">log</i>(<i class="f">render</i>({ kind: <i class="s">"error"</i>, message: <i class="s">"timeout"</i> }));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>a, b
+failed: timeout</samp></pre></figure></section><section class="lesson"><h2>Bắt buộc xử lý đủ mọi trường hợp</h2><p>Gán giá trị còn lại vào biến kiểu <code>never</code>. Khi ai đó thêm một dạng mới mà quên xử lý, compiler báo lỗi ngay tại chỗ này.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Shape</i> =
+  | { kind: <i class="s">"circle"</i>; r: number }
+  | { kind: <i class="s">"square"</i>; side: number }
+  | { kind: <i class="s">"line"</i>; length: number };
+<i class="k">function</i> <i class="f">area</i>(s: <i class="t">Shape</i>): number {
+  <i class="k">switch</i> (s.kind) {
+    <i class="k">case</i> <i class="s">"circle"</i>: <i class="k">return</i> <i class="t">Math</i>.PI * s.r ** <i class="n">2</i>;
+    <i class="k">case</i> <i class="s">"square"</i>: <i class="k">return</i> s.side ** <i class="n">2</i>;
+    <i class="k">default</i>: {
+      <i class="k">const</i> missing: never = s;
+      <i class="k">return</i> missing;
+    }
+  }
+}</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 11: error TS2322
+Type '{ kind: "line"; length: number; }' is not assignable to type 'never'.</samp></pre></figure></section><section class="lesson"><h2>Type predicate</h2><p>Hàm trả về <code>value is T</code> dạy compiler cách nhận ra kiểu của riêng bạn. Compiler tin lời bạn chứ không kiểm tra phần thân hàm có đúng không, nên viết sai là sai âm thầm.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">User</i> { name: string }
+<i class="k">function</i> <i class="f">isUser</i>(value: unknown): value <i class="k">is</i> <i class="t">User</i> {
+  <i class="k">return</i> <i class="k">typeof</i> value === <i class="s">"object"</i> &amp;&amp; value !== <i class="k">null</i>
+    &amp;&amp; <i class="s">"name"</i> <i class="k">in</i> value &amp;&amp; <i class="k">typeof</i> value.name === <i class="s">"string"</i>;
+}
+<i class="k">const</i> data: unknown = JSON.<i class="f">parse</i>(<i class="s">'{"name":"An"}'</i>);
+<i class="k">if</i> (<i class="f">isUser</i>(data)) console.<i class="f">log</i>(data.name);
+console.<i class="f">log</i>(<i class="f">isUser</i>({ name: <i class="n">1</i> }));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An
+false</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chương 4: Hàm và generic</h2>
+  <section class="lesson"><h2>Kiểu của hàm</h2><p>Kiểu hàm viết giống arrow function. Tham số tùy chọn có <code>?</code>, tham số có mặc định thì tự suy ra. <code>void</code> là không quan tâm giá trị trả về. Callback thường không cần ghi kiểu vì compiler suy ra từ ngữ cảnh.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Compare</i> = (a: number, b: number) => number;
+<i class="k">const</i> desc: <i class="t">Compare</i> = (a, b) => b - a;
+<i class="k">function</i> <i class="f">each</i>(list: string[], fn: (item: string, i: number) => <i class="k">void</i>, prefix = <i class="s">""</i>) {
+  list.<i class="f">forEach</i>((item, i) => <i class="f">fn</i>(prefix + item, i));
+}
+console.<i class="f">log</i>([<i class="n">1</i>, <i class="n">3</i>, <i class="n">2</i>].<i class="f">sort</i>(desc));
+<i class="f">each</i>([<i class="s">"a"</i>, <i class="s">"b"</i>], (item, i) => console.<i class="f">log</i>(i, item), <i class="s">"#"</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[ 3, 2, 1 ]
+0 #a
+1 #b</samp></pre></figure></section><section class="lesson"><h2>Generic</h2><p>Tham số kiểu <code>T</code> nối kiểu đầu vào với kiểu đầu ra, để một hàm dùng cho nhiều kiểu mà không mất thông tin. Thường không phải ghi <code>T</code> khi gọi. Nếu <code>T</code> chỉ xuất hiện một lần thì không cần generic.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> first&lt;T>(list: <i class="k">readonly</i> T[]): T | <i class="k">undefined</i> {
+  <i class="k">return</i> list[<i class="n">0</i>];
+}
+console.<i class="f">log</i>(<i class="f">first</i>([<i class="n">1</i>, <i class="n">2</i>])?.<i class="f">toFixed</i>(<i class="n">1</i>), <i class="f">first</i>([<i class="s">"a"</i>])?.<i class="f">toUpperCase</i>());
+<i class="k">class</i> <i class="t">Cache</i>&lt;K, V> {
+  #items = <i class="k">new</i> <i class="t">Map</i>&lt;K, V>();
+  <i class="f">get</i>(key: K, make: () => V): V {
+    <i class="k">if</i> (!<i class="k">this</i>.#items.<i class="f">has</i>(key)) <i class="k">this</i>.#items.<i class="f">set</i>(key, <i class="f">make</i>());
+    <i class="k">return</i> <i class="k">this</i>.#items.<i class="f">get</i>(key)!;
+  }
+}
+<i class="k">const</i> cache = <i class="k">new</i> <i class="t">Cache</i>&lt;string, number>();
+console.<i class="f">log</i>(cache.<i class="f">get</i>(<i class="s">"a"</i>, () => <i class="n">1</i>), cache.<i class="f">get</i>(<i class="s">"a"</i>, () => <i class="n">2</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1.0 A
+1 1</samp></pre></figure></section><section class="lesson"><h2>Ràng buộc và keyof</h2><p><code>extends</code> giới hạn <code>T</code> phải có gì. <code>keyof T</code> là union các tên thuộc tính, <code>T[K]</code> là kiểu của thuộc tính đó. Ba thứ này kết hợp lại cho hàm lấy thuộc tính không thể gõ sai tên.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> pluck&lt;T, K <i class="k">extends</i> <i class="k">keyof</i> T>(list: T[], key: K): T[K][] {
+  <i class="k">return</i> list.<i class="f">map</i>((item) => item[key]);
+}
+<i class="k">const</i> users = [{ name: <i class="s">"An"</i>, age: <i class="n">20</i> }, { name: <i class="s">"Binh"</i>, age: <i class="n">25</i> }];
+console.<i class="f">log</i>(<i class="f">pluck</i>(users, <i class="s">"name"</i>), <i class="f">pluck</i>(users, <i class="s">"age"</i>));
+<i class="k">const</i> longest = &lt;T <i class="k">extends</i> { length: number }>(a: T, b: T) => (a.length >= b.length ? a : b);
+console.<i class="f">log</i>(<i class="f">longest</i>(<i class="s">"tokyo"</i>, <i class="s">"osaka!"</i>), <i class="f">longest</i>([<i class="n">1</i>], [<i class="n">1</i>, <i class="n">2</i>]));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[ 'An', 'Binh' ] [ 20, 25 ]
+osaka! [ 1, 2 ]</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> pluck&lt;T, K <i class="k">extends</i> <i class="k">keyof</i> T>(list: T[], key: K): T[K][] {
+  <i class="k">return</i> list.<i class="f">map</i>((item) => item[key]);
+}
+<i class="f">pluck</i>([{ name: <i class="s">"An"</i> }], <i class="s">"nmae"</i>);</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 4: error TS2345
+Argument of type '"nmae"' is not assignable to parameter of type '"name"'.</samp></pre></figure></section><section class="lesson"><h2>Hàm async</h2><p>Kiểu trả về là <code>Promise&lt;T></code>, còn <code>await</code> lấy ra <code>T</code>. Biến trong <code>catch</code> có kiểu <code>unknown</code>, phải kiểm tra trước khi đọc <code>message</code>.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">function</i> <i class="f">load</i>(id: number): <i class="t">Promise</i>&lt;{ id: number; name: string }> {
+  <i class="k">if</i> (id &lt; <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> <i class="f">RangeError</i>(<i class="s">"bad id"</i>);
+  <i class="k">return</i> { id, name: <i class="s">`user ${id}`</i> };
+}
+<i class="k">const</i> [a, b] = <i class="k">await</i> <i class="t">Promise</i>.<i class="f">all</i>([<i class="f">load</i>(<i class="n">1</i>), <i class="f">load</i>(<i class="n">2</i>)]);
+console.<i class="f">log</i>(a.name, b.name);
+<i class="k">try</i> {
+  <i class="k">await</i> <i class="f">load</i>(-<i class="n">1</i>);
+} <i class="k">catch</i> (e) {
+  console.<i class="f">log</i>(e <i class="k">instanceof</i> <i class="t">Error</i> ? e.message : <i class="f">String</i>(e));
+}</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>user 1 user 2
+bad id</samp></pre></figure></section><section class="lesson"><h2>Hàm nhiều chữ ký</h2><p>Khi kiểu trả về phụ thuộc vào kiểu đưa vào, hãy viết nhiều chữ ký phía trên một phần thân. Người gọi chỉ thấy các chữ ký, không thấy phần thân. Nếu generic hay union diễn tả được thì nên dùng chúng, vì ngắn hơn.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">parse</i>(value: string): number;
+<i class="k">function</i> <i class="f">parse</i>(value: string[]): number[];
+<i class="k">function</i> <i class="f">parse</i>(value: string | string[]): number | number[] {
+  <i class="k">return</i> <i class="t">Array</i>.<i class="f">isArray</i>(value) ? value.<i class="f">map</i>(<i class="t">Number</i>) : <i class="f">Number</i>(value);
+}
+<i class="k">const</i> one = <i class="f">parse</i>(<i class="s">"42"</i>);              <i class="c">// number</i>
+<i class="k">const</i> many = <i class="f">parse</i>([<i class="s">"1"</i>, <i class="s">"2"</i>]);       <i class="c">// number[]</i>
+console.<i class="f">log</i>(one.<i class="f">toFixed</i>(<i class="n">1</i>), many.length);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>42.0 2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chương 5: Biến đổi kiểu</h2>
+  <section class="lesson"><h2>Structural typing</h2><p>TypeScript so kiểu theo hình dạng, không theo tên. Object có đủ thuộc tính là dùng được. Riêng object viết trực tiếp tại chỗ thì bị kiểm tra thêm thuộc tính thừa để bắt lỗi gõ sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Named</i> { name: string }
+<i class="k">const</i> hello = (x: <i class="t">Named</i>) => <i class="s">`hi ${x.name}`</i>;
+<i class="k">class</i> <i class="t">Dog</i> { name = <i class="s">"Rex"</i>; <i class="f">bark</i>() {} }
+<i class="k">const</i> station = { name: <i class="s">"Ueno"</i>, line: <i class="s">"G"</i> };
+console.<i class="f">log</i>(<i class="f">hello</i>(<i class="k">new</i> <i class="f">Dog</i>()), <i class="f">hello</i>(station));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hi Rex hi Ueno</samp></pre></figure></section><section class="lesson"><h2>Utility type có sẵn</h2><p><code>Partial</code> cho mọi trường thành tùy chọn, <code>Required</code> ngược lại. <code>Pick</code> và <code>Omit</code> lấy hoặc bỏ bớt trường. <code>Record</code> là object với khóa và giá trị cho trước. <code>ReturnType</code>, <code>Awaited</code> lấy kiểu từ hàm và promise. Nhờ vậy chỉ cần khai báo kiểu gốc một lần.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Post</i> { id: number; title: string; body: string }
+<i class="k">type</i> <i class="t">NewPost</i> = <i class="t">Omit</i>&lt;<i class="t">Post</i>, <i class="s">"id"</i>>;
+<i class="k">type</i> <i class="t">Preview</i> = <i class="t">Pick</i>&lt;<i class="t">Post</i>, <i class="s">"id"</i> | <i class="s">"title"</i>>;
+<i class="k">function</i> <i class="f">update</i>(post: <i class="t">Post</i>, patch: <i class="t">Partial</i>&lt;<i class="t">NewPost</i>>): <i class="t">Post</i> {
+  <i class="k">return</i> { ...post, ...patch };
+}
+<i class="k">const</i> post: <i class="t">Post</i> = { id: <i class="n">1</i>, title: <i class="s">"Old"</i>, body: <i class="s">"..."</i> };
+<i class="k">const</i> preview: <i class="t">Preview</i> = <i class="f">update</i>(post, { title: <i class="s">"New"</i> });
+<i class="k">const</i> counts: <i class="t">Record</i>&lt;<i class="s">"open"</i> | <i class="s">"closed"</i>, number> = { open: <i class="n">3</i>, closed: <i class="n">1</i> };
+console.<i class="f">log</i>(preview.title, counts.open);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>New 3</samp></pre></figure></section><section class="lesson"><h2>Mapped và conditional type</h2><p>Mapped type duyệt qua từng khóa để tạo kiểu mới. Conditional type là <code>if</code> ở tầng kiểu, <code>infer</code> lấy ra một phần của kiểu. Chủ yếu dùng khi viết thư viện; code ứng dụng dùng nhiều sẽ khó đọc.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Getters</i>&lt;T> = {
+  [K <i class="k">in</i> <i class="k">keyof</i> T &amp; string <i class="k">as</i> <i class="s">`get${Capitalize&lt;K>}`</i>]: () => T[K];
+};
+<i class="k">type</i> <i class="t">Item</i>&lt;T> = T <i class="k">extends</i> <i class="k">readonly</i> (infer U)[] ? U : T;
+<i class="k">const</i> car: <i class="t">Getters</i>&lt;{ brand: string; year: number }> = {
+  getBrand: () => <i class="s">"Kia"</i>,
+  getYear: () => <i class="n">2020</i>,
+};
+<i class="k">const</i> n: <i class="t">Item</i>&lt;number[]> = <i class="n">5</i>;
+console.<i class="f">log</i>(car.<i class="f">getBrand</i>(), car.<i class="f">getYear</i>(), n);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Kia 2020 5</samp></pre></figure></section><section class="lesson"><h2>satisfies và as</h2><p><code>satisfies</code> kiểm tra giá trị khớp với kiểu mà vẫn giữ kiểu chi tiết đã suy ra. <code>as</code> thì ép compiler tin bạn và có thể che lỗi, chỉ nên dùng khi bạn biết nhiều hơn compiler, như với phần tử DOM.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Color</i> = string | [number, number, number];
+<i class="k">const</i> palette = {
+  sky: <i class="s">"#54aed2"</i>,
+  lime: [<i class="n">176</i>, <i class="n">204</i>, <i class="n">102</i>],
+} <i class="k">satisfies</i> <i class="t">Record</i>&lt;string, <i class="t">Color</i>>;
+console.<i class="f">log</i>(palette.sky.<i class="f">toUpperCase</i>(), palette.lime[<i class="n">0</i>]);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>#54AED2 176</samp></pre></figure></section><section class="lesson"><h2>Kiểu ghép từ chuỗi</h2><p>Ghép chuỗi ngay trong kiểu: tên sự kiện, đường dẫn, mã màu sai chính tả là editor báo đỏ. Kết hợp với mapped type thì sinh được cả bộ tên hàm từ tên trường.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Side</i> = <i class="s">"top"</i> | <i class="s">"bottom"</i>;
+<i class="k">type</i> <i class="t">Margin</i> = <i class="s">`margin-${Side}`</i>;
+<i class="k">const</i> m: <i class="t">Margin</i> = <i class="s">"margin-top"</i>;       <i class="c">// "margin-left" would not compile</i>
+<i class="k">type</i> <i class="t">Listeners</i>&lt;T> = {
+  [K <i class="k">in</i> <i class="k">keyof</i> T &amp; string <i class="k">as</i> <i class="s">`on${Capitalize&lt;K>}Change`</i>]: (value: T[K]) => <i class="k">void</i>;
+};
+<i class="k">type</i> <i class="t">User</i> = { name: string; age: number };
+<i class="k">const</i> listeners: <i class="t">Listeners</i>&lt;<i class="t">User</i>> = {
+  onNameChange: (value) => console.<i class="f">log</i>(value.<i class="f">toUpperCase</i>()),
+  onAgeChange: (value) => console.<i class="f">log</i>(value + <i class="n">1</i>),
+};
+listeners.<i class="f">onNameChange</i>(<i class="s">"an"</i>);
+listeners.<i class="f">onAgeChange</i>(<i class="n">20</i>);
+console.<i class="f">log</i>(m);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>AN
+21
+margin-top</samp></pre></figure></section><section class="lesson"><h2>infer: lấy kiểu ra từ kiểu khác</h2><p><code>infer</code> đặt tên cho một phần của kiểu đang khớp rồi dùng lại phần đó. <code>ReturnType</code> và <code>Awaited</code> có sẵn được viết theo cách này. Lấy kiểu từ code có sẵn thì khi code đổi, kiểu tự đổi theo.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">ItemOf</i>&lt;T> = T <i class="k">extends</i> (infer <i class="t">Item</i>)[] ? <i class="t">Item</i> : never;
+<i class="k">const</i> trips = [{ city: <i class="s">"Kyoto"</i>, days: <i class="n">3</i> }];
+<i class="k">type</i> <i class="t">Trip</i> = <i class="t">ItemOf</i>&lt;<i class="k">typeof</i> trips>;     <i class="c">// { city: string; days: number }</i>
+<i class="k">async</i> <i class="k">function</i> <i class="f">loadUser</i>() {
+  <i class="k">return</i> { id: <i class="n">1</i>, name: <i class="s">"An"</i> };
+}
+<i class="k">type</i> <i class="t">User</i> = <i class="t">Awaited</i>&lt;<i class="t">ReturnType</i>&lt;<i class="k">typeof</i> loadUser>>;
+<i class="k">const</i> t: <i class="t">Trip</i> = { city: <i class="s">"Nara"</i>, days: <i class="n">1</i> };
+<i class="k">const</i> u: <i class="t">User</i> = { id: <i class="n">2</i>, name: <i class="s">"Binh"</i> };
+console.<i class="f">log</i>(t.city, u.name);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Nara Binh</samp></pre></figure></section><section class="lesson"><h2>Kiểu gắn nhãn</h2><p>Mã người dùng và mã đơn hàng đều là <code>string</code> nên truyền nhầm vẫn chạy. Gắn thêm một nhãn chỉ tồn tại trong kiểu thì compiler phân biệt được, còn lúc chạy vẫn là chuỗi thường, không tốn gì.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Brand</i>&lt;T, <i class="t">Name</i> <i class="k">extends</i> string> = T &amp; { <i class="k">readonly</i> __brand: <i class="t">Name</i> };
+<i class="k">type</i> <i class="t">UserId</i> = <i class="t">Brand</i>&lt;string, <i class="s">"UserId"</i>>;
+<i class="k">type</i> <i class="t">OrderId</i> = <i class="t">Brand</i>&lt;string, <i class="s">"OrderId"</i>>;
+<i class="k">const</i> userId = (text: string): <i class="t">UserId</i> => {
+  <i class="k">if</i> (!text.<i class="f">startsWith</i>(<i class="s">"u_"</i>)) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(<i class="s">`not a user id: ${text}`</i>);
+  <i class="k">return</i> text <i class="k">as</i> <i class="t">UserId</i>;
+};
+<i class="k">function</i> <i class="f">greet</i>(id: <i class="t">UserId</i>) {
+  <i class="k">return</i> <i class="s">`hello ${id}`</i>;
+}
+console.<i class="f">log</i>(<i class="f">greet</i>(<i class="f">userId</i>(<i class="s">"u_42"</i>)));
+<i class="k">const</i> order = <i class="s">"o_7"</i> <i class="k">as</i> <i class="t">OrderId</i>;
+<i class="c">// @ts-expect-error an OrderId is not a UserId</i>
+<i class="f">greet</i>(order);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello u_42</samp></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chương 6: Class và module</h2>
+  <section class="lesson"><h2>Class trong TypeScript</h2><p>Phải khai báo kiểu của trường. <code>private</code> chỉ được kiểm tra lúc biên dịch, còn <code>#name</code> của JavaScript là private thật lúc chạy. <code>implements</code> kiểm tra class có đủ phương thức của interface. <code>abstract</code> là class chỉ để kế thừa.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Store</i> {
+  <i class="f">get</i>(key: string): string | <i class="k">undefined</i>;
+  <i class="f">set</i>(key: string, value: string): <i class="k">void</i>;
+}
+<i class="k">class</i> <i class="t">MemoryStore</i> <i class="k">implements</i> <i class="t">Store</i> {
+  <i class="k">readonly</i> name = <i class="s">"memory"</i>;
+  #data = <i class="k">new</i> <i class="t">Map</i>&lt;string, string>();
+  <i class="f">get</i>(key: string) { <i class="k">return</i> <i class="k">this</i>.#data.<i class="f">get</i>(key); }
+  <i class="f">set</i>(key: string, value: string) { <i class="k">this</i>.#data.<i class="f">set</i>(key, value); }
+}
+<i class="k">const</i> store: <i class="t">Store</i> = <i class="k">new</i> <i class="f">MemoryStore</i>();
+store.<i class="f">set</i>(<i class="s">"lang"</i>, <i class="s">"vi"</i>);
+console.<i class="f">log</i>(store.<i class="f">get</i>(<i class="s">"lang"</i>), store.<i class="f">get</i>(<i class="s">"none"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>vi undefined</samp></pre></figure></section><section class="lesson"><h2>import type và file .d.ts</h2><p><code>import type</code> bị xóa hoàn toàn khi biên dịch, tránh kéo theo code không cần. File <code>.d.ts</code> chỉ chứa kiểu, mô tả thư viện viết bằng JavaScript. Thư viện không kèm kiểu thì thử cài <code>@types/tên-thư-viện</code>.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">type</i> { <i class="t">User</i> } <i class="k">from</i> <i class="s">"./types.ts"</i>;
+<i class="k">import</i> { save, <i class="k">type</i> <i class="t">Options</i> } <i class="k">from</i> <i class="s">"./store.ts"</i>;
+<i class="c">// legacy.d.ts: describe an untyped library</i>
+declare module <i class="s">"legacy-lib"</i> {
+  <i class="k">export</i> <i class="k">function</i> <i class="f">run</i>(input: string): number;
+}
+<i class="c">// env.d.ts: extend a global type</i>
+declare global {
+  <i class="k">interface</i> <i class="t">Window</i> { appVersion: string }
+}
+<i class="k">export</i> {};</code></pre></figure></section>
+      <h2 class="name" id="chuong-7">Chương 7: Dùng trong dự án thật</h2>
+  <section class="lesson"><h2>Kiểm tra dữ liệu lúc chạy</h2><p>Kiểu biến mất khi chạy, nên dữ liệu từ API, form, file không được đảm bảo dù bạn khai báo kiểu. Dùng thư viện schema như Zod hoặc Valibot ở biên hệ thống: khai báo một lần, có cả kiểm tra lẫn kiểu.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { z } <i class="k">from</i> <i class="s">"zod"</i>;
+<i class="k">const</i> <i class="t">User</i> = z.<i class="f">object</i>({
+  id: z.<i class="f">number</i>(),
+  name: z.<i class="f">string</i>().<i class="f">min</i>(<i class="n">1</i>),
+  email: z.<i class="f">string</i>().<i class="f">optional</i>(),
+});
+<i class="k">type</i> <i class="t">User</i> = z.infer&lt;<i class="k">typeof</i> <i class="t">User</i>>;
+<i class="k">async</i> <i class="k">function</i> <i class="f">getUser</i>(id: number): <i class="t">Promise</i>&lt;<i class="t">User</i>> {
+  <i class="k">const</i> res = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">`/api/users/${id}`</i>);
+  <i class="k">if</i> (!res.ok) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(<i class="s">`HTTP ${res.status}`</i>);
+  <i class="k">return</i> <i class="t">User</i>.<i class="f">parse</i>(<i class="k">await</i> res.<i class="f">json</i>());   <i class="c">// throws if the shape is wrong</i>
+}</code></pre></figure></section><section class="lesson"><h2>React với TypeScript</h2><p>Khai báo props bằng một kiểu. State thường tự suy ra, chỉ ghi kiểu khi khởi tạo bằng <code>null</code> hoặc mảng rỗng. Kiểu sự kiện suy ra được khi viết hàm ngay trong JSX.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { useState, <i class="k">type</i> <i class="t">ReactNode</i> } <i class="k">from</i> <i class="s">"react"</i>;
+<i class="k">type</i> <i class="t">Props</i> = {
+  title: string;
+  onSelect?: (id: number) => <i class="k">void</i>;
+  children: <i class="t">ReactNode</i>;
+};
+<i class="k">export</i> <i class="k">function</i> <i class="f">Panel</i>({ title, onSelect, children }: <i class="t">Props</i>) {
+  <i class="k">const</i> [picked, setPicked] = useState&lt;number | <i class="k">null</i>>(<i class="k">null</i>);
+  <i class="k">return</i> (
+    &lt;section>
+      &lt;h2>{title} {picked}&lt;/h2>
+      &lt;button onClick={() => { <i class="f">setPicked</i>(<i class="n">1</i>); onSelect?.(<i class="n">1</i>); }}><i class="t">Pick</i>&lt;/button>
+      {children}
+    &lt;/section>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Chuyển dự án JavaScript sang</h2><p>Đi từng bước: bật <code>allowJs</code> để hai loại file sống chung, đổi đuôi từng file từ phần ít phụ thuộc nhất, cuối cùng mới bật <code>strict</code>. Chỗ chưa kịp sửa thì dùng <code>@ts-expect-error</code> thay cho <code>@ts-ignore</code>, vì nó báo khi lỗi đã hết.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="c">/** @param {number} n */</i>
+<i class="k">const</i> half = (n: number) => n / <i class="n">2</i>;
+<i class="c">// @ts-expect-error: legacy call passes a string</i>
+console.<i class="f">log</i>(<i class="f">half</i>(<i class="s">"10"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>5</samp></pre></figure></section><section class="lesson"><h2>Đọc thông báo lỗi</h2><p>Lỗi dài thì đọc dòng cuối trước, đó thường là nguyên nhân cụ thể nhất. Mã như <code>TS2345</code> tra được trên mạng. Rê chuột lên biến trong editor để xem compiler đang hiểu nó là kiểu gì.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Config</i> { server: { port: number; host: string } }
+<i class="k">function</i> <i class="f">start</i>(config: <i class="t">Config</i>) {}
+<i class="k">const</i> config = { server: { port: <i class="s">"80"</i>, host: <i class="s">"localhost"</i> } };
+<i class="f">start</i>(config);</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 5: error TS2345
+Argument of type '{ server: { port: string; host: string; }; }' is not assignable to parameter of type 'Config'.
+  The types of 'server.port' are incompatible between these types.
+    Type 'string' is not assignable to type 'number'.</samp></pre></figure></section>
+      <h2 class="name" id="chuong-8">Chương 8: Đọc code AI viết</h2>
+  <section class="lesson"><h2>as any che lỗi</h2><p>Gặp lỗi kiểu, cách lười nhất là thêm <code>as any</code>: hết báo đỏ nhưng lỗi chuyển sang lúc chạy. Dữ liệu từ ngoài vào nên để <code>unknown</code> rồi kiểm tra, khi đó compiler bắt bạn xử lý trường hợp sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> text = <i class="s">'{"nmae": "An"}'</i>;        <i class="c">// a typo in the data</i>
+<i class="k">const</i> bad = JSON.<i class="f">parse</i>(text) <i class="k">as</i> any;
+<i class="k">try</i> {
+  console.<i class="f">log</i>(bad.name.<i class="f">toUpperCase</i>());
+} <i class="k">catch</i> (e) {
+  console.<i class="f">log</i>(<i class="s">"crash:"</i>, (e <i class="k">as</i> <i class="t">Error</i>).name);
+}
+<i class="k">function</i> <i class="f">hasName</i>(x: unknown): x <i class="k">is</i> { name: string } {
+  <i class="k">return</i> <i class="k">typeof</i> x === <i class="s">"object"</i> &amp;&amp; x !== <i class="k">null</i> &amp;&amp; <i class="s">"name"</i> <i class="k">in</i> x &amp;&amp; <i class="k">typeof</i> x.name === <i class="s">"string"</i>;
+}
+<i class="k">const</i> data: unknown = JSON.<i class="f">parse</i>(text);
+console.<i class="f">log</i>(<i class="f">hasName</i>(data) ? data.name.<i class="f">toUpperCase</i>() : <i class="s">"bad data"</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>crash: TypeError
+bad data</samp></pre></figure></section><section class="lesson"><h2>Phần tử có thể không tồn tại</h2><p>Mặc định TypeScript tin rằng <code>a[5]</code> luôn có giá trị, dù mảng chỉ có hai phần tử. Bật <code>noUncheckedIndexedAccess</code> trong <code>tsconfig.json</code> thì kiểu thành <code>T | undefined</code>. Dấu <code>!</code> chỉ làm compiler im lặng, không kiểm tra gì.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> names: string[] = [<i class="s">"An"</i>, <i class="s">"Binh"</i>];
+<i class="k">const</i> third = names[<i class="n">2</i>];               <i class="c">// the type says string</i>
+console.<i class="f">log</i>(third);
+<i class="k">const</i> safe: string | <i class="k">undefined</i> = names.<i class="f">at</i>(<i class="n">2</i>);
+console.<i class="f">log</i>(safe?.<i class="f">toUpperCase</i>() ?? <i class="s">"nobody"</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>undefined
+nobody</samp></pre></figure></section>
+      <nav class="turn"><a href="javascript.html">Ga trước<b>JavaScript</b></a><a href="php.html">Ga sau<b>PHP</b></a></nav></div>
+</article>
+</body>
+</html>

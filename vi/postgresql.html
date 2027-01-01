@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostgreSQL | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/postgresql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/postgresql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/postgresql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="PostgreSQL | Bản đồ công nghệ">
+  <meta property="og:description" content="Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/postgresql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">PostgreSQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PostgreSQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/postgresql/postgresql-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポストグレスキューエル</p>
+      <p class="lead">Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.</p>
+<p class="open-app"><a href="../#doc-postgresql">Mở ga này trên bản đồ công nghệ</a> <a href="../en/postgresql.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">ACID với MVCC, WAL và cost-based optimizer. Index B-tree, GIN, GiST, BRIN; có JSONB, partitioning và logical replication. Mở rộng qua extension như PostGIS, pgvector.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PostgreSQL</a><p>Bảng và ràng buộc; Upsert và RETURNING; JSONB</p></li><li><a class="" href="#chuong-2">Hiệu năng và vận hành</a><p>Index và EXPLAIN; Transaction và khóa; Sao lưu và kết nối</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>NOT IN gặp NULL; Migration khóa bảng; JOIN làm tổng tăng gấp đôi</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi kết nối là một process riêng. MVCC giữ nhiều phiên bản của một dòng, nên đọc không chặn ghi và ngược lại. Thay đổi được ghi vào WAL trước khi vào file dữ liệu, nhờ đó phục hồi được sau sự cố và dùng cho replication.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Kết nối khá tốn tài nguyên, nhiều client thì dùng PgBouncer. VACUUM dọn phiên bản dòng cũ, transaction mở quá lâu sẽ cản việc này. Đọc kế hoạch thực thi bằng EXPLAIN ANALYZE trước khi thêm index.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>index.sql</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> INDEX CONCURRENTLY idx_orders_customer
+    <i class="k">ON</i> orders (customer_id, created_at DESC);
+EXPLAIN ANALYZE
+<i class="k">SELECT</i> * <i class="k">FROM</i> orders
+<i class="k">WHERE</i> customer_id = <i class="n">42</i>
+<i class="k">ORDER</i> <i class="k">BY</i> created_at DESC
+<i class="k">LIMIT</i> <i class="n">20</i>;</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>OLTP mặc định cho hầu hết ứng dụng, geospatial, vector search.</dd></div><div><dt>Không nên dùng khi</dt><dd>Embedded single-user (SQLite) hoặc OLAP quy mô lớn (ClickHouse, BigQuery).</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>SQL chuẩn, constraint và transaction mạnh</li><li>JSONB và nhiều loại index</li><li>Extension: PostGIS, pgvector, TimescaleDB</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Mỗi connection một process, cần pooler như PgBouncer</li><li>VACUUM và bloat phải theo dõi</li><li>Không có sharding sẵn</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>RDBMS mã nguồn mở, object-relational</dd></div><div><dt>License</dt><dd>PostgreSQL License</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ACID, MVCC, WAL, B-tree/GIN/GiST index, JSONB, CTE, window function, streaming replication, pgvector, PgBouncer</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.postgresql.org" target="_blank" rel="noopener">www.postgresql.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên PostgreSQL</dt><dd><a href="supabase.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng PostgreSQL để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
+        <td data-l="Dùng PostgreSQL để">Lưu dữ liệu chính, bền lâu</td><td data-l="Dùng Redis để">Lưu tạm dữ liệu hay đọc cho nhanh</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Dùng PostgreSQL để">Lưu dữ liệu gốc, tìm kiếm ở mức vừa phải</td><td data-l="Dùng Elasticsearch để">Tìm kiếm chuyên sâu, nhiều ngôn ngữ, dữ liệu lớn</td></tr><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Dùng PostgreSQL để">Lưu dữ liệu chính của app, giao dịch, sửa từng dòng</td><td data-l="Dùng ClickHouse để">Thống kê trên hàng trăm triệu dòng</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn PostgreSQL khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Cần JSONB, extension như PostGIS, pgvector, truy vấn phức tạp</td><td data-l="Chọn MySQL khi">Web app đọc nhiều, hosting phổ thông, đội đã quen vận hành</td></tr><tr><th scope="row"><a href="mariadb.html"><span class="code" aria-hidden="true">D<b>03</b></span><span>MariaDB</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Dự án mới, cần nhiều kiểu dữ liệu, extension</td><td data-l="Chọn MariaDB khi">Ứng dụng viết sẵn cho MySQL, như WordPress</td></tr><tr><th scope="row"><a href="sql-server.html"><span class="code" aria-hidden="true">D<b>04</b></span><span>Microsoft SQL Server</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Muốn mã nguồn mở, không phí license</td><td data-l="Chọn Microsoft SQL Server khi">Hệ thống .NET, cần SSMS, SSIS, Power BI</td></tr><tr><th scope="row"><a href="oracle-db.html"><span class="code" aria-hidden="true">D<b>05</b></span><span>Oracle Database</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Muốn miễn phí, mã nguồn mở</td><td data-l="Chọn Oracle Database khi">Công ty đã có giấy phép và đội Oracle</td></tr><tr><th scope="row"><a href="sqlite.html"><span class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Nhiều server hoặc nhiều tiến trình cùng ghi</td><td data-l="Chọn SQLite khi">App di động, desktop, web nhỏ trên một máy</td></tr><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, cần JOIN và ràng buộc chặt</td><td data-l="Chọn MongoDB khi">Document lồng nhau, schema đổi thường xuyên, cần sharding sẵn</td></tr><tr><th scope="row"><a href="influxdb.html"><span class="code" aria-hidden="true">D<b>12</b></span><span>InfluxDB</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, số đo ít</td><td data-l="Chọn InfluxDB khi">Hàng nghìn số đo mỗi giây</td></tr><tr><th scope="row"><a href="qdrant.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Qdrant</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Đã có PostgreSQL, dùng pgvector cho gọn</td><td data-l="Chọn Qdrant khi">Rất nhiều vector, cần lọc nhanh</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Chọn PostgreSQL khi">Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo</td><td data-l="Chọn Neo4j khi">Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng PostgreSQL</h2>
+  <section class="lesson"><h2>Bảng và ràng buộc</h2><p>Để database giữ dữ liệu đúng bằng <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> và khóa ngoại. Dùng <code>timestamptz</code> cho thời gian, <code>numeric</code> cho tiền, <code>text</code> cho chữ.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> users (
+  id    bigint GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  email text <i class="k">NOT</i> NULL UNIQUE
+);
+<i class="k">CREATE</i> <i class="k">TABLE</i> orders (
+  id         bigint GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  user_id    bigint <i class="k">NOT</i> NULL REFERENCES <i class="f">users</i>(id),
+  total      <i class="f">numeric</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL CHECK (total >= <i class="n">0</i>),
+  created_at timestamptz <i class="k">NOT</i> NULL DEFAULT <i class="f">now</i>()
+);</code></pre></figure></section><section class="lesson"><h2>Upsert và RETURNING</h2><p><code>ON CONFLICT</code> cập nhật nếu dòng đã có, không bị lỗi khi hai request tới cùng lúc. <code>RETURNING</code> trả lại dòng vừa ghi, khỏi truy vấn thêm.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">INSERT</i> <i class="k">INTO</i> users (email) <i class="k">VALUES</i> (<i class="s">'an@example.com'</i>)
+<i class="k">ON</i> CONFLICT (email) DO <i class="k">UPDATE</i> <i class="k">SET</i> email = excluded.email
+RETURNING id;</code></pre></figure></section><section class="lesson"><h2>JSONB</h2><p><code>jsonb</code> hợp cho phần dữ liệu có cấu trúc thay đổi. Trường hay lọc và nối bảng thì nên là cột thật.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (id bigserial <i class="k">PRIMARY</i> <i class="k">KEY</i>, data jsonb <i class="k">NOT</i> NULL);
+<i class="k">CREATE</i> INDEX <i class="k">ON</i> events USING gin (data jsonb_path_ops);
+<i class="k">SELECT</i> data->><i class="s">'page'</i> AS page, <i class="f">count</i>(*)
+<i class="k">FROM</i> events
+<i class="k">WHERE</i> data @> <i class="s">'{"type": "view"}'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> <i class="n">1</i> <i class="k">ORDER</i> <i class="k">BY</i> <i class="n">2</i> DESC;</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Hiệu năng và vận hành</h2>
+  <section class="lesson"><h2>Index và EXPLAIN</h2><p><code>EXPLAIN (ANALYZE, BUFFERS)</code> chạy thật truy vấn rồi cho biết từng bước tốn bao lâu. Index nhiều cột hiệu quả nhất khi điều kiện dùng cột đứng đầu. PostgreSQL không tự tạo index cho khóa ngoại.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>EXPLAIN (ANALYZE, BUFFERS)
+<i class="k">SELECT</i> * <i class="k">FROM</i> orders <i class="k">WHERE</i> user_id = <i class="n">42</i> <i class="k">ORDER</i> <i class="k">BY</i> created_at DESC <i class="k">LIMIT</i> <i class="n">20</i>;
+<i class="k">CREATE</i> INDEX CONCURRENTLY orders_user_created <i class="k">ON</i> orders (user_id, created_at DESC);</code></pre></figure></section><section class="lesson"><h2>Transaction và khóa</h2><p><code>FOR UPDATE</code> khóa dòng cho tới khi commit. <code>SKIP LOCKED</code> cho nhiều worker lấy việc từ cùng một bảng mà không chờ nhau. Transaction để mở lâu cản vacuum dọn dòng cũ.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>BEGIN;
+<i class="k">SELECT</i> id, payload <i class="k">FROM</i> jobs
+<i class="k">WHERE</i> done_at IS NULL
+<i class="k">ORDER</i> <i class="k">BY</i> id <i class="k">LIMIT</i> <i class="n">1</i>
+FOR <i class="k">UPDATE</i> SKIP LOCKED;
+<i class="c">-- do the work, then</i>
+<i class="k">UPDATE</i> jobs <i class="k">SET</i> done_at = <i class="f">now</i>() <i class="k">WHERE</i> id = <i class="n">7</i>;
+COMMIT;</code></pre></figure></section><section class="lesson"><h2>Sao lưu và kết nối</h2><p><code>pg_dump</code> tạo bản sao lưu nhất quán khi database vẫn chạy. Mỗi kết nối là một process, nên app nhiều instance cần pooler như PgBouncer. Bản sao lưu chưa từng khôi phục thử thì chưa đáng tin.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pg_dump --format=custom --file=shop.dump shop
+createdb shop_test
+pg_restore --dbname=shop_test shop.dump
+psql shop -c <i class="s">"SELECT pid, state, query FROM pg_stat_activity WHERE state &lt;> 'idle'"</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
+  <section class="lesson"><h2>NOT IN gặp NULL</h2><p>Chỉ cần một giá trị NULL trong danh sách là <code>NOT IN</code> không trả về dòng nào, và không báo lỗi. <code>NOT EXISTS</code> cho kết quả đúng. Ví dụ chạy trên SQLite, PostgreSQL cho cùng kết quả.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">users</i>(id INTEGER); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">orders</i>(user_id INTEGER);
+<i class="k">INSERT</i> <i class="k">INTO</i> users <i class="k">VALUES</i> (<i class="n">1</i>), (<i class="n">2</i>), (<i class="n">3</i>);
+<i class="k">INSERT</i> <i class="k">INTO</i> orders <i class="k">VALUES</i> (<i class="n">1</i>), (NULL);
+<i class="k">SELECT</i> <i class="f">count</i>(*) AS not_in <i class="k">FROM</i> users <i class="k">WHERE</i> id <i class="k">NOT</i> IN (<i class="k">SELECT</i> user_id <i class="k">FROM</i> orders);
+<i class="k">SELECT</i> <i class="f">count</i>(*) AS not_exists <i class="k">FROM</i> users u
+<i class="k">WHERE</i> <i class="k">NOT</i> EXISTS (<i class="k">SELECT</i> <i class="n">1</i> <i class="k">FROM</i> orders o <i class="k">WHERE</i> o.user_id = u.id);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>not_in
+------
+0
+not_exists
+----------
+2</samp></pre></figure></section><section class="lesson"><h2>Migration khóa bảng</h2><p>Chạy nhanh trên máy bạn không có nghĩa là nhanh với bảng 10 triệu dòng. Tạo index thường chặn ghi, đổi kiểu cột thường viết lại cả bảng. Đặt <code>lock_timeout</code> để migration tự bỏ cuộc thay vì làm treo app.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">SET</i> lock_timeout = <i class="s">'3s'</i>;
+<i class="k">CREATE</i> INDEX CONCURRENTLY orders_status <i class="k">ON</i> orders (status);
+ALTER <i class="k">TABLE</i> orders ADD COLUMN note text;                       <i class="c">-- instant</i>
+ALTER <i class="k">TABLE</i> orders ADD CONSTRAINT total_ok CHECK (total >= <i class="n">0</i>) <i class="k">NOT</i> VALID;
+ALTER <i class="k">TABLE</i> orders VALIDATE CONSTRAINT total_ok;               <i class="c">-- doesn't block writes</i></code></pre></figure></section><section class="lesson"><h2>JOIN làm tổng tăng gấp đôi</h2><p>Nối hai bảng con vào cùng một bảng cha tạo ra mọi cặp ghép, nên <code>SUM</code> bị nhân lên. Con số nhìn vẫn hợp lý nên khó thấy. Tính tổng từng bảng trước, rồi mới nối.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">payments</i>(user_id, amount); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">visits</i>(user_id);
+<i class="k">INSERT</i> <i class="k">INTO</i> payments <i class="k">VALUES</i> (<i class="n">1</i>, <i class="n">100</i>);
+<i class="k">INSERT</i> <i class="k">INTO</i> visits <i class="k">VALUES</i> (<i class="n">1</i>), (<i class="n">1</i>), (<i class="n">1</i>);
+<i class="k">SELECT</i> <i class="f">sum</i>(p.amount) AS wrong <i class="k">FROM</i> payments p <i class="k">JOIN</i> visits v USING (user_id);
+<i class="k">SELECT</i> <i class="f">sum</i>(p.amount) AS correct <i class="k">FROM</i> payments p
+<i class="k">WHERE</i> EXISTS (<i class="k">SELECT</i> <i class="n">1</i> <i class="k">FROM</i> visits v <i class="k">WHERE</i> v.user_id = p.user_id);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>wrong
+-----
+300
+correct
+-------
+100</samp></pre></figure></section>
+      <nav class="turn"><a href="mysql.html">Ga sau<b>MySQL</b></a></nav></div>
+</article>
+</body>
+</html>

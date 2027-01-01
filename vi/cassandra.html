@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cassandra | Bản đồ công nghệ</title>
+  <meta name="description" content="Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/cassandra.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/cassandra.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cassandra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Cassandra | Bản đồ công nghệ">
+  <meta property="og:description" content="Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/cassandra.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Cassandra</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cassandra</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cassandra/cassandra-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">カサンドラ</p>
+      <p class="lead">Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.</p>
+<p class="open-app"><a href="../#doc-cassandra">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cassandra.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Kiến trúc không có master, dữ liệu chia theo hash của partition key. Consistency chọn theo từng truy vấn, ghi theo LSM tree.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Cassandra</a><p>Thiết kế theo truy vấn; Đọc và ghi; Consistency và tombstone</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Write vào commit log và memtable rồi flush thành SSTable bất biến, compaction gộp dần. Node điều phối gửi tới các replica và chờ đủ số xác nhận theo consistency level.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Giữ partition dưới khoảng 100 MB. Tránh ALLOW FILTERING và xóa nhiều, vì tombstone làm chậm đọc.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Time series, log, messaging quy mô rất lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dữ liệu vừa hoặc truy vấn tùy biến: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Scale ghi tuyến tính, đa datacenter</li><li>Không có single point of failure</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Phải thiết kế bảng theo truy vấn, không có join</li><li>Vận hành compaction, repair phức tạp</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Wide-column database phân tán</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>partition key, CQL, LSM tree, tunable consistency, masterless</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://cassandra.apache.org" target="_blank" rel="noopener">cassandra.apache.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Cassandra khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Chọn Cassandra khi">Ghi liên tục rất nhiều, nhiều datacenter, không có single point of failure</td><td data-l="Chọn MongoDB khi">Truy vấn đa dạng, aggregation, đội nhỏ</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Chọn Cassandra khi">Tự vận hành, tránh phụ thuộc cloud</td><td data-l="Chọn DynamoDB khi">Muốn dịch vụ managed, trả theo mức dùng</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Cassandra</h2>
+  <section class="lesson"><h2>Thiết kế theo truy vấn</h2><p>Mỗi truy vấn có bảng riêng, chấp nhận lưu trùng. Partition key quyết định dữ liệu nằm ở node nào, clustering key quyết định thứ tự bên trong.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> KEYSPACE chat WITH replication = {<i class="s">'class'</i>: <i class="s">'NetworkTopologyStrategy'</i>, <i class="s">'dc1'</i>: <i class="n">3</i>};
+<i class="k">CREATE</i> <i class="k">TABLE</i> chat.messages (
+  room_id uuid,
+  day     date,
+  sent_at timeuuid,
+  body    text,
+  <i class="k">PRIMARY</i> <i class="k">KEY</i> ((room_id, day), sent_at)
+) WITH CLUSTERING <i class="k">ORDER</i> <i class="k">BY</i> (sent_at DESC);</code></pre></figure></section><section class="lesson"><h2>Đọc và ghi</h2><p>Truy vấn phải có đủ partition key. Cần <code>ALLOW FILTERING</code> thường là dấu hiệu thiếu bảng. <code>INSERT</code> thực chất là upsert.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">INSERT</i> <i class="k">INTO</i> chat.messages (room_id, day, sent_at, body)
+<i class="k">VALUES</i> (62c36092-82a1-3a00-93d1-46196ee77204, <i class="s">'2026-05-01'</i>, <i class="f">now</i>(), <i class="s">'hi'</i>) USING TTL <i class="n">2592000</i>;
+<i class="k">SELECT</i> body <i class="k">FROM</i> chat.messages
+<i class="k">WHERE</i> room_id = 62c36092-82a1-3a00-93d1-46196ee77204 <i class="k">AND</i> day = <i class="s">'2026-05-01'</i> <i class="k">LIMIT</i> <i class="n">50</i>;</code></pre></figure></section><section class="lesson"><h2>Consistency và tombstone</h2><p>Với ba bản sao, ghi và đọc cùng ở mức <code>QUORUM</code> thì luôn thấy dữ liệu mới nhất. Xóa tạo tombstone và làm chậm đọc, nên tránh dùng bảng Cassandra làm hàng đợi.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nodetool status
+nodetool tablestats chat.messages
+nodetool repair -pr chat</code></pre></figure></section>
+      <nav class="turn"><a href="valkey.html">Ga trước<b>Valkey</b></a><a href="dynamodb.html">Ga sau<b>DynamoDB</b></a></nav></div>
+</article>
+</body>
+</html>

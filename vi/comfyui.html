@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ComfyUI | Bản đồ công nghệ</title>
+  <meta name="description" content="Xưởng vẽ AI, nối các khối lại thành dây chuyền.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/comfyui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/comfyui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/comfyui.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ComfyUI | Bản đồ công nghệ">
+  <meta property="og:description" content="Xưởng vẽ AI, nối các khối lại thành dây chuyền.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/comfyui.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">ComfyUI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ComfyUI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/comfyui-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コンフィユーアイ</p>
+      <p class="lead">Xưởng vẽ AI, nối các khối lại thành dây chuyền.</p>
+<p class="open-app"><a href="../#doc-comfyui">Mở ga này trên bản đồ công nghệ</a> <a href="../en/comfyui.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Chạy model mở như Stable Diffusion, FLUX, Wan trên máy bạn. Mỗi bước là một khối, nối dây với nhau thành quy trình, lưu lại rồi chia sẻ được.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ComfyUI</a><p>Cài và mở; Quy trình cơ bản; Gọi từ code</p></li></ol></section>
+      <section><h2>Model tạo ảnh, video tải về chạy trên máy được</h2><dl><div><dt>FLUX</dt><dd>Ảnh. Của Black Forest Labs. FLUX.2 klein 4B giấy phép Apache-2.0; bản dev và klein 9B không cho dùng thương mại nếu chưa mua phép. Cũng có API.</dd></div><div><dt>Qwen-Image, Z-Image</dt><dd>Ảnh. Của Alibaba. Qwen-Image-2512 và Z-Image Turbo dùng Apache-2.0, bán sản phẩm được.</dd></div><div><dt>Stable Diffusion</dt><dd>Ảnh. Của Stability AI, đời cũ nhưng nhiều LoRA, hướng dẫn nhất. SDXL vẫn được dùng rộng rãi.</dd></div><div><dt>Wan</dt><dd>Video. Của Alibaba. Wan 2.2 dùng Apache-2.0, bản 5B nhẹ hơn nên hợp máy cá nhân.</dd></div><div><dt>LTX</dt><dd>Video kèm tiếng. Của Lightricks. Có giấy phép riêng, công ty doanh thu lớn phải trả phí. Cũng có API.</dd></div><div><dt>MiniMax H3</dt><dd>Video kèm tiếng. Của MiniMax, hãng làm Hailuo. Giấy phép riêng, đọc trước khi dùng để bán. Cũng có API.</dd></div></dl></section><section><h2>Model tạo ảnh, video chỉ dùng online</h2><dl><div><dt>Kling</dt><dd>Video kèm tiếng, mạnh về người và chuyển động. Của Kuaishou. Bản 4.0 mở cho mọi người từ 15/10/2026, làm đoạn 3 đến 30 giây. Có API.</dd></div><div><dt>Seedance</dt><dd>Video. Của ByteDance, công ty làm TikTok. Có API trên BytePlus ModelArk.</dd></div><div><dt>Runway</dt><dd>Video, có cả công cụ sửa phim. Có API.</dd></div><div><dt>Nano Banana, Omni Flash</dt><dd>Của Google: Nano Banana làm ảnh, Omni Flash làm video kèm tiếng. Gọi qua Gemini API. Google Flow là web làm phim dùng các model này.</dd></div><div><dt>GPT Image</dt><dd>Ảnh. Của OpenAI. Có trong ChatGPT và OpenAI API.</dd></div><div><dt>Midjourney</dt><dd>Ảnh, nổi tiếng về phong cách nghệ thuật, có thêm video ngắn. Chưa thấy API chính thức mở rộng rãi.</dd></div><div><dt>Sora</dt><dd>Video. Của OpenAI. API của Sora 2 đóng 24/09/2026.</dd></div></dl></section>
+      <section><h2>Cách hoạt động</h2><p>Model bắt đầu từ nhiễu ngẫu nhiên rồi khử dần theo mô tả. ComfyUI chia các việc nạp model, đọc mô tả, khử nhiễu, xuất ảnh thành khối riêng và chỉ chạy lại khối bị đổi.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu từ mẫu có sẵn rồi sửa dần. Chỉ cài khối từ tác giả tin được, vì nó chạy code trên máy bạn. Chọn file model dạng safetensors, tránh ckpt.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Làm ảnh, video hàng loạt, cần cùng một phong cách.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần vài tấm ảnh: dùng dịch vụ online.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Kiểm soát từng bước tạo ảnh</li><li>Hỗ trợ model mới rất sớm</li><li>Mã nguồn mở, ảnh không rời máy</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Người mới dễ ngợp</li><li>Cần card đồ họa khá, nên là NVIDIA</li><li>Khối do cộng đồng viết có thể chứa mã độc</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Tạo ảnh, video AI bằng cách nối các khối</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>node, workflow, checkpoint, LoRA, VAE, sampler, ControlNet, custom node, latent, prompt, Stable Diffusion, FLUX, Qwen-Image, Wan, LTX, Kling, Seedance, Runway, Midjourney, Google Flow, Sora</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.comfy.org" target="_blank" rel="noopener">docs.comfy.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn ComfyUI khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Chọn ComfyUI khi">Tạo ảnh, video</td><td data-l="Chọn Ollama khi">Chạy model chữ, chat</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ComfyUI</h2>
+  <section class="lesson"><h2>Cài và mở</h2><p>Có bản cài sẵn cho Windows, macOS. Cách dưới là chạy từ mã nguồn, mở <code>http://127.0.0.1:8188</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/<i class="t">Comfy</i>-<i class="t">Org</i>/<i class="t">ComfyUI</i>
+cd <i class="t">ComfyUI</i>
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python main.py</code></pre></figure></section><section class="lesson"><h2>Quy trình cơ bản</h2><p>Đọc từ trái sang phải. <code>cfg</code> cao thì bám mô tả hơn, <code>seed</code> giống nhau thì ra ảnh giống nhau.</p><figure><figcaption>ComfyUI</figcaption><pre tabindex="0"><code>Load Checkpoint ─┬─ CLIP Text Encode (what you want) ──┐
+                 ├─ CLIP Text Encode (what to avoid) ──┤
+                 └─ model ─────────────────────────────┤
+Empty Latent Image ────────────────────────────────────┤
+                                                 KSampler ─ VAE Decode ─ Save Image
+KSampler: seed 42, steps 25, cfg 7</code></pre></figure></section><section class="lesson"><h2>Gọi từ code</h2><p>Xuất quy trình bằng Export (API) rồi gửi vào hàng đợi. Số <code>"6"</code> và <code>"3"</code> là mã khối trong file của bạn.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">import</i> urllib.request
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"workflow_api.json"</i>, encoding=<i class="s">"utf-8"</i>) <i class="k">as</i> f:
+    flow = json.<i class="f">load</i>(f)
+flow[<i class="s">"6"</i>][<i class="s">"inputs"</i>][<i class="s">"text"</i>] = <i class="s">"a quiet train station at dawn"</i>
+flow[<i class="s">"3"</i>][<i class="s">"inputs"</i>][<i class="s">"seed"</i>] = <i class="n">42</i>
+req = urllib.request.<i class="f">Request</i>(
+    <i class="s">"http://127.0.0.1:8188/prompt"</i>,
+    data=json.<i class="f">dumps</i>({<i class="s">"prompt"</i>: flow}).<i class="f">encode</i>(),
+    headers={<i class="s">"Content-Type"</i>: <i class="s">"application/json"</i>},
+)
+<i class="f">print</i>(urllib.request.<i class="f">urlopen</i>(req).<i class="f">read</i>())</code></pre></figure></section>
+      <nav class="turn"><a href="vllm.html">Ga trước<b>vLLM</b></a><a href="qwen.html">Ga sau<b>Qwen</b></a></nav></div>
+</article>
+</body>
+</html>

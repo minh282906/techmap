@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git | Bản đồ công nghệ</title>
+  <meta name="description" content="Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/git.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/git.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/git.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Git | Bản đồ công nghệ">
+  <meta property="og:description" content="Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/git.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-dong-goi">CI/CD & Container</a><span aria-current="page">Git</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Git</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/git/git-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギット</p>
+      <p class="lead">Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.</p>
+<p class="open-app"><a href="../#doc-git">Mở ga này trên bản đồ công nghệ</a> <a href="../en/git.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">VCS phân tán, lưu object theo content-addressable (blob, tree, commit) tạo thành DAG. Branch là con trỏ tới commit. Mỗi clone chứa toàn bộ history.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Git hằng ngày</a><p>Ba vùng; Nhánh và merge; Sửa sai</p></li><li><a class="" href="#chuong-2">Làm việc với lịch sử</a><p>Rebase tương tác; Tìm commit gây lỗi; Stash, worktree, .gitignore; Git LFS cho file nặng</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Xem AI đã sửa gì; Lệnh cần dừng lại đọc; Lỡ commit khóa bí mật</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi commit là một snapshot của toàn bộ dự án, trỏ tới commit cha và được định danh bằng hash. Branch chỉ là con trỏ tới một commit nên tạo rất nhanh. Thay đổi đi qua ba vùng: working tree, staging area và repository.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Merge giữ nguyên lịch sử, rebase viết lại lịch sử, nên đừng rebase branch đã chia sẻ. Lỡ commit mật khẩu thì phải đổi mật khẩu ngay, xóa ở commit sau không đủ. git reflog cứu được phần lớn commit tưởng đã mất.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c feature/search
+git add -p
+git commit -m <i class="s">"Add station search"</i>
+git push -u origin feature/search
+git reflog            <i class="c"># find lost commits</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Mọi codebase và infrastructure-as-code.</dd></div><div><dt>Không nên dùng khi</dt><dd>Asset nhị phân lớn cần file locking: Perforce.</dd></div><div><dt>Lưu ý</dt><dd>GitHub: Git là VCS chạy local, GitHub là dịch vụ hosting cho Git repository.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Branch, merge rẻ, làm việc offline</li><li>History toàn vẹn nhờ hash</li><li>Chuẩn chung của ngành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>CLI khó, dễ nhầm reset, rebase</li><li>File nhị phân lớn cần Git LFS</li><li>Monorepo rất lớn cần sparse checkout</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Hệ thống quản lý phiên bản phân tán</dd></div><div><dt>License</dt><dd>GPLv2</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>commit, branch, merge, rebase, staging area, remote, HEAD, cherry-pick, Git LFS, trunk-based development</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Git</dt><dd><a href="github.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a><a href="gitlab.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a><a href="bitbucket.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>04</b></span><span>Bitbucket</span></a><a href="gitbucket.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>05</b></span><span>GitBucket</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Git khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-cli.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>24</b></span><span>GitHub CLI</span></a></th>
+        <td data-l="Chọn Git khi">Commit, nhánh, lịch sử</td><td data-l="Chọn GitHub CLI khi">Pull request, issue, Actions</td></tr><tr><th scope="row"><a href="github-desktop.html"><span class="code" aria-hidden="true">C<b>12</b></span><span>GitHub Desktop</span></a></th>
+        <td data-l="Chọn Git khi">Cần đủ lệnh, làm trên server</td><td data-l="Chọn GitHub Desktop khi">Mới học, thích nhìn thay đổi</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Git hằng ngày</h2>
+  <section class="lesson"><h2>Ba vùng</h2><p>File đi từ thư mục làm việc, qua staging, rồi vào commit. <code>git add -p</code> cho chọn từng đoạn, nhờ đó mỗi commit chỉ chứa một việc.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short
+git add -p
+git diff --staged
+git commit -m <i class="s">"Fix rounding in cart total"</i>
+git log --oneline --graph --all</code></pre></figure></section><section class="lesson"><h2>Nhánh và merge</h2><p>Nhánh chỉ là con trỏ tới một commit nên tạo rất nhẹ. Khi conflict, sửa phần nằm giữa các dấu, <code>add</code> lại rồi tiếp tục.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c fix-cart
+git fetch origin
+git rebase origin/main
+git push -u origin fix-cart</code></pre></figure><figure><figcaption>Git</figcaption><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<i class="k">const</i> tax = <i class="n">0.1</i>;
+=======
+<i class="k">const</i> tax = config.tax;
+>>>>>>> fix-cart</code></pre></figure></section><section class="lesson"><h2>Sửa sai</h2><p><code>restore</code> bỏ thay đổi trong file, <code>revert</code> tạo commit đảo ngược và an toàn cho nhánh chung, <code>reset</code> dời nhánh nên chỉ dùng với commit chưa push. Lỡ mất commit thì tìm trong <code>reflog</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git restore src/cart.js
+git restore --staged .env
+git commit --amend --no-edit
+git revert a1b2c3d
+git reset --soft HEAD~<i class="n">1</i>
+git reflog</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Làm việc với lịch sử</h2>
+  <section class="lesson"><h2>Rebase tương tác</h2><p>Gộp và sắp xếp commit trước khi mở pull request. Không rebase nhánh mà người khác đang dùng. Khi push lại thì dùng <code>--force-with-lease</code> để không đè lên commit của người khác.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git rebase -i origin/main
+git push --force-with-lease</code></pre></figure><figure><figcaption>Git</figcaption><pre tabindex="0"><code>pick   a1b2c3d Add discount field
+fixup  d4e5f6a typo
+reword 0a1b2c3 wip</code></pre></figure></section><section class="lesson"><h2>Tìm commit gây lỗi</h2><p><code>bisect</code> tìm nhị phân giữa bản tốt và bản lỗi. <code>log -S</code> tìm commit thêm hoặc xóa một đoạn chữ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git bisect start HEAD v1.<i class="n">2.0</i>
+git bisect run npm test
+git bisect reset
+git log -S <i class="s">"calculateTax"</i> --oneline
+git blame -L <i class="n">10</i>,<i class="n">20</i> src/cart.js</code></pre></figure></section><section class="lesson"><h2>Stash, worktree, .gitignore</h2><p>Worktree mở nhánh thứ hai ở thư mục khác, tiện hơn stash khi cần sửa gấp. <code>.gitignore</code> không có tác dụng với file đã được theo dõi. Khóa bí mật đã lỡ push thì phải thu hồi, xóa khỏi lịch sử là chưa đủ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git worktree add ../shop-hotfix main
+git stash push -m <i class="s">"half done"</i> &amp;&amp; git stash pop
+git rm --cached .env</code></pre></figure></section><section class="lesson"><h2>Git LFS cho file nặng</h2><p>Git giữ mọi phiên bản của mọi file, nên ảnh, model 3D hay video sửa vài lần là repo phình to. Git LFS là phần mở rộng của Git: repo chỉ giữ một file con trỏ nhỏ, file thật nằm ở kho riêng. Bật trước khi commit file nặng, vì file đã nằm trong lịch sử thì không tự chuyển sang.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git lfs install                    <i class="c"># once per machine</i>
+git lfs track <i class="s">"*.fbx"</i> <i class="s">"*.psd"</i>      <i class="c"># writes the rules to .gitattributes</i>
+git add .gitattributes model.fbx
+git commit -m <i class="s">"Add model"</i>
+git lfs ls-files                   <i class="c"># lists files stored in LFS</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Xem AI đã sửa gì</h2><p>Commit trước khi giao việc, thì <code>git diff</code> chính là toàn bộ những gì AI đã làm. Đọc danh sách file trước: file nào không liên quan tới yêu cầu là phải hỏi. Sau đó xem kỹ phần bị xóa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git commit -am <i class="s">"Before AI changes"</i>
+git diff --stat
+git diff --diff-filter=D --name-only      <i class="c"># deleted files</i>
+git diff <i class="c">-- '*test*'                      # were tests weakened?</i>
+git restore src/unrelated.js              <i class="c"># drop one file's changes</i></code></pre></figure></section><section class="lesson"><h2>Lệnh cần dừng lại đọc</h2><p>Những lệnh này xóa thứ chưa commit và <code>reflog</code> không cứu được. Có bản an toàn hơn cho từng lệnh.</p><figure><figcaption>Git</figcaption><pre tabindex="0"><code>git reset --hard       ->  git stash push -u
+git clean -fdx         ->  git clean -ndx   (only lists)
+git checkout .         ->  git diff, then git restore FILE
+git push --force       ->  git push --force-with-lease</code></pre></figure></section><section class="lesson"><h2>Lỡ commit khóa bí mật</h2><p>Xóa ở commit sau không đủ, khóa vẫn còn trong lịch sử. Việc đầu tiên là thu hồi khóa ở nơi cấp, rồi mới dọn Git. Tìm trước khi push.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git diff --cached | grep -nEi <i class="s">"(api|secret|token|password).{0,20}[=:]"</i>
+git log --all -p -S <i class="s">"sk-"</i> --oneline | head
+git ls-files | grep -E <i class="s">"\.env|\.pem|\.key"</i></code></pre></figure></section>
+      <nav class="turn"><a href="github.html">Ga sau<b>GitHub</b></a></nav></div>
+</article>
+</body>
+</html>

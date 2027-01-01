@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phaser | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm game 2D chơi thẳng trên trình duyệt.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/phaser.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/phaser.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/phaser.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Phaser | Bản đồ công nghệ">
+  <meta property="og:description" content="Làm game 2D chơi thẳng trên trình duyệt.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/phaser.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-game">Game engine</a><span aria-current="page">Phaser</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Phaser</h1><img class="logo" src="../icons/phaser.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フェイザー</p>
+      <p class="lead">Làm game 2D chơi thẳng trên trình duyệt.</p>
+<p class="open-app"><a href="../#doc-phaser">Mở ga này trên bản đồ công nghệ</a> <a href="../en/phaser.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Framework 2D chạy trên WebGL hoặc Canvas, gồm scene manager, loader, tween, input và physics (Arcade, Matter). Viết bằng JavaScript hoặc TypeScript.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Phaser</a><p>Scene; Va chạm và nhóm; Co giãn màn hình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Phaser chạy game loop dựa trên requestAnimationFrame và vẽ bằng WebGL hoặc Canvas. Mỗi scene có ba hàm chính: preload tải asset, create dựng đối tượng, update chạy mỗi frame.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Gộp ảnh thành texture atlas để giảm draw call. Trình duyệt chỉ cho phát âm thanh sau khi người dùng tương tác, nên cần màn hình bấm để bắt đầu.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>game.js</figcaption><pre tabindex="0"><code><i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({
+  type: <i class="t">Phaser</i>.AUTO,
+  width: <i class="n">480</i>,
+  height: <i class="n">320</i>,
+  physics: { <i class="k">default</i>: <i class="s">"arcade"</i> },
+  scene: {
+    <i class="f">preload</i>() { <i class="k">this</i>.load.<i class="f">image</i>(<i class="s">"hero"</i>, <i class="s">"hero.png"</i>); },
+    <i class="f">create</i>() { <i class="k">this</i>.hero = <i class="k">this</i>.physics.add.<i class="f">sprite</i>(<i class="n">100</i>, <i class="n">100</i>, <i class="s">"hero"</i>); },
+  },
+});</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Game web casual, quảng cáo chơi thử được, game nhúng trong trang.</dd></div><div><dt>Không nên dùng khi</dt><dd>Game 3D hoặc game native cần hiệu năng cao.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chạy ngay trên trình duyệt, không cần cài</li><li>Tích hợp tốt với toolchain web, TypeScript</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ 2D</li><li>Không có editor trực quan đi kèm framework</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework game 2D HTML5</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>WebGL, Canvas, game loop, sprite sheet, tilemap, Arcade Physics, scene</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://phaser.io" target="_blank" rel="noopener">phaser.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Phaser khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bevy.html"><span class="code" aria-hidden="true">G<b>07</b></span><span>Bevy</span></a></th>
+        <td data-l="Chọn Phaser khi">Viết bằng JavaScript, chạy ngay trên trình duyệt</td><td data-l="Chọn Bevy khi">Mô phỏng nhiều entity, cần hiệu năng native</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Chọn Phaser khi">Game nhẹ nhúng trong trang web</td><td data-l="Chọn Godot khi">Game desktop, mobile, cần editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Phaser</h2>
+  <section class="lesson"><h2>Scene</h2><p>Mỗi scene có <code>preload</code> nạp tài nguyên, <code>create</code> dựng cảnh, <code>update</code> chạy mỗi khung hình.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Play</i> <i class="k">extends</i> <i class="t">Phaser</i>.<i class="t">Scene</i> {
+  <i class="f">preload</i>() { <i class="k">this</i>.load.<i class="f">image</i>(<i class="s">"ship"</i>, <i class="s">"ship.png"</i>); }
+  <i class="f">create</i>() {
+    <i class="k">this</i>.ship = <i class="k">this</i>.physics.add.<i class="f">image</i>(<i class="n">400</i>, <i class="n">300</i>, <i class="s">"ship"</i>).<i class="f">setCollideWorldBounds</i>(<i class="k">true</i>);
+    <i class="k">this</i>.keys = <i class="k">this</i>.input.keyboard.<i class="f">createCursorKeys</i>();
+  }
+  <i class="f">update</i>() {
+    <i class="k">const</i> { left, right } = <i class="k">this</i>.keys;
+    <i class="k">this</i>.ship.<i class="f">setVelocityX</i>(left.isDown ? -<i class="n">200</i> : right.isDown ? <i class="n">200</i> : <i class="n">0</i>);
+  }
+}
+<i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({ width: <i class="n">800</i>, height: <i class="n">600</i>, physics: { <i class="k">default</i>: <i class="s">"arcade"</i> }, scene: <i class="t">Play</i> });</code></pre></figure></section><section class="lesson"><h2>Va chạm và nhóm</h2><p><code>collider</code> làm vật chặn nhau, <code>overlap</code> chỉ báo chạm. Group giữ và dùng lại sprite, hợp cho đạn.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">this</i>.bullets = <i class="k">this</i>.physics.add.<i class="f">group</i>({ defaultKey: <i class="s">"bullet"</i>, maxSize: <i class="n">30</i> });
+<i class="k">this</i>.physics.add.<i class="f">overlap</i>(<i class="k">this</i>.bullets, <i class="k">this</i>.enemies, (bullet, enemy) => {
+  bullet.<i class="f">disableBody</i>(<i class="k">true</i>, <i class="k">true</i>);
+  enemy.<i class="f">destroy</i>();
+  <i class="k">this</i>.score.<i class="f">setText</i>(<i class="s">`Score: ${this.points += 10}`</i>);
+});
+<i class="k">this</i>.bullets.<i class="f">get</i>(<i class="k">this</i>.ship.x, <i class="k">this</i>.ship.y)?.<i class="f">enableBody</i>(<i class="k">true</i>, <i class="k">this</i>.ship.x, <i class="k">this</i>.ship.y, <i class="k">true</i>, <i class="k">true</i>).<i class="f">setVelocityY</i>(-<i class="n">400</i>);</code></pre></figure></section><section class="lesson"><h2>Co giãn màn hình</h2><p><code>Scale.FIT</code> giữ tỉ lệ trên mọi màn hình. Trình duyệt chặn âm thanh tới lần chạm đầu tiên, nên bắt đầu nhạc sau khi người chơi bấm.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({
+  scale: { mode: <i class="t">Phaser</i>.<i class="t">Scale</i>.FIT, autoCenter: <i class="t">Phaser</i>.<i class="t">Scale</i>.CENTER_BOTH, width: <i class="n">800</i>, height: <i class="n">600</i> },
+  scene: [<i class="t">Menu</i>, <i class="t">Play</i>]
+});</code></pre></figure></section>
+      <nav class="turn"><a href="roblox.html">Ga trước<b>Roblox Studio</b></a><a href="bevy.html">Ga sau<b>Bevy</b></a></nav></div>
+</article>
+</body>
+</html>

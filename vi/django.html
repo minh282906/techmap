@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm web bằng Python, có sẵn trang quản trị và đăng nhập.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/django.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/django.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/django.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Django | Bản đồ công nghệ">
+  <meta property="og:description" content="Làm web bằng Python, có sẵn trang quản trị và đăng nhập.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/django.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">Django</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Django</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/django/django-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジャンゴ</p>
+      <p class="lead">Làm web bằng Python, có sẵn trang quản trị và đăng nhập.</p>
+<p class="open-app"><a href="../#doc-django">Mở ga này trên bản đồ công nghệ</a> <a href="../en/django.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Kiến trúc MTV, có sẵn ORM, migration, admin, auth, form và bảo vệ CSRF, XSS, SQL injection. Hỗ trợ WSGI và ASGI. API thường dùng cùng DRF.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Django</a><p>Model và migration; Truy vấn và N+1; View, form, admin</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đếm số truy vấn; Đọc rồi ghi lại; Quên kiểm tra chủ sở hữu; Trước khi đưa lên server</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Request đi qua chuỗi middleware, URLconf chọn view, view dùng ORM lấy dữ liệu rồi render template hoặc trả JSON. ORM lazy: truy vấn chỉ chạy khi bạn thật sự dùng kết quả. Migration ghi lại thay đổi schema thành file.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Lỗi N+1 rất hay gặp, sửa bằng select_related và prefetch_related. Ở production phải tắt DEBUG, đặt ALLOWED_HOSTS và chạy bằng Gunicorn hoặc Uvicorn sau Nginx, không dùng runserver.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>views.py</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">order_list</i>(request):
+    orders = <i class="t">Order</i>.objects.<i class="f">select_related</i>(<i class="s">"customer"</i>).<i class="f">filter</i>(paid=<i class="k">True</i>)
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"orders.html"</i>, {<i class="s">"orders"</i>: orders})</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web app nhiều CRUD, back office, sản phẩm cần admin nhanh.</dd></div><div><dt>Không nên dùng khi</dt><dd>Microservice API thuần hoặc async I/O nặng: FastAPI.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Admin, auth, ORM, migration có sẵn</li><li>Bảo mật mặc định tốt</li><li>Quy ước rõ ràng, trưởng thành</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>ORM chưa async hoàn toàn</li><li>Monolithic, thừa thành phần cho API nhỏ</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Web framework cho Python, có sẵn gần đủ mọi thứ</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>MVT, ORM, migrations, middleware, Django Admin, WSGI/ASGI, CSRF protection, Django REST Framework</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.djangoproject.com" target="_blank" rel="noopener">www.djangoproject.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Django khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fastapi.html"><span class="code" aria-hidden="true">B<b>02</b></span><span>FastAPI</span></a></th>
+        <td data-l="Chọn Django khi">Web app có admin, auth, ORM, migration sẵn</td><td data-l="Chọn FastAPI khi">API async, phục vụ model AI, tự chọn ORM</td></tr><tr><th scope="row"><a href="flask.html"><span class="code" aria-hidden="true">B<b>03</b></span><span>Flask</span></a></th>
+        <td data-l="Chọn Django khi">Sản phẩm sẽ lớn, muốn đủ bộ ngay từ đầu</td><td data-l="Chọn Flask khi">App nhỏ, muốn tự ghép từng phần</td></tr><tr><th scope="row"><a href="shopify.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>32</b></span><span>Shopify</span></a></th>
+        <td data-l="Chọn Django khi">Quy trình bán hàng rất riêng</td><td data-l="Chọn Shopify khi">Cửa hàng thông thường</td></tr><tr><th scope="row"><a href="sqlalchemy.html"><span class="code" aria-hidden="true">B<b>21</b></span><span>SQLAlchemy</span></a></th>
+        <td data-l="Chọn Django khi">Muốn framework đủ bộ, có ORM sẵn</td><td data-l="Chọn SQLAlchemy khi">Chỉ cần phần database, tự chọn framework</td></tr><tr><th scope="row"><a href="laravel.html"><span class="code" aria-hidden="true">B<b>26</b></span><span>Laravel</span></a></th>
+        <td data-l="Chọn Django khi">Đội Python, có phần dữ liệu hoặc AI</td><td data-l="Chọn Laravel khi">Đội PHP, muốn queue, mail, scheduler có sẵn</td></tr><tr><th scope="row"><a href="rails.html"><span class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a></th>
+        <td data-l="Chọn Django khi">Cần admin có sẵn và hệ sinh thái Python</td><td data-l="Chọn Rails khi">Thích làm theo quy ước sẵn thay vì tự cấu hình, giao diện bằng Hotwire</td></tr><tr><th scope="row"><a href="streamlit.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>20</b></span><span>Streamlit</span></a></th>
+        <td data-l="Chọn Django khi">Web có tài khoản, dữ liệu, nhiều trang</td><td data-l="Chọn Streamlit khi">Công cụ nội bộ, làm trong một buổi</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Django</h2>
+  <section class="lesson"><h2>Model và migration</h2><p>Model là bảng, thuộc tính là cột. Sửa model xong thì tạo migration và commit file đó. <code>on_delete</code> bắt buộc với khóa ngoại.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Post</i>(models.<i class="t">Model</i>):
+    author = models.<i class="f">ForeignKey</i>(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name=<i class="s">"posts"</i>)
+    title = models.<i class="f">CharField</i>(max_length=<i class="n">200</i>)
+    published_at = models.<i class="f">DateTimeField</i>(null=<i class="k">True</i>, blank=<i class="k">True</i>, db_index=<i class="k">True</i>)
+    <i class="k">class</i> <i class="t">Meta</i>:
+        ordering = [<i class="s">"-published_at"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python manage.py makemigrations
+python manage.py migrate</code></pre></figure></section><section class="lesson"><h2>Truy vấn và N+1</h2><p>QuerySet chỉ chạy khi được duyệt. Truy cập quan hệ trong vòng lặp gây N+1: dùng <code>select_related</code> cho khóa ngoại, <code>prefetch_related</code> cho quan hệ nhiều.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>posts = (<i class="t">Post</i>.objects.<i class="f">filter</i>(published_at__isnull=<i class="k">False</i>, title__icontains=<i class="s">"python"</i>)
+         .<i class="f">select_related</i>(<i class="s">"author"</i>).<i class="f">prefetch_related</i>(<i class="s">"tags"</i>)[:<i class="n">20</i>])
+top = <i class="t">User</i>.objects.<i class="f">annotate</i>(n=<i class="f">Count</i>(<i class="s">"posts"</i>)).<i class="f">order_by</i>(<i class="s">"-n"</i>)[:<i class="n">5</i>]
+<i class="t">Post</i>.objects.<i class="f">filter</i>(pk=<i class="n">1</i>).<i class="f">update</i>(views=<i class="f">F</i>(<i class="s">"views"</i>) + <i class="n">1</i>)   <i class="c"># atomic in SQL</i></code></pre></figure></section><section class="lesson"><h2>View, form, admin</h2><p>Form kiểm tra dữ liệu và chống CSRF qua <code>{% csrf_token %}</code>. Đăng ký model vào admin là có ngay trang quản trị.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>@login_required
+<i class="k">def</i> <i class="f">create</i>(request):
+    form = <i class="f">PostForm</i>(request.POST <i class="k">or</i> <i class="k">None</i>)
+    <i class="k">if</i> form.<i class="f">is_valid</i>():
+        post = form.<i class="f">save</i>(commit=<i class="k">False</i>)
+        post.author = request.user
+        post.<i class="f">save</i>()
+        <i class="k">return</i> <i class="f">redirect</i>(<i class="s">"post"</i>, pk=post.pk)
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"post_form.html"</i>, {<i class="s">"form"</i>: form})
+@admin.<i class="f">register</i>(<i class="t">Post</i>)
+<i class="k">class</i> <i class="f">PostAdmin</i>(admin.<i class="t">ModelAdmin</i>):
+    list_display = [<i class="s">"title"</i>, <i class="s">"author"</i>, <i class="s">"published_at"</i>]
+    search_fields = [<i class="s">"title"</i>]</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Đếm số truy vấn</h2><p>Vòng lặp này trông vô hại, nhưng mỗi <code>book.author</code> là một lần hỏi database. 5 sách là 6 truy vấn, 1000 sách là 1001. Khi đọc view, tìm chỗ truy cập quan hệ bên trong vòng lặp hoặc template.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">names</i>(books):
+    <i class="k">return</i> [f<i class="s">"{b.title}: {b.author.name}"</i> <i class="k">for</i> b <i class="k">in</i> books]
+<i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">all</i>())))
+<i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">select_related</i>(<i class="s">"author"</i>))))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>6
+1</samp></pre></figure></section><section class="lesson"><h2>Đọc rồi ghi lại</h2><p>Hai người mua cùng lúc đều đọc được số 10, rồi cùng ghi số 9. Một đơn hàng biến mất khỏi kho. <code>F()</code> để database tự trừ, còn <code>filter(stock__gt=0)</code> chặn bán quá số lượng.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>a, b = <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>), <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>)   <i class="c"># two requests at once</i>
+a.stock -= <i class="n">1</i>; a.<i class="f">save</i>()
+b.stock -= <i class="n">1</i>; b.<i class="f">save</i>()
+<i class="f">print</i>(<i class="s">"read then write:"</i>, <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>).stock)
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">2</i>):
+    <i class="t">Book</i>.objects.<i class="f">filter</i>(pk=<i class="n">2</i>, stock__gt=<i class="n">0</i>).<i class="f">update</i>(stock=<i class="f">F</i>(<i class="s">"stock"</i>) - <i class="n">1</i>)
+<i class="f">print</i>(<i class="s">"with F():"</i>, <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">2</i>).stock)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>read then write: 9
+with F(): 8</samp></pre></figure></section><section class="lesson"><h2>Quên kiểm tra chủ sở hữu</h2><p><code>@login_required</code> chỉ biết người dùng đã đăng nhập, không biết hóa đơn có phải của họ không. Đổi số trên URL là xem được của người khác. Mọi view nhận id từ URL đều phải lọc theo người dùng.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>@login_required
+<i class="k">def</i> <i class="f">invoice</i>(request, pk):
+    invoice = <i class="f">get_object_or_404</i>(<i class="t">Invoice</i>, pk=pk)                       <i class="c"># anyone's invoice</i>
+    invoice = <i class="f">get_object_or_404</i>(<i class="t">Invoice</i>, pk=pk, owner=request.user)   <i class="c"># only mine</i>
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"invoice.html"</i>, {<i class="s">"invoice"</i>: invoice})</code></pre></figure></section><section class="lesson"><h2>Trước khi đưa lên server</h2><p><code>fields = "__all__"</code> cho người dùng gửi cả trường như <code>is_staff</code>, nên liệt kê từng trường. Kiểm tra <code>DEBUG</code>, <code>SECRET_KEY</code>, <code>ALLOWED_HOSTS</code>, và chạy lệnh có sẵn để Django tự chỉ ra phần thiếu.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">ProfileForm</i>(forms.<i class="t">ModelForm</i>):
+    <i class="k">class</i> <i class="t">Meta</i>:
+        model = <i class="t">User</i>
+        fields = [<i class="s">"first_name"</i>, <i class="s">"email"</i>]     <i class="c"># not "__all__"</i>
+DEBUG = os.environ.<i class="f">get</i>(<i class="s">"DEBUG"</i>) == <i class="s">"1"</i>       <i class="c"># off unless asked for</i>
+SECRET_KEY = os.environ[<i class="s">"SECRET_KEY"</i>]        <i class="c"># fail loudly when missing</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python manage.py check --deploy
+python manage.py makemigrations --check --dry-run
+python manage.py sqlmigrate shop <i class="n">0004</i></code></pre></figure></section>
+      <nav class="turn"><a href="fastapi.html">Ga sau<b>FastAPI</b></a></nav></div>
+</article>
+</body>
+</html>

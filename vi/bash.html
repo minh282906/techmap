@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bash | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/bash.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/bash.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bash.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Bash | Bản đồ công nghệ">
+  <meta property="og:description" content="Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/bash.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-terminal">Terminal & CLI</a><span aria-current="page">Bash</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bash</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bash/bash-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">バッシュ</p>
+      <p class="lead">Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.</p>
+<p class="open-app"><a href="../#doc-bash">Mở ga này trên bản đồ công nghệ</a> <a href="../en/bash.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Shell tương thích POSIX kèm phần mở rộng: array, [[ ]], process substitution. Ghép process bằng pipe và redirection, điều khiển luồng theo exit code.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết script Bash</a><p>Biến và dấu nháy; Cắt và thay chuỗi; Điều kiện và vòng lặp; Pipe và chuyển hướng; Hàm, mảng, dọn dẹp; Mảng kết hợp và đếm; Đọc tham số dòng lệnh; Đọc file từng dòng</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Biến rỗng và lệnh xóa; Lỗi bị pipe che mất; Trước khi chạy script lạ</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Shell tách dòng lệnh thành từng từ, thay biến và wildcard, rồi tạo process con để chạy chương trình. Dấu | nối stdout của lệnh trước vào stdin của lệnh sau. Mỗi lệnh trả về exit code, 0 là thành công.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Luôn đặt biến trong dấu nháy kép, nếu không tên file có dấu cách sẽ bị tách. Mở đầu script bằng set -euo pipefail để dừng khi có lỗi, và kiểm tra bằng ShellCheck.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>backup.sh</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
+set -euo pipefail
+src=<i class="s">"/srv/app1/data"</i>
+dest=<i class="s">"/backup/app1-$(date +%F).tar.gz"</i>
+tar -czf <i class="s">"$dest"</i> <i class="s">"$src"</i>
+echo <i class="s">"Saved $dest"</i></code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Glue script, entrypoint container, bước CI, quản trị server.</dd></div><div><dt>Không nên dùng khi</dt><dd>Logic phức tạp, xử lý JSON hoặc cần xử lý lỗi chặt: dùng Python hoặc Go.</dd></div><div><dt>Lưu ý</dt><dd>Terminal emulator: terminal hiển thị I/O, shell là process diễn giải lệnh bên trong.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mặc định trên hầu hết distro Linux và image CI</li><li>Ghép process qua pipe rất gọn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Word splitting và quoting dễ gây lỗi</li><li>Không có kiểu dữ liệu, khó test</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Unix shell và ngôn ngữ scripting</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>POSIX shell, pipe, redirection, exit code, environment variable, job control, shebang, .bashrc</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener">www.gnu.org/software/bash/</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Bash khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Chọn Bash khi">Viết script chạy trên server và CI, cần có sẵn hầu như ở mọi Linux</td><td data-l="Chọn Zsh khi">Shell tương tác hằng ngày với completion tốt và plugin</td></tr><tr><th scope="row"><a href="pwsh.html"><span class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a></th>
+        <td data-l="Chọn Bash khi">Môi trường Linux, nối các lệnh Unix bằng text</td><td data-l="Chọn PowerShell khi">Quản trị Windows, Azure, muốn pipeline truyền object thay vì text</td></tr><tr><th scope="row"><a href="perl.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>09</b></span><span>Perl</span></a></th>
+        <td data-l="Chọn Bash khi">Chỉ nối vài lệnh với nhau</td><td data-l="Chọn Perl khi">Cần regex phức tạp, cấu trúc dữ liệu</td></tr><tr><th scope="row"><a href="fish.html"><span class="code" aria-hidden="true">S<b>22</b></span><span>fish</span></a></th>
+        <td data-l="Chọn Bash khi">Viết script để máy nào cũng chạy</td><td data-l="Chọn fish khi">Gõ lệnh hằng ngày</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Viết script Bash</h2>
+  <section class="lesson"><h2>Biến và dấu nháy</h2><p>Luôn đặt biến trong nháy kép, nếu không tên file có dấu cách sẽ bị tách thành nhiều từ. <code>set -euo pipefail</code> cho script dừng khi có lệnh lỗi hoặc biến chưa khai báo.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
+set -euo pipefail
+dir=${<i class="n">1</i>:?usage: backup.sh DIR}
+name=<i class="s">"$(basename "</i>$dir<i class="s">")-$(date +%F).tar.gz"</i>
+tar -czf <i class="s">"$name"</i> <i class="s">"$dir"</i>
+echo <i class="s">"saved $name"</i></code></pre></figure></section><section class="lesson"><h2>Cắt và thay chuỗi</h2><p>Bash cắt, thay chuỗi ngay trong <code>${...}</code>, không cần gọi <code>sed</code>. <code>%</code> cắt ở cuối, <code>#</code> cắt ở đầu, viết đôi là cắt phần dài nhất. <code>read</code> với <code>IFS</code> tách chuỗi theo dấu phẩy. <code>^^</code> cần Bash 4 trở lên, mà macOS có sẵn bản 3.2.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>file=<i class="s">"report-2026.tar.gz"</i>
+echo <i class="s">"${#file}"</i>            <i class="c"># length</i>
+echo <i class="s">"${file:0:6}"</i>         <i class="c"># 6 characters from position 0</i>
+echo <i class="s">"${file%.tar.gz}"</i>     <i class="c"># cut from the end</i>
+echo <i class="s">"${file##*.}"</i>         <i class="c"># keep what follows the last dot</i>
+echo <i class="s">"${file/2026/2027}"</i>   <i class="c"># replace</i>
+echo <i class="s">"${file^^}"</i>           <i class="c"># upper case</i>
+IFS=, read -r name age &lt;&lt;&lt; <i class="s">"An,20"</i>
+echo <i class="s">"$name is $age"</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>18
+report
+report-2026
+gz
+report-2027.tar.gz
+REPORT-2026.TAR.GZ
+An is 20</samp></pre></figure></section><section class="lesson"><h2>Điều kiện và vòng lặp</h2><p>Dùng <code>[[ ]]</code> thay cho <code>[ ]</code>. Lặp qua file bằng glob, không lặp qua kết quả của <code>ls</code>.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code><i class="k">for</i> file <i class="k">in</i> logs/*.log; <i class="k">do</i>
+  [[ -s <i class="s">"$file"</i> ]] || <i class="k">continue</i>
+  lines=$(wc -l &lt; <i class="s">"$file"</i>)
+  <i class="k">if</i> (( lines > <i class="n">1000</i> )); then gzip <i class="s">"$file"</i>; fi
+done
+<i class="k">while</i> IFS=, read -r name email; <i class="k">do</i>
+  echo <i class="s">"$name &lt;$email>"</i>
+done &lt; users.csv</code></pre></figure></section><section class="lesson"><h2>Pipe và chuyển hướng</h2><p><code>></code> ghi đè, <code>>></code> ghi nối, <code>2>&amp;1</code> gộp lỗi vào output. Pipe đưa output của lệnh trước vào lệnh sau.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head
+make > build.log <i class="n">2</i>>&amp;<i class="n">1</i>
+diff &lt;(sort a.txt) &lt;(sort b.txt)</code></pre></figure></section><section class="lesson"><h2>Hàm, mảng, dọn dẹp</h2><p><code>trap</code> chạy khi script kết thúc, kể cả lúc lỗi. Dùng mảng để ghép tham số, tránh ghép chuỗi. Kiểm tra script bằng ShellCheck.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>tmp=$(mktemp -d)
+trap <i class="s">'rm -rf "$tmp"'</i> EXIT
+<i class="f">fetch</i>() {
+  local url=$<i class="n">1</i> out=$<i class="n">2</i>
+  local args=(--fail --silent --location)
+  [[ -n <i class="s">"${TOKEN:-}"</i> ]] &amp;&amp; args+=(--header <i class="s">"Authorization: Bearer $TOKEN"</i>)
+  curl <i class="s">"${args[@]}"</i> --output <i class="s">"$out"</i> <i class="s">"$url"</i>
+}
+fetch https://example.com <i class="s">"$tmp/page.html"</i></code></pre></figure></section><section class="lesson"><h2>Mảng kết hợp và đếm</h2><p><code>declare -A</code> tạo bảng khóa và giá trị. Thứ tự khóa không cố định nên phải qua <code>sort</code>. Bản Bash 3.2 có sẵn trên macOS chưa có tính năng này. Dữ liệu lớn thì <code>sort | uniq -c</code> hoặc <code>awk</code> nhanh hơn nhiều.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>declare -A count
+<i class="k">for</i> word <i class="k">in</i> to be <i class="k">or</i> <i class="k">not</i> to be; <i class="k">do</i>
+  count[$word]=$(( ${count[$word]:-<i class="n">0</i>} + <i class="n">1</i> ))
+done
+<i class="k">for</i> word <i class="k">in</i> <i class="s">"${!count[@]}"</i>; <i class="k">do</i>
+  echo <i class="s">"$word ${count[$word]}"</i>
+done | sort
+printf <i class="s">'%s\n'</i> to be <i class="k">or</i> <i class="k">not</i> to be | sort | uniq -c | sort -k1,1nr -k2 |
+  awk <i class="s">'{print $2"="$1}'</i> | paste -sd' '</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>be 2
+not 1
+or 1
+to 2
+be=2 to=2 not=1 or=1</samp></pre></figure></section><section class="lesson"><h2>Đọc tham số dòng lệnh</h2><p>Vòng <code>while</code> cùng <code>case</code> hiểu được cả dạng ngắn lẫn dài, không cần công cụ ngoài. <code>set --</code> ở đây chỉ để giả làm tham số khi chạy thử. <code>${1:?...}</code> báo lỗi và dừng khi thiếu giá trị.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>set <i class="c">-- --width 640 -v photo.png "my cat.png"</i>
+width=<i class="n">800</i> verbose=no files=()
+<i class="k">while</i> (( $# )); <i class="k">do</i>
+  <i class="k">case</i> $<i class="n">1</i> <i class="k">in</i>
+    -w|--width) width=${<i class="n">2</i>:?--width needs a number}; shift ;;
+    -v|--verbose) verbose=yes ;;
+    -*) echo <i class="s">"unknown option: $1"</i> >&amp;<i class="n">2</i>; exit <i class="n">2</i> ;;
+    *) files+=(<i class="s">"$1"</i>) ;;
+  esac
+  shift
+done
+echo <i class="s">"$width $verbose ${#files[@]}"</i>
+printf <i class="s">'[%s]'</i> <i class="s">"${files[@]}"</i>; echo</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>640 yes 2
+[photo.png][my cat.png]</samp></pre></figure></section><section class="lesson"><h2>Đọc file từng dòng</h2><p>Dùng <code>while IFS= read -r</code>: giữ nguyên khoảng trắng và dấu <code>\</code>. Đừng dùng <code>for line in $(cat file)</code>, vì nó cắt theo khoảng trắng. Đưa dữ liệu vào bằng <code>&lt;</code> chứ không qua pipe, nếu không biến sửa trong vòng lặp sẽ mất.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>total=<i class="n">0</i>
+<i class="k">while</i> IFS=, read -r name price; <i class="k">do</i>
+  echo <i class="s">"$name costs $price"</i>
+  (( total += price ))
+done &lt;&lt;'EOF'
+green tea,<i class="n">200</i>
+ramen,<i class="n">900</i>
+EOF
+echo <i class="s">"total $total"</i>
+lost=<i class="n">0</i>
+printf <i class="s">'1\n2\n'</i> | <i class="k">while</i> read -r n; <i class="k">do</i> (( lost += n )); done
+echo <i class="s">"through a pipe: $lost"</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>green tea costs 200
+ramen costs 900
+total 1100
+through a pipe: 0</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
+  <section class="lesson"><h2>Biến rỗng và lệnh xóa</h2><p>Biến viết sai tên hoặc rỗng thì <code>rm -rf "$DIR/"*</code> thành <code>rm -rf /*</code>. Dấu <code>:?</code> dừng script ngay. Khi đọc script lạ, thêm <code>echo</code> trước lệnh xóa để xem nó định xóa gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>BUILD_DIR=<i class="s">""</i>
+echo rm -rf <i class="s">"$BUILD_DIR/"</i><i class="s">'*'</i>
+( echo rm -rf <i class="s">"${BUILD_DIR:?is empty}/"</i><i class="s">'*'</i> ) <i class="n">2</i>>&amp;<i class="n">1</i> | sed <i class="s">'s/.*BUILD_DIR/BUILD_DIR/'</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>rm -rf /*
+BUILD_DIR: is empty</samp></pre></figure></section><section class="lesson"><h2>Lỗi bị pipe che mất</h2><p>Exit code của pipe là của lệnh cuối, nên sao lưu hỏng vẫn báo thành công. <code>pipefail</code> sửa điều đó.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">false</i> | gzip > /dev/<i class="k">null</i>
+echo <i class="s">"without pipefail: $?"</i>
+set -o pipefail
+<i class="k">false</i> | gzip > /dev/<i class="k">null</i>
+echo <i class="s">"with pipefail: $?"</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>without pipefail: 0
+with pipefail: 1</samp></pre></figure></section><section class="lesson"><h2>Trước khi chạy script lạ</h2><p>Không dán thẳng <code>curl ... | bash</code>. Tải về, đọc, tìm các từ khóa dưới đây, rồi mới chạy. <code>bash -n</code> kiểm tra cú pháp mà không chạy gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://example.com/install.sh -o install.sh
+grep -nE <i class="s">"sudo|rm -|curl|eval|base64|chmod|>> ~/"</i> install.sh
+bash -n install.sh
+bash -x install.sh</code></pre></figure></section>
+      <nav class="turn"><a href="zsh.html">Ga sau<b>Zsh</b></a></nav></div>
+</article>
+</body>
+</html>

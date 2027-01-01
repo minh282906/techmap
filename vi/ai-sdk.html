@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI SDK | Bản đồ công nghệ</title>
+  <meta name="description" content="Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/ai-sdk.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ai-sdk.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ai-sdk.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="AI SDK | Bản đồ công nghệ">
+  <meta property="og:description" content="Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/ai-sdk.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ai">AI & Machine Learning</a><span aria-current="page">AI SDK</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>AI SDK</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/vercel.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーアイ・エスディーケー</p>
+      <p class="lead">Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.</p>
+<p class="open-app"><a href="../#doc-ai-sdk">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ai-sdk.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Một cách viết chung để gọi model của nhiều hãng: sinh chữ, trả JSON đúng schema, gọi tool, chạy agent. Có sẵn phần hiện câu trả lời dần ra màn hình cho React, Vue, Svelte, Angular.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng AI SDK</a><p>Gọi model; Hiện chữ dần; Lấy JSON đúng schema; Agent có giới hạn và bước duyệt</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi hãng có một gói riêng như @ai-sdk/anthropic, đổi lời gọi chung thành đúng API của hãng đó. Khi có tool, thư viện tự lặp: chạy tool, gửi kết quả lại cho model, tới khi trả lời xong hoặc chạm giới hạn số bước.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Gọi model ở server, đừng để API key lọt ra trình duyệt. Đặt stopWhen để giới hạn số bước. Tool ghi, xóa hay tốn tiền thì bật toolApproval. Nâng bản lớn thì đọc hướng dẫn chuyển đổi trước.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Web hoặc backend TypeScript cần chat, sinh nội dung, agent có tool.</dd></div><div><dt>Không nên dùng khi</dt><dd>Viết bằng Python: LangChain. Chỉ dùng một hãng và cần tính năng riêng của hãng đó: SDK của hãng.</dd></div><div><dt>Lưu ý</dt><dd>Hay được gọi là Vercel AI SDK. Vercel: dịch vụ hosting cùng công ty, không cần có để dùng thư viện này.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đổi hãng model chỉ cần sửa một dòng</li><li>Stream câu trả lời ra giao diện rất gọn</li><li>Kiểu TypeScript chặt cho tool và kết quả JSON</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ có cho JavaScript, TypeScript</li><li>API đổi qua từng bản lớn, bài cũ dễ sai</li><li>Ghi tên model dạng chuỗi thì mặc định đi qua Vercel AI Gateway</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Thư viện TypeScript của Vercel để gắn AI vào app</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Vercel AI SDK, generateText, streamText, Output.object, tool, ToolLoopAgent, stopWhen, toolApproval, useChat, AI Gateway</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://ai-sdk.dev/docs/introduction" target="_blank" rel="noopener">ai-sdk.dev/docs/introduction</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng AI SDK để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></th>
+        <td data-l="Dùng AI SDK để">gắn chat và AI vào trang</td><td data-l="Dùng Next.js để">dựng trang và route gọi model ở server</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Dùng AI SDK để">Viết phần gọi AI trong app JavaScript, TypeScript</td><td data-l="Dùng OpenRouter để">Có một tài khoản gọi được model của nhiều hãng</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn AI SDK khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="langchain.html"><span class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Chọn AI SDK khi">App viết bằng TypeScript, cần stream câu trả lời ra giao diện</td><td data-l="Chọn LangChain khi">Viết bằng Python, hoặc agent chạy dài cần lưu và chạy tiếp</td></tr><tr><th scope="row"><a href="llamaindex.html"><span class="code" aria-hidden="true">L<b>45</b></span><span>LlamaIndex</span></a></th>
+        <td data-l="Chọn AI SDK khi">Cần chat và gọi tool trong app TypeScript</td><td data-l="Chọn LlamaIndex khi">Việc chính là hỏi đáp trên kho tài liệu, viết bằng Python</td></tr><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td><td data-l="Chọn OpenAI API khi">Chỉ dùng OpenAI, cần tính năng mới ngay khi ra</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td><td data-l="Chọn Claude API khi">Chỉ dùng Claude, cần tính năng mới ngay khi ra</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng AI SDK</h2>
+  <section class="lesson"><h2>Gọi model</h2><p>Cài gói <code>ai</code> và gói của hãng. API key đọc từ biến môi trường <code>ANTHROPIC_API_KEY</code>. Muốn đổi hãng thì đổi gói và dòng <code>model</code>, phần còn lại giữ nguyên.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="c">// npm install ai @ai-sdk/anthropic</i>
+<i class="k">import</i> { generateText } <i class="k">from</i> <i class="s">"ai"</i>;
+<i class="k">import</i> { anthropic } <i class="k">from</i> <i class="s">"@ai-sdk/anthropic"</i>;
+<i class="k">const</i> { text } = <i class="k">await</i> <i class="f">generateText</i>({
+  model: <i class="f">anthropic</i>(<i class="s">"claude-sonnet-5-6"</i>),
+  prompt: <i class="s">"Explain a database index in one sentence."</i>
+});
+console.<i class="f">log</i>(text);</code></pre></figure></section><section class="lesson"><h2>Hiện chữ dần</h2><p>Câu trả lời dài mà đợi xong mới hiện thì người dùng tưởng app bị treo. <code>streamText</code> trả từng đoạn chữ ngay khi model viết ra.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="k">import</i> { streamText } <i class="k">from</i> <i class="s">"ai"</i>;
+<i class="k">import</i> { anthropic } <i class="k">from</i> <i class="s">"@ai-sdk/anthropic"</i>;
+<i class="k">const</i> result = <i class="f">streamText</i>({
+  model: <i class="f">anthropic</i>(<i class="s">"claude-sonnet-5-6"</i>),
+  prompt: <i class="s">"Write a short welcome message for a bookshop."</i>
+});
+<i class="k">for</i> <i class="k">await</i> (<i class="k">const</i> part <i class="k">of</i> result.textStream) {
+  process.stdout.<i class="f">write</i>(part);
+}</code></pre></figure></section><section class="lesson"><h2>Lấy JSON đúng schema</h2><p>Khi code cần đọc kết quả, hãy mô tả schema bằng Zod thay vì dặn model trả JSON. Kết quả đã được kiểm tra và có sẵn kiểu TypeScript, nhưng nội dung vẫn có thể sai.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="k">import</i> { generateText, <i class="t">Output</i> } <i class="k">from</i> <i class="s">"ai"</i>;
+<i class="k">import</i> { anthropic } <i class="k">from</i> <i class="s">"@ai-sdk/anthropic"</i>;
+<i class="k">import</i> { z } <i class="k">from</i> <i class="s">"zod"</i>;
+<i class="k">const</i> { output } = <i class="k">await</i> <i class="f">generateText</i>({
+  model: <i class="f">anthropic</i>(<i class="s">"claude-sonnet-5-6"</i>),
+  output: <i class="t">Output</i>.<i class="f">object</i>({
+    schema: z.<i class="f">object</i>({ product: z.<i class="f">string</i>(), quantity: z.<i class="f">number</i>() })
+  }),
+  prompt: <i class="s">"Order: two wireless mice, please."</i>
+});
+console.<i class="f">log</i>(output.product, output.quantity);</code></pre></figure></section><section class="lesson"><h2>Agent có giới hạn và bước duyệt</h2><p>Tool đọc thì cho chạy luôn, tool tốn tiền thì chờ người duyệt. <code>stopWhen</code> chặn agent chạy mãi.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">ToolLoopAgent</i>, tool, isStepCount } <i class="k">from</i> <i class="s">"ai"</i>;
+<i class="k">import</i> { anthropic } <i class="k">from</i> <i class="s">"@ai-sdk/anthropic"</i>;
+<i class="k">import</i> { z } <i class="k">from</i> <i class="s">"zod"</i>;
+<i class="k">const</i> STOCK = { mouse: <i class="n">12</i>, keyboard: <i class="n">0</i> };
+<i class="k">const</i> input = z.<i class="f">object</i>({ product: z.<i class="f">enum</i>([<i class="s">"mouse"</i>, <i class="s">"keyboard"</i>]) });
+<i class="k">const</i> agent = <i class="k">new</i> <i class="f">ToolLoopAgent</i>({
+  model: <i class="f">anthropic</i>(<i class="s">"claude-sonnet-5-6"</i>),
+  tools: {
+    checkStock: <i class="f">tool</i>({
+      description: <i class="s">"Units of a product in stock"</i>,
+      inputSchema: input,
+      execute: <i class="k">async</i> ({ product }) => STOCK[product]
+    }),
+    reorder: <i class="f">tool</i>({
+      description: <i class="s">"Order more units from the supplier"</i>,
+      inputSchema: input,
+      execute: <i class="k">async</i> ({ product }) => <i class="s">"Ordered "</i> + product
+    })
+  },
+  toolApproval: { reorder: <i class="s">"user-approval"</i> },
+  stopWhen: <i class="f">isStepCount</i>(<i class="n">5</i>)
+});
+<i class="k">const</i> { text } = <i class="k">await</i> agent.<i class="f">generate</i>({ prompt: <i class="s">"Any keyboards left?"</i> });
+console.<i class="f">log</i>(text);</code></pre></figure></section>
+      <nav class="turn"><a href="llamaindex.html">Ga trước<b>LlamaIndex</b></a><a href="mcp.html">Ga sau<b>MCP</b></a></nav></div>
+</article>
+</body>
+</html>

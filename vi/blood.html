@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood | Bản đồ công nghệ</title>
+  <meta name="description" content="Ngôn ngữ rất mới, chạy nhanh và dễ viết test. Hiện chỉ nên thử cho biết.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/blood.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/blood.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/blood.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Blood | Bản đồ công nghệ">
+  <meta property="og:description" content="Ngôn ngữ rất mới, chạy nhanh và dễ viết test. Hiện chỉ nên thử cho biết.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/blood.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-ngon-ngu">Ngôn ngữ lập trình & định dạng</a><span aria-current="page">Blood</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Blood</h1><img class="logo" src="../icons/blood.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブラッド</p>
+      <p class="lead">Ngôn ngữ rất mới, chạy nhanh và dễ viết test. Hiện chỉ nên thử cho biết.</p>
+<p class="open-app"><a href="../#doc-blood">Mở ga này trên bản đồ công nghệ</a> <a href="../en/blood.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Ngôn ngữ đa dụng của Anomaly, nhóm làm OpenCode. Biên dịch ra mã máy và WebAssembly, kiểm tra ownership lúc compile nên không cần GC. Mỗi hàm ghi rõ nó cần gì, như file hay đồng hồ, nên khi test chỉ việc thay bằng bản giả.</p>
+      <section><h2>Lịch sử</h2><p>Anomaly, nhóm làm OpenCode, công bố tháng 12/2026. Compiler và thư viện chuẩn đều viết bằng chính Blood. Chỉ sau vài ngày kho mã đã được rất nhiều người đánh dấu sao, nhưng số bản phát hành vẫn ở mức 0.0.x.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm quen với Blood</a><p>Chương trình đầu tiên; Thay file thật bằng file giả khi test</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Chữ <code>needs</code> sau tên hàm liệt kê những thứ hàm được dùng, <code>provide</code> quyết định dùng bản thật hay bản giả. Compiler giữ kết quả lần trước, nên <code>blood check</code> và <code>blood test</code> chỉ làm lại phần bị ảnh hưởng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghi đúng phiên bản compiler cho dự án vì chưa có cam kết tương thích trước 1.0. Cần mã hóa hay TLS thì dùng gói <code>crypto.awslc</code> và <code>tls.awslc</code>, không dùng bản tên <code>Unaudited</code>. Trên Windows vẫn là bản thử.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thử ý tưởng, viết công cụ nhỏ cho mình, xem ngôn ngữ mới đang đi hướng nào.</dd></div><div><dt>Không nên dùng khi</dt><dd>Sản phẩm thật, dữ liệu quan trọng: dùng Rust hoặc Go.</dd></div><div><dt>Lưu ý</dt><dd>Pre-alpha: ra mắt tháng 12/2026, chỉ nên dùng để thử.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Kiểm tra lại rất nhanh sau mỗi lần sửa code</li><li>Có sẵn test, giao diện, SQL, HTTP trong một bộ</li><li>Quản lý bộ nhớ không cần GC, không phải ghi lifetime</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Bản pre-alpha, cú pháp còn đổi nhiều</li><li>Phần kiểm tra ownership còn lỗ hổng đã biết</li><li>Thư viện mã hóa tự viết chưa được kiểm định</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ngôn ngữ biên dịch mới, dễ viết test</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ownership, needs, provide, service, layer, property-based testing, model checking, structured concurrency, WebAssembly, pre-alpha</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://blood-lang.org" target="_blank" rel="noopener">blood-lang.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Blood khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Chọn Blood khi">Thử ngôn ngữ mới, viết test dễ, chấp nhận còn đổi nhiều</td><td data-l="Chọn Rust khi">Làm sản phẩm thật, cần ngôn ngữ ổn định, nhiều thư viện</td></tr><tr><th scope="row"><a href="zig.html"><span class="code" aria-hidden="true">N<b>13</b></span><span>Zig</span></a></th>
+        <td data-l="Chọn Blood khi">Muốn compiler kiểm tra ownership giúp</td><td data-l="Chọn Zig khi">Muốn tự quản lý bộ nhớ, gọi thẳng thư viện C</td></tr><tr><th scope="row"><a href="rattle.html"><span class="code" aria-hidden="true">N<b>15</b></span><span>Rattle</span></a></th>
+        <td data-l="Chọn Blood khi">Cài thử nhanh, viết app nhỏ</td><td data-l="Chọn Rattle khi">Tìm hiểu chứng minh phần mềm, có máy Linux mạnh</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Làm quen với Blood</h2>
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Blood còn là bản pre-alpha, cú pháp dưới đây theo tài liệu bản 0.0.28 và có thể đổi. <code>needs</code> nói hàm được in ra màn hình, <code>fails</code> nói nó có thể gặp lỗi gì, dấu <code>?</code> chuyển lỗi lên trên. Test viết ngay trong file.</p><figure><figcaption>Blood</figcaption><pre tabindex="0"><code><i class="k">namespace</i> hello
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">greet</i>(name: <i class="k">str</i>) -> <i class="k">str</i> {
+    <i class="s">"hello, $name"</i>
+}
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">main</i>() <i class="k">needs</i> { std.sys.<i class="t">Stdio</i> } <i class="k">fails</i> { std.sys.<i class="t">IoError</i> } {
+    std.sys.<i class="t">Stdio</i>.<i class="f">write_out</i>(<i class="s">"${greet("</i>world<i class="s">")}\n"</i>)?
+}
+<i class="k">test</i> <i class="s">"greets"</i> {
+    <i class="k">assert</i> <i class="f">greet</i>(<i class="s">"blood"</i>) == <i class="s">"hello, blood"</i>
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>blood <i class="k">new</i> hello
+cd hello
+blood test
+blood run</code></pre></figure></section><section class="lesson"><h2>Thay file thật bằng file giả khi test</h2><p><code>page_size</code> cần đọc file. Trong test, <code>provide</code> đưa vào một ổ đĩa giả nằm trong bộ nhớ, nên không đụng tới file thật trên máy. <code>??</code> là giá trị dùng khi có lỗi.</p><figure><figcaption>Blood</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">page_size</i>() -> <i class="k">u64</i> <i class="k">needs</i> { std.sys.<i class="t">Fs</i> } {
+    <i class="k">let</i> text = std.sys.<i class="t">Fs</i>.<i class="f">read_text</i>(<i class="s">"page_size.txt"</i>) ?? <i class="s">""</i>
+    std.num.<i class="f">parse_u64</i>(text.<i class="f">trim</i>()) ?? <i class="n">25</i>
+}
+<i class="k">test</i> <i class="s">"read the page size from a file"</i> {
+    <i class="k">provide</i> { std.sys.<i class="t">MemFs</i> } {
+        std.sys.<i class="f">write_text</i>(<i class="s">"page_size.txt"</i>, <i class="s">"50\n"</i>)?
+        <i class="k">assert</i> <i class="f">page_size</i>() == <i class="n">50</i>
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="zig.html">Ga trước<b>Zig</b></a><a href="rattle.html">Ga sau<b>Rattle</b></a></nav></div>
+</article>
+</body>
+</html>

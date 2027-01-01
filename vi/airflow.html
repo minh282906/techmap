@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache Airflow | Bản đồ công nghệ</title>
+  <meta name="description" content="Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/airflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/airflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/airflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Apache Airflow | Bản đồ công nghệ">
+  <meta property="og:description" content="Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/airflow.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Apache Airflow</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache Airflow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apacheairflow/apacheairflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アパッチエアフロー</p>
+      <p class="lead">Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.</p>
+<p class="open-app"><a href="../#doc-airflow">Mở ga này trên bản đồ công nghệ</a> <a href="../en/airflow.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Viết quy trình bằng Python: bước nào trước, bước nào sau, chạy lúc nào. Hỏng thì tự thử lại, có trang web để xem từng lần chạy. Chuẩn phổ biến trong data engineering.</p>
+      <section><h2>Lịch sử</h2><p>Maxime Beauchemin làm ở Airbnb từ tháng 10/2014. Dự án vào Apache năm 2016, bản 3.0 ra tháng 4/2025.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Airflow 3</a><p>Quy trình đầu tiên; Chạy thử trên máy; Chạy lại những ngày đã lỡ</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Các bước và phụ thuộc tạo thành một đồ thị không vòng, gọi là DAG. Scheduler xem bước nào đã đủ điều kiện rồi giao cho worker, trạng thái lưu trong database.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Viết mỗi bước sao cho chạy lại nhiều lần vẫn ra cùng kết quả. Airflow chỉ nên điều phối, việc nặng để database hoặc Spark làm. Đừng chuyển dữ liệu lớn qua XCom.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chuỗi việc dữ liệu hằng giờ, hằng đêm có phụ thuộc nhau.</dd></div><div><dt>Không nên dùng khi</dt><dd>Một script chạy mỗi đêm: cron là đủ. Nối app văn phòng: n8n.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Quy trình là code nên lưu Git, review được</li><li>Nối sẵn với hầu hết cloud, database</li><li>Chạy lại được đúng ngày bị hỏng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều thành phần phải vận hành</li><li>Không hợp việc cần phản hồi tức thì</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Lên lịch và theo dõi các bước xử lý dữ liệu</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>DAG, task, operator, sensor, scheduler, executor, XCom, backfill, asset, provider</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener">airflow.apache.org/docs/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Apache Airflow khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dbt.html"><span class="code" aria-hidden="true">D<b>22</b></span><span>dbt</span></a></th>
+        <td data-l="Chọn Apache Airflow khi">Lên lịch và nối mọi loại việc</td><td data-l="Chọn dbt khi">Viết các bước biến đổi bằng SQL</td></tr><tr><th scope="row"><a href="n8n.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Chọn Apache Airflow khi">Xử lý dữ liệu, viết bằng Python</td><td data-l="Chọn n8n khi">Nối các app với nhau bằng kéo thả</td></tr><tr><th scope="row"><a href="github-actions.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Chọn Apache Airflow khi">Chuỗi việc dữ liệu theo lịch</td><td data-l="Chọn GitHub Actions khi">Test và phát hành code khi push</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Airflow 3</h2>
+  <section class="lesson"><h2>Quy trình đầu tiên</h2><p>Mỗi hàm <code>@task</code> là một bước. Gọi hàm này với kết quả hàm kia là khai báo thứ tự.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> datetime <i class="k">import</i> datetime
+<i class="k">from</i> airflow.sdk <i class="k">import</i> dag, task
+@<i class="f">dag</i>(schedule=<i class="s">"@daily"</i>, start_date=<i class="f">datetime</i>(<i class="n">2026</i>, <i class="n">1</i>, <i class="n">1</i>), catchup=<i class="k">False</i>)
+<i class="k">def</i> <i class="f">daily_sales</i>():
+    @<i class="f">task</i>(retries=<i class="n">3</i>)
+    <i class="k">def</i> <i class="f">extract</i>():
+        <i class="k">return</i> [<i class="n">120</i>, <i class="n">80</i>, <i class="n">45</i>]
+    @task
+    <i class="k">def</i> <i class="f">summarize</i>(totals):
+        <i class="f">print</i>(<i class="s">"Revenue:"</i>, <i class="f">sum</i>(totals))
+    <i class="f">summarize</i>(<i class="f">extract</i>())
+<i class="f">daily_sales</i>()</code></pre></figure></section><section class="lesson"><h2>Chạy thử trên máy</h2><p><code>standalone</code> bật mọi thứ cần có và in mật khẩu ra màn hình. Chỉ dùng để học.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv tool install apache-airflow
+airflow standalone
+airflow dags test daily_sales</code></pre></figure></section><section class="lesson"><h2>Chạy lại những ngày đã lỡ</h2><p>Backfill chạy quy trình cho từng ngày trong khoảng đã chọn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>airflow backfill create --dag-id daily_sales \
+  --from-date <i class="n">2026</i>-<i class="n">01</i>-<i class="n">01</i> --to-date <i class="n">2026</i>-<i class="n">01</i>-<i class="n">07</i></code></pre></figure></section>
+      <nav class="turn"><a href="spark.html">Ga trước<b>Apache Spark</b></a><a href="dbt.html">Ga sau<b>dbt</b></a></nav></div>
+</article>
+</body>
+</html>

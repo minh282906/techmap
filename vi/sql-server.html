@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft SQL Server | Bản đồ công nghệ</title>
+  <meta name="description" content="Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/sql-server.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sql-server.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sql-server.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Microsoft SQL Server | Bản đồ công nghệ">
+  <meta property="og:description" content="Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/sql-server.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Database</a><span aria-current="page">Microsoft SQL Server</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Microsoft SQL Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスキューエルサーバー</p>
+      <p class="lead">Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.</p>
+<p class="open-app"><a href="../#doc-sql-server">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sql-server.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">RDBMS với T-SQL, columnstore index, In-Memory OLTP, Query Store. High availability bằng Always On availability group. Chạy trên Windows, Linux, Azure SQL.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SQL Server</a><p>T-SQL cơ bản; Procedure và lỗi; Index và execution plan</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong các page 8 KB, bảng thường được sắp theo clustered index. Trình tối ưu chọn execution plan dựa trên thống kê và lưu lại để dùng tiếp. Mức cô lập mặc định dùng khóa, nên người đọc và người ghi có thể chờ nhau.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Cân nhắc bật READ_COMMITTED_SNAPSHOT để giảm chặn giữa đọc và ghi. Parameter sniffing có thể khiến một plan tốt với tham số này lại chậm với tham số khác. Query Store giúp tìm truy vấn bị chậm đi.</p></section>
+      <section><h2>Ví dụ</h2><figure><figcaption>setup.sql</figcaption><pre tabindex="0"><code>ALTER DATABASE <i class="t">Shop</i> <i class="k">SET</i> READ_COMMITTED_SNAPSHOT <i class="k">ON</i>;
+<i class="k">SELECT</i> TOP (<i class="n">20</i>) <i class="t">Id</i>, <i class="t">Total</i>
+<i class="k">FROM</i> dbo.<i class="t">Orders</i>
+<i class="k">WHERE</i> <i class="t">CustomerId</i> = @<i class="t">CustomerId</i>
+<i class="k">ORDER</i> <i class="k">BY</i> <i class="t">CreatedAt</i> DESC;</code></pre></figure></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Doanh nghiệp dùng .NET, Azure, BI của Microsoft.</dd></div><div><dt>Không nên dùng khi</dt><dd>Startup hoặc dự án không muốn phí license.</dd></div><div><dt>Lưu ý</dt><dd>SQL: SQL là ngôn ngữ truy vấn, SQL Server là một RDBMS dùng dialect T-SQL.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Query Store, execution plan và tooling mạnh</li><li>Columnstore cho HTAP</li><li>Tích hợp Active Directory, Power BI</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>License theo core đắt</li><li>Bản Express giới hạn dung lượng và tài nguyên</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>RDBMS thương mại, dùng T-SQL</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>T-SQL, stored procedure, clustered/columnstore index, Always On availability groups, SSMS, SSIS/SSRS</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.microsoft.com/sql-server" target="_blank" rel="noopener">www.microsoft.com/sql-server</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Microsoft SQL Server khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Chọn Microsoft SQL Server khi">Hệ thống .NET, cần SSMS, SSIS, Power BI</td><td data-l="Chọn PostgreSQL khi">Muốn mã nguồn mở, không phí license</td></tr><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Chọn Microsoft SQL Server khi">Doanh nghiệp đã dùng Microsoft, cần hỗ trợ thương mại</td><td data-l="Chọn MySQL khi">Stack mã nguồn mở, chạy trên Linux</td></tr><tr><th scope="row"><a href="oracle-db.html"><span class="code" aria-hidden="true">D<b>05</b></span><span>Oracle Database</span></a></th>
+        <td data-l="Chọn Microsoft SQL Server khi">Công ty dùng nhiều sản phẩm Microsoft</td><td data-l="Chọn Oracle Database khi">Hệ thống lớn chạy trên Linux, Unix</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng SQL Server</h2>
+  <section class="lesson"><h2>T-SQL cơ bản</h2><p>Dùng <code>NVARCHAR</code> và tiền tố <code>N</code> cho chữ Unicode. <code>OUTPUT</code> trả về dòng vừa ghi. Phân trang bằng <code>OFFSET ... FETCH</code>.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> dbo.<i class="t">Products</i> (
+  <i class="t">Id</i>    INT IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  <i class="t">Name</i>  <i class="f">NVARCHAR</i>(<i class="n">200</i>) <i class="k">NOT</i> NULL,
+  <i class="t">Price</i> <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL
+);
+<i class="k">INSERT</i> dbo.<i class="t">Products</i> (<i class="t">Name</i>, <i class="t">Price</i>) OUTPUT inserted.<i class="t">Id</i> <i class="k">VALUES</i> (N'<i class="t">Caf</i>é table', <i class="n">120</i>);
+<i class="k">SELECT</i> <i class="t">Id</i>, <i class="t">Name</i> <i class="k">FROM</i> dbo.<i class="t">Products</i> <i class="k">ORDER</i> <i class="k">BY</i> <i class="t">Id</i> OFFSET <i class="n">20</i> ROWS FETCH NEXT <i class="n">10</i> ROWS ONLY;</code></pre></figure></section><section class="lesson"><h2>Procedure và lỗi</h2><p><code>SET XACT_ABORT ON</code> tự rollback khi có lỗi. <code>THROW</code> ném lại lỗi gốc cho app.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">OR</i> ALTER PROCEDURE dbo.<i class="t">Transfer</i> @<i class="t">From</i> INT, @<i class="t">To</i> INT, @<i class="t">Amount</i> <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) AS
+BEGIN
+  <i class="k">SET</i> NOCOUNT, XACT_ABORT <i class="k">ON</i>;
+  BEGIN TRY
+    BEGIN TRAN;
+    <i class="k">UPDATE</i> dbo.<i class="t">Accounts</i> <i class="k">SET</i> <i class="t">Balance</i> -= @<i class="t">Amount</i> <i class="k">WHERE</i> <i class="t">Id</i> = @<i class="t">From</i> <i class="k">AND</i> <i class="t">Balance</i> >= @<i class="t">Amount</i>;
+    IF @@ROWCOUNT = <i class="n">0</i> THROW <i class="n">50001</i>, <i class="s">'Insufficient funds'</i>, <i class="n">1</i>;
+    <i class="k">UPDATE</i> dbo.<i class="t">Accounts</i> <i class="k">SET</i> <i class="t">Balance</i> += @<i class="t">Amount</i> <i class="k">WHERE</i> <i class="t">Id</i> = @<i class="t">To</i>;
+    COMMIT;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT > <i class="n">0</i> ROLLBACK;
+    THROW;
+  END CATCH
+END</code></pre></figure></section><section class="lesson"><h2>Index và execution plan</h2><p>Cột trong <code>INCLUDE</code> giúp truy vấn đọc xong ngay trên index. Query Store giữ lịch sử plan để so khi truy vấn bỗng chậm đi.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> INDEX IX_Orders_Customer <i class="k">ON</i> dbo.<i class="t">Orders</i> (<i class="t">CustomerId</i>, <i class="t">CreatedAt</i> DESC) INCLUDE (<i class="t">Total</i>);
+<i class="k">SET</i> STATISTICS IO, TIME <i class="k">ON</i>;
+ALTER DATABASE <i class="t">Shop</i> <i class="k">SET</i> QUERY_STORE = <i class="k">ON</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="mariadb.html">Ga trước<b>MariaDB</b></a><a href="oracle-db.html">Ga sau<b>Oracle Database</b></a></nav></div>
+</article>
+</body>
+</html>

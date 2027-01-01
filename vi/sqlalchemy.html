@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLAlchemy | Bản đồ công nghệ</title>
+  <meta name="description" content="Cầu nối giữa Python và database.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/sqlalchemy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sqlalchemy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlalchemy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="SQLAlchemy | Bản đồ công nghệ">
+  <meta property="og:description" content="Cầu nối giữa Python và database.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/sqlalchemy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-backend">Backend</a><span aria-current="page">SQLAlchemy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SQLAlchemy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスキューエルアルケミー</p>
+      <p class="lead">Cầu nối giữa Python và database.</p>
+<p class="open-app"><a href="../#doc-sqlalchemy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sqlalchemy.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Dùng được hai cách: viết câu SQL bằng Python, hoặc ánh xạ bảng thành class. Hay đi cùng FastAPI, Flask. Alembic lo migration.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SQLAlchemy 2</a><p>Khai báo và lưu; Quan hệ giữa hai bảng; Migration với Alembic</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Session nhớ các đối tượng đã lấy ra và thay đổi của chúng, tới commit mới gửi thành câu SQL trong một transaction. Engine giữ sẵn một nhóm kết nối để dùng lại.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Mỗi request một session, xong thì đóng. Bật echo=True để thấy câu SQL, dùng selectinload khi thấy lặp N+1. Học cú pháp 2.x: select() và Mapped.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Backend Python ngoài Django, xử lý dữ liệu.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dùng Django: ORM có sẵn của Django.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Viết được câu SQL phức tạp</li><li>Chạy với hầu hết database</li><li>Lâu đời, rất ổn định</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều khái niệm phải học, nhất là session</li><li>Hướng dẫn cũ còn dùng cú pháp 1.x</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bộ công cụ SQL và ORM chuẩn của Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Engine, Session, Mapped, mapped_column, relationship, select, joinedload, Alembic, asyncio, Core</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.sqlalchemy.org" target="_blank" rel="noopener">docs.sqlalchemy.org</a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn SQLAlchemy khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prisma.html"><span class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a></th>
+        <td data-l="Chọn SQLAlchemy khi">Viết bằng Python</td><td data-l="Chọn Prisma khi">Viết bằng TypeScript</td></tr><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Chọn SQLAlchemy khi">Chỉ cần phần database, tự chọn framework</td><td data-l="Chọn Django khi">Muốn framework đủ bộ, có ORM sẵn</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng SQLAlchemy 2</h2>
+  <section class="lesson"><h2>Khai báo và lưu</h2><p><code>Mapped[str]</code> là cột bắt buộc, <code>Mapped[str | None]</code> thì được để trống.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sqlalchemy <i class="k">import</i> create_engine, select
+<i class="k">from</i> sqlalchemy.orm <i class="k">import</i> <i class="t">DeclarativeBase</i>, <i class="t">Mapped</i>, <i class="t">Session</i>, mapped_column
+<i class="k">class</i> <i class="f">Base</i>(<i class="t">DeclarativeBase</i>):
+    <i class="k">pass</i>
+<i class="k">class</i> <i class="f">Product</i>(<i class="t">Base</i>):
+    __tablename__ = <i class="s">"products"</i>
+    id: <i class="t">Mapped</i>[int] = <i class="f">mapped_column</i>(primary_key=<i class="k">True</i>)
+    name: <i class="t">Mapped</i>[str]
+    price: <i class="t">Mapped</i>[int]
+engine = <i class="f">create_engine</i>(<i class="s">"sqlite:///shop.db"</i>)
+<i class="t">Base</i>.metadata.<i class="f">create_all</i>(engine)
+<i class="k">with</i> <i class="f">Session</i>(engine) <i class="k">as</i> session:
+    session.<i class="f">add_all</i>([<i class="f">Product</i>(name=<i class="s">"Pen"</i>, price=<i class="n">5</i>), <i class="f">Product</i>(name=<i class="s">"Bag"</i>, price=<i class="n">50</i>)])
+    session.<i class="f">commit</i>()
+    <i class="k">for</i> product <i class="k">in</i> session.<i class="f">scalars</i>(<i class="f">select</i>(<i class="t">Product</i>).<i class="f">where</i>(<i class="t">Product</i>.price &lt; <i class="n">10</i>)):
+        <i class="f">print</i>(product.name)</code></pre></figure></section><section class="lesson"><h2>Quan hệ giữa hai bảng</h2><p><code>selectinload</code> lấy hết sản phẩm con trong một câu thêm, không hỏi từng cái.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sqlalchemy <i class="k">import</i> <i class="t">ForeignKey</i>, select
+<i class="k">from</i> sqlalchemy.orm <i class="k">import</i> <i class="t">Mapped</i>, mapped_column, relationship, selectinload
+<i class="k">class</i> <i class="f">Customer</i>(<i class="t">Base</i>):
+    __tablename__ = <i class="s">"customers"</i>
+    id: <i class="t">Mapped</i>[int] = <i class="f">mapped_column</i>(primary_key=<i class="k">True</i>)
+    name: <i class="t">Mapped</i>[str]
+    orders: <i class="t">Mapped</i>[list[<i class="s">"Order"</i>]] = <i class="f">relationship</i>(back_populates=<i class="s">"customer"</i>)
+<i class="k">class</i> <i class="f">Order</i>(<i class="t">Base</i>):
+    __tablename__ = <i class="s">"orders"</i>
+    id: <i class="t">Mapped</i>[int] = <i class="f">mapped_column</i>(primary_key=<i class="k">True</i>)
+    customer_id: <i class="t">Mapped</i>[int] = <i class="f">mapped_column</i>(<i class="f">ForeignKey</i>(<i class="s">"customers.id"</i>))
+    customer: <i class="t">Mapped</i>[<i class="t">Customer</i>] = <i class="f">relationship</i>(back_populates=<i class="s">"orders"</i>)
+query = <i class="f">select</i>(<i class="t">Customer</i>).<i class="f">options</i>(<i class="f">selectinload</i>(<i class="t">Customer</i>.orders))</code></pre></figure></section><section class="lesson"><h2>Migration với Alembic</h2><p><code>--autogenerate</code> so class với database. Đọc lại file trước khi chạy vì nó không đoán được việc đổi tên cột.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>alembic init migrations
+alembic revision --autogenerate -m <i class="s">"add products"</i>
+alembic upgrade head
+alembic downgrade -<i class="n">1</i></code></pre></figure></section>
+      <nav class="turn"><a href="drizzle.html">Ga trước<b>Drizzle ORM</b></a><a href="spring-boot.html">Ga sau<b>Spring Boot</b></a></nav></div>
+</article>
+</body>
+</html>
