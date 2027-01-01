@@ -762,7 +762,7 @@ const STAGES = [
           "Muốn agent giữ dữ liệu trên máy mình mà không rành dòng lệnh.", "Cần chạy ổn định ngay, không muốn tự lo máy: dùng Claude Duet hoặc Dots.", "https://nod.n8n.io/docs/", "Không phải AI Assistant trong n8n. Nod là app riêng, không cần có n8n.")
       ]],
       ["Dịch vụ của hãng", [
-        T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền file và việc cho nhau được, tắt laptop vẫn chạy.",
+        T("grok-bot", "Grok Bot", "Agent cá nhân của xAI, chia việc cho nhiều bot", "Bạn tạo nhiều bot, mỗi bot giữ một vai như nghiên cứu, bán hàng, viết bài. Chúng dùng chung một máy tính trên cloud nên chuyền việc cho nhau được, tắt laptop vẫn chạy. Bot chính còn tự xem lịch, email đã nối rồi đề xuất việc cho bạn.",
           ["Nhiều bot làm song song, tự phối hợp", "Có app cho cả máy tính và điện thoại", "Đặt được luật: việc nào phải hỏi trước"],
           ["Các bot dùng chung file và đăng nhập", "Người mới cần The X Subscription từ gói Premium", "Nhiều trang web chặn máy tính trên cloud"],
           "Công việc nhiều vai, cần vài bot chạy cùng lúc.", "Cần tách hẳn dữ liệu giữa các bot: tự cài OpenClaw trên các máy riêng.", "https://docs.x.ai/grok-bot/overview", "Grok Build: agent viết code, có app desktop và CLI. Grok: app chat."),

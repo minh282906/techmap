@@ -260,6 +260,7 @@ const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Per
   ["Claude Duet", "Chạy trên máy tính cloud của Anthropic, mặc định dùng Claude Opus. Có trong gói Claude Pro, Max, Ultra và Team.", "Runs on a cloud computer from Anthropic, with Claude Opus by default. Included in Claude Pro, Max, Ultra and Team."],
   ["Grok Bot", "Chạy trên máy tính cloud của xAI, model do Grok Bot tự chọn. Người mới cần The X Subscription từ gói Premium trở lên, gói Plus không có.", "Runs on a cloud computer from xAI, and Grok Bot picks the model itself. New customers need The X Subscription at Premium or above; Plus does not include it."],
   ["Muse", "Chạy trên máy ảo riêng của Meta. Dùng miễn phí trong một hạn mức, muốn nhiều hơn thì mua gói.", "Runs on a private virtual machine from Meta. Free up to a usage limit, with paid plans for more."],
+  ["Chủ động đến đâu", "Dots, Claude Duet, Grok Bot đều tự xem app đã nối rồi đề xuất việc. Gemini Agent gửi tóm tắt mỗi sáng. Ở Grok Bot, chỉ bot chính tự tìm đến bạn, các bot còn lại làm theo việc được giao hoặc theo lịch.", "Dots, Claude Duet and Grok Bot all look through your connected apps and suggest work. Gemini Agent sends a summary every morning. In Grok Bot only the primary Bot reaches out to you; the others work on what they are given or on a schedule."],
   ["Mở ở đâu trên máy tính", "Dots: ngay trong app ChatGPT. Gemini Agent: trong app Gemini, không phải Antigravity. Claude Duet: mục Claude Duet trong Claude Desktop, hoặc bản web. Mac còn có app riêng.", "Dots: inside the ChatGPT app. Gemini Agent: inside the Gemini app, not Antigravity. Claude Duet: the Claude Duet item in Claude Desktop, or the web. Macs also have a separate app."]
 ]];
 const GRPC_REST = ["gRPC có nhanh hơn REST không", "Is gRPC faster than REST", [
@@ -952,7 +953,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
-  "Mở ở đâu trên máy tính": "Where to open it on a computer",
+  "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
   "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",
