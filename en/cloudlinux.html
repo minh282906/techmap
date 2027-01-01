@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudLinux OS | Tech map</title>
+  <meta name="description" content="A Linux for hosting companies that keeps customers out of each other’s way.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cloudlinux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/cloudlinux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cloudlinux.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="CloudLinux OS | Tech map">
+  <meta property="og:description" content="A Linux for hosting companies that keeps customers out of each other’s way.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cloudlinux.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">CloudLinux OS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CloudLinux OS</h1><img class="logo" src="https://cloudlinux.com/icon.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クラウドリナックス</p>
+      <p class="lead">A Linux for hosting companies that keeps customers out of each other’s way.</p>
+<p class="open-app"><a href="../?lang=en#doc-cloudlinux">Open this station on the tech map</a> <a href="../vi/cloudlinux.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Adds per-customer isolation to Enterprise Linux on a shared server: LVE caps the CPU and memory of each account, and CageFS stops one customer seeing the files of another. It is licensed by the number of hosting accounts.</p>
+      <section><h2>History</h2><p>Launched in 2010. The same company started AlmaLinux in 2021.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Understanding CloudLinux</a><p>Spotting CloudLinux hosting; What LVE limits are; Changing the PHP version; For server administrators</p></li></ol></section>
+      <section><h2>How it works</h2><p>You rarely install CloudLinux yourself. You meet it when renting shared hosting: a slow site or a 508 error is often the LVE limit of your plan.</p></section>
+      <section><h2>In practice</h2><p>With CloudLinux OS 10, conversion adds the CloudLinux parts on top of AlmaLinux instead of replacing the system underneath.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Selling shared hosting, usually with cPanel or Plesk.</dd></div><div><dt>Avoid it when</dt><dd>A server that only runs your own app: Ubuntu, AlmaLinux, Rocky Linux.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One greedy customer cannot take the whole server down</li><li>Each website can pick its own PHP version</li><li>AlmaLinux can be converted without reinstalling</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A paid licence</li><li>Of little use unless you sell hosting to many people</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Hosting operating system</dd></div><div><dt>License</dt><dd>Proprietary (paid)</dd></div><div><dt>Technical keywords</dt><dd>CloudLinux, CL OS, LVE, CageFS, PHP Selector, shared hosting, cPanel, Plesk, cldeploy</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://cloudlinux.com" target="_blank" rel="noopener">cloudlinux.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick CloudLinux OS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="almalinux.html"><span class="code" aria-hidden="true">O<b>05</b></span><span>AlmaLinux</span></a></th>
+        <td data-l="Pick CloudLinux OS when">You sell hosting to many customers on one machine</td><td data-l="Pick AlmaLinux when">Your own server, with no fee</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Understanding CloudLinux</h2>
+  <section class="lesson"><h2>Spotting CloudLinux hosting</h2><p>If you have SSH access, read the system information. Version 10 may still report AlmaLinux.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/os-release
+uname -r</code></pre></figure></section><section class="lesson"><h2>What LVE limits are</h2><p>Every account has its own ceiling. Hitting it slows only that site.</p><figure><figcaption>CloudLinux OS</figcaption><pre tabindex="0"><code>SPEED   CPU share
+PMEM    physical memory
+EP      concurrent requests (508 when full)
+NPROC   number of processes
+IO      disk speed</code></pre></figure></section><section class="lesson"><h2>Changing the PHP version</h2><p>In cPanel open "Select PHP Version", then check from the shell. The web and SSH versions can differ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>php -v
+php -m      <i class="c"># loaded extensions</i></code></pre></figure></section><section class="lesson"><h2>For server administrators</h2><p>See which accounts hit their limits over the past day.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo lveinfo --period=1d --by-fault=any
+sudo cagefsctl --list-enabled</code></pre></figure></section>
+      <nav class="turn"><a href="rocky.html">Previous station<b>Rocky Linux</b></a><a href="fedora.html">Next station<b>Fedora</b></a></nav></div>
+</article>
+</body>
+</html>

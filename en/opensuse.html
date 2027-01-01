@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openSUSE | Tech map</title>
+  <meta name="description" content="The Linux of the SUSE community, in a steady kind and an always-new kind.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/opensuse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/opensuse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opensuse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="openSUSE | Tech map">
+  <meta property="og:description" content="The Linux of the SUSE community, in a steady kind and an always-new kind.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/opensuse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">openSUSE</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>openSUSE</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opensuse.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンスーゼ</p>
+      <p class="lead">The Linux of the SUSE community, in a steady kind and an always-new kind.</p>
+<p class="open-app"><a href="../?lang=en#doc-opensuse">Open this station on the tech map</a> <a href="../vi/opensuse.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Leap ships in point releases and shares sources with SUSE Linux Enterprise. Tumbleweed is updated continuously. Software is installed with zypper.</p>
+      <section><h2>History</h2><p>The openSUSE project opened in 2005 from the German SUSE Linux line, which dates to the 1990s.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using openSUSE</a><p>Installing with zypper; Updating the right way; Rolling back; Administering from a browser</p></li></ol></section>
+      <section><h2>How it works</h2><p>Its standout feature is Btrfs with snapper: the system is snapshotted around each install, and if something breaks you boot an older snapshot and run <code>snapper rollback</code>.</p></section>
+      <section><h2>In practice</h2><p>Leap 16 changed a lot: the Agama installer, administration through Cockpit, and SELinux instead of AppArmor by default. Older guides that mention YaST no longer fit Leap.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Your workplace runs SUSE, or you want a desktop or server with rollback.</dd></div><div><dt>Avoid it when</dt><dd>You want the most common guides: Ubuntu.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Choose stable (Leap) or newest (Tumbleweed)</li><li>Leap is close to the enterprise SUSE</li><li>A read-only variant updates as a whole</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer online guides than Ubuntu</li><li>Leap 16 dropped the familiar YaST admin tool</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Linux distribution</dd></div><div><dt>License</dt><dd>GPL and others (free)</dd></div><div><dt>Technical keywords</dt><dd>SUSE, openSUSE Leap, Tumbleweed, zypper, YaST, Agama, Cockpit, Btrfs, snapper, SELinux, rpm</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.opensuse.org" target="_blank" rel="noopener">www.opensuse.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick openSUSE when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fedora.html"><span class="code" aria-hidden="true">O<b>08</b></span><span>Fedora</span></a></th>
+        <td data-l="Pick openSUSE when">Close to SUSE, with rollback built in</td><td data-l="Pick Fedora when">Close to RHEL, uses dnf</td></tr><tr><th scope="row"><a href="arch.html"><span class="code" aria-hidden="true">O<b>10</b></span><span>Arch Linux</span></a></th>
+        <td data-l="Pick openSUSE when">Tumbleweed: rolling, but machine-tested first</td><td data-l="Pick Arch Linux when">You build the system piece by piece</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using openSUSE</h2>
+  <section class="lesson"><h2>Installing with zypper</h2><p><code>zypper</code> is the openSUSE package manager.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo zypper refresh
+zypper search nginx
+sudo zypper install nginx
+sudo zypper remove nginx</code></pre></figure></section><section class="lesson"><h2>Updating the right way</h2><p>Leap uses <code>update</code>; Tumbleweed needs <code>dup</code>, which moves the whole set at once.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo zypper update   <i class="c"># Leap</i>
+sudo zypper dup      <i class="c"># Tumbleweed</i></code></pre></figure></section><section class="lesson"><h2>Rolling back</h2><p>This needs Btrfs, the default for the root partition.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo snapper list
+<i class="c"># boot the good snapshot from the boot menu, then:</i>
+sudo snapper rollback
+sudo reboot</code></pre></figure></section><section class="lesson"><h2>Administering from a browser</h2><p>Cockpit shows services, logs and updates in a web page.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo zypper install cockpit
+sudo systemctl enable --now cockpit.socket
+<i class="c"># open https://&lt;server>:9090</i></code></pre></figure></section>
+      <nav class="turn"><a href="fedora.html">Previous station<b>Fedora</b></a><a href="arch.html">Next station<b>Arch Linux</b></a></nav></div>
+</article>
+</body>
+</html>

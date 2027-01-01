@@ -230,6 +230,11 @@ const PLAIN = {
   nod: ["Trợ lý AI ở ngay máy bạn, gật đầu thì nó mới làm.", "An AI assistant on your own machine that waits for your nod."],
   "gemini-agent": ["Trợ lý AI của Google, lo email và lịch trong lúc bạn nói chuyện khác.", "Google's AI assistant, handling email and calendar while you talk."],
   openmausbot: ["Cả nhóm bot AI ngay trên máy bạn, nhắn như nhắn bạn bè.", "A whole team of AI bots on your machine, in a chat app."],
+  almalinux: ["Hệ điều hành server miễn phí, chạy giống bản trả tiền của Red Hat.", "A free server system that behaves like the paid one from Red Hat."],
+  rocky: ["Bản Linux miễn phí cho máy chủ, nối tiếp tinh thần CentOS.", "A free Linux for servers that carries on what CentOS did."],
+  cloudlinux: ["Bản Linux cho công ty cho thuê hosting, chia ngăn để khách không làm phiền nhau.", "A Linux for hosting companies that keeps customers out of each other’s way."],
+  opensuse: ["Bản Linux của cộng đồng SUSE, có loại chạy chắc và loại luôn mới.", "The Linux of the SUSE community, in a steady kind and an always-new kind."],
+  "claude-console": ["Bảng điều khiển để lấy chìa khóa gọi Claude và xem đã tốn bao nhiêu.", "The control panel where you get the key to call Claude and see what it costs."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
