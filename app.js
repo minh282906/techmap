@@ -293,7 +293,9 @@ const paint = (text, id) => {
   return html + escape(text.slice(at));
 };
 const say = (vi, en) => lang === "en" ? en : vi;
-const figure = (title, text, out, kind, id) => `<figure><figcaption>${kind === "sh" ? "Shell" : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${kind === "text" ? escape(text) : paint(text, kind === "sh" ? "" : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
+// Khối code viết bằng ngôn ngữ khác với ga đang xem: [nhãn, ga để tô màu theo].
+const KINDS = { sh: ["Shell", ""], bash: ["Bash", ""], powershell: ["PowerShell", "pwsh"], js: ["JavaScript", "javascript"], jsx: ["JSX", "javascript"], ts: ["TypeScript", "typescript"], python: ["Python", "python"], sql: ["SQL", "sql"], html: ["HTML", "html"], json: ["JSON", "json"], yaml: ["YAML", "yaml"], toml: ["TOML", "toml"], xml: ["XML", "xml"], md: ["Markdown", "markdown"], graphql: ["GraphQL", "graphql"], swift: ["Swift", "swift"], csharp: ["C#", "csharp"], cpp: ["C++", "cpp"], c: ["C", "c"] };
+const figure = (title, text, out, kind, id) => `<figure><figcaption>${KINDS[kind] ? KINDS[kind][0] : title}<button type="button" class="copy">${ui.copy}</button></figcaption><pre tabindex="0"><code>${kind === "text" ? escape(text) : paint(text, KINDS[kind] ? KINDS[kind][1] : id)}</code></pre>${out ? `<p class="out${kind ? " bad" : ""}">${kind ? ui.failed : ui.output}</p><pre class="result" tabindex="0"><samp>${escape(out)}</samp></pre>` : ""}</figure>`;
 
 // Bài học của mỗi ga nằm ở lessons/<mã ga>.js, chỉ tải khi cần. LESSONS[mã ga] là null nếu tải hỏng.
 // Mỗi file: [[tên chương Việt, Anh, [[tên bài Việt, Anh, nội dung Việt, Anh, [[code, kết quả, loại?]…]]…]]…].

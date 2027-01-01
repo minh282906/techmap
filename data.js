@@ -584,7 +584,15 @@ const STAGES = [
           ["Duyệt lệnh và sandbox bật sẵn","Chạy được trên macOS, Linux, Windows","Có SDK TypeScript và chế độ headless"],
           ["Gắn với model Muse của Meta","Một số tính năng chưa có trên Windows","Sản phẩm mới, đổi nhanh"],
           "Dùng model Muse, muốn có rào chắn sẵn mà không phải cấu hình.", "Muốn đổi qua lại giữa nhiều hãng model: OpenCode.", "https://dev.meta.ai/docs/muse-code",
-          "Muse: agent cá nhân của Meta để đặt lịch, mua sắm, xử lý email, không dùng để viết code. Muse Spark: tên model.")
+          "Muse: agent cá nhân của Meta để đặt lịch, mua sắm, xử lý email, không dùng để viết code. Muse Spark: tên model."),
+        T("qwen-code", "Qwen Code", "AI coding agent của Alibaba trong terminal", "Mã nguồn mở, phát triển từ Gemini CLI và chỉnh cho model Qwen. Nối được model của hãng khác qua API kiểu OpenAI, Anthropic, Gemini, hoặc model chạy trên máy.",
+          ["Mã nguồn mở, chọn được model", "Hợp với model Qwen giá rẻ", "Lệnh giống Gemini CLI, dễ quen"],
+          ["Kết quả phụ thuộc model bạn nối", "Ít người dùng hơn Claude Code, Codex"],
+          "Muốn dùng model Qwen hoặc model chạy trên máy.", "Cần kết quả tốt nhất cho việc khó: Claude Code, Codex.", "https://qwenlm.github.io/qwen-code-docs/", "Qwen: model AI. Qwen Code: công cụ dùng model đó để sửa code."),
+        T("goose", "goose", "AI agent mã nguồn mở, không riêng cho lập trình", "Do Block làm ra, nay thuộc Agentic AI Foundation. Có cả app desktop và dòng lệnh, nối được nhiều hãng model, mở rộng bằng MCP.",
+          ["Dùng được hầu hết model, kể cả trên máy", "Mọi phần mở rộng đều là MCP", "Lưu việc lặp lại thành recipe"],
+          ["Phải tự lo API key và chi phí", "Kết quả tùy model"],
+          "Tự động hóa việc trên máy, muốn công cụ trung lập.", "Đã có gói Claude, ChatGPT: dùng agent của hãng đó.", "https://goose-docs.ai")
       ]],
       ["App desktop", [
         T("claude-desktop", "Claude Desktop", "App desktop của Anthropic: chat, Cowork, Claude Code", "Một app cho ba chế độ: Chat, Cowork (agent làm việc với file) và Code (Claude Code có giao diện). Nối công cụ local qua MCP và desktop extension.",
@@ -613,6 +621,24 @@ const STAGES = [
           ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
           "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi.")
       ]],
+      ["Dựng app bằng cách mô tả", [
+        T("v0", "v0", "Tả giao diện, nhận code React của Vercel", "Gõ mô tả hoặc đưa ảnh, v0 dựng trang bằng Next.js, Tailwind CSS, shadcn/ui, cho xem ngay và đăng lên Vercel. Code lấy về dự án của bạn được.",
+          ["Giao diện đẹp, code gọn", "Đăng lên Vercel một chạm", "Đồng bộ với GitHub"],
+          ["Xoay quanh Next.js và Vercel", "Sửa nhiều lần tốn credit"],
+          "Dựng nhanh giao diện, trang giới thiệu, bản mẫu.", "Dùng Vue, Svelte hoặc backend phức tạp.", "https://v0.app/docs"),
+        T("lovable", "Lovable", "Tả ý tưởng, nhận web app có dữ liệu", "Dành cho cả người không lập trình: chat để dựng web có giao diện, tài khoản, database, rồi đăng lên mạng. Code là React, đồng bộ GitHub được.",
+          ["Có sẵn đăng nhập, database, hosting", "Không cần biết lập trình để bắt đầu", "Lấy được code qua GitHub"],
+          ["Lỗi khó thì AI sửa lòng vòng, tốn credit", "Dễ bỏ sót phân quyền dữ liệu"],
+          "Thử ý tưởng, công cụ nội bộ, bản đầu tiên của sản phẩm.", "Hệ thống lớn, yêu cầu bảo mật cao mà không có lập trình viên.", "https://docs.lovable.dev"),
+        T("bolt", "Bolt", "Dựng app bằng chat, code chạy ngay trong trình duyệt", "Của StackBlitz. AI viết code rồi chạy Node.js thật ngay trong tab, không cần máy chủ. Bạn mở file ra sửa tay được, dùng React, Vue, Svelte, Astro, cả app di động với Expo.",
+          ["Thấy và sửa được mọi file", "Nhiều framework", "Không cài gì"],
+          ["Dự án lớn tốn nhiều token", "Chỉ chạy tốt với công cụ JavaScript"],
+          "Bản mẫu web, thử framework mới.", "Backend Python, Java, dự án lâu dài nhiều người.", "https://support.bolt.new"),
+        T("replit", "Replit", "Viết, chạy, đăng app ngay trên web", "IDE trên trình duyệt với máy Linux riêng cho mỗi dự án, chạy được hàng chục ngôn ngữ. Replit Agent dựng app từ mô tả, có sẵn database và chỗ đăng.",
+          ["Không phải cài gì, mở link là làm", "Chạy được Python, Node.js, Go và nhiều thứ khác", "Nhiều người sửa cùng lúc"],
+          ["Dùng nhiều thì tốn tiền", "Gói miễn phí giới hạn", "Phụ thuộc mạng và một hãng"],
+          "Học lập trình, làm bản mẫu, công cụ nhỏ.", "Dự án lớn, dữ liệu nhạy cảm.", "https://docs.replit.com")
+      ]],
       ["IDE có AI, extension", [
         T("cursor", "Cursor", "AI code editor, fork của VS Code", "Fork của VS Code với codebase indexing, completion nhiều dòng, agent mode và background agent trên cloud. Rule khai báo theo dự án, chọn được nhiều model.",
           ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
@@ -623,6 +649,10 @@ const STAGES = [
           ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],
           "Tự viết code là chính, có gói Google và muốn AI ngay cạnh con trỏ.", "Chủ yếu giao việc cho nhiều agent rồi duyệt kết quả: Antigravity App.", "https://antigravity.google/product/antigravity-ide/",
           "Antigravity App: app để giao việc và theo dõi nhiều agent. Antigravity CLI: bản chạy trong terminal."),
+        T("kiro", "Kiro", "IDE có AI của Amazon, viết đặc tả trước", "Từ ý tưởng, Kiro viết yêu cầu, thiết kế, danh sách việc thành file rồi mới viết code. Dựa trên mã nguồn mở của VS Code, có thêm bản dòng lệnh Kiro CLI.",
+          ["Có tài liệu rõ trước khi viết code", "Hook tự chạy việc khi lưu file", "Dùng được phần lớn extension VS Code"],
+          ["Việc nhỏ thì nhiều bước quá", "Tính tiền theo lượng dùng"],
+          "Tính năng lớn cần thống nhất yêu cầu, nhóm dùng AWS.", "Sửa nhanh vài dòng.", "https://kiro.dev/docs/", "Amazon Q Developer CLI đã thành Kiro CLI."),
         T("devin", "Devin Desktop", "AI IDE của Cognition, trước là Windsurf", "Windsurf đổi tên thành Devin Desktop từ tháng 6/2026. Gồm IDE đầy đủ và Agent Command Center để quản lý agent chạy local lẫn trên cloud.",
           ["Quản lý agent local và cloud một chỗ", "Giao việc dài cho Devin chạy nền"],
           ["Mã nguồn đóng, chi phí theo mức dùng", "Vừa đổi tên nên tài liệu cũ dễ gây nhầm"],
@@ -766,7 +796,11 @@ const STAGES = [
         T("astro", "Astro", "Framework cho web nội dung, kiến trúc islands", "Render ra HTML lúc build hoặc khi có người vào, mặc định gửi 0 KB JavaScript. Island hydrate độc lập, dùng được React, Vue, Svelte. Content collection có schema.",
           ["Zero JavaScript mặc định, Core Web Vitals tốt", "Partial hydration theo từng island", "Content collection có type-check"],
           ["Chia sẻ state giữa các island phức tạp", "Không hợp ứng dụng nhiều tương tác"],
-          "Blog, docs, marketing site, trang nội dung cần SEO.", "Dashboard hoặc SPA nhiều state phía client.", "https://astro.build")
+          "Blog, docs, marketing site, trang nội dung cần SEO.", "Dashboard hoặc SPA nhiều state phía client.", "https://astro.build"),
+        T("sveltekit", "SvelteKit", "Framework làm web trọn gói bằng Svelte", "Thêm route theo thư mục, render ở server, form, API vào Svelte. Chạy trên Vite, đăng được lên Vercel, Cloudflare, Node.js hoặc thành trang tĩnh.",
+          ["Ít code, trang nhẹ", "Form chạy được cả khi tắt JavaScript", "Đổi nơi đăng bằng adapter"],
+          ["Ít thư viện hơn React", "Ít người biết hơn Next.js"],
+          "Web mới cần nhanh, nhóm nhỏ thích Svelte.", "Cần nhiều thư viện, dễ tuyển người: Next.js.", "https://svelte.dev/docs/kit")
       ]],
       ["State, đồ họa, biểu đồ", [
         T("redux", "Redux", "Thư viện quản lý state tập trung", "State nằm trong một store duy nhất, chỉ đổi qua reducer thuần nhận action. Redux Toolkit là cách viết chính thức, có RTK Query cho data fetching.",
@@ -788,7 +822,21 @@ const STAGES = [
         T("d3", "D3.js", "Thư viện trực quan hóa dữ liệu", "Bộ module mức thấp: scale, axis, shape, layout, geo và data join gắn dữ liệu với phần tử SVG. Không có biểu đồ dựng sẵn.",
           ["Kiểm soát hoàn toàn mọi chi tiết", "Layout phong phú: force, hierarchy, geo"],
           ["Khó học, nhiều code cho biểu đồ đơn giản", "SVG chậm khi có hàng chục nghìn phần tử"],
-          "Biểu đồ tùy biến, báo chí dữ liệu, network graph.", "Biểu đồ chuẩn: Observable Plot, Chart.js, ECharts nhanh hơn.", "https://d3js.org")
+          "Biểu đồ tùy biến, báo chí dữ liệu, network graph.", "Biểu đồ chuẩn: Observable Plot, Chart.js, ECharts nhanh hơn.", "https://d3js.org"),
+        T("chartjs", "Chart.js", "Vẽ biểu đồ thường gặp trên web trong vài dòng", "Có sẵn cột, đường, tròn, vùng và vài loại khác. Chỉ cần đưa dữ liệu, biểu đồ tự co theo màn hình và có chú thích khi rê chuột.",
+          ["Rất dễ bắt đầu", "Nhẹ, đẹp sẵn", "Có bản cho React, Vue, Angular"],
+          ["Khó làm biểu đồ lạ", "Vẽ trên canvas nên trình đọc màn hình không thấy số"],
+          "Dashboard, biểu đồ thông thường trên web.", "Hình vẽ dữ liệu theo ý riêng: D3.js.", "https://www.chartjs.org/docs/latest/"),
+        T("motion", "Motion", "Thư viện chuyển động cho React, Vue và JavaScript", "Tên cũ là Framer Motion. Khai báo trạng thái đầu, cuối rồi thư viện lo phần chuyển động, kéo thả, hiệu ứng khi cuộn, và chuyển bố cục mượt.",
+          ["Viết ngắn, đọc dễ hiểu", "Chuyển động lò xo tự nhiên", "Làm được hiệu ứng lúc phần tử biến mất"],
+          ["Thêm dung lượng cho trang", "Dễ lạm dụng, làm người dùng mệt"],
+          "Giao diện React cần chuyển động có ý nghĩa.", "Hiệu ứng rê chuột đơn giản: CSS transition.", "https://motion.dev/docs", "GSAP: thư viện chuyển động khác, mạnh về chuỗi hiệu ứng dài.")
+      ]],
+      ["Dựng component riêng lẻ", [
+        T("storybook", "Storybook", "Nơi xem và thử từng component tách khỏi app", "Mỗi trạng thái của component là một \"story\": nút bình thường, đang tải, bị khóa. Mở ra xem, chỉnh, test và dùng luôn làm tài liệu. Chạy với React, Vue, Svelte, Angular.",
+          ["Thấy đủ mọi trạng thái, kể cả trạng thái hiếm", "Là tài liệu sống cho cả nhóm", "Test được giao diện và khả năng truy cập"],
+          ["Thêm một thứ phải cấu hình, cập nhật", "Dự án nhỏ thì thừa"],
+          "Bộ component dùng chung, nhóm có designer.", "App nhỏ vài trang.", "https://storybook.js.org/docs")
       ]],
       ["CMS, dựng site trực quan", [
         T("wordpress", "WordPress", "CMS mã nguồn mở viết bằng PHP", "CMS trên PHP và MySQL, mở rộng bằng theme, plugin và hook. Block editor Gutenberg, REST API cho headless, WooCommerce cho bán hàng.",
@@ -798,7 +846,15 @@ const STAGES = [
         T("webflow", "Webflow", "Site builder trực quan kèm CMS", "Dựng site bằng giao diện kéo thả sát mô hình CSS, có CMS collection, animation và hosting sẵn. Xuất được HTML, CSS tĩnh ở gói trả phí.",
           ["Designer tự dựng site không cần dev", "HTML và CSS sinh ra khá sạch"],
           ["Phí theo site, lock-in CMS và hosting", "Logic phía server hạn chế"],
-          "Site marketing do designer hoặc đội marketing tự quản lý.", "Web app, hoặc cần kiểm soát toàn bộ code.", "https://webflow.com")
+          "Site marketing do designer hoặc đội marketing tự quản lý.", "Web app, hoặc cần kiểm soát toàn bộ code.", "https://webflow.com"),
+        T("strapi", "Strapi", "CMS chỉ lo nội dung, giao diện tự làm", "Headless CMS mã nguồn mở viết bằng Node.js. Bạn tạo loại nội dung trên trang quản lý, Strapi sinh sẵn REST và GraphQL API cho web, app dùng.",
+          ["Có API ngay, không phải viết backend", "Tự chạy được, dữ liệu của mình", "Sửa, mở rộng bằng JavaScript"],
+          ["Phải tự làm giao diện", "Nâng cấp bản lớn tốn công"],
+          "Web, app dùng chung nội dung, có người biên tập.", "Blog đơn giản: WordPress hoặc Astro với Markdown.", "https://docs.strapi.io", "Cùng loại: Sanity, Contentful, Directus, Payload."),
+        T("shopify", "Shopify", "Dựng cửa hàng online không cần server", "Dịch vụ trả phí tháng, có sẵn giỏ hàng, thanh toán, kho, vận chuyển. Lập trình viên làm theme bằng Liquid, viết app qua API, hoặc tự làm giao diện với Hydrogen.",
+          ["Mở cửa hàng trong một ngày", "Hãng lo bảo mật, thanh toán, tải cao", "Kho app và theme lớn"],
+          ["Trả phí tháng và phí app cộng dồn", "Khó đổi sâu phần thanh toán", "Shopify Payments chưa có ở Việt Nam"],
+          "Bán hàng thật, không muốn lo kỹ thuật.", "Cửa hàng có quy trình rất riêng: tự viết, hoặc WooCommerce trên WordPress.", "https://shopify.dev/docs")
       ]]
     ]
   },
@@ -917,7 +973,15 @@ const STAGES = [
           ["Có rất nhiều middleware", "API nhỏ, dễ hiểu"],
           ["Không có quy ước chung, codebase lớn dễ rối", "Throughput thấp hơn Fastify", "Thiếu validation và type sẵn"],
           "API nhỏ, BFF, prototype Node.js.", "Codebase lớn cần cấu trúc: NestJS.", "https://expressjs.com",
-          "Node.js: Node.js là runtime, Express là framework chạy trên runtime đó.")
+          "Node.js: Node.js là runtime, Express là framework chạy trên runtime đó."),
+        T("fastify", "Fastify", "Backend Node.js nhanh, kiểm tra dữ liệu sẵn", "Giống Express ở cách viết route nhưng nhanh hơn, và mô tả dữ liệu bằng JSON Schema để tự kiểm tra đầu vào. Mở rộng bằng plugin.",
+          ["Nhanh hơn Express rõ rệt", "Kiểm tra đầu vào, ghi log có sẵn", "Hỗ trợ TypeScript tốt"],
+          ["Ít bài hướng dẫn hơn Express", "Cách plugin tách phạm vi cần thời gian làm quen"],
+          "API Node.js mới, cần nhanh và chặt chẽ.", "Cần khung sẵn cho nhóm lớn: NestJS. Chạy ở edge: Hono.", "https://fastify.dev/docs/latest/"),
+        T("hono", "Hono", "Web framework nhỏ, chạy được ở mọi JavaScript runtime", "Cùng một code chạy trên Cloudflare Workers, Node.js, Deno, Bun, AWS Lambda. Viết theo chuẩn web Request, Response nên rất nhẹ.",
+          ["Chạy ở edge, khởi động gần như tức thì", "TypeScript suy ra kiểu của route", "Có sẵn JWT, CORS, cache"],
+          ["Ít thư viện đi kèm hơn Express", "Một số gói Node.js không chạy ở edge"],
+          "API ở edge, Cloudflare Workers, service nhỏ.", "App lớn cần ORM, hàng đợi, admin sẵn: NestJS, Django.", "https://hono.dev/docs/")
       ]],
       ["JavaScript runtime", [
         T("nodejs", "Node.js", "JavaScript runtime trên V8", "Runtime server cho JavaScript trên V8 và libuv, I/O non-blocking theo event loop. Có sẵn test runner, fetch và chạy trực tiếp TypeScript bằng cách bỏ kiểu.",
@@ -983,7 +1047,15 @@ const STAGES = [
         T("hibernate", "Hibernate", "ORM cho Java, hiện thực JPA", "ORM phổ biến nhất trên JVM, mặc định của Spring Data JPA. Persistence context theo dõi entity và tự sinh SQL khi flush.",
           ["Dirty checking, cache, hỗ trợ nhiều database", "Chuẩn JPA, tích hợp Spring"],
           ["LazyInitializationException, N+1 hay gặp", "Khó đoán SQL được sinh ra"],
-          "Domain model phức tạp trên JVM.", "Truy vấn báo cáo nặng: jOOQ hoặc SQL thuần.", "https://hibernate.org")
+          "Domain model phức tạp trên JVM.", "Truy vấn báo cáo nặng: jOOQ hoặc SQL thuần.", "https://hibernate.org"),
+        T("drizzle", "Drizzle ORM", "ORM cho TypeScript, viết gần như SQL", "Khai báo bảng bằng TypeScript, câu truy vấn trông giống SQL và có kiểu đầy đủ. Nhẹ, chạy được ở edge. drizzle-kit tạo file migration.",
+          ["Biết SQL là dùng được ngay", "Nhẹ, không có bước sinh client", "Hỗ trợ PostgreSQL, MySQL, SQLite"],
+          ["Phải hiểu SQL", "Vẫn ở bản 0.x, cú pháp có thể đổi"],
+          "TypeScript ở edge, người thích viết SQL có kiểm tra kiểu.", "Muốn ít đụng tới SQL: Prisma.", "https://orm.drizzle.team/docs/overview"),
+        T("sqlalchemy", "SQLAlchemy", "Bộ công cụ SQL và ORM chuẩn của Python", "Dùng được hai cách: viết câu SQL bằng Python, hoặc ánh xạ bảng thành class. Hay đi cùng FastAPI, Flask. Alembic lo migration.",
+          ["Viết được câu SQL phức tạp", "Chạy với hầu hết database", "Lâu đời, rất ổn định"],
+          ["Nhiều khái niệm phải học, nhất là session", "Hướng dẫn cũ còn dùng cú pháp 1.x"],
+          "Backend Python ngoài Django, xử lý dữ liệu.", "Dùng Django: ORM có sẵn của Django.", "https://docs.sqlalchemy.org")
       ]],
       ["JVM, .NET", [
         T("spring-boot", "Spring Boot", "Framework backend enterprise trên JVM", "IoC container kèm auto-configuration, embedded server và starter dependency. Spring Data, Security, Cloud và Actuator phủ hầu hết nhu cầu enterprise.",
@@ -1004,7 +1076,7 @@ const STAGES = [
           ["Hệ sinh thái gắn với .NET", "Phiên bản STS vòng đời ngắn, phải nâng cấp đều"],
           "Backend .NET, hệ thống dùng Azure hoặc Active Directory.", "Đội không có kinh nghiệm C#.", "https://dotnet.microsoft.com/apps/aspnet")
       ]],
-      ["PHP, Ruby", [
+      ["PHP, Ruby, Elixir", [
         T("laravel", "Laravel", "Web framework full-stack cho PHP", "Kiến trúc MVC với Eloquent (Active Record), service container, queue, scheduler, broadcasting và Blade. First-party package phủ auth, billing, search.",
           ["Queue, scheduler, auth có package first-party", "Eloquent và migration năng suất cao"],
           ["Eloquent dễ sinh N+1 query", "Facade và magic method làm khó static analysis"],
@@ -1016,7 +1088,11 @@ const STAGES = [
         T("rails", "Rails", "Web framework full-stack cho Ruby", "MVC theo nguyên tắc convention over configuration. Active Record, migration, job, mailer, Hotwire có sẵn. Rails 8 thêm Solid Queue, Solid Cache và Kamal để deploy.",
           ["Ra sản phẩm rất nhanh nhờ quy ước có sẵn", "Trọn bộ, đội nhỏ làm được nhiều"],
           ["Throughput thấp, tốn RAM", "Nhiều phép màu ngầm khó lần vết"],
-          "MVP, SaaS, đội nhỏ cần full-stack.", "Service độ trễ thấp hoặc đội không biết Ruby.", "https://rubyonrails.org")
+          "MVP, SaaS, đội nhỏ cần full-stack.", "Service độ trễ thấp hoặc đội không biết Ruby.", "https://rubyonrails.org"),
+        T("phoenix", "Phoenix", "Web framework của Elixir, mạnh về thời gian thực", "Chạy trên máy ảo BEAM nên giữ được rất nhiều kết nối cùng lúc. LiveView làm giao diện cập nhật trực tiếp mà gần như không phải viết JavaScript.",
+          ["Chat, thông báo, dashboard trực tiếp rất dễ làm", "Một server giữ được lượng kết nối lớn", "Lỗi một kết nối không ảnh hưởng chỗ khác"],
+          ["Phải học Elixir", "Ít thư viện và ít người biết"],
+          "App thời gian thực, nhiều người cùng mở.", "Nhóm chưa biết Elixir, cần tuyển nhanh.", "https://hexdocs.pm/phoenix/")
       ]],
       ["Message broker", [
         T("kafka", "Kafka", "Nền tảng event streaming phân tán", "Log phân tán append-only chia theo partition, lưu bền và đọc lại được. Consumer group chia tải theo partition. Từ bản 4 chỉ dùng KRaft, bỏ ZooKeeper.",
@@ -1026,7 +1102,11 @@ const STAGES = [
         T("rabbitmq", "RabbitMQ", "Message broker theo AMQP", "Broker viết bằng Erlang, định tuyến message từ exchange tới queue theo binding. Có ack, retry, dead letter, quorum queue cho high availability.",
           ["Routing linh hoạt: direct, topic, fanout", "Ack từng message, dead letter exchange", "Có sẵn giao diện quản lý"],
           ["Message mất sau khi tiêu thụ, khó replay", "Throughput thấp hơn Kafka"],
-          "Background job, RPC, tích hợp giữa service.", "Cần lưu và đọc lại luồng event lớn: Kafka.", "https://www.rabbitmq.com")
+          "Background job, RPC, tích hợp giữa service.", "Cần lưu và đọc lại luồng event lớn: Kafka.", "https://www.rabbitmq.com"),
+        T("mqtt", "MQTT", "Giao thức nhắn tin nhẹ cho thiết bị IoT", "Thiết bị gửi tin lên một topic, ai đăng ký topic đó thì nhận. Gói tin rất nhỏ, chịu được mạng yếu. Ở giữa là một broker như Mosquitto, EMQX.",
+          ["Tốn rất ít pin và băng thông", "Chịu được mạng chập chờn", "Có thư viện cho mọi vi điều khiển"],
+          ["Phải có broker đứng giữa", "Không lưu lịch sử tin như Kafka"],
+          "Cảm biến, nhà thông minh, xe, máy móc.", "Nối service với nhau trong server: RabbitMQ, Kafka.", "https://mqtt.org", "MQTT là giao thức. Mosquitto, EMQX, HiveMQ là broker.")
       ]],
       ["Tự động hóa quy trình", [
         T("n8n", "n8n", "Tự động hóa quy trình, tự cài được trên server", "Nối các app, API và model AI thành quy trình bằng cách kéo thả từng bước, chỗ nào khó thì viết JavaScript hoặc Python. Tự cài bằng Docker hoặc dùng bản cloud. Có hơn 1.500 tích hợp sẵn.",
@@ -1041,6 +1121,20 @@ const STAGES = [
           ["Dựng xong quy trình đầu tiên trong vài phút", "Nhiều app nhất trong ba công cụ", "Không phải lo server"],
           ["Trả theo task nên chạy nhiều thì đắt", "Rẽ nhánh, lặp phức tạp kém linh hoạt hơn", "Chỉ có bản cloud"],
           "Nối nhanh hai ba app phổ biến, người không viết code.", "Khối lượng lớn, nhiều nhánh: Make hoặc n8n.", "https://help.zapier.com")
+      ]],
+      ["Đăng nhập, thanh toán", [
+        T("keycloak", "Keycloak", "Hệ thống đăng nhập tự dựng, mã nguồn mở", "Lo đăng ký, đăng nhập, quên mật khẩu, xác thực hai lớp, đăng nhập bằng Google cho mọi app của bạn. Một lần đăng nhập dùng cho nhiều app (SSO). Theo chuẩn OpenID Connect, SAML.",
+          ["Miễn phí, dữ liệu người dùng nằm ở máy bạn", "Đủ tính năng cho doanh nghiệp", "Nối được LDAP, Active Directory"],
+          ["Phải tự vận hành, cập nhật", "Nhiều khái niệm, màn hình cài đặt dày đặc"],
+          "Công ty nhiều app nội bộ, không muốn để tài khoản ở bên thứ ba.", "App nhỏ: đăng nhập có sẵn của framework hoặc Supabase.", "https://www.keycloak.org/documentation"),
+        T("auth0", "Auth0", "Dịch vụ đăng nhập trả phí, gắn vào là chạy", "Thuộc Okta. Có sẵn trang đăng nhập, mạng xã hội, passkey, xác thực hai lớp, chống dò mật khẩu. SDK cho hầu hết ngôn ngữ, framework.",
+          ["Xong phần đăng nhập trong một buổi", "Hãng lo bảo mật, cập nhật", "Có gói miễn phí để bắt đầu"],
+          ["Đông người dùng thì giá tăng nhanh", "Dữ liệu tài khoản ở bên thứ ba", "Chuyển đi nơi khác mất công"],
+          "Nhóm nhỏ cần đăng nhập chắc chắn, bán cho doanh nghiệp cần SSO.", "Muốn giữ tài khoản trong hệ thống của mình: Keycloak.", "https://auth0.com/docs", "Cùng loại: Clerk, Firebase Authentication, Amazon Cognito, Microsoft Entra ID."),
+        T("stripe", "Stripe", "Nhận thanh toán online bằng vài dòng code", "Nhận thẻ, Apple Pay, Google Pay, thu tiền định kỳ, xuất hóa đơn ở nhiều nước. Có trang thanh toán làm sẵn, tài liệu và môi trường thử rất tốt. Doanh nghiệp đăng ký ở Việt Nam chưa mở tài khoản được.",
+          ["API và tài liệu dễ dùng", "Không phải tự giữ số thẻ", "Có thẻ thử để test"],
+          ["Trả phí mỗi giao dịch", "Chưa hỗ trợ tài khoản ở Việt Nam", "Có thể khóa tài khoản rủi ro cao"],
+          "Bán hàng quốc tế, phần mềm thu phí tháng.", "Bán ở Việt Nam: VNPAY, MoMo, ZaloPay, payOS.", "https://docs.stripe.com")
       ]]
     ]
   },
@@ -1191,17 +1285,33 @@ const STAGES = [
         T("scipy", "SciPy", "Thuật toán khoa học trên mảng NumPy", "Bổ sung cho NumPy các thuật toán có sẵn: tối ưu hóa, tích phân, phương trình vi phân, thống kê, xử lý tín hiệu, nội suy, ma trận thưa. Phần lõi dùng thư viện Fortran, C, C++ đã kiểm chứng lâu năm.",
           ["Có sẵn thuật toán, khỏi tự viết", "Nhanh vì phần lõi là code biên dịch", "Dùng thẳng với mảng NumPy"],
           ["Chủ yếu chạy trên CPU", "Phải hiểu bài toán mới chọn đúng hàm", "Thống kê chuyên sâu thì R, statsmodels đủ hơn"],
-          "Tính toán khoa học, kỹ thuật, kiểm định thống kê, xử lý tín hiệu.", "Machine learning: scikit-learn. Chỉ cần tính trên mảng: NumPy.", "https://scipy.org")
+          "Tính toán khoa học, kỹ thuật, kiểm định thống kê, xử lý tín hiệu.", "Machine learning: scikit-learn. Chỉ cần tính trên mảng: NumPy.", "https://scipy.org"),
+        T("polars", "Polars", "Xử lý bảng dữ liệu nhanh trong Python", "Làm việc giống pandas nhưng viết bằng Rust, chạy trên mọi nhân CPU. Chế độ lazy xem cả chuỗi lệnh rồi tự tối ưu trước khi chạy.",
+          ["Nhanh hơn pandas nhiều trên dữ liệu lớn", "Xử lý được dữ liệu lớn hơn RAM", "Cú pháp nhất quán, ít bẫy"],
+          ["Ít hướng dẫn hơn pandas", "Một số thư viện chỉ nhận DataFrame của pandas"],
+          "Bảng hàng triệu dòng, quy trình xử lý dữ liệu mới.", "Bảng nhỏ, code pandas đang chạy tốt.", "https://docs.pola.rs"),
+        T("plotly", "Plotly", "Biểu đồ tương tác cho Python và web", "Biểu đồ phóng to, rê chuột xem số, bật tắt từng nhóm được. Viết bằng Python, R hoặc JavaScript, mở trong trình duyệt. Dash là framework làm dashboard đi kèm.",
+          ["Tương tác có sẵn, không phải viết thêm", "Hơn 40 loại biểu đồ, có bản đồ và 3D", "Xuất một file HTML gửi cho người khác"],
+          ["File HTML nặng vì kèm thư viện JavaScript", "Chậm khi vẽ hàng trăm nghìn điểm"],
+          "Dashboard, báo cáo trên web, khám phá dữ liệu.", "Hình tĩnh cho bài báo: Matplotlib.", "https://plotly.com/python/")
       ]],
       ["Machine learning, thị giác máy tính", [
         T("sklearn", "scikit-learn", "Thư viện machine learning cổ điển", "Thuật toán classification, regression, clustering, preprocessing với API fit, predict thống nhất. Chạy trên NumPy, SciPy.",
           ["API nhất quán, tài liệu xuất sắc", "Pipeline, cross-validation sẵn"],
           ["Không dành cho deep learning, GPU hạn chế", "Dữ liệu phải vừa RAM"],
           "Dữ liệu bảng, baseline, học ML.", "Ảnh, ngôn ngữ, âm thanh: PyTorch.", "https://scikit-learn.org"),
+        T("xgboost", "XGBoost", "Dự đoán từ dữ liệu dạng bảng rất chính xác", "Ghép hàng trăm cây quyết định nhỏ, cây sau sửa lỗi của cây trước (gradient boosting). Với dữ liệu bảng, nó thường ngang hoặc hơn deep learning mà huấn luyện nhanh hơn nhiều.",
+          ["Chính xác cao trên dữ liệu bảng", "Tự xử lý ô bị thiếu", "Chạy được trên GPU"],
+          ["Nhiều tham số phải chỉnh", "Không hợp với ảnh, âm thanh, văn bản"],
+          "Dự đoán giá, rủi ro, khách rời bỏ từ bảng số liệu.", "Ảnh, văn bản: deep learning với PyTorch.", "https://xgboost.readthedocs.io", "LightGBM, CatBoost: hai thư viện cùng cách làm, cũng rất phổ biến."),
         T("opencv", "OpenCV", "Thư viện computer vision", "Hàng nghìn thuật toán xử lý ảnh và video viết bằng C++ tối ưu SIMD, có binding Python. Module DNN chạy model đã train.",
           ["Nhanh, chạy trên cả thiết bị nhúng", "Đủ thuật toán: lọc, contour, calibration"],
           ["API kiểu C++ cũ, tài liệu không đều", "Bài toán nhận dạng phức tạp cần deep learning"],
-          "Tiền xử lý ảnh, camera, đo đạc, robot.", "Train model nhận dạng: PyTorch.", "https://opencv.org")
+          "Tiền xử lý ảnh, camera, đo đạc, robot.", "Train model nhận dạng: PyTorch.", "https://opencv.org"),
+        T("yolo", "YOLO (Ultralytics)", "Nhận ra vật thể trong ảnh, video theo thời gian thực", "YOLO là họ model chỉ nhìn ảnh một lần là ra vị trí và tên các vật. Ultralytics là gói Python phổ biến nhất để dùng và huấn luyện YOLO, chạy từ máy nhỏ tới GPU.",
+          ["Nhanh, chạy trực tiếp trên camera", "Vài dòng code là dùng hoặc huấn luyện được", "Xuất sang ONNX, TensorRT, điện thoại"],
+          ["Giấy phép AGPL, sản phẩm đóng phải mua bản thương mại", "Vật nhỏ, chen chúc dễ bỏ sót"],
+          "Đếm xe, kiểm hàng lỗi, camera an ninh, robot.", "Chỉ cần xử lý ảnh cơ bản: OpenCV.", "https://docs.ultralytics.com", "YOLO: tên chung nhiều nhóm cùng dùng. Các bản của Ultralytics chỉ là một nhánh.")
       ]],
       ["Deep learning", [
         T("pytorch", "PyTorch", "Framework deep learning, chạy từng lệnh ngay (eager)", "Tensor trên GPU với autograd, viết model như code Python thường. torch.compile tối ưu graph. Framework chính trong nghiên cứu và LLM.",
@@ -1224,6 +1334,20 @@ const STAGES = [
           ["Kho model mở lớn nhất", "Thư viện thống nhất cho hàng trăm kiến trúc"],
           ["Chất lượng và giấy phép từng model khác nhau", "Model lớn tốn nhiều đĩa, VRAM"],
           "Dùng hoặc fine-tune model mở, chia sẻ model.", "Chỉ cần gọi một API trả lời có sẵn.", "https://huggingface.co")
+      ]],
+      ["Theo dõi thí nghiệm, làm demo", [
+        T("mlflow", "MLflow", "Ghi lại mọi lần huấn luyện model", "Lưu tham số, điểm số, file model của từng lần chạy để so sánh và làm lại được. Có kho quản lý phiên bản model, và phần theo dõi app dùng LLM.",
+          ["So sánh các lần chạy trên một trang web", "Tự ghi với scikit-learn, PyTorch, XGBoost", "Mã nguồn mở, tự chạy được"],
+          ["Dùng chung cho cả nhóm thì phải dựng server", "Giao diện đơn giản hơn dịch vụ trả phí"],
+          "Huấn luyện nhiều lần, nhóm cần làm lại được kết quả.", "Thử một lần rồi bỏ: ghi vào notebook là đủ.", "https://mlflow.org/docs/latest/", "Weights & Biases: dịch vụ cloud làm việc tương tự."),
+        T("streamlit", "Streamlit", "Biến script Python thành web app", "Viết từ trên xuống như script thường, mỗi dòng là một thành phần trên trang. Không cần HTML, CSS, JavaScript. Hay dùng để làm dashboard và demo model.",
+          ["Có giao diện sau vài phút", "Chỉ cần biết Python", "Có chỗ đăng app miễn phí"],
+          ["Mỗi lần bấm là chạy lại cả script", "Khó làm giao diện theo ý riêng"],
+          "Dashboard nội bộ, demo model, công cụ cho nhóm.", "Web cho khách hàng, giao diện phức tạp: React và một backend.", "https://docs.streamlit.io"),
+        T("gradio", "Gradio", "Làm demo cho model AI trong vài dòng", "Đưa một hàm Python vào, Gradio tạo trang có ô nhập và ô kết quả, nhận cả ảnh, âm thanh, chat. Thuộc Hugging Face, đăng thẳng lên Spaces được.",
+          ["Nhận ảnh, âm thanh, video sẵn", "Tạo link chia sẻ tạm bằng một tham số", "App nào cũng có API đi kèm"],
+          ["Giao diện na ná nhau", "Không hợp làm web hoàn chỉnh"],
+          "Cho người khác thử model, demo trên Hugging Face.", "Dashboard nhiều phần: Streamlit. Sản phẩm thật: web riêng.", "https://www.gradio.app/docs")
       ]],
       ["GPU, tăng tốc", [
         T("cuda", "CUDA", "Nền tảng tính toán trên GPU NVIDIA", "Cho phép viết code C, C++, Fortran chạy song song trên GPU NVIDIA. Gồm compiler nvcc, runtime và các thư viện như cuBLAS, cuDNN. Ra mắt năm 2007.",
@@ -1269,7 +1393,11 @@ const STAGES = [
         T("vllm", "vLLM", "Server chạy LLM thông lượng cao trên GPU", "Server Python tối ưu cho nhiều người dùng cùng lúc. Gộp các yêu cầu đang chạy thành một lô liên tục và chia bộ nhớ context thành trang nhỏ để tận dụng hết VRAM. API tương thích OpenAI.",
           ["Thông lượng cao khi nhiều yêu cầu cùng lúc","API tương thích OpenAI","Chia model ra nhiều GPU"],
           ["Cần Linux và GPU đủ mạnh","Cài đặt nặng, khởi động chậm"],
-          "Tự host LLM cho đội hoặc sản phẩm, có server GPU.", "Chạy một mình trên laptop hoặc Windows: Ollama, LM Studio.", "https://docs.vllm.ai")
+          "Tự host LLM cho đội hoặc sản phẩm, có server GPU.", "Chạy một mình trên laptop hoặc Windows: Ollama, LM Studio.", "https://docs.vllm.ai"),
+        T("comfyui", "ComfyUI", "Tạo ảnh, video AI bằng cách nối các khối", "Chạy model mở như Stable Diffusion, FLUX, Wan trên máy bạn. Mỗi bước là một khối, nối dây với nhau thành quy trình, lưu lại rồi chia sẻ được.",
+          ["Kiểm soát từng bước tạo ảnh", "Hỗ trợ model mới rất sớm", "Mã nguồn mở, ảnh không rời máy"],
+          ["Người mới dễ ngợp", "Cần card đồ họa khá, nên là NVIDIA", "Khối do cộng đồng viết có thể chứa mã độc"],
+          "Làm ảnh, video hàng loạt, cần cùng một phong cách.", "Chỉ cần vài tấm ảnh: dùng dịch vụ online.", "https://docs.comfy.org")
       ]],
       ["Model open-weight cho máy cá nhân", [
         T("qwen", "Qwen", "Dòng model open-weight của Alibaba, đủ mọi cỡ", "Dòng model của Alibaba, có từ bản dưới 1 tỉ tham số cho máy yếu tới bản hàng nghìn tỉ. Giỏi code và đa ngôn ngữ, gồm tiếng Việt, Nhật, Trung. Nhiều bản cỡ vừa dùng giấy phép Apache-2.0.",
@@ -1341,7 +1469,11 @@ const STAGES = [
           ["Đổi hãng model chỉ cần sửa một dòng", "Stream câu trả lời ra giao diện rất gọn", "Kiểu TypeScript chặt cho tool và kết quả JSON"],
           ["Chỉ có cho JavaScript, TypeScript", "API đổi qua từng bản lớn, bài cũ dễ sai", "Ghi tên model dạng chuỗi thì mặc định đi qua Vercel AI Gateway"],
           "Web hoặc backend TypeScript cần chat, sinh nội dung, agent có tool.", "Viết bằng Python: LangChain. Chỉ dùng một hãng và cần tính năng riêng của hãng đó: SDK của hãng.", "https://ai-sdk.dev/docs/introduction",
-          "Hay được gọi là Vercel AI SDK. Vercel: dịch vụ hosting cùng công ty, không cần có để dùng thư viện này.")
+          "Hay được gọi là Vercel AI SDK. Vercel: dịch vụ hosting cùng công ty, không cần có để dùng thư viện này."),
+        T("mcp", "MCP", "Chuẩn chung để nối AI với công cụ, dữ liệu", "Model Context Protocol. Viết một MCP server cho hệ thống của bạn, rồi Claude, ChatGPT, Cursor, VS Code và nhiều app khác đều dùng được. Anthropic công bố năm 2024, nay do một quỹ thuộc Linux Foundation quản lý.",
+          ["Viết một lần, nhiều app AI dùng", "Có SDK cho hầu hết ngôn ngữ", "Rất nhiều server làm sẵn"],
+          ["Server lạ có thể đánh cắp dữ liệu", "Nối quá nhiều công cụ làm AI rối và tốn token"],
+          "Cho AI đọc database, file, dịch vụ của công ty.", "App chỉ có một hai công cụ: gọi tool thẳng qua API.", "https://modelcontextprotocol.io")
       ]],
       ["Gắn AI của hãng vào app của bạn", [
         T("openai-api", "OpenAI API", "Để app của bạn gọi model GPT của OpenAI", "Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.",

@@ -42,6 +42,35 @@ Equation~\\ref{eq:std} gives the standard deviation.`, "", "text"]]],
 Figure~\\ref{fig:loss} follows the method of~\\cite{vaswani2017}.
 
 \\bibliographystyle{plain}
-\\bibliography{refs}   % reads refs.bib`, "", "text"]]]
+\\bibliography{refs}   % reads refs.bib`, "", "text"]]],
+      ["Cài gì để viết LaTeX", "What to install",
+        "Cần hai thứ: một bộ cài LaTeX và một chỗ để gõ. TeX Live và MiKTeX là bộ cài, chọn một. latexmk tự biên dịch đủ số lần. LaTeX Workshop (VS Code) và VimTeX (Vim, Neovim) chỉ là phần nối editor với bộ cài. Overleaf có sẵn tất cả trên web.",
+        "You need two things: a LaTeX distribution and somewhere to type. TeX Live and MiKTeX are distributions; pick one. latexmk compiles as many times as needed. LaTeX Workshop (VS Code) and VimTeX (Vim, Neovim) only connect an editor to the distribution. Overleaf has everything on the web.",
+        [[`Overleaf          no install, easy to share
+TeX Live          Linux, Windows; the full version is several GB
+MacTeX            TeX Live packaged for macOS
+MiKTeX            downloads packages when a document needs them
+                  MiKTeX Console = its window for updates and packages`, "", "text"],
+        [`latexmk --version
+lualatex --version
+kpsewhich tikz.sty      # prints a path if the package is installed`, "", "sh"]]],
+      ["File phụ là gì, cất đi đâu", "Helper files and where to put them",
+        "LaTeX ghi ghi chú ra ổ cứng để lần chạy sau đọc lại. Đừng xóa sau mỗi lần biên dịch, vì lần sau sẽ phải chạy lại từ đầu. Cho chúng vào thư mục \`build\` là gọn. Nếu dùng LaTeX Workshop, hai dòng cài đặt dưới đây giữ PDF ở chỗ cũ, chỉ dời file phụ.",
+        "LaTeX writes notes to disk for its next run. Don't delete them after every build, or the next one starts from scratch. Put them in a \`build\` folder instead. With LaTeX Workshop, the two settings below leave the PDF where it is and move only the helper files.",
+        [[`.aux               labels, page numbers, citations
+.toc .lof .lot     table of contents, figures, tables
+.bbl .blg          formatted references, and their log
+.log               everything that happened, including errors
+.out               PDF bookmarks (hyperref)
+.synctex.gz        jump between the PDF and the source
+.fls .fdb_latexmk  how latexmk knows what changed
+
+.bib is yours: the list of sources. Keep it.`, "", "text"],
+        [`{
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.auxDir": "%DIR%/build"
+}`, "", "json"],
+        [`latexmk -lualatex -auxdir=build report.tex
+echo "build/" >> .gitignore`, "", "sh"]]]
     ]]
 ];
