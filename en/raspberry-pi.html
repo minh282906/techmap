@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raspberry Pi | Tech map</title>
+  <meta name="description" content="A whole computer in the palm of your hand.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/raspberry-pi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/raspberry-pi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/raspberry-pi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Raspberry Pi | Tech map">
+  <meta property="og:description" content="A whole computer in the palm of your hand.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/raspberry-pi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">Raspberry Pi</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Raspberry Pi</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/raspberrypi/raspberrypi-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラズベリーパイ</p>
+      <p class="lead">A whole computer in the palm of your hand.</p>
+<p class="open-app"><a href="../?lang=en#doc-raspberry-pi">Open this station on the tech map</a> <a href="../vi/raspberry-pi.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A full computer on a small board that runs Linux, with USB, HDMI, networking and GPIO pins for sensors. The Pico series is different: a microcontroller that doesn't run Linux.</p>
+      <section><h2>History</h2><p>The first went on sale in February 2012 to help British children learn to code. The company listed in London in 2024.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Raspberry Pi</a><p>Setting up without a screen; A light with Python; A small server</p></li></ol></section>
+      <section><h2>How it works</h2><p>A Pi uses the same style of chip as a phone: an ARM CPU running Linux from a memory card or SSD. Linux juggles many jobs, so it can't promise pin timing down to the microsecond.</p></section>
+      <section><h2>In practice</h2><p>For long-term use, choose an SSD and a strong power supply. Hand exact timing to a Pico or ESP32 connected alongside.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Home servers, Home Assistant, cameras and learning Linux.</dd></div><div><dt>Avoid it when</dt><dd>Just reading one sensor on battery: ESP32 or Pico.</dd></div><div><dt>Note</dt><dd>Raspberry Pi Pico is a microcontroller, not a computer that runs Linux.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs almost any Linux software</li><li>A small server and hardware controller in one</li><li>Excellent documentation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Uses more power than a microcontroller</li><li>Sudden power loss can corrupt the memory card</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Single-board computer</dd></div><div><dt>License</dt><dd>Commercial</dd></div><div><dt>Technical keywords</dt><dd>Raspberry Pi 5, Pico 2, RP2350, GPIO, Raspberry Pi OS, Compute Module, Zero 2 W, SBC</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.raspberrypi.com/documentation/" target="_blank" rel="noopener">www.raspberrypi.com/documentation/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Raspberry Pi when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="esp32.html"><span class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a></th>
+        <td data-l="Pick Raspberry Pi when">Linux, cameras, databases, many programs</td><td data-l="Pick ESP32 when">One small job on battery, on instantly</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Raspberry Pi</h2>
+  <section class="lesson"><h2>Setting up without a screen</h2><p>In Raspberry Pi Imager, set the host name and Wi-Fi and turn on SSH before writing the card. Power it up and sign in from your laptop.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh an@raspberrypi.local
+sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo raspi-config</code></pre></figure></section><section class="lesson"><h2>A light with Python</h2><p>gpiozero comes with Raspberry Pi OS. Connect an LED with a 330 ohm resistor to GPIO 17.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> gpiozero <i class="k">import</i> LED, <i class="t">Button</i>
+<i class="k">from</i> signal <i class="k">import</i> pause
+led = <i class="f">LED</i>(<i class="n">17</i>)
+button = <i class="f">Button</i>(<i class="n">2</i>)
+button.when_pressed = led.on
+button.when_released = led.off
+<i class="f">pause</i>()</code></pre></figure></section><section class="lesson"><h2>A small server</h2><p>Install Docker and run apps as on any Linux machine. Pick images with an arm64 version.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://get.docker.com | sh
+sudo docker run -d --restart unless-stopped -p <i class="n">80</i>:<i class="n">80</i> nginx</code></pre></figure></section>
+      <nav class="turn"><a href="esp32.html">Previous station<b>ESP32</b></a><a href="stm32.html">Next station<b>STM32</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zephyr | Bản đồ công nghệ</title>
+  <meta name="description" content="Một bộ code, hơn nghìn loại board.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/zephyr.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/zephyr.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zephyr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Zephyr | Bản đồ công nghệ">
+  <meta property="og:description" content="Một bộ code, hơn nghìn loại board.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/zephyr.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">Zephyr</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zephyr</h1></div>
+      <p class="kana" lang="ja">ゼファー</p>
+      <p class="lead">Một bộ code, hơn nghìn loại board.</p>
+<p class="open-app"><a href="../#doc-zephyr">Mở ga này trên bản đồ công nghệ</a> <a href="../en/zephyr.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">RTOS kèm driver, Bluetooth, mạng, hệ thống file và cập nhật từ xa. Viết một lần, đổi sang board khác bằng cách đổi tên board khi build.</p>
+      <section><h2>Lịch sử</h2><p>Linux Foundation công bố năm 2016, từ mã nguồn do Wind River góp.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Zephyr</a><p>Tải và build; Code không phụ thuộc board; Chọn tính năng</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Devicetree mô tả phần cứng trong một file riêng, Kconfig chọn tính năng nào được đưa vào. Code chỉ gọi tên như <code>led0</code> nên không phụ thuộc board.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bắt đầu từ bản LTS nếu làm sản phẩm. Chạy thử không cần board bằng <code>native_sim</code>.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Sản phẩm IoT lâu dài, chạy trên nhiều loại chip.</dd></div><div><dt>Không nên dùng khi</dt><dd>Mới học hoặc dự án cuối tuần: Arduino, MicroPython.</dd></div><div><dt>Lưu ý</dt><dd>Zephyr cũng là tên một nền tảng test và một số thư viện khác, không liên quan.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Hỗ trợ hơn 1.200 board</li><li>Nhiều hãng chip cùng góp</li><li>Phần bảo mật được chú trọng</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó học: Devicetree, Kconfig, west</li><li>Nặng hơn FreeRTOS</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Hệ điều hành nhúng có sẵn gần như mọi thứ</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>RTOS, west, Devicetree, Kconfig, Bluetooth LE, Linux Foundation, Nordic, nRF Connect</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.zephyrproject.org" target="_blank" rel="noopener">docs.zephyrproject.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Zephyr khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="freertos.html"><span class="code" aria-hidden="true">R<b>09</b></span><span>FreeRTOS</span></a></th>
+        <td data-l="Chọn Zephyr khi">Cần sẵn driver, Bluetooth, mạng, bảo mật</td><td data-l="Chọn FreeRTOS khi">Cần nhân nhỏ, tự chọn phần còn lại</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Zephyr</h2>
+  <section class="lesson"><h2>Tải và build</h2><p><code>west</code> là công cụ lo cả tải mã nguồn, build và nạp. Nên tạo môi trường ảo Python trước.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install west
+west init -m https://github.com/zephyrproject-rtos/zephyr ~/zephyrproject
+cd ~/zephyrproject
+west update
+west packages pip --install
+west sdk install
+cd zephyr
+west build -p always -b &lt;your-board-name> samples/basic/blinky
+west flash</code></pre></figure></section><section class="lesson"><h2>Code không phụ thuộc board</h2><p><code>led0</code> được định nghĩa trong Devicetree của từng board.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;zephyr/kernel.h>
+#include &lt;zephyr/drivers/gpio.h>
+<i class="k">static</i> <i class="k">const</i> <i class="k">struct</i> gpio_dt_spec led = <i class="f">GPIO_DT_SPEC_GET</i>(<i class="f">DT_ALIAS</i>(led0), gpios);
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>)
+{
+    <i class="f">gpio_pin_configure_dt</i>(&amp;led, GPIO_OUTPUT_ACTIVE);
+    <i class="k">while</i> (<i class="n">1</i>) {
+        <i class="f">gpio_pin_toggle_dt</i>(&amp;led);
+        <i class="f">k_msleep</i>(<i class="n">500</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Chọn tính năng</h2><p>File <code>prj.conf</code> bật đúng thứ cần, phần khác không vào firmware.</p><figure><figcaption>Zephyr</figcaption><pre tabindex="0"><code>CONFIG_GPIO=y
+CONFIG_LOG=y
+CONFIG_BT=y
+CONFIG_BT_PERIPHERAL=y</code></pre></figure></section>
+      <nav class="turn"><a href="freertos.html">Ga trước<b>FreeRTOS</b></a><a href="ros.html">Ga sau<b>ROS 2</b></a></nav></div>
+</article>
+</body>
+</html>

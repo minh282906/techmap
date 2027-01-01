@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlatformIO | Bản đồ công nghệ</title>
+  <meta name="description" content="Arduino cho dự án nghiêm túc.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/platformio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/platformio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/platformio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="PlatformIO | Bản đồ công nghệ">
+  <meta property="og:description" content="Arduino cho dự án nghiêm túc.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/platformio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">PlatformIO</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PlatformIO</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/platformio.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プラットフォームアイオー</p>
+      <p class="lead">Arduino cho dự án nghiêm túc.</p>
+<p class="open-app"><a href="../#doc-platformio">Mở ga này trên bản đồ công nghệ</a> <a href="../en/platformio.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Một file cấu hình ghi rõ board, framework và thư viện. Ai tải dự án về cũng build ra đúng như nhau, với hàng nghìn loại board.</p>
+      <section><h2>Lịch sử</h2><p>Ivan Kravets bắt đầu dự án năm 2014.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PlatformIO</a><p>File cấu hình; Lệnh hay dùng; Build trong GitHub Actions</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>PlatformIO tự tải đúng trình biên dịch cho từng loại chip, bạn không phải cài riêng. Thư viện nằm trong thư mục của dự án nên hai dự án không đụng nhau.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ghi rõ phiên bản thư viện trong platformio.ini. Nếu cần bản Arduino mới nhất cho ESP32, kiểm tra xem nền tảng espressif32 đã theo kịp chưa.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Arduino đã lớn, làm theo nhóm, dùng Git.</dd></div><div><dt>Không nên dùng khi</dt><dd>Bài tập đầu tiên: Arduino IDE gọn hơn.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Quản lý thư viện theo từng dự án</li><li>Đổi board chỉ cần sửa vài dòng</li><li>Có dòng lệnh, chạy được trong CI</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Nhiều thứ hơn Arduino IDE, người mới dễ ngợp</li><li>Board mới đôi khi được hỗ trợ chậm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bộ công cụ làm firmware trong VS Code</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>pio, platformio.ini, firmware, VS Code, unit test, library manager, PlatformIO Labs</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.platformio.org" target="_blank" rel="noopener">docs.platformio.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a><a href="arduino.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>01</b></span><span>Arduino</span></a><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a><a href="stm32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>04</b></span><span>STM32</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng PlatformIO</h2>
+  <section class="lesson"><h2>File cấu hình</h2><p>Cài extension PlatformIO trong VS Code, tạo dự án rồi xem file này.</p><figure><figcaption>PlatformIO</figcaption><pre tabindex="0"><code>[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+monitor_speed = <i class="n">115200</i>
+lib_deps =
+    bblanchon/<i class="t">ArduinoJson</i>@^<i class="n">7</i></code></pre></figure></section><section class="lesson"><h2>Lệnh hay dùng</h2><p>Giống các nút ở thanh dưới của VS Code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pio run                 <i class="c"># build</i>
+pio run -t upload       <i class="c"># flash</i>
+pio device monitor      <i class="c"># read the serial port</i>
+pio test                <i class="c"># run tests</i></code></pre></figure></section><section class="lesson"><h2>Build trong GitHub Actions</h2><p>Mỗi lần push đều biết firmware còn build được không.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: <i class="t">Firmware</i>
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: <i class="s">'3.13'</i> }
+      - run: pip install platformio
+      - run: pio run</code></pre></figure></section>
+      <nav class="turn"><a href="micropython.html">Ga trước<b>MicroPython</b></a><a href="freertos.html">Ga sau<b>FreeRTOS</b></a></nav></div>
+</article>
+</body>
+</html>

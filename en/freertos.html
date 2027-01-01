@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeRTOS | Tech map</title>
+  <meta name="description" content="Urgent work always goes first, on time.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/freertos.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/freertos.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/freertos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="FreeRTOS | Tech map">
+  <meta property="og:description" content="Urgent work always goes first, on time.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/freertos.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">FreeRTOS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>FreeRTOS</h1></div>
+      <p class="kana" lang="ja">フリーアールトス</p>
+      <p class="lead">Urgent work always goes first, on time.</p>
+<p class="open-app"><a href="../?lang=en#doc-freertos">Open this station on the tech map</a> <a href="../vi/freertos.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Splits a program into tasks and makes sure urgent work runs first. Small enough to fit inside a microcontroller, and included in ESP-IDF.</p>
+      <section><h2>History</h2><p>Richard Barry wrote it in 2003. AWS has looked after the project since 2017.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using FreeRTOS</a><p>Two tasks side by side; Passing data through a queue; What real time means</p></li></ol></section>
+      <section><h2>How it works</h2><p>Every task has a priority and its own stack. The scheduler always runs the highest-priority task that is ready, and a task calling <code>vTaskDelay</code> steps aside.</p></section>
+      <section><h2>In practice</h2><p>Pass data between tasks with queues, not shared variables. Check spare stack with <code>uxTaskGetStackHighWaterMark</code>, because overflows cause very strange bugs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Devices that must do several jobs at once and on time.</dd></div><div><dt>Avoid it when</dt><dd>A simple program with one loop: no RTOS needed.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Tiny, and runs on many chips</li><li>Free even in products you sell</li><li>Plenty of docs and examples</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Only a kernel; drivers and networking come separately</li><li>Clashes between tasks are hard to track down</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Real-time operating system (RTOS)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>RTOS, task, queue, semaphore, mutex, priority, scheduler, AWS, thời gian thực</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.freertos.org" target="_blank" rel="noopener">www.freertos.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on FreeRTOS</dt><dd><a href="esp-idf.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>06</b></span><span>ESP-IDF</span></a></dd></div><div><dt>Made for</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div><div><dt>Also from Amazon</dt><dd><a href="aws.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>16</b></span><span>AWS</span></a><a href="dynamodb.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a><a href="kiro.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>27</b></span><span>Kiro</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick FreeRTOS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zephyr.html"><span class="code" aria-hidden="true">R<b>10</b></span><span>Zephyr</span></a></th>
+        <td data-l="Pick FreeRTOS when">You want a small kernel and choose the rest</td><td data-l="Pick Zephyr when">You want drivers, Bluetooth, networking and security included</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using FreeRTOS</h2>
+  <section class="lesson"><h2>Two tasks side by side</h2><p>Each task is an endless loop with a point where it yields the CPU.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="k">void</i> <i class="f">blink</i>(<i class="k">void</i> *arg) {
+  <i class="k">for</i> (;;) { <i class="f">toggle_led</i>(); <i class="f">vTaskDelay</i>(<i class="f">pdMS_TO_TICKS</i>(<i class="n">500</i>)); }
+}
+<i class="k">void</i> <i class="f">sensor</i>(<i class="k">void</i> *arg) {
+  <i class="k">for</i> (;;) { <i class="f">read_sensor</i>(); <i class="f">vTaskDelay</i>(<i class="f">pdMS_TO_TICKS</i>(<i class="n">50</i>)); }
+}
+<i class="f">xTaskCreate</i>(blink,  <i class="s">"blink"</i>,  <i class="n">2048</i>, NULL, <i class="n">1</i>, NULL);
+<i class="f">xTaskCreate</i>(sensor, <i class="s">"sensor"</i>, <i class="n">4096</i>, NULL, <i class="n">2</i>, NULL);  <i class="c">// higher priority</i></code></pre></figure></section><section class="lesson"><h2>Passing data through a queue</h2><p>The receiving task sleeps until data arrives and uses no CPU.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="t">QueueHandle_t</i> q = <i class="f">xQueueCreate</i>(<i class="n">10</i>, <i class="f">sizeof</i>(<i class="k">float</i>));
+<i class="c">// in the sensor task</i>
+<i class="k">float</i> t = <i class="f">read_temp</i>();
+<i class="f">xQueueSend</i>(q, &amp;t, <i class="n">0</i>);
+<i class="c">// in the network task</i>
+<i class="k">float</i> got;
+<i class="k">if</i> (<i class="f">xQueueReceive</i>(q, &amp;got, portMAX_DELAY)) <i class="f">send_to_server</i>(got);</code></pre></figure></section><section class="lesson"><h2>What real time means</h2><p>Not the fastest, but always within the deadline.</p><figure><figcaption>FreeRTOS</figcaption><pre tabindex="0"><code>Airbag      must fire within milliseconds, every time
+Motor       must be updated at a steady rhythm
+Web page    a late reply is annoying, not dangerous</code></pre></figure></section>
+      <nav class="turn"><a href="platformio.html">Previous station<b>PlatformIO</b></a><a href="zephyr.html">Next station<b>Zephyr</b></a></nav></div>
+</article>
+</body>
+</html>

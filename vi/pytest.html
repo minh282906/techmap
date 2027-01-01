@@ -29,11 +29,11 @@
       <p class="kana" lang="ja">パイテスト</p>
       <p class="lead">Tự kiểm tra code Python có chạy đúng không, sai chỗ nào thì chỉ ra chỗ đó.</p>
 <p class="open-app"><a href="../#doc-pytest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pytest.html" lang="en" hreflang="en">English</a></p>
-      <p class="what">Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.</p>
+      <p class="what">Viết test bằng hàm và assert thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng pytest</a><p>Test đầu tiên; Fixture; Chạy chọn lọc</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>pytest tìm file <code>test_*.py</code>, viết lại câu <code>assert</code> lúc import để lấy được giá trị trung gian. Fixture được truyền vào theo tên tham số, phần sau <code>yield</code> chạy khi test xong.</p></section>
       <section><h2>Lưu ý khi dùng thật</h2><p>Để fixture dùng chung trong <code>conftest.py</code>. Test không được phụ thuộc thứ tự chạy. Dùng <code>tmp_path</code> và <code>monkeypatch</code> thay vì đụng file, biến môi trường thật. Chạy trong CI với <code>-q</code>.</p></section>
-      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Test mọi dự án Python, từ thư viện tới API.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script nhỏ không muốn thêm dependency: `unittest` có sẵn.</dd></div></dl>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Test mọi dự án Python, từ thư viện tới API.</dd></div><div><dt>Không nên dùng khi</dt><dd>Script nhỏ không muốn thêm dependency: unittest có sẵn.</dd></div></dl>
         <div class="two"><section><h3>Ưu điểm</h3><ul><li>Cú pháp gọn, không cần class</li><li>Thông báo lỗi chi tiết</li><li>Plugin cho Django, asyncio, coverage</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Fixture nhiều tầng khó lần ra nguồn</li><li>Là package ngoài, không có sẵn trong Python</li></ul></section></div></section>
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Framework test cho Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>fixture, parametrize, conftest.py, marker, monkeypatch, coverage</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://pytest.org" target="_blank" rel="noopener">pytest.org</a></dd></div></dl></section>

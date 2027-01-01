@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroPython | Tech map</title>
+  <meta name="description" content="Python small enough to live inside a chip.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/micropython.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/micropython.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/micropython.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MicroPython | Tech map">
+  <meta property="og:description" content="Python small enough to live inside a chip.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/micropython.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">MicroPython</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MicroPython</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/micropython.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マイクロパイソン</p>
+      <p class="lead">Python small enough to live inside a chip.</p>
+<p class="open-app"><a href="../?lang=en#doc-micropython">Open this station on the tech map</a> <a href="../vi/micropython.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A slim Python 3 for small chips. Plug in the USB cable, type a command and see the result at once, with no compiling.</p>
+      <section><h2>History</h2><p>Damien George funded it on Kickstarter in 2013 and released it in 2014.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MicroPython</a><p>Blinking; Joining Wi-Fi; Copying files from the terminal</p></li></ol></section>
+      <section><h2>How it works</h2><p>Flash the MicroPython firmware once, then just copy .py files across. The chip runs <code>boot.py</code> and then <code>main.py</code> at every start.</p></section>
+      <section><h2>In practice</h2><p>Use Thonny or mpremote to copy files. Write heavy parts in C and call them from Python.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning, quick prototypes and devices that don't need speed.</dd></div><div><dt>Avoid it when</dt><dd>Products that need speed or long battery life: C with ESP-IDF or Zephyr.</dd></div><div><dt>Note</dt><dd>Adafruit's CircuitPython is a fork of MicroPython aimed at beginners.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>If you know Python, you can use it</li><li>Try each line right on the board</li><li>Runs on ESP32, Pico and STM32</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slower and hungrier for memory than C</li><li>Most ordinary Python libraries won't run</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python for microcontrollers</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>REPL, mpremote, Thonny, CircuitPython, Pico, uasyncio, firmware, vi điều khiển</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.micropython.org" target="_blank" rel="noopener">docs.micropython.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MicroPython when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="arduino.html"><span class="code" aria-hidden="true">R<b>01</b></span><span>Arduino</span></a></th>
+        <td data-l="Pick MicroPython when">You know Python and want to try line by line</td><td data-l="Pick Arduino when">You want speed and many sensor libraries</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MicroPython</h2>
+  <section class="lesson"><h2>Blinking</h2><p>Save it as <code>main.py</code> on the board to run at power-on. The pin number depends on your board.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> machine <i class="k">import</i> <i class="t">Pin</i>
+<i class="k">from</i> time <i class="k">import</i> sleep
+led = <i class="f">Pin</i>(<i class="n">2</i>, <i class="t">Pin</i>.OUT)
+<i class="k">while</i> <i class="k">True</i>:
+    led.<i class="f">value</i>(<i class="k">not</i> led.<i class="f">value</i>())
+    <i class="f">sleep</i>(<i class="n">0.5</i>)</code></pre></figure></section><section class="lesson"><h2>Joining Wi-Fi</h2><p>Works on ESP32 and Pico W.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> network, time
+wlan = network.<i class="f">WLAN</i>(network.STA_IF)
+wlan.<i class="f">active</i>(<i class="k">True</i>)
+wlan.<i class="f">connect</i>(<i class="s">"my-wifi"</i>, <i class="s">"my-password"</i>)
+<i class="k">while</i> <i class="k">not</i> wlan.<i class="f">isconnected</i>():
+    time.<i class="f">sleep</i>(<i class="n">0.3</i>)
+<i class="f">print</i>(wlan.<i class="f">ifconfig</i>()[<i class="n">0</i>])</code></pre></figure></section><section class="lesson"><h2>Copying files from the terminal</h2><p>The colon means the board's storage.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install mpremote
+mpremote run test.py
+mpremote cp main.py :main.py
+mpremote repl</code></pre></figure></section>
+      <nav class="turn"><a href="esp-idf.html">Previous station<b>ESP-IDF</b></a><a href="platformio.html">Next station<b>PlatformIO</b></a></nav></div>
+</article>
+</body>
+</html>

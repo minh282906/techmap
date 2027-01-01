@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP-IDF | Bản đồ công nghệ</title>
+  <meta name="description" content="Dùng hết sức của ESP32, không bị giấu gì.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/esp-idf.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/esp-idf.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/esp-idf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ESP-IDF | Bản đồ công nghệ">
+  <meta property="og:description" content="Dùng hết sức của ESP32, không bị giấu gì.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/esp-idf.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">ESP-IDF</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ESP-IDF</h1></div>
+      <p class="kana" lang="ja">イーエスピー・アイディーエフ</p>
+      <p class="lead">Dùng hết sức của ESP32, không bị giấu gì.</p>
+<p class="open-app"><a href="../#doc-esp-idf">Mở ga này trên bản đồ công nghệ</a> <a href="../en/esp-idf.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Framework C của Espressif, mở hết tính năng của chip: Wi-Fi, Bluetooth, tiết kiệm pin, cập nhật qua mạng, mã hóa flash. Chạy trên FreeRTOS.</p>
+      <section><h2>Lịch sử</h2><p>Espressif phát triển cùng ESP32 từ năm 2016. Bản 6.1 hiện hành đổi cách cài sang ESP-IDF Installation Manager.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ESP-IDF</a><p>Tạo, build, nạp; Chương trình nhỏ nhất; Đổi cấu hình</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Dự án chia thành component và build bằng CMake. Bảng partition chia bộ nhớ flash thành nhiều vùng, nhờ vậy cập nhật từ xa bị lỗi vẫn quay về bản cũ được.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Bật rollback khi làm OTA. Trước khi bán thì bật secure boot và mã hóa flash, và thử trên vài board trước vì có bước không hoàn lại được.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Sản phẩm thật chạy ESP32, cần ổn định và cập nhật từ xa.</dd></div><div><dt>Không nên dùng khi</dt><dd>Làm mẫu nhanh: Arduino. Thiết bị cho Home Assistant: ESPHome.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Đủ mọi tính năng, hãng hỗ trợ</li><li>Hợp làm sản phẩm bán ra</li><li>Nhiều ví dụ mẫu</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Khó hơn Arduino</li><li>Lần build đầu lâu</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bộ công cụ chính thức cho ESP32</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>idf.py, menuconfig, FreeRTOS, OTA, NVS, Espressif, component, firmware</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/" target="_blank" rel="noopener">docs.espressif.com/projects/esp-idf/en/stable/esp32/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dựa trên</dt><dd><a href="freertos.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>09</b></span><span>FreeRTOS</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ESP-IDF</h2>
+  <section class="lesson"><h2>Tạo, build, nạp</h2><p>Cài bằng ESP-IDF Installation Manager rồi mở terminal của nó. Thoát màn hình monitor bằng Ctrl+].</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>idf.py create-project blink
+cd blink
+idf.py set-target esp32
+idf.py build
+idf.py -p COM3 flash monitor</code></pre></figure></section><section class="lesson"><h2>Chương trình nhỏ nhất</h2><p>Chương trình bắt đầu ở <code>app_main</code>. <code>vTaskDelay</code> nhường CPU cho việc khác chứ không đứng chờ.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include <i class="s">"freertos/FreeRTOS.h"</i>
+#include <i class="s">"freertos/task.h"</i>
+#include <i class="s">"driver/gpio.h"</i>
+<i class="k">void</i> <i class="f">app_main</i>(<i class="k">void</i>)
+{
+    <i class="f">gpio_set_direction</i>(GPIO_NUM_2, GPIO_MODE_OUTPUT);
+    <i class="k">for</i> (<i class="k">int</i> on = <i class="n">0</i>;; on = !on) {
+        <i class="f">gpio_set_level</i>(GPIO_NUM_2, on);
+        <i class="f">vTaskDelay</i>(<i class="f">pdMS_TO_TICKS</i>(<i class="n">500</i>));
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Đổi cấu hình</h2><p>Menu này chứa hàng trăm lựa chọn. Kết quả lưu vào file <code>sdkconfig</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>idf.py menuconfig</code></pre></figure></section>
+      <nav class="turn"><a href="jetson.html">Ga trước<b>NVIDIA Jetson</b></a><a href="micropython.html">Ga sau<b>MicroPython</b></a></nav></div>
+</article>
+</body>
+</html>

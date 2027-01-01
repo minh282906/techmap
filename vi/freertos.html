@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeRTOS | Bản đồ công nghệ</title>
+  <meta name="description" content="Việc gấp luôn được làm trước, đúng giờ.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/freertos.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/freertos.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/freertos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="FreeRTOS | Bản đồ công nghệ">
+  <meta property="og:description" content="Việc gấp luôn được làm trước, đúng giờ.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/freertos.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">FreeRTOS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>FreeRTOS</h1></div>
+      <p class="kana" lang="ja">フリーアールトス</p>
+      <p class="lead">Việc gấp luôn được làm trước, đúng giờ.</p>
+<p class="open-app"><a href="../#doc-freertos">Mở ga này trên bản đồ công nghệ</a> <a href="../en/freertos.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Chia chương trình thành nhiều task và đảm bảo việc gấp được chạy trước. Nhỏ tới mức nằm vừa trong vi điều khiển, có sẵn trong ESP-IDF.</p>
+      <section><h2>Lịch sử</h2><p>Richard Barry viết năm 2003. AWS nhận quản lý dự án từ năm 2017.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng FreeRTOS</a><p>Hai task chạy song song; Gửi dữ liệu qua queue; Thời gian thực nghĩa là gì</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi task có độ ưu tiên và stack riêng. Bộ lập lịch luôn cho task ưu tiên cao nhất đang sẵn sàng chạy, task nào gọi <code>vTaskDelay</code> thì nhường chỗ.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Truyền dữ liệu giữa các task bằng queue thay cho biến chung. Kiểm tra stack còn lại bằng <code>uxTaskGetStackHighWaterMark</code>, vì tràn stack gây lỗi rất lạ.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thiết bị phải làm nhiều việc cùng lúc và đúng giờ.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chương trình một vòng lặp đơn giản: không cần RTOS.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất nhỏ, chạy trên nhiều loại chip</li><li>Miễn phí cả khi bán sản phẩm</li><li>Tài liệu, ví dụ nhiều</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chỉ là nhân, driver và mạng phải thêm ngoài</li><li>Lỗi tranh chấp giữa các task khó tìm</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Hệ điều hành thời gian thực nhỏ gọn</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>RTOS, task, queue, semaphore, mutex, priority, scheduler, AWS, thời gian thực</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.freertos.org" target="_blank" rel="noopener">www.freertos.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên FreeRTOS</dt><dd><a href="esp-idf.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>06</b></span><span>ESP-IDF</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div><div><dt>Cùng hãng Amazon</dt><dd><a href="aws.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>16</b></span><span>AWS</span></a><a href="dynamodb.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a><a href="kiro.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>27</b></span><span>Kiro</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn FreeRTOS khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zephyr.html"><span class="code" aria-hidden="true">R<b>10</b></span><span>Zephyr</span></a></th>
+        <td data-l="Chọn FreeRTOS khi">Cần nhân nhỏ, tự chọn phần còn lại</td><td data-l="Chọn Zephyr khi">Cần sẵn driver, Bluetooth, mạng, bảo mật</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng FreeRTOS</h2>
+  <section class="lesson"><h2>Hai task chạy song song</h2><p>Mỗi task là một vòng lặp vô tận có chỗ nhường CPU.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="k">void</i> <i class="f">blink</i>(<i class="k">void</i> *arg) {
+  <i class="k">for</i> (;;) { <i class="f">toggle_led</i>(); <i class="f">vTaskDelay</i>(<i class="f">pdMS_TO_TICKS</i>(<i class="n">500</i>)); }
+}
+<i class="k">void</i> <i class="f">sensor</i>(<i class="k">void</i> *arg) {
+  <i class="k">for</i> (;;) { <i class="f">read_sensor</i>(); <i class="f">vTaskDelay</i>(<i class="f">pdMS_TO_TICKS</i>(<i class="n">50</i>)); }
+}
+<i class="f">xTaskCreate</i>(blink,  <i class="s">"blink"</i>,  <i class="n">2048</i>, NULL, <i class="n">1</i>, NULL);
+<i class="f">xTaskCreate</i>(sensor, <i class="s">"sensor"</i>, <i class="n">4096</i>, NULL, <i class="n">2</i>, NULL);  <i class="c">// higher priority</i></code></pre></figure></section><section class="lesson"><h2>Gửi dữ liệu qua queue</h2><p>Task nhận sẽ ngủ tới khi có dữ liệu, không tốn CPU.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="t">QueueHandle_t</i> q = <i class="f">xQueueCreate</i>(<i class="n">10</i>, <i class="f">sizeof</i>(<i class="k">float</i>));
+<i class="c">// in the sensor task</i>
+<i class="k">float</i> t = <i class="f">read_temp</i>();
+<i class="f">xQueueSend</i>(q, &amp;t, <i class="n">0</i>);
+<i class="c">// in the network task</i>
+<i class="k">float</i> got;
+<i class="k">if</i> (<i class="f">xQueueReceive</i>(q, &amp;got, portMAX_DELAY)) <i class="f">send_to_server</i>(got);</code></pre></figure></section><section class="lesson"><h2>Thời gian thực nghĩa là gì</h2><p>Không phải nhanh nhất, mà là luôn kịp hạn.</p><figure><figcaption>FreeRTOS</figcaption><pre tabindex="0"><code>Airbag      must fire within milliseconds, every time
+Motor       must be updated at a steady rhythm
+Web page    a late reply is annoying, not dangerous</code></pre></figure></section>
+      <nav class="turn"><a href="platformio.html">Ga trước<b>PlatformIO</b></a><a href="zephyr.html">Ga sau<b>Zephyr</b></a></nav></div>
+</article>
+</body>
+</html>

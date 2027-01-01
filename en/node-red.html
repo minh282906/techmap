@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node-RED | Tech map</title>
+  <meta name="description" content="Draw wires on screen and devices start talking.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/node-red.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/node-red.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/node-red.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Node-RED | Tech map">
+  <meta property="og:description" content="Draw wires on screen and devices start talking.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/node-red.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">Node-RED</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Node-RED</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nodered/nodered-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ノードレッド</p>
+      <p class="lead">Draw wires on screen and devices start talking.</p>
+<p class="open-app"><a href="../?lang=en#doc-node-red">Open this station on the tech map</a> <a href="../vi/node-red.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Open a browser, drag out blocks and wire them together: receive MQTT messages, filter, write to a database, send an alert. Add JavaScript where you need it.</p>
+      <section><h2>History</h2><p>Nick O'Leary and Dave Conway-Jones created it at IBM in 2013. It is now an OpenJS Foundation project.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Node-RED</a><p>Installing and opening; The function block; A common flow</p></li></ol></section>
+      <section><h2>How it works</h2><p>A flow is a chain of nodes passing along an object called <code>msg</code>. The main content is in <code>msg.payload</code>.</p></section>
+      <section><h2>In practice</h2><p>Put a password on the editor before letting other machines reach it, because anyone who gets in can run code on your computer.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Connecting devices at home or in a workshop, and quick prototypes.</dd></div><div><dt>Avoid it when</dt><dd>Connecting web services to each other: n8n fits better.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>See at once how data flows</li><li>Light enough for a Raspberry Pi</li><li>Thousands of community blocks</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Large flows turn into spaghetti</li><li>Changes are hard to compare in Git</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Flow-based programming tool</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Flow, node, MQTT, low-code, automation, OpenJS Foundation, IBM, tự động hóa</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nodered.org/docs/" target="_blank" rel="noopener">nodered.org/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Node-RED when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="n8n.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Pick Node-RED when">Connecting devices, MQTT and machines</td><td data-l="Pick n8n when">Connecting web services, with AI</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Node-RED</h2>
+  <section class="lesson"><h2>Installing and opening</h2><p>Needs Node.js. Then open http://localhost:1880. On Windows, leave out sudo.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo npm install -g node-red
+node-red</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -it -p <i class="n">1880</i>:<i class="n">1880</i> -v node_red_data:/data --name mynodered nodered/node-red</code></pre></figure></section><section class="lesson"><h2>The function block</h2><p>Takes a temperature message and lets it through only above 30 degrees. Returning <code>null</code> stops it there.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> t = <i class="f">Number</i>(msg.payload);
+<i class="k">if</i> (t &lt;= <i class="n">30</i>) <i class="k">return</i> <i class="k">null</i>;
+msg.payload = <i class="s">`Too hot: ${t} C`</i>;
+<i class="k">return</i> msg;</code></pre></figure></section><section class="lesson"><h2>A common flow</h2><p>Drag out four blocks and wire them from left to right.</p><figure><figcaption>Node-RED</figcaption><pre tabindex="0"><code>[mqtt in: home/bedroom/temp] > [function: over 30?] > [limit: 1 per hour] > [telegram]</code></pre></figure></section>
+      <nav class="turn"><a href="esphome.html">Previous station<b>ESPHome</b></a><a href="kicad.html">Next station<b>KiCad</b></a></nav></div>
+</article>
+</body>
+</html>

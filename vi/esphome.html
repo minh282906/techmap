@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESPHome | Bản đồ công nghệ</title>
+  <meta name="description" content="Viết vài dòng YAML, ra một thiết bị thông minh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/esphome.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/esphome.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/esphome.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="ESPHome | Bản đồ công nghệ">
+  <meta property="og:description" content="Viết vài dòng YAML, ra một thiết bị thông minh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/esphome.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">ESPHome</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ESPHome</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/esphome.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イーエスピーホーム</p>
+      <p class="lead">Viết vài dòng YAML, ra một thiết bị thông minh.</p>
+<p class="open-app"><a href="../#doc-esphome">Mở ga này trên bản đồ công nghệ</a> <a href="../en/esphome.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Mô tả board và cảm biến trong một file YAML, ESPHome tự sinh firmware cho ESP32 và vài chip khác. Home Assistant nhận ra thiết bị ngay.</p>
+      <section><h2>Lịch sử</h2><p>Otto Winter bắt đầu năm 2018. Nay thuộc Open Home Foundation, cùng nhà với Home Assistant.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ESPHome</a><p>Cảm biến nhiệt độ; Nạp vào board; Nút bấm điều khiển rơ-le</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>ESPHome đổi YAML thành C++, biên dịch rồi nạp. Lần đầu nạp qua USB, sau đó qua Wi-Fi.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Để mật khẩu trong <code>secrets.yaml</code>. Đặt khóa mã hóa cho API và mật khẩu cho OTA để người cùng mạng không nạp đè được.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Cảm biến, công tắc, màn hình tự làm trong nhà.</dd></div><div><dt>Không nên dùng khi</dt><dd>Sản phẩm bán ra hoặc logic riêng nhiều: ESP-IDF.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Không cần viết C++</li><li>Cập nhật qua Wi-Fi</li><li>Có sẵn hàng trăm loại cảm biến</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Logic phức tạp thì YAML rối</li><li>Chủ yếu hợp với Home Assistant</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Làm thiết bị thông minh bằng file YAML</dd></div><div><dt>License</dt><dd>GPL-3.0 và MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ESP32, ESP8266, RP2040, YAML, OTA, Home Assistant, smart home, nhà thông minh, firmware</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://esphome.io" target="_blank" rel="noopener">esphome.io</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a><a href="home-assistant.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>13</b></span><span>Home Assistant</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng ESPHome</h2>
+  <section class="lesson"><h2>Cảm biến nhiệt độ</h2><p>Cảm biến DHT22 nối chân GPIO 4, đo mỗi phút.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>esphome:
+  name: bedroom
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+api:
+ota:
+  - platform: esphome
+    password: !secret ota_password
+logger:
+sensor:
+  - platform: dht
+    pin: GPIO4
+    model: DHT22
+    temperature:
+      name: <i class="t">Temperature</i>
+    humidity:
+      name: <i class="t">Humidity</i>
+    update_interval: 60s</code></pre></figure></section><section class="lesson"><h2>Nạp vào board</h2><p>Lần đầu cắm cáp USB. Các lần sau nó tự tìm thiết bị trong mạng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install esphome
+esphome run bedroom.yaml
+esphome logs bedroom.yaml</code></pre></figure></section><section class="lesson"><h2>Nút bấm điều khiển rơ-le</h2><p>Luật chạy ngay trên thiết bị, mất mạng vẫn hoạt động. Điện lưới 220 V nguy hiểm, phần đó để thợ điện làm.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>switch:
+  - platform: gpio
+    pin: GPIO5
+    id: relay
+    name: <i class="t">Lamp</i>
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO18
+      mode: INPUT_PULLUP
+      inverted: <i class="k">true</i>
+    name: <i class="t">Button</i>
+    on_press:
+      - <i class="k">switch</i>.toggle: relay</code></pre></figure></section>
+      <nav class="turn"><a href="home-assistant.html">Ga trước<b>Home Assistant</b></a><a href="node-red.html">Ga sau<b>Node-RED</b></a></nav></div>
+</article>
+</body>
+</html>

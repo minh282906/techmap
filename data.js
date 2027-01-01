@@ -159,10 +159,6 @@ const STAGES = [
           ["Memory safety lúc compile, không cần GC", "Hiệu năng ngang C/C++", "Enum, pattern matching và Cargo rất tốt"],
           ["Khó học lúc đầu vì borrow checker", "Compile chậm", "Async phân mảnh theo runtime"],
           "Hệ thống, CLI, WASM, service cần tail latency ổn định.", "Prototype cần iteration nhanh, CRUD thông thường.", "https://www.rust-lang.org"),
-        T("c", "C", "Ngôn ngữ hệ thống mức thấp", "Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.",
-          ["ABI ổn định, gọi được từ mọi ngôn ngữ", "Runtime tối thiểu, chạy trên mọi vi điều khiển", "Kiểm soát chính xác memory layout"],
-          ["Không có memory safety, dễ buffer overflow", "Standard library rất nhỏ, không có generic đúng nghĩa"],
-          "Kernel, driver, embedded, thư viện cần C ABI.", "Ứng dụng nghiệp vụ, hoặc code mới xử lý input không tin cậy: cân nhắc Rust.", "https://www.c-language.org"),
         T("zig", "Zig", "Ngôn ngữ hệ thống, thay thế C", "Quản lý bộ nhớ thủ công qua allocator truyền tường minh, không có control flow ẩn. comptime chạy code lúc compile thay cho macro và generic.",
           ["Interop trực tiếp với C, import được header", "comptime thay macro", "Cross-compile có sẵn, dùng làm C compiler"],
           ["Chưa tới 1.0, còn breaking change", "Không đảm bảo memory safety như Rust", "Hệ sinh thái nhỏ"],
@@ -180,7 +176,11 @@ const STAGES = [
         T("pascal", "Pascal", "Ngôn ngữ thủ tục, static typing, dùng để dạy học", "Cú pháp rõ ràng, gần tiếng Anh, thiết kế để dạy lập trình có cấu trúc. Bản hướng đối tượng gọi là Object Pascal, dùng trong Delphi và Free Pascal, biên dịch ra mã máy.",
           ["Cú pháp rõ, kiểu chặt, hợp để học thuật toán", "Biên dịch rất nhanh, ra một file chạy độc lập", "Delphi và Lazarus kéo thả làm app desktop nhanh"],
           ["Cộng đồng và thư viện nhỏ hơn nhiều so với trước", "Ít việc làm, chủ yếu bảo trì phần mềm cũ", "Delphi là phần mềm thương mại"],
-          "Học thuật toán, bảo trì phần mềm Delphi, app desktop nội bộ.", "Dự án mới cần thư viện web, AI hoặc dễ tuyển người.", "https://www.freepascal.org")
+          "Học thuật toán, bảo trì phần mềm Delphi, app desktop nội bộ.", "Dự án mới cần thư viện web, AI hoặc dễ tuyển người.", "https://www.freepascal.org"),
+        T("c", "C", "Ngôn ngữ hệ thống mức thấp", "Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.",
+          ["ABI ổn định, gọi được từ mọi ngôn ngữ", "Runtime tối thiểu, chạy trên mọi vi điều khiển", "Kiểm soát chính xác memory layout"],
+          ["Không có memory safety, dễ buffer overflow", "Standard library rất nhỏ, không có generic đúng nghĩa"],
+          "Kernel, driver, embedded, thư viện cần C ABI.", "Ứng dụng nghiệp vụ, hoặc code mới xử lý input không tin cậy: cân nhắc Rust.", "https://www.c-language.org")
       ]],
       ["Mã bậc thấp", [
         T("assembly", "Assembly", "Ngôn ngữ viết từng lệnh của CPU", "Hợp ngữ: mỗi dòng gần như ứng với một lệnh máy, assembler dịch sang mã máy. Mỗi kiến trúc CPU có bộ lệnh riêng: x86-64, ARM64, RISC-V. Cùng một CPU còn có nhiều cú pháp, như NASM và GNU as.",
@@ -1642,8 +1642,8 @@ const STAGES = [
           "Dự án C nhỏ trên Linux, gom lệnh hay dùng của dự án.", "C++ chạy trên nhiều hệ điều hành: CMake. JavaScript: script trong package.json.", "https://www.gnu.org/software/make/manual/", "Make (make.com): dịch vụ tự động hóa quy trình, chỉ trùng tên. CMake: sinh ra Makefile hoặc file build khác.")
       ]],
       ["Kiểm tra, định dạng code", [
-        T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file `eslint.config.js`.",
-          ["Bắt lỗi trước khi chạy", "Nhiều plugin, tự viết được rule", "`--fix` tự sửa nhiều lỗi"],
+        T("eslint", "ESLint", "Linter cho JavaScript, TypeScript", "Phân tích code mà không chạy để tìm lỗi và chỗ viết không theo quy ước. Mỗi rule bật tắt được, plugin thêm rule cho TypeScript, React. Cấu hình trong file eslint.config.js.",
+          ["Bắt lỗi trước khi chạy", "Nhiều plugin, tự viết được rule", "--fix tự sửa nhiều lỗi"],
           ["Cấu hình kèm nhiều plugin dễ rối", "Chậm hơn Biome, Oxlint trên repo lớn"],
           "Mọi dự án JavaScript, TypeScript có nhiều người viết.", "Chỉ cần định dạng code: Prettier.", "https://eslint.org"),
         T("prettier", "Prettier", "Công cụ tự định dạng code", "Đọc code rồi in lại theo một kiểu thống nhất: thụt lề, xuống dòng, dấu nháy. Hỗ trợ JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML. Cố tình có rất ít tùy chọn.",
@@ -1686,10 +1686,10 @@ const STAGES = [
           ["Trọn bộ, gần như không cần cấu hình", "Cộng đồng lớn, mặc định của React Native"],
           ["Hỗ trợ ESM còn vướng", "Chậm hơn Vitest ở dự án Vite"],
           "Codebase có sẵn, React Native, Node.js.", "Dự án dùng Vite: Vitest.", "https://jestjs.io"),
-        T("pytest", "pytest", "Framework test cho Python", "Viết test bằng hàm và `assert` thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.",
+        T("pytest", "pytest", "Framework test cho Python", "Viết test bằng hàm và assert thường, khi sai sẽ in ra giá trị hai vế. Fixture chuẩn bị dữ liệu và dọn dẹp, parametrize chạy một test với nhiều bộ dữ liệu. Có rất nhiều plugin.",
           ["Cú pháp gọn, không cần class", "Thông báo lỗi chi tiết", "Plugin cho Django, asyncio, coverage"],
           ["Fixture nhiều tầng khó lần ra nguồn", "Là package ngoài, không có sẵn trong Python"],
-          "Test mọi dự án Python, từ thư viện tới API.", "Script nhỏ không muốn thêm dependency: `unittest` có sẵn.", "https://pytest.org"),
+          "Test mọi dự án Python, từ thư viện tới API.", "Script nhỏ không muốn thêm dependency: unittest có sẵn.", "https://pytest.org"),
         T("junit", "JUnit", "Thư viện test chuẩn của Java", "Viết hàm test, gắn @Test, chạy trong IDE, Maven hoặc Gradle. Bản 6 cần Java 17 trở lên. Spring Boot có sẵn.",
           ["Gần như dự án Java nào cũng dùng", "IDE chạy, gỡ lỗi từng test", "Test nhiều bộ dữ liệu bằng một hàm"],
           ["Cần thêm Mockito để giả đối tượng", "Nhiều hướng dẫn còn dùng bản 4 cũ"],
@@ -2269,7 +2269,7 @@ const STAGES = [
           ["Miễn phí cho mọi người", "Cấp và gia hạn tự động", "Mọi trình duyệt đều tin"],
           ["Chứng chỉ ngắn hạn, phải tự động gia hạn", "Chỉ xác nhận tên miền, không xác nhận công ty"],
           "Mọi website tự dựng trên VPS.", "Dùng Vercel, Netlify, Cloudflare, Caddy: họ tự lo chứng chỉ rồi.", "https://letsencrypt.org"),
-        T("openssl", "OpenSSL", "Thư viện mã hóa đứng sau HTTPS", "Thư viện C cho TLS và các thuật toán mã hóa, nằm trong rất nhiều server, ngôn ngữ và hệ điều hành. Kèm lệnh `openssl` để tạo khóa, xem chứng chỉ, thử kết nối.",
+        T("openssl", "OpenSSL", "Thư viện mã hóa đứng sau HTTPS", "Thư viện C cho TLS và các thuật toán mã hóa, nằm trong rất nhiều server, ngôn ngữ và hệ điều hành. Kèm lệnh openssl để tạo khóa, xem chứng chỉ, thử kết nối.",
           ["Có ở gần như mọi máy Linux", "Đủ thuật toán, được kiểm tra kỹ", "Lệnh rất tiện để gỡ lỗi HTTPS"],
           ["API khó, dễ dùng sai", "Lỗ hổng ở đây ảnh hưởng cả Internet"],
           "Xem chứng chỉ, tạo khóa, gỡ lỗi TLS.", "Tự viết phần mã hóa trong app: dùng thư viện cấp cao của ngôn ngữ.", "https://docs.openssl.org"),
@@ -2295,6 +2295,91 @@ const STAGES = [
           ["Gói miễn phí dùng lâu dài được", "Mã nguồn mở, tự dựng server được", "Có CLI cho script"],
           ["Quên mật khẩu chính thì gần như mất kho", "Giao diện không mượt bằng vài đối thủ trả phí"],
           "Ai cũng nên có, nhóm nhỏ cần chia sẻ mật khẩu.", "Secret cho server và app: Vault.", "https://bitwarden.com/help/")
+      ]]
+    ]
+  },
+  {
+    id: "nhung", name: "Nhúng & IoT", ask: "Viết code điều khiển đồ vật thật bằng gì?",
+    analogy: "Cho đồ vật một bộ não nhỏ: code chạy, đèn sáng, bánh xe quay.",
+    what: "Ở đây code không chạy trên màn hình mà chạy trong đồ vật: cảm biến, robot, nhà thông minh. Tuyến chỉ có những thứ bạn viết code cho nó, không có máy móc thuần túy.",
+    need: "Chỉ cần khi sản phẩm có phần cứng. Làm web hay app thì bỏ qua được, nhưng đây là cách rất vui để hiểu máy tính hoạt động ra sao.",
+    pick: "Người mới lấy một board Arduino UNO hoặc ESP32 và làm đèn nhấp nháy. Cần Wi-Fi thì chọn ESP32, cần chạy Linux thì chọn Raspberry Pi. Trang Đọc kỹ của Arduino có bảng chọn board.",
+    groups: [
+      ["Board và chip", [
+        T("arduino", "Arduino", "Board và công cụ dễ nhất để bắt đầu với phần cứng", "Gồm board mạch, phần mềm Arduino IDE và thư viện. Viết hai hàm setup và loop, bấm nút là code chạy trên board.",
+          ["Dễ học nhất, tài liệu khắp nơi", "Rất nhiều cảm biến có sẵn thư viện", "Thiết kế board và phần mềm đều mở"],
+          ["Board cơ bản yếu, ít bộ nhớ", "Dự án lớn thì Arduino IDE hơi thô sơ"],
+          "Học điện tử, làm mẫu nhanh, đồ chơi, dự án ở trường.", "Cần Wi-Fi giá rẻ: ESP32. Cần chạy Linux: Raspberry Pi.", "https://docs.arduino.cc"),
+        T("esp32", "ESP32", "Chip rẻ có sẵn Wi-Fi và Bluetooth", "Dòng chip của Espressif, nằm trong rất nhiều đồ thông minh. Lập trình được bằng Arduino, MicroPython, ESP-IDF, ESPHome.",
+          ["Rẻ mà có sẵn kết nối không dây", "Mạnh hơn hẳn board Arduino cơ bản", "Cộng đồng rất lớn"],
+          ["Nhiều phiên bản, dễ mua nhầm", "Chân chỉ chịu 3,3 V, cắm 5 V có thể hỏng"],
+          "Cảm biến gửi số liệu về server, đồ nhà thông minh.", "Cần màn hình, trình duyệt, Linux: Raspberry Pi.", "https://www.espressif.com/en/products/socs"),
+        T("raspberry-pi", "Raspberry Pi", "Máy tính Linux bằng lòng bàn tay", "Máy tính đầy đủ trên một board nhỏ, chạy Linux, có cổng USB, HDMI, mạng và hàng chân GPIO để nối cảm biến. Dòng Pico thì khác: đó là vi điều khiển, không chạy Linux.",
+          ["Chạy được gần như mọi phần mềm Linux", "Vừa là server nhỏ vừa điều khiển phần cứng", "Tài liệu rất tốt"],
+          ["Tốn điện hơn vi điều khiển", "Tắt nguồn đột ngột dễ hỏng thẻ nhớ"],
+          "Server ở nhà, Home Assistant, camera, học Linux.", "Chỉ đọc một cảm biến bằng pin: ESP32, Pico.", "https://www.raspberrypi.com/documentation/", "Raspberry Pi Pico là vi điều khiển, không phải máy tính chạy Linux."),
+        T("stm32", "STM32", "Vi điều khiển hay gặp trong sản phẩm công nghiệp", "Họ chip ARM Cortex-M của STMicroelectronics, từ loại rất nhỏ tới rất mạnh. Hay thấy trong thiết bị y tế, xe, máy công nghiệp, drone.",
+          ["Hàng trăm mẫu, chọn đúng nhu cầu", "Ngoại vi phong phú, chạy ổn định", "Cung cấp lâu dài cho nhà sản xuất"],
+          ["Khó hơn Arduino nhiều", "Phần lớn mẫu không có Wi-Fi"],
+          "Sản phẩm thương mại, điều khiển động cơ, học nhúng bài bản.", "Mới bắt đầu hoặc chỉ cần Wi-Fi: Arduino, ESP32.", "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"),
+        T("jetson", "NVIDIA Jetson", "Máy tính nhỏ có GPU để chạy AI tại chỗ", "Board Linux có GPU của NVIDIA, dùng cho robot, camera thông minh, xe tự hành. Chạy được CUDA và TensorRT như trên máy chủ.",
+          ["Chạy AI ngay trên thiết bị, không cần mạng", "Dùng chung công cụ với GPU NVIDIA", "Có từ bản nhỏ tới bản rất mạnh"],
+          ["Đắt hơn Raspberry Pi nhiều", "Phụ thuộc phiên bản JetPack"],
+          "Nhận diện hình ảnh trực tiếp từ camera, robot cần xử lý nhanh.", "Chỉ cần server nhỏ hoặc bật tắt thiết bị: Raspberry Pi, ESP32.", "https://developer.nvidia.com/embedded-computing")
+      ]],
+      ["Viết và nạp firmware", [
+        T("esp-idf", "ESP-IDF", "Bộ công cụ chính thức cho ESP32", "Framework C của Espressif, mở hết tính năng của chip: Wi-Fi, Bluetooth, tiết kiệm pin, cập nhật qua mạng, mã hóa flash. Chạy trên FreeRTOS.",
+          ["Đủ mọi tính năng, hãng hỗ trợ", "Hợp làm sản phẩm bán ra", "Nhiều ví dụ mẫu"],
+          ["Khó hơn Arduino", "Lần build đầu lâu"],
+          "Sản phẩm thật chạy ESP32, cần ổn định và cập nhật từ xa.", "Làm mẫu nhanh: Arduino. Thiết bị cho Home Assistant: ESPHome.", "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/"),
+        T("micropython", "MicroPython", "Python chạy trên vi điều khiển", "Bản Python 3 rút gọn cho chip nhỏ. Nối cáp USB là gõ lệnh và thấy kết quả ngay, không phải biên dịch.",
+          ["Biết Python là làm được", "Thử từng dòng ngay trên board", "Chạy trên ESP32, Pico, STM32"],
+          ["Chậm và tốn bộ nhớ hơn C", "Không dùng được đa số thư viện Python thường"],
+          "Học, làm mẫu nhanh, thiết bị không cần tốc độ cao.", "Sản phẩm cần tốc độ, chạy pin lâu: C với ESP-IDF, Zephyr.", "https://docs.micropython.org", "CircuitPython của Adafruit tách ra từ MicroPython, hướng tới người mới học."),
+        T("platformio", "PlatformIO", "Bộ công cụ làm firmware trong VS Code", "Một file cấu hình ghi rõ board, framework và thư viện. Ai tải dự án về cũng build ra đúng như nhau, với hàng nghìn loại board.",
+          ["Quản lý thư viện theo từng dự án", "Đổi board chỉ cần sửa vài dòng", "Có dòng lệnh, chạy được trong CI"],
+          ["Nhiều thứ hơn Arduino IDE, người mới dễ ngợp", "Board mới đôi khi được hỗ trợ chậm"],
+          "Dự án Arduino đã lớn, làm theo nhóm, dùng Git.", "Bài tập đầu tiên: Arduino IDE gọn hơn.", "https://docs.platformio.org")
+      ]],
+      ["Hệ điều hành thời gian thực", [
+        T("freertos", "FreeRTOS", "Hệ điều hành thời gian thực nhỏ gọn", "Chia chương trình thành nhiều task và đảm bảo việc gấp được chạy trước. Nhỏ tới mức nằm vừa trong vi điều khiển, có sẵn trong ESP-IDF.",
+          ["Rất nhỏ, chạy trên nhiều loại chip", "Miễn phí cả khi bán sản phẩm", "Tài liệu, ví dụ nhiều"],
+          ["Chỉ là nhân, driver và mạng phải thêm ngoài", "Lỗi tranh chấp giữa các task khó tìm"],
+          "Thiết bị phải làm nhiều việc cùng lúc và đúng giờ.", "Chương trình một vòng lặp đơn giản: không cần RTOS.", "https://www.freertos.org"),
+        T("zephyr", "Zephyr", "Hệ điều hành nhúng có sẵn gần như mọi thứ", "RTOS kèm driver, Bluetooth, mạng, hệ thống file và cập nhật từ xa. Viết một lần, đổi sang board khác bằng cách đổi tên board khi build.",
+          ["Hỗ trợ hơn 1.200 board", "Nhiều hãng chip cùng góp", "Phần bảo mật được chú trọng"],
+          ["Khó học: Devicetree, Kconfig, west", "Nặng hơn FreeRTOS"],
+          "Sản phẩm IoT lâu dài, chạy trên nhiều loại chip.", "Mới học hoặc dự án cuối tuần: Arduino, MicroPython.", "https://docs.zephyrproject.org", "Zephyr cũng là tên một nền tảng test và một số thư viện khác, không liên quan.")
+      ]],
+      ["Robot", [
+        T("ros", "ROS 2", "Bộ khung phần mềm cho robot", "Chia robot thành nhiều chương trình nhỏ: đọc camera, lập bản đồ, điều khiển bánh xe. ROS lo phần chúng nhắn tin cho nhau và có sẵn rất nhiều gói.",
+          ["Chuẩn chung của giới nghiên cứu robot", "Có sẵn bản đồ, dẫn đường, cánh tay máy", "Xem và ghi lại dữ liệu dễ dàng"],
+          ["Nhiều khái niệm, khó lúc đầu", "Chạy tốt nhất trên Ubuntu đúng phiên bản"],
+          "Robot có nhiều cảm biến, xe tự hành, nghiên cứu.", "Xe dò line, robot nhỏ một vi điều khiển: Arduino, ESP32.", "https://docs.ros.org", "Tên có chữ Operating System nhưng không phải hệ điều hành, nó chạy trên Linux."),
+        T("gazebo", "Gazebo", "Mô phỏng robot trong thế giới 3D", "Dựng robot và thế giới ảo có trọng lực, va chạm, camera, lidar. Thử thuật toán trong đó trước, robot thật khỏi đâm tường.",
+          ["Mã nguồn mở, nối thẳng với ROS 2", "Mô phỏng được nhiều loại cảm biến", "Chạy không cần màn hình trong CI"],
+          ["Cần máy khá, GPU tốt", "Chạy đúng trong mô phỏng chưa chắc đúng ngoài đời"],
+          "Thử robot khi chưa có phần cứng, chạy test tự động.", "Mô phỏng mạch điện hay Arduino: công cụ như Wokwi, Tinkercad.", "https://gazebosim.org")
+      ]],
+      ["Nhà thông minh, nối thiết bị", [
+        T("home-assistant", "Home Assistant", "Trung tâm nhà thông minh chạy tại nhà", "Gom đèn, khóa, cảm biến của nhiều hãng vào một chỗ và đặt luật tự động. Chạy trên máy nhỏ ở nhà nên mất mạng vẫn bật đèn được.",
+          ["Dữ liệu ở lại trong nhà", "Nối được rất nhiều hãng", "Cộng đồng lớn, cập nhật mỗi tháng"],
+          ["Phải tự cài, tự bảo trì", "Tùy biến sâu thì mất thời gian"],
+          "Nhà có thiết bị của nhiều hãng, muốn tự làm chủ.", "Chỉ vài bóng đèn một hãng: app của hãng là đủ.", "https://www.home-assistant.io"),
+        T("esphome", "ESPHome", "Làm thiết bị thông minh bằng file YAML", "Mô tả board và cảm biến trong một file YAML, ESPHome tự sinh firmware cho ESP32 và vài chip khác. Home Assistant nhận ra thiết bị ngay.",
+          ["Không cần viết C++", "Cập nhật qua Wi-Fi", "Có sẵn hàng trăm loại cảm biến"],
+          ["Logic phức tạp thì YAML rối", "Chủ yếu hợp với Home Assistant"],
+          "Cảm biến, công tắc, màn hình tự làm trong nhà.", "Sản phẩm bán ra hoặc logic riêng nhiều: ESP-IDF.", "https://esphome.io"),
+        T("node-red", "Node-RED", "Nối thiết bị và dịch vụ bằng cách kéo dây", "Mở trình duyệt, kéo các khối ra rồi nối dây: nhận tin MQTT, lọc, ghi database, gửi thông báo. Chỗ nào cần thì viết thêm JavaScript.",
+          ["Thấy ngay dữ liệu chảy thế nào", "Chạy nhẹ, vừa cho Raspberry Pi", "Hàng nghìn khối do cộng đồng làm"],
+          ["Luồng lớn thì rối như mì", "Khó so sánh thay đổi trong Git"],
+          "Nối thiết bị trong nhà, xưởng, làm mẫu nhanh.", "Nối các dịch vụ web với nhau: n8n hợp hơn.", "https://nodered.org/docs/")
+      ]],
+      ["Thiết kế mạch", [
+        T("kicad", "KiCad", "Phần mềm vẽ mạch điện mã nguồn mở", "Vẽ sơ đồ nguyên lý rồi sắp linh kiện và đi dây trên bo mạch in. Xuất ra bộ file để đặt xưởng làm mạch thật.",
+          ["Miễn phí, không giới hạn kích thước mạch", "Xem mạch 3D trước khi đặt làm", "Chạy trên Windows, macOS, Linux"],
+          ["Cần học cách đi dây đúng", "Làm việc nhóm trực tuyến kém bản trả phí"],
+          "Chuyển mạch cắm thử thành bo mạch thật.", "Mới lắp vài linh kiện: bảng cắm thử là đủ.", "https://docs.kicad.org")
       ]]
     ]
   }

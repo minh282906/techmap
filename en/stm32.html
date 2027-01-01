@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STM32 | Tech map</title>
+  <meta name="description" content="The quiet chip inside machines around you.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/stm32.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/stm32.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/stm32.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="STM32 | Tech map">
+  <meta property="og:description" content="The quiet chip inside machines around you.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/stm32.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">STM32</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>STM32</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/stmicroelectronics.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスティーエム・サーティーツー</p>
+      <p class="lead">The quiet chip inside machines around you.</p>
+<p class="open-app"><a href="../?lang=en#doc-stm32">Open this station on the tech map</a> <a href="../vi/stm32.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">STMicroelectronics' family of ARM Cortex-M chips, from tiny to very powerful. Often found in medical devices, vehicles, industrial machines and drones.</p>
+      <section><h2>History</h2><p>STMicroelectronics launched the STM32 family in 2007.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using STM32</a><p>The steps; Blinking with HAL; Interrupts: reacting at once</p></li></ol></section>
+      <section><h2>How it works</h2><p>CubeMX lets you pick pins and clocks visually, then generates the setup code. The HAL library hides the details of each chip.</p></section>
+      <section><h2>In practice</h2><p>Buy a Nucleo board, which has the programmer and debugger built in. Since CubeIDE 2.0 (November 2025), CubeMX is installed separately, so older tutorials look a little different.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Commercial products, motor control and learning embedded work properly.</dd></div><div><dt>Avoid it when</dt><dd>Starting out, or only needing Wi-Fi: Arduino or ESP32.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Hundreds of models to fit the need</li><li>Rich peripherals and steady behaviour</li><li>Long-term supply for manufacturers</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Much harder than Arduino</li><li>Most models have no Wi-Fi</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>32-bit microcontroller family</dd></div><div><dt>License</dt><dd>Commercial</dd></div><div><dt>Technical keywords</dt><dd>STM32CubeIDE, STM32CubeMX, HAL, Nucleo, ARM Cortex-M, ST-LINK, Blue Pill, vi điều khiển</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html" target="_blank" rel="noopener">www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="platformio.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>08</b></span><span>PlatformIO</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using STM32</h2>
+  <section class="lesson"><h2>The steps</h2><p>CubeMX generates the project, and you write your part in the marked places.</p><figure><figcaption>STM32</figcaption><pre tabindex="0"><code>1. CubeMX     pick the board, set pins and clock
+2. Generate   project for CubeIDE, VS Code or CMake
+3. Code       between USER CODE BEGIN and USER CODE END
+4. Flash      over the ST-LINK on the Nucleo board</code></pre></figure></section><section class="lesson"><h2>Blinking with HAL</h2><p>Anything outside USER CODE is erased the next time code is generated.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="c">/* USER CODE BEGIN WHILE */</i>
+<i class="k">while</i> (<i class="n">1</i>)
+{
+  <i class="f">HAL_GPIO_TogglePin</i>(LD2_GPIO_Port, LD2_Pin);
+  <i class="f">HAL_Delay</i>(<i class="n">500</i>);
+  <i class="c">/* USER CODE END WHILE */</i>
+}</code></pre></figure></section><section class="lesson"><h2>Interrupts: reacting at once</h2><p>Instead of asking the button again and again, let the hardware call a function when it is pressed. Keep that function very short.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>volatile <i class="k">int</i> pressed = <i class="n">0</i>;
+<i class="k">void</i> <i class="f">HAL_GPIO_EXTI_Callback</i>(uint16_t pin)
+{
+  <i class="k">if</i> (pin == B1_Pin) pressed = <i class="n">1</i>;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="raspberry-pi.html">Previous station<b>Raspberry Pi</b></a><a href="jetson.html">Next station<b>NVIDIA Jetson</b></a></nav></div>
+</article>
+</body>
+</html>

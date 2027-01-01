@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlatformIO | Tech map</title>
+  <meta name="description" content="Arduino for serious projects.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/platformio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/platformio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/platformio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PlatformIO | Tech map">
+  <meta property="og:description" content="Arduino for serious projects.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/platformio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">PlatformIO</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PlatformIO</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/platformio.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プラットフォームアイオー</p>
+      <p class="lead">Arduino for serious projects.</p>
+<p class="open-app"><a href="../?lang=en#doc-platformio">Open this station on the tech map</a> <a href="../vi/platformio.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">One config file states the board, framework and libraries, so everyone who downloads the project builds the same thing, across thousands of boards.</p>
+      <section><h2>History</h2><p>Ivan Kravets started the project in 2014.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using PlatformIO</a><p>The config file; Common commands; Building in GitHub Actions</p></li></ol></section>
+      <section><h2>How it works</h2><p>PlatformIO downloads the right compiler for each chip, so you install nothing separately. Libraries live inside the project, so two projects never clash.</p></section>
+      <section><h2>In practice</h2><p>Pin library versions in platformio.ini. If you need the newest Arduino core for ESP32, check whether the espressif32 platform has caught up.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Arduino projects that have grown, teams and Git.</dd></div><div><dt>Avoid it when</dt><dd>Your first exercise: the Arduino IDE is simpler.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Libraries managed per project</li><li>Switch boards by editing a few lines</li><li>A command line that runs in CI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>More to take in than the Arduino IDE</li><li>Support for new boards can lag</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Embedded development toolset</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>pio, platformio.ini, firmware, VS Code, unit test, library manager, PlatformIO Labs</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.platformio.org" target="_blank" rel="noopener">docs.platformio.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a><a href="arduino.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>01</b></span><span>Arduino</span></a><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a><a href="stm32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>04</b></span><span>STM32</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using PlatformIO</h2>
+  <section class="lesson"><h2>The config file</h2><p>Install the PlatformIO extension in VS Code, create a project and look at this file.</p><figure><figcaption>PlatformIO</figcaption><pre tabindex="0"><code>[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+monitor_speed = <i class="n">115200</i>
+lib_deps =
+    bblanchon/<i class="t">ArduinoJson</i>@^<i class="n">7</i></code></pre></figure></section><section class="lesson"><h2>Common commands</h2><p>The same as the buttons in VS Code's bottom bar.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pio run                 <i class="c"># build</i>
+pio run -t upload       <i class="c"># flash</i>
+pio device monitor      <i class="c"># read the serial port</i>
+pio test                <i class="c"># run tests</i></code></pre></figure></section><section class="lesson"><h2>Building in GitHub Actions</h2><p>Each push tells you whether the firmware still builds.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: <i class="t">Firmware</i>
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: <i class="s">'3.13'</i> }
+      - run: pip install platformio
+      - run: pio run</code></pre></figure></section>
+      <nav class="turn"><a href="micropython.html">Previous station<b>MicroPython</b></a><a href="freertos.html">Next station<b>FreeRTOS</b></a></nav></div>
+</article>
+</body>
+</html>

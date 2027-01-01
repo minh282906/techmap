@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gazebo | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho robot tập ngã trong máy tính trước.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/gazebo.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/gazebo.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gazebo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Gazebo | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho robot tập ngã trong máy tính trước.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/gazebo.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">Gazebo</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gazebo</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/gazebo/gazebo-original.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ガゼボ</p>
+      <p class="lead">Cho robot tập ngã trong máy tính trước.</p>
+<p class="open-app"><a href="../#doc-gazebo">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gazebo.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Dựng robot và thế giới ảo có trọng lực, va chạm, camera, lidar. Thử thuật toán trong đó trước, robot thật khỏi đâm tường.</p>
+      <section><h2>Lịch sử</h2><p>Bắt đầu năm 2002 ở Đại học Nam California. Bản cũ, nay gọi là Gazebo Classic, dừng hỗ trợ tháng 1/2025. Bản viết lại từng mang tên Ignition.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gazebo</a><p>Mở thế giới mẫu; Viết một thế giới; Nối với ROS 2</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Thế giới mô tả bằng file SDF: vật thể, khối lượng, ma sát, cảm biến. Engine vật lý tính từng bước thời gian nhỏ.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Chọn bản LTS khớp với bản ROS 2. Gặp lệnh <code>gazebo</code> hay <code>ign</code> là bài viết cũ, bản hiện tại dùng <code>gz</code>.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Thử robot khi chưa có phần cứng, chạy test tự động.</dd></div><div><dt>Không nên dùng khi</dt><dd>Mô phỏng mạch điện hay Arduino: công cụ như Wokwi, Tinkercad.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Mã nguồn mở, nối thẳng với ROS 2</li><li>Mô phỏng được nhiều loại cảm biến</li><li>Chạy không cần màn hình trong CI</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần máy khá, GPU tốt</li><li>Chạy đúng trong mô phỏng chưa chắc đúng ngoài đời</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Mô phỏng robot trong thế giới 3D</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>gz sim, SDF, Gazebo Classic, Ignition, Jetty, Harmonic, lidar, physics, mô phỏng, simulation</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://gazebosim.org" target="_blank" rel="noopener">gazebosim.org</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="ros.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>11</b></span><span>ROS 2</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Gazebo</h2>
+  <section class="lesson"><h2>Mở thế giới mẫu</h2><p><code>-s</code> chạy phần tính toán không cần cửa sổ, hợp cho server.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gz sim shapes.sdf
+gz sim -s shapes.sdf -v <i class="n">4</i></code></pre></figure></section><section class="lesson"><h2>Viết một thế giới</h2><p>Mặt đất, ánh sáng có thể thêm sau. Đây là một cái hộp nặng 1 kg rơi từ độ cao 2 m.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;sdf version=<i class="s">"1.10"</i>>
+  &lt;world name=<i class="s">"demo"</i>>
+    &lt;model name=<i class="s">"box"</i>>
+      &lt;pose><i class="n">0</i> <i class="n">0</i> <i class="n">2</i> <i class="n">0</i> <i class="n">0</i> <i class="n">0</i>&lt;/pose>
+      &lt;link name=<i class="s">"link"</i>>
+        &lt;inertial>&lt;mass><i class="n">1</i>&lt;/mass>&lt;/inertial>
+        &lt;collision name=<i class="s">"c"</i>>&lt;geometry>&lt;box>&lt;size><i class="n">1</i> <i class="n">1</i> <i class="n">1</i>&lt;/size>&lt;/box>&lt;/geometry>&lt;/collision>
+        &lt;visual name=<i class="s">"v"</i>>&lt;geometry>&lt;box>&lt;size><i class="n">1</i> <i class="n">1</i> <i class="n">1</i>&lt;/size>&lt;/box>&lt;/geometry>&lt;/visual>
+      &lt;/link>
+    &lt;/model>
+  &lt;/world>
+&lt;/sdf></code></pre></figure></section><section class="lesson"><h2>Nối với ROS 2</h2><p>Cầu nối chuyển tin qua lại, code điều khiển dùng chung cho robot ảo và robot thật.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ros2 run ros_gz_bridge parameter_bridge \
+  /cmd_vel@geometry_msgs/msg/<i class="t">Twist</i>@gz.msgs.<i class="t">Twist</i></code></pre></figure></section>
+      <nav class="turn"><a href="ros.html">Ga trước<b>ROS 2</b></a><a href="home-assistant.html">Ga sau<b>Home Assistant</b></a></nav></div>
+</article>
+</body>
+</html>

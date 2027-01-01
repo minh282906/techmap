@@ -174,6 +174,22 @@ const HISTORY = {
   passkey: ["WebAuthn thành chuẩn W3C năm 2019. Năm 2022 Apple, Google và Microsoft cùng cam kết hỗ trợ, tên passkey phổ biến từ đó.", "WebAuthn became a W3C standard in 2019. In 2022 Apple, Google and Microsoft jointly committed to support it, and the name passkey caught on."],
   bitwarden: ["Kyle Spearrin ra mắt năm 2016.", "Kyle Spearrin launched it in 2016."],
   hostinger: ["Bắt đầu tháng 11/2004 ở Kaunas, Litva với tên Hosting Media. Trụ sở nay ở Vilnius. Công cụ Hostinger Horizons đã gộp vào Hostinger AI Builder.", "It started in November 2004 in Kaunas, Lithuania, as Hosting Media and is now based in Vilnius. Its Hostinger Horizons tool has been merged into Hostinger AI Builder."],
+  arduino: ["Ra đời năm 2005 ở Ivrea, Ý, để sinh viên thiết kế làm được đồ điện tử. Tháng 10/2025 Qualcomm công bố thỏa thuận mua lại Arduino.", "Born in 2005 in Ivrea, Italy, so design students could build electronics. In October 2025 Qualcomm announced a deal to acquire Arduino."],
+  esp32: ["Espressif ra ESP8266 năm 2014, gây sốt vì quá rẻ. ESP32 ra năm 2016.", "Espressif released the ESP8266 in 2014, a hit for its tiny price. The ESP32 followed in 2016."],
+  "raspberry-pi": ["Máy đầu tiên bán tháng 2/2012, nhằm giúp trẻ em Anh học lập trình. Năm 2024 công ty niêm yết ở London.", "The first went on sale in February 2012 to help British children learn to code. The company listed in London in 2024."],
+  stm32: ["STMicroelectronics ra dòng STM32 năm 2007.", "STMicroelectronics launched the STM32 family in 2007."],
+  jetson: ["Board đầu tiên là Jetson TK1 năm 2014.", "The first board was the Jetson TK1 in 2014."],
+  "esp-idf": ["Espressif phát triển cùng ESP32 từ năm 2016. Bản 6.1 hiện hành đổi cách cài sang ESP-IDF Installation Manager.", "Espressif has developed it alongside the ESP32 since 2016. The current 6.1 release installs through the ESP-IDF Installation Manager."],
+  micropython: ["Damien George gọi vốn trên Kickstarter năm 2013 và phát hành năm 2014.", "Damien George funded it on Kickstarter in 2013 and released it in 2014."],
+  platformio: ["Ivan Kravets bắt đầu dự án năm 2014.", "Ivan Kravets started the project in 2014."],
+  freertos: ["Richard Barry viết năm 2003. AWS nhận quản lý dự án từ năm 2017.", "Richard Barry wrote it in 2003. AWS has looked after the project since 2017."],
+  zephyr: ["Linux Foundation công bố năm 2016, từ mã nguồn do Wind River góp.", "Announced by the Linux Foundation in 2016, based on code contributed by Wind River."],
+  ros: ["Bắt đầu năm 2007 từ nghiên cứu ở Stanford và phòng lab Willow Garage. ROS 2 viết lại từ đầu, bản đầu tiên ra cuối năm 2017.", "It began in 2007 with research at Stanford and the Willow Garage lab. ROS 2 is a rewrite, first released at the end of 2017."],
+  gazebo: ["Bắt đầu năm 2002 ở Đại học Nam California. Bản cũ, nay gọi là Gazebo Classic, dừng hỗ trợ tháng 1/2025. Bản viết lại từng mang tên Ignition.", "It began in 2002 at the University of Southern California. The old version, now called Gazebo Classic, reached end of life in January 2025. The rewrite was once named Ignition."],
+  "home-assistant": ["Paulus Schoutsen bắt đầu năm 2013. Từ năm 2024 dự án thuộc quỹ phi lợi nhuận Open Home Foundation.", "Paulus Schoutsen started it in 2013. Since 2024 it has belonged to the non-profit Open Home Foundation."],
+  esphome: ["Otto Winter bắt đầu năm 2018. Nay thuộc Open Home Foundation, cùng nhà với Home Assistant.", "Otto Winter started it in 2018. It now belongs to the Open Home Foundation, like Home Assistant."],
+  "node-red": ["Nick O'Leary và Dave Conway-Jones làm ra ở IBM năm 2013. Nay là dự án của OpenJS Foundation.", "Nick O'Leary and Dave Conway-Jones created it at IBM in 2013. It is now an OpenJS Foundation project."],
+  kicad: ["Jean-Pierre Charras phát hành lần đầu năm 1992. CERN từng góp nhiều công sức và kinh phí.", "Jean-Pierre Charras first released it in 1992. CERN later contributed much work and funding."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -408,6 +424,17 @@ const SAME_JOB = [
   ]]]
 ];
 const TABLES = {
+  "arduino": [["Chọn board nào", "Choosing a board", [
+    ["Arduino UNO", "Học từ đầu, cắm thử cảm biến, không cần mạng.", "Starting out, trying sensors, no network needed."],
+    ["ESP32", "Cần Wi-Fi hoặc Bluetooth, chạy pin.", "Wi-Fi or Bluetooth, running on battery."],
+    ["Raspberry Pi Pico", "Rẻ, hợp với MicroPython, không chạy Linux.", "Cheap and good with MicroPython; doesn't run Linux."],
+    ["STM32 Nucleo", "Muốn đi làm nghề nhúng, làm sản phẩm.", "Aiming at embedded work or real products."],
+    ["Raspberry Pi 5", "Cần Linux, màn hình, camera, nhiều chương trình.", "Linux, a screen, cameras, many programs."],
+    ["NVIDIA Jetson", "Cần chạy model AI nhìn hình ngay tại chỗ.", "Running vision AI on the device."]
+  ]], ["Vi điều khiển khác máy tính nhỏ", "Microcontroller or small computer", [
+    ["Vi điều khiển", "Một chương trình, bật là chạy, rất ít điện: Arduino, ESP32, STM32, Pico.", "One program, starts instantly, very little power: Arduino, ESP32, STM32, Pico."],
+    ["Máy tính nhỏ", "Chạy Linux, nhiều chương trình, phải tắt đúng cách: Raspberry Pi, Jetson.", "Runs Linux and many programs and must be shut down properly: Raspberry Pi, Jetson."]
+  ]]],
   "burpsuite": [["Ngành bảo mật chia thế nào", "How the security field is divided", [
     ["An toàn thông tin", "Khái niệm rộng nhất: giữ thông tin bí mật, đúng và luôn dùng được, kể cả giấy tờ.", "The widest idea: keeping information secret, correct and available, paper included."],
     ["An ninh mạng", "Phần lo cho hệ thống, mạng và dữ liệu số. Ngoài đời hai tên hay dùng lẫn.", "The part covering systems, networks and digital data. People often mix the two names."],
@@ -894,6 +921,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",
   "Mới học, máy nào cũng được": "Learning, on any computer", "Windows, cần desktop Linux mượt": "Windows, smooth Linux desktop", "Windows Pro, chạy nền, viết script": "Windows Pro, background or scripted", "Windows, chỉ cần gõ lệnh Linux": "Windows, Linux commands only", "Mac, cần Windows": "Mac, needs Windows", "Một máy để riêng làm server": "A spare machine as a server", "Cả nhóm cần máy ảo giống nhau": "A team needing identical machines",
   "App điện thoại": "Phone app", "Mang việc qua lại": "Moving work across", "Codex CLI, extension IDE": "Codex CLI, IDE extension", "App ChatGPT trên máy tính": "ChatGPT desktop app", "Codex Cloud trên web, điện thoại": "Codex Cloud on web and phone", "Nên chọn": "Which to choose",

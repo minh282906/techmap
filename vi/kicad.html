@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiCad | Bản đồ công nghệ</title>
+  <meta name="description" content="Từ mớ dây lằng nhằng thành bo mạch thật.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/kicad.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/kicad.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kicad.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="KiCad | Bản đồ công nghệ">
+  <meta property="og:description" content="Từ mớ dây lằng nhằng thành bo mạch thật.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/kicad.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">KiCad</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>KiCad</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/kicad.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キキャド</p>
+      <p class="lead">Từ mớ dây lằng nhằng thành bo mạch thật.</p>
+<p class="open-app"><a href="../#doc-kicad">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kicad.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Vẽ sơ đồ nguyên lý rồi sắp linh kiện và đi dây trên bo mạch in. Xuất ra bộ file để đặt xưởng làm mạch thật.</p>
+      <section><h2>Lịch sử</h2><p>Jean-Pierre Charras phát hành lần đầu năm 1992. CERN từng góp nhiều công sức và kinh phí.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng KiCad</a><p>Từ ý tưởng tới mạch; Xuất file bằng dòng lệnh; Lỗi người mới hay gặp</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Mỗi linh kiện có ký hiệu trong sơ đồ và footprint là hình chân hàn trên mạch. ERC kiểm tra sơ đồ, DRC kiểm tra khoảng cách đường mạch.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Nhập luật của xưởng vào DRC trước khi đi dây. In mạch ra giấy tỉ lệ 1:1 rồi đặt thử linh kiện lên trước khi đặt làm.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Chuyển mạch cắm thử thành bo mạch thật.</dd></div><div><dt>Không nên dùng khi</dt><dd>Mới lắp vài linh kiện: bảng cắm thử là đủ.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Miễn phí, không giới hạn kích thước mạch</li><li>Xem mạch 3D trước khi đặt làm</li><li>Chạy trên Windows, macOS, Linux</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần học cách đi dây đúng</li><li>Làm việc nhóm trực tuyến kém bản trả phí</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Phần mềm vẽ mạch điện mã nguồn mở</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>PCB, schematic, Gerber, footprint, EDA, Altium, Eagle, EasyEDA, bo mạch in, kicad-cli</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.kicad.org" target="_blank" rel="noopener">docs.kicad.org</a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng KiCad</h2>
+  <section class="lesson"><h2>Từ ý tưởng tới mạch</h2><p>Mỗi bước kiểm tra xong mới sang bước sau.</p><figure><figcaption>KiCad</figcaption><pre tabindex="0"><code>1. Schematic   place symbols, draw connections, run ERC
+2. Footprints  choose the real package for each part
+3. PCB         place parts, route traces, run DRC
+4. 3D view     look for parts that collide
+5. Gerber      export and send to the factory</code></pre></figure></section><section class="lesson"><h2>Xuất file bằng dòng lệnh</h2><p>Chạy được trong CI, nên file gửi xưởng luôn khớp với bản trong Git.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kicad-cli sch erc board.kicad_sch
+kicad-cli pcb drc board.kicad_pcb
+kicad-cli pcb <i class="k">export</i> gerbers -o gerber/ board.kicad_pcb
+kicad-cli pcb <i class="k">export</i> drill -o gerber/ board.kicad_pcb</code></pre></figure></section><section class="lesson"><h2>Lỗi người mới hay gặp</h2><p>Kiểm tra lại danh sách này trước khi bấm đặt hàng.</p><figure><figcaption>KiCad</figcaption><pre tabindex="0"><code>No capacitor (100 nF) next to each chip's power pin
+Power traces too thin
+Connector mirrored because it was seen from the wrong side
+No test points, no mounting holes</code></pre></figure></section>
+      <nav class="turn"><a href="node-red.html">Ga trước<b>Node-RED</b></a></nav></div>
+</article>
+</body>
+</html>

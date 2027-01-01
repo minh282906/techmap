@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROS 2 | Tech map</title>
+  <meta name="description" content="So a robot's parts can talk to each other.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ros.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ros.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ros.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ROS 2 | Tech map">
+  <meta property="og:description" content="So a robot's parts can talk to each other.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ros.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">ROS 2</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ROS 2</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/ros.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロス・ツー</p>
+      <p class="lead">So a robot's parts can talk to each other.</p>
+<p class="open-app"><a href="../?lang=en#doc-ros">Open this station on the tech map</a> <a href="../vi/ros.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Splits a robot into small programs: reading the camera, building a map, driving the wheels. ROS carries messages between them and comes with a great many packages.</p>
+      <section><h2>History</h2><p>It began in 2007 with research at Stanford and the Willow Garage lab. ROS 2 is a rewrite, first released at the end of 2017.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ROS 2</a><p>Trying two ready-made nodes; Writing a node; Seeing what the robot says</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each program is a node. One node publishes messages on a topic and any interested node listens, so you can replace one part without touching the rest.</p></section>
+      <section><h2>In practice</h2><p>Choose an LTS release: Lyrical (supported to May 2031) or Jazzy (to May 2029). Articles about ROS 1 use different commands, because support for ROS 1 ended in May 2025.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Robots with many sensors, self-driving vehicles and research.</dd></div><div><dt>Avoid it when</dt><dd>Line followers and small robots with one microcontroller: Arduino or ESP32.</dd></div><div><dt>Note</dt><dd>Operating System is in the name, but it isn't one. It runs on Linux.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The common standard in robotics research</li><li>Mapping, navigation and robot arms ready to use</li><li>Easy to view and record data</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many concepts, hard at first</li><li>Works best on the matching Ubuntu version</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Robotics middleware</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Robot Operating System, node, topic, rclpy, colcon, Jazzy, Lyrical, Humble, Nav2, MoveIt, RViz, DDS, ROS 1</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.ros.org" target="_blank" rel="noopener">docs.ros.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>31</b></span><span>C++</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="gazebo.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>12</b></span><span>Gazebo</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ROS 2</h2>
+  <section class="lesson"><h2>Trying two ready-made nodes</h2><p>Open two terminals. One talks, the other listens.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>source /opt/ros/lyrical/setup.bash
+ros2 run demo_nodes_cpp talker
+<i class="c"># second terminal</i>
+source /opt/ros/lyrical/setup.bash
+ros2 run demo_nodes_py listener</code></pre></figure></section><section class="lesson"><h2>Writing a node</h2><p>This node sends a speed command ten times a second. A robot listening to <code>/cmd_vel</code> will drive forward.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> rclpy
+<i class="k">from</i> rclpy.node <i class="k">import</i> <i class="t">Node</i>
+<i class="k">from</i> geometry_msgs.msg <i class="k">import</i> <i class="t">Twist</i>
+<i class="k">class</i> <i class="f">Drive</i>(<i class="t">Node</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>):
+        <i class="f">super</i>().<i class="f">__init__</i>(<i class="s">'drive'</i>)
+        <i class="k">self</i>.pub = <i class="k">self</i>.<i class="f">create_publisher</i>(<i class="t">Twist</i>, <i class="s">'/cmd_vel'</i>, <i class="n">10</i>)
+        <i class="k">self</i>.<i class="f">create_timer</i>(<i class="n">0.1</i>, <i class="k">self</i>.tick)
+    <i class="k">def</i> <i class="f">tick</i>(<i class="k">self</i>):
+        msg = <i class="f">Twist</i>()
+        msg.linear.x = <i class="n">0.2</i>   <i class="c"># metres per second</i>
+        <i class="k">self</i>.pub.<i class="f">publish</i>(msg)
+rclpy.<i class="f">init</i>()
+rclpy.<i class="f">spin</i>(<i class="f">Drive</i>())</code></pre></figure></section><section class="lesson"><h2>Seeing what the robot says</h2><p>Record the data and replay it at home without the robot.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ros2 topic list
+ros2 topic echo /cmd_vel
+ros2 bag record -a
+ros2 bag play &lt;folder></code></pre></figure></section>
+      <nav class="turn"><a href="zephyr.html">Previous station<b>Zephyr</b></a><a href="gazebo.html">Next station<b>Gazebo</b></a></nav></div>
+</article>
+</body>
+</html>

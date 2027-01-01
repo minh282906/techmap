@@ -371,6 +371,11 @@ const VERSUS = {
   "wireguard/tailscale": ["Vài máy, muốn tự làm chủ hoàn toàn","Nhiều thiết bị, muốn chạy ngay","A few machines under your full control","Many devices, working right away"],
   "passkey/bitwarden": ["Web hỗ trợ passkey thì dùng trước","Vẫn còn nhiều web chỉ nhận mật khẩu","Use it first wherever a site supports it","Many sites still accept only passwords"],
   "digitalocean/hostinger": ["VPS và dịch vụ cho lập trình viên, trả theo giờ","Web WordPress, cần tên miền và email kèm theo","Servers and developer services billed by the hour","A WordPress site with domain and email included"],
+  "arduino/esp32": ["Mới học, dự án nhỏ không cần mạng","Cần Wi-Fi, Bluetooth, chip mạnh hơn","You're learning and need no network","You need Wi-Fi, Bluetooth or more power"],
+  "esp32/raspberry-pi": ["Một việc nhỏ, chạy pin, bật là chạy","Cần Linux, camera, database, nhiều chương trình","One small job on battery, on instantly","Linux, cameras, databases, many programs"],
+  "arduino/micropython": ["Cần nhanh, nhiều thư viện cảm biến","Đã biết Python, muốn thử từng dòng","You want speed and many sensor libraries","You know Python and want to try line by line"],
+  "freertos/zephyr": ["Cần nhân nhỏ, tự chọn phần còn lại","Cần sẵn driver, Bluetooth, mạng, bảo mật","You want a small kernel and choose the rest","You want drivers, Bluetooth, networking and security included"],
+  "n8n/node-red": ["Nối dịch vụ web, có AI","Nối thiết bị, MQTT, máy trong xưởng","Connecting web services, with AI","Connecting devices, MQTT and machines"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -745,6 +750,7 @@ const LINKS = {
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
   base: {
+    "esp-idf": "freertos", "node-red": "nodejs",
     "tailscale": "wireguard", "auth0": "oauth", "keycloak": "oauth",
     "msys2": "windows",
     "opentofu": "terraform", "gunicorn": "python", "kong": "nginx", "coolify": "docker", "argocd": "kubernetes",
@@ -762,6 +768,7 @@ const LINKS = {
   },
   cloud: { "dynamodb": "aws", "bigquery": "gcp" },
   tool: {
+    "esp-idf": "esp32 c", "esphome": "esp32 home-assistant", "micropython": "esp32 python", "platformio": "arduino esp32 stm32 vscode", "gazebo": "ros", "jetson": "cuda tensorrt", "freertos": "c", "zephyr": "c", "ros": "python cpp", "arduino": "cpp", "raspberry-pi": "linux python", "stm32": "c",
     "nmap": "kali", "metasploit": "kali", "burpsuite": "kali", "sqlmap": "kali", "wireshark": "kali", "hashcat": "kali", "ghidra": "kali", "codeql": "github", "trivy": "docker kubernetes", "gitleaks": "git", "fail2ban": "linux", "wireguard": "linux", "letsencrypt": "nginx apache",
     "mcp": "claude-code claude-desktop chatgpt cursor",
     "wsl": "windows linux", "windows-terminal": "windows", "chocolatey": "windows", "flatpak": "linux",
@@ -775,9 +782,9 @@ const LINKS = {
 // Hãng đang sở hữu hoặc trực tiếp làm ra các ga này, tháng 1/2027. Hiện ở trang "Đọc kỹ".
 // Dự án đã giao cho quỹ độc lập thì không tính: React, PyTorch, Kubernetes, gRPC, MCP.
 const MAKERS = {
-  "Amazon": "aws dynamodb kiro",
+  "Amazon": "aws dynamodb kiro freertos",
   "Google": "gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
-  "Microsoft": "windows azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli",
+  "Microsoft": "windows azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
   "Apple": "macos ios swift swiftui swiftpm xcode app-store safari",
   "Meta": "llama muse-glimmer muse muse-agent",
   "OpenAI": "chatgpt codex openai-api gpt-oss dots",
@@ -786,7 +793,7 @@ const MAKERS = {
   "Alibaba": "alibaba-cloud model-studio qwen qwen-code",
   "Adobe": "photoshop illustrator xd",
   "Autodesk": "maya 3dsmax",
-  "NVIDIA": "cuda cudnn tensorrt",
+  "NVIDIA": "cuda cudnn tensorrt jetson",
   "Oracle": "oracle-cloud oracle-db mysql java virtualbox",
   "IBM": "ibm-cloud redhat ansible terraform vault",
   "JetBrains": "jetbrains kotlin ktor kmp",
@@ -800,6 +807,8 @@ const MAKERS = {
 
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
 const PEERS = [
+  ["arduino", "esp32", "raspberry-pi", "stm32", "jetson"],
+  ["arduino", "esp-idf", "micropython", "platformio", "esphome"],
   ["semgrep", "codeql", "snyk", "trivy", "sonarqube"],
   ["oauth", "passkey", "keycloak", "auth0"],
   ["python", "javascript", "typescript", "php", "ruby", "lua", "perl"],

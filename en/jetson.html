@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIDIA Jetson | Tech map</title>
+  <meta name="description" content="Lets robots and cameras see for themselves.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jetson.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jetson.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jetson.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="NVIDIA Jetson | Tech map">
+  <meta property="og:description" content="Lets robots and cameras see for themselves.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jetson.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">NVIDIA Jetson</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NVIDIA Jetson</h1></div>
+      <p class="kana" lang="ja">ジェットソン</p>
+      <p class="lead">Lets robots and cameras see for themselves.</p>
+<p class="open-app"><a href="../?lang=en#doc-jetson">Open this station on the tech map</a> <a href="../vi/jetson.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Linux boards with an NVIDIA GPU for robots, smart cameras and self-driving machines. They run CUDA and TensorRT just like a server.</p>
+      <section><h2>History</h2><p>The first board was the Jetson TK1 in 2014.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Jetson</a><p>Checking the machine; Detecting objects from a camera; Choosing a model</p></li></ol></section>
+      <section><h2>How it works</h2><p>The CPU and GPU share memory, so camera images reach the model without being copied around. JetPack bundles Linux, CUDA, cuDNN and TensorRT.</p></section>
+      <section><h2>In practice</h2><p>Convert models to TensorRT and lower the precision to INT8 or FP16 for speed. Check which JetPack version a library needs before installing.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Recognising images straight from a camera, and robots that must react quickly.</dd></div><div><dt>Avoid it when</dt><dd>A small server or switching things on and off: Raspberry Pi or ESP32.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs AI on the device with no network</li><li>Shares tools with other NVIDIA GPUs</li><li>Ranges from small to very powerful</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Costs far more than a Raspberry Pi</li><li>Tied to specific JetPack versions</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Edge AI computer</dd></div><div><dt>License</dt><dd>Commercial</dd></div><div><dt>Technical keywords</dt><dd>Jetson Orin Nano, AGX Orin, Jetson Thor, JetPack, edge AI, CUDA, TensorRT, robot</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.nvidia.com/embedded-computing" target="_blank" rel="noopener">developer.nvidia.com/embedded-computing</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a><a href="tensorrt.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></dd></div><div><dt>Also from NVIDIA</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a><a href="cudnn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>23</b></span><span>cuDNN</span></a><a href="tensorrt.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Jetson</h2>
+  <section class="lesson"><h2>Checking the machine</h2><p><code>tegrastats</code> prints CPU, GPU, RAM use and temperature.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/nv_tegra_release
+sudo tegrastats</code></pre></figure></section><section class="lesson"><h2>Detecting objects from a camera</h2><p>An example with Ultralytics YOLO. Exporting to TensorRT takes a few minutes the first time.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> ultralytics <i class="k">import</i> YOLO
+<i class="f">YOLO</i>(<i class="s">"yolo11n.pt"</i>).<i class="f">export</i>(format=<i class="s">"engine"</i>, half=<i class="k">True</i>)
+model = <i class="f">YOLO</i>(<i class="s">"yolo11n.engine"</i>)
+<i class="k">for</i> r <i class="k">in</i> model.<i class="f">predict</i>(source=<i class="n">0</i>, stream=<i class="k">True</i>):
+    <i class="f">print</i>([model.names[<i class="f">int</i>(c)] <i class="k">for</i> c <i class="k">in</i> r.boxes.cls])</code></pre></figure></section><section class="lesson"><h2>Choosing a model</h2><p>Figures from NVIDIA's site. Higher models cost much more.</p><figure><figcaption>NVIDIA Jetson</figcaption><pre tabindex="0"><code>Orin Nano   up to 67 TOPS    learning, one camera
+Orin NX     up to 157 TOPS   drones, several cameras
+AGX Orin    up to 275 TOPS   robots, vehicles
+AGX Thor    2070 FP4 TFLOPS  humanoid robots, large models</code></pre></figure></section>
+      <nav class="turn"><a href="stm32.html">Previous station<b>STM32</b></a><a href="esp-idf.html">Next station<b>ESP-IDF</b></a></nav></div>
+</article>
+</body>
+</html>

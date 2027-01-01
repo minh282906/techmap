@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESPHome | Tech map</title>
+  <meta name="description" content="A few lines of YAML become a smart device.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/esphome.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/esphome.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/esphome.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ESPHome | Tech map">
+  <meta property="og:description" content="A few lines of YAML become a smart device.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/esphome.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">ESPHome</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ESPHome</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/esphome.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イーエスピーホーム</p>
+      <p class="lead">A few lines of YAML become a smart device.</p>
+<p class="open-app"><a href="../?lang=en#doc-esphome">Open this station on the tech map</a> <a href="../vi/esphome.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Describe the board and sensors in a YAML file, and ESPHome generates firmware for the ESP32 and several other chips. Home Assistant spots the device at once.</p>
+      <section><h2>History</h2><p>Otto Winter started it in 2018. It now belongs to the Open Home Foundation, like Home Assistant.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ESPHome</a><p>A temperature sensor; Flashing the board; A button that drives a relay</p></li></ol></section>
+      <section><h2>How it works</h2><p>ESPHome turns YAML into C++, compiles and flashes it. The first time uses USB; after that it goes over Wi-Fi.</p></section>
+      <section><h2>In practice</h2><p>Keep passwords in <code>secrets.yaml</code>. Set an encryption key for the API and a password for OTA so nobody on your network can overwrite the device.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Home-made sensors, switches and displays.</dd></div><div><dt>Avoid it when</dt><dd>Products for sale or lots of custom logic: ESP-IDF.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No C++ needed</li><li>Updates over Wi-Fi</li><li>Hundreds of sensors supported</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex logic gets messy in YAML</li><li>Mostly suited to Home Assistant</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Firmware generator</dd></div><div><dt>License</dt><dd>GPL-3.0 and MIT</dd></div><div><dt>Technical keywords</dt><dd>ESP32, ESP8266, RP2040, YAML, OTA, Home Assistant, smart home, nhà thông minh, firmware</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://esphome.io" target="_blank" rel="noopener">esphome.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="esp32.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>02</b></span><span>ESP32</span></a><a href="home-assistant.html"><span style="--c:#347293" class="code" aria-hidden="true">R<b>13</b></span><span>Home Assistant</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ESPHome</h2>
+  <section class="lesson"><h2>A temperature sensor</h2><p>A DHT22 sensor on GPIO 4, read every minute.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>esphome:
+  name: bedroom
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+api:
+ota:
+  - platform: esphome
+    password: !secret ota_password
+logger:
+sensor:
+  - platform: dht
+    pin: GPIO4
+    model: DHT22
+    temperature:
+      name: <i class="t">Temperature</i>
+    humidity:
+      name: <i class="t">Humidity</i>
+    update_interval: 60s</code></pre></figure></section><section class="lesson"><h2>Flashing the board</h2><p>Use a USB cable the first time. Later it finds the device on the network.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install esphome
+esphome run bedroom.yaml
+esphome logs bedroom.yaml</code></pre></figure></section><section class="lesson"><h2>A button that drives a relay</h2><p>The rule runs on the device itself, even offline. Mains voltage is dangerous, so leave that wiring to an electrician.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>switch:
+  - platform: gpio
+    pin: GPIO5
+    id: relay
+    name: <i class="t">Lamp</i>
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO18
+      mode: INPUT_PULLUP
+      inverted: <i class="k">true</i>
+    name: <i class="t">Button</i>
+    on_press:
+      - <i class="k">switch</i>.toggle: relay</code></pre></figure></section>
+      <nav class="turn"><a href="home-assistant.html">Previous station<b>Home Assistant</b></a><a href="node-red.html">Next station<b>Node-RED</b></a></nav></div>
+</article>
+</body>
+</html>

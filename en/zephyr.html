@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zephyr | Tech map</title>
+  <meta name="description" content="One codebase, more than a thousand boards.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/zephyr.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/zephyr.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zephyr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Zephyr | Tech map">
+  <meta property="og:description" content="One codebase, more than a thousand boards.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/zephyr.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-nhung">Embedded & IoT</a><span aria-current="page">Zephyr</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zephyr</h1></div>
+      <p class="kana" lang="ja">ゼファー</p>
+      <p class="lead">One codebase, more than a thousand boards.</p>
+<p class="open-app"><a href="../?lang=en#doc-zephyr">Open this station on the tech map</a> <a href="../vi/zephyr.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An RTOS that includes drivers, Bluetooth, networking, file systems and remote updates. Write once and move to another board by changing its name at build time.</p>
+      <section><h2>History</h2><p>Announced by the Linux Foundation in 2016, based on code contributed by Wind River.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Zephyr</a><p>Downloading and building; Code that fits any board; Choosing features</p></li></ol></section>
+      <section><h2>How it works</h2><p>Devicetree describes the hardware in its own file, and Kconfig chooses which features go in. Code refers to names such as <code>led0</code>, so it doesn't depend on the board.</p></section>
+      <section><h2>In practice</h2><p>Start from the LTS release for products. Use <code>native_sim</code> to run without a board.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Long-lived IoT products that run on several kinds of chip.</dd></div><div><dt>Avoid it when</dt><dd>Learning or weekend projects: Arduino or MicroPython.</dd></div><div><dt>Note</dt><dd>Zephyr is also the name of a test tool and other libraries, which are unrelated.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Supports more than 1,200 boards</li><li>Many chip makers contribute</li><li>Takes security seriously</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to learn: Devicetree, Kconfig, west</li><li>Heavier than FreeRTOS</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Real-time operating system (RTOS)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>RTOS, west, Devicetree, Kconfig, Bluetooth LE, Linux Foundation, Nordic, nRF Connect</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.zephyrproject.org" target="_blank" rel="noopener">docs.zephyrproject.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Zephyr when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="freertos.html"><span class="code" aria-hidden="true">R<b>09</b></span><span>FreeRTOS</span></a></th>
+        <td data-l="Pick Zephyr when">You want drivers, Bluetooth, networking and security included</td><td data-l="Pick FreeRTOS when">You want a small kernel and choose the rest</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Zephyr</h2>
+  <section class="lesson"><h2>Downloading and building</h2><p><code>west</code> handles downloading, building and flashing. Create a Python virtual environment first.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install west
+west init -m https://github.com/zephyrproject-rtos/zephyr ~/zephyrproject
+cd ~/zephyrproject
+west update
+west packages pip --install
+west sdk install
+cd zephyr
+west build -p always -b &lt;your-board-name> samples/basic/blinky
+west flash</code></pre></figure></section><section class="lesson"><h2>Code that fits any board</h2><p><code>led0</code> is defined in each board's Devicetree.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;zephyr/kernel.h>
+#include &lt;zephyr/drivers/gpio.h>
+<i class="k">static</i> <i class="k">const</i> <i class="k">struct</i> gpio_dt_spec led = <i class="f">GPIO_DT_SPEC_GET</i>(<i class="f">DT_ALIAS</i>(led0), gpios);
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>)
+{
+    <i class="f">gpio_pin_configure_dt</i>(&amp;led, GPIO_OUTPUT_ACTIVE);
+    <i class="k">while</i> (<i class="n">1</i>) {
+        <i class="f">gpio_pin_toggle_dt</i>(&amp;led);
+        <i class="f">k_msleep</i>(<i class="n">500</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Choosing features</h2><p><code>prj.conf</code> turns on only what you need; the rest stays out of the firmware.</p><figure><figcaption>Zephyr</figcaption><pre tabindex="0"><code>CONFIG_GPIO=y
+CONFIG_LOG=y
+CONFIG_BT=y
+CONFIG_BT_PERIPHERAL=y</code></pre></figure></section>
+      <nav class="turn"><a href="freertos.html">Previous station<b>FreeRTOS</b></a><a href="ros.html">Next station<b>ROS 2</b></a></nav></div>
+</article>
+</body>
+</html>

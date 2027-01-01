@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIDIA Jetson | Bản đồ công nghệ</title>
+  <meta name="description" content="Cho robot và camera tự nhìn, tự hiểu.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/jetson.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jetson.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jetson.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="NVIDIA Jetson | Bản đồ công nghệ">
+  <meta property="og:description" content="Cho robot và camera tự nhìn, tự hiểu.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/jetson.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#347293">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-nhung">Nhúng & IoT</a><span aria-current="page">NVIDIA Jetson</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NVIDIA Jetson</h1></div>
+      <p class="kana" lang="ja">ジェットソン</p>
+      <p class="lead">Cho robot và camera tự nhìn, tự hiểu.</p>
+<p class="open-app"><a href="../#doc-jetson">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jetson.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Board Linux có GPU của NVIDIA, dùng cho robot, camera thông minh, xe tự hành. Chạy được CUDA và TensorRT như trên máy chủ.</p>
+      <section><h2>Lịch sử</h2><p>Board đầu tiên là Jetson TK1 năm 2014.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jetson</a><p>Kiểm tra máy; Nhận diện vật thể từ camera; Chọn bản nào</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>CPU và GPU dùng chung bộ nhớ, nên ảnh từ camera tới model không phải chép qua lại. JetPack gồm Linux, CUDA, cuDNN và TensorRT.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Đổi model sang TensorRT và giảm độ chính xác số xuống INT8 hoặc FP16 để chạy nhanh hơn. Xem phiên bản JetPack mà thư viện cần trước khi cài.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Nhận diện hình ảnh trực tiếp từ camera, robot cần xử lý nhanh.</dd></div><div><dt>Không nên dùng khi</dt><dd>Chỉ cần server nhỏ hoặc bật tắt thiết bị: Raspberry Pi, ESP32.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Chạy AI ngay trên thiết bị, không cần mạng</li><li>Dùng chung công cụ với GPU NVIDIA</li><li>Có từ bản nhỏ tới bản rất mạnh</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Đắt hơn Raspberry Pi nhiều</li><li>Phụ thuộc phiên bản JetPack</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Máy tính nhỏ có GPU để chạy AI tại chỗ</dd></div><div><dt>License</dt><dd>Thương mại</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Jetson Orin Nano, AGX Orin, Jetson Thor, JetPack, edge AI, CUDA, TensorRT, robot</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://developer.nvidia.com/embedded-computing" target="_blank" rel="noopener">developer.nvidia.com/embedded-computing</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a><a href="tensorrt.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></dd></div><div><dt>Cùng hãng NVIDIA</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a><a href="cudnn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>23</b></span><span>cuDNN</span></a><a href="tensorrt.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Jetson</h2>
+  <section class="lesson"><h2>Kiểm tra máy</h2><p><code>tegrastats</code> in ra mức dùng CPU, GPU, RAM và nhiệt độ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/nv_tegra_release
+sudo tegrastats</code></pre></figure></section><section class="lesson"><h2>Nhận diện vật thể từ camera</h2><p>Ví dụ với YOLO của Ultralytics. Lần đầu xuất model sang TensorRT mất vài phút.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> ultralytics <i class="k">import</i> YOLO
+<i class="f">YOLO</i>(<i class="s">"yolo11n.pt"</i>).<i class="f">export</i>(format=<i class="s">"engine"</i>, half=<i class="k">True</i>)
+model = <i class="f">YOLO</i>(<i class="s">"yolo11n.engine"</i>)
+<i class="k">for</i> r <i class="k">in</i> model.<i class="f">predict</i>(source=<i class="n">0</i>, stream=<i class="k">True</i>):
+    <i class="f">print</i>([model.names[<i class="f">int</i>(c)] <i class="k">for</i> c <i class="k">in</i> r.boxes.cls])</code></pre></figure></section><section class="lesson"><h2>Chọn bản nào</h2><p>Số liệu theo trang NVIDIA, bản cao hơn thì giá cũng cao hơn nhiều.</p><figure><figcaption>NVIDIA Jetson</figcaption><pre tabindex="0"><code>Orin Nano   up to 67 TOPS    learning, one camera
+Orin NX     up to 157 TOPS   drones, several cameras
+AGX Orin    up to 275 TOPS   robots, vehicles
+AGX Thor    2070 FP4 TFLOPS  humanoid robots, large models</code></pre></figure></section>
+      <nav class="turn"><a href="stm32.html">Ga trước<b>STM32</b></a><a href="esp-idf.html">Ga sau<b>ESP-IDF</b></a></nav></div>
+</article>
+</body>
+</html>
