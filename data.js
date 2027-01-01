@@ -673,7 +673,11 @@ const STAGES = [
         T("pi-roam", "Pi Roam", "Chỗ làm việc chung của nhiều người với AI agent", "Của Earendil, nhóm làm ra Pi, đang là bản alpha. Một server chạy trên máy của bạn, mở bằng app hoặc trình duyệt, cả trên điện thoại. Mời người khác vào cùng làm với agent. Mở ra là viết code được, thêm plugin thì làm được việc khác.",
           ["Nhiều người cùng xem và làm trong một phiên", "Hội thoại, tài liệu, mật khẩu nằm trên máy của bạn", "Mã nguồn mở, agent tự viết được plugin cho nó"],
           ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
-          "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi.")
+          "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi."),
+        T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
+          ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
+          ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
+          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model.")
       ]],
       ["App chat, hỏi đáp tài liệu", [
         T("gemini", "Gemini", "Trợ lý AI của Google, dùng ngay trên web", "Mở gemini.google.com là dùng, có cả app điện thoại và app desktop cho macOS, Windows. Hỏi đáp, đọc ảnh và file, tra cứu sâu, viết và xem thử trang web nhỏ trong Canvas. Lịch sử chat đồng bộ qua tài khoản Google.",
@@ -687,11 +691,7 @@ const STAGES = [
         T("gemini-notebook", "Gemini Notebook", "Hỏi đáp trên chính tài liệu của bạn, tên cũ là NotebookLM", "Web của Google: đưa PDF, Google Docs, trang web, video YouTube vào rồi hỏi. Câu trả lời dẫn về đúng đoạn trong nguồn. Từ tháng 7/2026, mỗi notebook có một máy tính trên cloud để viết và chạy code phân tích dữ liệu.",
           ["Trả lời có dẫn nguồn, dễ kiểm lại", "Đọc được nhiều tài liệu dài cùng lúc", "Biến tài liệu thành audio, video tóm tắt"],
           ["Phần chạy code mở cho gói trả phí trước", "Không tự viết từng ô code như Jupyter, Colab", "Tài liệu phải đưa lên Google"],
-          "Đọc tài liệu kỹ thuật, bài báo, đặc tả dài; hỏi nhanh trên file dữ liệu.", "Cần tự viết code và chạy lại được: Google Colab, Jupyter. Đưa hỏi đáp tài liệu vào app của mình: Gemini API, LlamaIndex.", "https://support.google.com/gemininotebook", "Chữ \"Notebook\" ở đây là sổ tài liệu. Notebook của Jupyter, Colab là file .ipynb gồm các ô code."),
-        T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
-          ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
-          ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
-          "Dùng nhiều hãng model, muốn thử và so trước khi chọn một cái cho app.", "Chỉ dùng một hãng, muốn trả gói tháng: Claude Desktop, ChatGPT.", "https://cherryai.com/docs/en/", "LM Studio: chạy model ngay trên máy. Cherry Studio: giao diện để nối tới model.")
+          "Đọc tài liệu kỹ thuật, bài báo, đặc tả dài; hỏi nhanh trên file dữ liệu.", "Cần tự viết code và chạy lại được: Google Colab, Jupyter. Đưa hỏi đáp tài liệu vào app của mình: Gemini API, LlamaIndex.", "https://support.google.com/gemininotebook", "Chữ \"Notebook\" ở đây là sổ tài liệu. Notebook của Jupyter, Colab là file .ipynb gồm các ô code.")
       ]],
       ["Dựng app bằng cách mô tả", [
         T("v0", "v0", "Tả giao diện, nhận code React của Vercel", "Gõ mô tả hoặc đưa ảnh, v0 dựng trang bằng Next.js, Tailwind CSS, shadcn/ui, cho xem ngay và đăng lên Vercel. Code lấy về dự án của bạn được.",
