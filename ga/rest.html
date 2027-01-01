@@ -6,9 +6,11 @@
   <title>REST | Bản đồ công nghệ</title>
   <meta name="description" content="Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rest.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="REST">
+  <meta property="og:title" content="REST | Bản đồ công nghệ">
   <meta property="og:description" content="Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rest.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>REST</h1></div>
       <p class="kana" lang="ja">レスト</p>
       <p class="lead">Cách phổ biến nhất để app hỏi server: mỗi thứ một địa chỉ, lấy bằng GET, tạo bằng POST.</p>
-<p class="open-app"><a href="../#doc-rest">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rest">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rest.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Mỗi thứ là một địa chỉ như /products/1, thao tác bằng GET, POST, PUT, DELETE, dữ liệu thường là JSON. REST là phong cách thiết kế, không phải phần mềm để cài.</p>
       <section><h2>Lịch sử</h2><p>Roy Fielding, một trong những người viết chuẩn HTTP, đặt ra tên REST trong luận án tiến sĩ năm 2000. Trước đó các hệ thống doanh nghiệp hay dùng SOAP với XML khá nặng. REST gọn hơn nên dần thành cách làm API phổ biến nhất trên web.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng REST</a><p>Một server REST nhỏ; Gọi thử bằng curl; Gửi lại có an toàn không</p></li></ol></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn REST khi">Người dùng là code thông thường</td><td data-l="Chọn MCP khi">Người dùng là app AI</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng REST</h2>
-<section class="lesson"><h2>Một server REST nhỏ</h2><p>Chạy bằng Node.js, không cần thư viện. Để ý mỗi việc trả một mã riêng: 200 lấy được, 201 đã tạo, 204 đã xóa, 404 không có. Dự án thật thì dùng framework như Express, FastAPI.</p><figure><figcaption>REST</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
+  <section class="lesson"><h2>Một server REST nhỏ</h2><p>Chạy bằng Node.js, không cần thư viện. Để ý mỗi việc trả một mã riêng: 200 lấy được, 201 đã tạo, 204 đã xóa, 404 không có. Dự án thật thì dùng framework như Express, FastAPI.</p><figure><figcaption>REST</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
 <i class="k">const</i> products = <i class="k">new</i> <i class="f">Map</i>([[<i class="n">1</i>, { id: <i class="n">1</i>, name: <i class="s">"Tea"</i>, price: <i class="n">30</i> }]]);
 <i class="k">let</i> nextId = <i class="n">2</i>;
 <i class="f">createServer</i>(<i class="k">async</i> (req, res) => {

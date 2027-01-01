@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache Airflow | Tech map</title>
+  <meta name="description" content="A foreman who says which job runs first and reruns what failed.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/airflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/airflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/airflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Apache Airflow | Tech map">
+  <meta property="og:description" content="A foreman who says which job runs first and reruns what failed.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/airflow.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Apache Airflow</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache Airflow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apacheairflow/apacheairflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アパッチエアフロー</p>
+      <p class="lead">A foreman who says which job runs first and reruns what failed.</p>
+<p class="open-app"><a href="../?lang=en#doc-airflow">Open this station on the tech map</a> <a href="../ga/airflow.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write workflows in Python: which step comes first, which follows and when they run. Failed steps are retried, and a web page shows every run. A common standard in data engineering.</p>
+      <section><h2>History</h2><p>Maxime Beauchemin started it at Airbnb in October 2014. It joined Apache in 2016, and version 3.0 came out in April 2025.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Airflow 3</a><p>A first workflow; Trying it locally; Filling in missed days</p></li></ol></section>
+      <section><h2>How it works</h2><p>Steps and their dependencies form a graph with no loops, called a DAG. The scheduler finds steps that are ready and hands them to workers, keeping state in a database.</p></section>
+      <section><h2>In practice</h2><p>Write each step so rerunning it gives the same result. Let Airflow coordinate and leave heavy work to a database or Spark. Don't pass large data through XCom.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Hourly or nightly data jobs that depend on each other.</dd></div><div><dt>Avoid it when</dt><dd>One nightly script: cron is enough. Linking office apps: n8n.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Workflows are code, so they live in Git and get reviewed</li><li>Connectors for most clouds and databases</li><li>Rerun exactly the day that failed</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Several components to operate</li><li>Not for work that needs an instant response</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Workflow orchestrator</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>DAG, task, operator, sensor, scheduler, executor, XCom, backfill, asset, provider</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener">airflow.apache.org/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Apache Airflow when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dbt.html"><span class="code" aria-hidden="true">D<b>22</b></span><span>dbt</span></a></th>
+        <td data-l="Pick Apache Airflow when">You schedule and connect all kinds of jobs</td><td data-l="Pick dbt when">You write transformations in SQL</td></tr><tr><th scope="row"><a href="n8n.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Pick Apache Airflow when">Data processing written in Python</td><td data-l="Pick n8n when">Connecting apps by dragging boxes</td></tr><tr><th scope="row"><a href="github-actions.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Pick Apache Airflow when">Scheduled data jobs</td><td data-l="Pick GitHub Actions when">Testing and releasing code on push</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Airflow 3</h2>
+  <section class="lesson"><h2>A first workflow</h2><p>Each <code>@task</code> function is a step. Passing one result into another declares the order.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> datetime <i class="k">import</i> datetime
+<i class="k">from</i> airflow.sdk <i class="k">import</i> dag, task
+@<i class="f">dag</i>(schedule=<i class="s">"@daily"</i>, start_date=<i class="f">datetime</i>(<i class="n">2026</i>, <i class="n">1</i>, <i class="n">1</i>), catchup=<i class="k">False</i>)
+<i class="k">def</i> <i class="f">daily_sales</i>():
+    @<i class="f">task</i>(retries=<i class="n">3</i>)
+    <i class="k">def</i> <i class="f">extract</i>():
+        <i class="k">return</i> [<i class="n">120</i>, <i class="n">80</i>, <i class="n">45</i>]
+    @task
+    <i class="k">def</i> <i class="f">summarize</i>(totals):
+        <i class="f">print</i>(<i class="s">"Revenue:"</i>, <i class="f">sum</i>(totals))
+    <i class="f">summarize</i>(<i class="f">extract</i>())
+<i class="f">daily_sales</i>()</code></pre></figure></section><section class="lesson"><h2>Trying it locally</h2><p><code>standalone</code> starts everything and prints a password. For learning only.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv tool install apache-airflow
+airflow standalone
+airflow dags test daily_sales</code></pre></figure></section><section class="lesson"><h2>Filling in missed days</h2><p>A backfill runs the workflow for each day in a range.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>airflow backfill create --dag-id daily_sales \
+  --from-date <i class="n">2026</i>-<i class="n">01</i>-<i class="n">01</i> --to-date <i class="n">2026</i>-<i class="n">01</i>-<i class="n">07</i></code></pre></figure></section>
+      <nav class="turn"><a href="spark.html">Previous station<b>Apache Spark</b></a><a href="dbt.html">Next station<b>dbt</b></a></nav></div>
+</article>
+</body>
+</html>

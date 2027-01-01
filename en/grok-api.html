@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok API | Tech map</title>
+  <meta name="description" content="Lets your code call xAI's Grok.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/grok-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grok-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grok-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Grok API | Tech map">
+  <meta property="og:description" content="Lets your code call xAI's Grok.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/grok-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Grok API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Grok API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グロック・エーピーアイ</p>
+      <p class="lead">Lets your code call xAI's Grok.</p>
+<p class="open-app"><a href="../?lang=en#doc-grok-api">Open this station on the tech map</a> <a href="../ga/grok-api.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Your code calls Grok models over HTTP or an SDK and pays per token. xAI suggests Grok 4.7 for both chat and code, with separate models for images, video and voice. The API accepts OpenAI-style calls.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Calling the Grok API</a><p>Choosing a model; Your first call; Making an image</p></li></ol></section>
+      <section><h2>Model generations</h2><dl><div><dt>Grok 2</dt><dd>On the API from Dec 2024.</dd></div><div><dt>Grok 3</dt><dd>On the API from Apr 2025.</dd></div><div><dt>Grok 4, 4.1 Fast</dt><dd>Out Jul 2025 and Nov 2025.</dd></div><div><dt>Grok 4.20</dt><dd>Out Mar 2026, still available.</dd></div><div><dt>Grok 4.3 to 4.6</dt><dd>Still available. 4.5 came out in Jul 2026, 4.6 in Aug 2026.</dd></div><div><dt>Grok Build 0.1</dt><dd>A coding model, closed on 19 Nov 2026.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The Grok API takes the same request shape as OpenAI, so you change only <code>base_url</code> and the key. The model knows nothing after its training date unless you turn on search tools in the request.</p></section>
+      <section><h2>In practice</h2><p>Keep the key in an <code>XAI_API_KEY</code> environment variable on the server, never in browser code or Git. Keep prompts under 200 thousand tokens, since crossing that bills the whole request at the higher rate.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Apps that need chat, code, or image and video generation from one API.</dd></div><div><dt>Avoid it when</dt><dd>A free tier to try: Gemini API. Data must stay on your machine: Ollama.</dd></div><div><dt>Note</dt><dd>Grok Build is a coding agent in the terminal. Grok API is for your code to call.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Works with the OpenAI library</li><li>Image, video and voice models</li><li>Output tokens cost little for its class</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You must add credit before calling</li><li>Fresh news needs search tools turned on</li><li>Prompts over 200 thousand tokens cost double</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>API for xAI's Grok models</dd></div><div><dt>License</dt><dd>Proprietary (pay per token)</dd></div><div><dt>Technical keywords</dt><dd>Grok 4.7, Responses API, xai-sdk, API key, token, image generation, voice, search tools</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.x.ai/docs/models" target="_blank" rel="noopener">docs.x.ai/docs/models</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Grok API to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="grok.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Use Grok API to">Put Grok inside the app you are building</td><td data-l="Use Grok Build to">Have an agent edit code in the terminal</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Grok API when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Pick Grok API when">You want images and video in one place with cheap output</td><td data-l="Pick OpenAI API when">You want a large community and more tiers to choose from</td></tr><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Pick Grok API when">You want to reuse code written for OpenAI</td><td data-l="Pick Gemini API when">You want a free tier, or need video and audio input</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Pick Grok API when">Your app also needs images, video or voice</td><td data-l="Pick Claude API when">Your app leans on code or multi-step agents</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Calling the Grok API</h2>
+  <section class="lesson"><h2>Choosing a model</h2><p>This list is from December 2026 and will age; the station's official link always has the latest.</p><figure><figcaption>Grok API</figcaption><pre tabindex="0"><code>grok-4.7                 chat and code, newest
+grok-4.6, grok-4.5       older, still available
+grok-imagine-image-2.0   images
+grok-imagine-video-1.5   video
+grok-voice-3.0           speech to speech</code></pre></figure></section><section class="lesson"><h2>Your first call</h2><p>Use the OpenAI library with a different address and key.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"XAI_API_KEY"</i>],
+    base_url=<i class="s">"https://api.grok.com/v1"</i>,
+)
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"grok-4.7"</i>,
+    input=<i class="s">"Explain a database index in one sentence."</i>,
+)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section><section class="lesson"><h2>Making an image</h2><p>xAI's own JavaScript SDK reads <code>XAI_API_KEY</code> itself. The result is a link to the image.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// npm install @grok/sdk</i>
+<i class="k">import</i> { <i class="t">Grok</i> } <i class="k">from</i> <i class="s">"@grok/sdk"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">Grok</i>();
+<i class="k">const</i> result = <i class="k">await</i> client.images.<i class="f">generate</i>({
+  model: <i class="s">"grok-imagine-image-2.0"</i>,
+  prompt: <i class="s">"A small train station at sunset"</i>,
+});
+console.<i class="f">log</i>(result.data[<i class="n">0</i>].url);</code></pre></figure></section>
+      <nav class="turn"><a href="aistudio.html">Previous station<b>Google AI Studio</b></a><a href="model-studio.html">Next station<b>Alibaba Cloud Model Studio</b></a></nav></div>
+</article>
+</body>
+</html>

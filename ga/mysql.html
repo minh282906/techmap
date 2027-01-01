@@ -6,9 +6,11 @@
   <title>MySQL | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi lưu dữ liệu dạng bảng, có mặt ở hầu hết hosting và WordPress.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mysql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mysql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mysql.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MySQL">
+  <meta property="og:title" content="MySQL | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi lưu dữ liệu dạng bảng, có mặt ở hầu hết hosting và WordPress.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mysql.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MySQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">マイエスキューエル</p>
       <p class="lead">Nơi lưu dữ liệu dạng bảng, có mặt ở hầu hết hosting và WordPress.</p>
-<p class="open-app"><a href="../#doc-mysql">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-mysql">Mở ga này trên bản đồ công nghệ</a> <a href="../en/mysql.html" lang="en" hreflang="en">English</a></p>
       <p class="what">RDBMS với storage engine InnoDB: clustered index theo primary key, MVCC, redo/undo log. Replication qua binlog, scale đọc bằng replica, sharding bằng Vitess.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MySQL</a><p>Bảng và charset; EXPLAIN và truy vấn chậm; Quyền và sao lưu</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Engine mặc định InnoDB lưu dòng dữ liệu ngay trong cây B+ của primary key (clustered index). Index phụ chứa giá trị primary key, nên tra qua index phụ thường cần thêm một lần tìm. Binlog ghi lại thay đổi để replication.</p></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn MySQL khi">Database nằm trên server riêng, nhiều client kết nối</td><td data-l="Chọn SQLite khi">Không muốn vận hành server, dữ liệu là một file</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MySQL</h2>
-<section class="lesson"><h2>Bảng và charset</h2><p>Dùng <code>utf8mb4</code>, bảng mã <code>utf8</code> cũ của MySQL chỉ chứa ba byte nên không lưu được emoji. InnoDB xếp dữ liệu theo khóa chính, vì vậy khóa ngắn và tăng dần ghi nhanh hơn.</p><figure><figcaption>MySQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> products (
+  <section class="lesson"><h2>Bảng và charset</h2><p>Dùng <code>utf8mb4</code>, bảng mã <code>utf8</code> cũ của MySQL chỉ chứa ba byte nên không lưu được emoji. InnoDB xếp dữ liệu theo khóa chính, vì vậy khóa ngắn và tăng dần ghi nhanh hơn.</p><figure><figcaption>MySQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> products (
   id    BIGINT UNSIGNED AUTO_INCREMENT <i class="k">PRIMARY</i> <i class="k">KEY</i>,
   sku   <i class="f">VARCHAR</i>(<i class="n">32</i>) <i class="k">NOT</i> NULL UNIQUE,
   name  <i class="f">VARCHAR</i>(<i class="n">200</i>) <i class="k">NOT</i> NULL,

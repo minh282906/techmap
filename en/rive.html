@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rive | Tech map</title>
+  <meta name="description" content="Animated pictures that react when you touch them.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rive.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rive.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rive.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Rive | Tech map">
+  <meta property="og:description" content="Animated pictures that react when you touch them.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rive.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b1dd">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-thiet-ke">Design</a><span aria-current="page">Rive</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rive</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/rive.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ライブ</p>
+      <p class="lead">Animated pictures that react when you touch them.</p>
+<p class="open-app"><a href="../?lang=en#doc-rive">Open this station on the tech map</a> <a href="../ga/rive.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Draw and animate in the browser, then add a state machine so artwork reacts to hover, taps and drags. Files are small and run on web, iOS, Android, Flutter and Unity.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Rive</a><p>Showing it on the web; In React; Reduced motion</p></li></ol></section>
+      <section><h2>How it works</h2><p>A .riv file holds vector art, motion and a state machine. The runtime in your app draws each frame, and your code only sends events or changes values.</p></section>
+      <section><h2>In practice</h2><p>Agree on state machine and data names with the designer, as you would an API. Load files just before they are needed and call cleanup when removing a canvas. Respect reduced-motion settings.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Characters, buttons and icons that react.</dd></div><div><dt>Avoid it when</dt><dd>Simple movement: CSS or Motion. One-shot animation: Lottie.</dd></div><div><dt>Note</dt><dd>The runtimes are open source (MIT); the editor is a paid service with a free plan.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Designers build the interaction too</li><li>Far smaller than video or GIF</li><li>One file for every platform</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Exporting and teamwork need a paid editor plan</li><li>Adds a runtime to your app</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Interactive animation tool and runtime</dd></div><div><dt>License</dt><dd>MIT runtime, paid editor</dd></div><div><dt>Technical keywords</dt><dd>artboard, state machine, timeline, input, view model, data binding, .riv, bone, runtime</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rive.app/docs" target="_blank" rel="noopener">rive.app/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Rive when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="figma.html"><span class="code" aria-hidden="true">T<b>01</b></span><span>Figma</span></a></th>
+        <td data-l="Pick Rive when">Animation that ships in the app</td><td data-l="Pick Figma when">Designing screens and prototypes</td></tr><tr><th scope="row"><a href="motion.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>27</b></span><span>Motion</span></a></th>
+        <td data-l="Pick Rive when">Artwork with many states</td><td data-l="Pick Motion when">Moving existing cards and buttons</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Rive</h2>
+  <section class="lesson"><h2>Showing it on the web</h2><p><code>autoBind</code> connects the data the designer named.</p><figure><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;canvas id=<i class="s">"hero"</i> width=<i class="s">"400"</i> height=<i class="s">"400"</i> role=<i class="s">"img"</i> aria-label=<i class="s">"Waving robot"</i>>&lt;/canvas></code></pre></figure><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Rive</i> } <i class="k">from</i> <i class="s">"@rive-app/canvas"</i>;
+<i class="k">const</i> rive = <i class="k">new</i> <i class="f">Rive</i>({
+  src: <i class="s">"/robot.riv"</i>,
+  canvas: document.<i class="f">getElementById</i>(<i class="s">"hero"</i>),
+  stateMachines: <i class="s">"Main"</i>,
+  autoplay: <i class="k">true</i>,
+  autoBind: <i class="k">true</i>,
+  onLoad: () => rive.<i class="f">resizeDrawingSurfaceToCanvas</i>(),
+});</code></pre></figure></section><section class="lesson"><h2>In React</h2><p><code>useRive</code> cleans up when the component goes away.</p><figure><figcaption>JSX</figcaption><pre tabindex="0"><code><i class="k">import</i> { useRive } <i class="k">from</i> <i class="s">"@rive-app/react-canvas"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Robot</i>() {
+  <i class="k">const</i> { <i class="t">RiveComponent</i> } = <i class="f">useRive</i>({
+    src: <i class="s">"/robot.riv"</i>,
+    stateMachines: <i class="s">"Main"</i>,
+    autoplay: <i class="k">true</i>,
+  });
+  <i class="k">return</i> &lt;<i class="t">RiveComponent</i> style={{ width: <i class="n">320</i>, height: <i class="n">320</i> }} />;
+}</code></pre></figure></section><section class="lesson"><h2>Reduced motion</h2><p>People who turn off motion see only the first frame.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> calm = <i class="f">matchMedia</i>(<i class="s">"(prefers-reduced-motion: reduce)"</i>).matches;
+<i class="k">new</i> <i class="f">Rive</i>({
+  src: <i class="s">"/robot.riv"</i>,
+  canvas: document.<i class="f">getElementById</i>(<i class="s">"hero"</i>),
+  stateMachines: <i class="s">"Main"</i>,
+  autoplay: !calm,
+});</code></pre></figure></section>
+      <nav class="turn"><a href="aseprite.html">Previous station<b>Aseprite</b></a></nav></div>
+</article>
+</body>
+</html>

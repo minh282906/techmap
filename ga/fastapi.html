@@ -6,9 +6,11 @@
   <title>FastAPI | Bản đồ công nghệ</title>
   <meta name="description" content="Viết API bằng Python rất nhanh, trang tài liệu tự có.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fastapi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fastapi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fastapi.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="FastAPI">
+  <meta property="og:title" content="FastAPI | Bản đồ công nghệ">
   <meta property="og:description" content="Viết API bằng Python rất nhanh, trang tài liệu tự có.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fastapi.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>FastAPI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastapi/fastapi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ファストエーピーアイ</p>
       <p class="lead">Viết API bằng Python rất nhanh, trang tài liệu tự có.</p>
-<p class="open-app"><a href="../#doc-fastapi">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-fastapi">Mở ga này trên bản đồ công nghệ</a> <a href="../en/fastapi.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dựa trên Starlette và Pydantic. Type hint sinh validation, serialization và OpenAPI schema. Có dependency injection và async native.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng FastAPI</a><p>Kiểu là hợp đồng; Dependency; async hay def</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Thư viện đồng bộ trong async def; CORS và lỗi trả về</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>FastAPI đọc type hint của hàm để parse và validate dữ liệu bằng Pydantic, đồng thời sinh schema OpenAPI cho trang /docs. Phần HTTP dựa trên Starlette theo chuẩn ASGI. Hàm async def chạy trên event loop, còn def thường được đưa vào thread pool.</p></section>
@@ -56,7 +58,7 @@ app = <i class="f">FastAPI</i>()
         <td data-l="Chọn FastAPI khi">Logic nằm gần model AI, cần tài liệu API tự sinh</td><td data-l="Chọn Gin khi">Cần thông lượng cao, deploy một binary</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng FastAPI</h2>
-<section class="lesson"><h2>Kiểu là hợp đồng</h2><p>Type hint vừa kiểm tra dữ liệu vào, vừa sinh tài liệu ở <code>/docs</code>. <code>response_model</code> lọc đầu ra nên không lộ trường nhạy cảm.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>, HTTPException
+  <section class="lesson"><h2>Kiểu là hợp đồng</h2><p>Type hint vừa kiểm tra dữ liệu vào, vừa sinh tài liệu ở <code>/docs</code>. <code>response_model</code> lọc đầu ra nên không lộ trường nhạy cảm.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>, HTTPException
 <i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>, <i class="t">EmailStr</i>, <i class="t">Field</i>
 app = <i class="f">FastAPI</i>()
 <i class="k">class</i> <i class="f">UserIn</i>(<i class="t">BaseModel</i>):
@@ -81,7 +83,7 @@ app = <i class="f">FastAPI</i>()
     <i class="k">return</i> user</code></pre></figure></section><section class="lesson"><h2>async hay def</h2><p>Trong <code>async def</code> chỉ gọi thư viện async, gọi <code>requests</code> hay <code>time.sleep</code> sẽ chặn mọi request. Hàm chỉ có code đồng bộ thì khai <code>def</code>, FastAPI tự chạy trong thread pool.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fastapi dev main.py
 fastapi run main.py --workers <i class="n">4</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Thư viện đồng bộ trong async def</h2><p>Một request dùng <code>requests.get</code> trong <code>async def</code> làm mọi người dùng khác phải chờ. Kiểm tra từng dòng trong hàm async: gọi mạng, database, file mà không có <code>await</code> là dấu hiệu sai.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
+  <section class="lesson"><h2>Thư viện đồng bộ trong async def</h2><p>Một request dùng <code>requests.get</code> trong <code>async def</code> làm mọi người dùng khác phải chờ. Kiểm tra từng dòng trong hàm async: gọi mạng, database, file mà không có <code>await</code> là dấu hiệu sai.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
 <i class="k">async</i> <i class="k">def</i> <i class="f">rate</i>():
     <i class="k">return</i> requests.<i class="f">get</i>(URL).<i class="f">json</i>()          <i class="c"># blocks the whole server</i>
 @app.<i class="f">get</i>(<i class="s">"/rate"</i>)

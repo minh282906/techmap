@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arch Linux | Tech map</title>
+  <meta name="description" content="A build-it-yourself Linux that is always up to date, for people who like to learn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/arch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/arch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/arch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Arch Linux | Tech map">
+  <meta property="og:description" content="A build-it-yourself Linux that is always up to date, for people who like to learn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/arch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">Arch Linux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Arch Linux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/archlinux/archlinux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アーチリナックス</p>
+      <p class="lead">A build-it-yourself Linux that is always up to date, for people who like to learn.</p>
+<p class="open-app"><a href="../?lang=en#doc-arch">Open this station on the tech map</a> <a href="../ga/arch.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A minimal distribution you assemble yourself, updated continuously with upstream. The AUR holds community build scripts for almost any software.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Arch Linux</a><p>pacman; The AUR; When an upgrade breaks</p></li></ol></section>
+      <section><h2>How it works</h2><p>pacman syncs its database and upgrades the whole system at once. A PKGBUILD describes a build, and makepkg turns it into a package.</p></section>
+      <section><h2>In practice</h2><p>Always run a full pacman -Syu; partial upgrades aren't supported. Read the PKGBUILD before installing from the AUR, since anyone can upload.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Personal dev machines and learning Linux.</dd></div><div><dt>Avoid it when</dt><dd>Production servers needing stability: Debian or RHEL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Always the newest packages</li><li>Excellent AUR and Arch Wiki</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Updates sometimes need manual steps</li><li>You install and maintain it yourself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Rolling-release Linux distribution</dd></div><div><dt>License</dt><dd>Various (free software)</dd></div><div><dt>Technical keywords</dt><dd>pacman, AUR, rolling release, PKGBUILD, Arch Wiki</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://archlinux.org" target="_blank" rel="noopener">archlinux.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Arch Linux when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="debian.html"><span class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a></th>
+        <td data-l="Pick Arch Linux when">It's a personal machine and you want the newest packages and full control</td><td data-l="Pick Debian when">You want few changes and versioned releases</td></tr><tr><th scope="row"><a href="redhat.html"><span class="code" aria-hidden="true">O<b>04</b></span><span>Red Hat (RHEL)</span></a></th>
+        <td data-l="Pick Arch Linux when">A desktop should always have the newest versions</td><td data-l="Pick Red Hat (RHEL) when">Production needs a long support lifecycle</td></tr><tr><th scope="row"><a href="fedora.html"><span class="code" aria-hidden="true">O<b>05</b></span><span>Fedora</span></a></th>
+        <td data-l="Pick Arch Linux when">You want to assemble every part</td><td data-l="Pick Fedora when">You want new software that works after install</td></tr><tr><th scope="row"><a href="nixos.html"><span class="code" aria-hidden="true">O<b>07</b></span><span>NixOS</span></a></th>
+        <td data-l="Pick Arch Linux when">You like changing the system directly and want the AUR</td><td data-l="Pick NixOS when">You need to reproduce one environment on many machines</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Arch Linux</h2>
+  <section class="lesson"><h2>pacman</h2><p>Arch is rolling, with no releases. Always upgrade everything with <code>-Syu</code>: running <code>-Sy</code> and installing one package can break libraries.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo pacman -<i class="t">Syu</i>
+sudo pacman -S neovim
+pacman -<i class="t">Qo</i> /usr/bin/nvim
+sudo pacman -<i class="t">Rns</i> neovim
+pacman -<i class="t">Qdtq</i></code></pre></figure></section><section class="lesson"><h2>The AUR</h2><p>The AUR holds user-submitted build recipes that nobody vets. Read the <code>PKGBUILD</code> before running it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://aur.archlinux.org/visual-studio-code-bin.git
+cd visual-studio-code-bin
+less PKGBUILD
+makepkg -si</code></pre></figure></section><section class="lesson"><h2>When an upgrade breaks</h2><p>Read the news on the Arch home page before big upgrades. Old packages stay in the cache, so you can downgrade. If the machine won't boot, use the install USB and <code>arch-chroot</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo pacman -U /<i class="k">var</i>/cache/pacman/pkg/linux-<i class="n">6.12.1.</i>arch1-<i class="n">1</i>-x86_64.pkg.tar.zst
+sudo pacdiff
+arch-chroot /mnt</code></pre></figure></section>
+      <nav class="turn"><a href="fedora.html">Previous station<b>Fedora</b></a><a href="nixos.html">Next station<b>NixOS</b></a></nav></div>
+</article>
+</body>
+</html>

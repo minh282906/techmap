@@ -6,9 +6,11 @@
   <title>Microsoft Azure | Bản đồ công nghệ</title>
   <meta name="description" content="Cloud của Microsoft, hợp với công ty đang dùng Windows và Office.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/azure.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/azure.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/azure.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Microsoft Azure">
+  <meta property="og:title" content="Microsoft Azure | Bản đồ công nghệ">
   <meta property="og:description" content="Cloud của Microsoft, hợp với công ty đang dùng Windows và Office.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/azure.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Microsoft Azure</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/azure/azure-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アジュール</p>
       <p class="lead">Cloud của Microsoft, hợp với công ty đang dùng Windows và Office.</p>
-<p class="open-app"><a href="../#doc-azure">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-azure">Mở ga này trên bản đồ công nghệ</a> <a href="../en/azure.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Virtual Machines, App Service, AKS, Azure SQL, Functions. Danh tính qua Microsoft Entra ID, hybrid qua Azure Arc, khai báo bằng Bicep hoặc Terraform.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Azure</a><p>Resource group và danh tính; Chạy app; Bicep</p></li></ol></section>
       <section><h2>Chọn cloud nào</h2><dl><div><dt>AWS</dt><dd>Nhiều dịch vụ nhất, dễ tìm người biết dùng.</dd></div><div><dt>Microsoft Azure</dt><dd>Công ty đã dùng Microsoft 365, Windows Server, .NET.</dd></div><div><dt>Google Cloud</dt><dd>Phân tích dữ liệu, Kubernetes, AI.</dd></div><div><dt>Alibaba Cloud</dt><dd>Có khách ở Trung Quốc, Đông Nam Á.</dd></div><div><dt>Oracle Cloud</dt><dd>Dùng Oracle Database, hoặc cần máy ảo miễn phí.</dd></div><div><dt>IBM Cloud</dt><dd>Ngân hàng, hệ thống IBM và OpenShift có sẵn.</dd></div><div><dt>Thị phần</dt><dd>Quý 3/2026 theo Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba và Oracle mỗi hãng khoảng 4%.</dd></div></dl></section><section><h2>Các nhà cung cấp khác</h2><dl><div><dt>Tencent Cloud</dt><dd>Cloud lớn của Trung Quốc, mạnh về game và video.</dd></div><div><dt>DigitalOcean, Hetzner</dt><dd>Máy ảo giá rẻ, dễ dùng, ít dịch vụ hơn. Hợp với ga VPS.</dd></div><div><dt>Cloud Việt Nam</dt><dd>Viettel, VNG, FPT, VNPT. Dữ liệu nằm trong nước, thanh toán và hỗ trợ bằng tiếng Việt.</dd></div></dl></section>
@@ -49,7 +51,7 @@ az group delete --name demo</code></pre></figure></section>
         <td data-l="Chọn Microsoft Azure khi">Hybrid cloud với Windows Server, Active Directory</td><td data-l="Chọn IBM Cloud khi">Hybrid cloud với OpenShift, IBM Power, mainframe</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Azure</h2>
-<section class="lesson"><h2>Resource group và danh tính</h2><p>Resource group gom tài nguyên cùng vòng đời, xóa group là xóa hết. Managed identity cho app truy cập dịch vụ khác mà không cần mật khẩu.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>az login
+  <section class="lesson"><h2>Resource group và danh tính</h2><p>Resource group gom tài nguyên cùng vòng đời, xóa group là xóa hết. Managed identity cho app truy cập dịch vụ khác mà không cần mật khẩu.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>az login
 az group create -n shop-dev -l southeastasia
 az webapp identity assign -g shop-dev -n shop-api
 az role assignment create --assignee <i class="s">"$PRINCIPAL_ID"</i> --role <i class="s">"Key Vault Secrets User"</i> --scope <i class="s">"$VAULT_ID"</i></code></pre></figure></section><section class="lesson"><h2>Chạy app</h2><p>App Service cho web thông thường, Container Apps cho container có thể co về 0, Functions cho việc theo sự kiện.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>az containerapp up -n shop-api -g shop-dev --source . --ingress external --target-port <i class="n">3000</i>

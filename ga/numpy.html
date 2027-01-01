@@ -6,9 +6,11 @@
   <title>NumPy | Bản đồ công nghệ</title>
   <meta name="description" content="Tính toán nhanh trên cả bảng số lớn trong Python.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/numpy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/numpy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/numpy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="NumPy">
+  <meta property="og:title" content="NumPy | Bản đồ công nghệ">
   <meta property="og:description" content="Tính toán nhanh trên cả bảng số lớn trong Python.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/numpy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>NumPy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/numpy/numpy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ナンパイ</p>
       <p class="lead">Tính toán nhanh trên cả bảng số lớn trong Python.</p>
-<p class="open-app"><a href="../#doc-numpy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-numpy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/numpy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Cung cấp ndarray và các phép tính vector hóa viết bằng C. Là nền cho pandas, scikit-learn, OpenCV và định hình API của PyTorch, JAX.</p>
       <section><h2>Lịch sử</h2><p>Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Mảng</a><p>Vì sao dùng NumPy; Tạo mảng; shape và dtype</p></li><li><a class="" href="#chuong-2">Lấy và biến đổi dữ liệu</a><p>Chỉ số và slice; Lọc bằng điều kiện; Đổi hình dạng, ghép mảng</p></li><li><a class="" href="#chuong-3">Tính toán</a><p>Gộp theo trục; Broadcasting; Đại số tuyến tính; Ví dụ: hồi quy tuyến tính; Lưu và đọc</p></li></ol></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn NumPy khi">Code đơn giản, sửa mảng tại chỗ</td><td data-l="Chọn JAX khi">Cần gradient, vmap, biên dịch XLA cho GPU, TPU</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Mảng</h2>
-<section class="lesson"><h2>Vì sao dùng NumPy</h2><p><code>ndarray</code> lưu các số cùng kiểu nằm liền nhau trong bộ nhớ, phép toán chạy bằng code C nên nhanh hơn vòng lặp Python hàng chục lần. pandas, scikit-learn, OpenCV đều dùng mảng NumPy, còn tensor của PyTorch chuyển qua lại được.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+  <section class="lesson"><h2>Vì sao dùng NumPy</h2><p><code>ndarray</code> lưu các số cùng kiểu nằm liền nhau trong bộ nhớ, phép toán chạy bằng code C nên nhanh hơn vòng lặp Python hàng chục lần. pandas, scikit-learn, OpenCV đều dùng mảng NumPy, còn tensor của PyTorch chuyển qua lại được.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
 prices = np.<i class="f">array</i>([<i class="n">10</i>, <i class="n">20</i>, <i class="n">30</i>])
 <i class="f">print</i>(prices * <i class="n">1.1</i>)
 <i class="f">print</i>(prices + prices, prices > <i class="n">15</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[11. 22. 33.]
@@ -74,7 +76,7 @@ pixels = np.<i class="f">array</i>([<i class="n">250</i>, <i class="n">10</i>], 
 [244  20] [500  20]
 24</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Lấy và biến đổi dữ liệu</h2>
-<section class="lesson"><h2>Chỉ số và slice</h2><p>Viết <code>a[hàng, cột]</code>. Slice là view, sửa slice là sửa mảng gốc; cần bản riêng thì gọi <code>copy()</code>.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+  <section class="lesson"><h2>Chỉ số và slice</h2><p>Viết <code>a[hàng, cột]</code>. Slice là view, sửa slice là sửa mảng gốc; cần bản riêng thì gọi <code>copy()</code>.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
 a = np.<i class="f">arange</i>(<i class="n">12</i>).<i class="f">reshape</i>(<i class="n">3</i>, <i class="n">4</i>)
 <i class="f">print</i>(a[<i class="n">1</i>, <i class="n">2</i>], a[-<i class="n">1</i>], a[:, <i class="n">0</i>])
 <i class="f">print</i>(a[:<i class="n">2</i>, <i class="n">1</i>:<i class="n">3</i>])
@@ -99,7 +101,7 @@ m = a.<i class="f">reshape</i>(<i class="n">2</i>, -<i class="n">1</i>)
 (4, 3) (2, 2, 3)
 (6, 1)</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Tính toán</h2>
-<section class="lesson"><h2>Gộp theo trục</h2><p><code>axis=0</code> gộp theo hàng, cho một kết quả mỗi cột. <code>axis=1</code> cho một kết quả mỗi hàng. <code>keepdims=True</code> giữ số chiều để tính tiếp.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+  <section class="lesson"><h2>Gộp theo trục</h2><p><code>axis=0</code> gộp theo hàng, cho một kết quả mỗi cột. <code>axis=1</code> cho một kết quả mỗi hàng. <code>keepdims=True</code> giữ số chiều để tính tiếp.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
 s = np.<i class="f">array</i>([[<i class="n">7</i>, <i class="n">8</i>, <i class="n">9</i>], [<i class="n">4</i>, <i class="n">6</i>, <i class="n">5</i>]])
 <i class="f">print</i>(s.<i class="f">sum</i>(), s.<i class="f">mean</i>(axis=<i class="n">0</i>), s.<i class="f">max</i>(axis=<i class="n">1</i>))
 <i class="f">print</i>((s - s.<i class="f">mean</i>(axis=<i class="n">1</i>, keepdims=<i class="k">True</i>)).<i class="f">round</i>(<i class="n">1</i>))

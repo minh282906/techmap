@@ -6,9 +6,11 @@
   <title>Git | Bản đồ công nghệ</title>
   <meta name="description" content="Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/git.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/git.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/git.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Git">
+  <meta property="og:title" content="Git | Bản đồ công nghệ">
   <meta property="og:description" content="Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/git.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Git</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/git/git-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ギット</p>
       <p class="lead">Ghi lại từng lần sửa code để quay về được và làm chung không đè lên nhau.</p>
-<p class="open-app"><a href="../#doc-git">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-git">Mở ga này trên bản đồ công nghệ</a> <a href="../en/git.html" lang="en" hreflang="en">English</a></p>
       <p class="what">VCS phân tán, lưu object theo content-addressable (blob, tree, commit) tạo thành DAG. Branch là con trỏ tới commit. Mỗi clone chứa toàn bộ history.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Git hằng ngày</a><p>Ba vùng; Nhánh và merge; Sửa sai</p></li><li><a class="" href="#chuong-2">Làm việc với lịch sử</a><p>Rebase tương tác; Tìm commit gây lỗi; Stash, worktree, .gitignore; Git LFS cho file nặng</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Xem AI đã sửa gì; Lệnh cần dừng lại đọc; Lỡ commit khóa bí mật</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi commit là một snapshot của toàn bộ dự án, trỏ tới commit cha và được định danh bằng hash. Branch chỉ là con trỏ tới một commit nên tạo rất nhanh. Thay đổi đi qua ba vùng: working tree, staging area và repository.</p></section>
@@ -49,7 +51,7 @@ git reflog            <i class="c"># find lost commits</i></code></pre></figure>
         <td data-l="Chọn Git khi">Cần đủ lệnh, làm trên server</td><td data-l="Chọn GitHub Desktop khi">Mới học, thích nhìn thay đổi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Git hằng ngày</h2>
-<section class="lesson"><h2>Ba vùng</h2><p>File đi từ thư mục làm việc, qua staging, rồi vào commit. <code>git add -p</code> cho chọn từng đoạn, nhờ đó mỗi commit chỉ chứa một việc.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short
+  <section class="lesson"><h2>Ba vùng</h2><p>File đi từ thư mục làm việc, qua staging, rồi vào commit. <code>git add -p</code> cho chọn từng đoạn, nhờ đó mỗi commit chỉ chứa một việc.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short
 git add -p
 git diff --staged
 git commit -m <i class="s">"Fix rounding in cart total"</i>
@@ -67,7 +69,7 @@ git revert a1b2c3d
 git reset --soft HEAD~<i class="n">1</i>
 git reflog</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Làm việc với lịch sử</h2>
-<section class="lesson"><h2>Rebase tương tác</h2><p>Gộp và sắp xếp commit trước khi mở pull request. Không rebase nhánh mà người khác đang dùng. Khi push lại thì dùng <code>--force-with-lease</code> để không đè lên commit của người khác.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git rebase -i origin/main
+  <section class="lesson"><h2>Rebase tương tác</h2><p>Gộp và sắp xếp commit trước khi mở pull request. Không rebase nhánh mà người khác đang dùng. Khi push lại thì dùng <code>--force-with-lease</code> để không đè lên commit của người khác.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git rebase -i origin/main
 git push --force-with-lease</code></pre></figure><figure><figcaption>Git</figcaption><pre tabindex="0"><code>pick   a1b2c3d Add discount field
 fixup  d4e5f6a typo
 reword 0a1b2c3 wip</code></pre></figure></section><section class="lesson"><h2>Tìm commit gây lỗi</h2><p><code>bisect</code> tìm nhị phân giữa bản tốt và bản lỗi. <code>log -S</code> tìm commit thêm hoặc xóa một đoạn chữ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git bisect start HEAD v1.<i class="n">2.0</i>
@@ -82,7 +84,7 @@ git add .gitattributes model.fbx
 git commit -m <i class="s">"Add model"</i>
 git lfs ls-files                   <i class="c"># lists files stored in LFS</i></code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
-<section class="lesson"><h2>Xem AI đã sửa gì</h2><p>Commit trước khi giao việc, thì <code>git diff</code> chính là toàn bộ những gì AI đã làm. Đọc danh sách file trước: file nào không liên quan tới yêu cầu là phải hỏi. Sau đó xem kỹ phần bị xóa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git commit -am <i class="s">"Before AI changes"</i>
+  <section class="lesson"><h2>Xem AI đã sửa gì</h2><p>Commit trước khi giao việc, thì <code>git diff</code> chính là toàn bộ những gì AI đã làm. Đọc danh sách file trước: file nào không liên quan tới yêu cầu là phải hỏi. Sau đó xem kỹ phần bị xóa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git commit -am <i class="s">"Before AI changes"</i>
 git diff --stat
 git diff --diff-filter=D --name-only      <i class="c"># deleted files</i>
 git diff <i class="c">-- '*test*'                      # were tests weakened?</i>

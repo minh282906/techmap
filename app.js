@@ -57,7 +57,9 @@ function build(lang) {
       const own = x ? { what: x[0], pros: x[1], cons: x[2], use: x[3], avoid: x[4], confuse: x[5] } : {};
       const [kind = t.kind, license = "", words = ""] = TERMS[t.id] || [];
       return { ...t, ...own, name: t.name,
-        kana: KANA[t.id] || "", kind: lang === "en" ? kind : t.kind, license, words, no: String(++n).padStart(2, "0"), find: plain([t.name, t.kind, kind, words, ...(FAMILY[t.id] || []).flat()].join(" ")) };
+        kana: KANA[t.id] || "", kind: lang === "en" ? kind : t.kind, license: lang === "en" && LICENSE_EN[license] || license,
+        // Từ khóa tiếng Việt vẫn tìm được ở bản tiếng Anh, chỉ không hiện ra.
+        words: lang === "en" ? words.replace(/(hợp ngữ|trợ lý cá nhân), /g, "") : words, no: String(++n).padStart(2, "0"), find: plain([t.name, t.kind, kind, words, ...(FAMILY[t.id] || []).flat()].join(" ")) };
     })]);
     const closed = Object.entries(CLOSED).filter(([, c]) => c[0] === s.id).map(([id, [, name, kana, from, to, vi, en, next, url]]) => {
       const [kind, what, why, legacy] = lang === "en" ? en : vi;
@@ -535,4 +537,7 @@ addEventListener("pageshow", (e) => {
 
 let saved = "vi";
 try { saved = localStorage.getItem("lang") || "vi"; } catch { /* như trên */ }
-setLang(saved);
+// Link từ bản chữ tiếng Anh có ?lang=en: dùng một lần rồi bỏ khỏi địa chỉ, để sau đó vẫn đổi ngôn ngữ được.
+const asks = new URLSearchParams(location.search).get("lang");
+if (asks) history.replaceState(null, "", location.pathname + location.hash);
+setLang(asks || saved);

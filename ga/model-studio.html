@@ -6,9 +6,11 @@
   <title>Alibaba Cloud Model Studio | Bản đồ công nghệ</title>
   <meta name="description" content="Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/model-studio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/model-studio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/model-studio.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Alibaba Cloud Model Studio">
+  <meta property="og:title" content="Alibaba Cloud Model Studio | Bản đồ công nghệ">
   <meta property="og:description" content="Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/model-studio.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Alibaba Cloud Model Studio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bailian-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">モデルスタジオ</p>
       <p class="lead">Dịch vụ của Alibaba Cloud để gắn AI Qwen vào phần mềm của bạn mà không cần máy mạnh.</p>
-<p class="open-app"><a href="../#doc-model-studio">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-model-studio">Mở ga này trên bản đồ công nghệ</a> <a href="../en/model-studio.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Trang quản lý các model AI trên Alibaba Cloud: xem model, tạo API key, tinh chỉnh model bằng dữ liệu riêng, đánh giá rồi chạy trên máy dành riêng. Code của bạn gọi model tại đây qua API nhận kiểu gọi của OpenAI. Ngoài Qwen còn có model tạo ảnh, video, giọng nói và một số model hãng khác như DeepSeek, Kimi, GLM.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Model Studio</a><p>Chọn vùng và lấy khóa; Chọn model; Lời gọi đầu tiên</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi vùng như Singapore, Bắc Kinh, Virginia có địa chỉ API và khóa riêng. Địa chỉ ở phần lớn các vùng chứa mã workspace của bạn. API nhận cùng kiểu request với OpenAI, nên chỉ cần đổi <code>base_url</code>, khóa và tên model.</p></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Alibaba Cloud Model Studio khi">Đang dùng Alibaba Cloud, cần Qwen</td><td data-l="Chọn Claude API khi">Ưu tiên code và việc nhiều bước</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Model Studio</h2>
-<section class="lesson"><h2>Chọn vùng và lấy khóa</h2><p>Chọn vùng trước, vì khóa và địa chỉ API đi theo vùng. Mới thử thì chọn Singapore để có hạn mức miễn phí: thường 1 triệu token cho mỗi model, dùng trong 90 ngày. Sau đó tạo API key và chép mã workspace.</p></section><section class="lesson"><h2>Chọn model</h2><p>Danh sách lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất.</p><figure><figcaption>Alibaba Cloud Model Studio</figcaption><pre tabindex="0"><code>qwen4-max        best quality, hard reasoning and code
+  <section class="lesson"><h2>Chọn vùng và lấy khóa</h2><p>Chọn vùng trước, vì khóa và địa chỉ API đi theo vùng. Mới thử thì chọn Singapore để có hạn mức miễn phí: thường 1 triệu token cho mỗi model, dùng trong 90 ngày. Sau đó tạo API key và chép mã workspace.</p></section><section class="lesson"><h2>Chọn model</h2><p>Danh sách lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất.</p><figure><figcaption>Alibaba Cloud Model Studio</figcaption><pre tabindex="0"><code>qwen4-max        best quality, hard reasoning and code
 qwen3.7-plus     balance of quality, speed and cost
 qwen3.8-flash    fast and cheap</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ, khóa và tên model. Thay <code>YOUR_WORKSPACE_ID</code> bằng mã workspace của bạn. Địa chỉ dưới đây là của vùng Singapore.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
 <i class="k">import</i> os

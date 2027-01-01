@@ -6,9 +6,11 @@
   <title>Appwrite | Bản đồ công nghệ</title>
   <meta name="description" content="Giống Firebase nhưng tự cài lên server của mình được.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/appwrite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/appwrite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/appwrite.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Appwrite">
+  <meta property="og:title" content="Appwrite | Bản đồ công nghệ">
   <meta property="og:description" content="Giống Firebase nhưng tự cài lên server của mình được.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/appwrite.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Appwrite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/appwrite/appwrite-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アップライト</p>
       <p class="lead">Giống Firebase nhưng tự cài lên server của mình được.</p>
-<p class="open-app"><a href="../#doc-appwrite">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-appwrite">Mở ga này trên bản đồ công nghệ</a> <a href="../en/appwrite.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Auth, database, storage, function, realtime, messaging qua REST, GraphQL và SDK. Self-host bằng Docker hoặc dùng bản cloud.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Appwrite</a><p>Tự host và nối client; Quyền</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Các dịch vụ chạy thành nhiều container sau một API chung. Quyền đặt trên collection hoặc document theo user, team, role.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Appwrite khi">Cần mã nguồn mở, tự giữ dữ liệu</td><td data-l="Chọn Firebase khi">Muốn dịch vụ managed trưởng thành của Google</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Appwrite</h2>
-<section class="lesson"><h2>Tự host và nối client</h2><p>Appwrite có bản cloud và bản tự host bằng Docker. Web phải được thêm vào danh sách platform trong Console, nếu không sẽ bị chặn CORS.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Client</i>, <i class="t">Account</i>, ID } <i class="k">from</i> <i class="s">"appwrite"</i>;
+  <section class="lesson"><h2>Tự host và nối client</h2><p>Appwrite có bản cloud và bản tự host bằng Docker. Web phải được thêm vào danh sách platform trong Console, nếu không sẽ bị chặn CORS.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Client</i>, <i class="t">Account</i>, ID } <i class="k">from</i> <i class="s">"appwrite"</i>;
 <i class="k">const</i> client = <i class="k">new</i> <i class="f">Client</i>().<i class="f">setEndpoint</i>(<i class="s">"https://cloud.appwrite.io/v1"</i>).<i class="f">setProject</i>(<i class="s">"shop"</i>);
 <i class="k">const</i> account = <i class="k">new</i> <i class="f">Account</i>(client);
 <i class="k">await</i> account.<i class="f">create</i>({ userId: ID.<i class="f">unique</i>(), email, password, name });

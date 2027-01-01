@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django | Tech map</title>
+  <meta name="description" content="Build websites in Python with an admin page and sign-in already included.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/django.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/django.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/django.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Django | Tech map">
+  <meta property="og:description" content="Build websites in Python with an admin page and sign-in already included.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/django.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Django</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Django</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/django/django-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジャンゴ</p>
+      <p class="lead">Build websites in Python with an admin page and sign-in already included.</p>
+<p class="open-app"><a href="../?lang=en#doc-django">Open this station on the tech map</a> <a href="../ga/django.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">MTV architecture with ORM, migrations, admin, auth, forms and CSRF, XSS and SQL injection protection included. Supports WSGI and ASGI, often with DRF for APIs.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Django</a><p>Models and migrations; Queries and N+1; Views, forms, admin</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Counting queries; Read, then write back; Forgetting the owner check; Before it goes live</p></li></ol></section>
+      <section><h2>How it works</h2><p>A request passes through middleware, the URLconf picks a view, and the view uses the ORM and renders a template or returns JSON. The ORM is lazy: a query runs only when you use its result. Migrations record schema changes as files.</p></section>
+      <section><h2>In practice</h2><p>The N+1 problem is very common; fix it with select_related and prefetch_related. In production turn DEBUG off, set ALLOWED_HOSTS and run Gunicorn or Uvicorn behind Nginx, never runserver.</p></section>
+      <section><h2>Example</h2><figure><figcaption>views.py</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">order_list</i>(request):
+    orders = <i class="t">Order</i>.objects.<i class="f">select_related</i>(<i class="s">"customer"</i>).<i class="f">filter</i>(paid=<i class="k">True</i>)
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"orders.html"</i>, {<i class="s">"orders"</i>: orders})</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>CRUD-heavy web apps, back offices and products that need an admin quickly.</dd></div><div><dt>Avoid it when</dt><dd>Pure API microservices or heavy async I/O: FastAPI.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Built-in admin, auth, ORM and migrations</li><li>Secure defaults</li><li>Clear, mature conventions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The ORM isn't fully async</li><li>Monolithic, with excess parts for small APIs</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Full-stack web framework (Python)</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>MVT, ORM, migrations, middleware, Django Admin, WSGI/ASGI, CSRF protection, Django REST Framework</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.djangoproject.com" target="_blank" rel="noopener">www.djangoproject.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Django when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fastapi.html"><span class="code" aria-hidden="true">B<b>02</b></span><span>FastAPI</span></a></th>
+        <td data-l="Pick Django when">You want a web app with admin, auth, ORM and migrations included</td><td data-l="Pick FastAPI when">You build async APIs or serve AI models and pick your own ORM</td></tr><tr><th scope="row"><a href="flask.html"><span class="code" aria-hidden="true">B<b>03</b></span><span>Flask</span></a></th>
+        <td data-l="Pick Django when">The product will grow and you want everything from day one</td><td data-l="Pick Flask when">The app is small and you want to assemble the parts yourself</td></tr><tr><th scope="row"><a href="shopify.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>32</b></span><span>Shopify</span></a></th>
+        <td data-l="Pick Django when">A very unusual sales process</td><td data-l="Pick Shopify when">An ordinary shop</td></tr><tr><th scope="row"><a href="sqlalchemy.html"><span class="code" aria-hidden="true">B<b>21</b></span><span>SQLAlchemy</span></a></th>
+        <td data-l="Pick Django when">You want a full framework with its own ORM</td><td data-l="Pick SQLAlchemy when">You need only the database part</td></tr><tr><th scope="row"><a href="laravel.html"><span class="code" aria-hidden="true">B<b>26</b></span><span>Laravel</span></a></th>
+        <td data-l="Pick Django when">Your team uses Python and has data or AI work</td><td data-l="Pick Laravel when">Your team uses PHP and wants queues, mail and scheduling included</td></tr><tr><th scope="row"><a href="rails.html"><span class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a></th>
+        <td data-l="Pick Django when">You need the built-in admin and Python's ecosystem</td><td data-l="Pick Rails when">You like convention over configuration and Hotwire for the UI</td></tr><tr><th scope="row"><a href="streamlit.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>20</b></span><span>Streamlit</span></a></th>
+        <td data-l="Pick Django when">A site with accounts, data and many pages</td><td data-l="Pick Streamlit when">An internal tool built in an afternoon</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Django</h2>
+  <section class="lesson"><h2>Models and migrations</h2><p>A model is a table and its attributes are columns. After editing one, create a migration and commit the file. Foreign keys require <code>on_delete</code>.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Post</i>(models.<i class="t">Model</i>):
+    author = models.<i class="f">ForeignKey</i>(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name=<i class="s">"posts"</i>)
+    title = models.<i class="f">CharField</i>(max_length=<i class="n">200</i>)
+    published_at = models.<i class="f">DateTimeField</i>(null=<i class="k">True</i>, blank=<i class="k">True</i>, db_index=<i class="k">True</i>)
+    <i class="k">class</i> <i class="t">Meta</i>:
+        ordering = [<i class="s">"-published_at"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python manage.py makemigrations
+python manage.py migrate</code></pre></figure></section><section class="lesson"><h2>Queries and N+1</h2><p>A QuerySet runs only when iterated. Touching relations in a loop causes N+1: use <code>select_related</code> for foreign keys and <code>prefetch_related</code> for many relations.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>posts = (<i class="t">Post</i>.objects.<i class="f">filter</i>(published_at__isnull=<i class="k">False</i>, title__icontains=<i class="s">"python"</i>)
+         .<i class="f">select_related</i>(<i class="s">"author"</i>).<i class="f">prefetch_related</i>(<i class="s">"tags"</i>)[:<i class="n">20</i>])
+top = <i class="t">User</i>.objects.<i class="f">annotate</i>(n=<i class="f">Count</i>(<i class="s">"posts"</i>)).<i class="f">order_by</i>(<i class="s">"-n"</i>)[:<i class="n">5</i>]
+<i class="t">Post</i>.objects.<i class="f">filter</i>(pk=<i class="n">1</i>).<i class="f">update</i>(views=<i class="f">F</i>(<i class="s">"views"</i>) + <i class="n">1</i>)   <i class="c"># atomic in SQL</i></code></pre></figure></section><section class="lesson"><h2>Views, forms, admin</h2><p>Forms validate input, and <code>{% csrf_token %}</code> protects against CSRF. Register a model with the admin to get a management page.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>@login_required
+<i class="k">def</i> <i class="f">create</i>(request):
+    form = <i class="f">PostForm</i>(request.POST <i class="k">or</i> <i class="k">None</i>)
+    <i class="k">if</i> form.<i class="f">is_valid</i>():
+        post = form.<i class="f">save</i>(commit=<i class="k">False</i>)
+        post.author = request.user
+        post.<i class="f">save</i>()
+        <i class="k">return</i> <i class="f">redirect</i>(<i class="s">"post"</i>, pk=post.pk)
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"post_form.html"</i>, {<i class="s">"form"</i>: form})
+@admin.<i class="f">register</i>(<i class="t">Post</i>)
+<i class="k">class</i> <i class="f">PostAdmin</i>(admin.<i class="t">ModelAdmin</i>):
+    list_display = [<i class="s">"title"</i>, <i class="s">"author"</i>, <i class="s">"published_at"</i>]
+    search_fields = [<i class="s">"title"</i>]</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Counting queries</h2><p>This loop looks harmless, but each <code>book.author</code> asks the database again. 5 books take 6 queries and 1000 take 1001. When reading a view, look for relations used inside loops or templates.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">names</i>(books):
+    <i class="k">return</i> [f<i class="s">"{b.title}: {b.author.name}"</i> <i class="k">for</i> b <i class="k">in</i> books]
+<i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">all</i>())))
+<i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">select_related</i>(<i class="s">"author"</i>))))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>6
+1</samp></pre></figure></section><section class="lesson"><h2>Read, then write back</h2><p>Two buyers both read 10 and both write 9, so one sale never leaves the stock. <code>F()</code> lets the database subtract, and <code>filter(stock__gt=0)</code> stops overselling.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>a, b = <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>), <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>)   <i class="c"># two requests at once</i>
+a.stock -= <i class="n">1</i>; a.<i class="f">save</i>()
+b.stock -= <i class="n">1</i>; b.<i class="f">save</i>()
+<i class="f">print</i>(<i class="s">"read then write:"</i>, <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">1</i>).stock)
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">2</i>):
+    <i class="t">Book</i>.objects.<i class="f">filter</i>(pk=<i class="n">2</i>, stock__gt=<i class="n">0</i>).<i class="f">update</i>(stock=<i class="f">F</i>(<i class="s">"stock"</i>) - <i class="n">1</i>)
+<i class="f">print</i>(<i class="s">"with F():"</i>, <i class="t">Book</i>.objects.<i class="f">get</i>(pk=<i class="n">2</i>).stock)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>read then write: 9
+with F(): 8</samp></pre></figure></section><section class="lesson"><h2>Forgetting the owner check</h2><p><code>@login_required</code> only knows someone is signed in, not that the invoice is theirs. Changing the number in the URL shows someone else's. Every view that takes an id must filter by user.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code>@login_required
+<i class="k">def</i> <i class="f">invoice</i>(request, pk):
+    invoice = <i class="f">get_object_or_404</i>(<i class="t">Invoice</i>, pk=pk)                       <i class="c"># anyone's invoice</i>
+    invoice = <i class="f">get_object_or_404</i>(<i class="t">Invoice</i>, pk=pk, owner=request.user)   <i class="c"># only mine</i>
+    <i class="k">return</i> <i class="f">render</i>(request, <i class="s">"invoice.html"</i>, {<i class="s">"invoice"</i>: invoice})</code></pre></figure></section><section class="lesson"><h2>Before it goes live</h2><p><code>fields = "__all__"</code> accepts fields such as <code>is_staff</code> from users, so list them one by one. Check <code>DEBUG</code>, <code>SECRET_KEY</code> and <code>ALLOWED_HOSTS</code>, and let Django's own command point out what's missing.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">ProfileForm</i>(forms.<i class="t">ModelForm</i>):
+    <i class="k">class</i> <i class="t">Meta</i>:
+        model = <i class="t">User</i>
+        fields = [<i class="s">"first_name"</i>, <i class="s">"email"</i>]     <i class="c"># not "__all__"</i>
+DEBUG = os.environ.<i class="f">get</i>(<i class="s">"DEBUG"</i>) == <i class="s">"1"</i>       <i class="c"># off unless asked for</i>
+SECRET_KEY = os.environ[<i class="s">"SECRET_KEY"</i>]        <i class="c"># fail loudly when missing</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python manage.py check --deploy
+python manage.py makemigrations --check --dry-run
+python manage.py sqlmigrate shop <i class="n">0004</i></code></pre></figure></section>
+      <nav class="turn"><a href="fastapi.html">Next station<b>FastAPI</b></a></nav></div>
+</article>
+</body>
+</html>

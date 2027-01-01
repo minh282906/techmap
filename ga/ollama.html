@@ -6,9 +6,11 @@
   <title>Ollama | Bản đồ công nghệ</title>
   <meta name="description" content="Gõ một lệnh là tải và chat với AI ngay trên máy mình, không cần mạng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ollama.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ollama.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ollama.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Ollama">
+  <meta property="og:title" content="Ollama | Bản đồ công nghệ">
   <meta property="og:description" content="Gõ một lệnh là tải và chat với AI ngay trên máy mình, không cần mạng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ollama.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Ollama</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ollama/ollama-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オラマ</p>
       <p class="lead">Gõ một lệnh là tải và chat với AI ngay trên máy mình, không cần mạng.</p>
-<p class="open-app"><a href="../#doc-ollama">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-ollama">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ollama.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Gói model, template và tham số lại để tải về rồi chạy bằng một lệnh. Có sẵn server API tương thích OpenAI, tự chia tải giữa GPU và CPU, và nối được với Claude Code, Codex, OpenCode.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Ollama</a><p>Chạy model đầu tiên; Gọi từ code; Tăng context; Dùng với coding agent</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Một server chạy nền ở cổng 11434, còn lệnh ollama chỉ là client. Khi có yêu cầu, nó nạp model vào VRAM, phần không vừa thì đẩy sang RAM và chạy bằng CPU, chậm hơn nhiều.</p></section>
@@ -50,7 +52,7 @@ ollama ps</code></pre></figure></section>
         <td data-l="Chọn Ollama khi">Chạy model ngay trên máy, dữ liệu không ra ngoài</td><td data-l="Chọn Google AI Studio khi">Dùng model lớn trên cloud của Google</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Ollama</h2>
-<section class="lesson"><h2>Chạy model đầu tiên</h2><p>Chọn bản vừa với VRAM. Card 8 GB hợp với file khoảng 4 đến 6 GB, vì còn phải chừa chỗ cho context. Cột PROCESSOR của <code>ollama ps</code> ghi 100% GPU là tốt.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b <i class="s">"Explain what a mutex is in two sentences"</i>
+  <section class="lesson"><h2>Chạy model đầu tiên</h2><p>Chọn bản vừa với VRAM. Card 8 GB hợp với file khoảng 4 đến 6 GB, vì còn phải chừa chỗ cho context. Cột PROCESSOR của <code>ollama ps</code> ghi 100% GPU là tốt.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b <i class="s">"Explain what a mutex is in two sentences"</i>
 ollama ls        <i class="c"># downloaded models and their size</i>
 ollama ps        <i class="c"># what is loaded, GPU or CPU</i>
 ollama rm gemma4:e2b</code></pre></figure></section><section class="lesson"><h2>Gọi từ code</h2><p>API giống của OpenAI nên dùng lại được thư viện sẵn có, chỉ đổi địa chỉ. <code>api_key</code> bắt buộc phải có nhưng giá trị nào cũng được.</p><figure><figcaption>Ollama</figcaption><pre tabindex="0"><code><i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>

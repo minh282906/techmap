@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raylib | Tech map</title>
+  <meta name="description" content="A compact toolkit for writing games in C.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/raylib.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/raylib.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/raylib.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="raylib | Tech map">
+  <meta property="og:description" content="A compact toolkit for writing games in C.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/raylib.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">raylib</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>raylib</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/raylib.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レイリブ</p>
+      <p class="lead">A compact toolkit for writing games in C.</p>
+<p class="open-app"><a href="../?lang=en#doc-raylib">Open this station on the tech map</a> <a href="../ga/raylib.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Call functions directly to draw 2D and 3D and play sound, with nothing else to install. Bindings exist for over 70 languages. Many schools use it to teach graphics.</p>
+      <section><h2>History</h2><p>Ramon Santamaria began it in 2013 to teach game programming to art students.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using raylib</a><p>Opening a window; Compiling; A camera that follows</p></li></ol></section>
+      <section><h2>How it works</h2><p>raylib talks to OpenGL for you. Draw calls between BeginDrawing and EndDrawing are batched before going to the graphics card.</p></section>
+      <section><h2>In practice</h2><p>Call Unload for images and sounds, since C doesn't clean up for you. Use GetFrameTime for even movement. Open the examples on the site, each of them a single file.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning C or C++ through games, writing things from scratch.</dd></div><div><dt>Avoid it when</dt><dd>Faster results with an editor: Godot.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Quick to learn, all functions fit a cheat sheet</li><li>Windows, Linux, macOS, web, Raspberry Pi</li><li>Light, with no dependencies</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No editor</li><li>Physics and levels are up to you</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>C game programming library</dd></div><div><dt>License</dt><dd>Zlib</dd></div><div><dt>Technical keywords</dt><dd>InitWindow, BeginDrawing, Vector2, Texture2D, Camera2D, GetFrameTime, raygui, raymath, shader</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.raylib.com/cheatsheet/cheatsheet.html" target="_blank" rel="noopener">www.raylib.com/cheatsheet/cheatsheet.html</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick raylib when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bevy.html"><span class="code" aria-hidden="true">G<b>07</b></span><span>Bevy</span></a></th>
+        <td data-l="Pick raylib when">C with simple function calls</td><td data-l="Pick Bevy when">Rust with data split by ECS</td></tr><tr><th scope="row"><a href="pygame.html"><span class="code" aria-hidden="true">G<b>08</b></span><span>pygame</span></a></th>
+        <td data-l="Pick raylib when">You write C or C++ and want more speed</td><td data-l="Pick pygame when">You write Python</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick raylib when">Writing everything in code</td><td data-l="Pick Godot when">An editor and faster results</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using raylib</h2>
+  <section class="lesson"><h2>Opening a window</h2><p>About the shortest C program that shows graphics.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include <i class="s">"raylib.h"</i>
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    <i class="f">InitWindow</i>(<i class="n">640</i>, <i class="n">360</i>, <i class="s">"Hello raylib"</i>);
+    <i class="f">SetTargetFPS</i>(<i class="n">60</i>);
+    <i class="t">Vector2</i> ball = {<i class="n">320</i>, <i class="n">180</i>};
+    <i class="k">while</i> (!<i class="f">WindowShouldClose</i>()) {
+        <i class="k">float</i> step = <i class="n">240</i> * <i class="f">GetFrameTime</i>();
+        <i class="k">if</i> (<i class="f">IsKeyDown</i>(KEY_RIGHT)) ball.x += step;
+        <i class="k">if</i> (<i class="f">IsKeyDown</i>(KEY_LEFT))  ball.x -= step;
+        <i class="f">BeginDrawing</i>();
+        <i class="f">ClearBackground</i>(BLACK);
+        <i class="f">DrawCircleV</i>(ball, <i class="n">20</i>, GOLD);
+        <i class="f">DrawText</i>(<i class="s">"Left / Right"</i>, <i class="n">16</i>, <i class="n">16</i>, <i class="n">20</i>, RAYWHITE);
+        <i class="f">EndDrawing</i>();
+    }
+    <i class="f">CloseWindow</i>();
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></figure></section><section class="lesson"><h2>Compiling</h2><p>CMake downloads raylib itself, with no manual install.</p><figure><figcaption>raylib</figcaption><pre tabindex="0"><code>cmake_minimum_required(VERSION 3.24)
+project(hello C)
+include(FetchContent)
+FetchContent_Declare(raylib
+  GIT_REPOSITORY https://github.com/raysan5/raylib.git
+  GIT_TAG master GIT_SHALLOW TRUE)   # pin a release tag in real projects
+FetchContent_MakeAvailable(raylib)
+add_executable(hello main.c)
+target_link_libraries(hello PRIVATE raylib)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cmake -B build
+cmake --build build</code></pre></figure></section><section class="lesson"><h2>A camera that follows</h2><p>Anything drawn between <code>BeginMode2D</code> and <code>EndMode2D</code> moves with the camera.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code><i class="t">Camera2D</i> camera = { .offset = {<i class="n">320</i>, <i class="n">180</i>}, .zoom = <i class="n">1.</i>0f };
+<i class="c">// inside the loop</i>
+camera.target = player;
+<i class="f">BeginDrawing</i>();
+<i class="f">ClearBackground</i>(DARKBLUE);
+<i class="f">BeginMode2D</i>(camera);
+<i class="f">DrawRectangle</i>(<i class="n">0</i>, <i class="n">300</i>, <i class="n">2000</i>, <i class="n">40</i>, GREEN);
+<i class="f">DrawCircleV</i>(player, <i class="n">20</i>, GOLD);
+<i class="f">EndMode2D</i>();
+<i class="f">DrawText</i>(<i class="s">"Score: 0"</i>, <i class="n">16</i>, <i class="n">16</i>, <i class="n">20</i>, WHITE);   <i class="c">// stays on screen</i>
+<i class="f">EndDrawing</i>();</code></pre></figure></section>
+      <nav class="turn"><a href="pygame.html">Previous station<b>pygame</b></a></nav></div>
+</article>
+</body>
+</html>

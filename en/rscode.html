@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSCode | Tech map</title>
+  <meta name="description" content="VS Code rewritten to be lighter and open faster.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rscode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rscode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rscode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="RSCode | Tech map">
+  <meta property="og:description" content="VS Code rewritten to be lighter and open faster.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rscode.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">RSCode</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>RSCode</h1><img class="logo" src="../icons/rscode.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アールエスコード</p>
+      <p class="lead">VS Code rewritten to be lighter and open faster.</p>
+<p class="open-app"><a href="../?lang=en#doc-rscode">Open this station on the tech map</a> <a href="../ga/rscode.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A port of VS Code to Rust on GPUI, dropping Electron and the DOM. Keeps settings and keybindings, and runs VS Code extensions in an extension host on Bun, installed from Open VSX.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using RSCode</a><p>Opening a project and importing settings; Checks before switching</p></li></ol></section>
+      <section><h2>How it works</h2><p>VS Code's workbench is ported to Rust and drawn with GPUI, Zed's GPU-based UI framework, so there is no Chromium or DOM. JavaScript extensions still run in VS Code's extension host on the Bun runtime. Extensions come from Open VSX instead of Microsoft's Marketplace.</p></section>
+      <section><h2>In practice</h2><p>The project is very new, so keep VS Code alongside while you try it. Check that your extensions exist on Open VSX: Microsoft's Pylance, Remote SSH and C/C++ don't. Speed and memory figures are published by the project itself.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>A lighter VS Code experience on a local machine.</dd></div><div><dt>Avoid it when</dt><dd>Reliance on Remote SSH, Dev Containers or Microsoft's proprietary extensions.</dd></div><div><dt>Note</dt><dd>VSCodium: it rebuilds the VS Code source itself and still runs on Electron.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No Electron, rendered natively with GPUI</li><li>Keeps VS Code settings, shortcuts and extensions</li><li>Open source with no telemetry</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Very young, with some gaps against upstream</li><li>Leaves out AI, Remote, Tunnels and Microsoft services on purpose</li><li>Open VSX gallery only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Source code editor (Rust, GPUI)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>GPUI, native rendering, extension host, Bun, Open VSX, VS Code port, no telemetry</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rscode.app" target="_blank" rel="noopener">rscode.app</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick RSCode when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick RSCode when">You want VS Code habits without Electron and accept a young project</td><td data-l="Pick VS Code when">You need stability, AI, Remote and the full Marketplace</td></tr><tr><th scope="row"><a href="vscodium.html"><span class="code" aria-hidden="true">E<b>02</b></span><span>VSCodium</span></a></th>
+        <td data-l="Pick RSCode when">You want native UI without Electron's memory cost and can tolerate bugs</td><td data-l="Pick VSCodium when">You need near-complete VS Code compatibility</td></tr><tr><th scope="row"><a href="zed.html"><span class="code" aria-hidden="true">E<b>04</b></span><span>Zed</span></a></th>
+        <td data-l="Pick RSCode when">You want to keep VS Code settings, shortcuts and extensions</td><td data-l="Pick Zed when">You want a more mature native editor with AI and collaboration</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using RSCode</h2>
+  <section class="lesson"><h2>Opening a project and importing settings</h2><p>RSCode rebuilds the VS Code interface in Rust and imports settings, shortcuts and extensions from VS Code. The shortcuts in the VS Code lesson apply here.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rscode .</code></pre></figure></section><section class="lesson"><h2>Checks before switching</h2><p>Extensions run in VS Code's extension host and come from Open VSX by default. The project site lists which parts match and which are missing, so compare it with the extensions you use daily. Remote SSH and Dev Containers aren't covered: keep VS Code for those.</p></section>
+      <nav class="turn"><a href="vscodium.html">Previous station<b>VSCodium</b></a><a href="zed.html">Next station<b>Zed</b></a></nav></div>
+</article>
+</body>
+</html>

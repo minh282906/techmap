@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cargo | Tech map</title>
+  <meta name="description" content="Fetches libraries and builds Rust projects with one command.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cargo.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cargo.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cargo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Cargo | Tech map">
+  <meta property="og:description" content="Fetches libraries and builds Rust projects with one command.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cargo.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Cargo</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cargo</h1><img class="logo" src="https://doc.rust-lang.org/cargo/images/Cargo-Logo-Small.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">カーゴ</p>
+      <p class="lead">Fetches libraries and builds Rust projects with one command.</p>
+<p class="open-app"><a href="../?lang=en#doc-cargo">Open this station on the tech map</a> <a href="../ga/cargo.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Comes with Rust. One cargo command does it all: create a project, fetch libraries (called crates) from crates.io, build, run, test and publish your own.</p>
+      <section><h2>History</h2><p>Yehuda Katz and Carl Lerche, who had built Ruby's Bundler, wrote Cargo in 2014. The crates.io registry opened late that year.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Cargo</a><p>From a new project to running it; Everyday commands; Reading Cargo.toml; Installing tools written in Rust</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Cargo reads Cargo.toml for the libraries you need, picks versions that fit together and writes them to Cargo.lock. It then calls rustc on each crate in parallel, keeping unchanged parts in the target folder.</p></section>
+      <section><h2>In practice</h2><p>Commit Cargo.lock so every machine builds the same. Use cargo check while writing, as it is faster than a build. Run cargo clippy and cargo fmt before committing. Add --release for real builds, or the program runs much slower.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Every Rust project.</dd></div><div><dt>Avoid it when</dt><dd>Very large projects mixing languages: consider Bazel or Buck2.</dd></div><div><dt>Note</dt><dd>cargo isn't the compiler; it calls rustc for that. rustup installs and updates Rust itself.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One tool for everything</li><li>Works the same in every Rust project</li><li>Locks versions in Cargo.lock</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Builds from source, so the first build is slow</li><li>The target folder can grow to many GB</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Rust package manager and build tool</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>crate, crates.io, Cargo.toml, Cargo.lock, workspace, feature, profile, clippy, rustfmt, cargo install, semver</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://doc.rust-lang.org/cargo/" target="_blank" rel="noopener">doc.rust-lang.org/cargo/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Cargo when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="swiftpm.html"><span class="code" aria-hidden="true">S<b>32</b></span><span>Swift Package Manager</span></a></th>
+        <td data-l="Pick Cargo when">Rust projects</td><td data-l="Pick Swift Package Manager when">Swift projects and Apple apps</td></tr><tr><th scope="row"><a href="npm.html"><span class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a></th>
+        <td data-l="Pick Cargo when">Rust projects, with build and test built in</td><td data-l="Pick npm when">JavaScript and TypeScript projects</td></tr><tr><th scope="row"><a href="cmake.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Pick Cargo when">Rust code, with libraries fetched for you</td><td data-l="Pick CMake when">C and C++ code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Cargo</h2>
+  <section class="lesson"><h2>From a new project to running it</h2><p><code>cargo add</code> writes the library into Cargo.toml for you.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cargo <i class="k">new</i> hello
+cd hello
+cargo add serde --features derive
+cargo run</code></pre></figure></section><section class="lesson"><h2>Everyday commands</h2><p><code>check</code> only looks for errors and makes no program, so it is quick.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cargo check
+cargo test
+cargo clippy
+cargo fmt
+cargo build --release    <i class="c"># target/release/hello</i></code></pre></figure></section><section class="lesson"><h2>Reading Cargo.toml</h2><p><code>"1.0"</code> accepts any 1.x from 1.0 up, but not 2.0.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>[<i class="k">package</i>]
+name = <i class="s">"hello"</i>
+version = <i class="s">"0.1.0"</i>
+edition = <i class="s">"2024"</i>
+[dependencies]
+serde = { version = <i class="s">"1.0"</i>, features = [<i class="s">"derive"</i>] }
+[dev-dependencies]
+tempfile = <i class="s">"3"</i></code></pre></figure></section><section class="lesson"><h2>Installing tools written in Rust</h2><p>Downloads the source from crates.io, builds it and puts it in <code>~/.cargo/bin</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cargo install ripgrep
+rg <i class="s">"TODO"</i> src</code></pre></figure></section>
+      <nav class="turn"><a href="wsl.html">Previous station<b>WSL</b></a><a href="composer.html">Next station<b>Composer</b></a></nav></div>
+</article>
+</body>
+</html>

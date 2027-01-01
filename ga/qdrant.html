@@ -6,9 +6,11 @@
   <title>Qdrant | Bản đồ công nghệ</title>
   <meta name="description" content="Kho tìm theo ý: gõ &quot;giày chạy bộ&quot; vẫn ra &quot;sneaker&quot;.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/qdrant.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/qdrant.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/qdrant.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Qdrant">
+  <meta property="og:title" content="Qdrant | Bản đồ công nghệ">
   <meta property="og:description" content="Kho tìm theo ý: gõ &quot;giày chạy bộ&quot; vẫn ra &quot;sneaker&quot;.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/qdrant.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Qdrant</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/qdrant.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クアドラント</p>
       <p class="lead">Kho tìm theo ý: gõ "giày chạy bộ" vẫn ra "sneaker".</p>
-<p class="open-app"><a href="../#doc-qdrant">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-qdrant">Mở ga này trên bản đồ công nghệ</a> <a href="../en/qdrant.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Lưu vector do model AI tạo ra từ chữ, ảnh rồi tìm những cái gần nghĩa nhất. Viết bằng Rust, mã nguồn mở, tự chạy hoặc dùng cloud của hãng. Hay dùng cho RAG và gợi ý sản phẩm.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Qdrant</a><p>Chạy và tạo collection; Thêm và tìm; Lọc khi tìm</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi vector là một điểm, các điểm gần nhau nối thành mạng nhiều tầng gọi là HNSW. Khi tìm, máy đi dần theo mạng tới vùng gần nhất thay vì so với tất cả.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Qdrant khi">Rất nhiều vector, cần lọc nhanh</td><td data-l="Chọn PostgreSQL khi">Đã có PostgreSQL, dùng pgvector cho gọn</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Qdrant</h2>
-<section class="lesson"><h2>Chạy và tạo collection</h2><p><code>size</code> phải đúng bằng độ dài vector mà model của bạn trả về.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -p <i class="n">127.0.0.1</i>:<i class="n">6333</i>:<i class="n">6333</i> -v qdrant_data:/qdrant/storage qdrant/qdrant</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> qdrant_client <i class="k">import</i> <i class="t">QdrantClient</i>
+  <section class="lesson"><h2>Chạy và tạo collection</h2><p><code>size</code> phải đúng bằng độ dài vector mà model của bạn trả về.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -p <i class="n">127.0.0.1</i>:<i class="n">6333</i>:<i class="n">6333</i> -v qdrant_data:/qdrant/storage qdrant/qdrant</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> qdrant_client <i class="k">import</i> <i class="t">QdrantClient</i>
 <i class="k">from</i> qdrant_client.models <i class="k">import</i> <i class="t">Distance</i>, <i class="t">VectorParams</i>
 client = <i class="f">QdrantClient</i>(url=<i class="s">"http://localhost:6333"</i>)
 client.<i class="f">create_collection</i>(

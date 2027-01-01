@@ -6,9 +6,11 @@
   <title>SwiftUI | Bản đồ công nghệ</title>
   <meta name="description" content="Cách mới của Apple để dựng màn hình cho app iPhone và Mac.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/swiftui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/swiftui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/swiftui.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SwiftUI">
+  <meta property="og:title" content="SwiftUI | Bản đồ công nghệ">
   <meta property="og:description" content="Cách mới của Apple để dựng màn hình cho app iPhone và Mac.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/swiftui.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SwiftUI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/swift/swift-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">スウィフトユーアイ</p>
       <p class="lead">Cách mới của Apple để dựng màn hình cho app iPhone và Mac.</p>
-<p class="open-app"><a href="../#doc-swiftui">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-swiftui">Mở ga này trên bản đồ công nghệ</a> <a href="../en/swiftui.html" lang="en" hreflang="en">English</a></p>
       <p class="what">View là value type, mô tả UI theo state. Framework theo dõi dependency qua Observation và diff view tree. Interop hai chiều với UIKit, AppKit.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SwiftUI</a><p>View và state; Model với @Observable; Điều hướng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bạn mô tả giao diện theo state, SwiftUI theo dõi phụ thuộc và cập nhật phần liên quan. View là struct rất nhẹ được tạo lại liên tục, còn state thật được framework giữ ngoài struct. @State sở hữu dữ liệu, @Binding cho view con sửa dữ liệu đó.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn SwiftUI khi">Chỉ làm cho Apple, cần widget, Live Activities, API mới ngay</td><td data-l="Chọn Flutter khi">Một đội làm cả iOS và Android</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SwiftUI</h2>
-<section class="lesson"><h2>View và state</h2><p>View là struct mô tả giao diện. <code>@State</code> giữ dữ liệu riêng của view, <code>@Binding</code> cho view con sửa dữ liệu của cha qua dấu <code>$</code>.</p><figure><figcaption>SwiftUI</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">TodoRow</i>: <i class="t">View</i> {
+  <section class="lesson"><h2>View và state</h2><p>View là struct mô tả giao diện. <code>@State</code> giữ dữ liệu riêng của view, <code>@Binding</code> cho view con sửa dữ liệu của cha qua dấu <code>$</code>.</p><figure><figcaption>SwiftUI</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">TodoRow</i>: <i class="t">View</i> {
     @<i class="t">Binding</i> <i class="k">var</i> todo: <i class="t">Todo</i>
     <i class="k">var</i> body: some <i class="t">View</i> {
         <i class="f">Toggle</i>(todo.title, isOn: $todo.done)

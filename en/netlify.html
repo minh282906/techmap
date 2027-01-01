@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netlify | Tech map</title>
+  <meta name="description" content="Push your code and the site is live. Handy for landing pages and blogs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/netlify.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/netlify.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/netlify.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Netlify | Tech map">
+  <meta property="og:description" content="Push your code and the site is live. Handy for landing pages and blogs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/netlify.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Netlify</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Netlify</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/netlify/netlify-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネットリファイ</p>
+      <p class="lead">Push your code and the site is live. Handy for landing pages and blogs.</p>
+<p class="open-app"><a href="../?lang=en#doc-netlify">Open this station on the tech map</a> <a href="../ga/netlify.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Builds from Git and serves static assets over a CDN, with serverless and edge functions, forms and deploy previews.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Netlify</a><p>Configuration and redirects; Functions and forms; Draft deploys</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each commit creates an immutable deploy with its own URL, and publishing just points the domain at it, so rollback is instant. A _redirects file handles rewrites at the edge.</p></section>
+      <section><h2>In practice</h2><p>For SPAs add the rule /* /index.html 200. Set spending limits and watch your plan's quota.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Astro, Hugo, SPA and JAMstack sites.</dd></div><div><dt>Avoid it when</dt><dd>Always-on backends or a database close to the app.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Not tied to one framework</li><li>Forms, redirects and deploy previews included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>New Next.js features often lag Vercel</li><li>Costs grow with heavy traffic</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Frontend hosting platform</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>deploy preview, functions, edge functions, redirects, forms, JAMstack</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Netlify when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-pages.html"><span class="code" aria-hidden="true">H<b>01</b></span><span>GitHub Pages</span></a></th>
+        <td data-l="Pick Netlify when">A static site needs forms, redirects, functions and deploy previews</td><td data-l="Pick GitHub Pages when">You host docs or a portfolio with no server-side work</td></tr><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Pick Netlify when">You use Astro, Hugo or other frameworks and want built-in forms</td><td data-l="Pick Vercel when">You use Next.js</td></tr><tr><th scope="row"><a href="cloudflare.html"><span class="code" aria-hidden="true">H<b>04</b></span><span>Cloudflare</span></a></th>
+        <td data-l="Pick Netlify when">A small team wants little configuration and many integrations</td><td data-l="Pick Cloudflare when">You want DNS, CDN, security and compute in one place</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Netlify</h2>
+  <section class="lesson"><h2>Configuration and redirects</h2><p>Configure in <code>netlify.toml</code>. Single-page apps need a final rule returning <code>index.html</code> with status 200.</p><figure><figcaption>Netlify</figcaption><pre tabindex="0"><code>[build]
+  command = <i class="s">"npm run build"</i>
+  publish = <i class="s">"dist"</i>
+[[redirects]]
+  <i class="k">from</i> = <i class="s">"/api/*"</i>
+  to = <i class="s">"https://api.example.com/:splat"</i>
+  status = <i class="n">200</i>
+[[redirects]]
+  <i class="k">from</i> = <i class="s">"/*"</i>
+  to = <i class="s">"/index.html"</i>
+  status = <i class="n">200</i></code></pre></figure></section><section class="lesson"><h2>Functions and forms</h2><p>Add <code>data-netlify</code> to an HTML form and submissions are collected with no backend. Functions go in <code>netlify/functions</code>.</p><figure><figcaption>Netlify</figcaption><pre tabindex="0"><code>&lt;form name=<i class="s">"contact"</i> method=<i class="s">"POST"</i> data-netlify=<i class="s">"true"</i>>
+  &lt;input name=<i class="s">"email"</i> type=<i class="s">"email"</i> required>
+  &lt;button><i class="t">Send</i>&lt;/button>
+&lt;/form></code></pre></figure><figure><figcaption>Netlify</figcaption><pre tabindex="0"><code><i class="c">// netlify/functions/hello.mjs</i>
+<i class="k">export</i> <i class="k">default</i> <i class="k">async</i> (req) => <i class="t">Response</i>.<i class="f">json</i>({ method: req.method });
+<i class="k">export</i> <i class="k">const</i> config = { path: <i class="s">"/api/hello"</i> };</code></pre></figure></section><section class="lesson"><h2>Draft deploys</h2><p><code>netlify dev</code> runs redirects and functions locally. A deploy without <code>--prod</code> only creates a preview link.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx netlify dev
+npx netlify deploy
+npx netlify deploy --prod</code></pre></figure></section>
+      <nav class="turn"><a href="vercel.html">Previous station<b>Vercel</b></a><a href="cloudflare.html">Next station<b>Cloudflare</b></a></nav></div>
+</article>
+</body>
+</html>

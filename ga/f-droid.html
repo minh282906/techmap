@@ -6,9 +6,11 @@
   <title>F-Droid | Bản đồ công nghệ</title>
   <meta name="description" content="Kho app Android miễn phí, chỉ có app mã nguồn mở.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/f-droid.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/f-droid.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/f-droid.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="F-Droid">
+  <meta property="og:title" content="F-Droid | Bản đồ công nghệ">
   <meta property="og:description" content="Kho app Android miễn phí, chỉ có app mã nguồn mở.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/f-droid.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>F-Droid</h1><img class="logo" src="../icons/f-droid.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エフドロイド</p>
       <p class="lead">Kho app Android miễn phí, chỉ có app mã nguồn mở.</p>
-<p class="open-app"><a href="../#doc-f-droid">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-f-droid">Mở ga này trên bản đồ công nghệ</a> <a href="../en/f-droid.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Server của F-Droid tự build app từ mã nguồn theo file metadata, rồi ký và đưa lên kho. Chỉ nhận app mã nguồn mở, cấm SDK theo dõi và quảng cáo độc quyền. Ai cũng dựng được repo riêng bằng fdroidserver.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên F-Droid</a><p>Điều kiện nhận app; Gửi app lên kho; Dựng repo riêng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi app có một file metadata trong repo fdroiddata, ghi link mã nguồn và cách build. Server build lại từ mã nguồn, ký APK rồi cập nhật danh mục. App hỗ trợ reproducible build thì có thể giữ chữ ký của chính tác giả.</p></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn F-Droid khi">App mã nguồn mở, không theo dõi người dùng</td><td data-l="Chọn Google Play Console khi">App có code đóng, cần đông người dùng hoặc bán trong app</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Phát hành trên F-Droid</h2>
-<section class="lesson"><h2>Điều kiện nhận app</h2><p>Toàn bộ app và thư viện phải là mã nguồn mở, build được bằng công cụ mở. Không dùng Google Play Services, Firebase hay SDK quảng cáo, theo dõi độc quyền.</p></section><section class="lesson"><h2>Gửi app lên kho</h2><p>Để mô tả và ảnh trong repo của bạn, gắn tag cho bản phát hành, rồi mở merge request thêm file metadata vào <code>fdroiddata</code> trên GitLab.</p><figure><figcaption>F-Droid</figcaption><pre tabindex="0"><code>fastlane/metadata/android/en-US/
+  <section class="lesson"><h2>Điều kiện nhận app</h2><p>Toàn bộ app và thư viện phải là mã nguồn mở, build được bằng công cụ mở. Không dùng Google Play Services, Firebase hay SDK quảng cáo, theo dõi độc quyền.</p></section><section class="lesson"><h2>Gửi app lên kho</h2><p>Để mô tả và ảnh trong repo của bạn, gắn tag cho bản phát hành, rồi mở merge request thêm file metadata vào <code>fdroiddata</code> trên GitLab.</p><figure><figcaption>F-Droid</figcaption><pre tabindex="0"><code>fastlane/metadata/android/en-US/
   short_description.txt
   full_description.txt
   images/icon.png

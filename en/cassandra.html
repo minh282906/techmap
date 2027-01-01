@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cassandra | Tech map</title>
+  <meta name="description" content="Stores huge amounts of data across many machines and keeps going if some fail.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cassandra.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cassandra.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cassandra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Cassandra | Tech map">
+  <meta property="og:description" content="Stores huge amounts of data across many machines and keeps going if some fail.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cassandra.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Cassandra</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cassandra</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cassandra/cassandra-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">カサンドラ</p>
+      <p class="lead">Stores huge amounts of data across many machines and keeps going if some fail.</p>
+<p class="open-app"><a href="../?lang=en#doc-cassandra">Open this station on the tech map</a> <a href="../ga/cassandra.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A masterless design that spreads data by a hash of the partition key. Consistency is chosen per query, with LSM-tree writes.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Cassandra</a><p>Query-first design; Reads and writes; Consistency and tombstones</p></li></ol></section>
+      <section><h2>How it works</h2><p>Writes hit a commit log and memtable, flush to immutable SSTables and are merged by compaction. A coordinator contacts replicas and waits for enough replies for the consistency level.</p></section>
+      <section><h2>In practice</h2><p>Keep partitions under about 100 MB. Avoid ALLOW FILTERING and heavy deletes, since tombstones slow reads.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Time series, logs and messaging at very large scale.</dd></div><div><dt>Avoid it when</dt><dd>Moderate data or ad hoc queries: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Linear write scaling across datacenters</li><li>No single point of failure</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tables must be designed per query, with no joins</li><li>Compaction and repair are hard to operate</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed wide-column database</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>partition key, CQL, LSM tree, tunable consistency, masterless</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://cassandra.apache.org" target="_blank" rel="noopener">cassandra.apache.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Cassandra when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Pick Cassandra when">You write constantly at large scale across datacenters with no single point of failure</td><td data-l="Pick MongoDB when">You need varied queries and aggregation with a small team</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Pick Cassandra when">You run it yourself and avoid cloud lock-in</td><td data-l="Pick DynamoDB when">You want a managed service with usage-based pricing</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Cassandra</h2>
+  <section class="lesson"><h2>Query-first design</h2><p>Give each query its own table and accept duplicated data. The partition key decides which nodes hold the data, and clustering keys decide the order inside.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> KEYSPACE chat WITH replication = {<i class="s">'class'</i>: <i class="s">'NetworkTopologyStrategy'</i>, <i class="s">'dc1'</i>: <i class="n">3</i>};
+<i class="k">CREATE</i> <i class="k">TABLE</i> chat.messages (
+  room_id uuid,
+  day     date,
+  sent_at timeuuid,
+  body    text,
+  <i class="k">PRIMARY</i> <i class="k">KEY</i> ((room_id, day), sent_at)
+) WITH CLUSTERING <i class="k">ORDER</i> <i class="k">BY</i> (sent_at DESC);</code></pre></figure></section><section class="lesson"><h2>Reads and writes</h2><p>Queries must include the whole partition key. Needing <code>ALLOW FILTERING</code> usually means a table is missing. <code>INSERT</code> is really an upsert.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">INSERT</i> <i class="k">INTO</i> chat.messages (room_id, day, sent_at, body)
+<i class="k">VALUES</i> (62c36092-82a1-3a00-93d1-46196ee77204, <i class="s">'2026-05-01'</i>, <i class="f">now</i>(), <i class="s">'hi'</i>) USING TTL <i class="n">2592000</i>;
+<i class="k">SELECT</i> body <i class="k">FROM</i> chat.messages
+<i class="k">WHERE</i> room_id = 62c36092-82a1-3a00-93d1-46196ee77204 <i class="k">AND</i> day = <i class="s">'2026-05-01'</i> <i class="k">LIMIT</i> <i class="n">50</i>;</code></pre></figure></section><section class="lesson"><h2>Consistency and tombstones</h2><p>With three replicas, <code>QUORUM</code> writes plus <code>QUORUM</code> reads always see the latest data. Deletes create tombstones that slow reads, so don't use a Cassandra table as a queue.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nodetool status
+nodetool tablestats chat.messages
+nodetool repair -pr chat</code></pre></figure></section>
+      <nav class="turn"><a href="valkey.html">Previous station<b>Valkey</b></a><a href="dynamodb.html">Next station<b>DynamoDB</b></a></nav></div>
+</article>
+</body>
+</html>

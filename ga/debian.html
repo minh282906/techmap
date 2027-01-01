@@ -6,9 +6,11 @@
   <title>Debian | Bản đồ công nghệ</title>
   <meta name="description" content="Bản Linux rất ổn định, ít thay đổi, hợp để chạy server lâu dài.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/debian.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/debian.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/debian.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Debian">
+  <meta property="og:title" content="Debian | Bản đồ công nghệ">
   <meta property="og:description" content="Bản Linux rất ổn định, ít thay đổi, hợp để chạy server lâu dài.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/debian.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Debian</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/debian/debian-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">デビアン</p>
       <p class="lead">Bản Linux rất ổn định, ít thay đổi, hợp để chạy server lâu dài.</p>
-<p class="open-app"><a href="../#doc-debian">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-debian">Mở ga này trên bản đồ công nghệ</a> <a href="../en/debian.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Distro nền của Ubuntu và nhiều distro khác. Nhánh stable đóng băng phiên bản, chỉ nhận bản vá. Image debian-slim phổ biến cho container.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Debian và Ubuntu</a><p>Phiên bản và cập nhật; Mạng và tường lửa</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Package đi từ unstable sang testing rồi đóng băng thành stable khoảng hai năm một lần. Bản vá bảo mật được backport thay vì nâng phiên bản.</p></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Debian khi">Server và máy dùng hằng ngày</td><td data-l="Chọn Kali Linux khi">Pentest có ủy quyền, CTF, cần công cụ cài sẵn</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Debian và Ubuntu</h2>
-<section class="lesson"><h2>Phiên bản và cập nhật</h2><p>Bản stable giữ nguyên phiên bản phần mềm và chỉ vá lỗi, nên hợp cho server. Cần gói mới hơn thì lấy từ backports thay vì trộn kho của testing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/os-release
+  <section class="lesson"><h2>Phiên bản và cập nhật</h2><p>Bản stable giữ nguyên phiên bản phần mềm và chỉ vá lỗi, nên hợp cho server. Cần gói mới hơn thì lấy từ backports thay vì trộn kho của testing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/os-release
 sudo apt update &amp;&amp; sudo apt full-upgrade
 sudo apt install -t trixie-backports golang
 sudo dpkg-reconfigure -plow unattended-upgrades</code></pre></figure></section><section class="lesson"><h2>Mạng và tường lửa</h2><p>Ubuntu Server cấu hình mạng bằng Netplan. <code>netplan try</code> tự quay lại nếu bạn không xác nhận, tránh mất kết nối.</p><figure><figcaption>Debian</figcaption><pre tabindex="0"><code>network:

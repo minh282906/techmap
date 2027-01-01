@@ -6,9 +6,11 @@
   <title>Next.js | Bản đồ công nghệ</title>
   <meta name="description" content="React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nextjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nextjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nextjs.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Next.js">
+  <meta property="og:title" content="Next.js | Bản đồ công nghệ">
   <meta property="og:description" content="React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nextjs.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Next.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nextjs/nextjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ネクストジェイエス</p>
       <p class="lead">React có thêm mọi thứ để làm một trang web hoàn chỉnh, cả phần server.</p>
-<p class="open-app"><a href="../#doc-nextjs">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-nextjs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nextjs.html" lang="en" hreflang="en">English</a></p>
       <p class="what">File-based routing, React Server Components, streaming SSR, SSG và ISR trong một framework. Server Actions và Route Handlers chạy logic phía server.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">App Router</a><p>File và route; Server và Client Component; Server Action và cache</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Với App Router, component mặc định là Server Component: chạy trên server và không gửi JavaScript của nó xuống trình duyệt. Component có "use client" mới được hydrate. Mỗi route có thể dựng tĩnh lúc build, dựng theo request, hoặc làm mới định kỳ (ISR).</p></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn Next.js khi">Dùng React, cần nhiều thư viện</td><td data-l="Chọn SvelteKit khi">Thích Svelte, muốn trang nhẹ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: App Router</h2>
-<section class="lesson"><h2>File và route</h2><p>Thư mục trong <code>app/</code> là URL, <code>page.tsx</code> là trang, <code>layout.tsx</code> bọc các trang con và giữ nguyên khi chuyển trang. <code>[id]</code> là tham số, và <code>params</code> là Promise nên phải <code>await</code>.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="c">// app/posts/[id]/page.tsx</i>
+  <section class="lesson"><h2>File và route</h2><p>Thư mục trong <code>app/</code> là URL, <code>page.tsx</code> là trang, <code>layout.tsx</code> bọc các trang con và giữ nguyên khi chuyển trang. <code>[id]</code> là tham số, và <code>params</code> là Promise nên phải <code>await</code>.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="c">// app/posts/[id]/page.tsx</i>
 <i class="k">import</i> { notFound } <i class="k">from</i> <i class="s">"next/navigation"</i>;
 <i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> <i class="f">Page</i>({ params }: { params: <i class="t">Promise</i>&lt;{ id: string }> }) {
   <i class="k">const</i> { id } = <i class="k">await</i> params;

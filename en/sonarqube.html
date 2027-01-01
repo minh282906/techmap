@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SonarQube | Tech map</title>
+  <meta name="description" content="An automatic reviewer for a company's code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sonarqube.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sonarqube.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sonarqube.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SonarQube | Tech map">
+  <meta property="og:description" content="An automatic reviewer for a company's code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sonarqube.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">SonarQube</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SonarQube</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sonarqube/sonarqube-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ソナーキューブ</p>
+      <p class="lead">An automatic reviewer for a company's code.</p>
+<p class="open-app"><a href="../?lang=en#doc-sonarqube">Open this station on the tech map</a> <a href="../ga/sonarqube.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Scans code for bugs, security holes, duplicates and missing tests, then blocks merges that fall short. Over 20 languages. Self-hosted or cloud.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SonarQube</a><p>Running a trial server; Describing the project; Running in GitHub Actions</p></li></ol></section>
+      <section><h2>How it works</h2><p>A scanner on your machine or CI analyses the code and sends a report. The server compares it with last time and applies the quality gate, focusing on new code.</p></section>
+      <section><h2>In practice</h2><p>Hold only new code to the standard rather than demanding every old issue be fixed. Import coverage from your test tool, since SonarQube runs no tests. Keep the token in CI secrets.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies with many projects and shared standards.</dd></div><div><dt>Avoid it when</dt><dd>Small projects: your language's linter is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One view of quality across projects</li><li>Stops weak code at the pull request</li><li>Explains why something is a problem</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The free version lacks branch and pull request features</li><li>The server needs plenty of RAM</li><li>Some false alarms</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Code quality and security platform</dd></div><div><dt>License</dt><dd>LGPL-3.0 (Community Build)</dd></div><div><dt>Technical keywords</dt><dd>quality gate, code smell, coverage, hotspot, scanner, rule, technical debt, SonarQube Cloud, SAST</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.sonarsource.com" target="_blank" rel="noopener">docs.sonarsource.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SonarQube when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="eslint.html"><span class="code" aria-hidden="true">Q<b>07</b></span><span>ESLint</span></a></th>
+        <td data-l="Pick SonarQube when">A whole company with many languages</td><td data-l="Pick ESLint when">One JavaScript project</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SonarQube</h2>
+  <section class="lesson"><h2>Running a trial server</h2><p>Open <code>http://localhost:9000</code>, sign in as <code>admin</code> and change the password at once.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name sonarqube \
+  -p <i class="n">127.0.0.1</i>:<i class="n">9000</i>:<i class="n">9000</i> sonarqube:community</code></pre></figure></section><section class="lesson"><h2>Describing the project</h2><p><code>sonar-project.properties</code> sits in the project root.</p><figure><figcaption>SonarQube</figcaption><pre tabindex="0"><code>sonar.projectKey=shop
+sonar.sources=src
+sonar.tests=tests
+sonar.exclusions=**/generated/**
+sonar.javascript.lcov.reportPaths=coverage/lcov.info</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --network host \
+  -e SONAR_HOST_URL=http://localhost:<i class="n">9000</i> \
+  -e SONAR_TOKEN \
+  -v <i class="s">"$PWD:/usr/src"</i> sonarsource/sonar-scanner-cli</code></pre></figure></section><section class="lesson"><h2>Running in GitHub Actions</h2><p><code>fetch-depth: 0</code> lets it tell which lines are new.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: sonar
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: <i class="n">0</i>
+      - uses: <i class="t">SonarSource</i>/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}</code></pre></figure></section>
+      <nav class="turn"><a href="biome.html">Previous station<b>Biome</b></a><a href="turborepo.html">Next station<b>Turborepo</b></a></nav></div>
+</article>
+</body>
+</html>

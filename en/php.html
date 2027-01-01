@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP | Tech map</title>
+  <meta name="description" content="A server language for building web pages. WordPress is written in it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/php.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/php.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/php.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PHP | Tech map">
+  <meta property="og:description" content="A server language for building web pages. WordPress is written in it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/php.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">PHP</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PHP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/php/php-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ピーエイチピー</p>
+      <p class="lead">A server language for building web pages. WordPress is written in it.</p>
+<p class="open-app"><a href="../?lang=en#doc-php">Open this station on the tech map</a> <a href="../ga/php.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A server-side language with a share-nothing model: each request creates and destroys all state. Runs through PHP-FPM and OPcache, with gradual typing.</p>
+      <section><h2>History</h2><p>Rasmus Lerdorf wrote a set of C tools in 1994 to track visits to his page, hence Personal Home Page. Zeev Suraski and Andi Gutmans rewrote the core for PHP 3 (1998). PHP 7 (2015) doubled the speed and PHP 8 (2020) added a JIT.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>Running PHP; Variables and types; Strings</p></li><li><a class="" href="#chuong-2">Conditions and loops</a><p>if and match; Loops</p></li><li><a class="" href="#chuong-3">Arrays and functions</a><p>Arrays; array_map, array_filter; Functions; Sorting and grouping; Generators</p></li><li><a class="" href="#chuong-4">Objects and errors</a><p>Classes; Interfaces, traits, enums; Exceptions; readonly and named arguments</p></li><li><a class="" href="#chuong-5">Web and projects</a><p>Forms and security; Databases with PDO; Composer and Laravel</p></li><li><a class="" href="#chuong-6">Reading AI-written code</a><p>Loose comparison ==</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Framework</dt><dd>Laravel is the most popular, Symfony suits large projects and Slim small APIs.</dd></div><div><dt>CMS, e-commerce</dt><dd>WordPress, WooCommerce, Drupal and Magento.</dd></div><div><dt>Running on servers</dt><dd>PHP-FPM behind Nginx is the usual setup. FrankenPHP and Swoole keep the app in memory.</dd></div><div><dt>Code quality</dt><dd>PHPUnit and Pest for tests, PHPStan for type checks.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>In the traditional model each request starts with a clean state and frees everything at the end. PHP-FPM keeps a pool of workers, and Nginx passes requests in over FastCGI. OPcache stores compiled bytecode so files aren't parsed again.</p></section>
+      <section><h2>In practice</h2><p>Enable OPcache in production and size pm.max_children to your RAM. Always use prepared statements to prevent SQL injection. Many old tutorials use mysql_* functions, which have been removed.</p></section>
+      <section><h2>Example</h2><figure><figcaption>query.php</figcaption><pre tabindex="0"><code>$stmt = $pdo-><i class="f">prepare</i>(<i class="s">'SELECT * FROM users WHERE email = ?'</i>);
+$stmt-><i class="f">execute</i>([$email]);
+$user = $stmt-><i class="f">fetch</i>(PDO::FETCH_ASSOC);</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>CMS, e-commerce and server-rendered web apps.</dd></div><div><dt>Avoid it when</dt><dd>Realtime, ML or CPU-bound processing.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Share-nothing model scales horizontally with ease</li><li>Ubiquitous shared hosting and simple deployment</li><li>Composer, Laravel and WordPress ecosystem</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Poor fit for long-running processes and WebSockets without Swoole or FrankenPHP</li><li>Inconsistent standard library naming</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Server-side scripting language</dd></div><div><dt>License</dt><dd>PHP License</dd></div><div><dt>Technical keywords</dt><dd>request-per-process model, PHP-FPM, FastCGI, OPcache, Composer, PSR</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.php.net" target="_blank" rel="noopener">www.php.net</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="composer.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>29</b></span><span>Composer</span></a><a href="wordpress.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a><a href="laravel.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>26</b></span><span>Laravel</span></a><a href="symfony.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>27</b></span><span>Symfony</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick PHP when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick PHP when">You run content sites or WordPress on cheap hosting where you just upload files</td><td data-l="Pick Python when">The backend includes data processing or AI</td></tr><tr><th scope="row"><a href="javascript.html"><span class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a></th>
+        <td data-l="Pick PHP when">You render pages on shared hosting, with each request isolated</td><td data-l="Pick JavaScript when">You need interactive or realtime UI and code shared by client and server</td></tr><tr><th scope="row"><a href="typescript.html"><span class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></th>
+        <td data-l="Pick PHP when">You use shared hosting, WordPress or Laravel and mostly render on the server</td><td data-l="Pick TypeScript when">You want one language and shared types across UI and server</td></tr><tr><th scope="row"><a href="ruby.html"><span class="code" aria-hidden="true">N<b>07</b></span><span>Ruby</span></a></th>
+        <td data-l="Pick PHP when">You want cheap hosting, ready-made CMSs and a wide hiring pool</td><td data-l="Pick Ruby when">You like Rails conventions and a small team must ship features fast</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>Running PHP</h2><p>PHP code follows a <code>&lt;?php</code> tag and can be mixed with HTML. On a server each request runs the script from scratch and discards everything, so no state survives between requests. Try things quickly with <code>php -S</code>. Later examples leave out the <code>&lt;?php</code> tag.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$name = <i class="s">"PHP"</i>;
+<i class="k">echo</i> <i class="s">"Hello $name\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello PHP</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>php app.php
+php -S localhost:<i class="n">8000</i> -t <i class="k">public</i></code></pre></figure></section><section class="lesson"><h2>Variables and types</h2><p>Variables start with <code>$</code> and the type follows the value. PHP converts types freely; put <code>declare(strict_types=1)</code> at the top of a file so wrong argument types raise errors. Use <code>===</code> rather than <code>==</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$count = <i class="n">3</i>;
+$price = <i class="n">9.5</i>;
+$ok = <i class="k">true</i>;
+$none = <i class="k">null</i>;
+<i class="f">var_dump</i>($count * $price, <i class="s">"5"</i> + <i class="n">3</i>, <i class="s">"5"</i> == <i class="n">5</i>, <i class="s">"5"</i> === <i class="n">5</i>, <i class="n">7</i> / <i class="n">2</i>, <i class="f">intdiv</i>(<i class="n">7</i>, <i class="n">2</i>));
+<i class="k">echo</i> $none ?? <i class="s">"default"</i>, <i class="s">" "</i>, <i class="f">gettype</i>($ok), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>float(28.5)
+int(8)
+bool(true)
+bool(false)
+float(3.5)
+int(3)
+default boolean</samp></pre></figure></section><section class="lesson"><h2>Strings</h2><p>Double quotes expand variables and single quotes don't. Join with a dot. Accented text needs the <code>mb_</code> functions, since the plain ones count bytes.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$city = <i class="s">"tokyo"</i>;
+$user = [<i class="s">"name"</i> => <i class="s">"An"</i>];
+<i class="k">echo</i> <i class="s">"Hi {$user['name']}"</i>, <i class="s">' $city'</i>, <i class="s">" "</i> . <i class="f">strtoupper</i>($city), <i class="s">"\n"</i>;
+<i class="k">echo</i> <i class="f">substr</i>($city, <i class="n">0</i>, <i class="n">3</i>), <i class="s">" "</i>, <i class="f">str_contains</i>($city, <i class="s">"ky"</i>) ? <i class="s">"yes"</i> : <i class="s">"no"</i>, <i class="s">" "</i>, <i class="f">str_replace</i>(<i class="s">"o"</i>, <i class="s">"0"</i>, $city), <i class="s">"\n"</i>;
+<i class="k">echo</i> <i class="f">strlen</i>(<i class="s">"Hà"</i>), <i class="s">" "</i>, <i class="f">sprintf</i>(<i class="s">"%05.1f|%03d"</i>, <i class="n">3.14159</i>, <i class="n">7</i>), <i class="s">"\n"</i>;
+<i class="k">echo</i> <i class="f">implode</i>(<i class="s">"-"</i>, <i class="f">explode</i>(<i class="s">","</i>, <i class="s">"a,b,c"</i>)), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hi An $city TOKYO
+tok yes t0ky0
+3 003.1|007
+a-b-c</samp></pre></figure><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="f">mb_strlen</i>(<i class="s">"Hà"</i>);          <i class="c">// 2, needs the mbstring extension</i>
+<i class="f">mb_strtoupper</i>(<i class="s">"hà nội"</i>);  <i class="c">// HÀ NỘI</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions and loops</h2>
+  <section class="lesson"><h2>if and match</h2><p>Falsy values are <code>false</code>, <code>0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code> and <code>null</code>. <code>match</code> (PHP 8) compares with <code>===</code>, returns a value and throws if nothing matches, which makes it safer than <code>switch</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$score = <i class="n">72</i>;
+$grade = <i class="k">match</i> (<i class="k">true</i>) {
+    $score >= <i class="n">80</i> => <i class="s">"A"</i>,
+    $score >= <i class="n">65</i> => <i class="s">"B"</i>,
+    <i class="k">default</i> => <i class="s">"C"</i>,
+};
+<i class="k">echo</i> $grade, <i class="s">"\n"</i>;
+<i class="k">if</i> ($score >= <i class="n">50</i> &amp;&amp; !<i class="f">empty</i>($grade)) {
+    <i class="k">echo</i> <i class="s">"pass\n"</i>;
+} elseif ($score > <i class="n">40</i>) {
+    <i class="k">echo</i> <i class="s">"retry\n"</i>;
+}
+<i class="k">echo</i> <i class="k">match</i> (<i class="s">"SUN"</i>) { <i class="s">"SAT"</i>, <i class="s">"SUN"</i> => <i class="s">"rest"</i>, <i class="s">"MON"</i> => <i class="s">"work"</i> }, <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B
+pass
+rest</samp></pre></figure></section><section class="lesson"><h2>Loops</h2><p><code>foreach</code> is the workhorse and can yield keys too. When looping by reference with <code>&amp;$x</code>, call <code>unset($x)</code> afterwards, because the variable still points at the last element.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">foreach</i> ([<i class="s">"An"</i> => <i class="n">20</i>, <i class="s">"Binh"</i> => <i class="n">25</i>] <i class="k">as</i> $name => $age) {
+    <i class="k">echo</i> <i class="s">"$name=$age "</i>;
+}
+<i class="k">for</i> ($i = <i class="n">0</i>; $i &lt; <i class="n">3</i>; $i++) <i class="k">echo</i> $i;
+$n = <i class="n">27</i>;
+$steps = <i class="n">0</i>;
+<i class="k">while</i> ($n !== <i class="n">1</i>) {
+    $n = $n % <i class="n">2</i> === <i class="n">0</i> ? <i class="f">intdiv</i>($n, <i class="n">2</i>) : <i class="n">3</i> * $n + <i class="n">1</i>;
+    $steps++;
+}
+<i class="k">echo</i> <i class="s">" $steps\n"</i>;
+$nums = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
+<i class="k">foreach</i> ($nums <i class="k">as</i> &amp;$x) $x *= <i class="n">10</i>;
+<i class="f">unset</i>($x);
+<i class="k">echo</i> <i class="f">implode</i>(<i class="s">","</i>, $nums), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An=20 Binh=25 012 111
+10,20,30</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Arrays and functions</h2>
+  <section class="lesson"><h2>Arrays</h2><p>A single <code>array</code> type is both a list and an ordered map. Assigning copies. Reading a missing key only warns; use <code>??</code> for a default.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$list = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>];
+$list[] = <i class="n">5</i>;
+<i class="f">sort</i>($list);
+<i class="k">echo</i> <i class="f">implode</i>(<i class="s">","</i>, $list), <i class="s">" "</i>, <i class="f">count</i>($list), <i class="s">" "</i>, <i class="f">in_array</i>(<i class="n">5</i>, $list) ? <i class="s">"has 5"</i> : <i class="s">""</i>, <i class="s">"\n"</i>;
+$user = [<i class="s">"name"</i> => <i class="s">"An"</i>, <i class="s">"age"</i> => <i class="n">20</i>];
+$user[<i class="s">"city"</i>] = <i class="s">"Hue"</i>;
+<i class="f">unset</i>($user[<i class="s">"age"</i>]);
+[<i class="s">"name"</i> => $name] = $user;
+<i class="k">echo</i> $name, <i class="s">" "</i>, $user[<i class="s">"phone"</i>] ?? <i class="s">"none"</i>, <i class="s">" "</i>, <i class="f">json_encode</i>([...$user, <i class="s">"vip"</i> => <i class="k">true</i>]), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1,2,3,5 4 has 5
+An none {"name":"An","city":"Hue","vip":true}</samp></pre></figure></section><section class="lesson"><h2>array_map, array_filter</h2><p>Argument order is inconsistent: <code>array_map</code> takes the function first and <code>array_filter</code> the array first. <code>array_filter</code> keeps the old keys; call <code>array_values</code> to renumber.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$items = [
+    [<i class="s">"name"</i> => <i class="s">"pen"</i>, <i class="s">"price"</i> => <i class="n">2</i>],
+    [<i class="s">"name"</i> => <i class="s">"lamp"</i>, <i class="s">"price"</i> => <i class="n">30</i>],
+    [<i class="s">"name"</i> => <i class="s">"desk"</i>, <i class="s">"price"</i> => <i class="n">90</i>],
+];
+$big = <i class="f">array_values</i>(<i class="f">array_filter</i>($items, <i class="f">fn</i>($i) => $i[<i class="s">"price"</i>] > <i class="n">10</i>));
+<i class="k">echo</i> <i class="f">implode</i>(<i class="s">","</i>, <i class="f">array_column</i>($big, <i class="s">"name"</i>)), <i class="s">"\n"</i>;
+<i class="k">echo</i> <i class="f">array_sum</i>(<i class="f">array_map</i>(<i class="f">fn</i>($i) => $i[<i class="s">"price"</i>], $items)), <i class="s">"\n"</i>;
+<i class="f">usort</i>($items, <i class="f">fn</i>($a, $b) => $b[<i class="s">"price"</i>] &lt;=> $a[<i class="s">"price"</i>]);
+<i class="k">echo</i> $items[<i class="n">0</i>][<i class="s">"name"</i>], <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>lamp,desk
+122
+desk</samp></pre></figure></section><section class="lesson"><h2>Functions</h2><p>Declare parameter and return types. Arguments can be passed by name. Regular closures need <code>use</code> for outside variables, while <code>fn</code> arrow functions see them automatically.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(<i class="k">string</i> $name, <i class="k">string</i> $prefix = <i class="s">"Hi"</i>, <i class="k">string</i> ...$tags): <i class="k">string</i> {
+    <i class="k">return</i> <i class="s">"$prefix $name"</i> . ($tags ? <i class="s">" #"</i> . <i class="f">implode</i>(<i class="s">" #"</i>, $tags) : <i class="s">""</i>);
+}
+<i class="k">echo</i> <i class="f">greet</i>(prefix: <i class="s">"Yo"</i>, name: <i class="s">"An"</i>), <i class="s">" | "</i>, <i class="f">greet</i>(<i class="s">"Binh"</i>, <i class="s">"Hi"</i>, <i class="s">"a"</i>, <i class="s">"b"</i>), <i class="s">"\n"</i>;
+<i class="k">function</i> <i class="f">find</i>(<i class="k">int</i> $id): ?<i class="k">string</i> { <i class="k">return</i> $id === <i class="n">1</i> ? <i class="s">"An"</i> : <i class="k">null</i>; }
+<i class="k">echo</i> <i class="f">find</i>(<i class="n">2</i>) ?? <i class="s">"not found"</i>, <i class="s">"\n"</i>;
+$rate = <i class="n">1.1</i>;
+$tax = <i class="k">function</i> (<i class="k">float</i> $x) <i class="k">use</i> ($rate) { <i class="k">return</i> <i class="f">round</i>($x * $rate, <i class="n">2</i>); };
+$twice = <i class="f">fn</i>($x) => $x * <i class="n">2</i>;
+<i class="k">echo</i> $<i class="f">tax</i>(<i class="n">10</i>), <i class="s">" "</i>, $<i class="f">twice</i>(<i class="n">21</i>), <i class="s">" "</i>, <i class="f">implode</i>(<i class="s">","</i>, <i class="f">array_map</i>(<i class="f">strtoupper</i>(...), [<i class="s">"a"</i>, <i class="s">"b"</i>])), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Yo An | Hi Binh #a #b
+not found
+11 42 A,B</samp></pre></figure></section><section class="lesson"><h2>Sorting and grouping</h2><p><code>usort</code> sorts with a comparison function, and <code>&lt;=></code> gives a negative, zero or positive number, so comparing two arrays handles several rules. Mind the family: <code>sort</code> drops keys, <code>asort</code> keeps them and sorts by value, <code>ksort</code> sorts by key.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
+$trips = [
+    [<i class="s">'city'</i> => <i class="s">'Nara'</i>, <i class="s">'days'</i> => <i class="n">1</i>],
+    [<i class="s">'city'</i> => <i class="s">'Osaka'</i>, <i class="s">'days'</i> => <i class="n">3</i>],
+    [<i class="s">'city'</i> => <i class="s">'Kyoto'</i>, <i class="s">'days'</i> => <i class="n">3</i>],
+];
+<i class="f">usort</i>($trips, <i class="f">fn</i>($a, $b) => [$b[<i class="s">'days'</i>], $a[<i class="s">'city'</i>]] &lt;=> [$a[<i class="s">'days'</i>], $b[<i class="s">'city'</i>]]);
+<i class="k">echo</i> <i class="f">implode</i>(<i class="s">' '</i>, <i class="f">array_column</i>($trips, <i class="s">'city'</i>)), <i class="s">"\n"</i>;
+$groups = [];
+<i class="k">foreach</i> ($trips <i class="k">as</i> [<i class="s">'city'</i> => $city, <i class="s">'days'</i> => $days]) {
+    $groups[$days][] = $city;
+}
+<i class="k">echo</i> <i class="f">json_encode</i>($groups), <i class="s">"\n"</i>;
+$stock = [<i class="s">'pen'</i> => <i class="n">3</i>, <i class="s">'book'</i> => <i class="n">7</i>];
+<i class="f">arsort</i>($stock);
+<i class="k">echo</i> <i class="f">json_encode</i>($stock), <i class="s">' '</i>, <i class="f">array_sum</i>($stock), <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Kyoto Osaka Nara
+{"3":["Kyoto","Osaka"],"1":["Nara"]}
+{"book":7,"pen":3} 10</samp></pre></figure></section><section class="lesson"><h2>Generators</h2><p><code>yield</code> hands out one value and pauses, so you can read a huge file or a big table with almost no extra memory. A generator can be walked only once.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
+<i class="k">function</i> <i class="f">evens</i>(iterable $numbers): <i class="t">Generator</i> {
+    <i class="k">foreach</i> ($numbers <i class="k">as</i> $n) {
+        <i class="k">if</i> ($n % <i class="n">2</i> === <i class="n">0</i>) <i class="k">yield</i> $n;
+    }
+}
+<i class="k">function</i> <i class="f">naturals</i>(): <i class="t">Generator</i> {
+    <i class="k">for</i> ($n = <i class="n">1</i>; ; $n++) <i class="k">yield</i> $n;
+}
+<i class="k">foreach</i> (<i class="f">evens</i>(<i class="f">naturals</i>()) <i class="k">as</i> $n) {
+    <i class="k">if</i> ($n > <i class="n">10</i>) <i class="k">break</i>;
+    <i class="k">echo</i> $n, <i class="s">' '</i>;
+}
+<i class="k">echo</i> <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2 4 6 8 10</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Objects and errors</h2>
+  <section class="lesson"><h2>Classes</h2><p>Declare properties right in the constructor for brevity. <code>readonly</code> can be set only once. Use <code>-></code> for objects and <code>::</code> for static members and constants.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i> {
+    <i class="k">const</i> CURRENCY = <i class="s">"VND"</i>;
+    <i class="k">private</i> <i class="k">int</i> $balance = <i class="n">0</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(<i class="k">public</i> <i class="k">readonly</i> <i class="k">string</i> $owner) {}
+    <i class="k">public</i> <i class="k">function</i> <i class="f">deposit</i>(<i class="k">int</i> $amount): <i class="k">static</i> {
+        <i class="k">if</i> ($amount &lt;= <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> <i class="f">InvalidArgumentException</i>(<i class="s">"amount must be positive"</i>);
+        $this->balance += $amount;
+        <i class="k">return</i> $<i class="k">this</i>;
+    }
+    <i class="k">public</i> <i class="k">function</i> <i class="f">balance</i>(): <i class="k">int</i> { <i class="k">return</i> $this->balance; }
+}
+$acc = (<i class="k">new</i> <i class="f">Account</i>(<i class="s">"An"</i>))-><i class="f">deposit</i>(<i class="n">50</i>)-><i class="f">deposit</i>(<i class="n">20</i>);
+<i class="k">echo</i> $acc->owner, <i class="s">" "</i>, $acc-><i class="f">balance</i>(), <i class="s">" "</i>, <i class="t">Account</i>::CURRENCY, <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An 70 VND</samp></pre></figure></section><section class="lesson"><h2>Interfaces, traits, enums</h2><p>Extend one class and implement many interfaces. A <code>trait</code> copies methods into several classes. An <code>enum</code> (PHP 8.1) can carry a value for storing in a database.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Status</i>: <i class="k">string</i> {
+    <i class="k">case</i> <i class="t">Draft</i> = <i class="s">"draft"</i>;
+    <i class="k">case</i> <i class="t">Live</i> = <i class="s">"live"</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">label</i>(): <i class="k">string</i> { <i class="k">return</i> <i class="f">ucfirst</i>($this->value); }
+}
+<i class="k">interface</i> <i class="t">HasArea</i> { <i class="k">public</i> <i class="k">function</i> <i class="f">area</i>(): <i class="k">float</i>; }
+<i class="k">trait</i> <i class="t">Describes</i> {
+    <i class="k">public</i> <i class="k">function</i> <i class="f">describe</i>(): <i class="k">string</i> { <i class="k">return</i> static::<i class="k">class</i> . <i class="s">" "</i> . $this-><i class="f">area</i>(); }
+}
+<i class="k">class</i> <i class="t">Square</i> <i class="k">implements</i> <i class="t">HasArea</i> {
+    <i class="k">use</i> <i class="t">Describes</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(<i class="k">private</i> <i class="k">float</i> $side) {}
+    <i class="k">public</i> <i class="k">function</i> <i class="f">area</i>(): <i class="k">float</i> { <i class="k">return</i> $this->side ** <i class="n">2</i>; }
+}
+<i class="k">echo</i> (<i class="k">new</i> <i class="f">Square</i>(<i class="n">3</i>))-><i class="f">describe</i>(), <i class="s">" "</i>, <i class="t">Status</i>::<i class="f">from</i>(<i class="s">"live"</i>)-><i class="f">label</i>(), <i class="s">" "</i>, <i class="t">Status</i>::<i class="f">tryFrom</i>(<i class="s">"x"</i>)?-><i class="f">label</i>() ?? <i class="s">"unknown"</i>, <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Square 9 Live unknown</samp></pre></figure></section><section class="lesson"><h2>Exceptions</h2><p><code>Throwable</code> is the common root of <code>Exception</code> and <code>Error</code>. One <code>catch</code> can take several types.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">parse</i>(<i class="k">string</i> $json): <i class="k">array</i> {
+    <i class="k">return</i> <i class="f">json_decode</i>($json, <i class="k">true</i>, flags: JSON_THROW_ON_ERROR);
+}
+<i class="k">try</i> {
+    <i class="k">echo</i> <i class="f">parse</i>(<i class="s">'{"port": 80}'</i>)[<i class="s">"port"</i>], <i class="s">"\n"</i>;
+    <i class="f">parse</i>(<i class="s">"{oops"</i>);
+} <i class="k">catch</i> (<i class="t">JsonException</i> | <i class="t">TypeError</i> $e) {
+    <i class="k">echo</i> $e::<i class="k">class</i>, <i class="s">": "</i>, $e-><i class="f">getMessage</i>(), <i class="s">"\n"</i>;
+} <i class="k">finally</i> {
+    <i class="k">echo</i> <i class="s">"done\n"</i>;
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>80
+JsonException: Syntax error
+done</samp></pre></figure></section><section class="lesson"><h2>readonly and named arguments</h2><p>Declaring properties right in the constructor makes data classes a few lines long. <code>readonly</code> forbids changes after creation. Named arguments read clearly and let you skip defaults.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
+<i class="k">final</i> <i class="k">readonly</i> <i class="k">class</i> <i class="t">Trip</i> {
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(
+        <i class="k">public</i> <i class="k">string</i> $city,
+        <i class="k">public</i> <i class="k">int</i> $days = <i class="n">1</i>,
+        <i class="k">public</i> <i class="k">bool</i> $paid = <i class="k">false</i>,
+    ) {}
+}
+$t = <i class="k">new</i> <i class="f">Trip</i>(city: <i class="s">'Kyoto'</i>, paid: <i class="k">true</i>);
+<i class="k">echo</i> $t->city, <i class="s">' '</i>, $t->days, <i class="s">' '</i>, <i class="f">var_export</i>($t->paid, <i class="k">true</i>), <i class="s">"\n"</i>;
+<i class="k">try</i> {
+    $t->days = <i class="n">5</i>;
+} <i class="k">catch</i> (<i class="t">Error</i> $e) {
+    <i class="k">echo</i> $e-><i class="f">getMessage</i>(), <i class="s">"\n"</i>;
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Kyoto 1 true
+Cannot modify readonly property Trip::$days</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Web and projects</h2>
+  <section class="lesson"><h2>Forms and security</h2><p>Submitted data arrives in <code>$_GET</code> and <code>$_POST</code>. Always escape output with <code>htmlspecialchars</code> to block XSS. Passwords go through <code>password_hash</code> and are never stored as is.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$input = <i class="s">'&lt;script>alert(1)&lt;/script>'</i>;
+<i class="k">echo</i> <i class="f">htmlspecialchars</i>($input), <i class="s">"\n"</i>;
+$hash = <i class="f">password_hash</i>(<i class="s">"secret"</i>, PASSWORD_DEFAULT);
+<i class="f">var_dump</i>(<i class="f">password_verify</i>(<i class="s">"secret"</i>, $hash), <i class="f">password_verify</i>(<i class="s">"wrong"</i>, $hash));
+<i class="f">var_dump</i>(<i class="f">filter_var</i>(<i class="s">"a@example.com"</i>, FILTER_VALIDATE_EMAIL), <i class="f">filter_var</i>(<i class="s">"x"</i>, FILTER_VALIDATE_INT));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;
+bool(true)
+bool(false)
+string(13) "a@example.com"
+bool(false)</samp></pre></figure></section><section class="lesson"><h2>Databases with PDO</h2><p>PDO talks to many databases. Always use prepared statements with parameters and never concatenate into SQL, which prevents SQL injection.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$db = <i class="k">new</i> <i class="f">PDO</i>(<i class="s">"mysql:host=localhost;dbname=app;charset=utf8mb4"</i>, $user, $password, [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+]);
+$stmt = $db-><i class="f">prepare</i>(<i class="s">"SELECT id, name FROM users WHERE age > ? AND city = ?"</i>);
+$stmt-><i class="f">execute</i>([<i class="n">18</i>, $city]);
+<i class="k">foreach</i> ($stmt <i class="k">as</i> $row) {
+    <i class="k">echo</i> <i class="f">htmlspecialchars</i>($row[<i class="s">"name"</i>]);
+}</code></pre></figure></section><section class="lesson"><h2>Composer and Laravel</h2><p>Composer manages libraries and autoloads classes by namespace (PSR-4). Laravel is the most popular framework, with routing, the Eloquent ORM and queues built in.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>composer require guzzlehttp/guzzle
+composer create-project laravel/laravel shop
+php artisan make:model <i class="t">Product</i> -mc
+php artisan migrate</code></pre></figure><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="t">Route</i>::<i class="f">post</i>(<i class="s">'/products'</i>, <i class="k">function</i> (<i class="t">Request</i> $request) {
+    $data = $request-><i class="f">validate</i>([
+        <i class="s">'name'</i>  => <i class="s">'required|string|max:100'</i>,
+        <i class="s">'price'</i> => <i class="s">'required|integer|min:0'</i>,
+    ]);
+    <i class="k">return</i> <i class="t">Product</i>::<i class="f">create</i>($data);
+});</code></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chapter 6: Reading AI-written code</h2>
+  <section class="lesson"><h2>Loose comparison ==</h2><p><code>==</code> converts types before comparing, with surprising results. The worst case is <code>strpos</code> returning <code>0</code> for a match at the start, and <code>0</code> counts as false. Use <code>===</code>, or <code>str_contains</code>. Add <code>strict_types</code> so PHP stops converting arguments.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
+<i class="f">declare</i>(strict_types=<i class="n">1</i>);
+<i class="f">var_dump</i>(<i class="s">'1e3'</i> == <i class="s">'1000'</i>, <i class="s">'1e3'</i> === <i class="s">'1000'</i>, <i class="k">null</i> == <i class="k">false</i>);
+$found = <i class="f">strpos</i>(<i class="s">'tokyo'</i>, <i class="s">'to'</i>);
+<i class="k">echo</i> $found ? <i class="s">'found'</i> : <i class="s">'missing (wrong!)'</i>, <i class="s">"\n"</i>;
+<i class="k">echo</i> $found !== <i class="k">false</i> ? <i class="s">'found'</i> : <i class="s">'missing'</i>, <i class="s">"\n"</i>;
+<i class="k">echo</i> <i class="f">str_contains</i>(<i class="s">'tokyo'</i>, <i class="s">'to'</i>) ? <i class="s">'found'</i> : <i class="s">'missing'</i>, <i class="s">"\n"</i>;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>bool(true)
+bool(false)
+bool(true)
+missing (wrong!)
+found
+found</samp></pre></figure></section>
+      <nav class="turn"><a href="typescript.html">Previous station<b>TypeScript</b></a><a href="ruby.html">Next station<b>Ruby</b></a></nav></div>
+</article>
+</body>
+</html>

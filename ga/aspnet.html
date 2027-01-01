@@ -6,9 +6,11 @@
   <title>ASP.NET Core | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung của Microsoft để làm web và API bằng C#.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/aspnet.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/aspnet.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aspnet.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ASP.NET Core">
+  <meta property="og:title" content="ASP.NET Core | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung của Microsoft để làm web và API bằng C#.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/aspnet.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ASP.NET Core</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/dotnetcore/dotnetcore-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エーエスピードットネット</p>
       <p class="lead">Bộ khung của Microsoft để làm web và API bằng C#.</p>
-<p class="open-app"><a href="../#doc-aspnet">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-aspnet">Mở ga này trên bản đồ công nghệ</a> <a href="../en/aspnet.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Middleware pipeline trên Kestrel, dependency injection có sẵn. Có Minimal API, MVC, SignalR, gRPC. EF Core làm ORM.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ASP.NET Core</a><p>Minimal API; Vòng đời service; EF Core</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Kestrel là web server tích hợp sẵn. Request đi qua pipeline middleware theo đúng thứ tự khai báo trong Program.cs. Dependency injection có sẵn với ba vòng đời: Singleton, Scoped (theo request) và Transient.</p></section>
@@ -55,7 +57,7 @@ app.<i class="f">Run</i>();</code></pre></figure></section>
         <td data-l="Chọn ASP.NET Core khi">Cần framework trọn bộ có auth, ORM, tooling chính chủ</td><td data-l="Chọn Ktor khi">Viết Kotlin, chia sẻ code với app Android</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ASP.NET Core</h2>
-<section class="lesson"><h2>Minimal API</h2><p>Mỗi endpoint là một hàm, tham số tự lấy từ route, query, body hoặc dependency injection. <code>TypedResults</code> giữ kiểu trả về cho OpenAPI.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+  <section class="lesson"><h2>Minimal API</h2><p>Mỗi endpoint là một hàm, tham số tự lấy từ route, query, body hoặc dependency injection. <code>TypedResults</code> giữ kiểu trả về cho OpenAPI.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
 builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>(o => o.<i class="f">UseNpgsql</i>(builder.<i class="t">Configuration</i>.<i class="f">GetConnectionString</i>(<i class="s">"Db"</i>)));
 <i class="k">var</i> app = builder.<i class="f">Build</i>();
 app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> <i class="t">Task</i>&lt;<i class="t">Results</i>&lt;<i class="t">Ok</i>&lt;<i class="t">User</i>>, <i class="t">NotFound</i>>> (int id, <i class="t">AppDb</i> db) =>

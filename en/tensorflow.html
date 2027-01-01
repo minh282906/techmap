@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TensorFlow | Tech map</title>
+  <meta name="description" content="Google's library for training and running AI models, including on phones.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tensorflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tensorflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tensorflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="TensorFlow | Tech map">
+  <meta property="og:description" content="Google's library for training and running AI models, including on phones.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tensorflow.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">TensorFlow</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TensorFlow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tensorflow/tensorflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">テンソルフロー</p>
+      <p class="lead">Google's library for training and running AI models, including on phones.</p>
+<p class="open-app"><a href="../?lang=en#doc-tensorflow">Open this station on the tech map</a> <a href="../ga/tensorflow.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An ML framework with Keras as the main API, where tf.function compiles to graphs. Strong at deployment: LiteRT for mobile, TensorFlow.js for browsers and TF Serving.</p>
+      <section><h2>History</h2><p>Built by Google Brain to replace its internal DistBelief system and open-sourced in November 2015. Version 1 required building a graph before running it; version 2.0 in 2019 switched to immediate execution with Keras as the main API.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>Tensors and variables; GradientTape; tf.function</p></li><li><a class="" href="#chuong-2">Data and deployment</a><p>tf.data; Training with Keras; SavedModel and TF Serving; Phones and browsers</p></li></ol></section>
+      <section><h2>How it works</h2><p>tf.function traces Python into a graph per input shape and dtype, then runs the optimised graph. SavedModel packages graph and weights for deployment.</p></section>
+      <section><h2>In practice</h2><p>Plain Python inside tf.function runs only while tracing, so print misleads. Constantly changing shapes cause slow retracing.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Models on mobile and microcontrollers, and existing systems.</dd></div><div><dt>Avoid it when</dt><dd>Research and LLMs: PyTorch or JAX.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Good deployment on mobile, web and edge</li><li>Keras is easy to start with</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>New research has mostly moved to PyTorch</li><li>Old and new APIs mix, and graphs are hard to debug</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Machine learning platform</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Keras, tf.function, LiteRT, TensorFlow.js, TPU, SavedModel</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.tensorflow.org" target="_blank" rel="noopener">www.tensorflow.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Stations based on TensorFlow</dt><dd><a href="keras.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick TensorFlow when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick TensorFlow when">An existing system uses TFX, TensorFlow Serving or LiteRT</td><td data-l="Pick PyTorch when">You do research, LLMs or most new models</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Pick TensorFlow when">You need low-level ops, training loops or deployment pipelines</td><td data-l="Pick Keras when">You want a compact API that can switch between TensorFlow, JAX and PyTorch</td></tr><tr><th scope="row"><a href="jax.html"><span class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></th>
+        <td data-l="Pick TensorFlow when">You need a mature deployment pipeline and mobile support</td><td data-l="Pick JAX when">You do research or scientific computing and like NumPy-style code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>Tensors and variables</h2><p>A <code>tf.Tensor</code> can't be changed; a <code>tf.Variable</code> can and holds model parameters. TensorFlow 2 runs operations immediately, like PyTorch. On Windows, recent versions use the GPU only through WSL2.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">import</i> tensorflow <i class="k">as</i> tf
+x = tf.<i class="f">constant</i>([[<i class="n">1.0</i>, <i class="n">2.0</i>], [<i class="n">3.0</i>, <i class="n">4.0</i>]])
+w = tf.<i class="f">Variable</i>(tf.random.<i class="f">normal</i>((<i class="n">2</i>, <i class="n">1</i>)))
+<i class="f">print</i>(x @ w, x.shape, x.dtype)
+<i class="f">print</i>(tf.config.<i class="f">list_physical_devices</i>(<i class="s">"GPU"</i>))</code></pre></figure></section><section class="lesson"><h2>GradientTape</h2><p>Records operations to compute gradients. Use it for custom training loops; otherwise <code>model.fit</code> is enough.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>w = tf.<i class="f">Variable</i>(<i class="n">3.0</i>)
+<i class="k">with</i> tf.<i class="f">GradientTape</i>() <i class="k">as</i> tape:
+    loss = (w * <i class="n">2</i> - <i class="n">10</i>) ** <i class="n">2</i>
+grad = tape.<i class="f">gradient</i>(loss, w)      <i class="c"># -16</i>
+w.<i class="f">assign_sub</i>(<i class="n">0.1</i> * grad)</code></pre></figure></section><section class="lesson"><h2>tf.function</h2><p>Compiles a Python function into a graph for speed and export. Python code such as <code>print</code> runs only once while the graph is built; use <code>tf.print</code> to print every time.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>@tf.function
+<i class="k">def</i> <i class="f">step</i>(x, y):
+    <i class="k">with</i> tf.<i class="f">GradientTape</i>() <i class="k">as</i> tape:
+        loss = <i class="f">loss_fn</i>(y, <i class="f">model</i>(x, training=<i class="k">True</i>))
+    grads = tape.<i class="f">gradient</i>(loss, model.trainable_variables)
+    optimizer.<i class="f">apply_gradients</i>(<i class="f">zip</i>(grads, model.trainable_variables))
+    <i class="k">return</i> loss</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Data and deployment</h2>
+  <section class="lesson"><h2>tf.data</h2><p>A data loading pipeline. <code>prefetch</code> prepares the next batch while the GPU works on the current one. Put <code>cache</code> before random augmentation, or every epoch will be identical.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">load</i>(path, label):
+    img = tf.io.<i class="f">decode_jpeg</i>(tf.io.<i class="f">read_file</i>(path), channels=<i class="n">3</i>)
+    <i class="k">return</i> tf.image.<i class="f">resize</i>(img, (<i class="n">224</i>, <i class="n">224</i>)) / <i class="n">255.0</i>, label
+data = (
+    tf.data.<i class="t">Dataset</i>.<i class="f">from_tensor_slices</i>((paths, labels))
+    .<i class="f">shuffle</i>(<i class="n">1000</i>)
+    .<i class="f">map</i>(load, num_parallel_calls=tf.data.AUTOTUNE)
+    .<i class="f">batch</i>(<i class="n">32</i>)
+    .<i class="f">prefetch</i>(tf.data.AUTOTUNE)
+)</code></pre></figure></section><section class="lesson"><h2>Training with Keras</h2><p>Since TensorFlow 2.16, <code>tf.keras</code> is Keras 3. See the Keras station for details on building models.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>model = tf.keras.<i class="f">Sequential</i>([
+    tf.keras.layers.<i class="f">Input</i>((<i class="n">224</i>, <i class="n">224</i>, <i class="n">3</i>)),
+    tf.keras.layers.<i class="f">Conv2D</i>(<i class="n">32</i>, <i class="n">3</i>, activation=<i class="s">"relu"</i>),
+    tf.keras.layers.<i class="f">GlobalAveragePooling2D</i>(),
+    tf.keras.layers.<i class="f">Dense</i>(<i class="n">5</i>),
+])
+model.<i class="f">compile</i>(<i class="s">"adam"</i>, tf.keras.losses.<i class="f">SparseCategoricalCrossentropy</i>(from_logits=<i class="k">True</i>), metrics=[<i class="s">"accuracy"</i>])
+model.<i class="f">fit</i>(data, epochs=<i class="n">5</i>)</code></pre></figure></section><section class="lesson"><h2>SavedModel and TF Serving</h2><p><code>export</code> creates a SavedModel folder with graph and weights that runs without the original Python code. TF Serving exposes it over REST and gRPC.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>model.<i class="f">export</i>(<i class="s">"models/flowers/1"</i>)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -p <i class="n">8501</i>:<i class="n">8501</i> -v <i class="s">"$PWD/models/flowers:/models/flowers"</i> -e MODEL_NAME=flowers tensorflow/serving
+curl http://localhost:<i class="n">8501</i>/v1/models/flowers</code></pre></figure></section><section class="lesson"><h2>Phones and browsers</h2><p>TensorFlow Lite is now called LiteRT and runs on Android, iOS and microcontrollers. TensorFlow.js runs in the browser. 8-bit quantisation makes files about 4 times smaller.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code>converter = tf.lite.TFLiteConverter.<i class="f">from_saved_model</i>(<i class="s">"models/flowers/1"</i>)
+converter.optimizations = [tf.lite.<i class="t">Optimize</i>.DEFAULT]
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"flowers.tflite"</i>, <i class="s">"wb"</i>) <i class="k">as</i> f:
+    f.<i class="f">write</i>(converter.<i class="f">convert</i>())</code></pre></figure></section>
+      <nav class="turn"><a href="pytorch.html">Previous station<b>PyTorch</b></a><a href="keras.html">Next station<b>Keras</b></a></nav></div>
+</article>
+</body>
+</html>

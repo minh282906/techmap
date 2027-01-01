@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F-Droid | Tech map</title>
+  <meta name="description" content="A free Android store with open source apps only.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/f-droid.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/f-droid.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/f-droid.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="F-Droid | Tech map">
+  <meta property="og:description" content="A free Android store with open source apps only.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/f-droid.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">F-Droid</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>F-Droid</h1><img class="logo" src="../icons/f-droid.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エフドロイド</p>
+      <p class="lead">A free Android store with open source apps only.</p>
+<p class="open-app"><a href="../?lang=en#doc-f-droid">Open this station on the tech map</a> <a href="../ga/f-droid.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">F-Droid's servers build each app from source using a metadata file, then sign and publish it. Only open source apps are accepted, and proprietary tracking or ad SDKs are banned. Anyone can host a repo with fdroidserver.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on F-Droid</a><p>What gets accepted; Submitting an app; Hosting your own repo</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each app has a metadata file in the fdroiddata repo with the source link and build steps. The server rebuilds from source, signs the APK and updates the catalogue. Apps with reproducible builds can keep the author's own signature.</p></section>
+      <section><h2>In practice</h2><p>Tag every release so F-Droid can detect new versions. Move code that uses Google Play Services or Firebase into a separate build flavor. F-Droid and Google Play builds usually have different signatures, so one can't install over the other.</p></section>
+      <section><h2>Example</h2><figure><figcaption>metadata/com.example.notes.yml</figcaption><pre tabindex="0"><code><i class="t">Categories</i>: [<i class="t">Writing</i>]
+<i class="t">License</i>: GPL-<i class="n">3.0</i>-only
+<i class="t">SourceCode</i>: https://github.com/an/notes
+<i class="t">Repo</i>: https://github.com/an/notes.git
+<i class="t">Builds</i>:
+  - versionName: <i class="n">1.2.0</i>
+    versionCode: <i class="n">12</i>
+    commit: v1.<i class="n">2.0</i>
+    subdir: app
+    gradle: [yes]
+<i class="t">AutoUpdateMode</i>: <i class="t">Version</i>
+<i class="t">UpdateCheckMode</i>: <i class="t">Tags</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Open source Android apps that respect privacy.</dd></div><div><dt>Avoid it when</dt><dd>Closed-source apps or in-app sales: Google Play.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free, and no account needed to download</li><li>Built from source and verifiable</li><li>You can host your own repo</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No apps that use Google Play Services or Firebase</li><li>Updates arrive later because of the build queue</li><li>Far fewer users than Google Play</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open source Android app repository</dd></div><div><dt>License</dt><dd>AGPL-3.0 (fdroidserver)</dd></div><div><dt>Technical keywords</dt><dd>FLOSS, fdroiddata, reproducible build, Anti-Features, fdroidserver, APK signature</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://f-droid.org/en/docs/" target="_blank" rel="noopener">f-droid.org/en/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick F-Droid when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="google-play.html"><span class="code" aria-hidden="true">P<b>01</b></span><span>Google Play Console</span></a></th>
+        <td data-l="Pick F-Droid when">Your app is open source and doesn't track users</td><td data-l="Pick Google Play Console when">Your app is closed source, needs reach or sells in-app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on F-Droid</h2>
+  <section class="lesson"><h2>What gets accepted</h2><p>The app and all its libraries must be open source and build with open tools. No Google Play Services, Firebase, or proprietary ad and tracking SDKs.</p></section><section class="lesson"><h2>Submitting an app</h2><p>Keep descriptions and screenshots in your own repo, tag the release, then open a merge request that adds a metadata file to <code>fdroiddata</code> on GitLab.</p><figure><figcaption>F-Droid</figcaption><pre tabindex="0"><code>fastlane/metadata/android/en-US/
+  short_description.txt
+  full_description.txt
+  images/icon.png
+  images/phoneScreenshots/1.png
+  changelogs/12.txt</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git tag v1.<i class="n">2.0</i> &amp;&amp; git push origin v1.<i class="n">2.0</i></code></pre></figure></section><section class="lesson"><h2>Hosting your own repo</h2><p>Apps that can't join the main repo can use their own: put APKs in the <code>repo</code> folder and upload it to a web server. Android began enforcing developer verification on 30 Sep 2026, starting in Brazil, Indonesia, Singapore and Thailand, so follow those rules when distributing outside Google Play.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fdroid init
+cp app-release.apk repo/
+fdroid update -c
+fdroid deploy</code></pre></figure></section>
+      <nav class="turn"><a href="app-store.html">Previous station<b>App Store Connect</b></a><a href="microsoft-store.html">Next station<b>Microsoft Store</b></a></nav></div>
+</article>
+</body>
+</html>

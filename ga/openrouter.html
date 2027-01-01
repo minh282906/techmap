@@ -6,9 +6,11 @@
   <title>OpenRouter | Bản đồ công nghệ</title>
   <meta name="description" content="Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openrouter.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openrouter.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openrouter.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenRouter">
+  <meta property="og:title" content="OpenRouter | Bản đồ công nghệ">
   <meta property="og:description" content="Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openrouter.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenRouter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openrouter.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンルーター</p>
       <p class="lead">Một tài khoản để gắn AI của nhiều hãng vào phần mềm của bạn, khỏi đăng ký từng nơi.</p>
-<p class="open-app"><a href="../#doc-openrouter">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-openrouter">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openrouter.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dịch vụ đứng giữa app của bạn và các hãng AI: một API key và một tài khoản nạp tiền gọi được hàng trăm model như GPT, Claude, Gemini, DeepSeek. API nhận kiểu gọi của OpenAI, muốn đổi model thì đổi tên model trong request. Khi một nhà cung cấp bị lỗi, OpenRouter tự chuyển sang nơi khác đang chạy cùng model đó.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenRouter</a><p>Lời gọi đầu tiên; Thử miễn phí; Chặn nơi có thể lấy dữ liệu để train</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Tên model có dạng <code>hãng/model</code>. Một model có thể do nhiều nhà cung cấp chạy, OpenRouter chọn theo giá, tốc độ và độ ổn định. Tiền model tính đúng giá của nhà cung cấp, phí thu lúc nạp tiền.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn OpenRouter khi">Muốn đổi qua lại giữa Claude và model khác</td><td data-l="Chọn Claude API khi">Chỉ dùng Claude, muốn gọi thẳng Anthropic</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OpenRouter</h2>
-<section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ, khóa và tên model. Tên có dấu <code>~</code> và chữ <code>latest</code> luôn trỏ tới bản mới nhất của dòng đó, nên <code>response.model</code> cho biết bản nào đã trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+  <section class="lesson"><h2>Lời gọi đầu tiên</h2><p>Dùng thư viện OpenAI, đổi địa chỉ, khóa và tên model. Tên có dấu <code>~</code> và chữ <code>latest</code> luôn trỏ tới bản mới nhất của dòng đó, nên <code>response.model</code> cho biết bản nào đã trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
 <i class="k">import</i> os
 <i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
 client = <i class="f">OpenAI</i>(

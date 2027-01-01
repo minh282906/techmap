@@ -6,9 +6,11 @@
   <title>Jenkins | Bản đồ công nghệ</title>
   <meta name="description" content="Máy tự động build và test đặt trên server của mình, lâu đời và chỉnh được nhiều.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jenkins.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jenkins.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jenkins.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Jenkins">
+  <meta property="og:title" content="Jenkins | Bản đồ công nghệ">
   <meta property="og:description" content="Máy tự động build và test đặt trên server của mình, lâu đời và chỉnh được nhiều.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jenkins.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Jenkins</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jenkins/jenkins-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェンキンス</p>
       <p class="lead">Máy tự động build và test đặt trên server của mình, lâu đời và chỉnh được nhiều.</p>
-<p class="open-app"><a href="../#doc-jenkins">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-jenkins">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jenkins.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Controller-agent, pipeline viết bằng Groovy DSL trong Jenkinsfile. Hơn nghìn plugin tích hợp SCM, build tool, cloud.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jenkins</a><p>Jenkinsfile; Credential; Vận hành</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Controller giữ cấu hình và lập lịch, agent chạy build. Pipeline được mô tả trong Jenkinsfile lưu cùng mã nguồn. Webhook từ Git server kích hoạt build. Hầu hết tính năng đến từ plugin.</p></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn Jenkins khi">Mọi loại việc tự động</td><td data-l="Chọn Argo CD khi">Chỉ phần đưa lên Kubernetes</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Jenkins</h2>
-<section class="lesson"><h2>Jenkinsfile</h2><p>Pipeline nằm trong repo cùng với code. Mỗi stage chạy được trên agent riêng, ví dụ một container.</p><figure><figcaption>Jenkins</figcaption><pre tabindex="0"><code>pipeline {
+  <section class="lesson"><h2>Jenkinsfile</h2><p>Pipeline nằm trong repo cùng với code. Mỗi stage chạy được trên agent riêng, ví dụ một container.</p><figure><figcaption>Jenkins</figcaption><pre tabindex="0"><code>pipeline {
   agent { docker { image <i class="s">'node:22'</i> } }
   options { <i class="f">timeout</i>(time: <i class="n">20</i>, unit: <i class="s">'MINUTES'</i>); <i class="f">disableConcurrentBuilds</i>() }
   stages {

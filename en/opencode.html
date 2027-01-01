@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode | Tech map</title>
+  <meta name="description" content="A free AI coding helper that lets you choose whose AI to use.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/opencode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opencode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opencode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenCode | Tech map">
+  <meta property="og:description" content="A free AI coding helper that lets you choose whose AI to use.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/opencode.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">OpenCode</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenCode</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opencode.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンコード</p>
+      <p class="lead">A free AI coding helper that lets you choose whose AI to use.</p>
+<p class="open-app"><a href="../?lang=en#doc-opencode">Open this station on the tech map</a> <a href="../ga/opencode.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A harness that runs in the terminal and makes no models of its own: you connect one from many vendors, or a local one. MIT-licensed, with separate client and server and LSP and MCP integration.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenCode</a><p>Choosing a model; Permissions; Custom subagents</p></li></ol></section>
+      <section><h2>How it works</h2><p>A server holds sessions and calls the model, and the TUI is just one client, so other front ends can attach. A provider layer abstracts many vendors' APIs and OpenAI-compatible endpoints. LSP diagnostics are fed back to the model after edits.</p></section>
+      <section><h2>In practice</h2><p>Declare permissions for bash and edits in opencode.json. Small local models often call tools unreliably, so try short tasks first. Set spending limits on the provider side.</p></section>
+      <section><h2>Example</h2><figure><figcaption>opencode.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://opencode.ai/config.json"</i>,
+  <i class="s">"permission"</i>: { <i class="s">"edit"</i>: <i class="s">"ask"</i>, <i class="s">"bash"</i>: <i class="s">"ask"</i> }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Switching models freely, running local models and avoiding lock-in.</dd></div><div><dt>Avoid it when</dt><dd>You want an all-in package with enterprise support.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open source with no provider lock-in</li><li>Works with local models</li><li>LSP and MCP integration</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Quality depends on the model you choose</li><li>You manage API keys and cost</li><li>Changes quickly</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (open source)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>TUI, client/server, provider-agnostic, LSP, MCP, AGENTS.md, local model</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://opencode.ai" target="_blank" rel="noopener">opencode.ai</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenCode when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="copilot-cli.html"><span class="code" aria-hidden="true">V<b>09</b></span><span>GitHub Copilot CLI</span></a></th>
+        <td data-l="Pick OpenCode when">You need open source and your own model connection</td><td data-l="Pick GitHub Copilot CLI when">You have a Copilot plan and live in issues and pull requests</td></tr><tr><th scope="row"><a href="pi.html"><span class="code" aria-hidden="true">V<b>10</b></span><span>Pi</span></a></th>
+        <td data-l="Pick OpenCode when">You want it ready to use, with plan mode and permission prompts</td><td data-l="Pick Pi when">You want a small core and will add the rest yourself</td></tr><tr><th scope="row"><a href="goose.html"><span class="code" aria-hidden="true">V<b>11</b></span><span>goose</span></a></th>
+        <td data-l="Pick OpenCode when">Focused on coding in the terminal</td><td data-l="Pick goose when">Tasks beyond programming too</td></tr><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Pick OpenCode when">You need to switch model providers or run local models</td><td data-l="Pick Claude Code when">You use Claude models and want the vendor's own tool</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Pick OpenCode when">You don't want to depend on one provider and can manage API keys</td><td data-l="Pick Codex when">You use OpenAI models and need an OS-level sandbox</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Pick OpenCode when">You want open source and your own choice of model provider</td><td data-l="Pick Antigravity CLI when">You want to sign in with a Google account and start</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick OpenCode when">You want many model vendors and a project that takes contributions</td><td data-l="Pick Grok Build when">You mainly use Grok models</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Pick OpenCode when">You want open source and your own choice of model</td><td data-l="Pick Muse Code when">You want guardrails without configuring them</td></tr><tr><th scope="row"><a href="qwen-code.html"><span class="code" aria-hidden="true">V<b>07</b></span><span>Qwen Code</span></a></th>
+        <td data-l="Pick OpenCode when">Switching between many providers</td><td data-l="Pick Qwen Code when">Mostly Qwen</td></tr><tr><th scope="row"><a href="copilot.html"><span class="code" aria-hidden="true">V<b>15</b></span><span>GitHub Copilot</span></a></th>
+        <td data-l="Pick OpenCode when">You want to connect models with your own API keys or run local ones</td><td data-l="Pick GitHub Copilot when">You want one plan with several vendors' models included, tied to GitHub</td></tr><tr><th scope="row"><a href="cline.html"><span class="code" aria-hidden="true">V<b>29</b></span><span>Cline</span></a></th>
+        <td data-l="Pick OpenCode when">You mostly work in the terminal</td><td data-l="Pick Cline when">You approve each change as a diff in the editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenCode</h2>
+  <section class="lesson"><h2>Choosing a model</h2><p>Run <code>opencode</code> in a project, connect a provider and pick a model as <code>provider/model</code>. Costs go to your own API key, so set a spending limit with the provider.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @opencode/cli
+cd shop &amp;&amp; opencode</code></pre></figure><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>/connect
+/models</code></pre></figure></section><section class="lesson"><h2>Permissions</h2><p>Rules apply in order and the last match wins, so put the general rule first and exceptions after. Version 1 used different field names; see the migration guide for old configs.</p><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://opencode.ai/config.json"</i>,
+  <i class="s">"permissions"</i>: [
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"*"</i>, <i class="s">"effect"</i>: <i class="s">"ask"</i> },
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"git diff *"</i>, <i class="s">"effect"</i>: <i class="s">"allow"</i> },
+    { <i class="s">"action"</i>: <i class="s">"shell"</i>, <i class="s">"resource"</i>: <i class="s">"git push *"</i>, <i class="s">"effect"</i>: <i class="s">"deny"</i> }
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Custom subagents</h2><p>Define an agent in a Markdown file. This one can read and comment but not edit files.</p><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>---
+description: <i class="t">Reviews</i> the current changes
+mode: subagent
+permissions:
+  - action: edit
+    resource: <i class="s">"*"</i>
+    effect: deny
+---
+<i class="t">Review</i> the current changes. <i class="t">List</i> findings by severity <i class="k">with</i> file <i class="k">and</i> line.</code></pre></figure></section>
+      <nav class="turn"><a href="qwen-code.html">Previous station<b>Qwen Code</b></a><a href="copilot-cli.html">Next station<b>GitHub Copilot CLI</b></a></nav></div>
+</article>
+</body>
+</html>

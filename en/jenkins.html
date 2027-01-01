@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jenkins | Tech map</title>
+  <meta name="description" content="An automatic build and test machine on your own server, old and very adjustable.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jenkins.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jenkins.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jenkins.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Jenkins | Tech map">
+  <meta property="og:description" content="An automatic build and test machine on your own server, old and very adjustable.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jenkins.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Jenkins</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jenkins</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jenkins/jenkins-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェンキンス</p>
+      <p class="lead">An automatic build and test machine on your own server, old and very adjustable.</p>
+<p class="open-app"><a href="../?lang=en#doc-jenkins">Open this station on the tech map</a> <a href="../ga/jenkins.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A controller-agent server with pipelines written in a Groovy DSL inside a Jenkinsfile. Over a thousand plugins integrate SCMs, build tools and clouds.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Jenkins</a><p>Jenkinsfile; Credentials; Operations</p></li></ol></section>
+      <section><h2>How it works</h2><p>The controller holds configuration and schedules work; agents run the builds. A Jenkinsfile stored with the source describes the pipeline. Webhooks from the Git server trigger builds. Most features come from plugins.</p></section>
+      <section><h2>In practice</h2><p>Don't run builds on the controller. Keep plugins few and updated, since they're the main source of vulnerabilities. Never expose Jenkins directly to the Internet. Keep secrets in Credentials, not in the Jenkinsfile.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Jenkinsfile</figcaption><pre tabindex="0"><code>pipeline {
+  agent any
+  stages {
+    <i class="f">stage</i>(<i class="s">'Test'</i>)   { steps { sh <i class="s">'make test'</i> } }
+    <i class="f">stage</i>(<i class="s">'Deploy'</i>) {
+      when { branch <i class="s">'main'</i> }
+      steps { sh <i class="s">'./deploy.sh'</i> }
+    }
+  }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Internal networks, legacy systems and unusual build requirements.</dd></div><div><dt>Avoid it when</dt><dd>GitHub or GitLab repos with ordinary needs: use the integrated CI.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Self-hosted with full control</li><li>Plugins for almost every system</li><li>Complex pipelines on custom agents</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Operating it and patching plugins takes effort</li><li>Plugins are a frequent source of vulnerabilities</li><li>The Groovy sandbox is hard to debug</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>CI/CD (self-hosted)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Jenkinsfile, declarative pipeline, controller/agent, Groovy, plugin, webhook trigger</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.jenkins.io" target="_blank" rel="noopener">www.jenkins.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Jenkins when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Pick Jenkins when">You need full self-hosting, deep pipeline customisation or an internal network</td><td data-l="Pick GitHub Actions when">Your code is on GitHub and you don't want to run a CI server</td></tr><tr><th scope="row"><a href="argocd.html"><span class="code" aria-hidden="true">C<b>15</b></span><span>Argo CD</span></a></th>
+        <td data-l="Pick Jenkins when">Any kind of automation</td><td data-l="Pick Argo CD when">Only delivery to Kubernetes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Jenkins</h2>
+  <section class="lesson"><h2>Jenkinsfile</h2><p>The pipeline lives in the repo with the code. Each stage can run on its own agent, such as a container.</p><figure><figcaption>Jenkins</figcaption><pre tabindex="0"><code>pipeline {
+  agent { docker { image <i class="s">'node:22'</i> } }
+  options { <i class="f">timeout</i>(time: <i class="n">20</i>, unit: <i class="s">'MINUTES'</i>); <i class="f">disableConcurrentBuilds</i>() }
+  stages {
+    <i class="f">stage</i>(<i class="s">'Test'</i>) {
+      steps { sh <i class="s">'npm ci &amp;&amp; npm test'</i> }
+    }
+    <i class="f">stage</i>(<i class="s">'Deploy'</i>) {
+      when { branch <i class="s">'main'</i> }
+      steps { sh <i class="s">'./deploy.sh'</i> }
+    }
+  }
+  post {
+    always { junit <i class="s">'reports/*.xml'</i> }
+    failure { echo <i class="s">'Build failed'</i> }
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Credentials</h2><p>Store keys in Credentials and read them with <code>withCredentials</code>, which masks logs. Use single quotes so the shell expands the variable; double quotes make Groovy put the secret in the command.</p><figure><figcaption>Jenkins</figcaption><pre tabindex="0"><code><i class="f">withCredentials</i>([<i class="f">string</i>(credentialsId: <i class="s">'deploy-token'</i>, variable: <i class="s">'TOKEN'</i>)]) {
+  sh <i class="s">'curl --fail -H "Authorization: Bearer $TOKEN" https://deploy.example.com'</i>
+}</code></pre></figure></section><section class="lesson"><h2>Operations</h2><p>Let the controller coordinate and run builds on agents. Update Jenkins and its plugins regularly, since vulnerabilities appear often. Back up <code>JENKINS_HOME</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d -p <i class="n">127.0.0.1</i>:<i class="n">8080</i>:<i class="n">8080</i> -v jenkins_home:/<i class="k">var</i>/jenkins_home jenkins/jenkins:lts</code></pre></figure></section>
+      <nav class="turn"><a href="github-actions.html">Previous station<b>GitHub Actions</b></a><a href="argocd.html">Next station<b>Argo CD</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NumPy | Tech map</title>
+  <meta name="description" content="Fast maths on large grids of numbers in Python.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/numpy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/numpy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/numpy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="NumPy | Tech map">
+  <meta property="og:description" content="Fast maths on large grids of numbers in Python.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/numpy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">NumPy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NumPy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/numpy/numpy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ナンパイ</p>
+      <p class="lead">Fast maths on large grids of numbers in Python.</p>
+<p class="open-app"><a href="../?lang=en#doc-numpy">Open this station on the tech map</a> <a href="../ga/numpy.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Provides ndarray and vectorised operations written in C. The base of pandas, scikit-learn and OpenCV, and the model for PyTorch's and JAX's APIs.</p>
+      <section><h2>History</h2><p>Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Arrays</a><p>Why NumPy; Creating arrays; shape and dtype</p></li><li><a class="" href="#chuong-2">Selecting and reshaping</a><p>Indexing and slicing; Boolean masks; Reshaping and joining</p></li><li><a class="" href="#chuong-3">Computing</a><p>Aggregating along axes; Broadcasting; Linear algebra; Example: linear regression; Saving and loading</p></li></ol></section>
+      <section><h2>How it works</h2><p>An array is a contiguous block with a shape, strides and a dtype. Transposing or slicing only changes strides, so no data is copied. Matrix products call BLAS libraries such as OpenBLAS or MKL.</p></section>
+      <section><h2>In practice</h2><p>A slice is a view and editing it edits the original, so call copy() to detach. Watch for overflow with small dtypes such as int8 and uint8.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Matrix maths, signal processing and data preparation.</dd></div><div><dt>Avoid it when</dt><dd>GPU or gradients needed: PyTorch or JAX.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Common base of scientific Python</li><li>Many times faster than lists and lighter on memory</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>CPU only</li><li>No automatic differentiation</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>N-dimensional array library</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>ndarray, broadcasting, dtype, vectorization, BLAS, ufunc</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://numpy.org" target="_blank" rel="noopener">numpy.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Stations based on NumPy</dt><dd><a href="matplotlib.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>05</b></span><span>Matplotlib</span></a><a href="sklearn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use NumPy to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Use NumPy to">Compute on number arrays: linear algebra, images, signals</td><td data-l="Use pandas to">Work on tables with named columns, mixed types and dates</td></tr><tr><th scope="row"><a href="scipy.html"><span class="code" aria-hidden="true">L<b>07</b></span><span>SciPy</span></a></th>
+        <td data-l="Use NumPy to">Creating arrays and doing basic maths on them</td><td data-l="Use SciPy to">Ready-made algorithms: optimisation, integration, tests</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick NumPy when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick NumPy when">You compute on the CPU and need no gradients</td><td data-l="Pick PyTorch when">You need a GPU and autograd</td></tr><tr><th scope="row"><a href="jax.html"><span class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></th>
+        <td data-l="Pick NumPy when">You want simple code with in-place updates</td><td data-l="Pick JAX when">You need gradients, vmap and XLA compilation for GPUs and TPUs</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Arrays</h2>
+  <section class="lesson"><h2>Why NumPy</h2><p>An <code>ndarray</code> stores numbers of one type side by side in memory, and operations run in C, tens of times faster than Python loops. pandas, scikit-learn and OpenCV all use NumPy arrays, and PyTorch tensors convert to and from them.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+prices = np.<i class="f">array</i>([<i class="n">10</i>, <i class="n">20</i>, <i class="n">30</i>])
+<i class="f">print</i>(prices * <i class="n">1.1</i>)
+<i class="f">print</i>(prices + prices, prices > <i class="n">15</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[11. 22. 33.]
+[20 40 60] [False  True  True]</samp></pre></figure></section><section class="lesson"><h2>Creating arrays</h2><p><code>arange</code> makes a sequence by step and <code>linspace</code> a given number of points. Take random numbers from a seeded <code>default_rng</code> so reruns give the same result.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="f">print</i>(np.<i class="f">zeros</i>((<i class="n">2</i>, <i class="n">3</i>)))
+<i class="f">print</i>(np.<i class="f">arange</i>(<i class="n">0</i>, <i class="n">10</i>, <i class="n">3</i>), np.<i class="f">linspace</i>(<i class="n">0</i>, <i class="n">1</i>, <i class="n">5</i>))
+<i class="f">print</i>(np.<i class="f">eye</i>(<i class="n">2</i>, dtype=int))
+rng = np.random.<i class="f">default_rng</i>(<i class="n">42</i>)
+<i class="f">print</i>(rng.<i class="f">integers</i>(<i class="n">1</i>, <i class="n">7</i>, size=<i class="n">5</i>), rng.<i class="f">normal</i>(size=<i class="n">2</i>).<i class="f">round</i>(<i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[[0. 0. 0.]
+ [0. 0. 0.]]
+[0 3 6 9] [0.   0.25 0.5  0.75 1.  ]
+[[1 0]
+ [0 1]]
+[1 5 4 3 3] [ 0.94 -1.95]</samp></pre></figure></section><section class="lesson"><h2>shape and dtype</h2><p><code>shape</code> is the size of each dimension and <code>dtype</code> the number type. Small integer arrays such as <code>uint8</code> images overflow silently, so convert before adding.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+a = np.<i class="f">array</i>([[<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], [<i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>]])
+<i class="f">print</i>(a.shape, a.ndim, a.size, a.dtype)
+pixels = np.<i class="f">array</i>([<i class="n">250</i>, <i class="n">10</i>], dtype=np.uint8)
+<i class="f">print</i>(pixels + pixels, pixels.<i class="f">astype</i>(int) + pixels)
+<i class="f">print</i>(a.<i class="f">astype</i>(np.float32).nbytes)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(2, 3) 2 6 int64
+[244  20] [500  20]
+24</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Selecting and reshaping</h2>
+  <section class="lesson"><h2>Indexing and slicing</h2><p>Write <code>a[row, column]</code>. A slice is a view, so changing it changes the original; call <code>copy()</code> for a separate array.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+a = np.<i class="f">arange</i>(<i class="n">12</i>).<i class="f">reshape</i>(<i class="n">3</i>, <i class="n">4</i>)
+<i class="f">print</i>(a[<i class="n">1</i>, <i class="n">2</i>], a[-<i class="n">1</i>], a[:, <i class="n">0</i>])
+<i class="f">print</i>(a[:<i class="n">2</i>, <i class="n">1</i>:<i class="n">3</i>])
+view = a[<i class="n">0</i>]
+view[<i class="n">0</i>] = <i class="n">99</i>
+<i class="f">print</i>(a[<i class="n">0</i>, <i class="n">0</i>], a[<i class="n">0</i>].<i class="f">copy</i>() <i class="k">is</i> a)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>6 [ 8  9 10 11] [0 4 8]
+[[1 2]
+ [5 6]]
+99 False</samp></pre></figure></section><section class="lesson"><h2>Boolean masks</h2><p>An array of <code>True/False</code> picks matching elements. Combine conditions with <code>&amp;</code> and <code>|</code>, in parentheses. <code>np.where</code> chooses between two values.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+t = np.<i class="f">array</i>([<i class="n">18</i>, <i class="n">25</i>, <i class="n">31</i>, <i class="n">22</i>])
+<i class="f">print</i>(t[t > <i class="n">20</i>], t[(t > <i class="n">20</i>) &amp; (t &lt; <i class="n">30</i>)])
+<i class="f">print</i>(np.<i class="f">where</i>(t > <i class="n">24</i>, <i class="s">"hot"</i>, <i class="s">"ok"</i>))
+t[t > <i class="n">30</i>] = <i class="n">30</i>
+<i class="f">print</i>(t, np.<i class="f">argmax</i>(t), np.<i class="f">argsort</i>(t))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[25 31 22] [25 22]
+['ok' 'hot' 'hot' 'ok']
+[18 25 30 22] 2 [0 3 1 2]</samp></pre></figure></section><section class="lesson"><h2>Reshaping and joining</h2><p><code>reshape</code> doesn't copy, and <code>-1</code> lets NumPy work out that dimension. <code>T</code> transposes. <code>concatenate</code> joins along an existing axis and <code>stack</code> creates a new one.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+a = np.<i class="f">arange</i>(<i class="n">6</i>)
+m = a.<i class="f">reshape</i>(<i class="n">2</i>, -<i class="n">1</i>)
+<i class="f">print</i>(m.T.shape, m.<i class="f">ravel</i>())
+<i class="f">print</i>(np.<i class="f">concatenate</i>([m, m], axis=<i class="n">0</i>).shape, np.<i class="f">stack</i>([m, m]).shape)
+<i class="f">print</i>(a[:, <i class="k">None</i>].shape)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(3, 2) [0 1 2 3 4 5]
+(4, 3) (2, 2, 3)
+(6, 1)</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Computing</h2>
+  <section class="lesson"><h2>Aggregating along axes</h2><p><code>axis=0</code> collapses the rows, giving one result per column. <code>axis=1</code> gives one per row. <code>keepdims=True</code> keeps the dimensions for later steps.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+s = np.<i class="f">array</i>([[<i class="n">7</i>, <i class="n">8</i>, <i class="n">9</i>], [<i class="n">4</i>, <i class="n">6</i>, <i class="n">5</i>]])
+<i class="f">print</i>(s.<i class="f">sum</i>(), s.<i class="f">mean</i>(axis=<i class="n">0</i>), s.<i class="f">max</i>(axis=<i class="n">1</i>))
+<i class="f">print</i>((s - s.<i class="f">mean</i>(axis=<i class="n">1</i>, keepdims=<i class="k">True</i>)).<i class="f">round</i>(<i class="n">1</i>))
+<i class="f">print</i>(np.<i class="f">cumsum</i>(s[<i class="n">0</i>]), np.<i class="f">percentile</i>(s, <i class="n">50</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>39 [5.5 7.  7. ] [9 6]
+[[-1.  0.  1.]
+ [-1.  1.  0.]]
+[ 7 15 24] 6.5</samp></pre></figure></section><section class="lesson"><h2>Broadcasting</h2><p>Arrays of different shapes work together if, compared from the last dimension, each pair is equal or one of them is 1. It is a common source of bugs: a wrongly shaped result with no error.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+x = np.<i class="f">array</i>([[<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], [<i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>]], dtype=float)
+<i class="f">print</i>((x - x.<i class="f">mean</i>(axis=<i class="n">0</i>)) / x.<i class="f">std</i>(axis=<i class="n">0</i>))
+row, col = np.<i class="f">arange</i>(<i class="n">3</i>), np.<i class="f">arange</i>(<i class="n">3</i>)[:, <i class="k">None</i>]
+<i class="f">print</i>((row + col).shape)
+<i class="k">try</i>:
+    x + np.<i class="f">arange</i>(<i class="n">2</i>)
+<i class="k">except</i> <i class="t">ValueError</i> <i class="k">as</i> e:
+    <i class="f">print</i>(e)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[[-1. -1. -1.]
+ [ 1.  1.  1.]]
+(3, 3)
+operands could not be broadcast together with shapes (2,3) (2,)</samp></pre></figure></section><section class="lesson"><h2>Linear algebra</h2><p><code>@</code> is matrix multiplication and <code>*</code> is element by element. Solve equations with <code>solve</code> instead of inverting the matrix, which is slower and less accurate.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+A = np.<i class="f">array</i>([[<i class="n">2.0</i>, <i class="n">1.0</i>], [<i class="n">1.0</i>, <i class="n">3.0</i>]])
+b = np.<i class="f">array</i>([<i class="n">3.0</i>, <i class="n">5.0</i>])
+x = np.linalg.<i class="f">solve</i>(A, b)
+<i class="f">print</i>(x, A @ x, np.<i class="f">allclose</i>(A @ x, b))
+<i class="f">print</i>(np.linalg.<i class="f">norm</i>([<i class="n">3</i>, <i class="n">4</i>]), np.linalg.<i class="f">det</i>(A).<i class="f">round</i>(<i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[0.8 1.4] [3. 5.] True
+5.0 5.0</samp></pre></figure></section><section class="lesson"><h2>Example: linear regression</h2><p>Gradient descent in NumPy: predict, measure the error, move the parameters against the gradient. PyTorch does the same but computes gradients for you.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">0</i>)
+x = rng.<i class="f">uniform</i>(<i class="n">0</i>, <i class="n">1</i>, <i class="n">200</i>)
+y = <i class="n">3</i> * x + <i class="n">2</i> + rng.<i class="f">normal</i>(<i class="n">0</i>, <i class="n">0.05</i>, <i class="n">200</i>)
+w = b = <i class="n">0.0</i>
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">2000</i>):
+    error = w * x + b - y
+    w -= <i class="n">0.1</i> * <i class="n">2</i> * (error * x).<i class="f">mean</i>()
+    b -= <i class="n">0.1</i> * <i class="n">2</i> * error.<i class="f">mean</i>()
+<i class="f">print</i>(<i class="f">round</i>(w, <i class="n">1</i>), <i class="f">round</i>(b, <i class="n">1</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3.0 2.0</samp></pre></figure></section><section class="lesson"><h2>Saving and loading</h2><p><code>.npy</code> stores one array and <code>.npz</code> several. Keep <code>allow_pickle=False</code>, the default, for files from unknown sources. For arrays larger than RAM use <code>mmap_mode</code>.</p><figure><figcaption>NumPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np, tempfile, os
+path = os.path.<i class="f">join</i>(tempfile.<i class="f">mkdtemp</i>(), <i class="s">"data.npz"</i>)
+np.<i class="f">savez_compressed</i>(path, x=np.<i class="f">arange</i>(<i class="n">3</i>), y=np.<i class="f">eye</i>(<i class="n">2</i>))
+data = np.<i class="f">load</i>(path)
+<i class="f">print</i>(data.files, data[<i class="s">"x"</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>['x', 'y'] [0 1 2]</samp></pre></figure></section>
+      <nav class="turn"><a href="miniconda.html">Previous station<b>Miniconda</b></a><a href="pandas.html">Next station<b>pandas</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>React Native | Bản đồ công nghệ</title>
   <meta name="description" content="Làm app Android và iPhone bằng kiến thức React sẵn có.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/react-native.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/react-native.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/react-native.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="React Native">
+  <meta property="og:title" content="React Native | Bản đồ công nghệ">
   <meta property="og:description" content="Làm app Android và iPhone bằng kiến thức React sẵn có.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/react-native.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>React Native</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/reactnative/reactnative-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リアクトネイティブ</p>
       <p class="lead">Làm app Android và iPhone bằng kiến thức React sẵn có.</p>
-<p class="open-app"><a href="../#doc-react-native">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-react-native">Mở ga này trên bản đồ công nghệ</a> <a href="../en/react-native.html" lang="en" hreflang="en">English</a></p>
       <p class="what">React chạy trên Hermes, renderer Fabric ánh xạ component sang native view. JSI cho phép gọi native đồng bộ, không qua bridge JSON. Expo lo build và module.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng React Native</a><p>Component gốc; Expo; Danh sách và nền tảng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Code JavaScript chạy trên engine Hermes, React tạo cây component và renderer Fabric ánh xạ thành view gốc của Android và iOS. Kiến trúc mới dùng JSI để JavaScript gọi trực tiếp native, thay cho bridge gửi JSON như trước.</p></section>
@@ -50,7 +52,7 @@ npx expo start</code></pre></figure></section>
         <td data-l="Chọn React Native khi">Nhóm giỏi React</td><td data-l="Chọn Kotlin Multiplatform khi">Nhóm giỏi Kotlin</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng React Native</h2>
-<section class="lesson"><h2>Component gốc</h2><p>Không có HTML: dùng <code>View</code>, <code>Text</code>, <code>Pressable</code>. Chữ phải nằm trong <code>Text</code>. Style là object, flexbox mặc định xếp theo cột.</p><figure><figcaption>React Native</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Pressable</i>, <i class="t">StyleSheet</i>, <i class="t">Text</i>, <i class="t">View</i> } <i class="k">from</i> <i class="s">"react-native"</i>;
+  <section class="lesson"><h2>Component gốc</h2><p>Không có HTML: dùng <code>View</code>, <code>Text</code>, <code>Pressable</code>. Chữ phải nằm trong <code>Text</code>. Style là object, flexbox mặc định xếp theo cột.</p><figure><figcaption>React Native</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Pressable</i>, <i class="t">StyleSheet</i>, <i class="t">Text</i>, <i class="t">View</i> } <i class="k">from</i> <i class="s">"react-native"</i>;
 <i class="k">export</i> <i class="k">function</i> <i class="f">Row</i>({ name, onPress }) {
   <i class="k">return</i> (
     &lt;<i class="t">Pressable</i> onPress={onPress} style={({ pressed }) => [styles.row, pressed &amp;&amp; { opacity: <i class="n">0.6</i> }]}>

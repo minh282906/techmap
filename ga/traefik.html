@@ -6,9 +6,11 @@
   <title>Traefik | Bản đồ công nghệ</title>
   <meta name="description" content="Người gác cổng cho container, có app mới là tự nhận ra và mở đường.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/traefik.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/traefik.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/traefik.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Traefik">
+  <meta property="og:title" content="Traefik | Bản đồ công nghệ">
   <meta property="og:description" content="Người gác cổng cho container, có app mới là tự nhận ra và mở đường.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/traefik.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Traefik</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/traefikproxy/traefikproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">トラフィック</p>
       <p class="lead">Người gác cổng cho container, có app mới là tự nhận ra và mở đường.</p>
-<p class="open-app"><a href="../#doc-traefik">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-traefik">Mở ga này trên bản đồ công nghệ</a> <a href="../en/traefik.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Provider theo dõi Docker, Kubernetes, Consul và sinh router, middleware, service theo label hoặc CRD, không cần reload. ACME tích hợp, có metrics và tracing.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Traefik</a><p>Tự nhận container; Middleware; Khi route không chạy</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Provider theo dõi nguồn như Docker hay Kubernetes. Khi container xuất hiện, Traefik đọc label để tạo router (khớp domain), middleware (xử lý thêm) và service (đích đến), không cần khởi động lại. Chứng chỉ được xin tự động qua ACME.</p></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn Traefik khi">Docker hoặc Kubernetes nhiều service, cần service discovery</td><td data-l="Chọn Caddy khi">Vài app trên một server, cấu hình bằng file</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Traefik</h2>
-<section class="lesson"><h2>Tự nhận container</h2><p>Traefik đọc label của container để tạo route, thêm service mới không cần sửa cấu hình proxy. Để <code>exposedbydefault=false</code> cho chắc.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>services:
+  <section class="lesson"><h2>Tự nhận container</h2><p>Traefik đọc label của container để tạo route, thêm service mới không cần sửa cấu hình proxy. Để <code>exposedbydefault=false</code> cho chắc.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>services:
   traefik:
     image: traefik:v3
     command:

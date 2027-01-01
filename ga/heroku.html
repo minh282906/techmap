@@ -6,9 +6,11 @@
   <title>Heroku | Bản đồ công nghệ</title>
   <meta name="description" content="Đưa code lên là chạy, không phải lo server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/heroku.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/heroku.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/heroku.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Heroku">
+  <meta property="og:title" content="Heroku | Bản đồ công nghệ">
   <meta property="og:description" content="Đưa code lên là chạy, không phải lo server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/heroku.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Heroku</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/heroku/heroku-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ヘロク</p>
       <p class="lead">Đưa code lên là chạy, không phải lo server.</p>
-<p class="open-app"><a href="../#doc-heroku">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-heroku">Mở ga này trên bản đồ công nghệ</a> <a href="../en/heroku.html" lang="en" hreflang="en">English</a></p>
       <p class="what">PaaS chạy app trong dyno, build bằng buildpack hoặc container, database qua add-on. Đặt nền cho mô hình twelve-factor. Từ 2026 chỉ còn duy trì, ít tính năng mới.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Heroku</a><p>Deploy bằng Git; Cấu hình và add-on; Ổ đĩa tạm</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Buildpack nhận diện ngôn ngữ và đóng gói thành slug, Procfile khai báo process web, worker. Router phân request tới các dyno.</p></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn Heroku khi">App cũ đang chạy ổn, không muốn tự quản server</td><td data-l="Chọn VPS khi">Muốn chi phí thấp, toàn quyền cấu hình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Heroku</h2>
-<section class="lesson"><h2>Deploy bằng Git</h2><p>Heroku nhận diện ngôn ngữ rồi tự build. <code>Procfile</code> khai lệnh chạy, app phải nghe ở cổng trong biến <code>PORT</code>.</p><figure><figcaption>Heroku</figcaption><pre tabindex="0"><code>web: node server.js
+  <section class="lesson"><h2>Deploy bằng Git</h2><p>Heroku nhận diện ngôn ngữ rồi tự build. <code>Procfile</code> khai lệnh chạy, app phải nghe ở cổng trong biến <code>PORT</code>.</p><figure><figcaption>Heroku</figcaption><pre tabindex="0"><code>web: node server.js
 worker: node worker.js
 release: npx prisma migrate deploy</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>heroku create my-shop
 git push heroku main

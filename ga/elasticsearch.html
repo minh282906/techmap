@@ -6,9 +6,11 @@
   <title>Elasticsearch | Bản đồ công nghệ</title>
   <meta name="description" content="Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/elasticsearch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/elasticsearch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elasticsearch.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Elasticsearch">
+  <meta property="og:title" content="Elasticsearch | Bản đồ công nghệ">
   <meta property="og:description" content="Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/elasticsearch.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Elasticsearch</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elasticsearch/elasticsearch-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エラスティックサーチ</p>
       <p class="lead">Ô tìm kiếm cho dữ liệu của bạn, gõ gần đúng vẫn ra.</p>
-<p class="open-app"><a href="../#doc-elasticsearch">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-elasticsearch">Mở ga này trên bản đồ công nghệ</a> <a href="../en/elasticsearch.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Full-text search trên inverted index của Lucene, xếp hạng BM25, aggregation và vector search. Truy cập qua REST và JSON.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Elasticsearch</a><p>Mapping; Tìm kiếm; Đưa dữ liệu vào</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Analyzer tách văn bản thành token rồi ghi vào inverted index. Index chia thành shard, truy vấn chạy trên mọi shard rồi gộp kết quả. Document mới tìm được sau khi refresh, mặc định một giây.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Elasticsearch khi">Tìm kiếm toàn văn, phân tích sâu</td><td data-l="Chọn Grafana Loki khi">Log hệ thống, chi phí thấp</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Elasticsearch</h2>
-<section class="lesson"><h2>Mapping</h2><p><code>text</code> được tách từ để tìm kiếm, <code>keyword</code> giữ nguyên để lọc và gom nhóm. Kiểu của trường đã có không đổi được, phải tạo index mới rồi reindex.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>PUT /products
+  <section class="lesson"><h2>Mapping</h2><p><code>text</code> được tách từ để tìm kiếm, <code>keyword</code> giữ nguyên để lọc và gom nhóm. Kiểu của trường đã có không đổi được, phải tạo index mới rồi reindex.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>PUT /products
 {
   <i class="s">"mappings"</i>: { <i class="s">"properties"</i>: {
     <i class="s">"name"</i>:  { <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"fields"</i>: { <i class="s">"raw"</i>: { <i class="s">"type"</i>: <i class="s">"keyword"</i> } } },

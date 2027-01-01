@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVG | Tech map</title>
+  <meta name="description" content="A kind of image that never blurs when enlarged, common for icons and logos.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/svg.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/svg.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/svg.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SVG | Tech map">
+  <meta property="og:description" content="A kind of image that never blurs when enlarged, common for icons and logos.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/svg.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">SVG</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SVG</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/svg.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスブイジー</p>
+      <p class="lead">A kind of image that never blurs when enlarged, common for icons and logos.</p>
+<p class="open-app"><a href="../?lang=en#doc-svg">Open this station on the tech map</a> <a href="../ga/svg.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Images described as shapes and lines instead of pixels, so they stay sharp when enlarged. The file is text in XML syntax: it can sit directly in HTML, take colours from CSS and be animated.</p>
+      <section><h2>History</h2><p>The W3C started work in 1999 and published version 1.0 in September 2001. Browser support was poor for years; Internet Explorer only displayed it from version 9 (2011). As high-resolution screens spread, SVG became the usual way to make icons.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Drawing with SVG</a><p>A first image; Lines with path; Icons that follow the text colour; Drawing a chart from data</p></li></ol></section>
+      <section><h2>Which image format to choose</h2><dl><div><dt>SVG</dt><dd>Icons, logos, charts and diagrams. Never blurs and can be edited as code. Not for photos.</dd></div><div><dt>PNG</dt><dd>Screenshots, images with text or a transparent background. Lossless, so photos get very large.</dd></div><div><dt>JPEG (.jpg, .jpeg)</dt><dd>Photos that must open everywhere. No transparency, and quality drops each time it is saved again. Both file extensions are the same format.</dd></div><div><dt>WebP</dt><dd>A sensible default for images on the web: usually smaller than JPEG and PNG, with transparency and animation.</dd></div><div><dt>AVIF</dt><dd>Often smaller than WebP at the same quality, but slower to encode and opened by fewer programs. Provide a WebP or JPEG fallback.</dd></div><div><dt>GIF</dt><dd>Short animations that play everywhere. Each frame has only 256 colours and files are large, so on the web animated WebP or MP4 video usually replaces it.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The browser reads the tags and redraws the shapes at the size shown, so they stay sharp. viewBox is the coordinate system inside the image; width and height are the displayed size. Later shapes cover earlier ones.</p></section>
+      <section><h2>In practice</h2><p>Always set viewBox so the image can scale. For one-colour icons use currentColor to follow the text colour. Run SVGO to strip what drawing software leaves behind. Sanitise SVGs that users upload, or show them only through an img tag.</p></section>
+      <section><h2>Example</h2><figure><figcaption>check.svg</figcaption><pre tabindex="0"><code>&lt;svg xmlns=<i class="s">"http://www.w3.org/2000/svg"</i> viewBox=<i class="s">"0 0 24 24"</i> width=<i class="s">"48"</i>>
+  &lt;circle cx=<i class="s">"12"</i> cy=<i class="s">"12"</i> r=<i class="s">"11"</i> fill=<i class="s">"seagreen"</i>/>
+  &lt;path d=<i class="s">"M7 12l4 4 6-8"</i> fill=<i class="s">"none"</i> stroke=<i class="s">"white"</i> stroke-width=<i class="s">"2"</i>/>
+&lt;/svg></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Icons, logos, charts and diagrams on the web.</dd></div><div><dt>Avoid it when</dt><dd>Photos: JPEG, WebP or AVIF. Tens of thousands of moving shapes: Canvas or WebGL.</dd></div><div><dt>Note</dt><dd>PNG: an image made of pixels that blurs when enlarged. SVG: an image drawn from lines.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Sharp at any size on any screen</li><li>Icons and logos are often only a few KB</li><li>Edited as code, recoloured with CSS</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not suited to photos</li><li>Very detailed drawings get large and slow</li><li>Files from strangers may contain scripts</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Vector image format (XML-based)</dd></div><div><dt>License</dt><dd>Open standard (W3C)</dd></div><div><dt>Technical keywords</dt><dd>viewBox, path, vector, currentColor, symbol, use, SVGO, inline SVG, PNG, JPG, JPEG, WebP, AVIF, GIF</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.mozilla.org/docs/Web/SVG" target="_blank" rel="noopener">developer.mozilla.org/docs/Web/SVG</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="xml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use SVG to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="inkscape.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>10</b></span><span>Inkscape</span></a></th>
+        <td data-l="Use SVG to">put that drawing on the web and keep it sharp</td><td data-l="Use Inkscape to">draw and adjust shapes by hand</td></tr><tr><th scope="row"><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></th>
+        <td data-l="Use SVG to">draw icons and diagrams that are sharp at any size</td><td data-l="Use HTML to">build the page and place the image</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Drawing with SVG</h2>
+  <section class="lesson"><h2>A first image</h2><p><code>viewBox</code> is the coordinate frame inside: here 100 wide and 60 high. The origin is top left and <code>y</code> grows downwards. Later shapes cover earlier ones.</p><figure><figcaption>SVG</figcaption><pre tabindex="0"><code>&lt;svg xmlns=<i class="s">"http://www.w3.org/2000/svg"</i> viewBox=<i class="s">"0 0 100 60"</i> width=<i class="s">"300"</i>>
+  &lt;rect width=<i class="s">"100"</i> height=<i class="s">"60"</i> rx=<i class="s">"8"</i> fill=<i class="s">"navy"</i>/>
+  &lt;circle cx=<i class="s">"50"</i> cy=<i class="s">"30"</i> r=<i class="s">"18"</i> fill=<i class="s">"gold"</i>/>
+  &lt;text x=<i class="s">"50"</i> y=<i class="s">"34"</i> text-anchor=<i class="s">"middle"</i> font-size=<i class="s">"12"</i>><i class="t">Hi</i>&lt;/text>
+&lt;/svg></code></pre></figure></section><section class="lesson"><h2>Lines with path</h2><p><code>M</code> places the pen, <code>L</code> draws a straight line, <code>Q</code> draws a curve and <code>Z</code> closes the shape. Capitals use absolute coordinates; lowercase is relative to the current point.</p><figure><figcaption>SVG</figcaption><pre tabindex="0"><code>&lt;svg xmlns=<i class="s">"http://www.w3.org/2000/svg"</i> viewBox=<i class="s">"0 0 100 60"</i>>
+  &lt;path d=<i class="s">"M10 50 L40 10 Q60 0 90 50"</i>
+        fill=<i class="s">"none"</i> stroke=<i class="s">"crimson"</i> stroke-width=<i class="s">"4"</i>/>
+&lt;/svg></code></pre></figure></section><section class="lesson"><h2>Icons that follow the text colour</h2><p><code>currentColor</code> takes the surrounding text colour, so the icon changes along with the text on hover. If the icon is alone in a button, give the button an <code>aria-label</code> for screen readers.</p><figure><figcaption>SVG</figcaption><pre tabindex="0"><code>&lt;button class=<i class="s">"ok"</i> aria-label=<i class="s">"Save"</i>>
+  &lt;svg viewBox=<i class="s">"0 0 24 24"</i> width=<i class="s">"24"</i> aria-hidden=<i class="s">"true"</i>>
+    &lt;path d=<i class="s">"M4 12l5 5L20 6"</i> fill=<i class="s">"none"</i> stroke=<i class="s">"currentColor"</i> stroke-width=<i class="s">"3"</i>/>
+  &lt;/svg>
+&lt;/button>
+&lt;style>
+  .ok { color: gray; }
+  .ok:hover { color: green; }
+&lt;/style></code></pre></figure></section><section class="lesson"><h2>Drawing a chart from data</h2><p>SVG is text, so any code can produce it. Because <code>y</code> points down, a bar 30 high in a frame 40 high has to start at <code>y = 10</code>.</p><figure><figcaption>SVG</figcaption><pre tabindex="0"><code>sales = [<i class="n">12</i>, <i class="n">30</i>, <i class="n">21</i>]
+bars = <i class="s">""</i>.<i class="f">join</i>(
+    f'&lt;rect x=<i class="s">"{i * 20}"</i> y=<i class="s">"{40 - v}"</i> width=<i class="s">"15"</i> height=<i class="s">"{v}"</i>/>'
+    <i class="k">for</i> i, v <i class="k">in</i> <i class="f">enumerate</i>(sales)
+)
+<i class="f">print</i>(f'&lt;svg xmlns=<i class="s">"http://www.w3.org/2000/svg"</i> viewBox=<i class="s">"0 0 55 40"</i>>{bars}&lt;/svg>')</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 40">&lt;rect x="0" y="28" width="15" height="12"/>&lt;rect x="20" y="10" width="15" height="30"/>&lt;rect x="40" y="19" width="15" height="21"/>&lt;/svg></samp></pre></figure></section>
+      <nav class="turn"><a href="xml.html">Previous station<b>XML</b></a><a href="json.html">Next station<b>JSON</b></a></nav></div>
+</article>
+</body>
+</html>

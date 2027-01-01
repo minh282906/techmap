@@ -6,9 +6,11 @@
   <title>Nginx | Bản đồ công nghệ</title>
   <meta name="description" content="Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nginx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nginx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nginx.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Nginx">
+  <meta property="og:title" content="Nginx | Bản đồ công nghệ">
   <meta property="og:description" content="Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nginx.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Nginx</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nginx/nginx-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エンジンエックス</p>
       <p class="lead">Người gác cổng của web: nhận khách rồi gửi file hoặc chuyển vào ứng dụng bên trong.</p>
-<p class="open-app"><a href="../#doc-nginx">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-nginx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nginx.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kiến trúc master-worker, mỗi worker một event loop non-blocking (epoll). Phục vụ static file, TLS termination, proxy_cache, load balancing, rate limiting.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Nginx</a><p>Reverse proxy; File tĩnh và location; WebSocket và giới hạn request; Kiểm tra và tìm lỗi</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Master process đọc cấu hình và quản lý worker. Mỗi worker chạy một event loop non-blocking (epoll trên Linux), nên phục vụ được hàng nghìn kết nối mà không cần một thread cho mỗi kết nối. Nginx chọn server block theo server_name, rồi chọn location khớp nhất.</p></section>
@@ -74,7 +76,7 @@
         <td data-l="Chọn Nginx khi">Web server, proxy đơn giản</td><td data-l="Chọn Kong khi">Nhiều API, cần khóa, giới hạn lượt gọi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Nginx</h2>
-<section class="lesson"><h2>Reverse proxy</h2><p>Nginx nhận HTTPS rồi chuyển vào app chạy ở localhost. Truyền header để app biết địa chỉ thật và giao thức gốc.</p><figure><figcaption>Nginx</figcaption><pre tabindex="0"><code>server {
+  <section class="lesson"><h2>Reverse proxy</h2><p>Nginx nhận HTTPS rồi chuyển vào app chạy ở localhost. Truyền header để app biết địa chỉ thật và giao thức gốc.</p><figure><figcaption>Nginx</figcaption><pre tabindex="0"><code>server {
     listen <i class="n">443</i> ssl;
     http2 on;
     server_name shop.example.com;

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostgreSQL | Tech map</title>
+  <meta name="description" content="Stores data in tables, free and very capable. A safe first choice.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/postgresql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/postgresql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/postgresql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PostgreSQL | Tech map">
+  <meta property="og:description" content="Stores data in tables, free and very capable. A safe first choice.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/postgresql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">PostgreSQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PostgreSQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/postgresql/postgresql-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポストグレスキューエル</p>
+      <p class="lead">Stores data in tables, free and very capable. A safe first choice.</p>
+<p class="open-app"><a href="../?lang=en#doc-postgresql">Open this station on the tech map</a> <a href="../ga/postgresql.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">ACID with MVCC, WAL and a cost-based optimizer. B-tree, GIN, GiST and BRIN indexes, JSONB, partitioning and logical replication. Extended by PostGIS, pgvector and others.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using PostgreSQL</a><p>Tables and constraints; Upserts and RETURNING; JSONB</p></li><li><a class="" href="#chuong-2">Performance and operations</a><p>Indexes and EXPLAIN; Transactions and locks; Backups and connections</p></li><li><a class="" href="#chuong-3">Reading AI-written code</a><p>NOT IN meets NULL; Migrations that lock tables; JOINs that inflate totals</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each connection is its own process. MVCC keeps several versions of a row, so reads don't block writes or the reverse. Changes go to the WAL before the data files, which enables crash recovery and replication.</p></section>
+      <section><h2>In practice</h2><p>Connections are fairly expensive; with many clients, use PgBouncer. VACUUM cleans up old row versions, and long-open transactions hold it back. Read the plan with EXPLAIN ANALYZE before adding an index.</p></section>
+      <section><h2>Example</h2><figure><figcaption>index.sql</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> INDEX CONCURRENTLY idx_orders_customer
+    <i class="k">ON</i> orders (customer_id, created_at DESC);
+EXPLAIN ANALYZE
+<i class="k">SELECT</i> * <i class="k">FROM</i> orders
+<i class="k">WHERE</i> customer_id = <i class="n">42</i>
+<i class="k">ORDER</i> <i class="k">BY</i> created_at DESC
+<i class="k">LIMIT</i> <i class="n">20</i>;</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>The default OLTP choice for most apps, geospatial and vector search.</dd></div><div><dt>Avoid it when</dt><dd>Embedded single-user (SQLite) or large-scale OLAP (ClickHouse, BigQuery).</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Standards-based SQL with strong constraints and transactions</li><li>JSONB and many index types</li><li>Extensions: PostGIS, pgvector, TimescaleDB</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>One process per connection, so a pooler such as PgBouncer is needed</li><li>VACUUM and bloat need monitoring</li><li>No built-in sharding</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Object-relational database (RDBMS)</dd></div><div><dt>License</dt><dd>PostgreSQL License</dd></div><div><dt>Technical keywords</dt><dd>ACID, MVCC, WAL, B-tree/GIN/GiST index, JSONB, CTE, window function, streaming replication, pgvector, PgBouncer</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.postgresql.org" target="_blank" rel="noopener">www.postgresql.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on PostgreSQL</dt><dd><a href="supabase.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use PostgreSQL to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
+        <td data-l="Use PostgreSQL to">Keep the main data safely</td><td data-l="Use Redis to">Cache data that is read often</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Use PostgreSQL to">Store the source data, with moderate search</td><td data-l="Use Elasticsearch to">Search in depth, across languages and large data</td></tr><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Use PostgreSQL to">Store the app's main data, transactions and row edits</td><td data-l="Use ClickHouse to">Run statistics over hundreds of millions of rows</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick PostgreSQL when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Pick PostgreSQL when">You need JSONB, extensions such as PostGIS and pgvector, or complex queries</td><td data-l="Pick MySQL when">You run read-heavy web apps on common hosting with a team that knows it</td></tr><tr><th scope="row"><a href="mariadb.html"><span class="code" aria-hidden="true">D<b>03</b></span><span>MariaDB</span></a></th>
+        <td data-l="Pick PostgreSQL when">It's a new project that needs rich types and extensions</td><td data-l="Pick MariaDB when">The application was written for MySQL, such as WordPress</td></tr><tr><th scope="row"><a href="sql-server.html"><span class="code" aria-hidden="true">D<b>04</b></span><span>Microsoft SQL Server</span></a></th>
+        <td data-l="Pick PostgreSQL when">You want open source with no licence fees</td><td data-l="Pick Microsoft SQL Server when">You run .NET systems and need SSMS, SSIS and Power BI</td></tr><tr><th scope="row"><a href="oracle-db.html"><span class="code" aria-hidden="true">D<b>05</b></span><span>Oracle Database</span></a></th>
+        <td data-l="Pick PostgreSQL when">You want something free and open source</td><td data-l="Pick Oracle Database when">Your company has Oracle licences and staff</td></tr><tr><th scope="row"><a href="sqlite.html"><span class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Pick PostgreSQL when">Several servers or processes write at once</td><td data-l="Pick SQLite when">You have a mobile, desktop or small single-machine web app</td></tr><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Pick PostgreSQL when">Data is relational and needs joins and strict constraints</td><td data-l="Pick MongoDB when">Documents are nested, schemas change often and you want built-in sharding</td></tr><tr><th scope="row"><a href="influxdb.html"><span class="code" aria-hidden="true">D<b>12</b></span><span>InfluxDB</span></a></th>
+        <td data-l="Pick PostgreSQL when">Related data and few readings</td><td data-l="Pick InfluxDB when">Thousands of readings per second</td></tr><tr><th scope="row"><a href="qdrant.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Qdrant</span></a></th>
+        <td data-l="Pick PostgreSQL when">You already run PostgreSQL and pgvector is simpler</td><td data-l="Pick Qdrant when">You have a great many vectors and need fast filtering</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Pick PostgreSQL when">Data is tabular, relationships are one or two levels deep, and you need reports</td><td data-l="Pick Neo4j when">Your main questions follow many levels of relationships, such as friends of friends or fraud rings</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using PostgreSQL</h2>
+  <section class="lesson"><h2>Tables and constraints</h2><p>Let the database keep data valid with <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> and foreign keys. Use <code>timestamptz</code> for time, <code>numeric</code> for money and <code>text</code> for strings.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> users (
+  id    bigint GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  email text <i class="k">NOT</i> NULL UNIQUE
+);
+<i class="k">CREATE</i> <i class="k">TABLE</i> orders (
+  id         bigint GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  user_id    bigint <i class="k">NOT</i> NULL REFERENCES <i class="f">users</i>(id),
+  total      <i class="f">numeric</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL CHECK (total >= <i class="n">0</i>),
+  created_at timestamptz <i class="k">NOT</i> NULL DEFAULT <i class="f">now</i>()
+);</code></pre></figure></section><section class="lesson"><h2>Upserts and RETURNING</h2><p><code>ON CONFLICT</code> updates an existing row and stays safe when two requests race. <code>RETURNING</code> gives back the written row without another query.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">INSERT</i> <i class="k">INTO</i> users (email) <i class="k">VALUES</i> (<i class="s">'an@example.com'</i>)
+<i class="k">ON</i> CONFLICT (email) DO <i class="k">UPDATE</i> <i class="k">SET</i> email = excluded.email
+RETURNING id;</code></pre></figure></section><section class="lesson"><h2>JSONB</h2><p><code>jsonb</code> suits data whose shape varies. Fields you often filter or join on should be real columns.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (id bigserial <i class="k">PRIMARY</i> <i class="k">KEY</i>, data jsonb <i class="k">NOT</i> NULL);
+<i class="k">CREATE</i> INDEX <i class="k">ON</i> events USING gin (data jsonb_path_ops);
+<i class="k">SELECT</i> data->><i class="s">'page'</i> AS page, <i class="f">count</i>(*)
+<i class="k">FROM</i> events
+<i class="k">WHERE</i> data @> <i class="s">'{"type": "view"}'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> <i class="n">1</i> <i class="k">ORDER</i> <i class="k">BY</i> <i class="n">2</i> DESC;</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Performance and operations</h2>
+  <section class="lesson"><h2>Indexes and EXPLAIN</h2><p><code>EXPLAIN (ANALYZE, BUFFERS)</code> runs the query and reports the cost of each step. Multi-column indexes work best when the condition uses the leading column. PostgreSQL doesn't index foreign keys automatically.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>EXPLAIN (ANALYZE, BUFFERS)
+<i class="k">SELECT</i> * <i class="k">FROM</i> orders <i class="k">WHERE</i> user_id = <i class="n">42</i> <i class="k">ORDER</i> <i class="k">BY</i> created_at DESC <i class="k">LIMIT</i> <i class="n">20</i>;
+<i class="k">CREATE</i> INDEX CONCURRENTLY orders_user_created <i class="k">ON</i> orders (user_id, created_at DESC);</code></pre></figure></section><section class="lesson"><h2>Transactions and locks</h2><p><code>FOR UPDATE</code> locks rows until commit. <code>SKIP LOCKED</code> lets several workers take jobs from one table without waiting. Long-open transactions stop vacuum from cleaning up old rows.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>BEGIN;
+<i class="k">SELECT</i> id, payload <i class="k">FROM</i> jobs
+<i class="k">WHERE</i> done_at IS NULL
+<i class="k">ORDER</i> <i class="k">BY</i> id <i class="k">LIMIT</i> <i class="n">1</i>
+FOR <i class="k">UPDATE</i> SKIP LOCKED;
+<i class="c">-- do the work, then</i>
+<i class="k">UPDATE</i> jobs <i class="k">SET</i> done_at = <i class="f">now</i>() <i class="k">WHERE</i> id = <i class="n">7</i>;
+COMMIT;</code></pre></figure></section><section class="lesson"><h2>Backups and connections</h2><p><code>pg_dump</code> takes a consistent backup while the database runs. Each connection is a process, so apps with many instances need a pooler such as PgBouncer. A backup you've never restored can't be trusted.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pg_dump --format=custom --file=shop.dump shop
+createdb shop_test
+pg_restore --dbname=shop_test shop.dump
+psql shop -c <i class="s">"SELECT pid, state, query FROM pg_stat_activity WHERE state &lt;> 'idle'"</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Reading AI-written code</h2>
+  <section class="lesson"><h2>NOT IN meets NULL</h2><p>A single NULL in the list makes <code>NOT IN</code> return no rows, with no error. <code>NOT EXISTS</code> gives the right answer. This ran on SQLite; PostgreSQL behaves the same.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">users</i>(id INTEGER); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">orders</i>(user_id INTEGER);
+<i class="k">INSERT</i> <i class="k">INTO</i> users <i class="k">VALUES</i> (<i class="n">1</i>), (<i class="n">2</i>), (<i class="n">3</i>);
+<i class="k">INSERT</i> <i class="k">INTO</i> orders <i class="k">VALUES</i> (<i class="n">1</i>), (NULL);
+<i class="k">SELECT</i> <i class="f">count</i>(*) AS not_in <i class="k">FROM</i> users <i class="k">WHERE</i> id <i class="k">NOT</i> IN (<i class="k">SELECT</i> user_id <i class="k">FROM</i> orders);
+<i class="k">SELECT</i> <i class="f">count</i>(*) AS not_exists <i class="k">FROM</i> users u
+<i class="k">WHERE</i> <i class="k">NOT</i> EXISTS (<i class="k">SELECT</i> <i class="n">1</i> <i class="k">FROM</i> orders o <i class="k">WHERE</i> o.user_id = u.id);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>not_in
+------
+0
+not_exists
+----------
+2</samp></pre></figure></section><section class="lesson"><h2>Migrations that lock tables</h2><p>Fast on your laptop doesn't mean fast on 10 million rows. A plain index build blocks writes, and changing a column type usually rewrites the table. Set <code>lock_timeout</code> so a migration gives up instead of freezing the app.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">SET</i> lock_timeout = <i class="s">'3s'</i>;
+<i class="k">CREATE</i> INDEX CONCURRENTLY orders_status <i class="k">ON</i> orders (status);
+ALTER <i class="k">TABLE</i> orders ADD COLUMN note text;                       <i class="c">-- instant</i>
+ALTER <i class="k">TABLE</i> orders ADD CONSTRAINT total_ok CHECK (total >= <i class="n">0</i>) <i class="k">NOT</i> VALID;
+ALTER <i class="k">TABLE</i> orders VALIDATE CONSTRAINT total_ok;               <i class="c">-- doesn't block writes</i></code></pre></figure></section><section class="lesson"><h2>JOINs that inflate totals</h2><p>Joining two child tables to one parent creates every combination, so <code>SUM</code> is multiplied. The number still looks plausible, which hides it. Aggregate each table first, then join.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">payments</i>(user_id, amount); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">visits</i>(user_id);
+<i class="k">INSERT</i> <i class="k">INTO</i> payments <i class="k">VALUES</i> (<i class="n">1</i>, <i class="n">100</i>);
+<i class="k">INSERT</i> <i class="k">INTO</i> visits <i class="k">VALUES</i> (<i class="n">1</i>), (<i class="n">1</i>), (<i class="n">1</i>);
+<i class="k">SELECT</i> <i class="f">sum</i>(p.amount) AS wrong <i class="k">FROM</i> payments p <i class="k">JOIN</i> visits v USING (user_id);
+<i class="k">SELECT</i> <i class="f">sum</i>(p.amount) AS correct <i class="k">FROM</i> payments p
+<i class="k">WHERE</i> EXISTS (<i class="k">SELECT</i> <i class="n">1</i> <i class="k">FROM</i> visits v <i class="k">WHERE</i> v.user_id = p.user_id);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>wrong
+-----
+300
+correct
+-------
+100</samp></pre></figure></section>
+      <nav class="turn"><a href="mysql.html">Next station<b>MySQL</b></a></nav></div>
+</article>
+</body>
+</html>

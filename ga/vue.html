@@ -6,9 +6,11 @@
   <title>Vue | Bản đồ công nghệ</title>
   <meta name="description" content="Cùng việc với React nhưng dễ bắt đầu hơn, viết gần giống HTML thường.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vue.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vue.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vue.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Vue">
+  <meta property="og:title" content="Vue | Bản đồ công nghệ">
   <meta property="og:description" content="Cùng việc với React nhưng dễ bắt đầu hơn, viết gần giống HTML thường.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vue.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Vue</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vuejs/vuejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ビュー</p>
       <p class="lead">Cùng việc với React nhưng dễ bắt đầu hơn, viết gần giống HTML thường.</p>
-<p class="open-app"><a href="../#doc-vue">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-vue">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vue.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Single-File Component với fine-grained reactivity trên Proxy. Compiler tối ưu template thành patch flag cho virtual DOM. Router và Pinia là thư viện chính thức.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Vue</a><p>ref và computed; Props và emit; Composable và watch</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hệ reactivity của Vue bọc dữ liệu bằng Proxy để biết component nào đọc giá trị nào. Khi giá trị đổi, chỉ component phụ thuộc mới render lại. Template được biên dịch thành render function kèm gợi ý tối ưu cho virtual DOM.</p></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn Vue khi">Muốn template và tài liệu đầy đủ</td><td data-l="Chọn SolidJS khi">Muốn JSX và signal, hiệu năng cập nhật là ưu tiên</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Vue</h2>
-<section class="lesson"><h2>ref và computed</h2><p><code>ref</code> bọc một giá trị để Vue theo dõi, trong script đọc qua <code>.value</code>, trong template thì không cần. <code>computed</code> cache lại tới khi dữ liệu nguồn đổi.</p><figure><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;script setup>
+  <section class="lesson"><h2>ref và computed</h2><p><code>ref</code> bọc một giá trị để Vue theo dõi, trong script đọc qua <code>.value</code>, trong template thì không cần. <code>computed</code> cache lại tới khi dữ liệu nguồn đổi.</p><figure><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;script setup>
 <i class="k">import</i> { ref, computed } <i class="k">from</i> <i class="s">"vue"</i>;
 <i class="k">const</i> items = <i class="f">ref</i>([]);
 <i class="k">const</i> left = <i class="f">computed</i>(() => items.value.<i class="f">filter</i>((t) => !t.done).length);

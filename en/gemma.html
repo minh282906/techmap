@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemma | Tech map</title>
+  <meta name="description" content="Google's small AI models, made to run on personal computers.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gemma.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gemma.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gemma.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gemma | Tech map">
+  <meta property="og:description" content="Google's small AI models, made to run on personal computers.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gemma.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Gemma</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gemma</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェマ</p>
+      <p class="lead">Google's small AI models, made to run on personal computers.</p>
+<p class="open-app"><a href="../?lang=en#doc-gemma">Open this station on the tech map</a> <a href="../ga/gemma.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Google's open-weight family, aimed at laptops and phones. Gemma 4 comes as E2B, E4B, 12B, 26B and 31B, reads images and is licensed under Apache-2.0.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Gemma</a><p>Choosing a version; Asking about an image; Keeping it to your text</p></li></ol></section>
+      <section><h2>Model generations</h2><dl><div><dt>Gemma</dt><dd>Feb 2024, the first generation.</dd></div><div><dt>Gemma 2</dt><dd>Jun 2024.</dd></div><div><dt>Gemma 3</dt><dd>Mar 2025. The first to read images. Under Google's own licence.</dd></div><div><dt>Gemma 4</dt><dd>2026. Moved to the Apache-2.0 licence.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>QAT versions are trained with 4-bit compression in mind, so they lose less quality than compressing afterwards. The E in E2B is the effective parameter count that has to sit in fast memory.</p></section>
+      <section><h2>In practice</h2><p>Prefer tags with qat when running a compressed version. Small versions make things up, so put the source text in the prompt instead of asking for facts. Measure on the weakest machine you plan to support.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b-it-qat</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Offline apps and modest hardware.</dd></div><div><dt>Avoid it when</dt><dd>Hard multi-step reasoning: call a large model through an API.</dd></div><div><dt>Note</dt><dd>Gemini: Google's closed models, available only through apps and an API.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Small versions run on a laptop with 8 GB of VRAM</li><li>Reads images and calls tools</li><li>Gemma 4 is under Apache-2.0</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Small versions are clearly weaker than large cloud models</li><li>Older versions use Google's own terms</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-weight LLM family</dd></div><div><dt>License</dt><dd>Apache-2.0 (Gemma 4)</dd></div><div><dt>Technical keywords</dt><dd>E2B, E4B, QAT, multimodal, on-device, quantization, tool calling</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ai.google.dev/gemma/docs" target="_blank" rel="noopener">ai.google.dev/gemma/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Gemma when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qwen.html"><span class="code" aria-hidden="true">L<b>33</b></span><span>Qwen</span></a></th>
+        <td data-l="Pick Gemma when">You prioritise small versions for laptops and phones</td><td data-l="Pick Qwen when">You prioritise code and Asian languages</td></tr><tr><th scope="row"><a href="mistral.html"><span class="code" aria-hidden="true">L<b>35</b></span><span>Mistral</span></a></th>
+        <td data-l="Pick Gemma when">Running on phones or very weak machines</td><td data-l="Pick Mistral when">Apps in many European languages</td></tr><tr><th scope="row"><a href="llama.html"><span class="code" aria-hidden="true">L<b>36</b></span><span>Llama</span></a></th>
+        <td data-l="Pick Gemma when">You are starting something new on modest hardware</td><td data-l="Pick Llama when">You need an existing Llama fine-tune</td></tr><tr><th scope="row"><a href="gpt-oss.html"><span class="code" aria-hidden="true">L<b>38</b></span><span>gpt-oss</span></a></th>
+        <td data-l="Pick Gemma when">You need image input, or have under 16 GB</td><td data-l="Pick gpt-oss when">Multi-step reasoning with text only</td></tr><tr><th scope="row"><a href="deepseek.html"><span class="code" aria-hidden="true">L<b>39</b></span><span>DeepSeek</span></a></th>
+        <td data-l="Pick Gemma when">It must run offline on modest hardware</td><td data-l="Pick DeepSeek when">Hard tasks where calling an API is fine</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Gemma</h2>
+  <section class="lesson"><h2>Choosing a version</h2><p>The sizes below are for the files on Ollama. Leave another 1 to 3 GB for context.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b     <i class="c"># from about 4.3 GB</i>
+ollama run gemma4:12b     <i class="c"># about 8 GB, needs a 12 GB card to be comfortable</i>
+ollama run gemma4:26b     <i class="c"># 16 GB and up</i></code></pre></figure></section><section class="lesson"><h2>Asking about an image</h2><p>Put the image path in the question. Good for describing and sorting. For small text or exact reading, use a dedicated OCR tool.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b <i class="s">"What is in this photo? ./receipt.jpg"</i></code></pre></figure></section><section class="lesson"><h2>Keeping it to your text</h2><p>Supply the text and allow it to say it doesn't know. This cuts invention more than moving to a slightly larger model.</p><figure><figcaption>Gemma</figcaption><pre tabindex="0"><code>Answer using only the text between the lines.
+If the answer is not there, reply: not in the text.
+---
+Returns are accepted within 14 days with a receipt.
+---
+Question: Can I return an item after three weeks?</code></pre></figure></section>
+      <nav class="turn"><a href="qwen.html">Previous station<b>Qwen</b></a><a href="mistral.html">Next station<b>Mistral</b></a></nav></div>
+</article>
+</body>
+</html>

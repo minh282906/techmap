@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift Package Manager | Tech map</title>
+  <meta name="description" content="Fetches libraries for iPhone and Mac apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/swiftpm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/swiftpm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/swiftpm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Swift Package Manager | Tech map">
+  <meta property="og:description" content="Fetches libraries for iPhone and Mac apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/swiftpm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Swift Package Manager</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Swift Package Manager</h1></div>
+      <p class="kana" lang="ja">スウィフト・パッケージマネージャー</p>
+      <p class="lead">Fetches libraries for iPhone and Mac apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-swiftpm">Open this station on the tech map</a> <a href="../ga/swiftpm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Apple's tool, built into Swift and Xcode. Paste a repo link into Xcode to add a library. It is now the main choice, since the shared CocoaPods registry stopped taking new versions on 2 December 2026.</p>
+      <section><h2>History</h2><p>Released when Swift was open-sourced in late 2015 and built into Xcode since version 11 (2019). CocoaPods came earlier, in 2011, and was the main way for many years.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Swift Package Manager</a><p>Adding a library in Xcode; Package.swift; Common commands</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Package.swift is written in Swift itself and declares libraries and the parts of the project. SwiftPM takes code from Git by version tag, records its choice in Package.resolved and builds it with your project.</p></section>
+      <section><h2>In practice</h2><p>For apps, commit Package.resolved so the team shares versions. Use the "Up to Next Major" rule. When leaving CocoaPods, move one library at a time and remove the Podfile last.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>iOS and macOS apps and new Swift projects.</dd></div><div><dt>Avoid it when</dt><dd>Older projects with pods that lack a SwiftPM version: keep CocoaPods and move over gradually.</dd></div><div><dt>Note</dt><dd>CocoaPods: existing projects can still install old pods; the shared registry just takes no new ones. Carthage is another older tool.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Built in, nothing to install</li><li>Works for Swift on Linux too</li><li>Connects straight to Git, with no separate registry</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Xcode can be slow to fetch packages again</li><li>A few old libraries exist only on CocoaPods</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Swift package manager</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>SwiftPM, SPM, Package.swift, Package.resolved, target, product, binary target, plugin, Xcode, CocoaPods, Podfile, Carthage</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.swift.org/latest/documentation/packagemanagerdocs/" target="_blank" rel="noopener">docs.swift.org/latest/documentation/packagemanagerdocs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="swift.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>42</b></span><span>Swift</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Swift Package Manager when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cargo.html"><span class="code" aria-hidden="true">S<b>28</b></span><span>Cargo</span></a></th>
+        <td data-l="Pick Swift Package Manager when">Swift projects and Apple apps</td><td data-l="Pick Cargo when">Rust projects</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Swift Package Manager</h2>
+  <section class="lesson"><h2>Adding a library in Xcode</h2><p>All clicks, no commands.</p><figure><figcaption>Swift Package Manager</figcaption><pre tabindex="0"><code>File > Add Package Dependencies...
+Paste: https://github.com/apple/swift-collections
+Dependency Rule: Up to Next Major Version
+Add Package > choose your app target</code></pre></figure></section><section class="lesson"><h2>Package.swift</h2><p>For libraries, command-line tools and servers.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="c">// swift-tools-version: 6.0</i>
+<i class="k">import</i> <i class="t">PackageDescription</i>
+<i class="k">let</i> <i class="k">package</i> = <i class="f">Package</i>(
+    name: <i class="s">"hello"</i>,
+    dependencies: [
+        .<i class="f">package</i>(url: <i class="s">"https://github.com/apple/swift-argument-parser"</i>, from: <i class="s">"1.5.0"</i>)
+    ],
+    targets: [
+        .<i class="f">executableTarget</i>(
+            name: <i class="s">"hello"</i>,
+            dependencies: [
+                .<i class="f">product</i>(name: <i class="s">"ArgumentParser"</i>, package: <i class="s">"swift-argument-parser"</i>)
+            ]
+        )
+    ]
+)</code></pre></figure></section><section class="lesson"><h2>Common commands</h2><p>Run these in the folder with Package.swift.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>swift <i class="k">package</i> init --type executable
+swift build
+swift run
+swift test
+swift <i class="k">package</i> update</code></pre></figure></section>
+      <nav class="turn"><a href="bundler.html">Previous station<b>Bundler</b></a><a href="vcpkg.html">Next station<b>vcpkg</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Redux | Bản đồ công nghệ</title>
   <meta name="description" content="Gom dữ liệu dùng chung của web vào một chỗ để dễ theo dõi.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/redux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/redux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/redux.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Redux">
+  <meta property="og:title" content="Redux | Bản đồ công nghệ">
   <meta property="og:description" content="Gom dữ liệu dùng chung của web vào một chỗ để dễ theo dõi.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/redux.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Redux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redux/redux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リダックス</p>
       <p class="lead">Gom dữ liệu dùng chung của web vào một chỗ để dễ theo dõi.</p>
-<p class="open-app"><a href="../#doc-redux">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-redux">Mở ga này trên bản đồ công nghệ</a> <a href="../en/redux.html" lang="en" hreflang="en">English</a></p>
       <p class="what">State nằm trong một store duy nhất, chỉ đổi qua reducer thuần nhận action. Redux Toolkit là cách viết chính thức, có RTK Query cho data fetching.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Redux Toolkit</a><p>Slice và store; Đọc và gửi action; RTK Query</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>dispatch gửi action qua chuỗi middleware tới reducer, reducer trả về state mới. useSelector chỉ render lại component khi phần state nó chọn đổi theo so sánh tham chiếu.</p></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Redux khi">Đội lớn, luồng state phức tạp, cần quy ước chặt và xem lại từng action</td><td data-l="Chọn Zustand khi">App vừa và nhỏ, muốn ít code, không cần Provider</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Redux Toolkit</h2>
-<section class="lesson"><h2>Slice và store</h2><p><code>createSlice</code> gộp state, reducer và action. Trong reducer được viết như sửa trực tiếp vì Immer tạo bản sao phía dưới. Chỉ đưa vào Redux state dùng chung nhiều nơi.</p><figure><figcaption>Redux</figcaption><pre tabindex="0"><code><i class="k">const</i> cart = <i class="f">createSlice</i>({
+  <section class="lesson"><h2>Slice và store</h2><p><code>createSlice</code> gộp state, reducer và action. Trong reducer được viết như sửa trực tiếp vì Immer tạo bản sao phía dưới. Chỉ đưa vào Redux state dùng chung nhiều nơi.</p><figure><figcaption>Redux</figcaption><pre tabindex="0"><code><i class="k">const</i> cart = <i class="f">createSlice</i>({
   name: <i class="s">"cart"</i>,
   initialState: { items: [] },
   reducers: {

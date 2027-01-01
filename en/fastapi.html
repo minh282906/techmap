@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI | Tech map</title>
+  <meta name="description" content="Write APIs in Python quickly, with a documentation page made for you.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/fastapi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fastapi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fastapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="FastAPI | Tech map">
+  <meta property="og:description" content="Write APIs in Python quickly, with a documentation page made for you.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/fastapi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">FastAPI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>FastAPI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastapi/fastapi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ファストエーピーアイ</p>
+      <p class="lead">Write APIs in Python quickly, with a documentation page made for you.</p>
+<p class="open-app"><a href="../?lang=en#doc-fastapi">Open this station on the tech map</a> <a href="../ga/fastapi.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Built on Starlette and Pydantic. Type hints drive validation, serialization and the OpenAPI schema. Includes dependency injection and native async.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using FastAPI</a><p>Types are the contract; Dependencies; async or def</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Blocking calls in async def; CORS and error details</p></li></ol></section>
+      <section><h2>How it works</h2><p>FastAPI reads type hints to parse and validate data with Pydantic, and generates an OpenAPI schema for the /docs page. The HTTP layer is Starlette on the ASGI standard. async def functions run on the event loop; plain def functions go to a thread pool.</p></section>
+      <section><h2>In practice</h2><p>Calling a blocking library inside async def stalls every other request; use plain def or an async library. In production, run several workers behind Nginx or Caddy.</p></section>
+      <section><h2>Example</h2><figure><figcaption>main.py</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>
+app = <i class="f">FastAPI</i>()
+<i class="k">class</i> <i class="f">Item</i>(<i class="t">BaseModel</i>):
+    name: str
+    price: float
+@app.<i class="f">post</i>(<i class="s">"/items"</i>)
+<i class="k">def</i> <i class="f">create</i>(item: <i class="t">Item</i>) -> <i class="t">Item</i>:
+    <i class="k">return</i> item
+<i class="c"># uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>REST APIs, ML model serving and Python microservices.</dd></div><div><dt>Avoid it when</dt><dd>Server-rendered apps that need an admin: Django.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Validation and OpenAPI from type hints</li><li>Native async on ASGI</li><li>Testable dependency injection</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No built-in ORM, auth or admin</li><li>Blocking calls in async def stall the event loop</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>ASGI API framework (Python)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>ASGI, Starlette, Pydantic, type hints, OpenAPI, dependency injection, async/await, Uvicorn</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener">fastapi.tiangolo.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick FastAPI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Pick FastAPI when">You build async APIs or serve AI models and pick your own ORM</td><td data-l="Pick Django when">You want a web app with admin, auth, ORM and migrations included</td></tr><tr><th scope="row"><a href="flask.html"><span class="code" aria-hidden="true">B<b>03</b></span><span>Flask</span></a></th>
+        <td data-l="Pick FastAPI when">You build new APIs and want async and automatic validation</td><td data-l="Pick Flask when">You render Jinja pages or rely on existing Flask extensions</td></tr><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Pick FastAPI when">A Python team wants validation and OpenAPI generated from type hints</td><td data-l="Pick Express when">A JavaScript team shares code with the frontend</td></tr><tr><th scope="row"><a href="gin.html"><span class="code" aria-hidden="true">B<b>11</b></span><span>Gin</span></a></th>
+        <td data-l="Pick FastAPI when">The logic sits close to AI models and API docs should generate themselves</td><td data-l="Pick Gin when">You need high throughput and a single binary</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using FastAPI</h2>
+  <section class="lesson"><h2>Types are the contract</h2><p>Type hints validate input and generate the docs at <code>/docs</code>. <code>response_model</code> filters output so sensitive fields don't leak.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>, HTTPException
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>, <i class="t">EmailStr</i>, <i class="t">Field</i>
+app = <i class="f">FastAPI</i>()
+<i class="k">class</i> <i class="f">UserIn</i>(<i class="t">BaseModel</i>):
+    email: <i class="t">EmailStr</i>
+    password: str = <i class="f">Field</i>(min_length=<i class="n">12</i>)
+<i class="k">class</i> <i class="f">UserOut</i>(<i class="t">BaseModel</i>):
+    id: int
+    email: <i class="t">EmailStr</i>
+@app.<i class="f">post</i>(<i class="s">"/users"</i>, response_model=<i class="t">UserOut</i>, status_code=<i class="n">201</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">create</i>(user: <i class="t">UserIn</i>):
+    <i class="k">if</i> <i class="k">await</i> repo.<i class="f">exists</i>(user.email):
+        <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">409</i>, <i class="s">"Email already used"</i>)
+    <i class="k">return</i> <i class="k">await</i> repo.<i class="f">create</i>(user)</code></pre></figure></section><section class="lesson"><h2>Dependencies</h2><p><code>Depends</code> supplies a database session or the current user. Code after <code>yield</code> runs when the request ends, and tests can swap it through <code>dependency_overrides</code>.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">def</i> <i class="f">get_session</i>():
+    <i class="k">async</i> <i class="k">with</i> <i class="f">SessionLocal</i>() <i class="k">as</i> session:
+        <i class="k">yield</i> session
+<i class="t">Session</i> = <i class="t">Annotated</i>[<i class="t">AsyncSession</i>, <i class="f">Depends</i>(get_session)]
+@app.<i class="f">get</i>(<i class="s">"/users/{user_id}"</i>, response_model=<i class="t">UserOut</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">read</i>(user_id: int, session: <i class="t">Session</i>):
+    user = <i class="k">await</i> session.<i class="f">get</i>(<i class="t">User</i>, user_id)
+    <i class="k">if</i> user <i class="k">is</i> <i class="k">None</i>:
+        <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">404</i>)
+    <i class="k">return</i> user</code></pre></figure></section><section class="lesson"><h2>async or def</h2><p>Inside <code>async def</code> call only async libraries: <code>requests</code> or <code>time.sleep</code> would block every request. Declare purely synchronous handlers with <code>def</code> and FastAPI runs them in a thread pool.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fastapi dev main.py
+fastapi run main.py --workers <i class="n">4</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Blocking calls in async def</h2><p>One request calling <code>requests.get</code> inside <code>async def</code> makes every other user wait. Go through async functions line by line: network, database or file work with no <code>await</code> is the warning sign.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">rate</i>():
+    <i class="k">return</i> requests.<i class="f">get</i>(URL).<i class="f">json</i>()          <i class="c"># blocks the whole server</i>
+@app.<i class="f">get</i>(<i class="s">"/rate"</i>)
+<i class="k">async</i> <i class="k">def</i> <i class="f">rate</i>():
+    <i class="k">async</i> <i class="k">with</i> httpx.<i class="f">AsyncClient</i>(timeout=<i class="n">5</i>) <i class="k">as</i> client:
+        <i class="k">return</i> (<i class="k">await</i> client.<i class="f">get</i>(URL)).<i class="f">json</i>()</code></pre></figure></section><section class="lesson"><h2>CORS and error details</h2><p>AI tends to open CORS to everyone to make an error go away. List only your own site. Don't return <code>str(e)</code> to users either: it leaks SQL and server paths.</p><figure><figcaption>FastAPI</figcaption><pre tabindex="0"><code>app.<i class="f">add_middleware</i>(
+    CORSMiddleware,
+    allow_origins=[<i class="s">"https://shop.example.com"</i>],   <i class="c"># not ["*"]</i>
+    allow_methods=[<i class="s">"GET"</i>, <i class="s">"POST"</i>],
+)
+<i class="k">except</i> <i class="t">Exception</i> <i class="k">as</i> e:
+    logger.<i class="f">exception</i>(<i class="s">"order failed"</i>)
+    <i class="k">raise</i> <i class="f">HTTPException</i>(<i class="n">500</i>, <i class="s">"Could not create the order"</i>)   <i class="c"># not str(e)</i></code></pre></figure></section>
+      <nav class="turn"><a href="django.html">Previous station<b>Django</b></a><a href="flask.html">Next station<b>Flask</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elasticsearch | Tech map</title>
+  <meta name="description" content="A search box for your own data that copes with typos.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/elasticsearch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/elasticsearch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elasticsearch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Elasticsearch | Tech map">
+  <meta property="og:description" content="A search box for your own data that copes with typos.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/elasticsearch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Elasticsearch</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Elasticsearch</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elasticsearch/elasticsearch-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エラスティックサーチ</p>
+      <p class="lead">A search box for your own data that copes with typos.</p>
+<p class="open-app"><a href="../?lang=en#doc-elasticsearch">Open this station on the tech map</a> <a href="../ga/elasticsearch.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Full-text search on Lucene's inverted index with BM25 ranking, aggregations and vector search. Accessed over REST with JSON.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Elasticsearch</a><p>Mappings; Searching; Indexing data</p></li></ol></section>
+      <section><h2>How it works</h2><p>An analyzer splits text into tokens for the inverted index. Indices split into shards, and queries hit all shards and merge. New documents are searchable after a refresh, one second by default.</p></section>
+      <section><h2>In practice</h2><p>Declare mappings instead of letting dynamic mapping create too many fields. Never expose port 9200. Keep a source database so you can reindex.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Product search and log analytics with Kibana.</dd></div><div><dt>Avoid it when</dt><dd>Small data: PostgreSQL full-text or Meilisearch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Strong full-text, facets and fuzzy search</li><li>Near real-time aggregations for logs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>High RAM use and complex shard operations</li><li>Not a primary database, with no transactions</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed search and analytics engine</dd></div><div><dt>License</dt><dd>AGPL-3.0 / SSPL / Elastic License 2.0</dd></div><div><dt>Technical keywords</dt><dd>inverted index, Lucene, BM25, mapping, shard, Kibana, vector search</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.elastic.co/elasticsearch" target="_blank" rel="noopener">www.elastic.co/elasticsearch</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Elasticsearch to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Use Elasticsearch to">Search text, rank results and analyse logs</td><td data-l="Use MongoDB to">Store the app's main data</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Use Elasticsearch to">Search in depth, across languages and large data</td><td data-l="Use PostgreSQL to">Store the source data, with moderate search</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Elasticsearch when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qdrant.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Qdrant</span></a></th>
+        <td data-l="Pick Elasticsearch when">Mostly keyword search and logs</td><td data-l="Pick Qdrant when">Mostly search by meaning</td></tr><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Pick Elasticsearch when">You search text and rank by relevance</td><td data-l="Pick ClickHouse when">You aggregate numbers or structured logs and want low disk use</td></tr><tr><th scope="row"><a href="loki.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>03</b></span><span>Grafana Loki</span></a></th>
+        <td data-l="Pick Elasticsearch when">Full-text search and deep analysis</td><td data-l="Pick Grafana Loki when">System logs at low cost</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Elasticsearch</h2>
+  <section class="lesson"><h2>Mappings</h2><p><code>text</code> is analysed for search, while <code>keyword</code> stays exact for filters and grouping. You can't change an existing field's type: create a new index and reindex.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>PUT /products
+{
+  <i class="s">"mappings"</i>: { <i class="s">"properties"</i>: {
+    <i class="s">"name"</i>:  { <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"fields"</i>: { <i class="s">"raw"</i>: { <i class="s">"type"</i>: <i class="s">"keyword"</i> } } },
+    <i class="s">"brand"</i>: { <i class="s">"type"</i>: <i class="s">"keyword"</i> },
+    <i class="s">"price"</i>: { <i class="s">"type"</i>: <i class="s">"double"</i> }
+  } }
+}</code></pre></figure></section><section class="lesson"><h2>Searching</h2><p><code>must</code> affects the relevance score; <code>filter</code> only filters, so it's faster and cacheable. <code>fuzziness</code> tolerates typos.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>GET /products/_search
+{
+  <i class="s">"query"</i>: { <i class="s">"bool"</i>: {
+    <i class="s">"must"</i>:   [{ <i class="s">"match"</i>: { <i class="s">"name"</i>: { <i class="s">"query"</i>: <i class="s">"wireles mouse"</i>, <i class="s">"fuzziness"</i>: <i class="s">"AUTO"</i> } } }],
+    <i class="s">"filter"</i>: [{ <i class="s">"term"</i>: { <i class="s">"brand"</i>: <i class="s">"logi"</i> } }, { <i class="s">"range"</i>: { <i class="s">"price"</i>: { <i class="s">"lte"</i>: <i class="n">50</i> } } }]
+  } },
+  <i class="s">"aggs"</i>: { <i class="s">"brands"</i>: { <i class="s">"terms"</i>: { <i class="s">"field"</i>: <i class="s">"brand"</i> } } }
+}</code></pre></figure></section><section class="lesson"><h2>Indexing data</h2><p>Use <code>_bulk</code> for many documents. New data becomes searchable after about a second. Keep the source of truth in your main database and treat Elasticsearch as a search copy.</p><figure><figcaption>Elasticsearch</figcaption><pre tabindex="0"><code>POST /_bulk
+{ <i class="s">"index"</i>: { <i class="s">"_index"</i>: <i class="s">"products"</i>, <i class="s">"_id"</i>: <i class="s">"1"</i> } }
+{ <i class="s">"name"</i>: <i class="s">"Wireless mouse"</i>, <i class="s">"brand"</i>: <i class="s">"logi"</i>, <i class="s">"price"</i>: <i class="n">25</i> }
+{ <i class="s">"delete"</i>: { <i class="s">"_index"</i>: <i class="s">"products"</i>, <i class="s">"_id"</i>: <i class="s">"2"</i> } }</code></pre></figure></section>
+      <nav class="turn"><a href="influxdb.html">Previous station<b>InfluxDB</b></a><a href="qdrant.html">Next station<b>Qdrant</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>ONNX | Bản đồ công nghệ</title>
   <meta name="description" content="Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/onnx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/onnx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/onnx.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ONNX">
+  <meta property="og:title" content="ONNX | Bản đồ công nghệ">
   <meta property="og:description" content="Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/onnx.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ONNX</h1><img class="logo" src="../icons/onnx.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オニキス</p>
       <p class="lead">Giống file PDF của model AI: dạy ở đâu cũng được, xuất ra một file rồi chạy ở nhiều nơi.</p>
-<p class="open-app"><a href="../#doc-onnx">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-onnx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/onnx.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Định dạng file chung để mang model giữa các framework. ONNX Runtime chạy file đó trên CPU, GPU, điện thoại và trình duyệt, gọi được từ Python, C++, C#, Java, JavaScript.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ONNX</a><p>Xuất từ PyTorch; Chạy bằng ONNX Runtime</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>File chứa graph các operator kèm trọng số, theo một phiên bản opset. ONNX Runtime tối ưu graph rồi giao từng phần cho execution provider như CUDA, DirectML, CoreML; phần không hỗ trợ sẽ chạy bằng CPU.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn ONNX khi">Một file cho nhiều hãng chip và nhiều ngôn ngữ lập trình</td><td data-l="Chọn OpenVINO khi">Máy đích chắc chắn dùng chip Intel, muốn khai thác hết</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ONNX</h2>
-<section class="lesson"><h2>Xuất từ PyTorch</h2><p>Đưa một đầu vào mẫu để PyTorch ghi lại graph. <code>dynamic_shapes</code> cho phép batch thay đổi khi chạy. Cần cài thêm <code>onnx</code> và <code>onnxscript</code>.</p><figure><figcaption>ONNX</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+  <section class="lesson"><h2>Xuất từ PyTorch</h2><p>Đưa một đầu vào mẫu để PyTorch ghi lại graph. <code>dynamic_shapes</code> cho phép batch thay đổi khi chạy. Cần cài thêm <code>onnx</code> và <code>onnxscript</code>.</p><figure><figcaption>ONNX</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 model = torch.nn.<i class="f">Linear</i>(<i class="n">4</i>, <i class="n">2</i>).<i class="f">eval</i>()
 sample = torch.<i class="f">randn</i>(<i class="n">2</i>, <i class="n">4</i>)
 torch.onnx.<i class="f">export</i>(

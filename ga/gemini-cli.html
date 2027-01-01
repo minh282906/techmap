@@ -6,9 +6,11 @@
   <title>Gemini CLI | Bản đồ công nghệ</title>
   <meta name="description" content="Trợ lý viết code đời trước của Google trong terminal, nay chủ yếu cho doanh nghiệp.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gemini-cli.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gemini-cli.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gemini-cli.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Gemini CLI">
+  <meta property="og:title" content="Gemini CLI | Bản đồ công nghệ">
   <meta property="og:description" content="Trợ lý viết code đời trước của Google trong terminal, nay chủ yếu cho doanh nghiệp.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gemini-cli.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Gemini CLI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェミニ・シーエルアイ</p>
       <p class="lead">Trợ lý viết code đời trước của Google trong terminal, nay chủ yếu cho doanh nghiệp.</p>
-<p class="open-app"><a href="../#doc-gemini-cli">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gemini-cli">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gemini-cli.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Agent mã nguồn mở của Google, gõ lệnh gemini. Từ 18/6/2026, tài khoản miễn phí và gói Google AI Pro, Ultra đã chuyển sang Antigravity CLI. Bản này vẫn được cập nhật cho khách dùng Gemini Code Assist Standard, Enterprise, và vẫn nhận API key trả phí.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gemini CLI</a><p>Kiểm tra bạn có dùng được không; Dặn trước bằng GEMINI.md; Xem kế hoạch trước khi cho sửa; Dùng trong script</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>CLI gửi câu hỏi kèm nội dung các file GEMINI.md tới model Gemini, rồi chạy tool mà model yêu cầu. Policy engine quyết định từng lệnh được chạy, bị chặn hay phải hỏi bạn. Ở chế độ headless không có ai để hỏi nên lệnh cần hỏi sẽ bị từ chối.</p></section>
@@ -49,7 +51,7 @@ gemini -p <i class="s">"explain the failing tests"</i> --output-format json</cod
         <td data-l="Chọn Gemini CLI khi">Dùng model Gemini, tài khoản Google</td><td data-l="Chọn Qwen Code khi">Dùng model Qwen, tự chọn nhà cung cấp</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Gemini CLI</h2>
-<section class="lesson"><h2>Kiểm tra bạn có dùng được không</h2><p>Từ 18/6/2026, tài khoản Google cá nhân phải dùng Antigravity CLI. Gemini CLI nay dành cho công ty có license Gemini Code Assist Standard hoặc Enterprise: khai báo project trên Google Cloud như dưới đây rồi đăng nhập. API key trả phí vẫn dùng được qua biến <code>GEMINI_API_KEY</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @google/gemini-cli
+  <section class="lesson"><h2>Kiểm tra bạn có dùng được không</h2><p>Từ 18/6/2026, tài khoản Google cá nhân phải dùng Antigravity CLI. Gemini CLI nay dành cho công ty có license Gemini Code Assist Standard hoặc Enterprise: khai báo project trên Google Cloud như dưới đây rồi đăng nhập. API key trả phí vẫn dùng được qua biến <code>GEMINI_API_KEY</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @google/gemini-cli
 <i class="k">export</i> GOOGLE_CLOUD_PROJECT=<i class="s">"my-company-project"</i>
 cd shop &amp;&amp; gemini
 gemini -r latest      <i class="c"># continue the latest session</i></code></pre></figure></section><section class="lesson"><h2>Dặn trước bằng GEMINI.md</h2><p>Nội dung file này được gửi kèm mỗi câu hỏi. File ở <code>~/.gemini/GEMINI.md</code> áp dụng cho mọi dự án, file trong dự án chỉ áp dụng cho dự án đó. Sửa xong thì gõ <code>/memory reload</code>.</p><figure><figcaption>Markdown</figcaption><pre tabindex="0"><code><i class="c"># Shop</i>

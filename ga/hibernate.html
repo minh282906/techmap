@@ -6,9 +6,11 @@
   <title>Hibernate | Bản đồ công nghệ</title>
   <meta name="description" content="Đọc và ghi database trong Java mà ít phải viết SQL.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/hibernate.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hibernate.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hibernate.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Hibernate">
+  <meta property="og:title" content="Hibernate | Bản đồ công nghệ">
   <meta property="og:description" content="Đọc và ghi database trong Java mà ít phải viết SQL.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/hibernate.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Hibernate</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hibernate/hibernate-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ハイバネート</p>
       <p class="lead">Đọc và ghi database trong Java mà ít phải viết SQL.</p>
-<p class="open-app"><a href="../#doc-hibernate">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-hibernate">Mở ga này trên bản đồ công nghệ</a> <a href="../en/hibernate.html" lang="en" hreflang="en">English</a></p>
       <p class="what">ORM phổ biến nhất trên JVM, mặc định của Spring Data JPA. Persistence context theo dõi entity và tự sinh SQL khi flush.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Hibernate</a><p>Entity và dirty checking; N+1 và LazyInitializationException; Ghi hàng loạt</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Session giữ snapshot của entity, khi flush so sánh rồi phát INSERT, UPDATE, DELETE. Quan hệ lazy là proxy, chỉ truy vấn khi được đọc trong session còn mở.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Hibernate khi">Backend Java, Kotlin theo chuẩn JPA</td><td data-l="Chọn Prisma khi">Backend TypeScript</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Hibernate</h2>
-<section class="lesson"><h2>Entity và dirty checking</h2><p>Entity lấy trong transaction thì được theo dõi: sửa thuộc tính là Hibernate tự sinh <code>UPDATE</code> khi commit, không cần gọi lưu.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code>@<i class="t">Entity</i>
+  <section class="lesson"><h2>Entity và dirty checking</h2><p>Entity lấy trong transaction thì được theo dõi: sửa thuộc tính là Hibernate tự sinh <code>UPDATE</code> khi commit, không cần gọi lưu.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code>@<i class="t">Entity</i>
 <i class="k">class</i> <i class="t">Book</i> {
     @<i class="t">Id</i> @<i class="f">GeneratedValue</i>(strategy = <i class="t">GenerationType</i>.SEQUENCE) <i class="t">Long</i> id;
     <i class="t">String</i> title;

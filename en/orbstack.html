@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrbStack | Tech map</title>
+  <meta name="description" content="Runs Docker on a Mac faster and with less battery.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/orbstack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/orbstack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/orbstack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OrbStack | Tech map">
+  <meta property="og:description" content="Runs Docker on a Mac faster and with less battery.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/orbstack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">OrbStack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OrbStack</h1><img class="logo" src="../icons/orbstack.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オーブスタック</p>
+      <p class="lead">Runs Docker on a Mac faster and with less battery.</p>
+<p class="open-app"><a href="../?lang=en#doc-orbstack">Open this station on the tech map</a> <a href="../ga/orbstack.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A Docker Desktop replacement for macOS: one light Linux VM runs the Docker engine, single-node Kubernetes and Linux machines. Tuned file sharing and networking, with automatic local domains.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OrbStack</a><p>Replacing Docker Desktop; Linux machines</p></li></ol></section>
+      <section><h2>How it works</h2><p>All containers and Linux machines share one light VM whose memory is allocated and returned to macOS dynamically. The Docker engine inside is the standard one, so the CLI and Compose work unchanged. x86 images run through Rosetta on Apple silicon.</p></section>
+      <section><h2>In practice</h2><p>Switch between it and Docker Desktop with docker context; their data isn't shared automatically. Keep code in volumes or the Linux filesystem for heavy I/O. Company use needs a paid licence.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>docker context <i class="k">use</i> orbstack
+docker compose up -d
+orb create ubuntu dev</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mac developers wanting something lighter than Docker Desktop.</dd></div><div><dt>Avoid it when</dt><dd>Linux, Windows or an open-source requirement.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast startup with low RAM and battery use</li><li>Compatible with Docker CLI and Compose</li><li>Runs Linux machines and Kubernetes too</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>macOS only</li><li>Closed source and paid for commercial use</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Docker and Linux VM environment for macOS</dd></div><div><dt>License</dt><dd>Proprietary (free for personal use)</dd></div><div><dt>Technical keywords</dt><dd>Docker engine, Linux machine, VirtioFS, Rosetta, Kubernetes, .orb.local</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://orbstack.dev" target="_blank" rel="noopener">orbstack.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OrbStack when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Pick OrbStack when">You develop on a Mac and want lower memory and battery use</td><td data-l="Pick Docker when">You use Linux or Windows, or want the whole team on one tool</td></tr><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Pick OrbStack when">You only use a Mac and want speed plus Linux machines</td><td data-l="Pick Podman when">You need open source and run on Linux</td></tr><tr><th scope="row"><a href="kiri.html"><span class="code" aria-hidden="true">C<b>08</b></span><span>Kiri</span></a></th>
+        <td data-l="Pick OrbStack when">You need a stable, polished product for macOS</td><td data-l="Pick Kiri when">You need open source across operating systems</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OrbStack</h2>
+  <section class="lesson"><h2>Replacing Docker Desktop</h2><p>After installing, the <code>docker</code> command uses OrbStack. Each container gets a domain such as <code>web.orb.local</code> with no published port.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install orbstack
+docker run -d --name web nginx
+curl http://web.orb.local
+docker context <i class="k">use</i> orbstack</code></pre></figure></section><section class="lesson"><h2>Linux machines</h2><p>Create a Linux machine in seconds to try commands or services. Your Mac home folder is mounted in it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>orb create ubuntu dev
+orb -m dev
+ssh dev@orb
+orb delete dev</code></pre></figure></section>
+      <nav class="turn"><a href="kiri.html">Previous station<b>Kiri</b></a><a href="helm.html">Next station<b>Helm</b></a></nav></div>
+</article>
+</body>
+</html>

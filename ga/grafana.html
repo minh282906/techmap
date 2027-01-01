@@ -6,9 +6,11 @@
   <title>Grafana | Bản đồ công nghệ</title>
   <meta name="description" content="Vẽ các con số của server thành biểu đồ để nhìn là hiểu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/grafana.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grafana.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grafana.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Grafana">
+  <meta property="og:title" content="Grafana | Bản đồ công nghệ">
   <meta property="og:description" content="Vẽ các con số của server thành biểu đồ để nhìn là hiểu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/grafana.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Grafana</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/grafana/grafana-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">グラファナ</p>
       <p class="lead">Vẽ các con số của server thành biểu đồ để nhìn là hiểu.</p>
-<p class="open-app"><a href="../#doc-grafana">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-grafana">Mở ga này trên bản đồ công nghệ</a> <a href="../en/grafana.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Truy vấn và hiển thị dữ liệu từ nhiều nguồn: Prometheus, Loki, PostgreSQL, CloudWatch. Không tự lưu metrics, chỉ đọc từ data source.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Grafana</a><p>Data source và dashboard; Biến; Cấu hình bằng file</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi panel gửi truy vấn qua backend tới data source rồi biến đổi và vẽ kết quả. Dashboard là JSON, nên đưa vào Git và nạp tự động bằng provisioning.</p></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn Grafana khi">Tự dựng, chi phí thấp</td><td data-l="Chọn Datadog khi">Trả tiền, có người lo hộ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Grafana</h2>
-<section class="lesson"><h2>Data source và dashboard</h2><p>Grafana không lưu số liệu, nó truy vấn Prometheus, Loki, PostgreSQL và nhiều nguồn khác. Mỗi dashboard nên trả lời một câu hỏi, chỉ số quan trọng nằm trên cùng.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code>Row 1   requests per second, error rate, p95 latency
+  <section class="lesson"><h2>Data source và dashboard</h2><p>Grafana không lưu số liệu, nó truy vấn Prometheus, Loki, PostgreSQL và nhiều nguồn khác. Mỗi dashboard nên trả lời một câu hỏi, chỉ số quan trọng nằm trên cùng.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code>Row 1   requests per second, error rate, p95 latency
 Row 2   the same, split by route
 Row 3   CPU, memory, database connections</code></pre></figure></section><section class="lesson"><h2>Biến</h2><p>Biến cho một dashboard dùng chung nhiều service. <code>$__rate_interval</code> tự chọn khoảng phù hợp với mức zoom.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code><i class="f">label_values</i>(up, job)
 sum by (route) (<i class="f">rate</i>(http_request_duration_seconds_count{job=<i class="s">"$job"</i>}[$__rate_interval]))</code></pre></figure></section><section class="lesson"><h2>Cấu hình bằng file</h2><p>Khai data source và dashboard bằng file rồi commit, dựng lại server là có ngay. Dashboard chỉ sửa trên giao diện dễ bị mất.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code><i class="c"># provisioning/datasources/prometheus.yml</i>

@@ -6,9 +6,11 @@
   <title>Kali Linux | Bản đồ công nghệ</title>
   <meta name="description" content="Bản Linux có sẵn công cụ để kiểm tra bảo mật.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kali.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kali.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kali.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kali Linux">
+  <meta property="og:title" content="Kali Linux | Bản đồ công nghệ">
   <meta property="og:description" content="Bản Linux có sẵn công cụ để kiểm tra bảo mật.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kali.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kali Linux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/kalilinux/kalilinux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">カーリーリナックス</p>
       <p class="lead">Bản Linux có sẵn công cụ để kiểm tra bảo mật.</p>
-<p class="open-app"><a href="../#doc-kali">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kali">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kali.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Distro trên nền Debian testing, đóng gói sẵn hàng trăm công cụ pentest và forensics. Có image cho VM, container, WSL, ARM.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kali Linux</a><p>Dựng phòng thí nghiệm; Kiểm tra web của mình</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Metapackage như kali-linux-default gom công cụ theo nhóm. Dịch vụ mạng tắt sẵn để tránh lộ máy khi khởi động.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Kali Linux khi">Pentest có ủy quyền, CTF, cần công cụ cài sẵn</td><td data-l="Chọn Debian khi">Server và máy dùng hằng ngày</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kali Linux</h2>
-<section class="lesson"><h2>Dựng phòng thí nghiệm</h2><p>Chỉ kiểm tra hệ thống của mình hoặc nơi đã cho phép bằng văn bản. Chạy Kali trong máy ảo, thực hành với mục tiêu cố ý có lỗi như Juice Shop, đặt trong mạng nội bộ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">3000</i>:<i class="n">3000</i> bkimminich/juice-shop
+  <section class="lesson"><h2>Dựng phòng thí nghiệm</h2><p>Chỉ kiểm tra hệ thống của mình hoặc nơi đã cho phép bằng văn bản. Chạy Kali trong máy ảo, thực hành với mục tiêu cố ý có lỗi như Juice Shop, đặt trong mạng nội bộ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">3000</i>:<i class="n">3000</i> bkimminich/juice-shop
 sudo apt update &amp;&amp; sudo apt full-upgrade
 sudo apt install kali-tools-web</code></pre></figure></section><section class="lesson"><h2>Kiểm tra web của mình</h2><p>nmap cho biết cổng nào đang mở, ZAP tìm lỗi web phổ biến, testssl kiểm tra TLS. Kết quả tự động có báo nhầm nên cần kiểm tra lại từng mục.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nmap -sV localhost
 zaproxy -cmd -quickurl http://localhost:<i class="n">3000</i> -quickprogress

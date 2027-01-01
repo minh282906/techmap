@@ -450,3 +450,16 @@ const FAMILY = {
     ["DataGrip", "SQL, quản lý nhiều loại database", "SQL, working across many databases"]
   ]
 };
+
+// License viết bằng tiếng Việt ở trên thì cần bản tiếng Anh ở đây.
+const LICENSE_EN = {
+  "Chuẩn ISO/IEC 9075": "ISO/IEC 9075 standard", "Chuẩn ISO/IEC 1539": "ISO/IEC 1539 standard", "Chuẩn ISO/IEC 1989": "ISO/IEC 1989 standard",
+  "Chuẩn mở OASIS, ISO/IEC 20922": "Open standard from OASIS, ISO/IEC 20922",
+  "Thương mại": "Commercial", "AGPL-3.0 hoặc thương mại": "AGPL-3.0 or commercial", "Trả phí thuê bao": "Paid subscription",
+  "Dịch vụ trả phí": "Paid service", "Dịch vụ trả phí, có gói miễn phí": "Paid service with a free plan",
+  "Dịch vụ trả phí theo giao dịch": "Paid service, charged per transaction", "Dịch vụ trả phí theo lượng dùng": "Paid service, charged by usage",
+  "Mã nguồn mở": "Open source", "Mã nguồn mở (Cinnamon: GPL-2.0)": "Open source (Cinnamon: GPL-2.0)", "Mã nguồn mở, nhiều giấy phép": "Open source, various licences", "Nhiều giấy phép mở": "Various open-source licences",
+  "MIT (một phần trả phí)": "MIT (some parts are paid)", "MIT (trừ thư mục ee)": "MIT (except the ee folder)", "Runtime MIT, editor trả phí": "MIT runtime, paid editor",
+  "LGPL-3.0 (bản Community Build)": "LGPL-3.0 (Community Build)", "GPL-3.0 (kèm ngoại lệ runtime)": "GPL-3.0 (with the runtime exception)", "Apache-2.0 (kèm ngoại lệ LLVM)": "Apache-2.0 (with the LLVM exception)",
+  "Đi kèm Windows": "Included with Windows"
+};

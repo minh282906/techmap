@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RabbitMQ | Tech map</title>
+  <meta name="description" content="A queue for work: one part drops jobs in, another picks them up.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rabbitmq.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rabbitmq.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rabbitmq.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="RabbitMQ | Tech map">
+  <meta property="og:description" content="A queue for work: one part drops jobs in, another picks them up.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rabbitmq.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">RabbitMQ</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>RabbitMQ</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rabbitmq/rabbitmq-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラビットエムキュー</p>
+      <p class="lead">A queue for work: one part drops jobs in, another picks them up.</p>
+<p class="open-app"><a href="../?lang=en#doc-rabbitmq">Open this station on the tech map</a> <a href="../ga/rabbitmq.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An Erlang broker that routes messages from exchanges to queues by bindings. Offers acks, retries, dead lettering and quorum queues for high availability.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using RabbitMQ</a><p>Exchanges and queues; Acks and prefetch; Dead letters</p></li></ol></section>
+      <section><h2>How it works</h2><p>Producers send to an exchange, and bindings decide which queues receive it. The broker pushes to consumers and keeps messages unacked until acknowledged.</p></section>
+      <section><h2>In practice</h2><p>Set prefetch sensibly so one consumer doesn't hoard messages. Use durable queues, persistent messages and publisher confirms if loss isn't acceptable.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Background jobs, RPC and service integration.</dd></div><div><dt>Avoid it when</dt><dd>Storing and replaying large event streams: Kafka.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Flexible routing: direct, topic, fanout</li><li>Per-message acks and dead letter exchanges</li><li>Management UI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Messages disappear once consumed, so replay is hard</li><li>Lower throughput than Kafka</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Message broker (AMQP)</dd></div><div><dt>License</dt><dd>MPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>AMQP, exchange, queue, routing key, ack, quorum queue</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.rabbitmq.com" target="_blank" rel="noopener">www.rabbitmq.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick RabbitMQ when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="kafka.html"><span class="code" aria-hidden="true">B<b>30</b></span><span>Kafka</span></a></th>
+        <td data-l="Pick RabbitMQ when">You queue tasks with flexible routing and per-message acknowledgement</td><td data-l="Pick Kafka when">You stream large volumes of events and need to retain and replay them</td></tr><tr><th scope="row"><a href="mqtt.html"><span class="code" aria-hidden="true">B<b>32</b></span><span>MQTT</span></a></th>
+        <td data-l="Pick RabbitMQ when">Handing work between services</td><td data-l="Pick MQTT when">Small devices on weak networks</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using RabbitMQ</h2>
+  <section class="lesson"><h2>Exchanges and queues</h2><p>Producers publish to an exchange, which routes to queues by bindings. <code>direct</code> matches exactly, <code>topic</code> by pattern and <code>fanout</code> sends everywhere.</p><figure><figcaption>RabbitMQ</figcaption><pre tabindex="0"><code><i class="k">import</i> pika
+channel = pika.<i class="f">BlockingConnection</i>(pika.<i class="f">ConnectionParameters</i>(<i class="s">"localhost"</i>)).<i class="f">channel</i>()
+channel.<i class="f">exchange_declare</i>(<i class="s">"events"</i>, exchange_type=<i class="s">"topic"</i>, durable=<i class="k">True</i>)
+channel.<i class="f">queue_declare</i>(<i class="s">"emails"</i>, durable=<i class="k">True</i>, arguments={<i class="s">"x-queue-type"</i>: <i class="s">"quorum"</i>})
+channel.<i class="f">queue_bind</i>(<i class="s">"emails"</i>, <i class="s">"events"</i>, routing_key=<i class="s">"order.*"</i>)
+channel.<i class="f">basic_publish</i>(<i class="s">"events"</i>, <i class="s">"order.created"</i>, b'{<i class="s">"id"</i>: <i class="n">1</i>}',
+                      pika.<i class="f">BasicProperties</i>(delivery_mode=<i class="n">2</i>))</code></pre></figure></section><section class="lesson"><h2>Acks and prefetch</h2><p>Ack only when the work is done. If a worker dies first, the message is redelivered. <code>prefetch</code> caps how many each worker holds, which spreads work evenly.</p><figure><figcaption>RabbitMQ</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">handle</i>(ch, method, properties, body):
+    <i class="k">try</i>:
+        <i class="f">send_email</i>(body)
+        ch.<i class="f">basic_ack</i>(method.delivery_tag)
+    <i class="k">except</i> <i class="t">Exception</i>:
+        ch.<i class="f">basic_nack</i>(method.delivery_tag, requeue=<i class="k">False</i>)   <i class="c"># to the dead letter exchange</i>
+channel.<i class="f">basic_qos</i>(prefetch_count=<i class="n">10</i>)
+channel.<i class="f">basic_consume</i>(<i class="s">"emails"</i>, handle)
+channel.<i class="f">start_consuming</i>()</code></pre></figure></section><section class="lesson"><h2>Dead letters</h2><p>Rejected or expired messages move to a fallback exchange for inspection instead of looping forever. Watch queue length: growth means workers can't keep up.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rabbitmqctl set_policy dlx <i class="s">"^emails$"</i> <i class="s">'{"dead-letter-exchange":"failed"}'</i> --apply-to queues
+rabbitmqctl list_queues name messages consumers</code></pre></figure></section>
+      <nav class="turn"><a href="kafka.html">Previous station<b>Kafka</b></a><a href="mqtt.html">Next station<b>MQTT</b></a></nav></div>
+</article>
+</body>
+</html>

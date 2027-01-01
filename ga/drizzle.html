@@ -6,9 +6,11 @@
   <title>Drizzle ORM | Bản đồ công nghệ</title>
   <meta name="description" content="Viết câu hỏi database bằng TypeScript mà vẫn giống SQL.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/drizzle.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/drizzle.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/drizzle.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Drizzle ORM">
+  <meta property="og:title" content="Drizzle ORM | Bản đồ công nghệ">
   <meta property="og:description" content="Viết câu hỏi database bằng TypeScript mà vẫn giống SQL.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/drizzle.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Drizzle ORM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/drizzle.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ドリズル</p>
       <p class="lead">Viết câu hỏi database bằng TypeScript mà vẫn giống SQL.</p>
-<p class="open-app"><a href="../#doc-drizzle">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-drizzle">Mở ga này trên bản đồ công nghệ</a> <a href="../en/drizzle.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Khai báo bảng bằng TypeScript, câu truy vấn trông giống SQL và có kiểu đầy đủ. Nhẹ, chạy được ở edge. drizzle-kit tạo file migration.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Drizzle</a><p>Khai báo bảng; Truy vấn; Migration</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Kiểu của kết quả được suy thẳng từ khai báo bảng, không cần tạo code. Mỗi lệnh gọi thành đúng một câu SQL nên dễ đoán tốc độ.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Drizzle ORM khi">Thích SQL, cần nhẹ, chạy ở edge</td><td data-l="Chọn Prisma khi">Thích cú pháp đơn giản, công cụ đầy đủ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Drizzle</h2>
-<section class="lesson"><h2>Khai báo bảng</h2><p>Kiểu của mỗi dòng được suy ra từ đây.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { integer, pgTable, text, timestamp } <i class="k">from</i> <i class="s">"drizzle-orm/pg-core"</i>;
+  <section class="lesson"><h2>Khai báo bảng</h2><p>Kiểu của mỗi dòng được suy ra từ đây.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { integer, pgTable, text, timestamp } <i class="k">from</i> <i class="s">"drizzle-orm/pg-core"</i>;
 <i class="k">export</i> <i class="k">const</i> products = <i class="f">pgTable</i>(<i class="s">"products"</i>, {
   id: <i class="f">integer</i>().<i class="f">primaryKey</i>().<i class="f">generatedAlwaysAsIdentity</i>(),
   name: <i class="f">text</i>().<i class="f">notNull</i>(),

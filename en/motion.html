@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion | Tech map</title>
+  <meta name="description" content="Makes buttons, cards and pages move smoothly.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/motion.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/motion.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/motion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Motion | Tech map">
+  <meta property="og:description" content="Makes buttons, cards and pages move smoothly.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/motion.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Motion</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Motion</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/motion/motion-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">モーション</p>
+      <p class="lead">Makes buttons, cards and pages move smoothly.</p>
+<p class="open-app"><a href="../?lang=en#doc-motion">Open this station on the tech map</a> <a href="../ga/motion.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Formerly Framer Motion. Describe the start and end states and the library handles movement, dragging, scroll effects and smooth layout changes.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Motion in React</a><p>Fading in; Animating on exit; Respecting reduced motion</p></li></ol></section>
+      <section><h2>How it works</h2><p>It uses the browser's Web Animations API where possible, so movement runs apart from your JavaScript. Layout effects measure before and after, then slide with a transform.</p></section>
+      <section><h2>In practice</h2><p>Animate only transform and opacity for smoothness. Keep everyday actions under about 300ms. Wrap the app in MotionConfig reducedMotion="user" for people who get dizzy.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>React interfaces that need meaningful movement.</dd></div><div><dt>Avoid it when</dt><dd>Simple hover effects: CSS transitions.</dd></div><div><dt>Note</dt><dd>GSAP: another animation library, strong at long sequences.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Short and readable</li><li>Natural spring movement</li><li>Can animate elements as they leave</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Adds weight to the page</li><li>Easy to overdo and tire people</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Animation library for the web</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>motion component, animate, exit, AnimatePresence, variants, layout, spring, useScroll, whileInView, reduced motion</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://motion.dev/docs" target="_blank" rel="noopener">motion.dev/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Motion when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="threejs.html"><span class="code" aria-hidden="true">F<b>24</b></span><span>Three.js</span></a></th>
+        <td data-l="Pick Motion when">Moving buttons, cards and pages</td><td data-l="Pick Three.js when">3D scenes</td></tr><tr><th scope="row"><a href="rive.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>18</b></span><span>Rive</span></a></th>
+        <td data-l="Pick Motion when">Moving existing cards and buttons</td><td data-l="Pick Rive when">Artwork with many states</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Motion in React</h2>
+  <section class="lesson"><h2>Fading in</h2><p><code>initial</code> is the start and <code>animate</code> the end.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { motion } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Card</i>({ children }) {
+  <i class="k">return</i> (
+    &lt;motion.div
+      initial={{ opacity: <i class="n">0</i>, y: <i class="n">16</i> }}
+      animate={{ opacity: <i class="n">1</i>, y: <i class="n">0</i> }}
+      transition={{ duration: <i class="n">0.25</i> }}
+    >
+      {children}
+    &lt;/motion.div>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Animating on exit</h2><p>React removes elements at once; <code>AnimatePresence</code> keeps them until <code>exit</code> finishes.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">AnimatePresence</i>, motion } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Toast</i>({ message }) {
+  <i class="k">return</i> (
+    &lt;<i class="t">AnimatePresence</i>>
+      {message &amp;&amp; (
+        &lt;motion.p
+          key={message}
+          role=<i class="s">"status"</i>
+          initial={{ opacity: <i class="n">0</i>, x: <i class="n">40</i> }}
+          animate={{ opacity: <i class="n">1</i>, x: <i class="n">0</i> }}
+          exit={{ opacity: <i class="n">0</i>, x: <i class="n">40</i> }}
+        >
+          {message}
+        &lt;/motion.p>
+      )}
+    &lt;/<i class="t">AnimatePresence</i>>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Respecting reduced motion</h2><p>People who turn on "reduce motion" will see only fades.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">MotionConfig</i> } <i class="k">from</i> <i class="s">"motion/react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">App</i>({ children }) {
+  <i class="k">return</i> &lt;<i class="t">MotionConfig</i> reducedMotion=<i class="s">"user"</i>>{children}&lt;/<i class="t">MotionConfig</i>>;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="chartjs.html">Previous station<b>Chart.js</b></a><a href="storybook.html">Next station<b>Storybook</b></a></nav></div>
+</article>
+</body>
+</html>

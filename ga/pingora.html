@@ -6,9 +6,11 @@
   <title>Pingora | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung của Cloudflare để tự viết người gác cổng bằng Rust.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/pingora.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pingora.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pingora.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Pingora">
+  <meta property="og:title" content="Pingora | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung của Cloudflare để tự viết người gác cổng bằng Rust.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/pingora.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Pingora</h1><img class="logo" src="../icons/pingora.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ピンゴラ</p>
       <p class="lead">Bộ khung của Cloudflare để tự viết người gác cổng bằng Rust.</p>
-<p class="open-app"><a href="../#doc-pingora">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-pingora">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pingora.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Framework async Rust do Cloudflare viết để thay Nginx trong hệ thống của họ, mở mã nguồn năm 2024. Proxy HTTP/1, HTTP/2, gRPC, WebSocket. Logic xử lý viết bằng code Rust chứ không bằng file cấu hình.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Pingora</a><p>Proxy tối thiểu; Can thiệp vào request; Chia tải</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bạn viết một struct cài đặt trait ProxyHttp. Mỗi request đi qua các giai đoạn, mỗi giai đoạn là một hàm có thể ghi đè: request_filter để chặn hoặc xác thực, upstream_peer để chọn server đích, response_filter để sửa phản hồi. Chỉ upstream_peer là bắt buộc. Pingora chạy đa luồng nên các thread dùng chung connection tới upstream, giảm số lần bắt tay TCP và TLS.</p></section>
@@ -68,7 +70,7 @@
         <td data-l="Chọn Pingora khi">Logic proxy quá riêng, sẵn sàng viết và bảo trì code Rust</td><td data-l="Chọn Nginx khi">Có sẵn tính năng cần dùng, chỉ phải cấu hình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Pingora</h2>
-<section class="lesson"><h2>Proxy tối thiểu</h2><p>Bạn cài trait <code>ProxyHttp</code>. Hàm bắt buộc là <code>upstream_peer</code>, trả về server đích cho từng request. API còn đổi trước bản 1.0, nên khóa phiên bản.</p><figure><figcaption>Pingora</figcaption><pre tabindex="0"><code><i class="k">use</i> async_trait::async_trait;
+  <section class="lesson"><h2>Proxy tối thiểu</h2><p>Bạn cài trait <code>ProxyHttp</code>. Hàm bắt buộc là <code>upstream_peer</code>, trả về server đích cho từng request. API còn đổi trước bản 1.0, nên khóa phiên bản.</p><figure><figcaption>Pingora</figcaption><pre tabindex="0"><code><i class="k">use</i> async_trait::async_trait;
 <i class="k">use</i> pingora::prelude::*;
 <i class="k">struct</i> <i class="t">App</i>;
 #[async_trait]

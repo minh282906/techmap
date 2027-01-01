@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma | Tech map</title>
+  <meta name="description" content="Read and write a database from TypeScript, with wrong column names caught at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/prisma.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/prisma.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/prisma.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Prisma | Tech map">
+  <meta property="og:description" content="Read and write a database from TypeScript, with wrong column names caught at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/prisma.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Prisma</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Prisma</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/prisma/prisma-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プリズマ</p>
+      <p class="lead">Read and write a database from TypeScript, with wrong column names caught at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-prisma">Open this station on the tech map</a> <a href="../ga/prisma.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Models declared in schema.prisma generate a fully typed client and SQL migrations. Supports PostgreSQL, MySQL, SQLite, SQL Server and MongoDB.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Prisma</a><p>Schema and migrations; Typed queries; Transactions and raw SQL</p></li></ol></section>
+      <section><h2>How it works</h2><p>prisma generate reads the schema and emits a client. Client calls become SQL, and relations load through include or select.</p></section>
+      <section><h2>In practice</h2><p>Use migrate dev in development and migrate deploy in production. Serverless needs a pooler, since each instance opens its own connections.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>TypeScript backends on relational databases.</dd></div><div><dt>Avoid it when</dt><dd>You prefer staying close to SQL: Drizzle or Kysely.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Precisely typed query results</li><li>Integrated migrations and Studio</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex queries need raw SQL</li><li>Requires a generate step</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>TypeScript ORM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>schema.prisma, type-safe client, migration, Prisma Studio, relation</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.prisma.io" target="_blank" rel="noopener">www.prisma.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Made for</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Prisma when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="hibernate.html"><span class="code" aria-hidden="true">B<b>19</b></span><span>Hibernate</span></a></th>
+        <td data-l="Pick Prisma when">Your backend is TypeScript</td><td data-l="Pick Hibernate when">Your backend is Java or Kotlin with JPA</td></tr><tr><th scope="row"><a href="drizzle.html"><span class="code" aria-hidden="true">B<b>20</b></span><span>Drizzle ORM</span></a></th>
+        <td data-l="Pick Prisma when">You prefer simpler syntax and fuller tooling</td><td data-l="Pick Drizzle ORM when">You like SQL and need it light or at the edge</td></tr><tr><th scope="row"><a href="sqlalchemy.html"><span class="code" aria-hidden="true">B<b>21</b></span><span>SQLAlchemy</span></a></th>
+        <td data-l="Pick Prisma when">You write TypeScript</td><td data-l="Pick SQLAlchemy when">You write Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Prisma</h2>
+  <section class="lesson"><h2>Schema and migrations</h2><p>Models live in <code>schema.prisma</code>. <code>migrate dev</code> generates SQL you can review, and <code>migrate deploy</code> runs in production.</p><figure><figcaption>Prisma</figcaption><pre tabindex="0"><code>model <i class="t">User</i> {
+  id    <i class="t">Int</i>    @id @<i class="f">default</i>(<i class="f">autoincrement</i>())
+  email <i class="t">String</i> @unique
+  posts <i class="t">Post</i>[]
+}
+model <i class="t">Post</i> {
+  id       <i class="t">Int</i>    @id @<i class="f">default</i>(<i class="f">autoincrement</i>())
+  title    <i class="t">String</i>
+  author   <i class="t">User</i>   @<i class="f">relation</i>(fields: [authorId], references: [id])
+  authorId <i class="t">Int</i>
+  @@<i class="f">index</i>([authorId])
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx prisma migrate dev --name init
+npx prisma migrate deploy
+npx prisma studio</code></pre></figure></section><section class="lesson"><h2>Typed queries</h2><p>The return type follows <code>select</code> and <code>include</code>. Pick only the columns you need.</p><figure><figcaption>Prisma</figcaption><pre tabindex="0"><code><i class="k">const</i> user = <i class="k">await</i> prisma.user.<i class="f">findUnique</i>({
+  where: { email },
+  select: { id: <i class="k">true</i>, posts: { where: { title: { contains: <i class="s">"sql"</i> } }, take: <i class="n">5</i> } }
+});</code></pre></figure></section><section class="lesson"><h2>Transactions and raw SQL</h2><p><code>$transaction</code> with a function rolls back on error. The <code>$queryRaw</code> template parameterises values; <code>$queryRawUnsafe</code> doesn't.</p><figure><figcaption>Prisma</figcaption><pre tabindex="0"><code><i class="k">await</i> prisma.$<i class="f">transaction</i>(<i class="k">async</i> (tx) => {
+  <i class="k">const</i> <i class="k">from</i> = <i class="k">await</i> tx.account.<i class="f">update</i>({ where: { id: a }, data: { balance: { decrement: <i class="n">100</i> } } });
+  <i class="k">if</i> (<i class="k">from</i>.balance &lt; <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(<i class="s">"Insufficient funds"</i>);
+  <i class="k">await</i> tx.account.<i class="f">update</i>({ where: { id: b }, data: { balance: { increment: <i class="n">100</i> } } });
+});
+<i class="k">const</i> rows = <i class="k">await</i> prisma.$queryRaw<i class="s">`SELECT date_trunc('day', "createdAt") d, count(*) FROM "Post" GROUP BY 1`</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="websocket.html">Previous station<b>WebSocket</b></a><a href="hibernate.html">Next station<b>Hibernate</b></a></nav></div>
+</article>
+</body>
+</html>

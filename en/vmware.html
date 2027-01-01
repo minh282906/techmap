@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VMware Workstation | Tech map</title>
+  <meta name="description" content="Opens another whole computer inside a window.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vmware.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vmware.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vmware.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VMware Workstation | Tech map">
+  <meta property="og:description" content="Opens another whole computer inside a window.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vmware.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">VMware Workstation</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VMware Workstation</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/vmware.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヴイエムウェア・ワークステーション</p>
+      <p class="lead">Opens another whole computer inside a window.</p>
+<p class="open-app"><a href="../?lang=en#doc-vmware">Open this station on the tech map</a> <a href="../ga/vmware.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The same job as VirtualBox, with smoother graphics and more networking features. Free for everyone since late 2024, companies included. The Mac version is called VMware Fusion.</p>
+      <section><h2>History</h2><p>VMware was founded in 1998 and released Workstation in 1999, among the first products to run virtual machines well on ordinary PCs. Broadcom bought the company in late 2023. In November 2024 Workstation and Fusion became free for everyone.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using VMware Workstation</a><p>Creating a Linux machine; Choosing a network type; Controlling it from the command line</p></li></ol></section>
+      <section><h2>Which virtual machine software</h2><dl><div><dt>Learning, on any computer</dt><dd>VirtualBox. Free, open source and well covered by tutorials.</dd></div><div><dt>Windows, smooth Linux desktop</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, background or scripted</dt><dd>Hyper-V, already included.</dd></div><div><dt>Windows, Linux commands only</dt><dd>WSL, lighter than a full virtual machine.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, opened with virt-manager.</dd></div><div><dt>Mac, needs Windows</dt><dd>Parallels Desktop, paid. VMware Fusion and UTM are free.</dd></div><div><dt>A spare machine as a server</dt><dd>Proxmox VE.</dd></div><div><dt>A team needing identical machines</dt><dd>Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Each virtual machine is a folder: the vmx file holds settings and the vmdk file is the disk. CPU instructions run straight on the chip through its virtualisation support. When Windows has Hyper-V or WSL 2 turned on, VMware has to go through the Hyper-V layer and may run slower.</p></section>
+      <section><h2>In practice</h2><p>Install VMware Tools in the guest for screen resizing and copy-paste. Take a snapshot before experiments but don't keep it long, as its files grow. Back up the whole folder with the machine switched off.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You need a smooth virtual desktop or a network lab.</dd></div><div><dt>Avoid it when</dt><dd>You want open source: VirtualBox or QEMU/KVM. A server running all day: Proxmox VE.</dd></div><div><dt>Note</dt><dd>VMware ESXi and vSphere are a different line: installed straight on servers, and paid.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Better 3D graphics than VirtualBox</li><li>Free even for work</li><li>Branching snapshots and cloned machines</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Downloading needs a Broadcom account</li><li>Closed source, and free users get no support</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Desktop hypervisor</dd></div><div><dt>License</dt><dd>Proprietary, free</dd></div><div><dt>Technical keywords</dt><dd>Workstation Pro, Fusion Pro, VMware Tools, vmx, vmdk, vmrun, NAT, bridged, host-only, snapshot, clone, Broadcom, ESXi, vSphere</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors.html" target="_blank" rel="noopener">techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors.html</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VMware Workstation when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Pick VMware Workstation when">You need smooth graphics or a large network lab</td><td data-l="Pick VirtualBox when">You want open source and a download with no account</td></tr><tr><th scope="row"><a href="parallels.html"><span class="code" aria-hidden="true">C<b>25</b></span><span>Parallels Desktop</span></a></th>
+        <td data-l="Pick VMware Workstation when">Windows, Linux, or a Mac without paying</td><td data-l="Pick Parallels Desktop when">A Mac that needs smooth, easy Windows</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using VMware Workstation</h2>
+  <section class="lesson"><h2>Creating a Linux machine</h2><p>Download the Linux ISO first. Leave at least half the memory for the host.</p><figure><figcaption>VMware Workstation</figcaption><pre tabindex="0"><code>File > New Virtual Machine > Typical
+Installer disc image file (iso): ubuntu.iso
+Disk: 40 GB
+Customize Hardware: Memory 4 GB, Processors 2</code></pre></figure></section><section class="lesson"><h2>Choosing a network type</h2><p>NAT is the default and enough for most.</p><figure><figcaption>VMware Workstation</figcaption><pre tabindex="0"><code>NAT        guest reaches the internet through the host
+Bridged    guest gets its own address on your network
+Host-only  guest talks only to the host</code></pre></figure></section><section class="lesson"><h2>Controlling it from the command line</h2><p><code>vmrun</code> comes with Workstation and is handy for automating snapshots.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>vmrun -T ws start <i class="s">"C:\VMs\dev\dev.vmx"</i> nogui
+vmrun -T ws snapshot <i class="s">"C:\VMs\dev\dev.vmx"</i> clean
+vmrun -T ws revertToSnapshot <i class="s">"C:\VMs\dev\dev.vmx"</i> clean
+vmrun -T ws stop <i class="s">"C:\VMs\dev\dev.vmx"</i> soft</code></pre></figure></section>
+      <nav class="turn"><a href="proxmox.html">Previous station<b>Proxmox VE</b></a><a href="hyper-v.html">Next station<b>Hyper-V</b></a></nav></div>
+</article>
+</body>
+</html>

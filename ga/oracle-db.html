@@ -6,9 +6,11 @@
   <title>Oracle Database | Bản đồ công nghệ</title>
   <meta name="description" content="Kho dữ liệu đắt tiền mà ngân hàng hay dùng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/oracle-db.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/oracle-db.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/oracle-db.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Oracle Database">
+  <meta property="og:title" content="Oracle Database | Bản đồ công nghệ">
   <meta property="og:description" content="Kho dữ liệu đắt tiền mà ngân hàng hay dùng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/oracle-db.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Oracle Database</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オラクルデータベース</p>
       <p class="lead">Kho dữ liệu đắt tiền mà ngân hàng hay dùng.</p>
-<p class="open-app"><a href="../#doc-oracle-db">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-oracle-db">Mở ga này trên bản đồ công nghệ</a> <a href="../en/oracle-db.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Database quan hệ của Oracle, chạy nhiều hệ thống lõi của ngân hàng, viễn thông, nhà nước. Có ngôn ngữ riêng PL/SQL. RAC cho nhiều server cùng phục vụ một database.</p>
       <section><h2>Lịch sử</h2><p>Larry Ellison, Bob Miner và Ed Oates lập công ty năm 1977, bán Oracle V2 năm 1979. Đây là một trong những database SQL thương mại đầu tiên.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Chạy thử trên máy; Tạo bảng và truy vấn; Viết thủ tục PL/SQL</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Oracle Database khi">Hệ thống lớn chạy trên Linux, Unix</td><td data-l="Chọn Microsoft SQL Server khi">Công ty dùng nhiều sản phẩm Microsoft</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
-<section class="lesson"><h2>Chạy thử trên máy</h2><p>Bản Free có sẵn container. Lần đầu khởi động mất vài phút. <code>FREEPDB1</code> là database con có sẵn để bạn tạo bảng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name oracle -p <i class="n">1521</i>:<i class="n">1521</i> -e ORACLE_PWD=change-me \
+  <section class="lesson"><h2>Chạy thử trên máy</h2><p>Bản Free có sẵn container. Lần đầu khởi động mất vài phút. <code>FREEPDB1</code> là database con có sẵn để bạn tạo bảng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name oracle -p <i class="n">1521</i>:<i class="n">1521</i> -e ORACLE_PWD=change-me \
   container-registry.oracle.com/database/free:latest
 docker logs -f oracle
 docker exec -it oracle sqlplus system@FREEPDB1</code></pre></figure></section><section class="lesson"><h2>Tạo bảng và truy vấn</h2><p><code>VARCHAR2</code> và <code>NUMBER</code> là kiểu riêng của Oracle. <code>FETCH FIRST</code> thay cho <code>LIMIT</code>.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> products (

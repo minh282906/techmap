@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flatpak | Tech map</title>
+  <meta name="description" content="A shared app store for every kind of Linux.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/flatpak.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/flatpak.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/flatpak.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Flatpak | Tech map">
+  <meta property="og:description" content="A shared app store for every kind of Linux.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/flatpak.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Flatpak</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Flatpak</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/flatpak.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フラットパック</p>
+      <p class="lead">A shared app store for every kind of Linux.</p>
+<p class="open-app"><a href="../?lang=en#doc-flatpak">Open this station on the tech map</a> <a href="../ga/flatpak.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Apps come with the libraries they need and run in a sandbox. Flathub is the main store. Fedora, Linux Mint and many others support it out of the box.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Flatpak</a><p>Installing from Flathub; Checking and reducing permissions; Updating and cleaning up</p></li></ol></section>
+      <section><h2>How it works</h2><p>Apps share a runtime, a base set of libraries, so the second app is lighter than the first. To open files or the camera, an app asks through a system portal.</p></section>
+      <section><h2>In practice</h2><p>Check permissions before installing; an app with access to your whole home folder isn't very sandboxed. Adjust them with Flatseal. Run uninstall --unused now and then to clear old runtimes.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Graphical Linux apps in recent versions.</dd></div><div><dt>Avoid it when</dt><dd>Command-line tools and servers: APT, DNF or containers.</dd></div><div><dt>Note</dt><dd>Snap: Ubuntu's similar approach, using Canonical's own store.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One build of an app for every distribution</li><li>New apps without upgrading the system</li><li>Permissions can be limited per app</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Takes more disk space than system packages</li><li>Not meant for command-line tools</li><li>Some apps ask for very broad access</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Linux app packaging and sandboxing</dd></div><div><dt>License</dt><dd>LGPL-2.1</dd></div><div><dt>Technical keywords</dt><dd>Flathub, runtime, remote, app ID, sandbox, portal, Flatseal, flatpak-builder, OSTree</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.flatpak.org" target="_blank" rel="noopener">docs.flatpak.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Flatpak when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="apt.html"><span class="code" aria-hidden="true">S<b>16</b></span><span>APT</span></a></th>
+        <td data-l="Pick Flatpak when">Graphical apps in recent versions</td><td data-l="Pick APT when">Libraries, system tools and servers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Flatpak</h2>
+  <section class="lesson"><h2>Installing from Flathub</h2><p>Add the store once, then search and install. App names look like reversed domain names.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>flatpak remote-add --if-not-exists flathub \
+  https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak search inkscape
+flatpak install flathub org.inkscape.<i class="t">Inkscape</i>
+flatpak run org.inkscape.<i class="t">Inkscape</i></code></pre></figure></section><section class="lesson"><h2>Checking and reducing permissions</h2><p>The example blocks access to your home folder. <code>--reset</code> restores the defaults.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>flatpak info --show-permissions org.inkscape.<i class="t">Inkscape</i>
+flatpak override --user --nofilesystem=home org.inkscape.<i class="t">Inkscape</i>
+flatpak override --user --reset org.inkscape.<i class="t">Inkscape</i></code></pre></figure></section><section class="lesson"><h2>Updating and cleaning up</h2><p>Removed apps leave runtimes behind; the last command deletes unused ones.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>flatpak update
+flatpak list --app
+flatpak uninstall org.inkscape.<i class="t">Inkscape</i>
+flatpak uninstall --unused</code></pre></figure></section>
+      <nav class="turn"><a href="chocolatey.html">Previous station<b>Chocolatey</b></a><a href="msys2.html">Next station<b>MSYS2</b></a></nav></div>
+</article>
+</body>
+</html>

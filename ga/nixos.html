@@ -6,9 +6,11 @@
   <title>NixOS | Bản đồ công nghệ</title>
   <meta name="description" content="Cả hệ điều hành ghi trong một file, sang máy khác dựng lại y hệt.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nixos.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nixos.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nixos.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="NixOS">
+  <meta property="og:title" content="NixOS | Bản đồ công nghệ">
   <meta property="og:description" content="Cả hệ điều hành ghi trong một file, sang máy khác dựng lại y hệt.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nixos.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>NixOS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nixos/nixos-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ニックスオーエス</p>
       <p class="lead">Cả hệ điều hành ghi trong một file, sang máy khác dựng lại y hệt.</p>
-<p class="open-app"><a href="../#doc-nixos">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-nixos">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nixos.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nix build package theo derivation, lưu ở đường dẫn chứa hash nên nhiều phiên bản cùng tồn tại. NixOS khai báo toàn hệ thống trong file cấu hình.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng NixOS</a><p>Cấu hình cả máy trong một file; Môi trường theo dự án</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hash của mọi input quyết định đường dẫn trong /nix/store, nên build cùng input cho cùng kết quả hoặc tải từ binary cache. Mỗi lần đổi cấu hình tạo một generation mới.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn NixOS khi">Cần tái tạo cùng một môi trường trên nhiều máy</td><td data-l="Chọn Arch Linux khi">Thích sửa hệ thống trực tiếp, có AUR</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng NixOS</h2>
-<section class="lesson"><h2>Cấu hình cả máy trong một file</h2><p>Gói, dịch vụ, user khai trong <code>configuration.nix</code>. Mỗi lần áp dụng tạo một generation, lỗi thì chọn bản cũ ở menu khởi động.</p><figure><figcaption>NixOS</figcaption><pre tabindex="0"><code>{ pkgs, ... }: {
+  <section class="lesson"><h2>Cấu hình cả máy trong một file</h2><p>Gói, dịch vụ, user khai trong <code>configuration.nix</code>. Mỗi lần áp dụng tạo một generation, lỗi thì chọn bản cũ ở menu khởi động.</p><figure><figcaption>NixOS</figcaption><pre tabindex="0"><code>{ pkgs, ... }: {
   environment.systemPackages = <i class="k">with</i> pkgs; [ git neovim ];
   services.openssh.enable = <i class="k">true</i>;
   services.postgresql.enable = <i class="k">true</i>;

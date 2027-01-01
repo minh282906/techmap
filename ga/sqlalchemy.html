@@ -6,9 +6,11 @@
   <title>SQLAlchemy | Bản đồ công nghệ</title>
   <meta name="description" content="Cầu nối giữa Python và database.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sqlalchemy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sqlalchemy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlalchemy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SQLAlchemy">
+  <meta property="og:title" content="SQLAlchemy | Bản đồ công nghệ">
   <meta property="og:description" content="Cầu nối giữa Python và database.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sqlalchemy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SQLAlchemy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エスキューエルアルケミー</p>
       <p class="lead">Cầu nối giữa Python và database.</p>
-<p class="open-app"><a href="../#doc-sqlalchemy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sqlalchemy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sqlalchemy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dùng được hai cách: viết câu SQL bằng Python, hoặc ánh xạ bảng thành class. Hay đi cùng FastAPI, Flask. Alembic lo migration.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SQLAlchemy 2</a><p>Khai báo và lưu; Quan hệ giữa hai bảng; Migration với Alembic</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Session nhớ các đối tượng đã lấy ra và thay đổi của chúng, tới commit mới gửi thành câu SQL trong một transaction. Engine giữ sẵn một nhóm kết nối để dùng lại.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn SQLAlchemy khi">Chỉ cần phần database, tự chọn framework</td><td data-l="Chọn Django khi">Muốn framework đủ bộ, có ORM sẵn</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SQLAlchemy 2</h2>
-<section class="lesson"><h2>Khai báo và lưu</h2><p><code>Mapped[str]</code> là cột bắt buộc, <code>Mapped[str | None]</code> thì được để trống.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sqlalchemy <i class="k">import</i> create_engine, select
+  <section class="lesson"><h2>Khai báo và lưu</h2><p><code>Mapped[str]</code> là cột bắt buộc, <code>Mapped[str | None]</code> thì được để trống.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sqlalchemy <i class="k">import</i> create_engine, select
 <i class="k">from</i> sqlalchemy.orm <i class="k">import</i> <i class="t">DeclarativeBase</i>, <i class="t">Mapped</i>, <i class="t">Session</i>, mapped_column
 <i class="k">class</i> <i class="f">Base</i>(<i class="t">DeclarativeBase</i>):
     <i class="k">pass</i>

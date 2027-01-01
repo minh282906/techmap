@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appwrite | Tech map</title>
+  <meta name="description" content="Like Firebase, but you can run it on your own server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/appwrite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/appwrite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/appwrite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Appwrite | Tech map">
+  <meta property="og:description" content="Like Firebase, but you can run it on your own server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/appwrite.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Appwrite</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Appwrite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/appwrite/appwrite-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アップライト</p>
+      <p class="lead">Like Firebase, but you can run it on your own server.</p>
+<p class="open-app"><a href="../?lang=en#doc-appwrite">Open this station on the tech map</a> <a href="../ga/appwrite.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Auth, databases, storage, functions, realtime and messaging over REST, GraphQL and SDKs. Self-hosted with Docker or used in the cloud.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Appwrite</a><p>Self-hosting and connecting; Permissions</p></li></ol></section>
+      <section><h2>How it works</h2><p>Services run as several containers behind one API. Permissions attach to collections or documents by user, team or role.</p></section>
+      <section><h2>In practice</h2><p>Nobody has access by default, so grant the minimum. When self-hosting you handle backups, SMTP and stepwise upgrades.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mobile and web apps needing a quick backend while owning data.</dd></div><div><dt>Avoid it when</dt><dd>SQL and complex relations: Supabase.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Self-hosts with one Docker command</li><li>SDKs for web, mobile and Flutter</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No direct SQL access like Supabase</li><li>Smaller community than Firebase</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-source backend as a service</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>auth, database, storage, functions, self-hosted, Docker</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://appwrite.io" target="_blank" rel="noopener">appwrite.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Appwrite when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="supabase.html"><span class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Pick Appwrite when">You want SDK-based APIs self-hosted with Docker and no SQL</td><td data-l="Pick Supabase when">Data is relational and you want direct SQL access</td></tr><tr><th scope="row"><a href="firebase.html"><span class="code" aria-hidden="true">H<b>10</b></span><span>Firebase</span></a></th>
+        <td data-l="Pick Appwrite when">You need open source and control over your data</td><td data-l="Pick Firebase when">You want Google's mature managed service</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Appwrite</h2>
+  <section class="lesson"><h2>Self-hosting and connecting</h2><p>Appwrite comes as a cloud service or self-hosted with Docker. Add your site as a platform in the Console or CORS blocks it.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Client</i>, <i class="t">Account</i>, ID } <i class="k">from</i> <i class="s">"appwrite"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">Client</i>().<i class="f">setEndpoint</i>(<i class="s">"https://cloud.appwrite.io/v1"</i>).<i class="f">setProject</i>(<i class="s">"shop"</i>);
+<i class="k">const</i> account = <i class="k">new</i> <i class="f">Account</i>(client);
+<i class="k">await</i> account.<i class="f">create</i>({ userId: ID.<i class="f">unique</i>(), email, password, name });
+<i class="k">await</i> account.<i class="f">createEmailPasswordSession</i>({ email, password });</code></pre></figure></section><section class="lesson"><h2>Permissions</h2><p>Permissions attach to a table or a row by role: <code>any</code>, <code>users</code>, <code>user:ID</code>, <code>team:ID</code>. Server API keys bypass them, so never ship one to a client.</p><figure><figcaption>Appwrite</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Permission</i>, <i class="t">Role</i> } <i class="k">from</i> <i class="s">"appwrite"</i>;
+<i class="k">const</i> permissions = [
+  <i class="t">Permission</i>.<i class="f">read</i>(<i class="t">Role</i>.<i class="f">any</i>()),
+  <i class="t">Permission</i>.<i class="f">update</i>(<i class="t">Role</i>.<i class="f">user</i>(userId)),
+  <i class="t">Permission</i>.<i class="f">delete</i>(<i class="t">Role</i>.<i class="f">team</i>(<i class="s">"admins"</i>))
+];</code></pre></figure></section>
+      <nav class="turn"><a href="firebase.html">Previous station<b>Firebase</b></a><a href="digitalocean.html">Next station<b>DigitalOcean</b></a></nav></div>
+</article>
+</body>
+</html>

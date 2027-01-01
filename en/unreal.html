@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreal Engine | Tech map</title>
+  <meta name="description" content="Make games with film-like graphics. It needs a strong computer.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/unreal.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/unreal.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/unreal.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Unreal Engine | Tech map">
+  <meta property="og:description" content="Make games with film-like graphics. It needs a strong computer.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/unreal.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">Unreal Engine</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Unreal Engine</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/unrealengine/unrealengine-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンリアルエンジン</p>
+      <p class="lead">Make games with film-like graphics. It needs a strong computer.</p>
+<p class="open-app"><a href="../?lang=en#doc-unreal">Open this station on the tech map</a> <a href="../ga/unreal.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A C++ engine with the Gameplay Framework, Blueprint visual scripting, Nanite (virtualized geometry), Lumen (dynamic GI) and multiplayer replication.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Unreal Engine</a><p>Actors and macros; Blueprint and C++; Profiling</p></li></ol></section>
+      <section><h2>How it works</h2><p>Everything in a level is an Actor with components. Logic is written in C++, Blueprint or usually both. Nanite picks geometry detail by distance, and Lumen computes dynamic indirect light. Multiplayer uses an authoritative server with replication.</p></section>
+      <section><h2>In practice</h2><p>Pointers to UObjects need UPROPERTY, or the GC may collect them. Write core systems in C++ and leave tuning to Blueprint. .uasset files are binary, so use Git LFS or Perforce.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Door.h</figcaption><pre tabindex="0"><code><i class="f">UCLASS</i>()
+<i class="k">class</i> ADoor : <i class="k">public</i> AActor
+{
+    <i class="f">GENERATED_BODY</i>()
+    <i class="f">UPROPERTY</i>(<i class="t">EditAnywhere</i>, <i class="t">BlueprintReadWrite</i>)
+    float <i class="t">OpenAngle</i> = <i class="n">90.</i>f;
+};</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>AAA 3D, first/third-person games and virtual production.</dd></div><div><dt>Avoid it when</dt><dd>2D or lightweight mobile games.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>High-end graphics with Nanite and Lumen</li><li>Engine source access</li><li>Built-in networking and replication</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long C++ and shader compiles</li><li>Heavy projects and hardware needs</li><li>Royalties past a revenue threshold</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Game engine (AAA 3D)</dd></div><div><dt>License</dt><dd>Source-available (EULA, royalty)</dd></div><div><dt>Technical keywords</dt><dd>Actor, Blueprint, Nanite, Lumen, replication, Gameplay Ability System, UObject, C++</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.unrealengine.com" target="_blank" rel="noopener">www.unrealengine.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Unreal Engine to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="blender.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>13</b></span><span>Blender</span></a></th>
+        <td data-l="Use Unreal Engine to">Turn them into a playable game</td><td data-l="Use Blender to">Make 3D models and animations</td></tr><tr><th scope="row"><a href="maya.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>14</b></span><span>Maya</span></a></th>
+        <td data-l="Use Unreal Engine to">Put those characters into a playable game</td><td data-l="Use Maya to">Rig and animate characters</td></tr><tr><th scope="row"><a href="3dsmax.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>15</b></span><span>3ds Max</span></a></th>
+        <td data-l="Use Unreal Engine to">Turn them into a game or a 3D walkthrough</td><td data-l="Use 3ds Max to">Model buildings, props and environments</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Unreal Engine when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Pick Unreal Engine when">You make high-end 3D games with Nanite, Lumen and Blueprint</td><td data-l="Pick Unity when">You make mobile, 2D or indie games and like C#</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick Unreal Engine when">A large team makes heavy 3D games and needs cinematic tools</td><td data-l="Pick Godot when">A small team makes 2D or modest 3D games on ordinary machines</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Unreal Engine</h2>
+  <section class="lesson"><h2>Actors and macros</h2><p>C++ classes derive from <code>AActor</code>. <code>UPROPERTY</code> exposes a variable to the editor and the garbage collector. A UObject pointer without it may dangle after collection.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code><i class="f">UCLASS</i>()
+<i class="k">class</i> APickup : <i class="k">public</i> AActor
+{
+    <i class="f">GENERATED_BODY</i>()
+public:
+    <i class="f">APickup</i>();
+    <i class="f">UPROPERTY</i>(<i class="t">EditAnywhere</i>, <i class="t">BlueprintReadOnly</i>) int32 <i class="t">Value</i> = <i class="n">10</i>;
+    <i class="f">UPROPERTY</i>(<i class="t">VisibleAnywhere</i>) TObjectPtr&lt;UStaticMeshComponent> <i class="t">Mesh</i>;
+    <i class="f">UFUNCTION</i>(<i class="t">BlueprintCallable</i>) <i class="k">void</i> <i class="f">Collect</i>(AActor* <i class="t">By</i>);
+    virtual <i class="k">void</i> <i class="f">Tick</i>(float <i class="t">DeltaTime</i>) override;
+};</code></pre></figure></section><section class="lesson"><h2>Blueprint and C++</h2><p>Write core systems in C++ and expose them for Blueprint to wire and tune. <code>BlueprintImplementableEvent</code> is declared in C++ with its body made in Blueprint.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code><i class="f">UFUNCTION</i>(<i class="t">BlueprintImplementableEvent</i>) <i class="k">void</i> <i class="f">OnCollected</i>();
+<i class="k">void</i> APickup::<i class="f">Collect</i>(AActor* <i class="t">By</i>)
+{
+    <i class="f">OnCollected</i>();      <i class="c">// effects and sound live in Blueprint</i>
+    <i class="f">Destroy</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Profiling</h2><p>Use console commands to see whether the game thread, render thread or GPU is the bottleneck. Turn off <code>Tick</code> on actors that needn't update every frame.</p><figure><figcaption>Unreal Engine</figcaption><pre tabindex="0"><code>stat unit
+stat game
+stat gpu
+<i class="c">// in the constructor</i>
+<i class="t">PrimaryActorTick</i>.bCanEverTick = <i class="k">false</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="unity.html">Previous station<b>Unity</b></a><a href="godot.html">Next station<b>Godot</b></a></nav></div>
+</article>
+</body>
+</html>

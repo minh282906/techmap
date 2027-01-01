@@ -6,9 +6,11 @@
   <title>Claude API | Bản đồ công nghệ</title>
   <meta name="description" content="Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/claude-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/claude-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/claude-api.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Claude API">
+  <meta property="og:title" content="Claude API | Bản đồ công nghệ">
   <meta property="og:description" content="Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/claude-api.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Claude API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/claude/claude-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クロード・エーピーアイ</p>
       <p class="lead">Cho code của bạn gọi AI Claude, ví dụ cho web bán hàng tự trả lời khách.</p>
-<p class="open-app"><a href="../#doc-claude-api">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-claude-api">Mở ga này trên bản đồ công nghệ</a> <a href="../en/claude-api.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Code của bạn gửi tin nhắn qua HTTP hoặc SDK, model trả lời, tính tiền theo số token. Có bốn dòng: Fable mạnh nhất, Opus cho việc khó, Sonnet cân bằng, Haiku nhanh và rẻ.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi Claude API</a><p>Chọn dòng model; Lời gọi đầu tiên; Chữ hiện dần</p></li></ol></section>
       <section><h2>Các đời model</h2><dl><div><dt>Claude 3, 3.5 Haiku</dt><dd>3.5 Haiku đóng 19/02/2026, 3 Haiku đóng 20/04/2026. Thay bằng dòng Haiku mới.</dd></div><div><dt>Claude 3.7 Sonnet</dt><dd>Ra 02/2025, đóng 19/02/2026.</dd></div><div><dt>Sonnet 4, Opus 4</dt><dd>Ra 05/2025, đóng 15/06/2026.</dd></div><div><dt>Opus 4.1</dt><dd>Ra 08/2025, đóng 05/08/2026.</dd></div><div><dt>Sonnet 4.5</dt><dd>Ra 09/2025, đóng 30/11/2026. Anthropic khuyên chuyển sang Sonnet 5.6.</dd></div><div><dt>Opus 4.5</dt><dd>Sắp đóng, 22/01/2027. Chuyển sang Opus 5.6 hoặc 5.5.</dd></div><div><dt>Các bản vẫn gọi được</dt><dd>Opus 4.6 đến 5.5, Sonnet 4.6 đến 5.5, Haiku 4.5, Fable 5 và 5.1.</dd></div></dl></section>
@@ -57,7 +59,7 @@
         <td data-l="Chọn Claude API khi">Chỉ dùng Claude, cần tính năng mới ngay khi ra</td><td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Gọi Claude API</h2>
-<section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Opus, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>Claude API</figcaption><pre tabindex="0"><code>claude-fable-5-2    hardest reasoning, long agent runs
+  <section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Opus, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>Claude API</figcaption><pre tabindex="0"><code>claude-fable-5-2    hardest reasoning, long agent runs
 claude-opus-5-6     most work, start here
 claude-sonnet-5-6   balance of speed and quality
 claude-haiku-5-5    fast and cheap: classify, extract</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>SDK tự đọc <code>ANTHROPIC_API_KEY</code>. <code>system</code> là chỉ dẫn chung, <code>messages</code> là hội thoại. Câu trả lời là một danh sách khối, nên lọc lấy khối chữ.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install anthropic</i>

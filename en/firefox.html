@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gecko | Tech map</title>
+  <meta name="description" content="The machinery inside Firefox. It doesn't share Chrome's core.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/firefox.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/firefox.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/firefox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gecko | Tech map">
+  <meta property="og:description" content="The machinery inside Firefox. It doesn't share Chrome's core.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/firefox.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">Gecko</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gecko</h1><img class="logo" src="../icons/gecko.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゲッコー</p>
+      <p class="lead">The machinery inside Firefox. It doesn't share Chrome's core.</p>
+<p class="open-app"><a href="../?lang=en#doc-firefox">Open this station on the tech map</a> <a href="../ga/firefox.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Mozilla's engine, paired with SpiderMonkey and independent of Chromium and WebKit, with the parallel Stylo CSS engine in Rust. Includes Enhanced Tracking Protection and container tabs.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Developing for Gecko</a><p>Distinctive tools; Compatibility checks; Extensions</p></li></ol></section>
+      <section><h2>Browsers on this engine</h2><dl><div><dt>Firefox</dt><dd>Mozilla's own, on Windows, macOS, Linux and Android.</dd></div><div><dt>Tor Browser</dt><dd>A modified Firefox for anonymity over the Tor network.</dd></div><div><dt>LibreWolf</dt><dd>Firefox without telemetry and with stricter privacy.</dd></div><div><dt>Zen Browser</dt><dd>Vertical tabs, split view and a new interface on top of Firefox.</dd></div></dl></section><section><h2>Browser engines: the part that draws the page</h2><dl><div><dt>Browser engine</dt><dd>Reads HTML and CSS and draws the page. Each comes with its own JavaScript engine. The same page can look slightly different from one engine to another, so test on all three.</dd></div><div><dt>Blink</dt><dd>Forked from WebKit by Google in 2013. Runs in Chrome, Edge, Opera, Brave and Electron apps, alongside V8.</dd></div><div><dt>WebKit</dt><dd>Apple's engine, forked from KHTML of the KDE project. Runs in Safari, alongside JavaScriptCore.</dd></div><div><dt>Gecko</dt><dd>Mozilla's engine, with no shared origin with the other two. Runs in Firefox, alongside SpiderMonkey.</dd></div><div><dt>On iPhone and iPad</dt><dd>Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one.</dd></div><div><dt>Discontinued engines</dt><dd>Trident ran in Internet Explorer. EdgeHTML was forked from Trident for the first Edge, until Edge moved to Chromium in 2020. Presto was Opera's own, until Opera moved to Chromium in 2013.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Gecko renders pages and SpiderMonkey runs JavaScript, both independent of Chromium and WebKit. Stylo, its CSS engine written in Rust, computes styles in parallel across cores. Third-party trackers are blocked by default.</p></section>
+      <section><h2>In practice</h2><p>A page that works in Chrome but breaks in Firefox often relies on a non-standard feature; check MDN or caniuse. Firefox's Grid and Flexbox inspectors are well worth using for layout work.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Cross-browser checks and CSS layout debugging.</dd></div><div><dt>Avoid it when</dt><dd>Features that depend on Chromium-only APIs.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Independent engine that verifies standards compliance</li><li>Excellent Grid, Flexbox and font DevTools</li><li>Open source under MPL-2.0</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Low market share, so sites test it less</li><li>Some web APIs are missing</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Browser engine (with SpiderMonkey)</dd></div><div><dt>License</dt><dd>MPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>Firefox, Tor Browser, Quantum CSS (Stylo), Enhanced Tracking Protection, Grid inspector, WebExtensions, LibreWolf, Zen Browser</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://firefox-source-docs.mozilla.org/overview/gecko.html" target="_blank" rel="noopener">firefox-source-docs.mozilla.org/overview/gecko.html</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Gecko when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="chrome.html"><span class="code" aria-hidden="true">O<b>10</b></span><span>Chromium</span></a></th>
+        <td data-l="Pick Gecko when">You want strong CSS Grid tools and to test the independent Gecko engine</td><td data-l="Pick Chromium when">You need Lighthouse and the earliest new web features</td></tr><tr><th scope="row"><a href="safari.html"><span class="code" aria-hidden="true">O<b>11</b></span><span>WebKit</span></a></th>
+        <td data-l="Pick Gecko when">You use Windows or Linux and want tracking protection first</td><td data-l="Pick WebKit when">You debug pages on a connected iPhone</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Developing for Gecko</h2>
+  <section class="lesson"><h2>Distinctive tools</h2><p>Firefox's Inspector draws Grid and Flexbox clearly and explains why a CSS declaration has no effect. Its Fonts and Accessibility panels are detailed too.</p><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code>Ctrl+Shift+C   pick an element     Ctrl+Shift+M   responsive mode
+Ctrl+Shift+K   console             about:debugging   extensions, workers, phones</code></pre></figure></section><section class="lesson"><h2>Compatibility checks</h2><p>Firefox runs on Gecko, so it exposes code that works only in Chromium. Detect features, not browser names.</p><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code>@supports (animation-timeline: <i class="f">scroll</i>()) {
+  .bar { animation: grow linear; animation-timeline: <i class="f">scroll</i>(); }
+}</code></pre></figure><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code><i class="k">if</i> (<i class="s">"startViewTransition"</i> <i class="k">in</i> document) document.<i class="f">startViewTransition</i>(update);
+<i class="k">else</i> <i class="f">update</i>();</code></pre></figure></section><section class="lesson"><h2>Extensions</h2><p>The API uses the <code>browser</code> name and returns Promises. <code>web-ext</code> runs, lints and packages. Mozilla must sign every extension before regular Firefox will install it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx web-ext run
+npx web-ext lint
+npx web-ext build</code></pre></figure></section>
+      <nav class="turn"><a href="safari.html">Previous station<b>WebKit</b></a><a href="windows.html">Next station<b>Windows</b></a></nav></div>
+</article>
+</body>
+</html>

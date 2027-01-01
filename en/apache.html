@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache HTTP Server | Tech map</title>
+  <meta name="description" content="The long-standing doorkeeper found on most cheap web hosts.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/apache.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/apache.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/apache.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Apache HTTP Server | Tech map">
+  <meta property="og:description" content="The long-standing doorkeeper found on most cheap web hosts.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/apache.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Apache HTTP Server</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache HTTP Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apache/apache-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アパッチ</p>
+      <p class="lead">The long-standing doorkeeper found on most cheap web hosts.</p>
+<p class="open-app"><a href="../?lang=en#doc-apache">Open this station on the tech map</a> <a href="../ga/apache.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An HTTP server with selectable MPMs (event, worker, prefork), per-directory configuration through .htaccess, and modules for proxying, rewriting and auth.</p>
+      <section><h2>History</h2><p>It began in 1995 as a set of patches that a group of webmasters wrote for NCSA HTTPd. Within about a year it was the most used web server, a place it held for a long time. The group founded the Apache Software Foundation in 1999, which now looks after hundreds of projects such as Tomcat, Kafka and Maven, so Apache in front of a name only tells you which organisation it belongs to.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Apache HTTP Server</a><p>Virtual hosts; .htaccess and rewrites; Reverse proxy and MPMs</p></li></ol></section>
+      <section><h2>Apache HTTP Server versus Tomcat</h2><dl><div><dt>What it is</dt><dd>HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say "Apache", they usually mean HTTP Server.</dd></div><div><dt>Written in</dt><dd>HTTP Server is written in C. Tomcat is written in Java and needs Java installed.</dd></div><div><dt>Runs</dt><dd>HTTP Server: static files, PHP through modules, forwarding to other apps. Tomcat: Servlet, JSP and .war files, plus static files.</dd></div><div><dt>Default port</dt><dd>HTTP Server uses 80 and 443. Tomcat uses 8080.</dd></div><div><dt>Configuration</dt><dd>HTTP Server: httpd.conf or apache2.conf, .htaccess. Tomcat: server.xml, web.xml.</dd></div><div><dt>Usual position</dt><dd>HTTP Server faces visitors, with Tomcat behind it running the Java code.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Connection handling depends on the MPM: prefork uses a process per connection, while event uses threads and handles keep-alive more efficiently. Features come from modules. .htaccess files are re-read per directory on each request.</p></section>
+      <section><h2>In practice</h2><p>Use the event MPM with PHP-FPM rather than prefork with mod_php. If you can edit the main configuration, set AllowOverride None to avoid the .htaccess lookups.</p></section>
+      <section><h2>Example</h2><figure><figcaption>app1.conf</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
+    <i class="t">ServerName</i> app1.example.com
+    <i class="t">ProxyPreserveHost</i> <i class="t">On</i>
+    <i class="t">ProxyPass</i>        / http://<i class="n">127.0.0.1</i>:<i class="n">8000</i>/
+    <i class="t">ProxyPassReverse</i> / http://<i class="n">127.0.0.1</i>:<i class="n">8000</i>/
+&lt;/<i class="t">VirtualHost</i>></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Shared hosting, legacy PHP apps and .htaccess needs.</dd></div><div><dt>Avoid it when</dt><dd>New projects needing a high-load reverse proxy.</dd></div><div><dt>Note</dt><dd>Apache Tomcat: different software from the same foundation, for running Java applications. Apache on its own usually means HTTP Server.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Per-directory configuration with .htaccess</li><li>Rich, mature modules</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Uses more RAM than Nginx under high concurrency</li><li>.htaccess adds I/O to each request</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>HTTP server</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>MPM (prefork/worker/event), virtual host, .htaccess, mod_rewrite, mod_php, mod_proxy</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://httpd.apache.org" target="_blank" rel="noopener">httpd.apache.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Apache HTTP Server to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Use Apache HTTP Server to">Face visitors: HTTPS, static files, several domains</td><td data-l="Use Apache Tomcat to">Run the Java code behind it, on port 8080</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Apache HTTP Server when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick Apache HTTP Server when">You need .htaccess on shared hosting or run older PHP apps</td><td data-l="Pick Nginx when">You serve many concurrent connections, proxy requests and static files</td></tr><tr><th scope="row"><a href="caddy.html"><span class="code" aria-hidden="true">W<b>02</b></span><span>Caddy</span></a></th>
+        <td data-l="Pick Apache HTTP Server when">You depend on existing Apache modules and configuration</td><td data-l="Pick Caddy when">You set up a new server with little time for configuration</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Apache HTTP Server</h2>
+  <section class="lesson"><h2>Virtual hosts</h2><p>One server hosts many domains. On Debian, enable sites with <code>a2ensite</code> and modules with <code>a2enmod</code>.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
+    <i class="t">ServerName</i> shop.example.com
+    <i class="t">DocumentRoot</i> /srv/shop/<i class="k">public</i>
+    &lt;<i class="t">Directory</i> /srv/shop/<i class="k">public</i>>
+        <i class="t">AllowOverride</i> <i class="k">None</i>
+        <i class="t">Require</i> all granted
+        <i class="t">FallbackResource</i> /index.php
+    &lt;/<i class="t">Directory</i>>
+    &lt;<i class="t">FilesMatch</i> <i class="s">"\.php$"</i>>
+        <i class="t">SetHandler</i> <i class="s">"proxy:unix:/run/php/php-fpm.sock|fcgi://localhost"</i>
+    &lt;/<i class="t">FilesMatch</i>>
+&lt;/<i class="t">VirtualHost</i>></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo a2enmod proxy_fcgi headers
+sudo a2ensite shop &amp;&amp; sudo apachectl configtest &amp;&amp; sudo systemctl reload apache2</code></pre></figure></section><section class="lesson"><h2>.htaccess and rewrites</h2><p><code>.htaccess</code> is handy on shared hosting but is read on every request. If you control the server, move rules into the virtual host.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code><i class="t">RewriteEngine</i> <i class="t">On</i>
+<i class="t">RewriteCond</i> %{HTTPS} off
+<i class="t">RewriteRule</i> ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=<i class="n">301</i>,L]
+&lt;<i class="t">FilesMatch</i> <i class="s">"^\.env"</i>>
+    <i class="t">Require</i> all denied
+&lt;/<i class="t">FilesMatch</i>></code></pre></figure></section><section class="lesson"><h2>Reverse proxy and MPMs</h2><p>Use the <code>event</code> MPM with PHP-FPM instead of <code>mod_php</code> to handle more connections.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code><i class="t">ProxyPreserveHost</i> <i class="t">On</i>
+<i class="t">ProxyPass</i>        /api/ http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>/
+<i class="t">ProxyPassReverse</i> /api/ http://<i class="n">127.0.0.1</i>:<i class="n">3000</i>/</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>apachectl -V | grep MPM
+apachectl -S</code></pre></figure></section>
+      <nav class="turn"><a href="caddy.html">Previous station<b>Caddy</b></a><a href="iis.html">Next station<b>IIS</b></a></nav></div>
+</article>
+</body>
+</html>

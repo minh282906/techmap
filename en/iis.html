@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IIS | Tech map</title>
+  <meta name="description" content="Windows' own web server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/iis.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/iis.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/iis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="IIS | Tech map">
+  <meta property="og:description" content="Windows' own web server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/iis.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">IIS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>IIS</h1></div>
+      <p class="kana" lang="ja">アイアイエス</p>
+      <p class="lead">Windows' own web server.</p>
+<p class="open-app"><a href="../?lang=en#doc-iis">Open this station on the tech map</a> <a href="../ga/iis.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Microsoft's server: switch it on and manage it from a window. Suited to ASP.NET and internal sites that use Windows accounts.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using IIS</a><p>Turning it on and adding a site; web.config; Deploying ASP.NET Core</p></li></ol></section>
+      <section><h2>How it works</h2><p>The part that accepts connections lives in the Windows kernel (HTTP.sys). Each application pool is a separate process, so one broken site doesn't take down others.</p></section>
+      <section><h2>In practice</h2><p>Give each site its own pool. ASP.NET Core needs the Hosting Bundle and a pool set to No Managed Code. For error 500.30, enable the stdout log to see why the app died.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies on Windows Server and older ASP.NET apps.</dd></div><div><dt>Avoid it when</dt><dd>Linux servers and new projects: Nginx or Caddy.</dd></div><div><dt>Note</dt><dd>Full name: Internet Information Services.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Included in Windows and Windows Server</li><li>Sign in with company accounts (Windows Authentication)</li><li>Graphical management</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Windows only</li><li>Rarely chosen for new sites</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Windows web server</dd></div><div><dt>License</dt><dd>Included with Windows</dd></div><div><dt>Technical keywords</dt><dd>application pool, site, binding, web.config, ASP.NET Core Module, URL Rewrite, Windows Authentication, appcmd</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/iis/" target="_blank" rel="noopener">learn.microsoft.com/iis/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick IIS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick IIS when">Windows Server, ASP.NET and company accounts</td><td data-l="Pick Nginx when">Linux, new sites, many connections</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using IIS</h2>
+  <section class="lesson"><h2>Turning it on and adding a site</h2><p>Run PowerShell as administrator, on Windows Server.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Install</i>-<i class="t">WindowsFeature</i> <i class="t">Web</i>-<i class="t">Server</i> -<i class="t">IncludeManagementTools</i>
+<i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> C:\sites\shop
+<i class="t">New</i>-<i class="t">WebAppPool</i> -<i class="t">Name</i> shop
+<i class="t">New</i>-<i class="t">Website</i> -<i class="t">Name</i> shop -<i class="t">PhysicalPath</i> C:\sites\shop -<i class="t">ApplicationPool</i> shop -<i class="t">Port</i> <i class="n">8080</i>
+<i class="t">Get</i>-<i class="t">Website</i></code></pre></figure></section><section class="lesson"><h2>web.config</h2><p>Settings live in the site folder. This one is for a single-page app and needs the URL Rewrite module.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;configuration>
+  &lt;system.webServer>
+    &lt;rewrite>
+      &lt;rules>
+        &lt;rule name=<i class="s">"SPA"</i> stopProcessing=<i class="s">"true"</i>>
+          &lt;<i class="k">match</i> url=<i class="s">".*"</i> />
+          &lt;conditions>
+            &lt;add input=<i class="s">"{REQUEST_FILENAME}"</i> matchType=<i class="s">"IsFile"</i> negate=<i class="s">"true"</i> />
+            &lt;add input=<i class="s">"{REQUEST_FILENAME}"</i> matchType=<i class="s">"IsDirectory"</i> negate=<i class="s">"true"</i> />
+          &lt;/conditions>
+          &lt;action type=<i class="s">"Rewrite"</i> url=<i class="s">"/index.html"</i> />
+        &lt;/rule>
+      &lt;/rules>
+    &lt;/rewrite>
+  &lt;/system.webServer>
+&lt;/configuration></code></pre></figure></section><section class="lesson"><h2>Deploying ASP.NET Core</h2><p>With <code>app_offline.htm</code> in place, IIS pauses the app so files can be replaced.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>dotnet publish -c <i class="t">Release</i> -o .\publish
+<i class="t">Set</i>-<i class="t">Content</i> C:\sites\shop\app_offline.htm <i class="s">"Updating, back soon"</i>
+<i class="t">Copy</i>-<i class="t">Item</i> .\publish\* C:\sites\shop -<i class="t">Recurse</i> -<i class="t">Force</i>
+<i class="t">Remove</i>-<i class="t">Item</i> C:\sites\shop\app_offline.htm</code></pre></figure></section>
+      <nav class="turn"><a href="apache.html">Previous station<b>Apache HTTP Server</b></a><a href="tomcat.html">Next station<b>Apache Tomcat</b></a></nav></div>
+</article>
+</body>
+</html>

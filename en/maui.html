@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>.NET MAUI | Tech map</title>
+  <meta name="description" content="Write C# once and get phone and desktop apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/maui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/maui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/maui.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content=".NET MAUI | Tech map">
+  <meta property="og:description" content="Write C# once and get phone and desktop apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/maui.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">.NET MAUI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>.NET MAUI</h1></div>
+      <p class="kana" lang="ja">ドットネットマウイ</p>
+      <p class="lead">Write C# once and get phone and desktop apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-maui">Open this station on the tech map</a> <a href="../ga/maui.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Microsoft's successor to Xamarin. One C# project becomes Android, iOS, macOS and Windows apps, using each system's own buttons and fields.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using .NET MAUI</a><p>Creating and running; One screen; Data binding</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each MAUI control has a handler linked to the system's own control, so a button on iPhone is an iOS button. Screens are usually written in XAML with data attached by binding.</p></section>
+      <section><h2>In practice</h2><p>Separate display from logic with MVVM, using the CommunityToolkit.Mvvm package to keep it short. Test on real devices early. Building for iOS still needs a Mac.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies already on .NET, internal apps.</dd></div><div><dt>Avoid it when</dt><dd>Consumer apps that need many libraries: Flutter or React Native.</dd></div><div><dt>Note</dt><dd>Xamarin support ended on 1 May 2024, and MAUI replaces it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>C# for both app and server</li><li>Native controls</li><li>Can embed Blazor UI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Smaller community than Flutter or React Native</li><li>No official Linux support</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>.NET cross-platform UI framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>XAML, ContentPage, binding, MVVM, Shell, handler, Blazor Hybrid, workload, hot reload</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/dotnet/maui/" target="_blank" rel="noopener">learn.microsoft.com/dotnet/maui/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick .NET MAUI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="flutter.html"><span class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a></th>
+        <td data-l="Pick .NET MAUI when">C# teams and internal apps</td><td data-l="Pick Flutter when">Public apps with a custom look</td></tr><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Pick .NET MAUI when">Phones too, in C#</td><td data-l="Pick Electron when">Desktop only, with web skills</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using .NET MAUI</h2>
+  <section class="lesson"><h2>Creating and running</h2><p>On Windows you can run the Windows version at once, with no emulator.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet workload install maui
+dotnet <i class="k">new</i> maui -n <i class="t">MyApp</i>
+cd <i class="t">MyApp</i>
+dotnet build -t:<i class="t">Run</i> -f net11.<i class="n">0</i>-android</code></pre></figure></section><section class="lesson"><h2>One screen</h2><p>XAML describes the screen and the C# file beside it handles the tap.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;<i class="t">ContentPage</i> xmlns=<i class="s">"http://schemas.microsoft.com/dotnet/2021/maui"</i>
+             xmlns:x=<i class="s">"http://schemas.microsoft.com/winfx/2009/xaml"</i>
+             x:<i class="t">Class</i>=<i class="s">"MyApp.MainPage"</i>>
+  &lt;<i class="t">VerticalStackLayout</i> <i class="t">Padding</i>=<i class="s">"24"</i> <i class="t">Spacing</i>=<i class="s">"12"</i>>
+    &lt;<i class="t">Label</i> x:<i class="t">Name</i>=<i class="s">"CountLabel"</i> <i class="t">Text</i>=<i class="s">"0"</i> <i class="t">FontSize</i>=<i class="s">"32"</i> />
+    &lt;<i class="t">Button</i> <i class="t">Text</i>=<i class="s">"Add"</i> <i class="t">Clicked</i>=<i class="s">"OnAdd"</i> />
+  &lt;/<i class="t">VerticalStackLayout</i>>
+&lt;/<i class="t">ContentPage</i>></code></pre></figure><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">namespace</i> <i class="t">MyApp</i>;
+<i class="k">public</i> partial <i class="k">class</i> <i class="t">MainPage</i> : <i class="t">ContentPage</i>
+{
+    <i class="k">int</i> count;
+    <i class="k">public</i> <i class="f">MainPage</i>() => <i class="f">InitializeComponent</i>();
+    <i class="k">void</i> <i class="f">OnAdd</i>(<i class="k">object</i> sender, <i class="t">EventArgs</i> e) => <i class="t">CountLabel</i>.<i class="t">Text</i> = (++count).<i class="f">ToString</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Data binding</h2><p>Change <code>Name</code> and the screen follows. The toolkit generates the change notices.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">CommunityToolkit</i>.<i class="t">Mvvm</i>.<i class="t">ComponentModel</i>;
+<i class="k">using</i> <i class="t">CommunityToolkit</i>.<i class="t">Mvvm</i>.<i class="t">Input</i>;
+<i class="k">public</i> partial <i class="k">class</i> <i class="t">ProfileViewModel</i> : <i class="t">ObservableObject</i>
+{
+    [<i class="t">ObservableProperty</i>]
+    <i class="k">private</i> <i class="k">string</i> name = <i class="s">""</i>;
+    [<i class="t">RelayCommand</i>]
+    <i class="k">private</i> <i class="k">void</i> <i class="f">Clear</i>() => <i class="t">Name</i> = <i class="s">""</i>;
+}</code></pre></figure><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;<i class="t">Entry</i> <i class="t">Text</i>=<i class="s">"{Binding Name}"</i> />
+&lt;<i class="t">Button</i> <i class="t">Text</i>=<i class="s">"Clear"</i> <i class="t">Command</i>=<i class="s">"{Binding ClearCommand}"</i> /></code></pre></figure></section>
+      <nav class="turn"><a href="kmp.html">Previous station<b>Kotlin Multiplatform</b></a></nav></div>
+</article>
+</body>
+</html>

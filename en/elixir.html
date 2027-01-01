@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elixir | Tech map</title>
+  <meta name="description" content="A language for apps with millions of live connections, such as chat, where one failure doesn't stop the rest.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/elixir.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/elixir.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elixir.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Elixir | Tech map">
+  <meta property="og:description" content="A language for apps with millions of live connections, such as chat, where one failure doesn't stop the rest.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/elixir.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Elixir</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Elixir</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elixir/elixir-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エリクサー</p>
+      <p class="lead">A language for apps with millions of live connections, such as chat, where one failure doesn't stop the rest.</p>
+<p class="open-app"><a href="../?lang=en#doc-elixir">Open this station on the tech map</a> <a href="../ga/elixir.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Functional and dynamically typed, running on the BEAM. Actor-model concurrency with very light processes, and OTP supervisors that restart failed ones.</p>
+      <section><h2>History</h2><p>José Valim, a former Rails core member, started it in 2011 and shipped 1.0 in 2014. It runs on the virtual machine of Erlang, built by Ericsson in the 1980s for telephone switches, and inherits its fault tolerance.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>Running Elixir; Data types; Pattern matching</p></li><li><a class="" href="#chuong-2">Functions and data</a><p>Modules and functions; Pipes and Enum; Recursion; if, cond, with; Structs and protocols; Enum, Stream, for; Reading binary data</p></li><li><a class="" href="#chuong-3">Processes and projects</a><p>Processes; GenServer; Supervisors; Mix and Phoenix; Running in parallel with Task; Keeping state in an Agent</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Web</dt><dd>Phoenix, with LiveView for real-time interfaces.</dd></div><div><dt>Database</dt><dd>Ecto for queries and input validation.</dd></div><div><dt>Background jobs</dt><dd>Oban keeps its queue in the database.</dd></div><div><dt>Data, AI</dt><dd>Nx for numeric arrays, Livebook for notebooks.</dd></div><div><dt>Embedded devices</dt><dd>Nerves.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Each process has its own heap and GC and communicates by messages. The BEAM scheduler preempts by reduction count, so no process hogs the CPU. Supervisors restart processes according to a tree.</p></section>
+      <section><h2>In practice</h2><p>Don't funnel every request through one GenServer: it runs sequentially and becomes a bottleneck. Hand CPU-heavy work to a Rust NIF or another service.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Chat, realtime, IoT and systems needing high uptime.</dd></div><div><dt>Avoid it when</dt><dd>Heavy numerical work, or teams that struggle to hire.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Millions of concurrent processes with steady latency</li><li>Fault tolerance through OTP supervisors</li><li>Phoenix LiveView for realtime UI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow at CPU-bound computation</li><li>Small community and hiring pool</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Functional language on the BEAM VM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>BEAM, OTP, supervisor, GenServer, Phoenix, LiveView, Ecto</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://elixir-lang.org" target="_blank" rel="noopener">elixir-lang.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="phoenix.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>29</b></span><span>Phoenix</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Elixir when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Pick Elixir when">You hold huge numbers of live connections and want supervision to recover from faults</td><td data-l="Pick Go when">You need raw compute speed, single-binary deploys and easy hiring</td></tr><tr><th scope="row"><a href="scala.html"><span class="code" aria-hidden="true">N<b>24</b></span><span>Scala</span></a></th>
+        <td data-l="Pick Elixir when">You build realtime web apps and want BEAM's fault-tolerant processes</td><td data-l="Pick Scala when">You process big data on the JVM and need static typing</td></tr><tr><th scope="row"><a href="clojure.html"><span class="code" aria-hidden="true">N<b>25</b></span><span>Clojure</span></a></th>
+        <td data-l="Pick Elixir when">You need a huge number of connections at once</td><td data-l="Pick Clojure when">You need Java libraries</td></tr><tr><th scope="row"><a href="erlang.html"><span class="code" aria-hidden="true">N<b>27</b></span><span>Erlang</span></a></th>
+        <td data-l="Pick Elixir when">You start a new project on BEAM</td><td data-l="Pick Erlang when">You work on an existing Erlang system</td></tr><tr><th scope="row"><a href="haskell.html"><span class="code" aria-hidden="true">N<b>28</b></span><span>Haskell</span></a></th>
+        <td data-l="Pick Elixir when">You run always-on distributed systems or realtime web apps with Phoenix</td><td data-l="Pick Haskell when">You write compilers, DSLs or complex logic checked by the type system</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>Running Elixir</h2><p>Elixir runs on BEAM, the Erlang virtual machine built for telephone switches: it handles millions of light processes and recovers from failures. <code>iex</code> opens an interactive prompt. <code>.exs</code> files run directly and <code>.ex</code> files are compiled.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>name = <i class="s">"Elixir"</i>
+IO.<i class="f">puts</i>(<i class="s">"Hello #{name}"</i>)
+IO.<i class="f">inspect</i>([<i class="n">7</i> / <i class="n">2</i>, <i class="f">div</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="f">rem</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="n">1_000_000</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Elixir
+[3.5, 3, 1, 1000000]</samp></pre></figure></section><section class="lesson"><h2>Data types</h2><p>All data is immutable. An atom <code>:ok</code> is a constant named after itself. Tuples <code>{}</code> have a fixed size, lists <code>[]</code> are linked and maps <code>%{}</code> look up by key. Only <code>nil</code> and <code>false</code> are falsy.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>user = %{name: <i class="s">"An"</i>, age: <i class="n">20</i>}
+older = %{user | age: <i class="n">21</i>}
+IO.<i class="f">inspect</i>({user.age, older.age, user[:phone], <i class="t">Map</i>.<i class="f">put</i>(user, :city, <i class="s">"Hue"</i>)})
+list = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+IO.<i class="f">inspect</i>([<i class="n">0</i> | list] ++ [<i class="n">4</i>])
+IO.<i class="f">inspect</i>({<i class="f">hd</i>(list), <i class="f">tl</i>(list), <i class="f">length</i>(list), <i class="f">elem</i>({:ok, <i class="n">5</i>}, <i class="n">1</i>)})
+IO.<i class="f">inspect</i>(<i class="t">String</i>.<i class="f">upcase</i>(<i class="s">"hà nội"</i>) &lt;> <i class="s">"!"</i>)
+IO.<i class="f">inspect</i>(<i class="t">String</i>.<i class="f">split</i>(<i class="s">"a,b"</i>, <i class="s">","</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{20, 21, nil, %{name: "An", age: 20, city: "Hue"}}
+[0, 1, 2, 3, 4]
+{1, [2, 3], 3, 5}
+"HÀ NỘI!"
+["a", "b"]</samp></pre></figure></section><section class="lesson"><h2>Pattern matching</h2><p><code>=</code> matches a pattern rather than assigning: both sides must fit and variables on the left take the matching values. <code>^x</code> uses the existing value of <code>x</code> instead of rebinding.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>{:ok, value} = {:ok, <i class="n">42</i>}
+[first | rest] = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+%{name: name} = %{name: <i class="s">"An"</i>, age: <i class="n">20</i>}
+IO.<i class="f">inspect</i>({value, first, rest, name})
+x = <i class="n">1</i>
+result =
+  <i class="k">case</i> {<i class="n">1</i>, <i class="n">5</i>} <i class="k">do</i>
+    {^x, y} <i class="k">when</i> y > <i class="n">3</i> -> <i class="s">"matched #{y}"</i>
+    _ -> <i class="s">"no"</i>
+  <i class="k">end</i>
+IO.<i class="f">puts</i>(result)
+<i class="k">try</i> <i class="k">do</i>
+  {:ok, _} = {:error, :timeout}
+<i class="k">rescue</i>
+  e <i class="k">in</i> <i class="t">MatchError</i> -> IO.<i class="f">puts</i>(<i class="t">Exception</i>.<i class="f">message</i>(e))
+<i class="k">end</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{42, 1, [2, 3], "An"}
+matched 5
+no match of right hand side value:
+    {:error, :timeout}</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Functions and data</h2>
+  <section class="lesson"><h2>Modules and functions</h2><p>Functions live in modules and can have several clauses chosen by pattern. <code>def</code> is public and <code>defp</code> private. A function is always named with its arity, such as <code>area/1</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Geometry</i> <i class="k">do</i>
+  @pi <i class="n">3.14</i>
+  <i class="k">def</i> <i class="f">area</i>({:circle, r}), do: @pi * r * r
+  <i class="k">def</i> <i class="f">area</i>({:rect, w, h}) <i class="k">when</i> w > <i class="n">0</i> <i class="k">and</i> h > <i class="n">0</i>, do: w * h
+  <i class="k">def</i> <i class="f">area</i>(_), do: {:error, :unknown_shape}
+  <i class="k">def</i> <i class="f">greet</i>(name, prefix \\ <i class="s">"Hi"</i>), do: <i class="f">join</i>(prefix, name)
+  <i class="k">defp</i> <i class="f">join</i>(a, b), do: <i class="s">"#{a} #{b}"</i>
+<i class="k">end</i>
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">map</i>([{:circle, <i class="n">1</i>}, {:rect, <i class="n">2</i>, <i class="n">3</i>}, :line], &amp;<i class="t">Geometry</i>.area/<i class="n">1</i>))
+IO.<i class="f">puts</i>(<i class="t">Geometry</i>.<i class="f">greet</i>(<i class="s">"An"</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[3.14, 6, {:error, :unknown_shape}]
+Hi An</samp></pre></figure></section><section class="lesson"><h2>Pipes and Enum</h2><p><code>|></code> passes the left result as the first argument of the function on the right, reading top to bottom. <code>Enum</code> works eagerly and <code>Stream</code> lazily for large data.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="s">"to be or not to be"</i>
+|> <i class="t">String</i>.<i class="f">split</i>()
+|> <i class="t">Enum</i>.<i class="f">frequencies</i>()
+|> <i class="t">Enum</i>.<i class="f">sort_by</i>(<i class="k">fn</i> {word, n} -> {-n, word} <i class="k">end</i>)
+|> IO.<i class="f">inspect</i>()
+items = [%{name: <i class="s">"pen"</i>, price: <i class="n">2</i>}, %{name: <i class="s">"lamp"</i>, price: <i class="n">30</i>}, %{name: <i class="s">"desk"</i>, price: <i class="n">90</i>}]
+items |> <i class="t">Enum</i>.<i class="f">filter</i>(&amp;(&amp;<i class="n">1.</i>price > <i class="n">10</i>)) |> <i class="t">Enum</i>.<i class="f">map</i>(&amp; &amp;<i class="n">1.</i>name) |> IO.<i class="f">inspect</i>()
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">reduce</i>(items, <i class="n">0</i>, <i class="k">fn</i> i, sum -> i.price + sum <i class="k">end</i>))
+IO.<i class="f">inspect</i>(<i class="k">for</i> x &lt;- <i class="n">1..3</i>, y &lt;- <i class="n">1..3</i>, x &lt; y, do: {x, y})
+<i class="n">1</i> |> <i class="t">Stream</i>.<i class="f">iterate</i>(&amp;(&amp;<i class="n">1</i> * <i class="n">2</i>)) |> <i class="t">Enum</i>.<i class="f">take</i>(<i class="n">6</i>) |> IO.<i class="f">inspect</i>()</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[{"be", 2}, {"to", 2}, {"not", 1}, {"or", 1}]
+["lamp", "desk"]
+122
+[{1, 2}, {1, 3}, {2, 3}]
+[1, 2, 4, 8, 16, 32]</samp></pre></figure></section><section class="lesson"><h2>Recursion</h2><p>There is no <code>while</code> loop; repeat with recursion or <code>Enum</code>. Tail recursion with an accumulator uses no extra stack.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Collatz</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">steps</i>(n, count \\ <i class="n">0</i>)
+  <i class="k">def</i> <i class="f">steps</i>(<i class="n">1</i>, count), do: count
+  <i class="k">def</i> <i class="f">steps</i>(n, count) <i class="k">when</i> <i class="f">rem</i>(n, <i class="n">2</i>) == <i class="n">0</i>, do: <i class="f">steps</i>(<i class="f">div</i>(n, <i class="n">2</i>), count + <i class="n">1</i>)
+  <i class="k">def</i> <i class="f">steps</i>(n, count), do: <i class="f">steps</i>(<i class="n">3</i> * n + <i class="n">1</i>, count + <i class="n">1</i>)
+<i class="k">end</i>
+IO.<i class="f">puts</i>(<i class="t">Collatz</i>.<i class="f">steps</i>(<i class="n">27</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>111</samp></pre></figure></section><section class="lesson"><h2>if, cond, with</h2><p><code>cond</code> replaces an if-else chain. <code>with</code> joins several steps that may fail: the first that doesn't match is returned at once.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Settings</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">port</i>(params) <i class="k">do</i>
+    <i class="k">with</i> {:ok, text} &lt;- <i class="t">Map</i>.<i class="f">fetch</i>(params, <i class="s">"port"</i>),
+         {n, <i class="s">""</i>} &lt;- <i class="t">Integer</i>.<i class="f">parse</i>(text),
+         <i class="k">true</i> &lt;- n <i class="k">in</i> <i class="n">1..65_535</i> <i class="k">do</i>
+      {:ok, n}
+    <i class="k">else</i>
+      :error -> {:error, :invalid}
+      <i class="k">false</i> -> {:error, :out_of_range}
+      {_, rest} -> {:error, {:extra, rest}}
+    <i class="k">end</i>
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">for</i> p &lt;- [%{<i class="s">"port"</i> => <i class="s">"80"</i>}, %{}, %{<i class="s">"port"</i> => <i class="s">"99999"</i>}, %{<i class="s">"port"</i> => <i class="s">"80x"</i>}] <i class="k">do</i>
+  IO.<i class="f">inspect</i>(<i class="t">Settings</i>.<i class="f">port</i>(p))
+<i class="k">end</i>
+score = <i class="n">72</i>
+IO.<i class="f">puts</i>(<i class="k">cond</i> <i class="k">do</i>
+  score >= <i class="n">80</i> -> <i class="s">"A"</i>
+  score >= <i class="n">65</i> -> <i class="s">"B"</i>
+  <i class="k">true</i> -> <i class="s">"C"</i>
+<i class="k">end</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{:ok, 80}
+{:error, :invalid}
+{:error, :out_of_range}
+{:error, {:extra, "x"}}
+B</samp></pre></figure></section><section class="lesson"><h2>Structs and protocols</h2><p>A struct is a map with fixed keys belonging to a module. A protocol lets one function behave differently per type.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">User</i> <i class="k">do</i>
+  @enforce_keys [:name]
+  <i class="k">defstruct</i> [:name, age: <i class="n">18</i>]
+<i class="k">end</i>
+<i class="k">defprotocol</i> <i class="t">Describe</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(value)
+<i class="k">end</i>
+<i class="k">defimpl</i> <i class="t">Describe</i>, for: <i class="t">User</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(u), do: <i class="s">"#{u.name} (#{u.age})"</i>
+<i class="k">end</i>
+<i class="k">defimpl</i> <i class="t">Describe</i>, for: <i class="t">Integer</i> <i class="k">do</i>
+  <i class="k">def</i> <i class="f">text</i>(n), do: <i class="s">"number #{n}"</i>
+<i class="k">end</i>
+<i class="k">defmodule</i> <i class="t">Main</i> <i class="k">do</i>
+  <i class="k">def</i> run <i class="k">do</i>
+    user = %<i class="t">User</i>{name: <i class="s">"An"</i>}
+    IO.<i class="f">inspect</i>(%{user | age: <i class="n">21</i>})
+    IO.<i class="f">puts</i>(<i class="t">Describe</i>.<i class="f">text</i>(user) &lt;> <i class="s">", "</i> &lt;> <i class="t">Describe</i>.<i class="f">text</i>(<i class="n">7</i>))
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="t">Main</i>.<i class="f">run</i>()</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>%User{name: "An", age: 21}
+An (18), number 7</samp></pre></figure></section><section class="lesson"><h2>Enum, Stream, for</h2><p><code>Enum</code> finishes each step before the next, while <code>Stream</code> passes items through all steps one at a time, good for large or endless data. <code>for</code> can filter, combine lists and build a map directly. Since Elixir 1.10 the word count is simply <code>Enum.frequencies(words)</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>words = <i class="t">String</i>.<i class="f">split</i>(<i class="s">"to be or not to be"</i>)
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">reduce</i>(words, %{}, <i class="k">fn</i> w, acc -> <i class="t">Map</i>.<i class="f">update</i>(acc, w, <i class="n">1</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>)) <i class="k">end</i>))
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">group_by</i>([<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>, <i class="s">"Osaka"</i>], &amp;<i class="t">String</i>.length/<i class="n">1</i>))
+IO.<i class="f">inspect</i>(<i class="t">Enum</i>.<i class="f">chunk_every</i>(<i class="n">1..5</i>, <i class="n">2</i>))
+<i class="n">1</i>
+|> <i class="t">Stream</i>.<i class="f">iterate</i>(&amp;(&amp;<i class="n">1</i> * <i class="n">2</i>))
+|> <i class="t">Stream</i>.<i class="f">filter</i>(&amp;(<i class="f">rem</i>(&amp;<i class="n">1</i>, <i class="n">3</i>) == <i class="n">1</i>))
+|> <i class="t">Enum</i>.<i class="f">take</i>(<i class="n">4</i>)
+|> IO.<i class="f">inspect</i>()
+IO.<i class="f">inspect</i>(<i class="k">for</i> x &lt;- <i class="n">1..3</i>, y &lt;- [:a, :b], x != <i class="n">2</i>, do: {x, y})
+IO.<i class="f">inspect</i>(<i class="k">for</i> {k, v} &lt;- %{a: <i class="n">1</i>, b: <i class="n">2</i>}, into: %{}, do: {k, v * <i class="n">10</i>})</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>%{"be" => 2, "not" => 1, "or" => 1, "to" => 2}
+%{4 => ["Nara"], 5 => ["Kyoto", "Osaka"]}
+[[1, 2], [3, 4], [5]]
+[1, 4, 16, 64]
+[{1, :a}, {1, :b}, {3, :a}, {3, :b}]
+%{a: 10, b: 20}</samp></pre></figure></section><section class="lesson"><h2>Reading binary data</h2><p>Elixir's pattern matching goes down to single bits, so an image header or a network packet can be read in one line. It comes from Erlang, which was made for telephone exchanges.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>packet = &lt;&lt;<i class="n">4</i>::<i class="n">4</i>, <i class="n">5</i>::<i class="n">4</i>, <i class="n">1500</i>::<i class="n">16</i>, <i class="s">"hello"</i>>>
+&lt;&lt;version::<i class="n">4</i>, header::<i class="n">4</i>, length::<i class="n">16</i>, body::binary>> = packet
+IO.<i class="f">inspect</i>({version, header, length, body})
+<i class="s">"GET "</i> &lt;> path = <i class="s">"GET /home"</i>
+IO.<i class="f">puts</i>(path)
+&lt;&lt;r, g, b>> = <i class="t">Base</i>.decode16!(<i class="s">"FF8000"</i>)
+IO.<i class="f">inspect</i>([r, g, b])
+IO.<i class="f">inspect</i>({<i class="t">String</i>.<i class="f">length</i>(<i class="s">"Hà Nội"</i>), <i class="f">byte_size</i>(<i class="s">"Hà Nội"</i>)})</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{4, 5, 1500, "hello"}
+/home
+[255, 128, 0]
+{6, 9}</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Processes and projects</h2>
+  <section class="lesson"><h2>Processes</h2><p>BEAM processes are far lighter than threads, share no memory and only send messages. <code>Task</code> runs work in parallel and collects results.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>parent = <i class="f">self</i>()
+<i class="f">spawn</i>(<i class="k">fn</i> -> <i class="f">send</i>(parent, {:result, <i class="t">Enum</i>.<i class="f">sum</i>(<i class="n">1..100</i>)}) <i class="k">end</i>)
+<i class="k">receive</i> <i class="k">do</i>
+  {:result, n} -> IO.<i class="f">puts</i>(<i class="s">"got #{n}"</i>)
+after
+  <i class="n">1000</i> -> IO.<i class="f">puts</i>(<i class="s">"timed out"</i>)
+<i class="k">end</i>
+<i class="n">1..4</i>
+|> <i class="t">Task</i>.<i class="f">async_stream</i>(<i class="k">fn</i> n -> <i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">10</i>); n * n <i class="k">end</i>)
+|> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> {:ok, n} -> n <i class="k">end</i>)
+|> IO.<i class="f">inspect</i>()</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>got 5050
+[1, 4, 9, 16]</samp></pre></figure></section><section class="lesson"><h2>GenServer</h2><p>The template for a process that keeps state. <code>call</code> waits for a reply and <code>cast</code> doesn't. Messages are handled one at a time, so no locks are needed.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Counter</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">GenServer</i>
+  <i class="k">def</i> <i class="f">start_link</i>(n), do: <i class="t">GenServer</i>.<i class="f">start_link</i>(__MODULE__, n, name: __MODULE__)
+  <i class="k">def</i> <i class="f">add</i>(n), do: <i class="t">GenServer</i>.<i class="f">cast</i>(__MODULE__, {:add, n})
+  <i class="k">def</i> value, do: <i class="t">GenServer</i>.<i class="f">call</i>(__MODULE__, :value)
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">init</i>(n), do: {:ok, n}
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">handle_cast</i>({:add, n}, state), do: {:noreply, state + n}
+  @<i class="k">impl</i> <i class="k">true</i>
+  <i class="k">def</i> <i class="f">handle_call</i>(:value, _from, state), do: {:reply, state, state}
+<i class="k">end</i>
+{:ok, _pid} = <i class="t">Counter</i>.<i class="f">start_link</i>(<i class="n">10</i>)
+<i class="t">Counter</i>.<i class="f">add</i>(<i class="n">5</i>)
+<i class="t">Counter</i>.<i class="f">add</i>(<i class="n">1</i>)
+IO.<i class="f">puts</i>(<i class="t">Counter</i>.<i class="f">value</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>16</samp></pre></figure></section><section class="lesson"><h2>Supervisors</h2><p>The philosophy is to let it crash: when a process fails, its supervisor restarts it from a clean state instead of defensive code everywhere.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Worker</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">Agent</i>
+  <i class="k">def</i> <i class="f">start_link</i>(_), do: <i class="t">Agent</i>.<i class="f">start_link</i>(<i class="k">fn</i> -> <i class="n">0</i> <i class="k">end</i>, name: __MODULE__)
+<i class="k">end</i>
+{:ok, _} = <i class="t">Supervisor</i>.<i class="f">start_link</i>([<i class="t">Worker</i>], strategy: :one_for_one)
+<i class="t">Agent</i>.<i class="f">update</i>(<i class="t">Worker</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">5</i>))
+old = <i class="t">Process</i>.<i class="f">whereis</i>(<i class="t">Worker</i>)
+IO.<i class="f">puts</i>(<i class="t">Agent</i>.<i class="f">get</i>(<i class="t">Worker</i>, &amp; &amp;<i class="n">1</i>))
+<i class="t">Process</i>.<i class="f">exit</i>(old, :kill)
+<i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">50</i>)
+IO.<i class="f">puts</i>(<i class="s">"restarted: #{Process.whereis(Worker) != old}, state: #{Agent.get(Worker, &amp; &amp;1)}"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>5
+restarted: true, state: 0</samp></pre></figure></section><section class="lesson"><h2>Mix and Phoenix</h2><p>Mix creates projects, fetches libraries from Hex and runs tests. Phoenix is the main web framework; LiveView builds real-time interfaces with almost no JavaScript.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mix <i class="k">new</i> app
+mix deps.get
+mix test
+mix phx.new shop
+mix phx.server</code></pre></figure><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">ShopWeb</i>.<i class="t">CounterLive</i> <i class="k">do</i>
+  <i class="k">use</i> <i class="t">ShopWeb</i>, :live_view
+  <i class="k">def</i> <i class="f">mount</i>(_params, _session, socket), do: {:ok, <i class="f">assign</i>(socket, count: <i class="n">0</i>)}
+  <i class="k">def</i> <i class="f">handle_event</i>(<i class="s">"add"</i>, _params, socket) <i class="k">do</i>
+    {:noreply, <i class="f">update</i>(socket, :count, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>))}
+  <i class="k">end</i>
+  <i class="k">def</i> <i class="f">render</i>(assigns) <i class="k">do</i>
+    ~H<i class="s">"""
+    &lt;p>Count: {@count}&lt;/p>
+    &lt;button phx-click="add">Add&lt;/button>
+    """</i>
+  <i class="k">end</i>
+<i class="k">end</i></code></pre></figure></section><section class="lesson"><h2>Running in parallel with Task</h2><p><code>Task.async_stream</code> spreads work over many processes, limits how many run at once and still returns results in order. For a single job, use <code>Task.async</code> and <code>await</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>slow = <i class="k">fn</i> n ->
+  <i class="t">Process</i>.<i class="f">sleep</i>(<i class="n">50</i>)
+  n * n
+<i class="k">end</i>
+{time, result} =
+  :timer.<i class="f">tc</i>(<i class="k">fn</i> ->
+    <i class="n">1..8</i>
+    |> <i class="t">Task</i>.<i class="f">async_stream</i>(slow, max_concurrency: <i class="n">8</i>)
+    |> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> {:ok, value} -> value <i class="k">end</i>)
+  <i class="k">end</i>)
+IO.<i class="f">inspect</i>(result)
+IO.<i class="f">puts</i>(<i class="k">if</i> time &lt; <i class="n">300_000</i>, do: <i class="s">"ran together"</i>, <i class="k">else</i>: <i class="s">"one by one"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[1, 4, 9, 16, 25, 36, 49, 64]
+ran together</samp></pre></figure></section><section class="lesson"><h2>Keeping state in an Agent</h2><p>Elixir data can't change, so shared state lives in a process. An <code>Agent</code> is the shortest way; use a GenServer when you need more logic. Updates go through one by one, so nothing collides.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>{:ok, counter} = <i class="t">Agent</i>.<i class="f">start_link</i>(<i class="k">fn</i> -> %{} <i class="k">end</i>)
+<i class="n">1..100</i>
+|> <i class="t">Enum</i>.<i class="f">map</i>(<i class="k">fn</i> n ->
+  <i class="t">Task</i>.<i class="f">async</i>(<i class="k">fn</i> ->
+    <i class="t">Agent</i>.<i class="f">update</i>(counter, <i class="k">fn</i> m -> <i class="t">Map</i>.<i class="f">update</i>(m, <i class="f">rem</i>(n, <i class="n">2</i>), <i class="n">1</i>, &amp;(&amp;<i class="n">1</i> + <i class="n">1</i>)) <i class="k">end</i>)
+  <i class="k">end</i>)
+<i class="k">end</i>)
+|> <i class="t">Enum</i>.<i class="f">each</i>(&amp;<i class="t">Task</i>.await/<i class="n">1</i>)
+IO.<i class="f">inspect</i>(<i class="t">Agent</i>.<i class="f">get</i>(counter, &amp; &amp;<i class="n">1</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>%{0 => 50, 1 => 50}</samp></pre></figure></section>
+      <nav class="turn"><a href="clojure.html">Previous station<b>Clojure</b></a><a href="erlang.html">Next station<b>Erlang</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>InfluxDB | Bản đồ công nghệ</title>
   <meta name="description" content="Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/influxdb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/influxdb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/influxdb.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="InfluxDB">
+  <meta property="og:title" content="InfluxDB | Bản đồ công nghệ">
   <meta property="og:description" content="Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/influxdb.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>InfluxDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/influxdb/influxdb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">インフラックスデービー</p>
       <p class="lead">Sổ ghi số đo liên tục: nhiệt độ lúc mấy giờ là bao nhiêu.</p>
-<p class="open-app"><a href="../#doc-influxdb">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-influxdb">Mở ga này trên bản đồ công nghệ</a> <a href="../en/influxdb.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chuyên lưu số đo có kèm thời điểm: cảm biến, máy móc, server. Bản 3 viết lại bằng Rust, lưu file Parquet, truy vấn bằng SQL hoặc InfluxQL.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng InfluxDB 3</a><p>Định dạng một dòng dữ liệu; Ghi và đọc bằng lệnh; Tính trung bình theo giờ</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi dòng gồm tên bảng, tag để lọc, field là giá trị đo và thời điểm. Dữ liệu được gom theo khoảng thời gian rồi ghi thành file theo cột, nên đọc một khoảng ngắn rất nhanh.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn InfluxDB khi">Lưu lâu dài số đo từ cảm biến, máy móc</td><td data-l="Chọn Prometheus khi">Giám sát server và cảnh báo</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng InfluxDB 3</h2>
-<section class="lesson"><h2>Định dạng một dòng dữ liệu</h2><p>Tên bảng, tag cách nhau bằng dấu phẩy, dấu cách rồi tới field, cuối cùng là thời điểm.</p><figure><figcaption>InfluxDB</figcaption><pre tabindex="0"><code>climate,room=kitchen,floor=1 temp=27.4,humidity=61 1767225600
+  <section class="lesson"><h2>Định dạng một dòng dữ liệu</h2><p>Tên bảng, tag cách nhau bằng dấu phẩy, dấu cách rồi tới field, cuối cùng là thời điểm.</p><figure><figcaption>InfluxDB</figcaption><pre tabindex="0"><code>climate,room=kitchen,floor=1 temp=27.4,humidity=61 1767225600
 climate,room=office,floor=2 temp=24.9,humidity=48 1767225600</code></pre></figure></section><section class="lesson"><h2>Ghi và đọc bằng lệnh</h2><p>Tạo database, ghi vài dòng, rồi hỏi bằng SQL. Token tạo một lần lúc đầu, cất ngoài code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">export</i> INFLUXDB3_AUTH_TOKEN=<i class="s">"$(cat token.txt)"</i>
 influxdb3 create database home
 influxdb3 write --database home --file readings.lp

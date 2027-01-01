@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOML | Tech map</title>
+  <meta name="description" content="A way to write settings as name = value lines, easy to read and hard to get wrong.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/toml.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/toml.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/toml.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="TOML | Tech map">
+  <meta property="og:description" content="A way to write settings as name = value lines, easy to read and hard to get wrong.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/toml.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">TOML</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TOML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/toml/toml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トムル</p>
+      <p class="lead">A way to write settings as name = value lines, easy to read and hard to get wrong.</p>
+<p class="open-app"><a href="../?lang=en#doc-toml">Open this station on the tech map</a> <a href="../ga/toml.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Not a programming language: a way to write settings as name = value lines, with sections in square brackets. Types are explicit, dates and times are built in, and indentation doesn't matter.</p>
+      <section><h2>History</h2><p>Published in 2013 by Tom Preston-Werner, a co-founder of GitHub. The name stands for Tom's Obvious, Minimal Language. Version 1.0 came out in January 2021 and 1.1 in December 2025. Python has read TOML without extra packages since 3.11 (2022).</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using TOML</a><p>Sections and values; Reading it in Python; A key in the wrong section; The pyproject.toml file</p></li></ol></section>
+      <section><h2>How it works</h2><p>The file is read into tables of names and values. A [server] line opens a table, [server.tls] is a table inside it, and [[users]] adds an item to a list. Indentation is only for looks.</p></section>
+      <section><h2>In practice</h2><p>Put general keys at the top: any key after a [section] line belongs to that section. Define each key only once. Python 3.11 and later read TOML with the built-in tomllib; writing it needs another library.</p></section>
+      <section><h2>Example</h2><figure><figcaption>config.toml</figcaption><pre tabindex="0"><code>title = <i class="s">"Shop"</i>          <i class="c"># comment</i>
+opened = <i class="n">2026</i>-<i class="n">01</i>-<i class="n">15</i>
+[server]
+port = <i class="n">8080</i>
+hosts = [<i class="s">"a.example"</i>, <i class="s">"b.example"</i>]
+[[users]]
+name = <i class="s">"An"</i>
+[[users]]
+name = <i class="s">"Binh"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Project and app settings: Cargo.toml, pyproject.toml.</dd></div><div><dt>Avoid it when</dt><dd>Deeply nested data and long lists: YAML. Machine to machine: JSON.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy to read, with comments</li><li>No type guessing: text is always in quotes</li><li>Built-in date and time types</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Clumsy for deeply nested data</li><li>Fewer tools use it than YAML or JSON</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Data format for configuration files</dd></div><div><dt>License</dt><dd>MIT (specification)</dd></div><div><dt>Technical keywords</dt><dd>table, array of tables, inline table, key, tomllib, Cargo.toml, pyproject.toml</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://toml.io" target="_blank" rel="noopener">toml.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="julia.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>03</b></span><span>Julia</span></a><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a><a href="pip.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a><a href="codex.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a><a href="netlify.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>03</b></span><span>Netlify</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick TOML when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Pick TOML when">People write the settings by hand and need comments</td><td data-l="Pick JSON when">Machine to machine, with nested data</td></tr><tr><th scope="row"><a href="yaml.html"><span class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></th>
+        <td data-l="Pick TOML when">Settings are fairly flat and you want no indentation or type-guessing traps</td><td data-l="Pick YAML when">The tool requires YAML, or the data is deeply nested</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using TOML</h2>
+  <section class="lesson"><h2>Sections and values</h2><p>Each line is <code>name = value</code>. Text needs quotes; numbers, <code>true</code> and <code>false</code> don't. <code>[server]</code> opens a section and <code>[[users]]</code> adds an item to a list.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>title = <i class="s">"Shop"</i>
+[server]
+port = <i class="n">8080</i>
+debug = <i class="k">false</i>
+[[users]]
+name = <i class="s">"An"</i>
+[[users]]
+name = <i class="s">"Binh"</i></code></pre></figure></section><section class="lesson"><h2>Reading it in Python</h2><p><code>tomllib</code> is built in from Python 3.11. The version <code>"3.10"</code> stays text and dates arrive as real dates, with none of YAML's guessing.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code><i class="k">import</i> tomllib
+text = <i class="s">"""
+python = "3.10"
+opened = 2026-01-15
+[server]
+port = 8080
+"""</i>
+config = tomllib.<i class="f">loads</i>(text)
+<i class="f">print</i>(<i class="f">repr</i>(config[<i class="s">"python"</i>]))
+<i class="f">print</i>(config[<i class="s">"opened"</i>].year)
+<i class="f">print</i>(config[<i class="s">"server"</i>][<i class="s">"port"</i>] + <i class="n">1</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>'3.10'
+2026
+8081</samp></pre></figure></section><section class="lesson"><h2>A key in the wrong section</h2><p>Blank lines and indentation don't end a section. Here <code>debug</code> belongs to <code>server</code> even though it looks separate. General keys must go above the first section.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code><i class="k">import</i> tomllib
+text = <i class="s">"""
+[server]
+port = 8080
+debug = true
+"""</i>
+<i class="f">print</i>(tomllib.<i class="f">loads</i>(text))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{'server': {'port': 8080, 'debug': True}}</samp></pre></figure></section><section class="lesson"><h2>The pyproject.toml file</h2><p>A Python project declares its name, version and libraries here. Each tool gets its own <code>[tool.name]</code> section, so you don't need many configuration files.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>[project]
+name = <i class="s">"shop"</i>
+version = <i class="s">"1.0.0"</i>
+requires-python = <i class="s">">=3.11"</i>
+dependencies = [<i class="s">"fastapi>=0.115"</i>]
+[tool.pytest.ini_options]
+testpaths = [<i class="s">"tests"</i>]</code></pre></figure></section>
+      <nav class="turn"><a href="yaml.html">Previous station<b>YAML</b></a><a href="csv.html">Next station<b>CSV</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Apache Spark | Bản đồ công nghệ</title>
   <meta name="description" content="Chia việc tính toán khổng lồ cho cả trăm máy cùng làm.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/spark.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/spark.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/spark.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Apache Spark">
+  <meta property="og:title" content="Apache Spark | Bản đồ công nghệ">
   <meta property="og:description" content="Chia việc tính toán khổng lồ cho cả trăm máy cùng làm.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/spark.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Apache Spark</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apachespark/apachespark-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アパッチスパーク</p>
       <p class="lead">Chia việc tính toán khổng lồ cho cả trăm máy cùng làm.</p>
-<p class="open-app"><a href="../#doc-spark">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-spark">Mở ga này trên bản đồ công nghệ</a> <a href="../en/spark.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chia dữ liệu cho cả cụm máy rồi gộp kết quả. Viết bằng Python (PySpark), SQL, Scala, Java. Làm được xử lý theo lô, dữ liệu chảy liên tục và machine learning.</p>
       <section><h2>Lịch sử</h2><p>Matei Zaharia bắt đầu ở Đại học California, Berkeley năm 2009, nhanh hơn Hadoop MapReduce nhờ giữ dữ liệu trong RAM. Dự án chuyển sang Apache năm 2013, cùng năm nhóm lập Databricks.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PySpark</a><p>Chạy trên máy mình; Viết bằng SQL; Ghi kết quả chia theo ngày</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn Apache Spark khi">Dữ liệu không vừa một máy</td><td data-l="Chọn pandas khi">Dữ liệu vừa trong RAM</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng PySpark</h2>
-<section class="lesson"><h2>Chạy trên máy mình</h2><p>Cần có Java. <code>local[*]</code> là dùng mọi nhân CPU của máy thay cho cụm máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install pyspark</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> pyspark.sql <i class="k">import</i> <i class="t">SparkSession</i>, functions <i class="k">as</i> F
+  <section class="lesson"><h2>Chạy trên máy mình</h2><p>Cần có Java. <code>local[*]</code> là dùng mọi nhân CPU của máy thay cho cụm máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install pyspark</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> pyspark.sql <i class="k">import</i> <i class="t">SparkSession</i>, functions <i class="k">as</i> F
 spark = <i class="t">SparkSession</i>.builder.<i class="f">master</i>(<i class="s">"local[*]"</i>).<i class="f">appName</i>(<i class="s">"shop"</i>).<i class="f">getOrCreate</i>()
 orders = spark.read.<i class="f">csv</i>(<i class="s">"orders.csv"</i>, header=<i class="k">True</i>, inferSchema=<i class="k">True</i>)
 (orders

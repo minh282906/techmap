@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek | Tech map</title>
+  <meta name="description" content="A very strong Chinese AI model, free to download, but the full version is too big for a home computer.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/deepseek.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/deepseek.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/deepseek.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="DeepSeek | Tech map">
+  <meta property="og:description" content="A very strong Chinese AI model, free to download, but the full version is too big for a home computer.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/deepseek.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">DeepSeek</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>DeepSeek</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ディープシーク</p>
+      <p class="lead">A very strong Chinese AI model, free to download, but the full version is too big for a home computer.</p>
+<p class="open-app"><a href="../?lang=en#doc-deepseek">Open this station on the tech map</a> <a href="../ga/deepseek.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Large mixture-of-experts models from DeepSeek with weights released under the MIT licence. V4.1 Flash has 552 billion parameters and needs a multi-GPU server. Most people call the API, which is compatible with both OpenAI and Anthropic.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using DeepSeek</a><p>Calling the API; Can my machine run it?; What does open-weight mean?</p></li></ol></section>
+      <section><h2>Model generations</h2><dl><div><dt>DeepSeek-V2</dt><dd>2024. The first large MoE generation.</dd></div><div><dt>DeepSeek-V3</dt><dd>Dec 2024.</dd></div><div><dt>DeepSeek-R1</dt><dd>Jan 2025. The reasoning model that made DeepSeek famous worldwide.</dd></div><div><dt>V3.1, V3.2</dt><dd>Aug and Dec 2025. One model for both quick answers and thinking first.</dd></div><div><dt>V4 Pro, V4 Flash</dt><dd>Apr 2026.</dd></div><div><dt>V4.1 Flash</dt><dd>Sep 2026, updated Dec 2026. Reads images.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A mixture of experts splits the model into many parts and each token uses only a few. That keeps computation light, but all the weights still have to sit in memory, which a personal computer can't hold.</p></section>
+      <section><h2>In practice</h2><p>A model name in the API may move to a newer version without any change on your side, so rerun your tests when results shift. For sensitive data, self-host.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(api_key=os.environ[<i class="s">"DEEPSEEK_API_KEY"</i>], base_url=<i class="s">"https://api.deepseek.com"</i>)</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You want a strong model through an API, or host on a large server.</dd></div><div><dt>Avoid it when</dt><dd>Running on a laptop: Gemma or a small Qwen.</dd></div><div><dt>Note</dt><dd>deepseek-r1:8b on Ollama: distilled into another vendor's small model, not the full DeepSeek.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open weights under MIT</li><li>API works with Claude Code and OpenCode</li><li>Strong at code and reasoning</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The full models are too large for a personal computer</li><li>The API is hosted abroad, so think about sensitive data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-weight LLM family</dd></div><div><dt>License</dt><dd>MIT (weights)</dd></div><div><dt>Technical keywords</dt><dd>MoE, reasoning, distillation, V4 Pro, V4.1 Flash, open weights, API, DeepSeek-R1</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://api-docs.deepseek.com" target="_blank" rel="noopener">api-docs.deepseek.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick DeepSeek when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="kimi.html"><span class="code" aria-hidden="true">L<b>40</b></span><span>Kimi</span></a></th>
+        <td data-l="Pick DeepSeek when">You want low prices and a simple MIT licence</td><td data-l="Pick Kimi when">Long-running agents and inputs up to 1 million tokens</td></tr><tr><th scope="row"><a href="glm.html"><span class="code" aria-hidden="true">L<b>41</b></span><span>GLM</span></a></th>
+        <td data-l="Pick DeepSeek when">Low cost at high volume comes first</td><td data-l="Pick GLM when">Coding agents come first</td></tr><tr><th scope="row"><a href="minimax.html"><span class="code" aria-hidden="true">L<b>42</b></span><span>MiniMax</span></a></th>
+        <td data-l="Pick DeepSeek when">You want an MIT licence and low prices</td><td data-l="Pick MiniMax when">You need long image and video input</td></tr><tr><th scope="row"><a href="hy.html"><span class="code" aria-hidden="true">L<b>43</b></span><span>Tencent Hy</span></a></th>
+        <td data-l="Pick DeepSeek when">You want a simple MIT licence and a large community</td><td data-l="Pick Tencent Hy when">You host a lighter model, or need translation</td></tr><tr><th scope="row"><a href="qwen.html"><span class="code" aria-hidden="true">L<b>33</b></span><span>Qwen</span></a></th>
+        <td data-l="Pick DeepSeek when">You want a large model through an API or a multi-GPU server</td><td data-l="Pick Qwen when">You want many sizes, including ones for laptops</td></tr><tr><th scope="row"><a href="gemma.html"><span class="code" aria-hidden="true">L<b>34</b></span><span>Gemma</span></a></th>
+        <td data-l="Pick DeepSeek when">Hard tasks where calling an API is fine</td><td data-l="Pick Gemma when">It must run offline on modest hardware</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Pick DeepSeek when">You want low prices, or to host the weights yourself</td><td data-l="Pick Claude API when">You need high quality for code and agents</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using DeepSeek</h2>
+  <section class="lesson"><h2>Calling the API</h2><p>Reuse the OpenAI library with a different address and key. Keep the key in an environment variable, not in code.</p><figure><figcaption>DeepSeek</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(api_key=os.environ[<i class="s">"DEEPSEEK_API_KEY"</i>], base_url=<i class="s">"https://api.deepseek.com"</i>)
+reply = client.chat.completions.<i class="f">create</i>(
+    model=<i class="s">"deepseek-flash"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Find the bug: for i in range(1, len(a)): print(a[i])"</i>}],
+)
+<i class="f">print</i>(reply.choices[<i class="n">0</i>].message.content)</code></pre></figure></section><section class="lesson"><h2>Can my machine run it?</h2><p>Not the full one. The 8B version runs on an 8 GB card, but it's a small model trained to imitate DeepSeek's answers, so it's much weaker.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run deepseek-r1:8b                 <i class="c"># 5.2 GB, distilled, runs locally</i>
+ollama run deepseek-v4.<i class="n">1</i>-flash:cloud      <i class="c"># full model, runs on Ollama's servers</i></code></pre></figure></section><section class="lesson"><h2>What does open-weight mean?</h2><p>You can download the weights to run and tune, but usually not the training data. The licence decides whether commercial use is allowed, so read it before shipping.</p><figure><figcaption>DeepSeek</figcaption><pre tabindex="0"><code>open source    code, weights and training details, free to reuse
+open weights   weights only; check the licence
+API only       nothing to download, you send your data to them</code></pre></figure></section>
+      <nav class="turn"><a href="gpt-oss.html">Previous station<b>gpt-oss</b></a><a href="kimi.html">Next station<b>Kimi</b></a></nav></div>
+</article>
+</body>
+</html>

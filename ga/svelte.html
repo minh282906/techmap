@@ -6,9 +6,11 @@
   <title>Svelte | Bản đồ công nghệ</title>
   <meta name="description" content="Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/svelte.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/svelte.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/svelte.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Svelte">
+  <meta property="og:title" content="Svelte | Bản đồ công nghệ">
   <meta property="og:description" content="Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/svelte.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Svelte</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/svelte/svelte-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">スベルト</p>
       <p class="lead">Cùng việc với React nhưng viết ít code hơn và trang nhẹ hơn.</p>
-<p class="open-app"><a href="../#doc-svelte">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-svelte">Mở ga này trên bản đồ công nghệ</a> <a href="../en/svelte.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Compile component thành lệnh cập nhật DOM trực tiếp. Reactivity khai báo bằng rune ($state, $derived, $effect). SvelteKit lo routing và SSR.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Svelte</a><p>Rune; Props và snippet; SvelteKit</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Svelte là trình biên dịch: component được chuyển thành JavaScript cập nhật DOM trực tiếp, không cần virtual DOM. Từ Svelte 5, reactivity được khai báo bằng rune như $state và $derived.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Svelte khi">Thích viết gần HTML, dùng SvelteKit</td><td data-l="Chọn SolidJS khi">Quen React, muốn giữ JSX</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Svelte</h2>
-<section class="lesson"><h2>Rune</h2><p>Svelte 5 dùng rune để đánh dấu state. <code>$state</code> theo dõi cả thao tác sửa object và mảng, <code>$derived</code> tự tính lại, <code>$effect</code> cho side effect.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <section class="lesson"><h2>Rune</h2><p>Svelte 5 dùng rune để đánh dấu state. <code>$state</code> theo dõi cả thao tác sửa object và mảng, <code>$derived</code> tự tính lại, <code>$effect</code> cho side effect.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
   <i class="k">let</i> items = $<i class="f">state</i>([]);
   <i class="k">let</i> left = $<i class="f">derived</i>(items.<i class="f">filter</i>((t) => !t.done).length);
   <i class="k">const</i> add = (title) => items.<i class="f">push</i>({ id: crypto.<i class="f">randomUUID</i>(), title, done: <i class="k">false</i> });

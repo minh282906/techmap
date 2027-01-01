@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPS | Tech map</title>
+  <meta name="description" content="Rent a computer on the internet that is always on, and install whatever you like.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vps.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vps.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vps.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VPS | Tech map">
+  <meta property="og:description" content="Rent a computer on the internet that is always on, and install whatever you like.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vps.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">VPS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VPS</h1><img class="logo" src="../icons/vps.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイピーエス</p>
+      <p class="lead">Rent a computer on the internet that is always on, and install whatever you like.</p>
+<p class="open-app"><a href="../?lang=en#doc-vps">Open this station on the tech map</a> <a href="../ga/vps.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A virtual machine on a KVM hypervisor with its own CPU, RAM, disk and public IP. You manage the OS, reverse proxy, TLS, firewall, backups and monitoring.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using a VPS</a><p>First steps; Running an app with systemd; Backups and monitoring</p></li></ol></section>
+      <section><h2>How it works</h2><p>A hypervisor splits a physical machine into virtual ones, each with its own kernel, RAM and IP address. You log in over SSH with root access. Apps run as systemd services listening on localhost behind Nginx or Caddy.</p></section>
+      <section><h2>In practice</h2><p>First steps: create a normal user, log in with an SSH key, disable password login, turn on the firewall and automatic security updates. Keep backups off the VPS and test restoring them.</p></section>
+      <section><h2>Example</h2><figure><figcaption>/etc/systemd/system/app1.service</figcaption><pre tabindex="0"><code>[<i class="t">Unit</i>]
+<i class="t">Description</i>=<i class="t">App</i> <i class="n">1</i>
+<i class="t">After</i>=network.target
+[<i class="t">Service</i>]
+<i class="t">User</i>=app1
+<i class="t">WorkingDirectory</i>=/srv/app1
+<i class="t">ExecStart</i>=/srv/app1/.venv/bin/uvicorn main:app --host <i class="n">127.0.0.1</i> --port <i class="n">8000</i>
+<i class="t">Restart</i>=always
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=multi-user.target</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Several small apps, long-running processes, WebSockets and self-hosted databases.</dd></div><div><dt>Avoid it when</dt><dd>Nobody to operate it, or you need autoscaling.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Root access to run any runtime</li><li>Fixed, predictable cost</li><li>Many apps on one machine</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You own patching, hardening and backups</li><li>Single point of failure</li><li>Vertical scaling needs downtime</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Virtual private server (IaaS)</dd></div><div><dt>License</dt><dd>Depends on provider</dd></div><div><dt>Technical keywords</dt><dd>hypervisor, KVM, vCPU, SSH, systemd, firewall (ufw), public IP, snapshot, single point of failure</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ubuntu.com/server" target="_blank" rel="noopener">ubuntu.com/server</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use VPS to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ssh.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>06</b></span><span>SSH (OpenSSH)</span></a></th>
+        <td data-l="Use VPS to">Have your own server to run the app</td><td data-l="Use SSH (OpenSSH) to">Log in, run commands and copy files remotely</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VPS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Pick VPS when">You have an always-on backend, a database and cron jobs at a fixed cost</td><td data-l="Pick Vercel when">You don't want to run servers and traffic is moderate</td></tr><tr><th scope="row"><a href="heroku.html"><span class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></th>
+        <td data-l="Pick VPS when">You want low cost and full control</td><td data-l="Pick Heroku when">An existing app runs well and you don't want to manage servers</td></tr><tr><th scope="row"><a href="aws.html"><span class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a></th>
+        <td data-l="Pick VPS when">You run a few apps and want a simple fixed price</td><td data-l="Pick AWS when">You need autoscaling, several regions and managed services</td></tr><tr><th scope="row"><a href="oracle-cloud.html"><span class="code" aria-hidden="true">H<b>19</b></span><span>Oracle Cloud</span></a></th>
+        <td data-l="Pick VPS when">You need a stable machine with a fixed price and support</td><td data-l="Pick Oracle Cloud when">You are learning on a free machine and accept that it may be reclaimed</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using a VPS</h2>
+  <section class="lesson"><h2>First steps</h2><p>Create a sudo user, sign in with a key, enable the firewall and automatic security updates. Allow SSH before turning the firewall on, or you'll lock yourself out.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adduser deploy &amp;&amp; usermod -aG sudo deploy
+rsync --archive --chown=deploy:deploy ~/.ssh /home/deploy
+ufw allow <i class="t">OpenSSH</i> &amp;&amp; ufw allow <i class="n">80</i>,<i class="n">443</i>/tcp &amp;&amp; ufw enable
+apt install unattended-upgrades</code></pre></figure></section><section class="lesson"><h2>Running an app with systemd</h2><p>systemd restarts the app after a crash or reboot. Let the app listen on <code>127.0.0.1</code> and a reverse proxy handle HTTPS.</p><figure><figcaption>VPS</figcaption><pre tabindex="0"><code><i class="c"># /etc/systemd/system/shop.service</i>
+[<i class="t">Unit</i>]
+<i class="t">After</i>=network-online.target
+[<i class="t">Service</i>]
+<i class="t">User</i>=deploy
+<i class="t">WorkingDirectory</i>=/srv/shop
+<i class="t">EnvironmentFile</i>=/etc/shop.env
+<i class="t">ExecStart</i>=/usr/bin/node server.js
+<i class="t">Restart</i>=on-failure
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=multi-user.target</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo systemctl daemon-reload
+sudo systemctl enable --now shop
+journalctl -u shop -f</code></pre></figure></section><section class="lesson"><h2>Backups and monitoring</h2><p>Keep backups somewhere other than the server and test restoring them. A full disk is the most common failure.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>df -h &amp;&amp; du -xh / --max-depth=<i class="n">2</i> <i class="n">2</i>>/dev/<i class="k">null</i> | sort -h | tail
+free -h
+restic -r s3:s3.amazonaws.com/shop-backup backup /srv/shop /<i class="k">var</i>/backups
+restic -r s3:s3.amazonaws.com/shop-backup restore latest --target /tmp/restore</code></pre></figure></section>
+      <nav class="turn"><a href="coolify.html">Previous station<b>Coolify</b></a><a href="aws.html">Next station<b>AWS</b></a></nav></div>
+</article>
+</body>
+</html>

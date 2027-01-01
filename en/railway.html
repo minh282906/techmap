@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railway | Tech map</title>
+  <meta name="description" content="Snap an app and a database together like blocks.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/railway.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/railway.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/railway.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Railway | Tech map">
+  <meta property="og:description" content="Snap an app and a database together like blocks.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/railway.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Railway</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Railway</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/railway/railway-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レイルウェイ</p>
+      <p class="lead">Snap an app and a database together like blocks.</p>
+<p class="open-app"><a href="../?lang=en#doc-railway">Open this station on the tech map</a> <a href="../ga/railway.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Drop a repo, a database and a cache onto one canvas and they connect. You pay for what you actually use.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Railway</a><p>Deploying from the CLI; Connecting a database; Configuration in the repo</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each service is its own container, talking over a private network. Reference variables take values from other services, so the app stays right if the database address changes.</p></section>
+      <section><h2>In practice</h2><p>Set a spending limit at the start. Use private addresses between services to avoid traffic fees. Each branch can have its own environment.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Quick prototypes and projects with several small parts.</dd></div><div><dt>Avoid it when</dt><dd>Entirely free: Render or Cloudflare.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>See the whole system on one screen</li><li>Add PostgreSQL or Redis in one click</li><li>Detects your language and builds it</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No lasting free plan</li><li>Costs are hard to predict for memory-hungry apps</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Platform as a service</dd></div><div><dt>License</dt><dd>Paid service, charged by usage</dd></div><div><dt>Technical keywords</dt><dd>project canvas, service, Railpack, private networking, reference variable, volume, environment, usage-based pricing</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.railway.com" target="_blank" rel="noopener">docs.railway.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Railway when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Pick Railway when">Several services shown on a canvas</td><td data-l="Pick Render when">A free plan and fixed prices</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Railway</h2>
+  <section class="lesson"><h2>Deploying from the CLI</h2><p><code>railway up</code> sends the current folder.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @railway/cli
+railway login
+railway init
+railway up
+railway domain
+railway logs</code></pre></figure></section><section class="lesson"><h2>Connecting a database</h2><p>Write a reference variable in the app's Variables.</p><figure><figcaption>Railway</figcaption><pre tabindex="0"><code>DATABASE_URL=${{Postgres.DATABASE_URL}}
+REDIS_URL=${{Redis.REDIS_URL}}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="c"># run locally with the same variables</i>
+railway run npm run dev</code></pre></figure></section><section class="lesson"><h2>Configuration in the repo</h2><p><code>railway.json</code> lives with your code.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://railway.com/railway.schema.json"</i>,
+  <i class="s">"deploy"</i>: {
+    <i class="s">"startCommand"</i>: <i class="s">"npm start"</i>,
+    <i class="s">"preDeployCommand"</i>: [<i class="s">"npm run migrate"</i>],
+    <i class="s">"healthcheckPath"</i>: <i class="s">"/healthz"</i>,
+    <i class="s">"restartPolicyType"</i>: <i class="s">"ON_FAILURE"</i>
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="render.html">Previous station<b>Render</b></a><a href="fly-io.html">Next station<b>Fly.io</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solidity | Tech map</title>
+  <meta name="description" content="The language for programs that run on the Ethereum blockchain.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/solidity.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/solidity.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Solidity | Tech map">
+  <meta property="og:description" content="The language for programs that run on the Ethereum blockchain.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/solidity.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Solidity</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Solidity</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidity/solidity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ソリディティ</p>
+      <p class="lead">The language for programs that run on the Ethereum blockchain.</p>
+<p class="open-app"><a href="../?lang=en#doc-solidity">Open this station on the tech map</a> <a href="../ga/solidity.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Statically typed and compiled to EVM bytecode for Ethereum and compatible chains. Every instruction costs gas, and contracts are nearly immutable once deployed.</p>
+      <section><h2>History</h2><p>Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>A first contract; Data types; Structs, mappings, arrays; storage, memory, calldata</p></li><li><a class="" href="#chuong-2">Functions and permissions</a><p>Functions and visibility; Checks and errors; Events; Inheritance and interfaces</p></li><li><a class="" href="#chuong-3">Money and security</a><p>Receiving and sending ETH; Reentrancy; Common security mistakes</p></li><li><a class="" href="#chuong-4">Tools</a><p>Testing with Foundry; Calling from the web</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Development, testing</dt><dd>Foundry tests in Solidity, Hardhat in TypeScript, and Remix runs in the browser.</dd></div><div><dt>Contract libraries</dt><dd>OpenZeppelin and Solady.</dd></div><div><dt>Security checks</dt><dd>Slither for static analysis, Echidna for fuzzing.</dd></div><div><dt>Connecting to the web</dt><dd>viem, wagmi and ethers.</dd></div><div><dt>Off-chain data</dt><dd>Chainlink provides prices and randomness, and The Graph answers queries.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A contract has persistent storage in 32-byte slots, and storage access is the main gas cost. A failing transaction reverts every change. The ABI defines how clients encode calls.</p></section>
+      <section><h2>In practice</h2><p>Follow checks-effects-interactions to avoid reentrancy. Fuzz test, try a testnet and get an independent audit before holding real assets.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Tokens, DeFi and on-chain logic that needs transparency.</dd></div><div><dt>Avoid it when</dt><dd>Apps that don't need decentralised consensus.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The standard of the EVM world</li><li>Good tooling: Foundry and Hardhat</li><li>Audited OpenZeppelin libraries</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Post-deployment bugs are hard to fix and cost real money</li><li>Gas constrains design</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Smart contract language for the EVM</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>EVM, gas, ABI, ERC-20, Foundry, Hardhat, reentrancy</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://soliditylang.org" target="_blank" rel="noopener">soliditylang.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Solidity when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Pick Solidity when">You write smart contracts for Ethereum and EVM chains</td><td data-l="Pick Rust when">You write Solana programs, or software outside blockchains</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>A first contract</h2><p>Solidity writes smart contracts for the EVM: Ethereum and compatible chains such as Base, Arbitrum and Polygon. A deployed contract can't be edited, and every write costs gas. The quickest way to learn is Remix, which runs in the browser.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// SPDX-License-Identifier: MIT</i>
+<i class="k">pragma</i> <i class="k">solidity</i> ^<i class="n">0.8.24</i>;
+<i class="k">contract</i> <i class="t">Counter</i> {
+    <i class="k">uint256</i> <i class="k">public</i> count;
+    <i class="k">function</i> <i class="f">increment</i>() <i class="k">external</i> {
+        count += <i class="n">1</i>;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Data types</h2><p>There are no floating-point numbers: money is counted in the smallest unit, and <code>1 ether</code> is <code>10^18</code> wei. Unassigned variables are 0. Since 0.8, overflow makes the transaction fail.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Types</i> {
+    <i class="k">uint256</i> <i class="k">public</i> total = <i class="n">100</i>;       <i class="c">// 0 to 2^256 - 1</i>
+    <i class="k">int256</i> <i class="k">public</i> delta = -<i class="n">5</i>;
+    <i class="k">bool</i> <i class="k">public</i> open = <i class="k">true</i>;
+    <i class="k">address</i> <i class="k">public</i> owner = msg.sender;
+    <i class="k">bytes32</i> <i class="k">public</i> id = <i class="f">keccak256</i>(<i class="s">"order-1"</i>);
+    string <i class="k">public</i> name = <i class="s">"Shop"</i>;
+    <i class="k">uint256</i> <i class="k">public</i> <i class="k">constant</i> FEE = <i class="n">0.01</i> ether;
+    <i class="k">uint256</i> <i class="k">public</i> <i class="k">immutable</i> startedAt = block.timestamp;
+    <i class="k">enum</i> <i class="t">Status</i> { <i class="t">Pending</i>, <i class="t">Paid</i>, <i class="t">Shipped</i> }
+    <i class="t">Status</i> <i class="k">public</i> status = <i class="t">Status</i>.<i class="t">Paid</i>;
+}</code></pre></figure></section><section class="lesson"><h2>Structs, mappings, arrays</h2><p>A <code>mapping</code> looks up by key, but can't be iterated or counted. Avoid looping over an unbounded array, since it may run out of gas and get stuck forever.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Orders</i> {
+    <i class="k">struct</i> <i class="t">Order</i> {
+        <i class="k">address</i> buyer;
+        <i class="k">uint96</i> amount;
+        <i class="k">bool</i> paid;
+    }
+    <i class="t">Order</i>[] <i class="k">public</i> orders;
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">uint256</i>) <i class="k">public</i> spent;
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">bool</i>)) <i class="k">public</i> trusted;
+    <i class="k">function</i> <i class="f">add</i>(<i class="k">uint96</i> amount) <i class="k">external</i> <i class="k">returns</i> (<i class="k">uint256</i> id) {
+        id = orders.length;
+        orders.<i class="f">push</i>(<i class="f">Order</i>({buyer: msg.sender, amount: amount, paid: <i class="k">false</i>}));
+        spent[msg.sender] += amount;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>storage, memory, calldata</h2><p><code>storage</code> lives on the blockchain and is very expensive to write. <code>memory</code> is temporary for the call. <code>calldata</code> is read-only input and the cheapest for <code>external</code> functions.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Locations</i> {
+    <i class="k">uint256</i>[] <i class="k">private</i> items;
+    <i class="k">function</i> <i class="f">sum</i>(<i class="k">uint256</i>[] <i class="k">calldata</i> input) <i class="k">external</i> <i class="k">pure</i> <i class="k">returns</i> (<i class="k">uint256</i> total) {
+        <i class="k">for</i> (<i class="k">uint256</i> i = <i class="n">0</i>; i &lt; input.length; i++) total += input[i];
+    }
+    <i class="k">function</i> <i class="f">firstToZero</i>() <i class="k">external</i> {
+        <i class="k">uint256</i>[] <i class="k">storage</i> ref = items;    <i class="c">// points at the real data</i>
+        ref[<i class="n">0</i>] = <i class="n">0</i>;
+    }
+    <i class="k">function</i> <i class="f">copyFirst</i>() <i class="k">external</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">uint256</i>[] <i class="k">memory</i> copy = items;    <i class="c">// full copy, changes are lost</i>
+        copy[<i class="n">0</i>] = <i class="n">0</i>;
+        <i class="k">return</i> items[<i class="n">0</i>];
+    }
+}</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Functions and permissions</h2>
+  <section class="lesson"><h2>Functions and visibility</h2><p><code>external</code> is called from outside, <code>public</code> from both, <code>internal</code> includes derived contracts and <code>private</code> only this one. <code>view</code> only reads and <code>pure</code> touches no state. <code>private</code> hides nothing: anyone can read storage on the chain.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Pricing</i> {
+    <i class="k">uint256</i> <i class="k">private</i> base = <i class="n">100</i>;
+    <i class="k">function</i> <i class="f">price</i>(<i class="k">uint256</i> qty) <i class="k">public</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">return</i> <i class="f">_discount</i>(base * qty, qty);
+    }
+    <i class="k">function</i> <i class="f">_discount</i>(<i class="k">uint256</i> total, <i class="k">uint256</i> qty) <i class="k">internal</i> <i class="k">pure</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
+        <i class="k">return</i> qty >= <i class="n">10</i> ? (total * <i class="n">90</i>) / <i class="n">100</i> : total;   <i class="c">// multiply before dividing</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Checks and errors</h2><p><code>require</code> and <code>revert</code> cancel the whole transaction and undo every change. Custom errors use less gas than text messages. A <code>modifier</code> reuses a condition across functions.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Vault</i> {
+    <i class="k">error</i> <i class="f">NotOwner</i>(<i class="k">address</i> caller);
+    <i class="k">error</i> <i class="f">TooMuch</i>(<i class="k">uint256</i> asked, <i class="k">uint256</i> available);
+    <i class="k">address</i> <i class="k">public</i> <i class="k">immutable</i> owner = msg.sender;
+    <i class="k">uint256</i> <i class="k">public</i> limit = <i class="n">10</i> ether;
+    <i class="k">modifier</i> <i class="f">onlyOwner</i>() {
+        <i class="k">if</i> (msg.sender != owner) <i class="k">revert</i> <i class="f">NotOwner</i>(msg.sender);
+        _;
+    }
+    <i class="k">function</i> <i class="f">setLimit</i>(<i class="k">uint256</i> value) <i class="k">external</i> onlyOwner {
+        <i class="f">require</i>(value > <i class="n">0</i>, <i class="s">"limit is zero"</i>);
+        <i class="k">if</i> (value > <i class="n">100</i> ether) <i class="k">revert</i> <i class="f">TooMuch</i>(value, <i class="n">100</i> ether);
+        limit = value;
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Events</h2><p>Events write logs for outside applications to follow. They cost far less than storage, but contracts can't read them back. <code>indexed</code> parameters can be filtered, up to three.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Shop</i> {
+    <i class="k">event</i> <i class="f">Purchased</i>(<i class="k">address</i> indexed buyer, <i class="k">uint256</i> indexed itemId, <i class="k">uint256</i> price);
+    <i class="k">function</i> <i class="f">buy</i>(<i class="k">uint256</i> itemId) <i class="k">external</i> <i class="k">payable</i> {
+        <i class="k">emit</i> <i class="f">Purchased</i>(msg.sender, itemId, msg.value);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Inheritance and interfaces</h2><p>Inherit with <code>is</code>; only <code>virtual</code> functions can be overridden. Interfaces are used to call other contracts. Don't write tokens or access control from scratch; inherit from the well-reviewed OpenZeppelin.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {ERC20} <i class="k">from</i> <i class="s">"@openzeppelin/contracts/token/ERC20/ERC20.sol"</i>;
+<i class="k">import</i> {<i class="t">Ownable</i>} <i class="k">from</i> <i class="s">"@openzeppelin/contracts/access/Ownable.sol"</i>;
+<i class="k">contract</i> <i class="t">Points</i> <i class="k">is</i> ERC20, <i class="t">Ownable</i> {
+    <i class="f">constructor</i>() <i class="f">ERC20</i>(<i class="s">"Points"</i>, <i class="s">"PTS"</i>) <i class="f">Ownable</i>(msg.sender) {
+        <i class="f">_mint</i>(msg.sender, <i class="n">1_000</i> * <i class="n">10</i> ** <i class="f">decimals</i>());
+    }
+    <i class="k">function</i> <i class="f">mint</i>(<i class="k">address</i> to, <i class="k">uint256</i> amount) <i class="k">external</i> onlyOwner {
+        <i class="f">_mint</i>(to, amount);
+    }
+}
+<i class="k">interface</i> IPrice {
+    <i class="k">function</i> <i class="f">latest</i>() <i class="k">external</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>);
+}</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Money and security</h2>
+  <section class="lesson"><h2>Receiving and sending ETH</h2><p>Functions that take money must be <code>payable</code>, with the amount in <code>msg.value</code>. Send with <code>call</code> and always check the result. Let users withdraw for themselves instead of pushing payments to many people.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Bank</i> {
+    <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">uint256</i>) <i class="k">public</i> balances;
+    <i class="f">receive</i>() <i class="k">external</i> <i class="k">payable</i> {
+        balances[msg.sender] += msg.value;
+    }
+    <i class="k">function</i> <i class="f">withdraw</i>(<i class="k">uint256</i> amount) <i class="k">external</i> {
+        <i class="f">require</i>(balances[msg.sender] >= amount, <i class="s">"not enough"</i>);
+        balances[msg.sender] -= amount;                      <i class="c">// update first</i>
+        (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);    <i class="c">// then send</i>
+        <i class="f">require</i>(ok, <i class="s">"send failed"</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Reentrancy</h2><p>When you send money to a contract, it can call back into your function before it finishes. If the balance hasn't been reduced yet, it withdraws repeatedly. The right order is check, update state, then call out; add <code>ReentrancyGuard</code> for safety.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// WRONG: sends before updating the balance</i>
+<i class="k">function</i> <i class="f">withdrawAll</i>() <i class="k">external</i> {
+    <i class="k">uint256</i> amount = balances[msg.sender];
+    (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);
+    <i class="f">require</i>(ok);
+    balances[msg.sender] = <i class="n">0</i>;
+}
+<i class="c">// RIGHT</i>
+<i class="k">function</i> <i class="f">withdrawAllSafe</i>() <i class="k">external</i> nonReentrant {
+    <i class="k">uint256</i> amount = balances[msg.sender];
+    balances[msg.sender] = <i class="n">0</i>;
+    (<i class="k">bool</i> ok, ) = msg.sender.call{value: amount}(<i class="s">""</i>);
+    <i class="f">require</i>(ok, <i class="s">"send failed"</i>);
+}</code></pre></figure></section><section class="lesson"><h2>Common security mistakes</h2><p>Contracts hold real money, so get an independent audit before launch. Common mistakes are missing access control, authenticating with <code>tx.origin</code>, taking randomness from block data and trusting the price from a single exchange.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// WRONG: a malicious contract in the middle passes this check</i>
+<i class="f">require</i>(tx.origin == owner);
+<i class="c">// RIGHT</i>
+<i class="f">require</i>(msg.sender == owner);
+<i class="c">// WRONG: block producers can influence this</i>
+<i class="k">uint256</i> winner = <i class="f">uint256</i>(<i class="f">keccak256</i>(abi.<i class="f">encode</i>(block.timestamp))) % players.length;
+<i class="c">// RIGHT: use a verifiable random function such as Chainlink VRF</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Tools</h2>
+  <section class="lesson"><h2>Testing with Foundry</h2><p>Foundry writes tests in Solidity itself and runs fast. A test function with parameters is tried with many random values. Hardhat is the choice if you prefer tests in TypeScript.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {<i class="t">Test</i>} <i class="k">from</i> <i class="s">"forge-std/Test.sol"</i>;
+<i class="k">import</i> {<i class="t">Bank</i>} <i class="k">from</i> <i class="s">"../src/Bank.sol"</i>;
+<i class="k">contract</i> <i class="t">BankTest</i> <i class="k">is</i> <i class="t">Test</i> {
+    <i class="t">Bank</i> bank = <i class="k">new</i> <i class="f">Bank</i>();
+    <i class="k">address</i> user = <i class="f">makeAddr</i>(<i class="s">"user"</i>);
+    <i class="k">function</i> <i class="f">testFuzz_DepositThenWithdraw</i>(<i class="k">uint96</i> amount) <i class="k">public</i> {
+        vm.<i class="f">deal</i>(user, amount);
+        vm.<i class="f">startPrank</i>(user);
+        (<i class="k">bool</i> ok, ) = <i class="f">address</i>(bank).call{value: amount}(<i class="s">""</i>);
+        <i class="f">assertTrue</i>(ok);
+        bank.<i class="f">withdraw</i>(amount);
+        <i class="f">assertEq</i>(user.balance, amount);
+    }
+    <i class="k">function</i> <i class="f">test_RevertWhen_NotEnough</i>() <i class="k">public</i> {
+        vm.<i class="f">expectRevert</i>(<i class="s">"not enough"</i>);
+        bank.<i class="f">withdraw</i>(<i class="n">1</i>);
+    }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>forge init shop
+forge test -vvv
+anvil                    <i class="c"># local test chain</i></code></pre></figure></section><section class="lesson"><h2>Calling from the web</h2><p>A web page talks to a contract through its address and ABI. The common libraries are viem and ethers. Reads are free, while writes must be signed in the user's wallet. Try a testnet such as Sepolia first.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> { createPublicClient, createWalletClient, custom, http, parseEther } <i class="k">from</i> <i class="s">"viem"</i>;
+<i class="k">import</i> { sepolia } <i class="k">from</i> <i class="s">"viem/chains"</i>;
+<i class="k">const</i> reader = <i class="f">createPublicClient</i>({ chain: sepolia, transport: <i class="f">http</i>() });
+<i class="k">const</i> balance = <i class="k">await</i> reader.<i class="f">readContract</i>({
+  <i class="k">address</i>, abi, functionName: <i class="s">"balances"</i>, args: [user],
+});
+<i class="k">const</i> wallet = <i class="f">createWalletClient</i>({ chain: sepolia, transport: <i class="f">custom</i>(window.ethereum) });
+<i class="k">const</i> [account] = <i class="k">await</i> wallet.<i class="f">requestAddresses</i>();
+<i class="k">const</i> hash = <i class="k">await</i> wallet.<i class="f">writeContract</i>({
+  <i class="k">address</i>, abi, functionName: <i class="s">"withdraw"</i>, args: [<i class="f">parseEther</i>(<i class="s">"0.1"</i>)], account,
+});
+<i class="k">await</i> reader.<i class="f">waitForTransactionReceipt</i>({ hash });</code></pre></figure></section>
+      <nav class="turn"><a href="cpp.html">Previous station<b>C++</b></a><a href="markdown.html">Next station<b>Markdown</b></a></nav></div>
+</article>
+</body>
+</html>

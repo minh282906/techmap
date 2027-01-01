@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phaser | Tech map</title>
+  <meta name="description" content="Make 2D games that play right in the browser.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/phaser.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/phaser.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/phaser.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Phaser | Tech map">
+  <meta property="og:description" content="Make 2D games that play right in the browser.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/phaser.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">Phaser</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Phaser</h1><img class="logo" src="../icons/phaser.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フェイザー</p>
+      <p class="lead">Make 2D games that play right in the browser.</p>
+<p class="open-app"><a href="../?lang=en#doc-phaser">Open this station on the tech map</a> <a href="../ga/phaser.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A 2D framework on WebGL or Canvas with a scene manager, loader, tweens, input and physics (Arcade, Matter). Written in JavaScript or TypeScript.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Phaser</a><p>Scenes; Collisions and groups; Scaling</p></li></ol></section>
+      <section><h2>How it works</h2><p>Phaser runs a game loop on requestAnimationFrame and draws with WebGL or Canvas. Each scene has three main functions: preload loads assets, create builds objects and update runs every frame.</p></section>
+      <section><h2>In practice</h2><p>Pack images into a texture atlas to cut draw calls. Browsers only play audio after a user interaction, so add a tap-to-start screen.</p></section>
+      <section><h2>Example</h2><figure><figcaption>game.js</figcaption><pre tabindex="0"><code><i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({
+  type: <i class="t">Phaser</i>.AUTO,
+  width: <i class="n">480</i>,
+  height: <i class="n">320</i>,
+  physics: { <i class="k">default</i>: <i class="s">"arcade"</i> },
+  scene: {
+    <i class="f">preload</i>() { <i class="k">this</i>.load.<i class="f">image</i>(<i class="s">"hero"</i>, <i class="s">"hero.png"</i>); },
+    <i class="f">create</i>() { <i class="k">this</i>.hero = <i class="k">this</i>.physics.add.<i class="f">sprite</i>(<i class="n">100</i>, <i class="n">100</i>, <i class="s">"hero"</i>); },
+  },
+});</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Casual web games, playable ads and games embedded in pages.</dd></div><div><dt>Avoid it when</dt><dd>3D, or native games needing high performance.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs in the browser with no install</li><li>Fits web toolchains and TypeScript</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>2D only</li><li>No visual editor in the framework itself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>HTML5 game framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>WebGL, Canvas, game loop, sprite sheet, tilemap, Arcade Physics, scene</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://phaser.io" target="_blank" rel="noopener">phaser.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Phaser when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bevy.html"><span class="code" aria-hidden="true">G<b>07</b></span><span>Bevy</span></a></th>
+        <td data-l="Pick Phaser when">You write JavaScript and run in the browser</td><td data-l="Pick Bevy when">You simulate many entities and need native speed</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick Phaser when">You make light games embedded in web pages</td><td data-l="Pick Godot when">You target desktop or mobile and want an editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Phaser</h2>
+  <section class="lesson"><h2>Scenes</h2><p>Each scene has <code>preload</code> for assets, <code>create</code> to build the level and <code>update</code> for every frame.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Play</i> <i class="k">extends</i> <i class="t">Phaser</i>.<i class="t">Scene</i> {
+  <i class="f">preload</i>() { <i class="k">this</i>.load.<i class="f">image</i>(<i class="s">"ship"</i>, <i class="s">"ship.png"</i>); }
+  <i class="f">create</i>() {
+    <i class="k">this</i>.ship = <i class="k">this</i>.physics.add.<i class="f">image</i>(<i class="n">400</i>, <i class="n">300</i>, <i class="s">"ship"</i>).<i class="f">setCollideWorldBounds</i>(<i class="k">true</i>);
+    <i class="k">this</i>.keys = <i class="k">this</i>.input.keyboard.<i class="f">createCursorKeys</i>();
+  }
+  <i class="f">update</i>() {
+    <i class="k">const</i> { left, right } = <i class="k">this</i>.keys;
+    <i class="k">this</i>.ship.<i class="f">setVelocityX</i>(left.isDown ? -<i class="n">200</i> : right.isDown ? <i class="n">200</i> : <i class="n">0</i>);
+  }
+}
+<i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({ width: <i class="n">800</i>, height: <i class="n">600</i>, physics: { <i class="k">default</i>: <i class="s">"arcade"</i> }, scene: <i class="t">Play</i> });</code></pre></figure></section><section class="lesson"><h2>Collisions and groups</h2><p><code>collider</code> makes bodies block each other and <code>overlap</code> only reports contact. Groups recycle sprites, which suits bullets.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">this</i>.bullets = <i class="k">this</i>.physics.add.<i class="f">group</i>({ defaultKey: <i class="s">"bullet"</i>, maxSize: <i class="n">30</i> });
+<i class="k">this</i>.physics.add.<i class="f">overlap</i>(<i class="k">this</i>.bullets, <i class="k">this</i>.enemies, (bullet, enemy) => {
+  bullet.<i class="f">disableBody</i>(<i class="k">true</i>, <i class="k">true</i>);
+  enemy.<i class="f">destroy</i>();
+  <i class="k">this</i>.score.<i class="f">setText</i>(<i class="s">`Score: ${this.points += 10}`</i>);
+});
+<i class="k">this</i>.bullets.<i class="f">get</i>(<i class="k">this</i>.ship.x, <i class="k">this</i>.ship.y)?.<i class="f">enableBody</i>(<i class="k">true</i>, <i class="k">this</i>.ship.x, <i class="k">this</i>.ship.y, <i class="k">true</i>, <i class="k">true</i>).<i class="f">setVelocityY</i>(-<i class="n">400</i>);</code></pre></figure></section><section class="lesson"><h2>Scaling</h2><p><code>Scale.FIT</code> keeps the aspect ratio on any screen. Browsers block sound until the first interaction, so start music after a tap.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">new</i> <i class="t">Phaser</i>.<i class="f">Game</i>({
+  scale: { mode: <i class="t">Phaser</i>.<i class="t">Scale</i>.FIT, autoCenter: <i class="t">Phaser</i>.<i class="t">Scale</i>.CENTER_BOTH, width: <i class="n">800</i>, height: <i class="n">600</i> },
+  scene: [<i class="t">Menu</i>, <i class="t">Play</i>]
+});</code></pre></figure></section>
+      <nav class="turn"><a href="roblox.html">Previous station<b>Roblox Studio</b></a><a href="bevy.html">Next station<b>Bevy</b></a></nav></div>
+</article>
+</body>
+</html>

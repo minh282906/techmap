@@ -6,9 +6,11 @@
   <title>Google Play Console | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi nộp app để người dùng Android tải về.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/google-play.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/google-play.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/google-play.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Google Play Console">
+  <meta property="og:title" content="Google Play Console | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi nộp app để người dùng Android tải về.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/google-play.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Google Play Console</h1><img class="logo" src="../icons/google-play.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">グーグルプレイ</p>
       <p class="lead">Nơi nộp app để người dùng Android tải về.</p>
-<p class="open-app"><a href="../#doc-google-play">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-google-play">Mở ga này trên bản đồ công nghệ</a> <a href="../en/google-play.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Phân phối AAB, Play App Signing giữ app signing key, sinh split APK theo thiết bị. Có track internal, closed, open, production và staged rollout. Theo dõi qua Android vitals.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên Google Play</a><p>Chuẩn bị; Các track và phát hành dần; Lý do hay bị từ chối</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bạn tải lên một AAB, Google Play tạo APK tối ưu cho từng thiết bị và ký bằng key do Play App Signing giữ. Bản phát hành đi qua các track: internal, closed, open rồi production, và có thể phát hành theo phần trăm.</p></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Google Play Console khi">App chạy trên điện thoại Android</td><td data-l="Chọn Microsoft Store khi">App chạy trên máy Windows</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Phát hành trên Google Play</h2>
-<section class="lesson"><h2>Chuẩn bị</h2><p>Phí đăng ký 25 USD, trả một lần. Tài khoản cá nhân mới phải thử kín với một nhóm người dùng trong 14 ngày trước khi ra production, nên tính thời gian này vào kế hoạch.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./gradlew bundleRelease
+  <section class="lesson"><h2>Chuẩn bị</h2><p>Phí đăng ký 25 USD, trả một lần. Tài khoản cá nhân mới phải thử kín với một nhóm người dùng trong 14 ngày trước khi ra production, nên tính thời gian này vào kế hoạch.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./gradlew bundleRelease
 bundletool build-apks --bundle=app-release.aab --output=app.apks --connected-device
 bundletool install-apks --apks=app.apks</code></pre></figure></section><section class="lesson"><h2>Các track và phát hành dần</h2><p>Đi từ internal, closed, open rồi tới production. Phát hành cho một phần nhỏ người dùng trước, có lỗi thì dừng lại. Không quay về bản cũ được, phải đăng bản mới có <code>versionCode</code> cao hơn.</p><figure><figcaption>Google Play Console</figcaption><pre tabindex="0"><code>internal   up to 100 testers, minutes to appear
 closed     invited testers

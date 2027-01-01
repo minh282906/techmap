@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GCC | Tech map</title>
+  <meta name="description" content="Translates C code into programs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gcc.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gcc.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gcc.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GCC | Tech map">
+  <meta property="og:description" content="Translates C code into programs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gcc.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">GCC</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GCC</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/gcc/gcc-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジーシーシー</p>
+      <p class="lead">Translates C code into programs.</p>
+<p class="open-app"><a href="../?lang=en#doc-gcc">Open this station on the tech map</a> <a href="../ga/gcc.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Turns C, C++ and Fortran code into programs. Included or one command away on Linux; on Windows you get it through MSYS2. The Linux kernel is built with it.</p>
+      <section><h2>History</h2><p>Richard Stallman released it in 1987 as the GNU C Compiler. As languages were added, the name came to mean GNU Compiler Collection.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GCC</a><p>Compiling and running; Seeing each step; Catching memory errors</p></li></ol></section>
+      <section><h2>How it works</h2><p>Code becomes a program in four steps: handle #include and #define lines, translate to assembly, turn that into object files, then the linker joins them with libraries.</p></section>
+      <section><h2>In practice</h2><p>Always use -Wall -Wextra. While learning, add -g -fsanitize=address,undefined to catch pointer mistakes (on Linux and macOS). Use -O2 for releases. "Undefined reference" means a file or library was missing at linking.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning C and C++, building on Linux, embedded work.</dd></div><div><dt>Avoid it when</dt><dd>Windows apps using Microsoft libraries: MSVC in Visual Studio.</dd></div><div><dt>Note</dt><dd>gcc is for C, g++ for C++ and gfortran for Fortran.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Supports a great many chips</li><li>Strong optimisation</li><li>Free and documented everywhere</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long, hard-to-read C++ errors</li><li>Needs MSYS2 on Windows</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiler collection</dd></div><div><dt>License</dt><dd>GPL-3.0 (with the runtime exception)</dd></div><div><dt>Technical keywords</dt><dd>preprocessor, object file, linker, -O2, -Wall, -g, sanitizer, assembly, libstdc++, cross-compile, GDB</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://gcc.gnu.org/onlinedocs/" target="_blank" rel="noopener">gcc.gnu.org/onlinedocs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GCC when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="llvm.html"><span class="code" aria-hidden="true">Q<b>04</b></span><span>LLVM, Clang</span></a></th>
+        <td data-l="Pick GCC when">Linux, embedded, many chips</td><td data-l="Pick LLVM, Clang when">macOS, clear errors, extra tools</td></tr><tr><th scope="row"><a href="cmake.html"><span class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Pick GCC when">Compiles the code</td><td data-l="Pick CMake when">Steers the compiler for larger projects</td></tr><tr><th scope="row"><a href="msys2.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></th>
+        <td data-l="Pick GCC when">The compiler itself</td><td data-l="Pick MSYS2 when">Where Windows users get it</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GCC</h2>
+  <section class="lesson"><h2>Compiling and running</h2><p><code>-o</code> names the output. Without it you get <code>a.out</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -<i class="t">Wall</i> -<i class="t">Wextra</i> -g main.c -o main
+./main
+g++ -std=c++<i class="n">20</i> -<i class="t">Wall</i> main.cpp -o main</code></pre></figure></section><section class="lesson"><h2>Seeing each step</h2><p>Stop at each stage to see what happens.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -E main.c -o main.i    <i class="c"># after #include and #define</i>
+gcc -S main.c -o main.s    <i class="c"># assembly</i>
+gcc -c main.c -o main.o    <i class="c"># object file</i>
+gcc main.o util.o -lm -o main    <i class="c"># link, with the maths library</i></code></pre></figure></section><section class="lesson"><h2>Catching memory errors</h2><p>The program stops at the mistake and names the line.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    <i class="k">int</i> a[<i class="n">3</i>] = {<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>};
+    <i class="k">int</i> i = <i class="n">3</i>;
+    <i class="f">printf</i>(<i class="s">"%d\n"</i>, a[i]);   <i class="c">/* one past the end */</i>
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -g -fsanitize=address,<i class="k">undefined</i> bug.c -o bug
+./bug</code></pre></figure></section>
+      <nav class="turn"><a href="gradle.html">Previous station<b>Gradle</b></a><a href="llvm.html">Next station<b>LLVM, Clang</b></a></nav></div>
+</article>
+</body>
+</html>

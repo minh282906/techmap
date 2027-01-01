@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pytest | Tech map</title>
+  <meta name="description" content="Checks automatically that Python code works, and shows exactly where it doesn't.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pytest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pytest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pytest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="pytest | Tech map">
+  <meta property="og:description" content="Checks automatically that Python code works, and shows exactly where it doesn't.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pytest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">pytest</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pytest</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pytest/pytest-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パイテスト</p>
+      <p class="lead">Checks automatically that Python code works, and shows exactly where it doesn't.</p>
+<p class="open-app"><a href="../?lang=en#doc-pytest">Open this station on the tech map</a> <a href="../ga/pytest.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write tests as functions with plain `assert`; failures print both sides. Fixtures prepare data and clean up, and parametrize runs one test over many inputs. It has a large set of plugins.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using pytest</a><p>A first test; Fixtures; Running a selection</p></li></ol></section>
+      <section><h2>How it works</h2><p>pytest finds <code>test_*.py</code> files and rewrites <code>assert</code> at import so it can show intermediate values. Fixtures are passed in by parameter name, and code after <code>yield</code> runs when the test ends.</p></section>
+      <section><h2>In practice</h2><p>Keep shared fixtures in <code>conftest.py</code>. Tests must not depend on their order. Use <code>tmp_path</code> and <code>monkeypatch</code> rather than touching real files or environment variables. Run it in CI with <code>-q</code>.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Testing any Python project, from libraries to APIs.</dd></div><div><dt>Avoid it when</dt><dd>Small scripts that want no dependencies: the built-in `unittest`.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Short syntax, no classes required</li><li>Detailed failure messages</li><li>Plugins for Django, asyncio and coverage</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Deeply nested fixtures are hard to trace</li><li>A separate package, not built into Python</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python test framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>fixture, parametrize, conftest.py, marker, monkeypatch, coverage</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pytest.org" target="_blank" rel="noopener">pytest.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick pytest when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jest.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>Jest</span></a></th>
+        <td data-l="Pick pytest when">Your code is Python</td><td data-l="Pick Jest when">Your code is JavaScript or TypeScript</td></tr><tr><th scope="row"><a href="junit.html"><span class="code" aria-hidden="true">Q<b>18</b></span><span>JUnit</span></a></th>
+        <td data-l="Pick pytest when">Python</td><td data-l="Pick JUnit when">Java and Kotlin</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using pytest</h2>
+  <section class="lesson"><h2>A first test</h2><p>Files are named <code>test_*.py</code> and functions <code>test_*</code>. <code>parametrize</code> turns one function into several tests, each reported separately.</p><figure><figcaption>pytest</figcaption><pre tabindex="0"><code><i class="k">import</i> pytest
+<i class="k">def</i> <i class="f">total</i>(prices, discount=<i class="n">0</i>):
+    <i class="k">if</i> <i class="k">not</i> <i class="n">0</i> &lt;= discount &lt;= <i class="n">1</i>:
+        <i class="k">raise</i> <i class="f">ValueError</i>(<i class="s">"discount must be between 0 and 1"</i>)
+    <i class="k">return</i> <i class="f">sum</i>(prices) * (<i class="n">1</i> - discount)
+@pytest.mark.<i class="f">parametrize</i>(<i class="s">"prices, discount, expected"</i>, [
+    ([], <i class="n">0</i>, <i class="n">0</i>),
+    ([<i class="n">10</i>, <i class="n">20</i>], <i class="n">0</i>, <i class="n">30</i>),
+    ([<i class="n">100</i>], <i class="n">0.25</i>, <i class="n">75</i>),
+])
+<i class="k">def</i> <i class="f">test_total</i>(prices, discount, expected):
+    <i class="k">assert</i> <i class="f">total</i>(prices, discount) == pytest.<i class="f">approx</i>(expected)
+<i class="k">def</i> <i class="f">test_rejects_bad_discount</i>():
+    <i class="k">with</i> pytest.<i class="f">raises</i>(<i class="t">ValueError</i>, match=<i class="s">"between 0 and 1"</i>):
+        <i class="f">total</i>([<i class="n">10</i>], <i class="n">2</i>)</code></pre></figure></section><section class="lesson"><h2>Fixtures</h2><p>A test receives fixtures by parameter name. <code>tmp_path</code> is built in and gives each test its own temporary folder.</p><figure><figcaption>pytest</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">import</i> pytest
+@pytest.fixture
+<i class="k">def</i> <i class="f">cart_file</i>(tmp_path):
+    path = tmp_path / <i class="s">"cart.json"</i>
+    path.<i class="f">write_text</i>(json.<i class="f">dumps</i>({<i class="s">"items"</i>: [<i class="s">"mouse"</i>]}))
+    <i class="k">yield</i> path
+    <i class="c"># code here runs after the test, even if it failed</i>
+<i class="k">def</i> <i class="f">test_reads_cart</i>(cart_file):
+    <i class="k">assert</i> json.<i class="f">loads</i>(cart_file.<i class="f">read_text</i>())[<i class="s">"items"</i>] == [<i class="s">"mouse"</i>]</code></pre></figure></section><section class="lesson"><h2>Running a selection</h2><p>While fixing things, <code>--lf</code> reruns only the tests that just failed, which saves waiting.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pytest                   <i class="c"># everything</i>
+pytest -k discount       <i class="c"># names containing "discount"</i>
+pytest --lf              <i class="c"># only the last failures</i>
+pytest -x                <i class="c"># stop at the first failure</i></code></pre></figure></section>
+      <nav class="turn"><a href="jest.html">Previous station<b>Jest</b></a><a href="junit.html">Next station<b>JUnit</b></a></nav></div>
+</article>
+</body>
+</html>

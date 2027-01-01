@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>itch.io | Tech map</title>
+  <meta name="description" content="A free place to post small games, good for showing your first one.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/itch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/itch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/itch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="itch.io | Tech map">
+  <meta property="og:description" content="A free place to post small games, good for showing your first one.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/itch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">itch.io</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>itch.io</h1><img class="logo" src="../icons/itch.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イッチアイオー</p>
+      <p class="lead">A free place to post small games, good for showing your first one.</p>
+<p class="open-app"><a href="../?lang=en#doc-itch">Open this station on the tech map</a> <a href="../ga/itch.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Hosts HTML5, Windows, macOS, Linux and Android games. The butler CLI pushes delta patches by channel and fits into CI. You choose the revenue share.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on itch.io</a><p>Uploading an HTML5 game; butler; The page and playtests</p></li></ol></section>
+      <section><h2>How it works</h2><p>You upload game files or use the butler command-line tool, which sends only the difference between versions. HTML5 games are embedded and run on the page. Sellers set their own price and itch.io's share.</p></section>
+      <section><h2>In practice</h2><p>Web builds need index.html at the root of the zip. Unsigned Windows builds may trigger a SmartScreen warning. Use butler in CI to publish new versions automatically.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>butler push build/web username/my-game:html5
+butler push build/windows username/my-game:windows</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Prototypes, game jams, playtests and HTML5 builds.</dd></div><div><dt>Avoid it when</dt><dd>The main revenue channel for a large commercial game.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Publish at once without a long review</li><li>butler CLI pushes deltas from CI</li><li>You set the revenue share</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Far less organic traffic than Steam</li><li>No matchmaking or achievements SDK</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Indie game distribution platform</dd></div><div><dt>License</dt><dd>Service (free)</dd></div><div><dt>Technical keywords</dt><dd>butler CLI, HTML5 embed, open revenue sharing, pay-what-you-want, game jam</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://itch.io" target="_blank" rel="noopener">itch.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick itch.io when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="epic.html"><span class="code" aria-hidden="true">P<b>07</b></span><span>Epic Games Store</span></a></th>
+        <td data-l="Pick itch.io when">The game is experimental and should go up without waiting for review</td><td data-l="Pick Epic Games Store when">The game is polished and aimed at a mass market</td></tr><tr><th scope="row"><a href="steam.html"><span class="code" aria-hidden="true">P<b>08</b></span><span>Steam</span></a></th>
+        <td data-l="Pick itch.io when">You publish demos and jam games and want to set the platform's share yourself</td><td data-l="Pick Steam when">You sell commercial PC games</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on itch.io</h2>
+  <section class="lesson"><h2>Uploading an HTML5 game</h2><p>Zip the build with <code>index.html</code> at the root, upload it and choose to play in the browser. Paths must be relative and are case-sensitive.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd dist &amp;&amp; zip -r ../game.zip .</code></pre></figure></section><section class="lesson"><h2>butler</h2><p>butler pushes only differences. Use one channel per platform; its name tells itch which OS it's for.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>butler login
+butler push dist an/my-game:html5 --userversion <i class="n">1.2.0</i>
+butler push build/win an/my-game:windows
+butler status an/my-game</code></pre></figure></section><section class="lesson"><h2>The page and playtests</h2><p>Keep the page Restricted with a password or keys for closed tests. A short gameplay GIF at the top helps more than long text. Devlogs tell followers about new versions.</p></section>
+      <nav class="turn"><a href="chrome-web-store.html">Previous station<b>Chrome Web Store</b></a><a href="epic.html">Next station<b>Epic Games Store</b></a></nav></div>
+</article>
+</body>
+</html>

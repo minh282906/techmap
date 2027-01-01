@@ -6,9 +6,11 @@
   <title>pandas | Bản đồ công nghệ</title>
   <meta name="description" content="Excel trong Python: lọc, gộp, tính trên bảng dữ liệu bằng code.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/pandas.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pandas.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pandas.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="pandas">
+  <meta property="og:title" content="pandas | Bản đồ công nghệ">
   <meta property="og:description" content="Excel trong Python: lọc, gộp, tính trên bảng dữ liệu bằng code.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/pandas.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>pandas</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pandas/pandas-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">パンダス</p>
       <p class="lead">Excel trong Python: lọc, gộp, tính trên bảng dữ liệu bằng code.</p>
-<p class="open-app"><a href="../#doc-pandas">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-pandas">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pandas.html" lang="en" hreflang="en">English</a></p>
       <p class="what">DataFrame có tên cột và index, đọc được CSV, Excel, SQL, Parquet. Lọc, gom nhóm, ghép bảng, xử lý chuỗi thời gian trong vài dòng.</p>
       <section><h2>Lịch sử</h2><p>Wes McKinney bắt đầu viết năm 2008 khi làm ở quỹ đầu tư AQR, mở mã nguồn năm 2009. Tên lấy từ "panel data", thuật ngữ kinh tế lượng.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Bảng dữ liệu</a><p>Series và DataFrame; Đọc và ghi; Chọn hàng và cột</p></li><li><a class="" href="#chuong-2">Làm sạch và biến đổi</a><p>Cột mới; Dữ liệu thiếu và trùng; Chuỗi và ngày tháng</p></li><li><a class="" href="#chuong-3">Gộp và ghép</a><p>groupby; merge và concat; Bảng xoay</p></li><li><a class="" href="#chuong-4">Hiệu năng</a><p>Dữ liệu lớn</p></li><li><a class="" href="#chuong-5">Đọc code AI viết</a><p>merge làm tăng số dòng; Mất số 0 ở đầu; Dòng trống bị bỏ qua</p></li></ol></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn pandas khi">Dữ liệu vừa trong RAM</td><td data-l="Chọn Apache Spark khi">Dữ liệu không vừa một máy</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Bảng dữ liệu</h2>
-<section class="lesson"><h2>Series và DataFrame</h2><p><code>DataFrame</code> là bảng, mỗi cột là một <code>Series</code> có kiểu riêng, mỗi hàng có nhãn index. <code>head</code>, <code>info</code>, <code>describe</code> là ba lệnh đầu tiên khi mở dữ liệu mới.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+  <section class="lesson"><h2>Series và DataFrame</h2><p><code>DataFrame</code> là bảng, mỗi cột là một <code>Series</code> có kiểu riêng, mỗi hàng có nhãn index. <code>head</code>, <code>info</code>, <code>describe</code> là ba lệnh đầu tiên khi mở dữ liệu mới.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
 df = pd.<i class="f">DataFrame</i>({
     <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>],
     <i class="s">"month"</i>: [<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>, <i class="n">2</i>],
@@ -91,7 +93,7 @@ df.loc[df[<i class="s">"name"</i>] == <i class="s">"An"</i>, <i class="s">"age"<
 An ['Chi']
 [21, 35, 28]</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Làm sạch và biến đổi</h2>
-<section class="lesson"><h2>Cột mới</h2><p>Tính trên cả cột thay vì lặp từng hàng. <code>assign</code> trả về bảng mới nên nối chuỗi được. <code>apply</code> theo hàng rất chậm, chỉ dùng khi không còn cách nào.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+  <section class="lesson"><h2>Cột mới</h2><p>Tính trên cả cột thay vì lặp từng hàng. <code>assign</code> trả về bảng mới nên nối chuỗi được. <code>apply</code> theo hàng rất chậm, chỉ dùng khi không còn cách nào.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
 df = pd.<i class="f">DataFrame</i>({<i class="s">"item"</i>: [<i class="s">"pen"</i>, <i class="s">"desk"</i>], <i class="s">"price"</i>: [<i class="n">2.0</i>, <i class="n">90.0</i>], <i class="s">"qty"</i>: [<i class="n">10</i>, <i class="n">1</i>]})
 out = (
     df.<i class="f">assign</i>(total=<i class="k">lambda</i> d: d[<i class="s">"price"</i>] * d[<i class="s">"qty"</i>])
@@ -123,7 +125,7 @@ daily = pd.<i class="f">Series</i>(<i class="f">range</i>(<i class="n">1</i>, <i
 Freq: W-SUN, dtype: int64
 28.0</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Gộp và ghép</h2>
-<section class="lesson"><h2>groupby</h2><p>Chia nhóm, tính trên từng nhóm, ghép lại. <code>agg</code> đặt tên cho từng cột kết quả. <code>transform</code> trả kết quả về đúng số hàng ban đầu, tiện để tính tỉ lệ trong nhóm.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+  <section class="lesson"><h2>groupby</h2><p>Chia nhóm, tính trên từng nhóm, ghép lại. <code>agg</code> đặt tên cho từng cột kết quả. <code>transform</code> trả kết quả về đúng số hàng ban đầu, tiện để tính tỉ lệ trong nhóm.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
 df = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"sales"</i>: [<i class="n">10</i>, <i class="n">25</i>, <i class="n">14</i>, <i class="n">31</i>]})
 <i class="f">print</i>(df.<i class="f">groupby</i>(<i class="s">"city"</i>).<i class="f">agg</i>(total=(<i class="s">"sales"</i>, <i class="s">"sum"</i>), orders=(<i class="s">"sales"</i>, <i class="s">"count"</i>)))
 df[<i class="s">"share"</i>] = (df[<i class="s">"sales"</i>] / df.<i class="f">groupby</i>(<i class="s">"city"</i>)[<i class="s">"sales"</i>].<i class="f">transform</i>(<i class="s">"sum"</i>)).<i class="f">round</i>(<i class="n">2</i>)
@@ -153,7 +155,7 @@ Hanoi    0   25
 Hue     14   10
 (4, 3)</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Hiệu năng</h2>
-<section class="lesson"><h2>Dữ liệu lớn</h2><p>pandas giữ hết dữ liệu trong RAM. Trước tiên chỉ đọc cột cần, đổi chữ lặp lại sang <code>category</code>, hoặc đọc theo từng phần bằng <code>chunksize</code>. Vẫn không đủ thì chuyển sang Polars hoặc DuckDB.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+  <section class="lesson"><h2>Dữ liệu lớn</h2><p>pandas giữ hết dữ liệu trong RAM. Trước tiên chỉ đọc cột cần, đổi chữ lặp lại sang <code>category</code>, hoặc đọc theo từng phần bằng <code>chunksize</code>. Vẫn không đủ thì chuyển sang Polars hoặc DuckDB.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> io
 <i class="k">import</i> pandas <i class="k">as</i> pd
 city = pd.<i class="f">Series</i>([<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>] * <i class="n">50_000</i>)
 small = city.<i class="f">astype</i>(<i class="s">"category"</i>)
@@ -163,7 +165,7 @@ total = <i class="f">sum</i>(part[<i class="s">"b"</i>].<i class="f">sum</i>() <
 <i class="f">print</i>(total)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>True
 999000</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Đọc code AI viết</h2>
-<section class="lesson"><h2>merge làm tăng số dòng</h2><p>Bảng bên phải có khóa trùng thì mỗi dòng bên trái bị nhân lên, và tổng tiền sai. Thêm <code>validate</code> để pandas báo lỗi ngay, hoặc so <code>len</code> trước và sau.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+  <section class="lesson"><h2>merge làm tăng số dòng</h2><p>Bảng bên phải có khóa trùng thì mỗi dòng bên trái bị nhân lên, và tổng tiền sai. Thêm <code>validate</code> để pandas báo lỗi ngay, hoặc so <code>len</code> trước và sau.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
 orders = pd.<i class="f">DataFrame</i>({<i class="s">"user"</i>: [<i class="n">1</i>, <i class="n">2</i>], <i class="s">"total"</i>: [<i class="n">100</i>, <i class="n">50</i>]})
 users = pd.<i class="f">DataFrame</i>({<i class="s">"user"</i>: [<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>], <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>]})
 <i class="f">print</i>(orders[<i class="s">"total"</i>].<i class="f">sum</i>(), orders.<i class="f">merge</i>(users, on=<i class="s">"user"</i>)[<i class="s">"total"</i>].<i class="f">sum</i>())

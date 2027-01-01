@@ -6,9 +6,11 @@
   <title>Kiri | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kiri.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kiri.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kiri.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kiri">
+  <meta property="og:title" content="Kiri | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kiri.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kiri</h1><img class="logo" src="../icons/kiri.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">キリ</p>
       <p class="lead">Chạy container như Docker nhưng nhẹ hơn, dự án còn mới.</p>
-<p class="open-app"><a href="../#doc-kiri">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kiri">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kiri.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Engine độc lập triển khai Docker Engine API và Kubernetes CRI v1 (Linux), không dùng dockerd, containerd hay runc. Trên macOS có VMM riêng, trên Windows chạy qua WSL 2.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kiri</a><p>Chạy container đầu tiên; Kubernetes và chia sẻ cổng; Khi có lỗi, quay lại Docker</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Daemon của Kiri phục vụ Docker Engine API, nên Docker CLI và Compose chỉ cần trỏ sang context kiri. Phần build dùng engine riêng là Kiri Forge, gọi BuildKit khi cần. Linux chạy thẳng trên kernel của host, macOS dùng một Linux VM, Windows dùng WSL 2.</p></section>
@@ -47,7 +49,7 @@ docker --context kiri ps</code></pre></figure></section>
         <td data-l="Chọn Kiri khi">Cần mã nguồn mở, chạy trên nhiều hệ điều hành</td><td data-l="Chọn OrbStack khi">Cần sản phẩm ổn định, trau chuốt cho macOS</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kiri</h2>
-<section class="lesson"><h2>Chạy container đầu tiên</h2><p>Kiri dùng lại Docker CLI qua một context riêng. Lệnh <code>kiri run</code>, <code>kiri ps</code> luôn gọi vào Kiri, còn <code>docker</code> theo context đang chọn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install --cask libracoder/kiri/kiri      <i class="c"># macOS</i>
+  <section class="lesson"><h2>Chạy container đầu tiên</h2><p>Kiri dùng lại Docker CLI qua một context riêng. Lệnh <code>kiri run</code>, <code>kiri ps</code> luôn gọi vào Kiri, còn <code>docker</code> theo context đang chọn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install --cask libracoder/kiri/kiri      <i class="c"># macOS</i>
 kiri run --rm hello-world
 docker context <i class="k">use</i> kiri
 docker compose up -d</code></pre></figure></section><section class="lesson"><h2>Kubernetes và chia sẻ cổng</h2><p><code>kiri k8s start</code> dựng cluster k3s một node. <code>kiri share</code> tạo địa chỉ HTTPS công khai, nên đặt mật khẩu và tắt khi dùng xong.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kiri k8s start

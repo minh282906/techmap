@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTofu | Tech map</title>
+  <meta name="description" content="The community's version of Terraform.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/opentofu.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opentofu.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opentofu.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenTofu | Tech map">
+  <meta property="og:description" content="The community's version of Terraform.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/opentofu.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">OpenTofu</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenTofu</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opentofu.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープントーフ</p>
+      <p class="lead">The community's version of Terraform.</p>
+<p class="open-app"><a href="../?lang=en#doc-opentofu">Open this station on the tech map</a> <a href="../ga/opentofu.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Same HCL language and same providers: swap the terraform command for tofu and it runs. Adds state file encryption. Run by the Linux Foundation.</p>
+      <section><h2>History</h2><p>In August 2023 HashiCorp moved Terraform from MPL to BSL. The community forked it as OpenTofu, which joined the Linux Foundation that September.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenTofu</a><p>The three main commands; Describing infrastructure; Moving from Terraform</p></li></ol></section>
+      <section><h2>How it works</h2><p>OpenTofu reads .tf files, compares them with the state and real infrastructure, then plans changes, just like Terraform, since both share the code from before 1.6.</p></section>
+      <section><h2>In practice</h2><p>When moving from Terraform, back up the state first, and tofu plan should show no changes. Pin provider versions. Never commit state files, which may hold passwords.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>New infrastructure projects that want to avoid the BSL licence.</dd></div><div><dt>Avoid it when</dt><dd>Companies already paying for HCP Terraform.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Truly open source</li><li>Almost a drop-in replacement</li><li>State encryption included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>New features are starting to differ</li><li>Doesn't work with HCP Terraform</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Infrastructure as code tool</dd></div><div><dt>License</dt><dd>MPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>HCL, provider, resource, state, plan, apply, module, backend, state encryption, drift</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://opentofu.org/docs/" target="_blank" rel="noopener">opentofu.org/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="terraform.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenTofu when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="terraform.html"><span class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></th>
+        <td data-l="Pick OpenTofu when">Open licence and encrypted state</td><td data-l="Pick Terraform when">HCP Terraform and HashiCorp support</td></tr><tr><th scope="row"><a href="ansible.html"><span class="code" aria-hidden="true">C<b>18</b></span><span>Ansible</span></a></th>
+        <td data-l="Pick OpenTofu when">Creating servers, networks and databases</td><td data-l="Pick Ansible when">Setting up what is inside a server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenTofu</h2>
+  <section class="lesson"><h2>The three main commands</h2><p>Always read the <code>plan</code> before you <code>apply</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tofu init
+tofu plan -out=tfplan
+tofu apply tfplan</code></pre></figure></section><section class="lesson"><h2>Describing infrastructure</h2><p>This runs Nginx in Docker, so you can try it locally.</p><figure><figcaption>OpenTofu</figcaption><pre tabindex="0"><code>terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0"
+    }
+  }
+}
+resource "docker_image" "nginx" {
+  name = "nginx:alpine"
+}
+resource "docker_container" "web" {
+  name  = "web"
+  image = docker_image.nginx.image_id
+  ports {
+    internal = 80
+    external = 8080
+    ip       = "127.0.0.1"
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Moving from Terraform</h2><p>The plan should report no changes. If it does, stop and look.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cp terraform.tfstate terraform.tfstate.backup
+tofu init
+tofu plan        <i class="c"># expect: No changes</i></code></pre></figure></section>
+      <nav class="turn"><a href="terraform.html">Previous station<b>Terraform</b></a><a href="ansible.html">Next station<b>Ansible</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON | Tech map</title>
+  <meta name="description" content="A way to write data as text so programs can send it to each other.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/json.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/json.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/json.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="JSON | Tech map">
+  <meta property="og:description" content="A way to write data as text so programs can send it to each other.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/json.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">JSON</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JSON</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/json/json-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェイソン</p>
+      <p class="lead">A way to write data as text so programs can send it to each other.</p>
+<p class="open-app"><a href="../?lang=en#doc-json">Open this station on the tech map</a> <a href="../ga/json.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Not a programming language: it holds data only, with no instructions. It has objects, arrays, strings, numbers, true, false and null. The syntax comes from JavaScript, but every language can read it.</p>
+      <section><h2>History</h2><p>Douglas Crockford named and described JSON in the early 2000s, based on the object syntax JavaScript already had. It gradually replaced XML in web APIs because it is more compact. Two standards describe the same syntax: ECMA-404 and RFC 8259 (2017).</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Writing valid JSON</a><p>Six kinds of value; Common mistakes; Big numbers and duplicate keys</p></li><li><a class="" href="#chuong-2">Using JSON</a><p>Reading and writing in Python; One JSON per line; Validating with JSON Schema</p></li></ol></section>
+      <section><h2>JSON versus YAML</h2><dl><div><dt>Syntax</dt><dd>JSON uses brackets and commas. YAML uses indentation and line breaks.</dd></div><div><dt>Comments</dt><dd>JSON has none. YAML writes them after #.</dd></div><div><dt>Types</dt><dd>JSON is explicit: quotes mean a string. YAML guesses when there are no quotes.</dd></div><div><dt>Found in</dt><dd>JSON: web APIs, package.json, data sent between machines. YAML: Docker Compose, Kubernetes, GitHub Actions.</dd></div><div><dt>Common trap</dt><dd>JSON: a trailing comma. YAML: no becomes false, 3.10 becomes 3.1.</dd></div><div><dt>Relationship</dt><dd>YAML 1.2 was designed to read JSON as well; JSON parsers can't read YAML.</dd></div></dl></section><section><h2>Other data formats</h2><dl><div><dt>XML</dt><dd>Uses tags like HTML. Still common in Android, Maven, Office files and banking systems.</dd></div><div><dt>TOML</dt><dd>Settings as name = value, with date types. Cargo.toml, pyproject.toml.</dd></div><div><dt>CSV</dt><dd>Tables as text, one row per line. Opens in Excel, but records no types.</dd></div><div><dt>Protocol Buffers</dt><dd>A binary format with types declared up front, smaller and faster than JSON. Used by gRPC.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The sender turns an object in memory into text (serialise) and the receiver turns it into its own language's object (parse). Strings and keys always use double quotes. JSON exchanged between systems must be UTF-8.</p></section>
+      <section><h2>In practice</h2><p>Send IDs above 2^53 as strings, because JavaScript rounds them. Write dates in ISO 8601. Validate outside data with JSON Schema or a library such as Zod or Pydantic. Never build JSON by joining strings.</p></section>
+      <section><h2>Example</h2><figure><figcaption>user.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"id"</i>: <i class="n">7</i>,
+  <i class="s">"name"</i>: <i class="s">"An"</i>,
+  <i class="s">"active"</i>: <i class="k">true</i>,
+  <i class="s">"tags"</i>: [<i class="s">"admin"</i>, <i class="s">"dev"</i>],
+  <i class="s">"address"</i>: <i class="k">null</i>
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Web APIs, exchanging data between programs, package.json.</dd></div><div><dt>Avoid it when</dt><dd>Long configuration files written by hand: YAML or TOML is easier to read.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Every language has a library to read and write it</li><li>Small, strict syntax with one way to write each thing</li><li>The default format of most web APIs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No comments</li><li>No date or binary types</li><li>One extra comma breaks the whole file</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Text data format</dd></div><div><dt>License</dt><dd>Open standard (ECMA-404, RFC 8259)</dd></div><div><dt>Technical keywords</dt><dd>object, array, key, parse, serialize, JSON Schema, JSON Lines, JSONC, application/json, CSV, Protocol Buffers</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.json.org" target="_blank" rel="noopener">www.json.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="npm.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a><a href="openapi.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>14</b></span><span>OpenAPI (Swagger)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick JSON when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="xml.html"><span class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></th>
+        <td data-l="Pick JSON when">You build a new web API with objects and lists</td><td data-l="Pick XML when">You must follow an existing format, or content mixes text with tags</td></tr><tr><th scope="row"><a href="yaml.html"><span class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></th>
+        <td data-l="Pick JSON when">Machine to machine: APIs and stored data that must be strict and fast</td><td data-l="Pick YAML when">Written and read by people: settings that need comments and multi-line strings</td></tr><tr><th scope="row"><a href="toml.html"><span class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></th>
+        <td data-l="Pick JSON when">Machine to machine, with nested data</td><td data-l="Pick TOML when">People write the settings by hand and need comments</td></tr><tr><th scope="row"><a href="csv.html"><span class="code" aria-hidden="true">N<b>40</b></span><span>CSV</span></a></th>
+        <td data-l="Pick JSON when">Data is nested and must keep numbers and text apart</td><td data-l="Pick CSV when">It is one flat table to open in Excel or pandas</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Writing valid JSON</h2>
+  <section class="lesson"><h2>Six kinds of value</h2><p>There are only objects, arrays, strings, numbers, booleans and <code>null</code>, nested as you like. Keys and strings always use double quotes. Dates are written as strings.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"id"</i>: <i class="n">7</i>,
+  <i class="s">"name"</i>: <i class="s">"An"</i>,
+  <i class="s">"score"</i>: <i class="n">8.5</i>,
+  <i class="s">"active"</i>: <i class="k">true</i>,
+  <i class="s">"tags"</i>: [<i class="s">"admin"</i>, <i class="s">"dev"</i>],
+  <i class="s">"manager"</i>: <i class="k">null</i>,
+  <i class="s">"joined"</i>: <i class="s">"2026-01-15T09:00:00Z"</i>
+}</code></pre></figure></section><section class="lesson"><h2>Common mistakes</h2><p>JSON is stricter than a JavaScript object: no comments, trailing commas, single quotes or <code>NaN</code>. <code>tsconfig.json</code> allows comments because it is JSONC, a separate variant.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">for</i> (<i class="k">const</i> text <i class="k">of</i> [<i class="s">'{"a":1,}'</i>, <i class="s">"{a:1}"</i>, <i class="s">'{"a":NaN}'</i>, <i class="s">'{"a":1}'</i>]) {
+  <i class="k">try</i> {
+    JSON.<i class="f">parse</i>(text);
+    console.<i class="f">log</i>(<i class="s">"ok   "</i>, text);
+  } <i class="k">catch</i> {
+    console.<i class="f">log</i>(<i class="s">"error"</i>, text);
+  }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>error {"a":1,}
+error {a:1}
+error {"a":NaN}
+ok    {"a":1}</samp></pre></figure></section><section class="lesson"><h2>Big numbers and duplicate keys</h2><p>JSON sets no limit on numbers, but JavaScript rounds integers above 2^53, so send long IDs as strings. With duplicate keys most libraries keep the last one; don't rely on it.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(JSON.<i class="f">parse</i>(<i class="s">"9007199254740993"</i>));
+console.<i class="f">log</i>(JSON.<i class="f">parse</i>(<i class="s">'{"a":1,"a":2}'</i>).a);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>9007199254740992
+2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Using JSON</h2>
+  <section class="lesson"><h2>Reading and writing in Python</h2><p><code>json.loads</code> turns text into a dict and <code>json.dumps</code> does the reverse. Set <code>ensure_ascii=False</code> to keep accented letters readable.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+user = json.<i class="f">loads</i>(<i class="s">'{"name": "Bình", "tags": ["dev"]}'</i>)
+user[<i class="s">"tags"</i>].<i class="f">append</i>(<i class="s">"admin"</i>)
+<i class="f">print</i>(json.<i class="f">dumps</i>(user, ensure_ascii=<i class="k">False</i>))
+<i class="f">print</i>(json.<i class="f">dumps</i>(user))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{"name": "Bình", "tags": ["dev", "admin"]}
+{"name": "B\u00ecnh", "tags": ["dev", "admin"]}</samp></pre></figure></section><section class="lesson"><h2>One JSON per line</h2><p>JSON Lines (<code>.jsonl</code>) puts one object on each line. Appending never rewrites the file, and reading line by line saves memory. Logs and AI training data often use it.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">const</i> file = <i class="s">`{"level":"info","ms":12}
+{"level":"error","ms":340}`</i>;
+<i class="k">for</i> (<i class="k">const</i> line <i class="k">of</i> file.<i class="f">split</i>(<i class="s">"\n"</i>)) {
+  <i class="k">const</i> { level, ms } = JSON.<i class="f">parse</i>(line);
+  console.<i class="f">log</i>(level, ms);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>info 12
+error 340</samp></pre></figure></section><section class="lesson"><h2>Validating with JSON Schema</h2><p>A schema says which fields the data must have and their types, and is itself JSON. Editors use it for suggestions in settings files, and APIs use it to check requests.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://json-schema.org/draft/2020-12/schema"</i>,
+  <i class="s">"type"</i>: <i class="s">"object"</i>,
+  <i class="s">"required"</i>: [<i class="s">"name"</i>],
+  <i class="s">"properties"</i>: {
+    <i class="s">"name"</i>: { <i class="s">"type"</i>: <i class="s">"string"</i>, <i class="s">"minLength"</i>: <i class="n">1</i> },
+    <i class="s">"age"</i>: { <i class="s">"type"</i>: <i class="s">"integer"</i>, <i class="s">"minimum"</i>: <i class="n">0</i> }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="svg.html">Previous station<b>SVG</b></a><a href="yaml.html">Next station<b>YAML</b></a></nav></div>
+</article>
+</body>
+</html>

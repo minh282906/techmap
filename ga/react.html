@@ -6,9 +6,11 @@
   <title>React | Bản đồ công nghệ</title>
   <meta name="description" content="Ghép giao diện web từ các mảnh nhỏ, dữ liệu đổi thì màn hình tự đổi theo.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/react.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/react.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/react.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="React">
+  <meta property="og:title" content="React | Bản đồ công nghệ">
   <meta property="og:description" content="Ghép giao diện web từ các mảnh nhỏ, dữ liệu đổi thì màn hình tự đổi theo.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/react.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>React</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/react/react-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リアクト</p>
       <p class="lead">Ghép giao diện web từ các mảnh nhỏ, dữ liệu đổi thì màn hình tự đổi theo.</p>
-<p class="open-app"><a href="../#doc-react">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-react">Mở ga này trên bản đồ công nghệ</a> <a href="../en/react.html" lang="en" hreflang="en">English</a></p>
       <p class="what">UI là hàm của state. Reconciler (Fiber) so sánh element tree và commit thay đổi tối thiểu xuống DOM. Hỗ trợ concurrent rendering và Server Components.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Component và state</a><p>Component, props, danh sách; useState; useEffect</p></li><li><a class="" href="#chuong-2">Tổ chức app</a><p>Hook riêng; Context; Hiệu năng</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Effect thừa; Giá trị cũ trong closure; Vòng lặp gọi API</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Khi state đổi, React gọi lại component để tạo cây element mới, so sánh với cây cũ (reconciliation) rồi chỉ cập nhật phần DOM khác biệt. Thuộc tính key giúp React nhận ra phần tử nào trong danh sách là phần tử nào.</p></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn React khi">Giao diện nhiều tương tác phía client, offline, kéo thả</td><td data-l="Chọn htmx khi">Backend render HTML, app dạng form và danh sách</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Component và state</h2>
-<section class="lesson"><h2>Component, props, danh sách</h2><p>Component là hàm nhận props và trả về JSX. Danh sách cần <code>key</code> ổn định, thường là id. Dùng index làm key sẽ khiến state gắn nhầm dòng khi thêm, xóa hoặc sắp xếp lại.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Todo</i>({ title, done }) {
+  <section class="lesson"><h2>Component, props, danh sách</h2><p>Component là hàm nhận props và trả về JSX. Danh sách cần <code>key</code> ổn định, thường là id. Dùng index làm key sẽ khiến state gắn nhầm dòng khi thêm, xóa hoặc sắp xếp lại.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Todo</i>({ title, done }) {
   <i class="k">return</i> &lt;li className={done ? <i class="s">"done"</i> : <i class="s">""</i>}>{title}&lt;/li>;
 }
 <i class="k">function</i> <i class="f">TodoList</i>({ items }) {
@@ -69,7 +71,7 @@
   <i class="k">return</i> () => control.<i class="f">abort</i>();
 }, [id]);</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Tổ chức app</h2>
-<section class="lesson"><h2>Hook riêng</h2><p>Tách logic dùng lại vào hàm bắt đầu bằng <code>use</code>. Hook chỉ được gọi ở cấp cao nhất của component, không gọi trong <code>if</code> hay vòng lặp.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">useDebounced</i>(value, delay = <i class="n">300</i>) {
+  <section class="lesson"><h2>Hook riêng</h2><p>Tách logic dùng lại vào hàm bắt đầu bằng <code>use</code>. Hook chỉ được gọi ở cấp cao nhất của component, không gọi trong <code>if</code> hay vòng lặp.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">useDebounced</i>(value, delay = <i class="n">300</i>) {
   <i class="k">const</i> [slow, setSlow] = <i class="f">useState</i>(value);
   <i class="f">useEffect</i>(() => {
     <i class="k">const</i> id = <i class="f">setTimeout</i>(() => <i class="f">setSlow</i>(value), delay);
@@ -89,7 +91,7 @@
 <i class="k">const</i> sorted = <i class="f">useMemo</i>(() => items.<i class="f">toSorted</i>(byName), [items]);
 <i class="k">const</i> <i class="t">Chart</i> = <i class="f">lazy</i>(() => <i class="f">import</i>(<i class="s">"./Chart"</i>));   <i class="c">// loaded only when rendered</i></code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
-<section class="lesson"><h2>Effect thừa</h2><p>Đây là lỗi AI viết React hay mắc nhất: lưu một giá trị tính được vào state rồi đồng bộ bằng effect. Kết quả là render hai lần và có lúc hiện số cũ. Tính thẳng khi render.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="c">// before</i>
+  <section class="lesson"><h2>Effect thừa</h2><p>Đây là lỗi AI viết React hay mắc nhất: lưu một giá trị tính được vào state rồi đồng bộ bằng effect. Kết quả là render hai lần và có lúc hiện số cũ. Tính thẳng khi render.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="c">// before</i>
 <i class="k">const</i> [total, setTotal] = <i class="f">useState</i>(<i class="n">0</i>);
 <i class="f">useEffect</i>(() => { <i class="f">setTotal</i>(items.<i class="f">reduce</i>((s, i) => s + i.price, <i class="n">0</i>)); }, [items]);
 <i class="c">// after</i>

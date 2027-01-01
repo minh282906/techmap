@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caddy | Tech map</title>
+  <meta name="description" content="The easiest doorkeeper to set up. It handles the HTTPS padlock for you.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/caddy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/caddy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/caddy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Caddy | Tech map">
+  <meta property="og:description" content="The easiest doorkeeper to set up. It handles the HTTPS padlock for you.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/caddy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Caddy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Caddy</h1><img class="logo" src="../icons/caddy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キャディ</p>
+      <p class="lead">The easiest doorkeeper to set up. It handles the HTTPS padlock for you.</p>
+<p class="open-app"><a href="../?lang=en#doc-caddy">Open this station on the tech map</a> <a href="../ga/caddy.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Written in Go with a built-in ACME client for issuing and renewing certificates. The Caddyfile becomes JSON config, updated without downtime through an admin API. Supports HTTP/3.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Caddy</a><p>The Caddyfile; Routing and headers; Running and checking</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Reading line by line; Paths that don't match</p></li></ol></section>
+      <section><h2>How it works</h2><p>Caddy is written in Go, with goroutines handling connections. When it sees a domain in its configuration, it obtains a certificate over ACME, renews it and redirects HTTP to HTTPS. The Caddyfile is converted to a JSON configuration, and reloads don't drop connections.</p></section>
+      <section><h2>In practice</h2><p>DNS must point to the server and ports 80 and 443 must be open before a certificate can be issued. Persist Caddy's data directory in Docker, or it will keep requesting certificates and hit Let's Encrypt's rate limits.</p></section>
+      <section><h2>Example</h2><figure><figcaption>/etc/caddy/Caddyfile</figcaption><pre tabindex="0"><code>app1.example.com {
+	encode zstd gzip
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+}
+app2.example.com {
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8001</i>
+}
+<i class="c"># caddy validate --config /etc/caddy/Caddyfile</i>
+<i class="c"># sudo systemctl reload caddy</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>A VPS with many apps needing hands-off TLS, and internal environments.</dd></div><div><dt>Avoid it when</dt><dd>You need specific Nginx modules or deep cache tuning.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Automatic HTTPS through ACME</li><li>Short Caddyfile with secure defaults</li><li>HTTP/2 and HTTP/3 included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Plugins need a rebuilt binary via xcaddy</li><li>Rate limiting isn't in the standard build</li><li>Less tuning material than Nginx</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>HTTP server, reverse proxy</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>automatic HTTPS, ACME, Let's Encrypt/ZeroSSL, Caddyfile, HTTP/3 (QUIC), TLS termination, admin API, goroutine-based</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://caddyserver.com" target="_blank" rel="noopener">caddyserver.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Caddy when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick Caddy when">You want automatic HTTPS and a config of a few lines</td><td data-l="Pick Nginx when">You need proven performance, detailed configuration and plenty of documentation</td></tr><tr><th scope="row"><a href="apache.html"><span class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></th>
+        <td data-l="Pick Caddy when">You set up a new server with little time for configuration</td><td data-l="Pick Apache HTTP Server when">You depend on existing Apache modules and configuration</td></tr><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Pick Caddy when">You run a few apps on one server with a config file</td><td data-l="Pick Traefik when">You run many Docker or Kubernetes services and need service discovery</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Caddy</h2>
+  <section class="lesson"><h2>The Caddyfile</h2><p>Name a domain and Caddy gets and renews its certificate. DNS must point to the server and ports 80 and 443 must be open.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+	encode zstd gzip
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">3000</i>
+}
+docs.example.com {
+	root * /srv/docs
+	file_server
+}</code></pre></figure></section><section class="lesson"><h2>Routing and headers</h2><p><code>handle_path</code> strips the prefix before proxying and <code>handle</code> keeps it. Single-page apps use <code>try_files</code>.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>example.com {
+	header <i class="t">Strict</i>-<i class="t">Transport</i>-<i class="t">Security</i> max-age=<i class="n">31536000</i>
+	handle_path /api/* {
+		reverse_proxy api1:<i class="n">3000</i> api2:<i class="n">3000</i> {
+			health_uri /health
+		}
+	}
+	handle {
+		root * /srv/app
+		try_files {path} /index.html
+		file_server
+	}
+}</code></pre></figure></section><section class="lesson"><h2>Running and checking</h2><p>Reloads don't drop connections. Persist Caddy's data folder in Docker, or it requests certificates again and may hit rate limits.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>caddy validate --config /etc/caddy/<i class="t">Caddyfile</i>
+caddy fmt --overwrite /etc/caddy/<i class="t">Caddyfile</i>
+sudo systemctl reload caddy
+caddy reverse-proxy --from localhost:<i class="n">8443</i> --to localhost:<i class="n">3000</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Reading line by line</h2><p>This config hides the admin page from the Internet, limits upload size and proxies to the app. Note that blocking in Caddy only works if the app listens on <code>127.0.0.1</code>. If it listens on <code>0.0.0.0:8000</code>, anyone can go straight to it.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+	respond /admin/* <i class="n">404</i>
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -I https://shop.example.com/admin/
+sudo ss -tlnp | grep <i class="n">8000</i></code></pre></figure></section><section class="lesson"><h2>Paths that don't match</h2><p><code>/admin/*</code> doesn't match <code>/admin</code> with no trailing slash, so list both. An app behind a proxy must also trust <code>X-Forwarded-Proto</code>, or it creates <code>http</code> links. In Django that's the two lines below.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>@admin path /admin /admin/*
+respond @admin <i class="n">404</i></code></pre></figure><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>SECURE_PROXY_SSL_HEADER = (<i class="s">"HTTP_X_FORWARDED_PROTO"</i>, <i class="s">"https"</i>)
+CSRF_TRUSTED_ORIGINS = [<i class="s">"https://shop.example.com"</i>]</code></pre></figure></section>
+      <nav class="turn"><a href="nginx.html">Previous station<b>Nginx</b></a><a href="apache.html">Next station<b>Apache HTTP Server</b></a></nav></div>
+</article>
+</body>
+</html>

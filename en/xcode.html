@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xcode | Tech map</title>
+  <meta name="description" content="The program you need for making iPhone apps. It only runs on a Mac.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/xcode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/xcode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/xcode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Xcode | Tech map">
+  <meta property="og:description" content="The program you need for making iPhone apps. It only runs on a Mac.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/xcode.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Xcode</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Xcode</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/xcode/xcode-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エックスコード</p>
+      <p class="lead">The program you need for making iPhone apps. It only runs on a Mac.</p>
+<p class="open-app"><a href="../?lang=en#doc-xcode">Open this station on the tech map</a> <a href="../ga/xcode.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Bundles the Swift/Clang compilers, SDKs, Simulator, Instruments, Interface Builder and SwiftUI previews. Handles code signing, provisioning and archives for App Store Connect.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Xcode</a><p>Targets, schemes, signing; Debugging and Instruments; Command line</p></li></ol></section>
+      <section><h2>How it works</h2><p>A project holds targets and schemes. The build system compiles Swift with swiftc and C, C++ and Objective-C with Clang, then links and signs. Archiving produces the package for App Store Connect. The Simulator runs apps as macOS processes and doesn't emulate hardware.</p></section>
+      <section><h2>In practice</h2><p>The Simulator doesn't reflect real performance, camera or push behaviour, so always test on a device. Delete DerivedData when builds fail mysteriously. In CI, use xcodebuild with xcode-select to pin the version.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>xcodebuild test \
+  -scheme <i class="t">MyApp</i> \
+  -destination <i class="s">'platform=iOS Simulator,name=iPhone 17'</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any native iOS, macOS, watchOS or visionOS app.</dd></div><div><dt>Avoid it when</dt><dd>Projects not targeting Apple platforms.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Required and complete for building and signing Apple apps</li><li>Deep profiling with Instruments</li><li>SwiftUI previews and Simulator</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>macOS only and very large</li><li>.pbxproj files conflict easily</li><li>Weaker refactoring than JetBrains</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>IDE and toolchain for Apple platforms</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Technical keywords</dt><dd>xcodebuild, scheme, target, provisioning profile, Instruments, Simulator, Swift Package Manager, .xcodeproj</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener">developer.apple.com/xcode/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="swift.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>42</b></span><span>Swift</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Xcode when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="android-studio.html"><span class="code" aria-hidden="true">E<b>10</b></span><span>Android Studio</span></a></th>
+        <td data-l="Pick Xcode when">You build, sign and submit iOS or macOS apps</td><td data-l="Pick Android Studio when">You build, emulate and publish Android apps</td></tr><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick Xcode when">You need simulators, Instruments or Apple code signing</td><td data-l="Pick VS Code when">You write server-side Swift or anything that isn't an Apple app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Xcode</h2>
+  <section class="lesson"><h2>Targets, schemes, signing</h2><p>A target is a product and a scheme chooses how to build, run and test. Turn on Automatically manage signing and pick a team to run on your own iPhone, even with a free account.</p><figure><figcaption>Xcode</figcaption><pre tabindex="0"><code>Cmd+R          run              Cmd+B          build
+Cmd+U          test             Cmd+Shift+O    open quickly
+Cmd+Shift+K    clean            Cmd+Ctrl+E     edit all in scope</code></pre></figure></section><section class="lesson"><h2>Debugging and Instruments</h2><p><code>po</code> in LLDB prints an object. Time Profiler finds CPU hot spots and Leaks finds memory that's never freed. Enable Thread Sanitizer in the scheme to catch data races.</p><figure><figcaption>Xcode</figcaption><pre tabindex="0"><code>(lldb) po user
+(lldb) expression count = <i class="n">5</i>
+(lldb) bt</code></pre></figure></section><section class="lesson"><h2>Command line</h2><p>CI uses <code>xcodebuild</code>, and <code>simctl</code> controls simulators.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xcodebuild test -scheme <i class="t">Shop</i> -destination <i class="s">'platform=iOS Simulator,name=iPhone 17'</i>
+xcodebuild archive -scheme <i class="t">Shop</i> -archivePath build/<i class="t">Shop</i>.xcarchive
+xcrun simctl list devices booted
+xcrun simctl openurl booted <i class="s">"shop://cart"</i></code></pre></figure></section>
+      <nav class="turn"><a href="visual-studio.html">Previous station<b>Visual Studio</b></a><a href="android-studio.html">Next station<b>Android Studio</b></a></nav></div>
+</article>
+</body>
+</html>

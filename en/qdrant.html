@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qdrant | Tech map</title>
+  <meta name="description" content="A store searched by meaning: &quot;running shoes&quot; also finds &quot;sneakers&quot;.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/qdrant.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/qdrant.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/qdrant.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Qdrant | Tech map">
+  <meta property="og:description" content="A store searched by meaning: &quot;running shoes&quot; also finds &quot;sneakers&quot;.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/qdrant.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Qdrant</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Qdrant</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/qdrant.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クアドラント</p>
+      <p class="lead">A store searched by meaning: "running shoes" also finds "sneakers".</p>
+<p class="open-app"><a href="../?lang=en#doc-qdrant">Open this station on the tech map</a> <a href="../ga/qdrant.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stores vectors that AI models make from text and images, then finds the closest in meaning. Written in Rust and open source; run it yourself or use the company's cloud. Often used for RAG and recommendations.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Qdrant</a><p>Running it and creating a collection; Adding and searching; Filtering a search</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each vector is a point, and nearby points are linked in a layered network called HNSW. A search walks the network towards the closest area instead of comparing with everything.</p></section>
+      <section><h2>In practice</h2><p>Use the same model for storing and searching; changing it means rebuilding every vector. Index the fields you filter on. Turn on an API key before opening the port.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>RAG over many documents, finding similar images, recommendations.</dd></div><div><dt>Avoid it when</dt><dd>A few hundred thousand vectors and PostgreSQL already in place: the pgvector extension will do.</dd></div><div><dt>Note</dt><dd>Other vector databases: Pinecone, Milvus, Weaviate, Chroma.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Filters by condition during the search itself</li><li>Starts from a single container</li><li>Compresses vectors to save memory</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>One more system to run</li><li>Result quality depends on the model that makes the vectors</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Vector database</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>collection, point, vector, payload, embedding, cosine distance, HNSW, filter, quantization, hybrid search</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://qdrant.tech/documentation/" target="_blank" rel="noopener">qdrant.tech/documentation/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Qdrant when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Pick Qdrant when">Mostly search by meaning</td><td data-l="Pick Elasticsearch when">Mostly keyword search and logs</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick Qdrant when">You have a great many vectors and need fast filtering</td><td data-l="Pick PostgreSQL when">You already run PostgreSQL and pgvector is simpler</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Qdrant</h2>
+  <section class="lesson"><h2>Running it and creating a collection</h2><p><code>size</code> must equal the length of the vectors your model returns.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -p <i class="n">127.0.0.1</i>:<i class="n">6333</i>:<i class="n">6333</i> -v qdrant_data:/qdrant/storage qdrant/qdrant</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> qdrant_client <i class="k">import</i> <i class="t">QdrantClient</i>
+<i class="k">from</i> qdrant_client.models <i class="k">import</i> <i class="t">Distance</i>, <i class="t">VectorParams</i>
+client = <i class="f">QdrantClient</i>(url=<i class="s">"http://localhost:6333"</i>)
+client.<i class="f">create_collection</i>(
+    <i class="s">"docs"</i>,
+    vectors_config=<i class="f">VectorParams</i>(size=<i class="n">4</i>, distance=<i class="t">Distance</i>.COSINE),
+)</code></pre></figure></section><section class="lesson"><h2>Adding and searching</h2><p><code>payload</code> is the information kept alongside. The example uses 4 numbers to stay readable; real vectors have hundreds or thousands.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> qdrant_client.models <i class="k">import</i> <i class="t">PointStruct</i>
+client.<i class="f">upsert</i>(<i class="s">"docs"</i>, points=[
+    <i class="f">PointStruct</i>(id=<i class="n">1</i>, vector=[<i class="n">0.9</i>, <i class="n">0.1</i>, <i class="n">0.0</i>, <i class="n">0.2</i>], payload={<i class="s">"title"</i>: <i class="s">"Refunds"</i>, <i class="s">"lang"</i>: <i class="s">"en"</i>}),
+    <i class="f">PointStruct</i>(id=<i class="n">2</i>, vector=[<i class="n">0.1</i>, <i class="n">0.8</i>, <i class="n">0.3</i>, <i class="n">0.0</i>], payload={<i class="s">"title"</i>: <i class="s">"Delivery"</i>, <i class="s">"lang"</i>: <i class="s">"en"</i>}),
+])
+hits = client.<i class="f">query_points</i>(<i class="s">"docs"</i>, query=[<i class="n">0.8</i>, <i class="n">0.2</i>, <i class="n">0.1</i>, <i class="n">0.1</i>], limit=<i class="n">1</i>).points
+<i class="f">print</i>(hits[<i class="n">0</i>].payload[<i class="s">"title"</i>], hits[<i class="n">0</i>].score)</code></pre></figure></section><section class="lesson"><h2>Filtering a search</h2><p>Search only what the user may see. This is the place to enforce permissions in RAG.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> qdrant_client.models <i class="k">import</i> <i class="t">FieldCondition</i>, <i class="t">Filter</i>, <i class="t">MatchValue</i>
+hits = client.<i class="f">query_points</i>(
+    <i class="s">"docs"</i>,
+    query=[<i class="n">0.8</i>, <i class="n">0.2</i>, <i class="n">0.1</i>, <i class="n">0.1</i>],
+    query_filter=<i class="f">Filter</i>(must=[
+        <i class="f">FieldCondition</i>(key=<i class="s">"lang"</i>, match=<i class="f">MatchValue</i>(value=<i class="s">"en"</i>)),
+    ]),
+    limit=<i class="n">5</i>,
+).points</code></pre></figure></section>
+      <nav class="turn"><a href="elasticsearch.html">Previous station<b>Elasticsearch</b></a><a href="neo4j.html">Next station<b>Neo4j</b></a></nav></div>
+</article>
+</body>
+</html>

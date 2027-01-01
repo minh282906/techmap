@@ -6,9 +6,11 @@
   <title>Neo4j | Bản đồ công nghệ</title>
   <meta name="description" content="Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/neo4j.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/neo4j.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/neo4j.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Neo4j">
+  <meta property="og:title" content="Neo4j | Bản đồ công nghệ">
   <meta property="og:description" content="Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/neo4j.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Neo4j</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/neo4j/neo4j-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ネオフォージェイ</p>
       <p class="lead">Lưu dữ liệu như một tấm lưới người và vật nối với nhau, hợp để hỏi ai quen ai, cái gì dính tới cái gì.</p>
-<p class="open-app"><a href="../#doc-neo4j">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-neo4j">Mở ga này trên bản đồ công nghệ</a> <a href="../en/neo4j.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Lưu dữ liệu thành node và relationship, cả hai đều gắn được property. Quan hệ được lưu sẵn nên đi từ node này sang node kia không cần join. Truy vấn bằng Cypher, có index, constraint và transaction ACID.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Neo4j</a><p>Node và relationship; Truy vấn quan hệ; Đường đi</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi node trỏ thẳng tới các relationship của nó, nên thời gian đi một bước phụ thuộc số quan hệ của node đó chứ không phụ thuộc kích thước cả graph. Index chỉ dùng để tìm node xuất phát.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Neo4j khi">Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng</td><td data-l="Chọn MongoDB khi">Mỗi document gần như độc lập, ít nối với nhau</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Neo4j</h2>
-<section class="lesson"><h2>Node và relationship</h2><p>Ngoặc tròn là node, mũi tên là relationship. <code>MERGE</code> tìm trước, chưa có mới tạo, nên chạy lại không bị trùng.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> CONSTRAINT person_id IF <i class="k">NOT</i> EXISTS
+  <section class="lesson"><h2>Node và relationship</h2><p>Ngoặc tròn là node, mũi tên là relationship. <code>MERGE</code> tìm trước, chưa có mới tạo, nên chạy lại không bị trùng.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> CONSTRAINT person_id IF <i class="k">NOT</i> EXISTS
 FOR (p:<i class="t">Person</i>) REQUIRE p.id IS UNIQUE;
 MERGE (an:<i class="t">Person</i> {id: <i class="n">1</i>}) <i class="k">SET</i> an.name = <i class="s">'An'</i>
 MERGE (binh:<i class="t">Person</i> {id: <i class="n">2</i>}) <i class="k">SET</i> binh.name = <i class="s">'Binh'</i>

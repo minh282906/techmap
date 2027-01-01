@@ -6,9 +6,11 @@
   <title>Tauri | Bản đồ công nghệ</title>
   <meta name="description" content="Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tauri.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tauri.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tauri.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Tauri">
+  <meta property="og:title" content="Tauri | Bản đồ công nghệ">
   <meta property="og:description" content="Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tauri.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Tauri</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tauri/tauri-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">タウリ</p>
       <p class="lead">Cùng ý với Electron nhưng file cài nhỏ hơn nhiều vì mượn trình duyệt có sẵn của máy.</p>
-<p class="open-app"><a href="../#doc-tauri">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-tauri">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tauri.html" lang="en" hreflang="en">English</a></p>
       <p class="what">UI chạy trên WebView hệ thống, core bằng Rust expose command qua IPC. Quyền khai báo theo capability, từ chối mặc định. Hỗ trợ desktop và mobile.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Tauri</a><p>Command; Quyền; Chạy và đóng gói</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Tauri dùng WebView có sẵn của hệ điều hành: WebView2 trên Windows, WKWebView trên macOS, WebKitGTK trên Linux. Giao diện gọi các command viết bằng Rust qua IPC, và mỗi quyền truy cập hệ thống phải được khai báo trong capability.</p></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn Tauri khi">Lên máy tính là chính</td><td data-l="Chọn Capacitor khi">Lên điện thoại là chính</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Tauri</h2>
-<section class="lesson"><h2>Command</h2><p>Phần lõi viết bằng Rust, giao diện là web chạy trong webview của hệ điều hành. Hàm gắn <code>#[tauri::command]</code> gọi được từ JavaScript, <code>Err</code> trả về thành Promise bị reject.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>#[tauri::command]
+  <section class="lesson"><h2>Command</h2><p>Phần lõi viết bằng Rust, giao diện là web chạy trong webview của hệ điều hành. Hàm gắn <code>#[tauri::command]</code> gọi được từ JavaScript, <code>Err</code> trả về thành Promise bị reject.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>#[tauri::command]
 <i class="k">fn</i> <i class="f">read_note</i>(name: <i class="t">String</i>) -> <i class="t">Result</i>&lt;<i class="t">String</i>, <i class="t">String</i>> {
     std::fs::<i class="f">read_to_string</i>(format!(<i class="s">"notes/{name}.md"</i>)).<i class="f">map_err</i>(|e| e.<i class="f">to_string</i>())
 }

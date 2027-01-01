@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ktor | Tech map</title>
+  <meta name="description" content="A light base for writing servers in Kotlin.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ktor.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ktor.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ktor.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ktor | Tech map">
+  <meta property="og:description" content="A light base for writing servers in Kotlin.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ktor.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Ktor</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ktor</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ktor/ktor-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ケイター</p>
+      <p class="lead">A light base for writing servers in Kotlin.</p>
+<p class="open-app"><a href="../?lang=en#doc-ktor">Open this station on the tech map</a> <a href="../ga/ktor.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A light JetBrains framework that builds servers with a DSL and coroutines. Its HTTP client is multiplatform and suits Kotlin Multiplatform.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ktor</a><p>Routing and plugins; Error handling; Tests and the client</p></li></ol></section>
+      <section><h2>How it works</h2><p>Requests pass through a pipeline of phases, and plugins such as ContentNegotiation and Authentication hook into them. Engines are swappable: Netty, CIO, Jetty.</p></section>
+      <section><h2>In practice</h2><p>JDBC calls block, so wrap them in Dispatchers.IO. Test with testApplication without opening a real port.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Kotlin microservices and clients for multiplatform apps.</dd></div><div><dt>Avoid it when</dt><dd>Enterprise systems needing ready integrations: Spring Boot.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Coroutines throughout, lighter than Spring</li><li>Client shared by Android, iOS and server</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Much smaller ecosystem than Spring</li><li>You assemble DI and ORM yourself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Kotlin async server and client framework</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>coroutine, plugin, DSL, Netty, multiplatform client</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ktor.io" target="_blank" rel="noopener">ktor.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Ktor when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spring-boot.html"><span class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Pick Ktor when">You write small Kotlin services with coroutines and little hidden configuration</td><td data-l="Pick Spring Boot when">You need security, data and messaging integrations built in</td></tr><tr><th scope="row"><a href="aspnet.html"><span class="code" aria-hidden="true">B<b>25</b></span><span>ASP.NET Core</span></a></th>
+        <td data-l="Pick Ktor when">You write Kotlin and share code with an Android app</td><td data-l="Pick ASP.NET Core when">You need a full framework with first-party auth, ORM and tooling</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ktor</h2>
+  <section class="lesson"><h2>Routing and plugins</h2><p>A server has only what you <code>install</code>. Handlers are coroutines, so they call <code>suspend</code> functions directly.</p><figure><figcaption>Ktor</figcaption><pre tabindex="0"><code>@<i class="t">Serializable</i> data <i class="k">class</i> <i class="f">User</i>(val id: <i class="t">Int</i>, val name: <i class="t">String</i>)
+fun <i class="f">main</i>() {
+    <i class="f">embeddedServer</i>(<i class="t">Netty</i>, port = <i class="n">8080</i>, module = <i class="t">Application</i>::module).<i class="f">start</i>(wait = <i class="k">true</i>)
+}
+fun <i class="t">Application</i>.<i class="f">module</i>() {
+    <i class="f">install</i>(<i class="t">ContentNegotiation</i>) { <i class="f">json</i>() }
+    routing {
+        <i class="f">get</i>(<i class="s">"/users/{id}"</i>) {
+            val id = call.parameters[<i class="s">"id"</i>]?.<i class="f">toIntOrNull</i>()
+                ?: <i class="k">return</i>@get call.<i class="f">respond</i>(<i class="t">HttpStatusCode</i>.<i class="t">BadRequest</i>)
+            call.<i class="f">respond</i>(repo.<i class="f">find</i>(id) ?: <i class="k">return</i>@get call.<i class="f">respond</i>(<i class="t">HttpStatusCode</i>.<i class="t">NotFound</i>))
+        }
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Error handling</h2><p><code>StatusPages</code> maps exceptions to responses in one place. Wrap thread-blocking code such as JDBC in <code>Dispatchers.IO</code>.</p><figure><figcaption>Ktor</figcaption><pre tabindex="0"><code><i class="f">install</i>(<i class="t">StatusPages</i>) {
+    exception&lt;<i class="t">IllegalArgumentException</i>> { call, e ->
+        call.<i class="f">respond</i>(<i class="t">HttpStatusCode</i>.<i class="t">BadRequest</i>, <i class="f">mapOf</i>(<i class="s">"error"</i> to e.message))
+    }
+}
+suspend fun <i class="f">find</i>(id: <i class="t">Int</i>): <i class="t">User</i>? = <i class="f">withContext</i>(<i class="t">Dispatchers</i>.IO) { <i class="f">jdbcFind</i>(id) }</code></pre></figure></section><section class="lesson"><h2>Tests and the client</h2><p><code>testApplication</code> runs the app in memory with no open port. Ktor's HTTP client can be shared with Android and iOS.</p><figure><figcaption>Ktor</figcaption><pre tabindex="0"><code>@<i class="t">Test</i>
+fun <i class="f">missingUser</i>() = testApplication {
+    application { <i class="f">module</i>() }
+    <i class="f">assertEquals</i>(<i class="t">HttpStatusCode</i>.<i class="t">NotFound</i>, client.<i class="f">get</i>(<i class="s">"/users/999"</i>).status)
+}</code></pre></figure></section>
+      <nav class="turn"><a href="spring-boot.html">Previous station<b>Spring Boot</b></a><a href="dotnet.html">Next station<b>.NET</b></a></nav></div>
+</article>
+</body>
+</html>

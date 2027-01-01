@@ -6,9 +6,11 @@
   <title>Julia | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ cho tính toán khoa học, viết dễ như Python mà chạy gần nhanh như C.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/julia.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/julia.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/julia.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Julia">
+  <meta property="og:title" content="Julia | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ cho tính toán khoa học, viết dễ như Python mà chạy gần nhanh như C.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/julia.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Julia</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/julia/julia-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジュリア</p>
       <p class="lead">Ngôn ngữ cho tính toán khoa học, viết dễ như Python mà chạy gần nhanh như C.</p>
-<p class="open-app"><a href="../#doc-julia">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-julia">Mở ga này trên bản đồ công nghệ</a> <a href="../en/julia.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ngôn ngữ dynamic typing, JIT qua LLVM với multiple dispatch. Hướng tới cú pháp gần toán học nhưng tốc độ gần C cho numerical computing.</p>
       <section><h2>Lịch sử</h2><p>Jeff Bezanson, Stefan Karpinski, Viral Shah và Alan Edelman bắt đầu tại MIT năm 2009, công bố năm 2012, bản 1.0 năm 2018. Mục tiêu là bỏ cảnh viết thử bằng Python rồi viết lại bằng C++ cho nhanh. Chữ "Ju" trong tên Jupyter lấy từ Julia.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Julia; Kiểu và chuỗi; if và vòng lặp</p></li><li><a class="" href="#chuong-2">Hàm và kiểu</a><p>Hàm; Multiple dispatch; Lỗi; Struct và kiểu có tham số; Comprehension, map và do</p></li><li><a class="" href="#chuong-3">Mảng và khoa học</a><p>Mảng và ma trận; Dict, Set, tuple; Thống kê và tốc độ; Song song; Gói và môi trường</p></li></ol></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Julia khi">Mô phỏng số nặng tự viết thuật toán, không muốn viết lại bằng C++</td><td data-l="Chọn Python khi">Cần hệ sinh thái lớn, dễ tuyển người, ít phải tự viết vòng lặp số</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy Julia</h2><p>Julia dành cho tính toán khoa học: viết ngắn như Python nhưng biên dịch ra mã máy lúc chạy, tốc độ gần C. Lần gọi hàm đầu tiên chậm hơn vì phải biên dịch. Chỉ số đếm từ 1.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>name = <i class="s">"Julia"</i>
+  <section class="lesson"><h2>Chạy Julia</h2><p>Julia dành cho tính toán khoa học: viết ngắn như Python nhưng biên dịch ra mã máy lúc chạy, tốc độ gần C. Lần gọi hàm đầu tiên chậm hơn vì phải biên dịch. Chỉ số đếm từ 1.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>name = <i class="s">"Julia"</i>
 <i class="f">println</i>(<i class="s">"Hello $name"</i>)
 <i class="f">println</i>(<i class="n">7</i> / <i class="n">2</i>, <i class="s">" "</i>, <i class="n">7</i> ÷ <i class="n">2</i>, <i class="s">" "</i>, <i class="n">7</i> % <i class="n">2</i>, <i class="s">" "</i>, <i class="n">2</i>^<i class="n">10</i>, <i class="s">" "</i>, <i class="n">1</i> // <i class="n">3</i> + <i class="n">1</i> // <i class="n">6</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Julia
 3.5 3 1 1024 1//2</samp></pre></figure></section><section class="lesson"><h2>Kiểu và chuỗi</h2><p>Kiểu là tùy chọn và chủ yếu để chọn phương thức. Hỗ trợ sẵn phân số, số phức, số lớn tùy ý. Chuỗi nối bằng <code>*</code>. Viết được <code>2x</code> thay cho <code>2 * x</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>x = <i class="n">3</i>
@@ -80,7 +82,7 @@ grade = score >= <i class="n">80</i> ? <i class="s">"A"</i> : score >= <i class=
 <i class="f">println</i>(<i class="f">collatz</i>(<i class="n">27</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>B
 (1, 2) (1, 3) (2, 3) 1a 2b 111</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Hàm và kiểu</h2>
-<section class="lesson"><h2>Hàm</h2><p>Hàm ngắn viết trên một dòng. Tham số sau dấu <code>;</code> gọi theo tên. Dấu chấm áp hàm bất kỳ lên từng phần tử. Tên kết thúc bằng <code>!</code> là hàm sửa tham số.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="f">square</i>(x) = x^<i class="n">2</i>
+  <section class="lesson"><h2>Hàm</h2><p>Hàm ngắn viết trên một dòng. Tham số sau dấu <code>;</code> gọi theo tên. Dấu chấm áp hàm bất kỳ lên từng phần tử. Tên kết thúc bằng <code>!</code> là hàm sửa tham số.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="f">square</i>(x) = x^<i class="n">2</i>
 <i class="f">greet</i>(name; prefix = <i class="s">"Hi"</i>) = <i class="s">"$prefix $name"</i>
 <i class="f">println</i>(<i class="f">square</i>(<i class="n">5</i>), <i class="s">" "</i>, square.([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]), <i class="s">" "</i>, <i class="f">greet</i>(<i class="s">"An"</i>, prefix = <i class="s">"Yo"</i>))
 <i class="f">println</i>(<i class="f">map</i>(x -> x + <i class="n">1</i>, [<i class="n">1</i>, <i class="n">2</i>]), <i class="s">" "</i>, <i class="f">filter</i>(isodd, <i class="n">1</i>:<i class="n">6</i>), <i class="s">" "</i>, <i class="f">sum</i>(square, <i class="n">1</i>:<i class="n">3</i>))
@@ -149,7 +151,7 @@ labels = <i class="f">map</i>([<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>
 [7, 4, 2]
 25 4</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Mảng và khoa học</h2>
-<section class="lesson"><h2>Mảng và ma trận</h2><p>Mảng nhiều chiều có sẵn trong ngôn ngữ. Phép có dấu chấm (<code>.*</code>) làm trên từng phần tử, <code>*</code> là nhân ma trận. Cắt mảng tạo bản sao, dùng <code>@view</code> để tránh.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">LinearAlgebra</i>
+  <section class="lesson"><h2>Mảng và ma trận</h2><p>Mảng nhiều chiều có sẵn trong ngôn ngữ. Phép có dấu chấm (<code>.*</code>) làm trên từng phần tử, <code>*</code> là nhân ma trận. Cắt mảng tạo bản sao, dùng <code>@view</code> để tránh.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">LinearAlgebra</i>
 A = [<i class="n">2</i> <i class="n">1</i>; <i class="n">1</i> <i class="n">3</i>]
 b = [<i class="n">3</i>, <i class="n">5</i>]
 <i class="f">println</i>(A * A, <i class="s">" "</i>, A .* A)

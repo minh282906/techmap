@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k6 | Tech map</title>
+  <meta name="description" content="Sends thousands of pretend visitors at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/k6.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/k6.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/k6.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="k6 | Tech map">
+  <meta property="og:description" content="Sends thousands of pretend visitors at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/k6.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">k6</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>k6</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/k6/k6-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ケイシックス</p>
+      <p class="lead">Sends thousands of pretend visitors at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-k6">Open this station on the tech map</a> <a href="../ga/k6.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">By Grafana. Write a scenario in JavaScript, simulate hundreds or thousands of users at once and see response times and error rates.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using k6</a><p>A first scenario; Ramping up with thresholds; Reading the results</p></li></ol></section>
+      <section><h2>How it works</h2><p>k6 is written in Go, and each virtual user is a light thread repeating your function. Read the p95: 95% of requests were faster, which says more than an average.</p></section>
+      <section><h2>In practice</h2><p>Test a copy of the system rather than production. Ramp up slowly to find the breaking point. Add sleep to act like real people. Watch CPU and the database meanwhile.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Before a launch, a big sale or an infrastructure change.</dd></div><div><dt>Avoid it when</dt><dd>Checking that features work: Postman or Playwright.</dd></div><div><dt>Note</dt><dd>Only load-test systems you own or have permission to test.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Scenarios are code and live in Git</li><li>Light, so one machine simulates many users</li><li>Thresholds make CI fail by itself</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>It isn't Node.js, so many npm packages won't run</li><li>No real browser by default</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Load testing tool</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>virtual user, stage, check, threshold, p95, iteration, scenario, ramp-up, soak test, RPS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener">grafana.com/docs/k6/latest/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick k6 when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="playwright.html"><span class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a></th>
+        <td data-l="Pick k6 when">How much load the server takes</td><td data-l="Pick Playwright when">Whether clicking through works</td></tr><tr><th scope="row"><a href="postman.html"><span class="code" aria-hidden="true">Q<b>22</b></span><span>Postman</span></a></th>
+        <td data-l="Pick k6 when">Testing under heavy load</td><td data-l="Pick Postman when">Testing that each API is right</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using k6</h2>
+  <section class="lesson"><h2>A first scenario</h2><p>10 virtual users for 30 seconds.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> http <i class="k">from</i> <i class="s">"k6/http"</i>;
+<i class="k">import</i> { check, sleep } <i class="k">from</i> <i class="s">"k6"</i>;
+<i class="k">export</i> <i class="k">const</i> options = { vus: <i class="n">10</i>, duration: <i class="s">"30s"</i> };
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> () {
+  <i class="k">const</i> res = http.<i class="f">get</i>(<i class="s">"http://localhost:3000/products"</i>);
+  <i class="f">check</i>(res, { <i class="s">"status is 200"</i>: (r) => r.status === <i class="n">200</i> });
+  <i class="f">sleep</i>(<i class="n">1</i>);
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>k6 run load.js</code></pre></figure></section><section class="lesson"><h2>Ramping up with thresholds</h2><p>If a threshold is crossed, k6 exits with an error and CI stops.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">const</i> options = {
+  stages: [
+    { duration: <i class="s">"1m"</i>, target: <i class="n">50</i> },
+    { duration: <i class="s">"3m"</i>, target: <i class="n">200</i> },
+    { duration: <i class="s">"1m"</i>, target: <i class="n">0</i> },
+  ],
+  thresholds: {
+    http_req_failed: [<i class="s">"rate&lt;0.01"</i>],
+    http_req_duration: [<i class="s">"p(95)&lt;400"</i>],
+  },
+};</code></pre></figure></section><section class="lesson"><h2>Reading the results</h2><p>Look at these three lines first.</p><figure><figcaption>k6</figcaption><pre tabindex="0"><code>http_req_duration   p(95)   95% of requests were faster than this
+http_req_failed             share of requests that failed
+http_reqs           /s      how many requests per second it served
+Slow but no errors:  look at the database and CPU
+Errors from some point: that is your limit</code></pre></figure></section>
+      <nav class="turn"><a href="postman.html">Previous station<b>Postman</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Node.js | Bản đồ công nghệ</title>
   <meta name="description" content="Cho JavaScript chạy ngoài trình duyệt, nhờ vậy viết được cả server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nodejs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nodejs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nodejs.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Node.js">
+  <meta property="og:title" content="Node.js | Bản đồ công nghệ">
   <meta property="og:description" content="Cho JavaScript chạy ngoài trình duyệt, nhờ vậy viết được cả server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nodejs.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Node.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nodejs/nodejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ノードジェイエス</p>
       <p class="lead">Cho JavaScript chạy ngoài trình duyệt, nhờ vậy viết được cả server.</p>
-<p class="open-app"><a href="../#doc-nodejs">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-nodejs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nodejs.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Runtime server cho JavaScript trên V8 và libuv, I/O non-blocking theo event loop. Có sẵn test runner, fetch và chạy trực tiếp TypeScript bằng cách bỏ kiểu.</p>
       <section><h2>Lịch sử</h2><p>Trước đây JavaScript gần như chỉ chạy trong trình duyệt. Netscape có thử đưa nó lên server từ giữa thập niên 1990 nhưng không phổ biến. Năm 2009 Ryan Dahl lấy V8 từ Chrome ra làm Node.js, cho JavaScript chạy thẳng trên máy tính, nên viết được cả server và công cụ dòng lệnh. npm ra đời năm 2010 rồi được cài kèm Node.js. Năm 2018 Ryan Dahl công bố Deno để làm lại những điều tiếc nuối.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Hiểu Node.js từ đầu</a><p>JavaScript chạy nhờ đâu; Node.js thêm gì; Tên có .js, lệnh là node; npm đi kèm để làm gì</p></li><li><a class="" href="#chuong-2">Dùng Node.js</a><p>HTTP server và event loop; File và stream; Test, watch, env có sẵn</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Đường dẫn do người dùng gửi; Hàm Sync chặn cả server; Gói không tồn tại</p></li></ol></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn Node.js khi">Muốn dùng JavaScript cho cả server lẫn trình duyệt</td><td data-l="Chọn .NET khi">Đội dùng C#, tác vụ tính toán nặng, phần mềm Windows</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Hiểu Node.js từ đầu</h2>
-<section class="lesson"><h2>JavaScript chạy nhờ đâu</h2><p>Máy tính không tự hiểu JavaScript, phải có một engine đọc và chạy nó. Trình duyệt nào cũng có sẵn engine: Chrome và Edge dùng V8, Firefox dùng SpiderMonkey, Safari dùng JavaScriptCore. Tab Console (F12) chỉ là chỗ gõ lệnh và xem kết quả, không mở nó thì trang web vẫn chạy JavaScript. Thử dán dòng dưới vào đó rồi nhấn Enter.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="s">"2 + 3 ="</i>, <i class="n">2</i> + <i class="n">3</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2 + 3 = 5</samp></pre></figure></section><section class="lesson"><h2>Node.js thêm gì</h2><p>Trong trình duyệt, trang web không được tự ý đọc file trên máy bạn, để bạn an toàn. Node.js lấy V8 ra chạy riêng và cho thêm quyền đọc file, mở cổng mạng, chạy chương trình khác. Đổi lại, nó không có trang web nên không có <code>document</code>.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { writeFileSync, readFileSync } <i class="k">from</i> <i class="s">"node:fs"</i>;
+  <section class="lesson"><h2>JavaScript chạy nhờ đâu</h2><p>Máy tính không tự hiểu JavaScript, phải có một engine đọc và chạy nó. Trình duyệt nào cũng có sẵn engine: Chrome và Edge dùng V8, Firefox dùng SpiderMonkey, Safari dùng JavaScriptCore. Tab Console (F12) chỉ là chỗ gõ lệnh và xem kết quả, không mở nó thì trang web vẫn chạy JavaScript. Thử dán dòng dưới vào đó rồi nhấn Enter.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="s">"2 + 3 ="</i>, <i class="n">2</i> + <i class="n">3</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2 + 3 = 5</samp></pre></figure></section><section class="lesson"><h2>Node.js thêm gì</h2><p>Trong trình duyệt, trang web không được tự ý đọc file trên máy bạn, để bạn an toàn. Node.js lấy V8 ra chạy riêng và cho thêm quyền đọc file, mở cổng mạng, chạy chương trình khác. Đổi lại, nó không có trang web nên không có <code>document</code>.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { writeFileSync, readFileSync } <i class="k">from</i> <i class="s">"node:fs"</i>;
 <i class="f">writeFileSync</i>(<i class="s">"note.txt"</i>, <i class="s">"Hello from Node.js"</i>);
 console.<i class="f">log</i>(<i class="f">readFileSync</i>(<i class="s">"note.txt"</i>, <i class="s">"utf8"</i>));
 console.<i class="f">log</i>(<i class="k">typeof</i> document);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello from Node.js
@@ -64,7 +66,7 @@ node hello.js</code></pre></figure></section><section class="lesson"><h2>npm đi
 npm install express
 npm run dev    <i class="c"># needs a "dev" script in package.json</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Dùng Node.js</h2>
-<section class="lesson"><h2>HTTP server và event loop</h2><p>Một thread chạy JavaScript, còn I/O do libuv và hệ điều hành lo. Việc nặng CPU trong handler chặn mọi request khác, nên chuyển sang worker thread.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
+  <section class="lesson"><h2>HTTP server và event loop</h2><p>Một thread chạy JavaScript, còn I/O do libuv và hệ điều hành lo. Việc nặng CPU trong handler chặn mọi request khác, nên chuyển sang worker thread.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
 <i class="f">createServer</i>(<i class="k">async</i> (req, res) => {
   <i class="k">if</i> (req.method === <i class="s">"GET"</i> &amp;&amp; req.url === <i class="s">"/health"</i>) <i class="k">return</i> res.<i class="f">end</i>(<i class="s">"ok"</i>);
   res.<i class="f">writeHead</i>(<i class="n">404</i>, { <i class="s">"Content-Type"</i>: <i class="s">"application/json"</i> });
@@ -78,7 +80,7 @@ npm run dev    <i class="c"># needs a "dev" script in package.json</i></code></p
 process.<i class="f">on</i>(<i class="s">"SIGTERM"</i>, () => server.<i class="f">close</i>(() => process.<i class="f">exit</i>(<i class="n">0</i>)));</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>node --test
 node --watch --env-file=.env server.js</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
-<section class="lesson"><h2>Đường dẫn do người dùng gửi</h2><p><code>join</code> giữ nguyên ý nghĩa của <code>..</code>, nên người dùng đi ra khỏi thư mục được. Tính đường dẫn tuyệt đối rồi kiểm tra nó còn nằm trong thư mục cho phép.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { posix <i class="k">as</i> path } <i class="k">from</i> <i class="s">"node:path"</i>;
+  <section class="lesson"><h2>Đường dẫn do người dùng gửi</h2><p><code>join</code> giữ nguyên ý nghĩa của <code>..</code>, nên người dùng đi ra khỏi thư mục được. Tính đường dẫn tuyệt đối rồi kiểm tra nó còn nằm trong thư mục cho phép.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { posix <i class="k">as</i> path } <i class="k">from</i> <i class="s">"node:path"</i>;
 <i class="k">const</i> root = <i class="s">"/srv/files"</i>;
 console.<i class="f">log</i>(path.<i class="f">join</i>(root, <i class="s">"../../etc/passwd"</i>));
 <i class="k">const</i> safe = (name) => {

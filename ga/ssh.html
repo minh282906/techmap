@@ -6,9 +6,11 @@
   <title>SSH (OpenSSH) | Bản đồ công nghệ</title>
   <meta name="description" content="Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ssh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ssh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ssh.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SSH (OpenSSH)">
+  <meta property="og:title" content="SSH (OpenSSH) | Bản đồ công nghệ">
   <meta property="og:description" content="Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ssh.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SSH (OpenSSH)</h1><img class="logo" src="../icons/ssh.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エスエスエイチ</p>
       <p class="lead">Ngồi ở máy mình mà gõ lệnh trên một máy khác, qua đường truyền được mã hóa.</p>
-<p class="open-app"><a href="../#doc-ssh">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-ssh">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ssh.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Giao thức remote shell có host authentication và public key authentication. Một kết nối multiplex được shell, SFTP, port forwarding và agent forwarding.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SSH</a><p>Khóa và cấu hình; Chuyển tiếp cổng; Khóa chặt server</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hai bên trao đổi khóa để tạo kênh mã hóa, client kiểm tra host key của server với known_hosts. Sau đó bạn chứng minh danh tính bằng private key, còn server chỉ giữ public key trong authorized_keys.</p></section>
@@ -47,7 +49,7 @@ ssh -L <i class="n">5433</i>:<i class="n">127.0.0.1</i>:<i class="n">5432</i> de
         <td data-l="Dùng SSH (OpenSSH) để">Đăng nhập, gõ lệnh và chép file từ xa</td><td data-l="Dùng VPS để">Có máy chủ riêng để chạy app</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SSH</h2>
-<section class="lesson"><h2>Khóa và cấu hình</h2><p>Tạo khóa Ed25519 có passphrase, chỉ chép phần <code>.pub</code> lên server. <code>~/.ssh/config</code> đặt tên ngắn cho từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
+  <section class="lesson"><h2>Khóa và cấu hình</h2><p>Tạo khóa Ed25519 có passphrase, chỉ chép phần <code>.pub</code> lên server. <code>~/.ssh/config</code> đặt tên ngắn cho từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
 ssh-copy-id deploy@<i class="n">203.0.113.10</i>
 ssh web</code></pre></figure><figure><figcaption>SSH (OpenSSH)</figcaption><pre tabindex="0"><code><i class="t">Host</i> web
   <i class="t">HostName</i> <i class="n">203.0.113.10</i>

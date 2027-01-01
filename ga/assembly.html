@@ -6,9 +6,11 @@
   <title>Assembly | Bản đồ công nghệ</title>
   <meta name="description" content="Ra lệnh thẳng cho CPU, từng bước nhỏ một.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/assembly.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/assembly.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/assembly.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Assembly">
+  <meta property="og:title" content="Assembly | Bản đồ công nghệ">
   <meta property="og:description" content="Ra lệnh thẳng cho CPU, từng bước nhỏ một.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/assembly.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Assembly</h1><img class="logo" src="../icons/assembly.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アセンブリ</p>
       <p class="lead">Ra lệnh thẳng cho CPU, từng bước nhỏ một.</p>
-<p class="open-app"><a href="../#doc-assembly">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-assembly">Mở ga này trên bản đồ công nghệ</a> <a href="../en/assembly.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hợp ngữ: mỗi dòng gần như ứng với một lệnh máy, assembler dịch sang mã máy. Mỗi kiến trúc CPU có bộ lệnh riêng: x86-64, ARM64, RISC-V. Cùng một CPU còn có nhiều cú pháp, như NASM và GNU as.</p>
       <section><h2>Lịch sử</h2><p>Ra đời cuối thập niên 1940 để người ta khỏi phải viết mã máy bằng số. Kathleen Booth thường được nhắc tới là người đầu tiên đưa ra ý tưởng này, khoảng năm 1947 ở London. Tới năm 1973, Unix được viết lại phần lớn bằng C, mở đầu cho việc viết hệ điều hành bằng ngôn ngữ bậc cao hơn.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Đọc hiểu Assembly</a><p>Thanh ghi và lệnh; Vòng lặp là so sánh rồi nhảy; Bộ nhớ và stack</p></li><li><a class="" href="#chuong-2">Viết và chạy</a><p>Chương trình đầu tiên trên Linux; Gọi từ C; Cùng việc đó trên ARM64</p></li><li><a class="" href="#chuong-3">Dùng trong thực tế</a><p>Xem compiler sinh ra gì; Đi từng lệnh bằng gdb; Thử intrinsics trước</p></li></ol></section>
@@ -52,7 +54,7 @@ again:
         <td data-l="Chọn Assembly khi">Đoạn rất ngắn cần lệnh CPU mà C không gọi được</td><td data-l="Chọn C khi">Gần như mọi việc bậc thấp, muốn chạy được trên nhiều CPU</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Đọc hiểu Assembly</h2>
-<section class="lesson"><h2>Thanh ghi và lệnh</h2><p>Ví dụ ở đây dùng x86-64 với cú pháp NASM: đích viết trước, nguồn viết sau. <code>rax</code> là thanh ghi 64 bit, <code>eax</code> là 32 bit thấp của nó. Mỗi lệnh chỉ làm một việc nhỏ.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">mov</i> eax, <i class="n">7</i>        <i class="c">; eax = 7</i>
+  <section class="lesson"><h2>Thanh ghi và lệnh</h2><p>Ví dụ ở đây dùng x86-64 với cú pháp NASM: đích viết trước, nguồn viết sau. <code>rax</code> là thanh ghi 64 bit, <code>eax</code> là 32 bit thấp của nó. Mỗi lệnh chỉ làm một việc nhỏ.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">mov</i> eax, <i class="n">7</i>        <i class="c">; eax = 7</i>
 <i class="k">add</i> eax, <i class="n">5</i>        <i class="c">; eax = 12</i>
 <i class="k">sub</i> eax, <i class="n">2</i>        <i class="c">; eax = 10</i>
 <i class="k">imul</i> eax, <i class="n">3</i>       <i class="c">; eax = 30</i>
@@ -75,7 +77,7 @@ again:
 <i class="k">pop</i> rbx           <i class="c">; rbx takes the old rax</i>
 <i class="k">mov</i> eax, [rdi + rcx*<i class="n">4</i>]</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Viết và chạy</h2>
-<section class="lesson"><h2>Chương trình đầu tiên trên Linux</h2><p>Muốn in chữ phải nhờ kernel qua <code>syscall</code>: <code>rax</code> là số hiệu lệnh, tham số nằm ở <code>rdi</code>, <code>rsi</code>, <code>rdx</code>. Các số này chỉ đúng trên Linux x86-64. Dùng Windows thì chạy trong WSL.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">section</i> .data
+  <section class="lesson"><h2>Chương trình đầu tiên trên Linux</h2><p>Muốn in chữ phải nhờ kernel qua <code>syscall</code>: <code>rax</code> là số hiệu lệnh, tham số nằm ở <code>rdi</code>, <code>rsi</code>, <code>rdx</code>. Các số này chỉ đúng trên Linux x86-64. Dùng Windows thì chạy trong WSL.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">section</i> .data
     text <i class="k">db</i> <i class="s">"Hello"</i>, <i class="n">10</i>
     size <i class="k">equ</i> $ - text
 <i class="k">section</i> .text
@@ -119,7 +121,7 @@ done:
     <i class="k">mov</i> w0, w2
     <i class="k">ret</i></code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Dùng trong thực tế</h2>
-<section class="lesson"><h2>Xem compiler sinh ra gì</h2><p>Đây là cách dùng assembly nhiều nhất: đọc chứ không viết. GCC đổi phép nhân 3 thành một lệnh <code>lea</code> nhanh hơn. Trang Compiler Explorer (godbolt.org) cho xem ngay trên trình duyệt.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">int</i> <i class="f">triple</i>(<i class="k">int</i> x) {
+  <section class="lesson"><h2>Xem compiler sinh ra gì</h2><p>Đây là cách dùng assembly nhiều nhất: đọc chứ không viết. GCC đổi phép nhân 3 thành một lệnh <code>lea</code> nhanh hơn. Trang Compiler Explorer (godbolt.org) cho xem ngay trên trình duyệt.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">int</i> <i class="f">triple</i>(<i class="k">int</i> x) {
     <i class="k">return</i> x * <i class="n">3</i>;
 }</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -O2 -S -masm=intel triple.c -o -</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>triple:
         lea     eax, [rdi+rdi*2]

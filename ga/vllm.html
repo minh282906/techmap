@@ -6,9 +6,11 @@
   <title>vLLM | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vllm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vllm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vllm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="vLLM">
+  <meta property="og:title" content="vLLM | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vllm.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>vLLM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/vllm-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ブイエルエルエム</p>
       <p class="lead">Chạy AI trên server để phục vụ nhiều người hỏi cùng lúc.</p>
-<p class="open-app"><a href="../#doc-vllm">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-vllm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vllm.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Server Python tối ưu cho nhiều người dùng cùng lúc. Gộp các yêu cầu đang chạy thành một lô liên tục và chia bộ nhớ context thành trang nhỏ để tận dụng hết VRAM. API tương thích OpenAI.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng vLLM</a><p>Mở server; Khi hết VRAM; Nên tự host hay gọi API?</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Cách thường là chờ đủ lô rồi mới chạy. vLLM thêm yêu cầu mới vào lô ngay sau mỗi token, nên GPU không phải chờ. PagedAttention cấp bộ nhớ context theo trang giống hệ điều hành, ít bị lãng phí.</p></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn vLLM khi">Server GPU cần thông lượng cao nhất</td><td data-l="Chọn llama.cpp khi">Máy yếu, chỉ có CPU, hoặc đóng gói vào app desktop</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng vLLM</h2>
-<section class="lesson"><h2>Mở server</h2><p>Chỉ chạy trên Linux, Windows thì qua WSL2. Bắt đầu với model nhỏ để chắc driver và CUDA ổn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv venv --python <i class="n">3.12</i>
+  <section class="lesson"><h2>Mở server</h2><p>Chỉ chạy trên Linux, Windows thì qua WSL2. Bắt đầu với model nhỏ để chắc driver và CUDA ổn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv venv --python <i class="n">3.12</i>
 source .venv/bin/activate
 uv pip install vllm --torch-backend=auto
 vllm serve <i class="t">Qwen</i>/<i class="t">Qwen2</i>.<i class="n">5</i>-<i class="n">1.</i>5B-<i class="t">Instruct</i> --api-key <i class="s">"$KEY"</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">8000</i>/v1/models -H <i class="s">"Authorization: Bearer $KEY"</i></code></pre></figure></section><section class="lesson"><h2>Khi hết VRAM</h2><p>Giảm context trước vì nó tốn nhiều nhất, sau đó giảm số yêu cầu chạy cùng lúc. Có nhiều GPU thì chia model ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vllm serve MODEL --max-model-len <i class="n">8192</i> --max-num-seqs <i class="n">32</i>

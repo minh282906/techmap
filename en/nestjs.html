@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NestJS | Tech map</title>
+  <meta name="description" content="A structured base for large JavaScript servers built by many people.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nestjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nestjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nestjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="NestJS | Tech map">
+  <meta property="og:description" content="A structured base for large JavaScript servers built by many people.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nestjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">NestJS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NestJS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nestjs/nestjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネストジェイエス</p>
+      <p class="lead">A structured base for large JavaScript servers built by many people.</p>
+<p class="open-app"><a href="../?lang=en#doc-nestjs">Open this station on the tech map</a> <a href="../ga/nestjs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A module, controller and provider architecture with dependency injection and TypeScript decorators. Runs on Express or Fastify. Supports GraphQL, WebSocket and message brokers.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using NestJS</a><p>Modules, controllers, services; DTOs and ValidationPipe; Guards</p></li></ol></section>
+      <section><h2>How it works</h2><p>The application is split into modules. Controllers receive requests; providers hold business logic and are injected through constructors. A request passes middleware, guards, interceptors and pipes before the handler. It runs on Express by default and can switch to Fastify.</p></section>
+      <section><h2>In practice</h2><p>Enable a global ValidationPipe to validate DTOs. Circular dependencies between modules usually mean the boundaries need rethinking rather than a forwardRef.</p></section>
+      <section><h2>Example</h2><figure><figcaption>users.controller.ts</figcaption><pre tabindex="0"><code>@<i class="f">Controller</i>(<i class="s">"users"</i>)
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersController</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> <i class="k">readonly</i> users: <i class="t">UsersService</i>) {}
+  @<i class="f">Get</i>(<i class="s">":id"</i>)
+  @<i class="f">UseGuards</i>(<i class="t">AuthGuard</i>)
+  <i class="f">findOne</i>(@<i class="f">Param</i>(<i class="s">"id"</i>, <i class="t">ParseIntPipe</i>) id: number) {
+    <i class="k">return</i> <i class="k">this</i>.users.<i class="f">findOne</i>(id);
+  }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large TypeScript backends with several teams.</dd></div><div><dt>Avoid it when</dt><dd>APIs with a few endpoints, or serverless needing low cold starts.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Dependency injection and clear module boundaries</li><li>Guards, interceptors and pipes for cross-cutting concerns</li><li>Microservice transports</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Boilerplate and reliance on decorator metadata</li><li>Steeper than Express</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Opinionated server framework (Node.js)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>module, controller, provider, dependency injection, decorator, guard, interceptor, microservices</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nestjs.com" target="_blank" rel="noopener">nestjs.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="express.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick NestJS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Pick NestJS when">A large team needs modules, dependency injection and shared conventions</td><td data-l="Pick Express when">You build a small API and choose the structure yourself</td></tr><tr><th scope="row"><a href="fastify.html"><span class="code" aria-hidden="true">B<b>05</b></span><span>Fastify</span></a></th>
+        <td data-l="Pick NestJS when">Large teams that need a shared structure</td><td data-l="Pick Fastify when">You like it light and arrange code yourself</td></tr><tr><th scope="row"><a href="spring-boot.html"><span class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Pick NestJS when">A TypeScript team wants Spring-like architecture</td><td data-l="Pick Spring Boot when">You need the JVM ecosystem, complex transactions and multithreading</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using NestJS</h2>
+  <section class="lesson"><h2>Modules, controllers, services</h2><p>Controllers take requests, services hold logic and modules declare what's available. Nest creates services and passes them through constructors.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>()
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersService</i> {
+  <i class="k">private</i> users = <i class="k">new</i> <i class="t">Map</i>&lt;string, <i class="t">User</i>>();
+  <i class="f">find</i>(id: string) {
+    <i class="k">const</i> user = <i class="k">this</i>.users.<i class="f">get</i>(id);
+    <i class="k">if</i> (!user) <i class="k">throw</i> <i class="k">new</i> <i class="f">NotFoundException</i>();
+    <i class="k">return</i> user;
+  }
+}
+@<i class="f">Controller</i>(<i class="s">"users"</i>)
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersController</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> <i class="k">readonly</i> users: <i class="t">UsersService</i>) {}
+  @<i class="f">Get</i>(<i class="s">":id"</i>) <i class="f">find</i>(@<i class="f">Param</i>(<i class="s">"id"</i>) id: string) { <i class="k">return</i> <i class="k">this</i>.users.<i class="f">find</i>(id); }
+}
+@<i class="f">Module</i>({ controllers: [<i class="t">UsersController</i>], providers: [<i class="t">UsersService</i>] })
+<i class="k">export</i> <i class="k">class</i> <i class="t">UsersModule</i> {}</code></pre></figure></section><section class="lesson"><h2>DTOs and ValidationPipe</h2><p><code>ValidationPipe</code> checks bodies against decorators on the DTO. <code>whitelist</code> strips undeclared fields.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">class</i> <i class="t">CreateUserDto</i> {
+  @<i class="f">IsEmail</i>() email: string;
+  @<i class="f">IsInt</i>() @<i class="f">Min</i>(<i class="n">13</i>) age: number;
+}
+<i class="c">// main.ts</i>
+app.<i class="f">useGlobalPipes</i>(<i class="k">new</i> <i class="f">ValidationPipe</i>({ whitelist: <i class="k">true</i>, transform: <i class="k">true</i> }));</code></pre></figure></section><section class="lesson"><h2>Guards</h2><p>A guard decides whether a request reaches the handler, which suits authentication and roles.</p><figure><figcaption>NestJS</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>()
+<i class="k">export</i> <i class="k">class</i> <i class="t">AuthGuard</i> <i class="k">implements</i> <i class="t">CanActivate</i> {
+  <i class="f">constructor</i>(<i class="k">private</i> jwt: <i class="t">JwtService</i>) {}
+  <i class="k">async</i> <i class="f">canActivate</i>(context: <i class="t">ExecutionContext</i>) {
+    <i class="k">const</i> req = context.<i class="f">switchToHttp</i>().<i class="f">getRequest</i>();
+    <i class="k">const</i> token = req.headers.authorization?.<i class="f">replace</i>(<i class="s">"Bearer "</i>, <i class="s">""</i>);
+    <i class="k">try</i> { req.user = <i class="k">await</i> <i class="k">this</i>.jwt.<i class="f">verifyAsync</i>(token); <i class="k">return</i> <i class="k">true</i>; }
+    <i class="k">catch</i> { <i class="k">throw</i> <i class="k">new</i> <i class="f">UnauthorizedException</i>(); }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="bun.html">Previous station<b>Bun</b></a><a href="gin.html">Next station<b>Gin</b></a></nav></div>
+</article>
+</body>
+</html>

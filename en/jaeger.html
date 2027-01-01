@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaeger | Tech map</title>
+  <meta name="description" content="A dashcam for a single request.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jaeger.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jaeger.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jaeger.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Jaeger | Tech map">
+  <meta property="og:description" content="A dashcam for a single request.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jaeger.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Jaeger</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jaeger</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jaegertracing/jaegertracing-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イェーガー</p>
+      <p class="lead">A dashcam for a single request.</p>
+<p class="open-app"><a href="../?lang=en#doc-jaeger">Open this station on the tech map</a> <a href="../ga/jaeger.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Shows each step of a request as bars on a timeline: which service is slow and where an error began. It takes data from OpenTelemetry.</p>
+      <section><h2>History</h2><p>Built at Uber in 2015 and named after the German word for hunter. It joined the CNCF in 2017. Version 2 was rebuilt on the OpenTelemetry Collector.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Jaeger</a><p>Trying it; Sending traces from Python; Reading a trace</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each request carries a trace ID through every service. Each piece of work makes a span with a start, an end and a parent, and Jaeger joins them into a tree.</p></section>
+      <section><h2>In practice</h2><p>Large systems should sample only some requests but keep all failed and slow ones. Put the trace ID in logs so you can jump between them. Keep personal data out of spans.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Systems where many services call each other.</dd></div><div><dt>Avoid it when</dt><dd>A single app: logs and Sentry are enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Slow spots stand out at once</li><li>Draws a map of which service calls which</li><li>Free and self-hosted</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Every service needs OpenTelemetry added</li><li>Needs separate storage in production</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed tracing platform</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>trace, span, parent span, trace ID, sampling, OTLP, context propagation, service graph, latency</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.jaegertracing.io/docs/latest/" target="_blank" rel="noopener">www.jaegertracing.io/docs/latest/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Jaeger when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Pick Jaeger when">Stores and shows traces</td><td data-l="Pick OpenTelemetry when">Creates and sends traces from apps</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Pick Jaeger when">Slow spots between services</td><td data-l="Pick Sentry when">Errors in code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Jaeger</h2>
+  <section class="lesson"><h2>Trying it</h2><p>Open <code>http://localhost:16686</code>. Port 4318 takes OpenTelemetry data.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name jaeger \
+  -p <i class="n">127.0.0.1</i>:<i class="n">16686</i>:<i class="n">16686</i> \
+  -p <i class="n">127.0.0.1</i>:<i class="n">4318</i>:<i class="n">4318</i> \
+  cr.jaegertracing.io/jaegertracing/jaeger:<i class="n">2.23.0</i></code></pre></figure></section><section class="lesson"><h2>Sending traces from Python</h2><p>Two nested spans appear in Jaeger as two bars.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install opentelemetry-sdk opentelemetry-exporter-otlp-proto-http</i>
+<i class="k">import</i> time
+<i class="k">from</i> opentelemetry <i class="k">import</i> trace
+<i class="k">from</i> opentelemetry.exporter.otlp.proto.http.trace_exporter <i class="k">import</i> OTLPSpanExporter
+<i class="k">from</i> opentelemetry.sdk.resources <i class="k">import</i> <i class="t">Resource</i>
+<i class="k">from</i> opentelemetry.sdk.trace <i class="k">import</i> <i class="t">TracerProvider</i>
+<i class="k">from</i> opentelemetry.sdk.trace.export <i class="k">import</i> <i class="t">BatchSpanProcessor</i>
+provider = <i class="f">TracerProvider</i>(resource=<i class="t">Resource</i>.<i class="f">create</i>({<i class="s">"service.name"</i>: <i class="s">"shop"</i>}))
+provider.<i class="f">add_span_processor</i>(<i class="f">BatchSpanProcessor</i>(<i class="f">OTLPSpanExporter</i>()))
+trace.<i class="f">set_tracer_provider</i>(provider)
+tracer = trace.<i class="f">get_tracer</i>(<i class="s">"shop"</i>)
+<i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"checkout"</i>):
+    <i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"query-database"</i>):
+        time.<i class="f">sleep</i>(<i class="n">0.2</i>)
+provider.<i class="f">shutdown</i>()  <i class="c"># send what is left</i></code></pre></figure></section><section class="lesson"><h2>Reading a trace</h2><p>Three common shapes.</p><figure><figcaption>Jaeger</figcaption><pre tabindex="0"><code>One long bar            that step itself is slow
+Many short bars in a row  N+1 queries: fetch them together
+Gap between bars        waiting for a queue, a lock or the network</code></pre></figure></section>
+      <nav class="turn"><a href="loki.html">Previous station<b>Grafana Loki</b></a><a href="datadog.html">Next station<b>Datadog</b></a></nav></div>
+</article>
+</body>
+</html>

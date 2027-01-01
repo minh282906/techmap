@@ -6,9 +6,11 @@
   <title>Grok Build | Bản đồ công nghệ</title>
   <meta name="description" content="Trợ lý viết code của xAI dùng trong terminal.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/grok.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grok.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grok.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Grok Build">
+  <meta property="og:title" content="Grok Build | Bản đồ công nghệ">
   <meta property="og:description" content="Trợ lý viết code của xAI dùng trong terminal.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/grok.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Grok Build</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">グロックビルド</p>
       <p class="lead">Trợ lý viết code của xAI dùng trong terminal.</p>
-<p class="open-app"><a href="../#doc-grok">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-grok">Mở ga này trên bản đồ công nghệ</a> <a href="../en/grok.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Agent terminal của xAI, nay là SpaceXAI, viết bằng Rust và công khai mã nguồn. Chạy tương tác, headless trong script, hoặc nhúng vào editor qua Agent Client Protocol.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Grok Build</a><p>Cài và đăng nhập; Bật sandbox; Rule cho phép và cấm; Chạy trong script</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi lệnh đi qua hai lớp. Permission quyết định lệnh có được chạy không, còn sandbox giới hạn lệnh đó chạm tới file nào. Ở chế độ auto, một bộ phân loại tự duyệt các tool an toàn, lệnh nguy hiểm vẫn có thể hỏi lại.</p></section>
@@ -54,7 +56,7 @@ grok --sandbox workspace</code></pre></figure></section>
         <td data-l="Chọn Grok Build khi">Chủ yếu dùng model Grok</td><td data-l="Chọn OpenCode khi">Muốn đổi nhiều hãng model, đóng góp được vào dự án</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Grok Build</h2>
-<section class="lesson"><h2>Cài và đăng nhập</h2><p>Lần đầu mở, trình duyệt hiện ra để đăng nhập. Máy ở xa thì dùng mã thiết bị. Cập nhật bằng <code>grok update</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://x.ai/cli/unified/install.sh -o install.sh
+  <section class="lesson"><h2>Cài và đăng nhập</h2><p>Lần đầu mở, trình duyệt hiện ra để đăng nhập. Máy ở xa thì dùng mã thiết bị. Cập nhật bằng <code>grok update</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://x.ai/cli/unified/install.sh -o install.sh
 less install.sh &amp;&amp; bash install.sh
 grok login --device-auth      <i class="c"># over SSH</i>
 cd shop &amp;&amp; grok</code></pre></figure></section><section class="lesson"><h2>Bật sandbox</h2><p>Mặc định agent ghi được mọi nơi bạn ghi được. <code>workspace</code> chỉ cho ghi trong thư mục dự án. Repo lạ thì dùng <code>strict</code>. Sandbox dựa vào Landlock của Linux và Seatbelt của macOS.</p><figure><figcaption>Grok Build</figcaption><pre tabindex="0"><code><i class="c"># ~/.grok/sandbox.toml</i>

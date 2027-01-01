@@ -6,9 +6,11 @@
   <title>Kimi | Bản đồ công nghệ</title>
   <meta name="description" content="Model AI của hãng Moonshot, giỏi code và việc dài hơi, thường dùng qua mạng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kimi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kimi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kimi.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kimi">
+  <meta property="og:title" content="Kimi | Bản đồ công nghệ">
   <meta property="og:description" content="Model AI của hãng Moonshot, giỏi code và việc dài hơi, thường dùng qua mạng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kimi.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kimi</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kimi-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">キミ</p>
       <p class="lead">Model AI của hãng Moonshot, giỏi code và việc dài hơi, thường dùng qua mạng.</p>
-<p class="open-app"><a href="../#doc-kimi">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kimi">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kimi.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dòng model của Moonshot AI. Kimi K3.1 Pro có 2.800 tỉ tham số, mỗi token dùng 104 tỉ, đọc được ảnh và nhớ tới 1 triệu token. Trọng số công khai nhưng cần cả cụm server, nên đa số gọi qua API.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kimi</a><p>Các đời Kimi; Gọi API; Thử qua Ollama</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Kimi là MoE cỡ 3 nghìn tỉ tham số: mỗi token chỉ kích hoạt một phần nhỏ các chuyên gia, nhưng toàn bộ trọng số vẫn phải nằm trong bộ nhớ của cụm máy. Khi trả lời, model suy nghĩ trước, mức suy nghĩ chỉnh bằng <code>reasoning_effort</code>.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Kimi khi">Cần model mạnh nhất cho agent chạy dài</td><td data-l="Chọn MiniMax khi">Cần đọc video, model nhẹ hơn để tự host</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kimi</h2>
-<section class="lesson"><h2>Các đời Kimi</h2><p>Đời cũ vẫn tải được, nên bài viết trên mạng nhắc nhiều tên khác nhau. Danh sách lấy tháng 12/2026.</p><figure><figcaption>Kimi</figcaption><pre tabindex="0"><code>Kimi K2          Jul 2025   first large open release
+  <section class="lesson"><h2>Các đời Kimi</h2><p>Đời cũ vẫn tải được, nên bài viết trên mạng nhắc nhiều tên khác nhau. Danh sách lấy tháng 12/2026.</p><figure><figcaption>Kimi</figcaption><pre tabindex="0"><code>Kimi K2          Jul 2025   first large open release
 Kimi K2.5, K2.6  2026       steady updates
 Kimi K3          Jul 2026   2.8T parameters
 Kimi K3.1 Pro    Nov 2026   newest, stronger at code</code></pre></figure></section><section class="lesson"><h2>Gọi API</h2><p>Dùng lại thư viện OpenAI, chỉ đổi địa chỉ và khóa. Khóa để trong biến môi trường.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>

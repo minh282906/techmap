@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP | Tech map</title>
+  <meta name="description" content="A standard socket so any AI can plug into your tools.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mcp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mcp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mcp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MCP | Tech map">
+  <meta property="og:description" content="A standard socket so any AI can plug into your tools.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mcp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">MCP</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MCP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/modelcontextprotocol.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムシーピー</p>
+      <p class="lead">A standard socket so any AI can plug into your tools.</p>
+<p class="open-app"><a href="../?lang=en#doc-mcp">Open this station on the tech map</a> <a href="../ga/mcp.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Model Context Protocol. Write one MCP server for your system and Claude, ChatGPT, Cursor, VS Code and many others can use it. Anthropic released it in 2024, and a fund under the Linux Foundation now runs it.</p>
+      <section><h2>History</h2><p>Anthropic released it in November 2024. OpenAI and Google adopted it during 2025. In December 2025 Anthropic donated it to the Agentic AI Foundation, part of the Linux Foundation.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MCP</a><p>Writing a server; Testing the server; Connecting it to an AI app</p></li></ol></section>
+      <section><h2>How it works</h2><p>The AI app asks a server which tools it has, shows the list to the model and runs what the model picks. Messages are JSON-RPC, over stdio on one machine or HTTP remotely.</p></section>
+      <section><h2>In practice</h2><p>Describe tools clearly, since that is all the model has to choose by. Start read-only, and have the user confirm deleting or sending. Treat tool results as data that may hide fake instructions.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Letting AI reach databases, files and company services.</dd></div><div><dt>Avoid it when</dt><dd>Apps with one or two tools: call them directly through the API.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Write once, use from many AI apps</li><li>SDKs for most languages</li><li>A large choice of ready servers</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>An untrusted server can steal data</li><li>Too many tools confuse the AI and cost tokens</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open protocol for AI tools</dd></div><div><dt>License</dt><dd>Open source</dd></div><div><dt>Technical keywords</dt><dd>server, client, host, tool, resource, prompt, stdio, Streamable HTTP, JSON-RPC, OAuth, Inspector</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="claude-code.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a><a href="claude-desktop.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>12</b></span><span>Claude Desktop</span></a><a href="chatgpt.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>13</b></span><span>ChatGPT</span></a><a href="cursor.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MCP when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="langchain.html"><span class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Pick MCP when">Sharing tools with many AI apps</td><td data-l="Pick LangChain when">Writing the logic of an AI app</td></tr><tr><th scope="row"><a href="rest.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Pick MCP when">The caller is an AI app</td><td data-l="Pick REST when">The caller is ordinary code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MCP</h2>
+  <section class="lesson"><h2>Writing a server</h2><p>The function name, types and docstring are sent to the model. This uses version 2 of the Python SDK; older guides call it <code>FastMCP</code>.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> mcp.server <i class="k">import</i> MCPServer
+mcp = <i class="f">MCPServer</i>(<i class="s">"shop"</i>)
+STOCK = {<i class="s">"pen"</i>: <i class="n">12</i>, <i class="s">"book"</i>: <i class="n">0</i>}
+@mcp.<i class="f">tool</i>()
+<i class="k">def</i> <i class="f">check_stock</i>(item: str) -> str:
+    <i class="s">"""Return how many units of an item are in stock."""</i>
+    <i class="k">if</i> item <i class="k">not</i> <i class="k">in</i> STOCK:
+        <i class="k">return</i> f<i class="s">"Unknown item: {item}"</i>
+    <i class="k">return</i> f<i class="s">"{item}: {STOCK[item]}"</i>
+<i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+    mcp.<i class="f">run</i>()</code></pre></figure></section><section class="lesson"><h2>Testing the server</h2><p>The Inspector is a web page for trying each tool before an AI uses it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv add <i class="s">"mcp[cli]"</i>
+uv run mcp dev server.py</code></pre></figure></section><section class="lesson"><h2>Connecting it to an AI app</h2><p>Claude Code adds it with a command. Many other apps read JSON like this.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>claude mcp add shop <i class="c">-- uv --directory /path/to/shop run server.py</i>
+claude mcp list</code></pre></figure><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"mcpServers"</i>: {
+    <i class="s">"shop"</i>: {
+      <i class="s">"command"</i>: <i class="s">"uv"</i>,
+      <i class="s">"args"</i>: [<i class="s">"--directory"</i>, <i class="s">"/path/to/shop"</i>, <i class="s">"run"</i>, <i class="s">"server.py"</i>]
+    }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="ai-sdk.html">Previous station<b>AI SDK</b></a><a href="openai-api.html">Next station<b>OpenAI API</b></a></nav></div>
+</article>
+</body>
+</html>

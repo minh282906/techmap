@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro | Tech map</title>
+  <meta name="description" content="Make blogs and landing pages that load fast because they send very little JavaScript.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/astro.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/astro.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/astro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Astro | Tech map">
+  <meta property="og:description" content="Make blogs and landing pages that load fast because they send very little JavaScript.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/astro.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Astro</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Astro</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/astro/astro-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アストロ</p>
+      <p class="lead">Make blogs and landing pages that load fast because they send very little JavaScript.</p>
+<p class="open-app"><a href="../?lang=en#doc-astro">Open this station on the tech map</a> <a href="../ga/astro.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Renders HTML at build time or on demand and ships 0 KB of JavaScript by default. Islands hydrate independently and can use React, Vue or Svelte. Content collections have schemas.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Astro</a><p>Static pages; Content collections; Islands</p></li></ol></section>
+      <section><h2>How it works</h2><p>Astro renders pages to HTML at build time and strips the JavaScript. Interactive parts are islands: React, Vue or Svelte components hydrated independently through directives such as client:load or client:visible.</p></section>
+      <section><h2>In practice</h2><p>A framework component without a client: directive is just static HTML and won't respond to clicks. Prefer client:visible for content below the fold to cut initial JavaScript.</p></section>
+      <section><h2>Example</h2><figure><figcaption>index.astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Search</i> <i class="k">from</i> <i class="s">"../components/Search.jsx"</i>;
+<i class="k">const</i> posts = <i class="k">await</i> <i class="f">getCollection</i>(<i class="s">"blog"</i>);
+---
+&lt;h1><i class="t">Blog</i>&lt;/h1>
+&lt;<i class="t">Search</i> client:visible />
+{posts.<i class="f">map</i>((p) => &lt;a href={p.id}>{p.data.title}&lt;/a>)}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Blogs, docs, marketing sites and SEO-driven content.</dd></div><div><dt>Avoid it when</dt><dd>Dashboards or SPAs with heavy client state.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Zero JavaScript by default and strong Core Web Vitals</li><li>Partial hydration per island</li><li>Type-checked content collections</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Sharing state between islands is awkward</li><li>Poor fit for highly interactive apps</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Content-focused web framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>SSG, islands architecture, partial hydration, zero JS by default, content collections, MDX</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://astro.build" target="_blank" rel="noopener">astro.build</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Astro when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nextjs.html"><span class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></th>
+        <td data-l="Pick Astro when">You build blogs, docs and landing pages that ship little JavaScript</td><td data-l="Pick Next.js when">You build apps with logins and dynamic data</td></tr><tr><th scope="row"><a href="nuxt.html"><span class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a></th>
+        <td data-l="Pick Astro when">You run a content site and may mix components from several frameworks</td><td data-l="Pick Nuxt when">You need SSR and API routes for a Vue app</td></tr><tr><th scope="row"><a href="remix.html"><span class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a></th>
+        <td data-l="Pick Astro when">Pages are mostly for reading</td><td data-l="Pick React Router when">You have a React app full of forms and mutations</td></tr><tr><th scope="row"><a href="sveltekit.html"><span class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></th>
+        <td data-l="Pick Astro when">Blogs, docs and content sites</td><td data-l="Pick SvelteKit when">Apps with a lot of interaction</td></tr><tr><th scope="row"><a href="wordpress.html"><span class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Pick Astro when">Developers manage content in Markdown and want fast static pages</td><td data-l="Pick WordPress when">Non-developers must write and publish posts themselves</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Astro</h2>
+  <section class="lesson"><h2>Static pages</h2><p>Code between the <code>---</code> fences runs at build time and never reaches the browser. Pages ship no JavaScript by default.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Layout</i> <i class="k">from</i> <i class="s">"../layouts/Layout.astro"</i>;
+<i class="k">const</i> posts = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">"https://api.example.com/posts"</i>).<i class="f">then</i>((r) => r.<i class="f">json</i>());
+---
+&lt;<i class="t">Layout</i> title=<i class="s">"Blog"</i>>
+  {posts.<i class="f">map</i>((p) => &lt;a href={<i class="s">`/blog/${p.slug}`</i>}>{p.title}&lt;/a>)}
+&lt;/<i class="t">Layout</i>></code></pre></figure></section><section class="lesson"><h2>Content collections</h2><p>Markdown posts are validated against a schema at build time, so a wrong type or missing field fails at once.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code><i class="c">// src/content.config.ts</i>
+<i class="k">import</i> { defineCollection } <i class="k">from</i> <i class="s">"astro:content"</i>;
+<i class="k">import</i> { z } <i class="k">from</i> <i class="s">"astro/zod"</i>;
+<i class="k">import</i> { glob } <i class="k">from</i> <i class="s">"astro/loaders"</i>;
+<i class="k">const</i> blog = <i class="f">defineCollection</i>({
+  loader: <i class="f">glob</i>({ pattern: <i class="s">"**/*.md"</i>, base: <i class="s">"./src/content/blog"</i> }),
+  schema: z.<i class="f">object</i>({ title: z.<i class="f">string</i>(), date: z.coerce.<i class="f">date</i>(), draft: z.<i class="f">boolean</i>().<i class="f">default</i>(<i class="k">false</i>) })
+});
+<i class="k">export</i> <i class="k">const</i> collections = { blog };</code></pre></figure></section><section class="lesson"><h2>Islands</h2><p>React, Vue and Svelte components hydrate only with a <code>client:*</code> directive. <code>client:visible</code> waits until the component scrolls into view, which suits charts far down a page.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
+<i class="k">import</i> <i class="t">Search</i> <i class="k">from</i> <i class="s">"../components/Search.jsx"</i>;
+<i class="k">import</i> <i class="t">Chart</i> <i class="k">from</i> <i class="s">"../components/Chart.svelte"</i>;
+---
+&lt;<i class="t">Search</i> client:load />
+&lt;<i class="t">Chart</i> client:visible data={points} /></code></pre></figure></section>
+      <nav class="turn"><a href="remix.html">Previous station<b>React Router</b></a><a href="sveltekit.html">Next station<b>SvelteKit</b></a></nav></div>
+</article>
+</body>
+</html>

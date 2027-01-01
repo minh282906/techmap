@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bundler | Tech map</title>
+  <meta name="description" content="Fetches the right set of libraries for a Ruby project.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/bundler.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/bundler.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bundler.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Bundler | Tech map">
+  <meta property="og:description" content="Fetches the right set of libraries for a Ruby project.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/bundler.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Bundler</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bundler</h1></div>
+      <p class="kana" lang="ja">バンドラー</p>
+      <p class="lead">Fetches the right set of libraries for a Ruby project.</p>
+<p class="open-app"><a href="../?lang=en#doc-bundler">Open this station on the tech map</a> <a href="../ga/bundler.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Lists the gems a project needs in a Gemfile, installs matching versions and runs your program with exactly those. It ships with Ruby, and every Rails project uses it.</p>
+      <section><h2>History</h2><p>Version 1.0 came out in 2010, and it has shipped with Ruby since 2.6 (2018). In late 2025 it jumped from 2.7 to 4.0 to match RubyGems.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Bundler</a><p>Getting started; Reading a Gemfile; Updating</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Bundler reads the Gemfile, finds versions that fit together and writes them to Gemfile.lock. bundle exec lets a program see only the gems in that lock file.</p></section>
+      <section><h2>In practice</h2><p>Commit both Gemfile and Gemfile.lock. Upgrade one gem at a time with bundle update gem-name rather than everything. On a server set BUNDLE_DEPLOYMENT=true so the lock file never changes.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Every Ruby or Rails project.</dd></div><div><dt>Avoid it when</dt><dd>Just one command-line tool: gem install is enough.</dd></div><div><dt>Note</dt><dd>gem installs one library for the whole machine. Bundler manages the full set for one project.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Ships with Ruby</li><li>The same versions on every machine</li><li>Its lock file idea spread to many languages</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Gems with C parts need a compiler</li><li>Easy to forget bundle exec</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Ruby dependency manager</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Gemfile, Gemfile.lock, RubyGems, gem, bundle exec, rubygems.org, group, binstub, native extension</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://bundler.io" target="_blank" rel="noopener">bundler.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="ruby.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>07</b></span><span>Ruby</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Bundler when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="composer.html"><span class="code" aria-hidden="true">S<b>29</b></span><span>Composer</span></a></th>
+        <td data-l="Pick Bundler when">Ruby projects</td><td data-l="Pick Composer when">PHP projects</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Bundler</h2>
+  <section class="lesson"><h2>Getting started</h2><p><code>bundle init</code> creates an empty Gemfile.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bundle init
+bundle add sinatra rackup puma
+bundle exec ruby app.rb</code></pre></figure></section><section class="lesson"><h2>Reading a Gemfile</h2><p><code>~> 4.1</code> accepts 4.1 up to, but not including, 5.0.</p><figure><figcaption>Bundler</figcaption><pre tabindex="0"><code>source <i class="s">"https://rubygems.org"</i>
+gem <i class="s">"sinatra"</i>, <i class="s">"~> 4.1"</i>
+group :development, :test <i class="k">do</i>
+  gem <i class="s">"rspec"</i>
+end</code></pre></figure></section><section class="lesson"><h2>Updating</h2><p>See what is old first, then upgrade one at a time.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bundle outdated
+bundle update sinatra
+bundle install</code></pre></figure></section>
+      <nav class="turn"><a href="nuget.html">Previous station<b>NuGet</b></a><a href="swiftpm.html">Next station<b>Swift Package Manager</b></a></nav></div>
+</article>
+</body>
+</html>

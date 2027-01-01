@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache Tomcat | Tech map</title>
+  <meta name="description" content="The place where Java websites run: it takes a request, runs the Java code and returns the result.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tomcat.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tomcat.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tomcat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Apache Tomcat | Tech map">
+  <meta property="og:description" content="The place where Java websites run: it takes a request, runs the Java code and returns the result.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tomcat.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Apache Tomcat</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache Tomcat</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tomcat/tomcat-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トムキャット</p>
+      <p class="lead">The place where Java websites run: it takes a request, runs the Java code and returns the result.</p>
+<p class="open-app"><a href="../?lang=en#doc-tomcat">Open this station on the tech map</a> <a href="../ga/tomcat.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Receives HTTP requests and calls Java code (Servlet, JSP) to handle them. Apps are deployed as .war files. Spring Boot embeds Tomcat, so many Java apps use it without a separate install.</p>
+      <section><h2>History</h2><p>James Duncan Davidson wrote it at Sun Microsystems from late 1998 as the reference implementation of the Servlet standard. Sun donated the code to the Apache Software Foundation in 1999, and the first Apache Tomcat release was 3.0. Tomcat 10 renamed packages from javax to jakarta after Java EE moved to the Eclipse Foundation and became Jakarta EE.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Tomcat</a><p>A small servlet; Deploying a .war file; Behind Apache HTTP Server or Nginx; Tomcat inside Spring Boot</p></li></ol></section>
+      <section><h2>Apache HTTP Server versus Tomcat</h2><dl><div><dt>What it is</dt><dd>HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say "Apache", they usually mean HTTP Server.</dd></div><div><dt>Written in</dt><dd>HTTP Server is written in C. Tomcat is written in Java and needs Java installed.</dd></div><div><dt>Runs</dt><dd>HTTP Server: static files, PHP through modules, forwarding to other apps. Tomcat: Servlet, JSP and .war files, plus static files.</dd></div><div><dt>Default port</dt><dd>HTTP Server uses 80 and 443. Tomcat uses 8080.</dd></div><div><dt>Configuration</dt><dd>HTTP Server: httpd.conf or apache2.conf, .htaccess. Tomcat: server.xml, web.xml.</dd></div><div><dt>Usual position</dt><dd>HTTP Server faces visitors, with Tomcat behind it running the Java code.</dd></div></dl></section><section><h2>Supported versions</h2><dl><div><dt>Tomcat 11</dt><dd>Servlet 6.1, needs Java 17 or later. The main development line.</dd></div><div><dt>Tomcat 10.1</dt><dd>Servlet 6.0, needs Java 11 or later. Uses jakarta.* package names.</dd></div><div><dt>Tomcat 9</dt><dd>Servlet 4.0, needs Java 8 or later. The last with javax.*, supported until 31 March 2027.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Tomcat combines Coyote, which accepts HTTP connections, with Catalina, which runs servlets. Each request takes one thread from a pool, 200 by default at most; when none are free, requests wait. On Java 21 and later, virtual threads can replace the pool.</p></section>
+      <section><h2>In practice</h2><p>Put Nginx or Apache HTTP Server in front for HTTPS and static files. Remove the sample apps and lock down the Manager page before going public. Use a separate CATALINA_BASE so upgrading Tomcat leaves your configuration alone.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Java web apps: Spring Boot, Spring MVC, Servlet, JSP.</dd></div><div><dt>Avoid it when</dt><dd>Static files only, or apps not written in Java: Nginx, Caddy.</dd></div><div><dt>Note</dt><dd>Apache HTTP Server: from the same foundation but different software, a general web server written in C. The two often run together, with Apache HTTP Server in front.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Light, stable and well documented</li><li>Embeds directly in an app; ships with Spring Boot</li><li>Runs several .war apps on one server</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Runs Java applications only</li><li>Not the full Jakarta EE that WildFly or GlassFish offer</li><li>Version 10 moved from javax to jakarta, so older apps need converting</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Servlet container and Java web server</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Servlet, JSP, WAR, webapps, server.xml, Catalina, Coyote, connector, embedded server, Jakarta EE, Tomcat Manager</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://tomcat.apache.org" target="_blank" rel="noopener">tomcat.apache.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div><div><dt>File format</dt><dd><a href="xml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Apache Tomcat to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spring-boot.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Use Apache Tomcat to">Accept HTTP requests for the app, usually embedded</td><td data-l="Use Spring Boot to">Write the app: routes, data, security</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Use Apache Tomcat to">Run the Java app behind it</td><td data-l="Use Nginx to">Handle HTTPS, static files and load balancing</td></tr><tr><th scope="row"><a href="apache.html"><span class="code" aria-hidden="true">W<b>03</b></span><span>Apache HTTP Server</span></a></th>
+        <td data-l="Use Apache Tomcat to">Run the Java code behind it, on port 8080</td><td data-l="Use Apache HTTP Server to">Face visitors: HTTPS, static files, several domains</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Apache Tomcat when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gunicorn.html"><span class="code" aria-hidden="true">W<b>06</b></span><span>Gunicorn</span></a></th>
+        <td data-l="Pick Apache Tomcat when">Java apps</td><td data-l="Pick Gunicorn when">Python apps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Tomcat</h2>
+  <section class="lesson"><h2>A small servlet</h2><p>A servlet is a class that takes a request and writes a response. Tomcat reads <code>@WebServlet</code> to know which path calls which class. Tomcat 9 and earlier use <code>javax.servlet</code> instead of <code>jakarta.servlet</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code><i class="k">import</i> jakarta.servlet.annotation.<i class="t">WebServlet</i>;
+<i class="k">import</i> jakarta.servlet.http.*;
+<i class="k">import</i> java.io.IOException;
+@<i class="f">WebServlet</i>(<i class="s">"/hello"</i>)
+<i class="k">public</i> <i class="k">class</i> <i class="t">HelloServlet</i> <i class="k">extends</i> <i class="t">HttpServlet</i> {
+    @<i class="t">Override</i>
+    <i class="k">protected</i> <i class="k">void</i> <i class="f">doGet</i>(<i class="t">HttpServletRequest</i> req, <i class="t">HttpServletResponse</i> res) <i class="k">throws</i> IOException {
+        res.<i class="f">setContentType</i>(<i class="s">"text/plain; charset=UTF-8"</i>);
+        res.<i class="f">getWriter</i>().<i class="f">println</i>(<i class="s">"Hello from Tomcat"</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Deploying a .war file</h2><p>Copy the <code>.war</code> file into <code>webapps</code> and Tomcat unpacks and runs it. The file name becomes the path: <code>shop.war</code> opens at <code>/shop</code>, <code>ROOT.war</code> at <code>/</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mvn <i class="k">package</i>
+cp target/shop.war $CATALINA_BASE/webapps/
+$CATALINA_HOME/bin/startup.sh
+curl http://localhost:<i class="n">8080</i>/shop/hello</code></pre></figure></section><section class="lesson"><h2>Behind Apache HTTP Server or Nginx</h2><p>The front server holds port 443 and the HTTPS certificate, then forwards requests to port 8080. Pass the original headers so the app knows the visitor's address and that HTTPS was used.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code># Apache HTTP Server: a2enmod proxy proxy_http headers
+ProxyPreserveHost On
+ProxyPass        / http://127.0.0.1:8080/
+ProxyPassReverse / http://127.0.0.1:8080/
+RequestHeader set X-Forwarded-Proto "https"</code></pre></figure><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code># Nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}</code></pre></figure></section><section class="lesson"><h2>Tomcat inside Spring Boot</h2><p>Adding <code>spring-boot-starter-web</code> puts Tomcat inside the <code>.jar</code>, which runs with <code>java -jar</code> and needs no separate server. Set the port and thread count in <code>application.properties</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code>server.port=8080
+server.tomcat.threads.max=200
+server.forward-headers-strategy=framework</code></pre></figure></section>
+      <nav class="turn"><a href="iis.html">Previous station<b>IIS</b></a><a href="gunicorn.html">Next station<b>Gunicorn</b></a></nav></div>
+</article>
+</body>
+</html>

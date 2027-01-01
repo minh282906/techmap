@@ -6,9 +6,11 @@
   <title>ripgrep (rg) | Bản đồ công nghệ</title>
   <meta name="description" content="Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ripgrep.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ripgrep.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ripgrep.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ripgrep (rg)">
+  <meta property="og:title" content="ripgrep (rg) | Bản đồ công nghệ">
   <meta property="og:description" content="Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ripgrep.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ripgrep (rg)</h1><img class="logo" src="../icons/ripgrep.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リップグレップ</p>
       <p class="lead">Tìm một chữ trong cả nghìn file code, có kết quả gần như ngay lập tức.</p>
-<p class="open-app"><a href="../#doc-ripgrep">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-ripgrep">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ripgrep.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Regex search đệ quy viết bằng Rust, duyệt thư mục song song, dùng SIMD và finite automata. Tôn trọng .gitignore mặc định.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ripgrep</a><p>Tìm cơ bản; Lọc file; Thay thế và regex</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>ripgrep duyệt thư mục song song trên nhiều luồng, dùng engine regex dạng automata nên thời gian tìm không bùng nổ. File nhị phân, file ẩn và file trong .gitignore được bỏ qua.</p></section>
@@ -45,7 +47,7 @@ rg --files -g <i class="s">"*.sql"</i></code></pre></figure></section>
         <td data-l="Chọn ripgrep (rg) khi">Tìm chữ trong nội dung nhiều file</td><td data-l="Chọn fzf khi">Chọn một dòng từ danh sách</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ripgrep</h2>
-<section class="lesson"><h2>Tìm cơ bản</h2><p>Tìm đệ quy, tự bỏ qua file trong <code>.gitignore</code>, file ẩn và file nhị phân. <code>-F</code> coi mẫu là chữ thường, không phải regex.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"useState"</i> src
+  <section class="lesson"><h2>Tìm cơ bản</h2><p>Tìm đệ quy, tự bỏ qua file trong <code>.gitignore</code>, file ẩn và file nhị phân. <code>-F</code> coi mẫu là chữ thường, không phải regex.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"useState"</i> src
 rg -i -w <i class="s">"todo"</i>
 rg -F <i class="s">"price * (1 + tax)"</i>
 rg -n -C <i class="n">3</i> <i class="s">"throw new Error"</i></code></pre></figure></section><section class="lesson"><h2>Lọc file</h2><p><code>-t</code> chọn theo loại, <code>-g</code> theo mẫu, thêm <code>!</code> để loại trừ. <code>-uuu</code> tắt mọi bộ lọc khi không tìm ra thứ chắc chắn có.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"SELECT"</i> -t py -g <i class="s">'!tests/**'</i>

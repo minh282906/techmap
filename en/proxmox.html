@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxmox VE | Tech map</title>
+  <meta name="description" content="Splits one big server into many small ones.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/proxmox.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/proxmox.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/proxmox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Proxmox VE | Tech map">
+  <meta property="og:description" content="Splits one big server into many small ones.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/proxmox.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Proxmox VE</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Proxmox VE</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/proxmox/proxmox-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プロックスモックス</p>
+      <p class="lead">Splits one big server into many small ones.</p>
+<p class="open-app"><a href="../?lang=en#doc-proxmox">Open this station on the tech map</a> <a href="../ga/proxmox.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An operating system installed straight on a server that manages virtual machines and containers through a web page. Several servers join into a cluster and move running machines between them.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Proxmox</a><p>Installing; Virtual machines by command; Containers and backups</p></li></ol></section>
+      <section><h2>Which virtual machine software</h2><dl><div><dt>Learning, on any computer</dt><dd>VirtualBox. Free, open source and well covered by tutorials.</dd></div><div><dt>Windows, smooth Linux desktop</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, background or scripted</dt><dd>Hyper-V, already included.</dd></div><div><dt>Windows, Linux commands only</dt><dd>WSL, lighter than a full virtual machine.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, opened with virt-manager.</dd></div><div><dt>Mac, needs Windows</dt><dd>Parallels Desktop, paid. VMware Fusion and UTM are free.</dd></div><div><dt>A spare machine as a server</dt><dd>Proxmox VE.</dd></div><div><dt>A team needing identical machines</dt><dd>Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>It is built on Debian. Virtual machines run on KVM with their own kernel, while LXC containers share the host's and so are lighter. The web page only steers those tools.</p></section>
+      <section><h2>In practice</h2><p>Never expose the admin page to the internet; reach it through a VPN. Without a support plan, use the no-subscription repository. Back up to another machine, because a snapshot is not a backup.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Home labs and companies that keep their own servers.</dd></div><div><dt>Avoid it when</dt><dd>One virtual machine on a laptop: VirtualBox.</dd></div><div><dt>Note</dt><dd>Many moved here after VMware changed its pricing in 2024.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free and complete</li><li>Managed from a browser</li><li>Backups, snapshots and clustering included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Takes over the whole machine</li><li>You need to understand networks and disks</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Server virtualization platform</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>KVM, LXC, node, cluster, live migration, ZFS, Ceph, bridge, template, Proxmox Backup Server</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pve.proxmox.com/pve-docs/" target="_blank" rel="noopener">pve.proxmox.com/pve-docs/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Proxmox VE when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Pick Proxmox VE when">A server running all day</td><td data-l="Pick VirtualBox when">Trying things on a personal computer</td></tr><tr><th scope="row"><a href="qemu.html"><span class="code" aria-hidden="true">C<b>24</b></span><span>QEMU/KVM</span></a></th>
+        <td data-l="Pick Proxmox VE when">Many machines managed from a web page</td><td data-l="Pick QEMU/KVM when">A few machines on one Linux computer</td></tr><tr><th scope="row"><a href="kubernetes.html"><span class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></th>
+        <td data-l="Pick Proxmox VE when">Managing virtual machines</td><td data-l="Pick Kubernetes (K8s) when">Managing containers across machines</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Proxmox</h2>
+  <section class="lesson"><h2>Installing</h2><p>It wipes the chosen disk, so back up first.</p><figure><figcaption>Proxmox VE</figcaption><pre tabindex="0"><code>1. Write the ISO to a USB stick
+2. Boot the server from it and choose the disk
+3. Set a fixed IP address and a strong password
+4. Open https://SERVER-IP:8006 from another computer</code></pre></figure></section><section class="lesson"><h2>Virtual machines by command</h2><p>Run these on the Proxmox server. Each machine has its own number.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>qm list
+qm start <i class="n">101</i>
+qm snapshot <i class="n">101</i> before-update
+qm shutdown <i class="n">101</i>
+qm migrate <i class="n">101</i> node2 --online</code></pre></figure></section><section class="lesson"><h2>Containers and backups</h2><p>LXC containers suit small services and start in seconds.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pveam update
+pveam available --section system
+pct list
+pct start <i class="n">201</i>
+pct enter <i class="n">201</i>
+vzdump <i class="n">101</i> --mode snapshot --storage backup --compress zstd</code></pre></figure></section>
+      <nav class="turn"><a href="virtualbox.html">Previous station<b>VirtualBox</b></a><a href="vmware.html">Next station<b>VMware Workstation</b></a></nav></div>
+</article>
+</body>
+</html>

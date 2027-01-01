@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vue | Tech map</title>
+  <meta name="description" content="Does the same job as React but is easier to start, with code close to normal HTML.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vue.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vue.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vue.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Vue | Tech map">
+  <meta property="og:description" content="Does the same job as React but is easier to start, with code close to normal HTML.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vue.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Vue</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Vue</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vuejs/vuejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ビュー</p>
+      <p class="lead">Does the same job as React but is easier to start, with code close to normal HTML.</p>
+<p class="open-app"><a href="../?lang=en#doc-vue">Open this station on the tech map</a> <a href="../ga/vue.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Single-File Components with fine-grained Proxy reactivity. The compiler turns templates into patch flags for the virtual DOM. Router and Pinia are official.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Vue</a><p>ref and computed; Props and emits; Composables and watch</p></li></ol></section>
+      <section><h2>How it works</h2><p>Vue's reactivity wraps data in a Proxy to track which component reads which value. When a value changes, only dependent components re-render. Templates compile to render functions with optimisation hints for the virtual DOM.</p></section>
+      <section><h2>In practice</h2><p>Destructuring a reactive() object loses reactivity; use toRefs or prefer ref(). New projects should use the Composition API with script setup, and Pinia for state.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Counter.vue</figcaption><pre tabindex="0"><code>&lt;script setup>
+<i class="k">import</i> { ref } <i class="k">from</i> <i class="s">"vue"</i>;
+<i class="k">const</i> n = <i class="f">ref</i>(<i class="n">0</i>);
+&lt;/script>
+&lt;template>
+  &lt;button @click=<i class="s">"n++"</i>>{{ n }}&lt;/button>
+&lt;/template></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Medium to large SPAs that want official conventions, or gradual upgrades of server-rendered pages.</dd></div><div><dt>Avoid it when</dt><dd>You need to share code with React Native.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Reactivity tracks dependencies automatically</li><li>Official router, state and SSR solutions</li><li>Compiler-optimised templates</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Smaller ecosystem than React</li><li>Two parallel APIs (Options and Composition)</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Progressive UI framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>single-file component (SFC), reactivity system, Composition API, directive, virtual DOM, Pinia, Vue Router</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://vuejs.org" target="_blank" rel="noopener">vuejs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Stations based on Vue</dt><dd><a href="nuxt.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Vue when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Pick Vue when">You want HTML-like templates, official router and state, and a gentle start</td><td data-l="Pick React when">You need the largest ecosystem, React Native and the most jobs</td></tr><tr><th scope="row"><a href="angular.html"><span class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a></th>
+        <td data-l="Pick Vue when">You have a small team or add it gradually to existing pages</td><td data-l="Pick Angular when">You build large enterprise apps with enforced TypeScript and conventions</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Pick Vue when">You need a more mature ecosystem and more UI kits</td><td data-l="Pick Svelte when">You prioritise small bundles and concise syntax</td></tr><tr><th scope="row"><a href="solidjs.html"><span class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a></th>
+        <td data-l="Pick Vue when">You want templates and thorough documentation</td><td data-l="Pick SolidJS when">You want JSX and signals, with update speed first</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Vue</h2>
+  <section class="lesson"><h2>ref and computed</h2><p><code>ref</code> wraps a value so Vue can track it; read <code>.value</code> in script but not in templates. <code>computed</code> caches until its sources change.</p><figure><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;script setup>
+<i class="k">import</i> { ref, computed } <i class="k">from</i> <i class="s">"vue"</i>;
+<i class="k">const</i> items = <i class="f">ref</i>([]);
+<i class="k">const</i> left = <i class="f">computed</i>(() => items.value.<i class="f">filter</i>((t) => !t.done).length);
+<i class="k">const</i> add = (title) => items.value.<i class="f">push</i>({ id: <i class="t">Date</i>.<i class="f">now</i>(), title, done: <i class="k">false</i> });
+&lt;/script>
+&lt;template>
+  &lt;li v-for=<i class="s">"t in items"</i> :key=<i class="s">"t.id"</i>>
+    &lt;input type=<i class="s">"checkbox"</i> v-model=<i class="s">"t.done"</i>> {{ t.title }}
+  &lt;/li>
+  &lt;p v-if=<i class="s">"left === 0"</i>><i class="t">All</i> done.&lt;/p>
+&lt;/template></code></pre></figure></section><section class="lesson"><h2>Props and emits</h2><p>Data flows down through props and events go up through emits. <code>defineModel</code> combines both so a component supports <code>v-model</code>.</p><figure><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;script setup>
+<i class="k">const</i> props = <i class="f">defineProps</i>({ label: { type: <i class="t">String</i>, required: <i class="k">true</i> } });
+<i class="k">const</i> emit = <i class="f">defineEmits</i>([<i class="s">"submit"</i>]);
+<i class="k">const</i> text = <i class="f">defineModel</i>();
+&lt;/script>
+&lt;template>
+  &lt;label>{{ props.label }} &lt;input v-model=<i class="s">"text"</i> @keyup.enter=<i class="s">"emit('submit')"</i>>&lt;/label>
+&lt;/template></code></pre></figure></section><section class="lesson"><h2>Composables and watch</h2><p>A composable is a function that reuses stateful logic, like a React hook but run once at setup. Use <code>watch</code> for side effects, not to compute values.</p><figure><figcaption>Vue</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> <i class="f">useUser</i>(id) {
+  <i class="k">const</i> user = <i class="f">ref</i>(<i class="k">null</i>);
+  <i class="f">watch</i>(id, <i class="k">async</i> (value, _, onCleanup) => {
+    <i class="k">const</i> control = <i class="k">new</i> <i class="f">AbortController</i>();
+    <i class="f">onCleanup</i>(() => control.<i class="f">abort</i>());
+    user.value = <i class="k">await</i> (<i class="k">await</i> <i class="f">fetch</i>(<i class="s">`/api/users/${value}`</i>, { signal: control.signal })).<i class="f">json</i>();
+  }, { immediate: <i class="k">true</i> });
+  <i class="k">return</i> { user };
+}</code></pre></figure></section>
+      <nav class="turn"><a href="react.html">Previous station<b>React</b></a><a href="angular.html">Next station<b>Angular</b></a></nav></div>
+</article>
+</body>
+</html>

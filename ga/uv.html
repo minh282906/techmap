@@ -6,9 +6,11 @@
   <title>uv | Bản đồ công nghệ</title>
   <meta name="description" content="Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/uv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/uv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/uv.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="uv">
+  <meta property="og:title" content="uv | Bản đồ công nghệ">
   <meta property="og:description" content="Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/uv.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>uv</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/uv/uv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ユーブイ</p>
       <p class="lead">Làm việc của pip nhưng nhanh hơn nhiều, lo luôn cả bản Python cho từng dự án.</p>
-<p class="open-app"><a href="../#doc-uv">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-uv">Mở ga này trên bản đồ công nghệ</a> <a href="../en/uv.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Viết bằng Rust, gộp resolver, virtual environment, lockfile, quản lý phiên bản Python và chạy tool (uvx). Global cache kết hợp hard link hoặc copy-on-write.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng uv</a><p>Dự án; Script một file; Tool và Python</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đọc pyproject.toml; Máy tôi chạy được</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>uv đọc pyproject.toml, giải phiên bản rồi ghi vào uv.lock. Gói được giữ trong một cache chung và liên kết vào .venv, nên lần cài sau gần như tức thì. uv run luôn đồng bộ môi trường trước khi chạy.</p></section>
@@ -50,7 +52,7 @@ uvx ruff check .     <i class="c"># run a tool without installing it</i></code><
         <td data-l="Chọn uv khi">Dự án Python thông thường, cần nhanh và có lockfile</td><td data-l="Chọn Anaconda khi">Stack khoa học dùng nhiều thư viện native không có wheel</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng uv</h2>
-<section class="lesson"><h2>Dự án</h2><p>uv lo cả bản Python, môi trường ảo và lock file. <code>uv run</code> tự đồng bộ môi trường trước khi chạy, không cần activate.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv init shop &amp;&amp; cd shop
+  <section class="lesson"><h2>Dự án</h2><p>uv lo cả bản Python, môi trường ảo và lock file. <code>uv run</code> tự đồng bộ môi trường trước khi chạy, không cần activate.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv init shop &amp;&amp; cd shop
 uv add httpx
 uv add --dev pytest ruff
 uv run pytest
@@ -64,7 +66,7 @@ uv tool install httpie
 uv python install <i class="n">3.13</i>
 uv pip install -r requirements.txt</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Đọc pyproject.toml</h2><p>Ba phần cần nhìn: <code>dependencies</code> là thứ app cần khi chạy, <code>dependency-groups</code> chỉ dùng khi phát triển, <code>requires-python</code> giới hạn bản Python. Phần sau dấu chấm phẩy là điều kiện, ví dụ chỉ cài trên Windows.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code>[project]
+  <section class="lesson"><h2>Đọc pyproject.toml</h2><p>Ba phần cần nhìn: <code>dependencies</code> là thứ app cần khi chạy, <code>dependency-groups</code> chỉ dùng khi phát triển, <code>requires-python</code> giới hạn bản Python. Phần sau dấu chấm phẩy là điều kiện, ví dụ chỉ cài trên Windows.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code>[project]
 requires-python = <i class="s">">=3.11,&lt;3.14"</i>
 dependencies = [
     <i class="s">"django>=5.2,&lt;5.3"</i>,

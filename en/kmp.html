@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotlin Multiplatform | Tech map</title>
+  <meta name="description" content="Write an app's brain once for every device.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/kmp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kmp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kmp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Kotlin Multiplatform | Tech map">
+  <meta property="og:description" content="Write an app's brain once for every device.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/kmp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">Kotlin Multiplatform</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kotlin Multiplatform</h1></div>
+      <p class="kana" lang="ja">コトリンマルチプラットフォーム</p>
+      <p class="lead">Write an app's brain once for every device.</p>
+<p class="open-app"><a href="../?lang=en#doc-kmp">Open this station on the tech map</a> <a href="../ga/kmp.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write the logic once in Kotlin while each platform stays a native app. The interface is up to you: separate SwiftUI and Jetpack Compose, or shared with Compose Multiplatform.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Kotlin Multiplatform</a><p>Project layout; expect and actual; One API client for both apps</p></li></ol></section>
+      <section><h2>How it works</h2><p>Code in commonMain compiles two ways: to JVM bytecode for Android and to machine code for iOS, as a framework Swift can call. expect declares and actual fills in each platform's part.</p></section>
+      <section><h2>In practice</h2><p>Start with networking and storage, and leave the interface for later. Use libraries that already support it, such as Ktor and SQLDelight. You need a Mac to build for iOS.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>An existing Kotlin Android app that needs an iOS version.</dd></div><div><dt>Avoid it when</dt><dd>Beginners wanting one interface everywhere: Flutter.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Choose which parts to share</li><li>iOS code compiles to machine code and runs fast</li><li>Officially supported by Google on Android</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You need to know both iOS and Android</li><li>Fewer shared libraries than Flutter</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cross-platform code sharing for Kotlin</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>commonMain, expect, actual, source set, Kotlin/Native, Compose Multiplatform, Ktor, framework, Gradle</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://kotlinlang.org/docs/multiplatform/get-started.html" target="_blank" rel="noopener">kotlinlang.org/docs/multiplatform/get-started.html</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Kotlin Multiplatform when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react-native.html"><span class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></th>
+        <td data-l="Pick Kotlin Multiplatform when">Teams strong in Kotlin</td><td data-l="Pick React Native when">Teams strong in React</td></tr><tr><th scope="row"><a href="flutter.html"><span class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a></th>
+        <td data-l="Pick Kotlin Multiplatform when">Native apps that share their logic</td><td data-l="Pick Flutter when">One interface for everything</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Kotlin Multiplatform</h2>
+  <section class="lesson"><h2>Project layout</h2><p>Create a project at kmp.jetbrains.com or in Android Studio. Shared code lives in <code>commonMain</code>.</p><figure><figcaption>Kotlin Multiplatform</figcaption><pre tabindex="0"><code>shared/src/commonMain/kotlin    code for every platform
+shared/src/androidMain/kotlin   only Android
+shared/src/iosMain/kotlin       only iOS
+androidApp/                     the Android app
+iosApp/                         the Xcode project</code></pre></figure></section><section class="lesson"><h2>expect and actual</h2><p>Shared code says "I need this" and each platform answers.</p><figure><figcaption>Kotlin Multiplatform</figcaption><pre tabindex="0"><code>// commonMain
+expect fun platformName(): String
+fun greeting() = "Hello from ${platformName()}"
+// androidMain
+actual fun platformName() = "Android ${android.os.Build.VERSION.SDK_INT}"
+// iosMain
+import platform.UIKit.UIDevice
+actual fun platformName() = "iOS ${UIDevice.currentDevice.systemVersion}"</code></pre></figure></section><section class="lesson"><h2>One API client for both apps</h2><p>Written once and used by both apps. Swift sees it as an <code>async</code> function.</p><figure><figcaption>Kotlin Multiplatform</figcaption><pre tabindex="0"><code>import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.get
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.Serializable
+@Serializable
+data class Product(val id: Int, val name: String)
+class ShopApi {
+    private val client = HttpClient { install(ContentNegotiation) { json() } }
+    @Throws(Exception::class)
+    suspend fun products(): List&lt;Product> =
+        client.get("https://api.example.com/products").body()
+}</code></pre></figure></section>
+      <nav class="turn"><a href="capacitor.html">Previous station<b>Capacitor</b></a><a href="maui.html">Next station<b>.NET MAUI</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maven | Tech map</title>
+  <meta name="description" content="Fetches libraries and packs Java projects in one standard way.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/maven.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/maven.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/maven.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Maven | Tech map">
+  <meta property="og:description" content="Fetches libraries and packs Java projects in one standard way.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/maven.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Maven</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Maven</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/maven/maven-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メイヴン</p>
+      <p class="lead">Fetches libraries and packs Java projects in one standard way.</p>
+<p class="open-app"><a href="../?lang=en#doc-maven">Open this station on the tech map</a> <a href="../ga/maven.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Builds follow a fixed lifecycle declared in pom.xml. It set the directory conventions and the Maven Central repository used across the JVM.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Maven</a><p>pom.xml; The build lifecycle; Version conflicts</p></li></ol></section>
+      <section><h2>How it works</h2><p>Calling a phase such as package runs every phase before it, with plugin goals bound to phases. On conflicts, the version nearest the root of the tree wins.</p></section>
+      <section><h2>In practice</h2><p>Use mvn dependency:tree for version conflicts and manage versions with a BOM. Commit the Maven Wrapper so CI matches.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Java backends, libraries and teams valuing stability.</dd></div><div><dt>Avoid it when</dt><dd>Android or custom build logic: Gradle.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Strict, predictable conventions</li><li>IDE and CI support everywhere</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Verbose XML</li><li>Hard to customise and slower than Gradle</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Java build and dependency tool</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>pom.xml, lifecycle, Maven Central, plugin, BOM, multi-module</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://maven.apache.org" target="_blank" rel="noopener">maven.apache.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="xml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></dd></div><div><dt>Made for</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Maven when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gradle.html"><span class="code" aria-hidden="true">Q<b>02</b></span><span>Gradle</span></a></th>
+        <td data-l="Pick Maven when">You want a conventional build with predictable XML configuration</td><td data-l="Pick Gradle when">You build Android apps or multi-module projects needing caching and customisation</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Maven</h2>
+  <section class="lesson"><h2>pom.xml</h2><p>A project is identified by group, artifact and version. The <code>test</code> and <code>provided</code> scopes stay out of the runtime.</p><figure><figcaption>Maven</figcaption><pre tabindex="0"><code>&lt;project xmlns=<i class="s">"http://maven.apache.org/POM/4.0.0"</i>>
+  &lt;modelVersion><i class="n">4.0.0</i>&lt;/modelVersion>
+  &lt;groupId>com.example&lt;/groupId>
+  &lt;artifactId>shop&lt;/artifactId>
+  &lt;version><i class="n">1.0.0</i>&lt;/version>
+  &lt;properties>
+    &lt;maven.compiler.release><i class="n">21</i>&lt;/maven.compiler.release>
+    &lt;project.build.sourceEncoding>UTF-<i class="n">8</i>&lt;/project.build.sourceEncoding>
+  &lt;/properties>
+  &lt;dependencies>
+    &lt;dependency>
+      &lt;groupId>org.junit.jupiter&lt;/groupId>
+      &lt;artifactId>junit-jupiter&lt;/artifactId>
+      &lt;version><i class="n">5.11.4</i>&lt;/version>
+      &lt;scope>test&lt;/scope>
+    &lt;/dependency>
+  &lt;/dependencies>
+&lt;/project></code></pre></figure></section><section class="lesson"><h2>The build lifecycle</h2><p>Phases run in order: <code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code>, <code>deploy</code>. Calling one runs everything before it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./mvnw verify
+./mvnw test -<i class="t">Dtest</i>=<i class="t">UserTest</i>
+./mvnw <i class="k">package</i> -<i class="t">DskipTests</i>
+./mvnw -pl web -am <i class="k">package</i></code></pre></figure></section><section class="lesson"><h2>Version conflicts</h2><p>Maven picks the version nearest the root of the tree, not the highest. Force versions in <code>dependencyManagement</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./mvnw dependency:tree -<i class="t">Dincludes</i>=com.google.guava
+./mvnw dependency:analyze
+./mvnw versions:display-dependency-updates</code></pre></figure></section>
+      <nav class="turn"><a href="gradle.html">Next station<b>Gradle</b></a></nav></div>
+</article>
+</body>
+</html>

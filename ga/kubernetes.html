@@ -6,9 +6,11 @@
   <title>Kubernetes (K8s) | Bản đồ công nghệ</title>
   <meta name="description" content="Người điều phối hàng trăm container trên nhiều máy, cái nào hỏng thì tự dựng lại.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kubernetes.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kubernetes.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kubernetes.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kubernetes (K8s)">
+  <meta property="og:title" content="Kubernetes (K8s) | Bản đồ công nghệ">
   <meta property="og:description" content="Người điều phối hàng trăm container trên nhiều máy, cái nào hỏng thì tự dựng lại.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kubernetes.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kubernetes (K8s)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/kubernetes/kubernetes-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クバネティス</p>
       <p class="lead">Người điều phối hàng trăm container trên nhiều máy, cái nào hỏng thì tự dựng lại.</p>
-<p class="open-app"><a href="../#doc-kubernetes">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kubernetes">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kubernetes.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Control plane khai báo trạng thái mong muốn, controller reconcile liên tục. Tự lo scheduling, tự phục hồi, service discovery, rolling update và autoscaling. Mở rộng bằng CRD và operator.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kubernetes</a><p>Deployment; Service và truy cập từ ngoài; Triển khai và quay lại; Tìm lỗi</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bạn khai báo trạng thái mong muốn bằng YAML, control plane liên tục so sánh với thực tế và sửa cho khớp (reconciliation). Trạng thái cụm lưu trong etcd. Scheduler chọn node cho pod, kubelet trên node chạy container. Service cho pod một địa chỉ ổn định.</p></section>
@@ -66,7 +68,7 @@ spec:
         <td data-l="Chọn Kubernetes (K8s) khi">Hệ thống lớn, nhiều máy</td><td data-l="Chọn Coolify khi">Một vài server, nhóm nhỏ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kubernetes</h2>
-<section class="lesson"><h2>Deployment</h2><p>Bạn khai trạng thái mong muốn, Kubernetes đưa cluster về đúng trạng thái đó. <code>requests</code> dùng để xếp chỗ, vượt <code>limits</code> bộ nhớ thì container bị tắt. Readiness quyết định khi nào pod nhận traffic.</p><figure><figcaption>Kubernetes (K8s)</figcaption><pre tabindex="0"><code>apiVersion: apps/v1
+  <section class="lesson"><h2>Deployment</h2><p>Bạn khai trạng thái mong muốn, Kubernetes đưa cluster về đúng trạng thái đó. <code>requests</code> dùng để xếp chỗ, vượt <code>limits</code> bộ nhớ thì container bị tắt. Readiness quyết định khi nào pod nhận traffic.</p><figure><figcaption>Kubernetes (K8s)</figcaption><pre tabindex="0"><code>apiVersion: apps/v1
 kind: <i class="t">Deployment</i>
 metadata: { name: api }
 spec:

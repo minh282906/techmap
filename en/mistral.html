@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mistral | Tech map</title>
+  <meta name="description" content="AI models from a French company, including small ones for laptops.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mistral.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mistral.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mistral.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Mistral | Tech map">
+  <meta property="og:description" content="AI models from a French company, including small ones for laptops.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mistral.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Mistral</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Mistral</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/mistral-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ミストラル</p>
+      <p class="lead">AI models from a French company, including small ones for laptops.</p>
+<p class="open-app"><a href="../?lang=en#doc-mistral">Open this station on the tech map</a> <a href="../ga/mistral.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Models from Mistral AI, a French company. Ministral 3 comes in 3B, 8B and 14B sizes for personal machines, while Mistral Large 4 has about 1 trillion parameters and is meant for servers. It handles many languages, European ones above all.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Mistral</a><p>Reading the names; Running it locally; Calling it from code</p></li></ol></section>
+      <section><h2>How it works</h2><p>Mistral helped popularise MoE with Mixtral in 2023. Its large models still work that way: Mistral Large 4 has about 1 trillion parameters but uses around 50 billion per token.</p></section>
+      <section><h2>In practice</h2><p>Read the licence before shipping: Mistral Large 4 allows commercial use, but reselling it as an API needs a separate licence. On a personal machine, start with the 8B Ministral 3.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Products for European customers, multilingual apps, and small models on your own machine.</dd></div><div><dt>Avoid it when</dt><dd>The widest choice of sizes and the largest fine-tuning community: Qwen.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A European company, easier to fit EU data rules</li><li>Small versions run on a laptop</li><li>Many older and smaller versions use Apache-2.0</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many names, easy to mix up</li><li>Large versions use their own licence</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>LLM family, mostly open-weight</dd></div><div><dt>License</dt><dd>Apache-2.0 or Mistral licence, by model</dd></div><div><dt>Technical keywords</dt><dd>Mistral Large 4, Ministral 3, Mistral 5 Nano, Codestral, Mixtral, MoE, multilingual</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.mistral.ai/getting-started/models/models_overview/" target="_blank" rel="noopener">docs.mistral.ai/getting-started/models/models_overview/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Mistral when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qwen.html"><span class="code" aria-hidden="true">L<b>33</b></span><span>Qwen</span></a></th>
+        <td data-l="Pick Mistral when">European customers who want an EU vendor</td><td data-l="Pick Qwen when">You want many sizes and strong Vietnamese, Japanese and Chinese</td></tr><tr><th scope="row"><a href="gemma.html"><span class="code" aria-hidden="true">L<b>34</b></span><span>Gemma</span></a></th>
+        <td data-l="Pick Mistral when">Apps in many European languages</td><td data-l="Pick Gemma when">Running on phones or very weak machines</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Mistral</h2>
+  <section class="lesson"><h2>Reading the names</h2><p>The name tells you size and purpose. This list is from December 2026.</p><figure><figcaption>Mistral</figcaption><pre tabindex="0"><code>Ministral 3          3B, 8B, 14B, for laptops
+Codestral, Devstral  made for code
+Mistral 5 Nano       95B, one server GPU (preview)
+Mistral Large 4      about 1T, multi-GPU servers
+Mixtral 8x7B         2023, older but still seen in tutorials</code></pre></figure></section><section class="lesson"><h2>Running it locally</h2><p>The 3B version is about 3 GB and the 14B about 9 GB. Pick one that fits in VRAM.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run ministral-<i class="n">3</i>:3b
+ollama run ministral-<i class="n">3</i>:14b</code></pre></figure></section><section class="lesson"><h2>Calling it from code</h2><p>Ollama opens an API on port 11434 on your machine, so data stays local.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install ollama</i>
+<i class="k">import</i> ollama
+reply = ollama.<i class="f">chat</i>(
+    model=<i class="s">"ministral-3:8b"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Translate to French: the train is late."</i>}],
+)
+<i class="f">print</i>(reply[<i class="s">"message"</i>][<i class="s">"content"</i>])</code></pre></figure></section>
+      <nav class="turn"><a href="gemma.html">Previous station<b>Gemma</b></a><a href="llama.html">Next station<b>Llama</b></a></nav></div>
+</article>
+</body>
+</html>

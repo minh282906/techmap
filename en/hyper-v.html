@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyper-V | Tech map</title>
+  <meta name="description" content="Virtual machines built into Windows. Just turn them on.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/hyper-v.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hyper-v.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hyper-v.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Hyper-V | Tech map">
+  <meta property="og:description" content="Virtual machines built into Windows. Just turn them on.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/hyper-v.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Hyper-V</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Hyper-V</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hyperv/hyperv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハイパーブイ</p>
+      <p class="lead">Virtual machines built into Windows. Just turn them on.</p>
+<p class="open-app"><a href="../?lang=en#doc-hyper-v">Open this station on the tech map</a> <a href="../ga/hyper-v.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Microsoft's own, included in Windows Pro, Enterprise and Windows Server; you only turn it on. It sits beneath Windows itself, so it runs fast. WSL 2 uses the same base.</p>
+      <section><h2>History</h2><p>Released in 2008 with Windows Server 2008, and brought to personal computers with Windows 8 in 2012.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Hyper-V</a><p>Turning it on; Creating a machine with PowerShell; Checkpoints</p></li></ol></section>
+      <section><h2>Which virtual machine software</h2><dl><div><dt>Learning, on any computer</dt><dd>VirtualBox. Free, open source and well covered by tutorials.</dd></div><div><dt>Windows, smooth Linux desktop</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, background or scripted</dt><dd>Hyper-V, already included.</dd></div><div><dt>Windows, Linux commands only</dt><dd>WSL, lighter than a full virtual machine.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, opened with virt-manager.</dd></div><div><dt>Mac, needs Windows</dt><dd>Parallels Desktop, paid. VMware Fusion and UTM are free.</dd></div><div><dt>A spare machine as a server</dt><dd>Proxmox VE.</dd></div><div><dt>A team needing identical machines</dt><dd>Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>With Hyper-V on, the hypervisor starts first and your own Windows becomes a special partition on top of it. Virtual machines sit alongside and connect through a virtual switch.</p></section>
+      <section><h2>In practice</h2><p>Pick Generation 2 for modern systems. If Linux won't boot, change the Secure Boot template to Microsoft UEFI Certificate Authority. Snapshots are called checkpoints here and don't replace backups.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Trying Windows Server, or background machines on Windows.</dd></div><div><dt>Avoid it when</dt><dd>You only need Linux commands: WSL. You need a smooth Linux desktop: VMware Workstation.</dd></div><div><dt>Note</dt><dd>Turning on Hyper-V can make VirtualBox and VMware run slower.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Built in, nothing to download</li><li>Automates well with PowerShell</li><li>Good enough for real servers</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Can't be installed on Windows Home</li><li>Awkward for Linux desktops: graphics, sound and USB</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Type 1 hypervisor (Windows)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Hyper-V Manager, VHDX, generation 2, virtual switch, checkpoint, New-VM, nested virtualization, live migration, SLAT</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/windows-server/virtualization/hyper-v/" target="_blank" rel="noopener">learn.microsoft.com/windows-server/virtualization/hyper-v/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Hyper-V when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Pick Hyper-V when">You have Windows Pro and want background or scripted machines</td><td data-l="Pick VirtualBox when">You have Windows Home or are just learning</td></tr><tr><th scope="row"><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a></th>
+        <td data-l="Pick Hyper-V when">You need a full machine with any system</td><td data-l="Pick WSL when">You just need Linux for commands and coding</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Hyper-V</h2>
+  <section class="lesson"><h2>Turning it on</h2><p>Open PowerShell as administrator, run this, then restart.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Enable</i>-<i class="t">WindowsOptionalFeature</i> -<i class="t">Online</i> -<i class="t">FeatureName</i> <i class="t">Microsoft</i>-<i class="t">Hyper</i>-V -<i class="t">All</i></code></pre></figure></section><section class="lesson"><h2>Creating a machine with PowerShell</h2><p><code>Default Switch</code> is the network included with Windows 10 and 11.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">New</i>-VM -<i class="t">Name</i> dev -<i class="t">Generation</i> <i class="n">2</i> -<i class="t">MemoryStartupBytes</i> 4GB `
+  -<i class="t">NewVHDPath</i> C:\VMs\dev.vhdx -<i class="t">NewVHDSizeBytes</i> 40GB -<i class="t">SwitchName</i> <i class="s">"Default Switch"</i>
+<i class="t">Add</i>-VMDvdDrive -VMName dev -<i class="t">Path</i> C:\ISO\ubuntu.iso
+<i class="t">Set</i>-VMFirmware -VMName dev -<i class="t">FirstBootDevice</i> (<i class="t">Get</i>-VMDvdDrive -VMName dev)
+<i class="t">Set</i>-VMFirmware -VMName dev -<i class="t">SecureBootTemplate</i> <i class="t">MicrosoftUEFICertificateAuthority</i>
+<i class="t">Start</i>-VM dev
+vmconnect localhost dev</code></pre></figure></section><section class="lesson"><h2>Checkpoints</h2><p>Take one before experiments and go back if things break.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Checkpoint</i>-VM -<i class="t">Name</i> dev -<i class="t">SnapshotName</i> clean
+<i class="t">Restore</i>-VMCheckpoint -VMName dev -<i class="t">Name</i> clean -<i class="t">Confirm</i>:$<i class="k">false</i></code></pre></figure></section>
+      <nav class="turn"><a href="vmware.html">Previous station<b>VMware Workstation</b></a><a href="qemu.html">Next station<b>QEMU/KVM</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Erlang | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ giữ cho tổng đài và app nhắn tin chạy không nghỉ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/erlang.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/erlang.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/erlang.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Erlang">
+  <meta property="og:title" content="Erlang | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ giữ cho tổng đài và app nhắn tin chạy không nghỉ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/erlang.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Erlang</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/erlang/erlang-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アーラン</p>
       <p class="lead">Ngôn ngữ giữ cho tổng đài và app nhắn tin chạy không nghỉ.</p>
-<p class="open-app"><a href="../#doc-erlang">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-erlang">Mở ga này trên bản đồ công nghệ</a> <a href="../en/erlang.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ericsson làm cho tổng đài điện thoại. Chương trình gồm rất nhiều process nhỏ, tách biệt, process hỏng thì được dựng lại. WhatsApp, RabbitMQ viết bằng Erlang. Elixir chạy trên cùng máy ảo BEAM.</p>
       <section><h2>Lịch sử</h2><p>Joe Armstrong, Robert Virding và Mike Williams tạo ra ở Ericsson năm 1986. Ericsson mở mã nguồn năm 1998.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Module và hàm; Process gửi tin cho nhau; Tự dựng lại khi hỏng</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Erlang khi">Làm với hệ thống Erlang có sẵn</td><td data-l="Chọn Elixir khi">Bắt đầu dự án mới trên BEAM</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
-<section class="lesson"><h2>Module và hàm</h2><p>Tên biến viết hoa chữ đầu. Mỗi vế của hàm kết thúc bằng <code>;</code>, vế cuối bằng <code>.</code>.</p><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>-module(shop).
+  <section class="lesson"><h2>Module và hàm</h2><p>Tên biến viết hoa chữ đầu. Mỗi vế của hàm kết thúc bằng <code>;</code>, vế cuối bằng <code>.</code>.</p><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>-module(shop).
 -export([total/1]).
 total([]) -> 0;
 total([{_Item, Price} | Rest]) -> Price + total(Rest).</code></pre></figure><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>1> c(shop).

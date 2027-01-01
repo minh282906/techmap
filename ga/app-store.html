@@ -6,9 +6,11 @@
   <title>App Store Connect | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi nộp app để người dùng iPhone tải về, Apple duyệt từng bản.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/app-store.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/app-store.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/app-store.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="App Store Connect">
+  <meta property="og:title" content="App Store Connect | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi nộp app để người dùng iPhone tải về, Apple duyệt từng bản.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/app-store.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>App Store Connect</h1><img class="logo" src="../icons/app-store.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アップストア</p>
       <p class="lead">Nơi nộp app để người dùng iPhone tải về, Apple duyệt từng bản.</p>
-<p class="open-app"><a href="../#doc-app-store">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-app-store">Mở ga này trên bản đồ công nghệ</a> <a href="../en/app-store.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Quản lý build, metadata, TestFlight, in-app purchase và App Review. Hỗ trợ phased release, tự động hóa qua App Store Connect API và fastlane.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên App Store</a><p>Tài khoản và chữ ký; TestFlight và phát hành; Qua vòng duyệt</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bản build được ký và tải lên từ Xcode, qua kiểm tra tự động rồi phân phối bằng TestFlight. Khi nộp phát hành, Apple duyệt theo App Review Guidelines. Có thể phát hành theo giai đoạn trong bảy ngày.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn App Store Connect khi">App cho iPhone, Mac</td><td data-l="Chọn Microsoft Store khi">App cho Windows, không muốn trả phí hằng năm</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Phát hành trên App Store</h2>
-<section class="lesson"><h2>Tài khoản và chữ ký</h2><p>Phí 99 USD mỗi năm. Certificate xác nhận bạn là ai, provisioning profile gắn app với certificate và quyền. Để Xcode tự quản lý ký cho tới khi có CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xcodebuild archive -scheme <i class="t">Shop</i> -archivePath build/<i class="t">Shop</i>.xcarchive
+  <section class="lesson"><h2>Tài khoản và chữ ký</h2><p>Phí 99 USD mỗi năm. Certificate xác nhận bạn là ai, provisioning profile gắn app với certificate và quyền. Để Xcode tự quản lý ký cho tới khi có CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xcodebuild archive -scheme <i class="t">Shop</i> -archivePath build/<i class="t">Shop</i>.xcarchive
 xcodebuild -exportArchive -archivePath build/<i class="t">Shop</i>.xcarchive \
   -exportOptionsPlist <i class="t">ExportOptions</i>.plist -exportPath build</code></pre></figure></section><section class="lesson"><h2>TestFlight và phát hành</h2><p>Người trong đội thử được ngay, người ngoài cần một lượt duyệt beta. Chọn phased release để đưa bản cập nhật ra dần trong 7 ngày.</p><figure><figcaption>App Store Connect</figcaption><pre tabindex="0"><code>lane :beta <i class="k">do</i>
   increment_build_number

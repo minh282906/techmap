@@ -6,9 +6,11 @@
   <title>SolidJS | Bản đồ công nghệ</title>
   <meta name="description" content="Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/solidjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/solidjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidjs.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SolidJS">
+  <meta property="og:title" content="SolidJS | Bản đồ công nghệ">
   <meta property="og:description" content="Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/solidjs.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SolidJS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidjs/solidjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ソリッド</p>
       <p class="lead">Viết giống React nhưng chỉ cập nhật đúng chỗ thay đổi nên rất nhanh.</p>
-<p class="open-app"><a href="../#doc-solidjs">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-solidjs">Mở ga này trên bản đồ công nghệ</a> <a href="../en/solidjs.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dùng JSX nhưng component chỉ chạy một lần. Signal cập nhật đúng DOM node liên quan nên không cần virtual DOM.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SolidJS</a><p>Signal; Danh sách và điều kiện; Store</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Compiler biến JSX thành lệnh tạo DOM kèm effect. Khi effect đọc một signal, nó tự đăng ký vào signal đó và chạy lại khi giá trị đổi.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn SolidJS khi">Quen React, muốn giữ JSX</td><td data-l="Chọn Svelte khi">Thích viết gần HTML, dùng SvelteKit</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SolidJS</h2>
-<section class="lesson"><h2>Signal</h2><p>Component chỉ chạy một lần. Đọc signal bằng cách gọi hàm, nơi nào gọi thì chỉ nơi đó cập nhật. Đọc ngoài JSX hoặc effect thì giá trị không được theo dõi.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Counter</i>() {
+  <section class="lesson"><h2>Signal</h2><p>Component chỉ chạy một lần. Đọc signal bằng cách gọi hàm, nơi nào gọi thì chỉ nơi đó cập nhật. Đọc ngoài JSX hoặc effect thì giá trị không được theo dõi.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Counter</i>() {
   <i class="k">const</i> [count, setCount] = <i class="f">createSignal</i>(<i class="n">0</i>);
   <i class="k">const</i> double = () => <i class="f">count</i>() * <i class="n">2</i>;
   <i class="f">createEffect</i>(() => console.<i class="f">log</i>(<i class="s">"count is"</i>, <i class="f">count</i>()));

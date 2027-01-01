@@ -6,9 +6,11 @@
   <title>OpenCV | Bản đồ công nghệ</title>
   <meta name="description" content="Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opencv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opencv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opencv.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenCV">
+  <meta property="og:title" content="OpenCV | Bản đồ công nghệ">
   <meta property="og:description" content="Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opencv.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenCV</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opencv/opencv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンシーブイ</p>
       <p class="lead">Cho máy tính xử lý ảnh và video: cắt, làm rõ, nhận diện hình dạng.</p>
-<p class="open-app"><a href="../#doc-opencv">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-opencv">Mở ga này trên bản đồ công nghệ</a> <a href="../en/opencv.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hàng nghìn thuật toán xử lý ảnh và video viết bằng C++ tối ưu SIMD, có binding Python. Module DNN chạy model đã train.</p>
       <section><h2>Lịch sử</h2><p>Gary Bradski khởi xướng tại Intel năm 1999, công bố năm 2000. Dự án do cộng đồng và tổ chức phi lợi nhuận OpenCV.org duy trì.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Ảnh</a><p>Ảnh là mảng NumPy; Đọc, ghi, đổi kích thước; Không gian màu</p></li><li><a class="" href="#chuong-2">Xử lý ảnh</a><p>Lọc và phân ngưỡng; Cạnh và đường bao; Phép hình thái; Xoay và nắn phối cảnh</p></li><li><a class="" href="#chuong-3">Video và nhận diện</a><p>Webcam và video; So khớp đặc trưng; Chạy model deep learning</p></li><li><a class="" href="#chuong-4">Đọc code AI viết</a><p>BGR và RGB; Phép cộng bị tràn; imread không báo lỗi</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn OpenCV khi">Xử lý ảnh bằng thuật toán: lọc, calibration, đọc camera</td><td data-l="Chọn PyTorch khi">Nhận diện, segmentation bằng model học được</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Ảnh</h2>
-<section class="lesson"><h2>Ảnh là mảng NumPy</h2><p>Ảnh màu là mảng <code>(cao, rộng, 3)</code> kiểu <code>uint8</code>. OpenCV xếp kênh theo thứ tự BGR, còn matplotlib, PIL và model thường dùng RGB, quên đổi là màu bị sai. Tọa độ mảng là <code>[y, x]</code> nhưng hàm vẽ nhận <code>(x, y)</code>.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+  <section class="lesson"><h2>Ảnh là mảng NumPy</h2><p>Ảnh màu là mảng <code>(cao, rộng, 3)</code> kiểu <code>uint8</code>. OpenCV xếp kênh theo thứ tự BGR, còn matplotlib, PIL và model thường dùng RGB, quên đổi là màu bị sai. Tọa độ mảng là <code>[y, x]</code> nhưng hàm vẽ nhận <code>(x, y)</code>.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
 <i class="k">import</i> numpy <i class="k">as</i> np
 img = np.<i class="f">zeros</i>((<i class="n">100</i>, <i class="n">200</i>, <i class="n">3</i>), dtype=np.uint8)
 cv2.<i class="f">rectangle</i>(img, (<i class="n">20</i>, <i class="n">30</i>), (<i class="n">80</i>, <i class="n">70</i>), (<i class="n">0</i>, <i class="n">0</i>, <i class="n">255</i>), thickness=-<i class="n">1</i>)
@@ -73,7 +75,7 @@ hsv = cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2HSV)
 mask = cv2.<i class="f">inRange</i>(hsv, (<i class="n">40</i>, <i class="n">80</i>, <i class="n">80</i>), (<i class="n">80</i>, <i class="n">255</i>, <i class="n">255</i>))
 <i class="f">print</i>(hsv[<i class="n">0</i>, <i class="n">0</i>], cv2.<i class="f">countNonZero</i>(mask))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[ 60 255 200] 2500</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Xử lý ảnh</h2>
-<section class="lesson"><h2>Lọc và phân ngưỡng</h2><p>Làm mờ để giảm nhiễu trước khi phân ngưỡng. Otsu tự chọn ngưỡng, <code>adaptiveThreshold</code> hợp khi ánh sáng không đều.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+  <section class="lesson"><h2>Lọc và phân ngưỡng</h2><p>Làm mờ để giảm nhiễu trước khi phân ngưỡng. Otsu tự chọn ngưỡng, <code>adaptiveThreshold</code> hợp khi ánh sáng không đều.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
 <i class="k">import</i> numpy <i class="k">as</i> np
 rng = np.random.<i class="f">default_rng</i>(<i class="n">0</i>)
 gray = np.<i class="f">full</i>((<i class="n">100</i>, <i class="n">100</i>), <i class="n">60</i>, np.uint8)
@@ -112,7 +114,7 @@ M = cv2.<i class="f">getRotationMatrix2D</i>((<i class="n">100</i>, <i class="n"
 <i class="f">print</i>(cv2.<i class="f">warpAffine</i>(img, M, (<i class="n">200</i>, <i class="n">200</i>)).shape)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>(140, 100) True
 (200, 200)</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Video và nhận diện</h2>
-<section class="lesson"><h2>Webcam và video</h2><p><code>VideoCapture</code> nhận số camera, file hoặc địa chỉ RTSP. Luôn kiểm tra <code>ok</code>, và <code>release</code> khi xong. Bản <code>opencv-python-headless</code> không có <code>imshow</code>, hợp với server.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+  <section class="lesson"><h2>Webcam và video</h2><p><code>VideoCapture</code> nhận số camera, file hoặc địa chỉ RTSP. Luôn kiểm tra <code>ok</code>, và <code>release</code> khi xong. Bản <code>opencv-python-headless</code> không có <code>imshow</code>, hợp với server.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
 cap = cv2.<i class="f">VideoCapture</i>(<i class="n">0</i>)
 <i class="k">while</i> <i class="k">True</i>:
     ok, frame = cap.<i class="f">read</i>()
@@ -140,7 +142,7 @@ net.<i class="f">setInput</i>(blob)
 scores = net.<i class="f">forward</i>()[<i class="n">0</i>]
 <i class="f">print</i>(scores.<i class="f">argmax</i>())</code></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Đọc code AI viết</h2>
-<section class="lesson"><h2>BGR và RGB</h2><p>OpenCV đọc ảnh theo thứ tự xanh dương, xanh lá, đỏ. Đưa thẳng vào Pillow, matplotlib hay model thì đỏ thành xanh, model đoán kém đi mà không báo lỗi.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+  <section class="lesson"><h2>BGR và RGB</h2><p>OpenCV đọc ảnh theo thứ tự xanh dương, xanh lá, đỏ. Đưa thẳng vào Pillow, matplotlib hay model thì đỏ thành xanh, model đoán kém đi mà không báo lỗi.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
 <i class="k">import</i> numpy <i class="k">as</i> np
 red = np.<i class="f">zeros</i>((<i class="n">1</i>, <i class="n">1</i>, <i class="n">3</i>), np.uint8)
 red[..., <i class="n">2</i>] = <i class="n">255</i>

@@ -6,9 +6,11 @@
   <title>PyTorch | Bản đồ công nghệ</title>
   <meta name="description" content="Thư viện để xây và dạy model AI, giới nghiên cứu dùng nhiều nhất.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/pytorch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pytorch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pytorch.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="PyTorch">
+  <meta property="og:title" content="PyTorch | Bản đồ công nghệ">
   <meta property="og:description" content="Thư viện để xây và dạy model AI, giới nghiên cứu dùng nhiều nhất.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/pytorch.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>PyTorch</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pytorch/pytorch-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">パイトーチ</p>
       <p class="lead">Thư viện để xây và dạy model AI, giới nghiên cứu dùng nhiều nhất.</p>
-<p class="open-app"><a href="../#doc-pytorch">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-pytorch">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pytorch.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Tensor trên GPU với autograd, viết model như code Python thường. torch.compile tối ưu graph. Framework chính trong nghiên cứu và LLM.</p>
       <section><h2>Lịch sử</h2><p>Kế thừa Torch, thư viện viết bằng Lua. Nhóm AI của Facebook công bố bản Python đầu năm 2017 và nhanh chóng được giới nghiên cứu ưa chuộng vì viết như Python thường. Từ năm 2022 dự án thuộc PyTorch Foundation, trực thuộc Linux Foundation.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Tensor và gradient</a><p>Tensor; Hình dạng; Autograd</p></li><li><a class="" href="#chuong-2">Xây model</a><p>nn.Module; Loss và optimizer; Dataset và DataLoader</p></li><li><a class="" href="#chuong-3">Huấn luyện</a><p>Vòng lặp huấn luyện; Đánh giá; Lưu và nạp</p></li><li><a class="" href="#chuong-4">Kiến trúc hay gặp</a><p>CNN cho ảnh; Attention và Transformer</p></li><li><a class="" href="#chuong-5">Chạy nhanh và triển khai</a><p>Mixed precision và compile; Hết VRAM; Nhiều GPU; Xuất ONNX</p></li><li><a class="" href="#chuong-6">Đọc code AI viết</a><p>Quên model.eval(); Quên zero_grad; Sai kích thước mà không báo lỗi</p></li></ol></section>
@@ -56,7 +58,7 @@
         <td data-l="Chọn PyTorch khi">Nhận diện, segmentation bằng model học được</td><td data-l="Chọn OpenCV khi">Xử lý ảnh bằng thuật toán: lọc, calibration, đọc camera</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Tensor và gradient</h2>
-<section class="lesson"><h2>Tensor</h2><p>Tensor giống mảng NumPy nhưng chạy được trên GPU và tính được gradient. Số thực mặc định là <code>float32</code>. Hai tensor phải cùng thiết bị và cùng kiểu mới tính chung được, đây là lỗi gặp nhiều nhất khi mới học.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+  <section class="lesson"><h2>Tensor</h2><p>Tensor giống mảng NumPy nhưng chạy được trên GPU và tính được gradient. Số thực mặc định là <code>float32</code>. Hai tensor phải cùng thiết bị và cùng kiểu mới tính chung được, đây là lỗi gặp nhiều nhất khi mới học.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 x = torch.<i class="f">tensor</i>([[<i class="n">1.0</i>, <i class="n">2.0</i>], [<i class="n">3.0</i>, <i class="n">4.0</i>]])
 <i class="f">print</i>(x.shape, x.dtype, x.device)
 device = <i class="s">"cuda"</i> <i class="k">if</i> torch.cuda.<i class="f">is_available</i>() <i class="k">else</i> <i class="s">"cpu"</i>
@@ -75,7 +77,7 @@ loss.<i class="f">backward</i>()
     w -= <i class="n">0.1</i> * w.grad
 w.grad = <i class="k">None</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Xây model</h2>
-<section class="lesson"><h2>nn.Module</h2><p>Khai báo layer trong <code>__init__</code>, nối chúng trong <code>forward</code>. Gọi <code>model(x)</code> chứ không gọi thẳng <code>forward</code>. Layer để trong list thường sẽ không được đăng ký, phải dùng <code>nn.ModuleList</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torch <i class="k">import</i> nn
+  <section class="lesson"><h2>nn.Module</h2><p>Khai báo layer trong <code>__init__</code>, nối chúng trong <code>forward</code>. Gọi <code>model(x)</code> chứ không gọi thẳng <code>forward</code>. Layer để trong list thường sẽ không được đăng ký, phải dùng <code>nn.ModuleList</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torch <i class="k">import</i> nn
 <i class="k">class</i> <i class="f">Classifier</i>(nn.<i class="t">Module</i>):
     <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, inputs: int, classes: int):
         <i class="f">super</i>().<i class="f">__init__</i>()
@@ -102,7 +104,7 @@ scheduler = torch.optim.lr_scheduler.<i class="f">CosineAnnealingLR</i>(optimize
 train = <i class="f">DataLoader</i>(<i class="f">TableData</i>(x_train, y_train), batch_size=<i class="n">64</i>, shuffle=<i class="k">True</i>,
                    num_workers=<i class="n">4</i>, pin_memory=<i class="k">True</i>)</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Huấn luyện</h2>
-<section class="lesson"><h2>Vòng lặp huấn luyện</h2><p>Luôn là năm bước: dự đoán, tính loss, xóa gradient, <code>backward</code>, <code>step</code>. PyTorch để bạn tự viết vòng lặp nên dễ sửa và debug.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">train_epoch</i>(model, loader):
+  <section class="lesson"><h2>Vòng lặp huấn luyện</h2><p>Luôn là năm bước: dự đoán, tính loss, xóa gradient, <code>backward</code>, <code>step</code>. PyTorch để bạn tự viết vòng lặp nên dễ sửa và debug.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">train_epoch</i>(model, loader):
     model.<i class="f">train</i>()                       <i class="c"># dropout on</i>
     total = <i class="n">0.0</i>
     <i class="k">for</i> x, y <i class="k">in</i> loader:
@@ -129,7 +131,7 @@ state = torch.<i class="f">load</i>(<i class="s">"last.pt"</i>, map_location=dev
 model.<i class="f">load_state_dict</i>(state[<i class="s">"model"</i>])
 optimizer.<i class="f">load_state_dict</i>(state[<i class="s">"optimizer"</i>])</code></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Kiến trúc hay gặp</h2>
-<section class="lesson"><h2>CNN cho ảnh</h2><p>Lớp tích chập quét bộ lọc nhỏ khắp ảnh để tìm cạnh, họa tiết rồi tới hình khối. Ít dữ liệu thì lấy model đã huấn luyện sẵn và chỉ thay lớp cuối (transfer learning), kết quả tốt hơn nhiều so với huấn luyện từ đầu.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torchvision <i class="k">import</i> models
+  <section class="lesson"><h2>CNN cho ảnh</h2><p>Lớp tích chập quét bộ lọc nhỏ khắp ảnh để tìm cạnh, họa tiết rồi tới hình khối. Ít dữ liệu thì lấy model đã huấn luyện sẵn và chỉ thay lớp cuối (transfer learning), kết quả tốt hơn nhiều so với huấn luyện từ đầu.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torchvision <i class="k">import</i> models
 weights = models.<i class="t">ResNet18_Weights</i>.DEFAULT
 model = models.<i class="f">resnet18</i>(weights=weights)
 <i class="k">for</i> p <i class="k">in</i> model.<i class="f">parameters</i>():
@@ -148,7 +150,7 @@ prepare = weights.<i class="f">transforms</i>()                   <i class="c">#
         y = F.<i class="f">scaled_dot_product_attention</i>(q, k, v, is_causal=<i class="k">True</i>)
         <i class="k">return</i> <i class="k">self</i>.<i class="f">out</i>(y.<i class="f">transpose</i>(<i class="n">1</i>, <i class="n">2</i>).<i class="f">reshape</i>(n, t, d))</code></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Chạy nhanh và triển khai</h2>
-<section class="lesson"><h2>Mixed precision và compile</h2><p><code>autocast</code> tính phần lớn bằng số 16 bit, nhanh hơn và đỡ VRAM. GPU hỗ trợ <code>bfloat16</code> thì không cần <code>GradScaler</code>. <code>torch.compile</code> biên dịch model, lần chạy đầu chậm.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>model = torch.<i class="f">compile</i>(model)
+  <section class="lesson"><h2>Mixed precision và compile</h2><p><code>autocast</code> tính phần lớn bằng số 16 bit, nhanh hơn và đỡ VRAM. GPU hỗ trợ <code>bfloat16</code> thì không cần <code>GradScaler</code>. <code>torch.compile</code> biên dịch model, lần chạy đầu chậm.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>model = torch.<i class="f">compile</i>(model)
 <i class="k">for</i> x, y <i class="k">in</i> train:
     x, y = x.<i class="f">to</i>(device), y.<i class="f">to</i>(device)
     <i class="k">with</i> torch.<i class="f">autocast</i>(device_type=<i class="s">"cuda"</i>, dtype=torch.bfloat16):
@@ -170,7 +172,7 @@ session = ort.<i class="f">InferenceSession</i>(<i class="s">"model.onnx"</i>)
 name = session.<i class="f">get_inputs</i>()[<i class="n">0</i>].name
 <i class="f">print</i>(session.<i class="f">run</i>(<i class="k">None</i>, {name: example.<i class="f">numpy</i>()})[<i class="n">0</i>].shape)</code></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Đọc code AI viết</h2>
-<section class="lesson"><h2>Quên model.eval()</h2><p>Dropout vẫn tắt ngẫu nhiên các giá trị nếu còn ở chế độ train, nên cùng một ảnh cho hai kết quả khác nhau. Khi dự đoán phải có <code>eval()</code> và <code>inference_mode()</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+  <section class="lesson"><h2>Quên model.eval()</h2><p>Dropout vẫn tắt ngẫu nhiên các giá trị nếu còn ở chế độ train, nên cùng một ảnh cho hai kết quả khác nhau. Khi dự đoán phải có <code>eval()</code> và <code>inference_mode()</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 <i class="k">from</i> torch <i class="k">import</i> nn
 torch.<i class="f">manual_seed</i>(<i class="n">0</i>)
 model = nn.<i class="f">Sequential</i>(nn.<i class="f">Linear</i>(<i class="n">8</i>, <i class="n">64</i>), nn.<i class="f">Dropout</i>(<i class="n">0.5</i>), nn.<i class="f">Linear</i>(<i class="n">64</i>, <i class="n">1</i>))

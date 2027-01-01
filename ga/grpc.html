@@ -6,9 +6,11 @@
   <title>gRPC | Bản đồ công nghệ</title>
   <meta name="description" content="Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/grpc.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grpc.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grpc.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="gRPC">
+  <meta property="og:title" content="gRPC | Bản đồ công nghệ">
   <meta property="og:description" content="Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/grpc.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>gRPC</h1><img class="logo" src="../icons/grpc.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジーアールピーシー</p>
       <p class="lead">Cho server này gọi hàm của server kia như gọi hàm trong máy, dữ liệu nén gọn nên nhanh.</p>
-<p class="open-app"><a href="../#doc-grpc">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-grpc">Mở ga này trên bản đồ công nghệ</a> <a href="../en/grpc.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Khai báo hàm và dữ liệu trong file .proto rồi sinh code cho cả hai bên. Dữ liệu ở dạng nhị phân Protocol Buffers, truyền qua HTTP/2, có streaming hai chiều.</p>
       <section><h2>Lịch sử</h2><p>Google dùng hệ thống nội bộ tên Stubby nhiều năm để các service gọi nhau. Năm 2015 hãng mở mã nguồn bản làm lại trên HTTP/2, gọi là gRPC, và ra bản 1.0 tháng 8/2016. Nay dự án thuộc CNCF, cùng nhà với Kubernetes.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng gRPC</a><p>Khai báo trong file .proto; Viết server; Gọi từ client</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn gRPC khi">Streaming giữa các service, có kiểu rõ ràng</td><td data-l="Chọn WebSocket khi">Tin thời gian thực tới trình duyệt</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng gRPC</h2>
-<section class="lesson"><h2>Khai báo trong file .proto</h2><p>Số sau dấu <code>=</code> là mã của field khi truyền đi, không phải giá trị. <code>stream</code> nghĩa là trả về nhiều lần. Lệnh bên dưới sinh code Python.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code>syntax = <i class="s">"proto3"</i>;
+  <section class="lesson"><h2>Khai báo trong file .proto</h2><p>Số sau dấu <code>=</code> là mã của field khi truyền đi, không phải giá trị. <code>stream</code> nghĩa là trả về nhiều lần. Lệnh bên dưới sinh code Python.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code>syntax = <i class="s">"proto3"</i>;
 <i class="k">package</i> shop;
 service <i class="t">Shop</i> {
   rpc <i class="t">GetProduct</i> (<i class="t">ProductRequest</i>) returns (<i class="t">Product</i>);

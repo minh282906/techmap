@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gin | Tech map</title>
+  <meta name="description" content="A small, fast base for APIs in Go.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gin.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gin.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gin.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gin | Tech map">
+  <meta property="og:description" content="A small, fast base for APIs in Go.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gin.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Gin</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gin</h1><img class="logo" src="../icons/gin.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジン</p>
+      <p class="lead">A small, fast base for APIs in Go.</p>
+<p class="open-app"><a href="../?lang=en#doc-gin">Open this station on the tech map</a> <a href="../ga/gin.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A radix-tree router on net/http with middleware, binding, validation and JSON rendering. gin.Context carries per-request data.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Gin</a><p>Routes and binding; Middleware and route groups; Context and goroutines</p></li></ol></section>
+      <section><h2>How it works</h2><p>Gin uses a radix tree router to find handlers quickly, on top of Go's net/http. Each request is handled by a goroutine. gin.Context carries the request, the response and data passed along the middleware chain.</p></section>
+      <section><h2>In practice</h2><p>Don't use gin.Context in another goroutine after the handler returns; call c.Copy(). Set GIN_MODE=release in production and configure timeouts on http.Server.</p></section>
+      <section><h2>Example</h2><figure><figcaption>main.go</figcaption><pre tabindex="0"><code>r := gin.<i class="f">Default</i>()
+r.<i class="f">GET</i>(<i class="s">"/users/:id"</i>, <i class="f">func</i>(c *gin.<i class="t">Context</i>) {
+	c.<i class="f">JSON</i>(http.<i class="t">StatusOK</i>, gin.H{<i class="s">"id"</i>: c.<i class="f">Param</i>(<i class="s">"id"</i>)})
+})
+r.<i class="f">Run</i>(<i class="s">"127.0.0.1:8080"</i>)</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>REST APIs and microservices in Go.</dd></div><div><dt>Avoid it when</dt><dd>Simple APIs: net/http has pattern routing since Go 1.22.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Low-allocation radix-tree routing</li><li>Binding and validation through struct tags</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>gin.Context isn't the standard net/http handler</li><li>No ORM, DI or project structure</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>HTTP web framework (Go)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>radix tree router, middleware, handler, context, JSON binding, net/http</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://gin-gonic.com" target="_blank" rel="noopener">gin-gonic.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="go.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Gin when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="actix.html"><span class="code" aria-hidden="true">B<b>12</b></span><span>Actix Web</span></a></th>
+        <td data-l="Pick Gin when">You want fast development, easy hiring and quick compiles</td><td data-l="Pick Actix Web when">You need steady latency without GC and the team knows Rust</td></tr><tr><th scope="row"><a href="fastapi.html"><span class="code" aria-hidden="true">B<b>02</b></span><span>FastAPI</span></a></th>
+        <td data-l="Pick Gin when">You need high throughput and a single binary</td><td data-l="Pick FastAPI when">The logic sits close to AI models and API docs should generate themselves</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Gin</h2>
+  <section class="lesson"><h2>Routes and binding</h2><p><code>ShouldBindJSON</code> reads the body and checks the <code>binding</code> tags. <code>return</code> after responding: Gin doesn't stop the handler for you.</p><figure><figcaption>Gin</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">NewUser</i> <i class="k">struct</i> {
+	<i class="t">Email</i> string <i class="s">`json:"email" binding:"required,email"`</i>
+	<i class="t">Age</i>   int    <i class="s">`json:"age" binding:"gte=13"`</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	r := gin.<i class="f">Default</i>()
+	r.<i class="f">POST</i>(<i class="s">"/users"</i>, <i class="f">func</i>(c *gin.<i class="t">Context</i>) {
+		<i class="k">var</i> <i class="k">in</i> <i class="t">NewUser</i>
+		<i class="k">if</i> err := c.<i class="f">ShouldBindJSON</i>(&amp;<i class="k">in</i>); err != <i class="k">nil</i> {
+			c.<i class="f">JSON</i>(http.<i class="t">StatusBadRequest</i>, gin.H{<i class="s">"error"</i>: err.<i class="f">Error</i>()})
+			<i class="k">return</i>
+		}
+		c.<i class="f">JSON</i>(http.<i class="t">StatusCreated</i>, <i class="k">in</i>)
+	})
+	r.<i class="f">Run</i>(<i class="s">":8080"</i>)
+}</code></pre></figure></section><section class="lesson"><h2>Middleware and route groups</h2><p>Middleware calls <code>c.Next()</code> to continue or <code>c.Abort...</code> to stop the chain.</p><figure><figcaption>Gin</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">Auth</i>(verify <i class="f">func</i>(string) (string, error)) gin.<i class="t">HandlerFunc</i> {
+	<i class="k">return</i> <i class="f">func</i>(c *gin.<i class="t">Context</i>) {
+		user, err := <i class="f">verify</i>(strings.<i class="f">TrimPrefix</i>(c.<i class="f">GetHeader</i>(<i class="s">"Authorization"</i>), <i class="s">"Bearer "</i>))
+		<i class="k">if</i> err != <i class="k">nil</i> {
+			c.<i class="f">AbortWithStatusJSON</i>(http.<i class="t">StatusUnauthorized</i>, gin.H{<i class="s">"error"</i>: <i class="s">"unauthorized"</i>})
+			<i class="k">return</i>
+		}
+		c.<i class="f">Set</i>(<i class="s">"user"</i>, user)
+		c.<i class="f">Next</i>()
+	}
+}
+api := r.<i class="f">Group</i>(<i class="s">"/api"</i>, <i class="f">Auth</i>(verify))</code></pre></figure></section><section class="lesson"><h2>Context and goroutines</h2><p>Pass <code>c.Request.Context()</code> to the database so queries cancel when the client leaves. Use <code>c.Copy()</code> before handing the context to a goroutine, since Gin reuses it.</p><figure><figcaption>Gin</figcaption><pre tabindex="0"><code>r.<i class="f">GET</i>(<i class="s">"/report"</i>, <i class="f">func</i>(c *gin.<i class="t">Context</i>) {
+	rows, err := db.<i class="f">QueryContext</i>(c.<i class="t">Request</i>.<i class="f">Context</i>(), <i class="s">"SELECT id, total FROM orders"</i>)
+	<i class="k">if</i> err != <i class="k">nil</i> {
+		c.<i class="f">Status</i>(http.<i class="t">StatusInternalServerError</i>)
+		<i class="k">return</i>
+	}
+	defer rows.<i class="f">Close</i>()
+	cp := c.<i class="f">Copy</i>()
+	go <i class="f">audit</i>(cp.<i class="f">FullPath</i>(), cp.<i class="f">ClientIP</i>())
+})</code></pre></figure></section>
+      <nav class="turn"><a href="nestjs.html">Previous station<b>NestJS</b></a><a href="actix.html">Next station<b>Actix Web</b></a></nav></div>
+</article>
+</body>
+</html>

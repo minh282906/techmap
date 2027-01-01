@@ -6,9 +6,11 @@
   <title>D3.js | Bản đồ công nghệ</title>
   <meta name="description" content="Vẽ biểu đồ theo ý riêng trên web, tự quyết từng nét.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/d3.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/d3.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/d3.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="D3.js">
+  <meta property="og:title" content="D3.js | Bản đồ công nghệ">
   <meta property="og:description" content="Vẽ biểu đồ theo ý riêng trên web, tự quyết từng nét.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/d3.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>D3.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/d3js/d3js-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ディースリー</p>
       <p class="lead">Vẽ biểu đồ theo ý riêng trên web, tự quyết từng nét.</p>
-<p class="open-app"><a href="../#doc-d3">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-d3">Mở ga này trên bản đồ công nghệ</a> <a href="../en/d3.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ module mức thấp: scale, axis, shape, layout, geo và data join gắn dữ liệu với phần tử SVG. Không có biểu đồ dựng sẵn.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng D3</a><p>Scale và trục; Data join; Dùng chung với React</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Scale ánh xạ miền dữ liệu sang pixel hoặc màu. Data join so dữ liệu với phần tử hiện có rồi chia thành enter, update, exit.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn D3.js khi">Biểu đồ tương tác, chạy động trên trang web</td><td data-l="Chọn Matplotlib khi">Vẽ bằng Python, xuất ra file ảnh cho báo cáo</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng D3</h2>
-<section class="lesson"><h2>Scale và trục</h2><p>Scale đổi dữ liệu thành toạ độ. Trục y trên màn hình đi xuống nên range viết ngược.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code><i class="k">const</i> x = d3.<i class="f">scaleBand</i>().<i class="f">domain</i>(data.<i class="f">map</i>((d) => d.name)).<i class="f">range</i>([<i class="n">40</i>, <i class="n">600</i>]).<i class="f">padding</i>(<i class="n">0.2</i>);
+  <section class="lesson"><h2>Scale và trục</h2><p>Scale đổi dữ liệu thành toạ độ. Trục y trên màn hình đi xuống nên range viết ngược.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code><i class="k">const</i> x = d3.<i class="f">scaleBand</i>().<i class="f">domain</i>(data.<i class="f">map</i>((d) => d.name)).<i class="f">range</i>([<i class="n">40</i>, <i class="n">600</i>]).<i class="f">padding</i>(<i class="n">0.2</i>);
 <i class="k">const</i> y = d3.<i class="f">scaleLinear</i>().<i class="f">domain</i>([<i class="n">0</i>, d3.<i class="f">max</i>(data, (d) => d.value)]).<i class="f">nice</i>().<i class="f">range</i>([<i class="n">280</i>, <i class="n">20</i>]);
 svg.<i class="f">append</i>(<i class="s">"g"</i>).<i class="f">attr</i>(<i class="s">"transform"</i>, <i class="s">"translate(0,280)"</i>).<i class="f">call</i>(d3.<i class="f">axisBottom</i>(x));
 svg.<i class="f">append</i>(<i class="s">"g"</i>).<i class="f">attr</i>(<i class="s">"transform"</i>, <i class="s">"translate(40,0)"</i>).<i class="f">call</i>(d3.<i class="f">axisLeft</i>(y));</code></pre></figure></section><section class="lesson"><h2>Data join</h2><p><code>join</code> tạo, cập nhật và xóa phần tử cho khớp dữ liệu. Truyền hàm khóa để D3 nhận ra cùng một dòng khi dữ liệu đổi thứ tự.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code>svg.<i class="f">selectAll</i>(<i class="s">"rect"</i>).<i class="f">data</i>(data, (d) => d.name).<i class="f">join</i>(<i class="s">"rect"</i>)

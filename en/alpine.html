@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine Linux | Tech map</title>
+  <meta name="description" content="A tiny Linux of a few MB for packaging apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/alpine.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/alpine.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/alpine.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Alpine Linux | Tech map">
+  <meta property="og:description" content="A tiny Linux of a few MB for packaging apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/alpine.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">Alpine Linux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Alpine Linux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/alpinelinux.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アルパインリナックス</p>
+      <p class="lead">A tiny Linux of a few MB for packaging apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-alpine">Open this station on the tech map</a> <a href="../ga/alpine.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Its container image is only a few MB because it uses musl and BusyBox instead of the usual library and tools. Little is installed by default, so there is less to patch.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Alpine</a><p>A quick look; A small image for a Go app; "not found" when the file is there</p></li></ol></section>
+      <section><h2>How it works</h2><p>BusyBox packs hundreds of Unix commands into one file. musl is a small C library that differs from glibc in places, so programs compiled for glibc don't run directly.</p></section>
+      <section><h2>In practice</h2><p>Pin the image version, such as alpine:3.23, rather than latest. The default shell is ash, not bash. Use multi-stage builds: compile in a large image and copy the result into Alpine.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Containers for Go, Rust and Nginx, and embedded devices.</dd></div><div><dt>Avoid it when</dt><dd>Python with many C libraries: the debian-slim image causes less trouble.</dd></div><div><dt>Note</dt><dd>Alpine.js: a JavaScript library, unrelated.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very small images that download fast</li><li>Fewer parts means fewer places to attack</li><li>Runs on routers and weak devices</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>musl stops some programs from running</li><li>Python packages with C parts sometimes need building</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Minimal Linux distribution</dd></div><div><dt>License</dt><dd>Open source, various licences</dd></div><div><dt>Technical keywords</dt><dd>musl, BusyBox, apk, OpenRC, ash, apk add --no-cache, diskless mode, edge, multi-stage build</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.alpinelinux.org" target="_blank" rel="noopener">docs.alpinelinux.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Alpine Linux when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="debian.html"><span class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a></th>
+        <td data-l="Pick Alpine Linux when">Single-file programs in a very small image</td><td data-l="Pick Debian when">Broad compatibility and many C libraries</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Alpine</h2>
+  <section class="lesson"><h2>A quick look</h2><p><code>--rm</code> deletes the container on exit. <code>apk</code> is the package command.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -it alpine:<i class="n">3.23</i> sh</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/alpine-release
+apk add --no-cache curl git
+apk info</code></pre></figure></section><section class="lesson"><h2>A small image for a Go app</h2><p>Build in the first stage; the second copies a single file. <code>CGO_ENABLED=0</code> removes the need for a C library.</p><figure><figcaption>Alpine Linux</figcaption><pre tabindex="0"><code>FROM golang:1.26-alpine AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /app .
+FROM alpine:3.23
+RUN adduser -D web
+USER web
+COPY --from=build /app /app
+CMD ["/app"]</code></pre></figure></section><section class="lesson"><h2>"not found" when the file is there</h2><p>Usually the program expects glibc. See which libraries it wants, then rebuild for musl or switch to Debian.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ldd ./app
+<i class="c"># /lib64/ld-linux-x86-64.so.2 (not found)  -> built for glibc</i></code></pre></figure></section>
+      <nav class="turn"><a href="nixos.html">Previous station<b>NixOS</b></a><a href="kali.html">Next station<b>Kali Linux</b></a></nav></div>
+</article>
+</body>
+</html>

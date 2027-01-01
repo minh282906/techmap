@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firebase | Tech map</title>
+  <meta name="description" content="Google's services for apps: sign-in, data and notifications.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/firebase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/firebase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/firebase.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Firebase | Tech map">
+  <meta property="og:description" content="Google's services for apps: sign-in, data and notifications.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/firebase.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Firebase</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Firebase</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/firebase/firebase-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ファイアベース</p>
+      <p class="lead">Google's services for apps: sign-in, data and notifications.</p>
+<p class="open-app"><a href="../?lang=en#doc-firebase">Open this station on the tech map</a> <a href="../ga/firebase.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Firestore (NoSQL documents, realtime sync, offline cache), Authentication, Cloud Messaging, Crashlytics and Hosting. Access is controlled by security rules.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Firebase</a><p>Firestore; Security Rules; Emulators and deploying</p></li></ol></section>
+      <section><h2>How it works</h2><p>Clients talk to Firestore directly through the SDK, and Google's servers check security rules on every request. The SDK keeps a local cache, so apps work offline and sync later. FCM delivers push notifications.</p></section>
+      <section><h2>In practice</h2><p>Leaving test-mode rules open is the classic data leak. Firestore bills per document read, so design screens to read few documents. Set a budget alert.</p></section>
+      <section><h2>Example</h2><figure><figcaption>firestore.rules</figcaption><pre tabindex="0"><code>rules_version = <i class="s">'2'</i>;
+service cloud.firestore {
+  <i class="k">match</i> /databases/{db}/documents {
+    <i class="k">match</i> /users/{uid}/{doc=**} {
+      allow read, write: <i class="k">if</i> request.auth != <i class="k">null</i> &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mobile apps needing realtime and push notifications, and MVPs.</dd></div><div><dt>Avoid it when</dt><dd>Relational data or complex reporting: PostgreSQL or Supabase.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Realtime sync and offline cache in the SDK</li><li>Integrated FCM, Crashlytics and Auth</li><li>No servers to operate</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Limited queries and no joins</li><li>Billed per document read and write</li><li>Google lock-in</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Backend-as-a-Service (BaaS)</dd></div><div><dt>License</dt><dd>Proprietary (SaaS)</dd></div><div><dt>Technical keywords</dt><dd>Firestore, Realtime Database, security rules, FCM, Cloud Functions, Authentication, vendor lock-in</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://firebase.google.com" target="_blank" rel="noopener">firebase.google.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="gcp.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>16</b></span><span>Google Cloud</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Firebase when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="supabase.html"><span class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Pick Firebase when">A mobile app needs realtime sync, offline support and push notifications</td><td data-l="Pick Supabase when">You need PostgreSQL, SQL, Row Level Security and a self-hosting option</td></tr><tr><th scope="row"><a href="appwrite.html"><span class="code" aria-hidden="true">H<b>11</b></span><span>Appwrite</span></a></th>
+        <td data-l="Pick Firebase when">You want Google's mature managed service</td><td data-l="Pick Appwrite when">You need open source and control over your data</td></tr><tr><th scope="row"><a href="auth0.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></th>
+        <td data-l="Pick Firebase when">Mobile apps already on Firebase</td><td data-l="Pick Auth0 when">Business customers, SSO and custom rules</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Firebase</h2>
+  <section class="lesson"><h2>Firestore</h2><p>Firestore stores documents in collections and pushes changes to clients. Billing counts documents read, so always set a <code>limit</code>.</p><figure><figcaption>Firebase</figcaption><pre tabindex="0"><code><i class="k">import</i> { addDoc, collection, limit, onSnapshot, orderBy, query, serverTimestamp, where } <i class="k">from</i> <i class="s">"firebase/firestore"</i>;
+<i class="k">await</i> <i class="f">addDoc</i>(<i class="f">collection</i>(db, <i class="s">"messages"</i>), { room: <i class="s">"a"</i>, text, uid: user.uid, at: <i class="f">serverTimestamp</i>() });
+<i class="k">const</i> latest = <i class="f">query</i>(<i class="f">collection</i>(db, <i class="s">"messages"</i>), <i class="f">where</i>(<i class="s">"room"</i>, <i class="s">"=="</i>, <i class="s">"a"</i>), <i class="f">orderBy</i>(<i class="s">"at"</i>, <i class="s">"desc"</i>), <i class="f">limit</i>(<i class="n">50</i>));
+<i class="k">const</i> stop = <i class="f">onSnapshot</i>(latest, (snap) => <i class="f">show</i>(snap.docs.<i class="f">map</i>((d) => ({ id: d.id, ...d.<i class="f">data</i>() }))));</code></pre></figure></section><section class="lesson"><h2>Security Rules</h2><p>The Firebase config in a web page is public; rules protect the data. Don't leave open rules after testing. Validate written data too.</p><figure><figcaption>Firebase</figcaption><pre tabindex="0"><code>rules_version = <i class="s">'2'</i>;
+service cloud.firestore {
+  <i class="k">match</i> /databases/{database}/documents {
+    <i class="k">match</i> /messages/{id} {
+      allow read: <i class="k">if</i> request.auth != <i class="k">null</i>;
+      allow create: <i class="k">if</i> request.auth.uid == request.resource.data.uid
+                    &amp;&amp; request.resource.data.text.<i class="f">size</i>() &lt; <i class="n">1000</i>;
+      allow update, delete: <i class="k">if</i> request.auth.uid == resource.data.uid;
+    }
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Emulators and deploying</h2><p>Emulators run Firestore, Auth and Functions locally for free and let you test rules. Set budget alerts, but note that alerts don't stop the service.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx firebase init
+npx firebase emulators:start
+npx firebase deploy --only firestore:rules,hosting</code></pre></figure></section>
+      <nav class="turn"><a href="supabase.html">Previous station<b>Supabase</b></a><a href="appwrite.html">Next station<b>Appwrite</b></a></nav></div>
+</article>
+</body>
+</html>

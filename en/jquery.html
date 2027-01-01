@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jQuery | Tech map</title>
+  <meta name="description" content="An older library that shortens JavaScript, still found on a great many sites.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jquery.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jquery.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jquery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="jQuery | Tech map">
+  <meta property="og:description" content="An older library that shortens JavaScript, still found on a great many sites.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jquery.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">jQuery</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>jQuery</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jquery/jquery-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェイクエリー</p>
+      <p class="lead">An older library that shortens JavaScript, still found on a great many sites.</p>
+<p class="open-app"><a href="../?lang=en#doc-jquery">Open this station on the tech map</a> <a href="../ga/jquery.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A concise API for selectors, events, effects and AJAX that hides old browser differences. Still present on many websites, especially WordPress.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Reading and replacing jQuery</a><p>Selecting and changing elements; Events and AJAX; Moving to the DOM API</p></li></ol></section>
+      <section><h2>How it works</h2><p>$() takes a selector and returns a set of elements. Methods apply to the whole set and return it for chaining. Event delegation attaches one listener on a parent.</p></section>
+      <section><h2>In practice</h2><p>Never pass user data to .html(), which causes XSS; use .text(). When upgrading majors, run jQuery Migrate to find removed APIs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Maintaining older sites and WordPress plugins.</dd></div><div><dt>Avoid it when</dt><dd>New projects: use plain DOM APIs or a framework.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Huge plugin library</li><li>Short, easy API</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Modern DOM APIs replace most of it</li><li>No components or state, so it turns into spaghetti code</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>DOM manipulation library</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>selector, DOM, AJAX, plugin, legacy, chaining</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://jquery.com" target="_blank" rel="noopener">jquery.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick jQuery when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="alpinejs.html"><span class="code" aria-hidden="true">F<b>13</b></span><span>Alpine.js</span></a></th>
+        <td data-l="Pick jQuery when">You maintain an old site or plugins that already use jQuery</td><td data-l="Pick Alpine.js when">You write new code and want behaviour declared in HTML</td></tr><tr><th scope="row"><a href="htmx.html"><span class="code" aria-hidden="true">F<b>14</b></span><span>htmx</span></a></th>
+        <td data-l="Pick jQuery when">You need arbitrary DOM work in an older codebase</td><td data-l="Pick htmx when">You want AJAX through attributes with almost no JavaScript</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Reading and replacing jQuery</h2>
+  <section class="lesson"><h2>Selecting and changing elements</h2><p><code>$()</code> returns a set and every method applies to the whole set. Methods chain because they return that set.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code>$(<i class="s">"#todos li.done"</i>).<i class="f">addClass</i>(<i class="s">"faded"</i>).<i class="f">find</i>(<i class="s">"button"</i>).<i class="f">prop</i>(<i class="s">"disabled"</i>, <i class="k">true</i>);
+$(<i class="s">"#title"</i>).<i class="f">text</i>(userInput);          <i class="c">// safe</i>
+$(<i class="s">"#todos"</i>).<i class="f">append</i>($(<i class="s">"&lt;li>"</i>).<i class="f">text</i>(userInput));</code></pre></figure></section><section class="lesson"><h2>Events and AJAX</h2><p>Pass a selector to <code>on</code> to catch events from elements added later. <code>$.ajax</code> returns a thenable, so <code>await</code> works.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code>$(<i class="s">"#todos"</i>).<i class="f">on</i>(<i class="s">"click"</i>, <i class="s">".remove"</i>, <i class="k">function</i> () {
+  $(<i class="k">this</i>).<i class="f">closest</i>(<i class="s">"li"</i>).<i class="f">remove</i>();
+});
+<i class="k">const</i> user = <i class="k">await</i> $.<i class="f">getJSON</i>(<i class="s">"/api/users/1"</i>);</code></pre></figure></section><section class="lesson"><h2>Moving to the DOM API</h2><p>Browsers now include most of what jQuery offers. When removing it, convert one file at a time and check which plugins still depend on it.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code><i class="c">// $(".tab").hide()</i>
+document.<i class="f">querySelectorAll</i>(<i class="s">".tab"</i>).<i class="f">forEach</i>((el) => { el.hidden = <i class="k">true</i>; });
+<i class="c">// $(el).toggleClass("on")</i>
+el.classList.<i class="f">toggle</i>(<i class="s">"on"</i>);
+<i class="c">// $(form).serialize()</i>
+<i class="k">new</i> <i class="f">URLSearchParams</i>(<i class="k">new</i> <i class="f">FormData</i>(form)).<i class="f">toString</i>();</code></pre></figure></section>
+      <nav class="turn"><a href="htmx.html">Previous station<b>htmx</b></a><a href="nextjs.html">Next station<b>Next.js</b></a></nav></div>
+</article>
+</body>
+</html>

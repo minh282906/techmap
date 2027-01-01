@@ -6,9 +6,11 @@
   <title>GNU Make | Bản đồ công nghệ</title>
   <meta name="description" content="Ghi sẵn các lệnh build vào một file, gõ make là chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gnu-make.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gnu-make.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gnu-make.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="GNU Make">
+  <meta property="og:title" content="GNU Make | Bản đồ công nghệ">
   <meta property="og:description" content="Ghi sẵn các lệnh build vào một file, gõ make là chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gnu-make.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>GNU Make</h1></div>
       <p class="kana" lang="ja">グニュー・メイク</p>
       <p class="lead">Ghi sẵn các lệnh build vào một file, gõ make là chạy.</p>
-<p class="open-app"><a href="../#doc-gnu-make">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gnu-make">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gnu-make.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bạn khai báo file nào tạo từ file nào và bằng lệnh gì, make chỉ chạy lại phần đã đổi. Có từ lâu đời trên Linux, Unix, hợp nhất với C và cũng hay dùng để gom các lệnh của dự án.</p>
       <section><h2>Lịch sử</h2><p>Stuart Feldman viết bản Make đầu tiên năm 1976 tại Bell Labs, sau khi một đồng nghiệp mất cả buổi tìm lỗi trong chương trình chưa được build lại. GNU Make là bản của dự án GNU, do Richard Stallman và Roland McGrath viết, và là bản phổ biến nhất hiện nay.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GNU Make</a><p>Đích, nguồn, lệnh; Gom lệnh của dự án; Build chương trình C; Chạy và xem trước</p></li></ol></section>
@@ -51,7 +53,7 @@ clean:
         <td data-l="Chọn GNU Make khi">Việc nhỏ, mọi ngôn ngữ</td><td data-l="Chọn Turborepo khi">Monorepo JavaScript, có cache</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng GNU Make</h2>
-<section class="lesson"><h2>Đích, nguồn, lệnh</h2><p>Dòng đầu nói <code>greeting.txt</code> làm từ <code>name.txt</code>. Dòng lệnh bắt buộc thụt vào bằng phím Tab. Chạy lần hai thì make thấy không có gì đổi nên không làm lại.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>greeting.txt: name.txt
+  <section class="lesson"><h2>Đích, nguồn, lệnh</h2><p>Dòng đầu nói <code>greeting.txt</code> làm từ <code>name.txt</code>. Dòng lệnh bắt buộc thụt vào bằng phím Tab. Chạy lần hai thì make thấy không có gì đổi nên không làm lại.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>greeting.txt: name.txt
 	echo <i class="t">Hello</i> > greeting.txt
 	cat name.txt >> greeting.txt</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>$ make
 echo Hello > greeting.txt

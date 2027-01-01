@@ -6,9 +6,11 @@
   <title>OpenAI API | Bản đồ công nghệ</title>
   <meta name="description" content="Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openai-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openai-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openai-api.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenAI API">
+  <meta property="og:title" content="OpenAI API | Bản đồ công nghệ">
   <meta property="og:description" content="Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openai-api.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenAI API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/openai.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンエーアイ・エーピーアイ</p>
       <p class="lead">Cho code của bạn gọi các model GPT, thứ chạy phía sau ChatGPT.</p>
-<p class="open-app"><a href="../#doc-openai-api">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-openai-api">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openai-api.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Code của bạn gọi Responses API qua HTTP hoặc SDK, tính tiền theo token. Có bốn dòng: Astra mạnh nhất, Sol cho việc hằng ngày, Terra nhanh và giỏi thao tác máy tính, Luna rẻ nhất.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Gọi OpenAI API</a><p>Chọn dòng model; Lời gọi đầu tiên; Hỏi tiếp và chữ hiện dần</p></li></ol></section>
       <section><h2>Các đời model</h2><dl><div><dt>GPT-3.5 Turbo, GPT-4</dt><dd>GPT-3.5 Turbo, GPT-4 và GPT-4 Turbo đóng 23/10/2026. Rất nhiều bài hướng dẫn cũ còn dùng các tên này.</dd></div><div><dt>GPT-4.5 preview</dt><dd>Đóng 14/07/2025.</dd></div><div><dt>o1, o3, o4-mini</dt><dd>o1, o3-mini và o4-mini đóng 23/10/2026, o3 đóng 11/12/2026.</dd></div><div><dt>GPT-5</dt><dd>Ra 08/2025, đóng 11/12/2026, cùng các bản mini, nano và pro.</dd></div><div><dt>DALL-E, Sora 2</dt><dd>DALL-E 2 và 3 đóng 12/05/2026, Sora 2 trên API đóng 24/09/2026.</dd></div><div><dt>GPT-4o, GPT-4.1</dt><dd>Sắp đóng, 14/01/2027. Chuyển sang GPT-6 Luna.</dd></div><div><dt>GPT-5.1</dt><dd>Sắp đóng, 01/04/2027. Chuyển sang GPT-6.2 Sol.</dd></div><div><dt>Các bản vẫn gọi được</dt><dd>GPT-5.2, 5.4, 5.5, 5.6 và các bản GPT-6 trước đó.</dd></div></dl></section>
@@ -56,7 +58,7 @@
         <td data-l="Chọn OpenAI API khi">Chỉ dùng OpenAI, cần tính năng mới ngay khi ra</td><td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Gọi OpenAI API</h2>
-<section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Astra, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>OpenAI API</figcaption><pre tabindex="0"><code>gpt-6.3-astra   complex reasoning and coding
+  <section class="lesson"><h2>Chọn dòng model</h2><p>Danh sách này lấy tháng 12/2026 và sẽ cũ dần, link trang chính thức của ga luôn có bản mới nhất. Bắt đầu với Astra, chạy tốt rồi mới thử dòng rẻ hơn.</p><figure><figcaption>OpenAI API</figcaption><pre tabindex="0"><code>gpt-6.3-astra   complex reasoning and coding
 gpt-6.2-sol     balance of quality and cost
 gpt-6.1-terra   fast, visual tasks, computer use
 gpt-6-luna      cheapest, high volume</code></pre></figure></section><section class="lesson"><h2>Lời gọi đầu tiên</h2><p>SDK tự đọc <code>OPENAI_API_KEY</code>. <code>instructions</code> là chỉ dẫn chung, <code>output_text</code> gộp sẵn phần chữ của câu trả lời.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>

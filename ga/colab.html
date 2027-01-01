@@ -6,9 +6,11 @@
   <title>Google Colab | Bản đồ công nghệ</title>
   <meta name="description" content="Mượn máy tính của Google để chạy Python ngay trong trình duyệt, có cả GPU miễn phí.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/colab.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/colab.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/colab.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Google Colab">
+  <meta property="og:title" content="Google Colab | Bản đồ công nghệ">
   <meta property="og:description" content="Mượn máy tính của Google để chạy Python ngay trong trình duyệt, có cả GPU miễn phí.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/colab.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Google Colab</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/googlecolab/googlecolab-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">グーグルコラボ</p>
       <p class="lead">Mượn máy tính của Google để chạy Python ngay trong trình duyệt, có cả GPU miễn phí.</p>
-<p class="open-app"><a href="../#doc-colab">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-colab">Mở ga này trên bản đồ công nghệ</a> <a href="../en/colab.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Mở trình duyệt là viết Python được ngay, không cài gì. Code chạy trên máy ảo của Google, có lượt dùng GPU, TPU miễn phí. Notebook lưu trong Google Drive và chia sẻ như Google Docs.</p>
       <section><h2>Lịch sử</h2><p>Google làm Colab để dùng nội bộ rồi mở cho mọi người năm 2017. Nó dựa trên Jupyter, và nhờ có GPU miễn phí nên thành chỗ quen thuộc của người học deep learning.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Google Colab</a><p>Mở notebook và cài thư viện; Bật GPU; Giữ file và giấu API key</p></li></ol></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Google Colab khi">Tự viết, tự chạy và chia sẻ code Python</td><td data-l="Chọn Gemini Notebook khi">Đọc hiểu tài liệu, để AI tự chạy code</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Google Colab</h2>
-<section class="lesson"><h2>Mở notebook và cài thư viện</h2><p>Vào colab.research.google.com, đăng nhập Google rồi tạo notebook mới. <code>Shift+Enter</code> chạy ô như Jupyter. <code>%pip</code> cài thư viện còn thiếu, dấu <code>!</code> chạy lệnh Linux.</p><figure><figcaption>Google Colab</figcaption><pre tabindex="0"><code>%pip install -q polars
+  <section class="lesson"><h2>Mở notebook và cài thư viện</h2><p>Vào colab.research.google.com, đăng nhập Google rồi tạo notebook mới. <code>Shift+Enter</code> chạy ô như Jupyter. <code>%pip</code> cài thư viện còn thiếu, dấu <code>!</code> chạy lệnh Linux.</p><figure><figcaption>Google Colab</figcaption><pre tabindex="0"><code>%pip install -q polars
 !python --version
 <i class="k">import</i> polars <i class="k">as</i> pl
 pl.<i class="f">DataFrame</i>({<i class="s">"day"</i>: [<i class="n">1</i>, <i class="n">2</i>], <i class="s">"sales"</i>: [<i class="n">120</i>, <i class="n">150</i>]})</code></pre></figure></section><section class="lesson"><h2>Bật GPU</h2><p>Vào Runtime, Change runtime type, chọn một loại GPU. Máy ảo sẽ khởi động lại nên phải chạy lại các ô. Đoạn này cho biết GPU đã sẵn sàng chưa.</p><figure><figcaption>Google Colab</figcaption><pre tabindex="0"><code><i class="k">import</i> torch

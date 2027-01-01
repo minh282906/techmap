@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js | Tech map</title>
+  <meta name="description" content="Runs JavaScript outside the browser, so you can write servers with it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nodejs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nodejs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nodejs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Node.js | Tech map">
+  <meta property="og:description" content="Runs JavaScript outside the browser, so you can write servers with it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nodejs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Node.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Node.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nodejs/nodejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ノードジェイエス</p>
+      <p class="lead">Runs JavaScript outside the browser, so you can write servers with it.</p>
+<p class="open-app"><a href="../?lang=en#doc-nodejs">Open this station on the tech map</a> <a href="../ga/nodejs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A server runtime for JavaScript on V8 and libuv with non-blocking, event-loop I/O. Includes a test runner, fetch and direct TypeScript execution by stripping types.</p>
+      <section><h2>History</h2><p>JavaScript used to run almost only inside browsers. Netscape tried it on servers in the mid-1990s, but it never caught on. In 2009 Ryan Dahl took V8 out of Chrome to make Node.js, running JavaScript straight on a computer, so it could be used for servers and command-line tools. npm arrived in 2010 and later shipped with Node.js. In 2018 Dahl announced Deno to redo the parts he regretted.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Node.js from the start</a><p>What runs JavaScript; What Node.js adds; The name has .js, the command is node; What npm is for</p></li><li><a class="" href="#chuong-2">Using Node.js</a><p>HTTP servers and the event loop; Files and streams; Built-in test, watch and env</p></li><li><a class="" href="#chuong-3">Reading AI-written code</a><p>Paths from users; Sync functions block the server; Packages that don't exist</p></li></ol></section>
+      <section><h2>Node.js, Deno, Bun: same job, which command</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col" class="mine">Node.js</th><th scope="col">Deno</th><th scope="col">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Engine</th><td data-l="Node.js" class="mine">V8</td><td data-l="Deno">V8</td><td data-l="Bun">JavaScriptCore</td></tr><tr><th scope="row">First release</th><td data-l="Node.js" class="mine">2009</td><td data-l="Deno">Version 1.0 in 2020</td><td data-l="Bun">Version 1.0 in 2023</td></tr><tr><th scope="row">Run a file</th><td data-l="Node.js" class="mine"><code><span>node</span> <span>demo.js</span></code></td><td data-l="Deno"><code><span>deno</span> <span>run</span> <span>demo.js</span></code></td><td data-l="Bun"><code><span>bun</span> <span>demo.js</span></code></td></tr><tr><th scope="row">Run a .ts file</th><td data-l="Node.js" class="mine">Yes, except some syntax such as <code><span>enum</span></code></td><td data-l="Deno">Yes</td><td data-l="Bun">Yes</td></tr><tr><th scope="row">Files and network</th><td data-l="Node.js" class="mine">Allowed</td><td data-l="Deno">Needs permission, such as <code><span>--allow-read</span></code>, <code><span>--allow-net</span></code></td><td data-l="Bun">Allowed</td></tr><tr><th scope="row">Run a project script</th><td data-l="Node.js" class="mine"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="Deno"><code><span>deno</span> <span>task</span> <span>dev</span></code></td><td data-l="Bun"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Add a library</th><td data-l="Node.js" class="mine"><code><span>npm</span> <span>install</span> <span>express</span></code></td><td data-l="Deno"><code><span>deno</span> <span>add</span> <span>npm:express</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>express</span></code></td></tr><tr><th scope="row">Run tests</th><td data-l="Node.js" class="mine"><code><span>node</span> <span>--test</span></code></td><td data-l="Deno"><code><span>deno</span> <span>test</span></code></td><td data-l="Bun"><code><span>bun</span> <span>test</span></code></td></tr><tr><th scope="row">Check types</th><td data-l="Node.js" class="mine">Install TypeScript, run <code><span>tsc</span></code></td><td data-l="Deno"><code><span>deno</span> <span>check</span></code></td><td data-l="Bun"><code><span>bun</span> <span>check</span></code></td></tr><tr><th scope="row">Format and lint</th><td data-l="Node.js" class="mine">Install extras such as Prettier and ESLint</td><td data-l="Deno"><code><span>deno</span> <span>fmt</span></code>, <code><span>deno</span> <span>lint</span></code></td><td data-l="Bun"><code><span>bun</span> <span>fmt</span></code>, <code><span>bun</span> <span>lint</span></code></td></tr><tr><th scope="row">Build one executable</th><td data-l="Node.js" class="mine">Yes, still in development</td><td data-l="Deno"><code><span>deno</span> <span>compile</span> <span>demo.js</span></code></td><td data-l="Bun"><code><span>bun</span> <span>build</span> <span>--compile</span> <span>demo.js</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>How it works</h2><p>JavaScript runs on one thread while libuv collects OS I/O events and queues callbacks on the event loop. File system, DNS and crypto work uses libuv's thread pool.</p></section>
+      <section><h2>In practice</h2><p>Use only LTS releases in production. Watch event loop lag, and handle promise rejections, which end the process by default.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>APIs, realtime, web tooling and BFFs.</dd></div><div><dt>Avoid it when</dt><dd>Heavy computation: Go, Rust or separate workers.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Comes with npm and has LTS releases</li><li>Strong at I/O-bound work with many connections</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>CPU-bound work blocks the event loop</li><li>CommonJS and ESM side by side cause confusion</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript runtime on V8</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>event loop, libuv, ESM, CommonJS, worker_threads, LTS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Stations based on Node.js</dt><dd><a href="electron.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a><a href="express.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a><a href="nestjs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="prisma.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Node.js to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nginx.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Use Node.js to">Run the app's code</td><td data-l="Use Nginx to">Handle HTTPS, serve static files and pass requests to the app</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Node.js when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="deno.html"><span class="code" aria-hidden="true">B<b>08</b></span><span>Deno</span></a></th>
+        <td data-l="Pick Node.js when">The codebase relies on native addons and must run on any host</td><td data-l="Pick Deno when">You want permission-based sandboxing and TypeScript, linting and tests without setup</td></tr><tr><th scope="row"><a href="bun.html"><span class="code" aria-hidden="true">B<b>09</b></span><span>Bun</span></a></th>
+        <td data-l="Pick Node.js when">Production needs stability and LTS releases</td><td data-l="Pick Bun when">You want fast startup and installs, with bundler and test runner in one binary</td></tr><tr><th scope="row"><a href="dotnet.html"><span class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Pick Node.js when">You want JavaScript on both the server and the browser</td><td data-l="Pick .NET when">Your team uses C#, or needs heavy computing or Windows software</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Node.js from the start</h2>
+  <section class="lesson"><h2>What runs JavaScript</h2><p>A computer doesn't understand JavaScript by itself; an engine has to read and run it. Every browser has one built in: V8 in Chrome and Edge, SpiderMonkey in Firefox, JavaScriptCore in Safari. The Console tab (F12) is only a place to type commands and see results; pages run JavaScript without it open. Paste the line below there and press Enter.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="s">"2 + 3 ="</i>, <i class="n">2</i> + <i class="n">3</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2 + 3 = 5</samp></pre></figure></section><section class="lesson"><h2>What Node.js adds</h2><p>Inside a browser, a page can't freely read files on your computer, which keeps you safe. Node.js runs V8 on its own and adds reading files, opening network ports and starting other programs. In return there is no web page, so there is no <code>document</code>.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { writeFileSync, readFileSync } <i class="k">from</i> <i class="s">"node:fs"</i>;
+<i class="f">writeFileSync</i>(<i class="s">"note.txt"</i>, <i class="s">"Hello from Node.js"</i>);
+console.<i class="f">log</i>(<i class="f">readFileSync</i>(<i class="s">"note.txt"</i>, <i class="s">"utf8"</i>));
+console.<i class="f">log</i>(<i class="k">typeof</i> document);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello from Node.js
+undefined</samp></pre></figure></section><section class="lesson"><h2>The name has .js, the command is node</h2><p>The .js in the name only says it is for JavaScript. Node.js itself is a program written in C++ and JavaScript. Your code goes in <code>.js</code> files, and the <code>node</code> command runs them.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>node --version
+node hello.js</code></pre></figure></section><section class="lesson"><h2>What npm is for</h2><p>npm is installed with Node.js. It downloads libraries others have written into <code>node_modules</code>, lists them in <code>package.json</code> and runs the project's commands. Front-end work needs Node.js too, because tools such as Vite run on it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm init -y
+npm install express
+npm run dev    <i class="c"># needs a "dev" script in package.json</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Using Node.js</h2>
+  <section class="lesson"><h2>HTTP servers and the event loop</h2><p>One thread runs JavaScript while libuv and the OS handle I/O. Heavy CPU work in a handler blocks every other request, so move it to a worker thread.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { createServer } <i class="k">from</i> <i class="s">"node:http"</i>;
+<i class="f">createServer</i>(<i class="k">async</i> (req, res) => {
+  <i class="k">if</i> (req.method === <i class="s">"GET"</i> &amp;&amp; req.url === <i class="s">"/health"</i>) <i class="k">return</i> res.<i class="f">end</i>(<i class="s">"ok"</i>);
+  res.<i class="f">writeHead</i>(<i class="n">404</i>, { <i class="s">"Content-Type"</i>: <i class="s">"application/json"</i> });
+  res.<i class="f">end</i>(JSON.<i class="f">stringify</i>({ error: <i class="s">"Not found"</i> }));
+}).<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Files and streams</h2><p>Streams process large files in pieces without filling memory. <code>pipeline</code> handles backpressure and cleanup on errors.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { createReadStream, createWriteStream } <i class="k">from</i> <i class="s">"node:fs"</i>;
+<i class="k">import</i> { pipeline } <i class="k">from</i> <i class="s">"node:stream/promises"</i>;
+<i class="k">import</i> { createGzip } <i class="k">from</i> <i class="s">"node:zlib"</i>;
+<i class="k">await</i> <i class="f">pipeline</i>(<i class="f">createReadStream</i>(<i class="s">"app.log"</i>), <i class="f">createGzip</i>(), <i class="f">createWriteStream</i>(<i class="s">"app.log.gz"</i>));</code></pre></figure></section><section class="lesson"><h2>Built-in test, watch and env</h2><p>Node ships a test runner, watch mode and <code>.env</code> loading, so small projects need no extra packages. Shut down gracefully on SIGTERM so running requests can finish.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> test <i class="k">from</i> <i class="s">"node:test"</i>;
+<i class="k">import</i> <i class="k">assert</i> <i class="k">from</i> <i class="s">"node:assert/strict"</i>;
+<i class="f">test</i>(<i class="s">"adds"</i>, () => <i class="k">assert</i>.<i class="f">equal</i>(<i class="n">1</i> + <i class="n">2</i>, <i class="n">3</i>));
+process.<i class="f">on</i>(<i class="s">"SIGTERM"</i>, () => server.<i class="f">close</i>(() => process.<i class="f">exit</i>(<i class="n">0</i>)));</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>node --test
+node --watch --env-file=.env server.js</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Reading AI-written code</h2>
+  <section class="lesson"><h2>Paths from users</h2><p><code>join</code> honours <code>..</code>, so a user can climb out of the folder. Resolve the absolute path and check it's still inside the allowed folder.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { posix <i class="k">as</i> path } <i class="k">from</i> <i class="s">"node:path"</i>;
+<i class="k">const</i> root = <i class="s">"/srv/files"</i>;
+console.<i class="f">log</i>(path.<i class="f">join</i>(root, <i class="s">"../../etc/passwd"</i>));
+<i class="k">const</i> safe = (name) => {
+  <i class="k">const</i> full = path.<i class="f">resolve</i>(root, name);
+  <i class="k">return</i> full.<i class="f">startsWith</i>(root + <i class="s">"/"</i>) ? full : <i class="k">null</i>;
+};
+console.<i class="f">log</i>(<i class="f">safe</i>(<i class="s">"a.txt"</i>), <i class="f">safe</i>(<i class="s">"../../etc/passwd"</i>));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>/etc/passwd
+/srv/files/a.txt null</samp></pre></figure></section><section class="lesson"><h2>Sync functions block the server</h2><p>Functions ending in <code>Sync</code> stop every other request. Here a 0 ms timer still waits for the heavy work to finish. <code>Sync</code> is fine at startup, not inside a handler.</p><figure><figcaption>Node.js</figcaption><pre tabindex="0"><code><i class="k">import</i> { pbkdf2Sync } <i class="k">from</i> <i class="s">"node:crypto"</i>;
+<i class="k">const</i> start = <i class="t">Date</i>.<i class="f">now</i>();
+<i class="f">setTimeout</i>(() => console.<i class="f">log</i>(<i class="s">"timer was late:"</i>, <i class="t">Date</i>.<i class="f">now</i>() - start > <i class="n">50</i>), <i class="n">0</i>);
+<i class="f">pbkdf2Sync</i>(<i class="s">"password"</i>, <i class="s">"salt"</i>, <i class="n">600_000</i>, <i class="n">64</i>, <i class="s">"sha512"</i>);
+console.<i class="f">log</i>(<i class="s">"heavy work finished first"</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>heavy work finished first
+timer was late: true</samp></pre></figure></section><section class="lesson"><h2>Packages that don't exist</h2><p>AI sometimes invents package names, and attackers register them. Before installing, check that the package is real, who maintains it, how many downloads it has and whether it runs install scripts. Also ask whether Node already has the feature.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm view left-pad name version time.modified maintainers scripts
+npm install left-pad --ignore-scripts
+npm ls --all | wc -l</code></pre></figure></section>
+      <nav class="turn"><a href="hono.html">Previous station<b>Hono</b></a><a href="deno.html">Next station<b>Deno</b></a></nav></div>
+</article>
+</body>
+</html>

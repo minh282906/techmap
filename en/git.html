@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git | Tech map</title>
+  <meta name="description" content="Records every change to your code, so you can go back and work together safely.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/git.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/git.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/git.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Git | Tech map">
+  <meta property="og:description" content="Records every change to your code, so you can go back and work together safely.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/git.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Git</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Git</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/git/git-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギット</p>
+      <p class="lead">Records every change to your code, so you can go back and work together safely.</p>
+<p class="open-app"><a href="../?lang=en#doc-git">Open this station on the tech map</a> <a href="../ga/git.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A distributed VCS that stores content-addressable objects (blobs, trees, commits) as a DAG. A branch is a pointer to a commit. Every clone holds the full history.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Everyday Git</a><p>The three areas; Branches and merging; Undoing things</p></li><li><a class="" href="#chuong-2">Working with history</a><p>Interactive rebase; Finding a bad commit; Stash, worktrees, .gitignore; Git LFS for large files</p></li><li><a class="" href="#chuong-3">Reading AI-written code</a><p>Seeing what AI changed; Commands to stop at; A secret in a commit</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each commit is a snapshot of the whole project, pointing to its parent and identified by a hash. A branch is just a pointer to a commit, so creating one is instant. Changes pass through three areas: working tree, staging area and repository.</p></section>
+      <section><h2>In practice</h2><p>Merge preserves history and rebase rewrites it, so don't rebase shared branches. If you commit a password, rotate it immediately; deleting it in a later commit isn't enough. git reflog recovers most commits you thought were lost.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c feature/search
+git add -p
+git commit -m <i class="s">"Add station search"</i>
+git push -u origin feature/search
+git reflog            <i class="c"># find lost commits</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Every codebase and infrastructure as code.</dd></div><div><dt>Avoid it when</dt><dd>Large binary assets that need file locking: Perforce.</dd></div><div><dt>Note</dt><dd>GitHub: Git is a local VCS, while GitHub hosts Git repositories.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Cheap branching and merging, and offline work</li><li>Hash-verified history</li><li>Industry standard</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Difficult CLI, with easy mistakes in reset and rebase</li><li>Large binaries need Git LFS</li><li>Huge monorepos need sparse checkout</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed version control system</dd></div><div><dt>License</dt><dd>GPLv2</dd></div><div><dt>Technical keywords</dt><dd>commit, branch, merge, rebase, staging area, remote, HEAD, cherry-pick, Git LFS, trunk-based development</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Git</dt><dd><a href="github.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a><a href="gitlab.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a><a href="bitbucket.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>04</b></span><span>Bitbucket</span></a><a href="gitbucket.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>05</b></span><span>GitBucket</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Git when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-cli.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>24</b></span><span>GitHub CLI</span></a></th>
+        <td data-l="Pick Git when">Commits, branches, history</td><td data-l="Pick GitHub CLI when">Pull requests, issues, Actions</td></tr><tr><th scope="row"><a href="github-desktop.html"><span class="code" aria-hidden="true">C<b>12</b></span><span>GitHub Desktop</span></a></th>
+        <td data-l="Pick Git when">Every command, and servers</td><td data-l="Pick GitHub Desktop when">Learning, and seeing changes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Everyday Git</h2>
+  <section class="lesson"><h2>The three areas</h2><p>Files move from the working tree to staging, then into a commit. <code>git add -p</code> picks individual hunks, so each commit does one thing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short
+git add -p
+git diff --staged
+git commit -m <i class="s">"Fix rounding in cart total"</i>
+git log --oneline --graph --all</code></pre></figure></section><section class="lesson"><h2>Branches and merging</h2><p>A branch is just a pointer to a commit, so it's cheap. On a conflict, fix the text between the markers, <code>add</code> the file and continue.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c fix-cart
+git fetch origin
+git rebase origin/main
+git push -u origin fix-cart</code></pre></figure><figure><figcaption>Git</figcaption><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<i class="k">const</i> tax = <i class="n">0.1</i>;
+=======
+<i class="k">const</i> tax = config.tax;
+>>>>>>> fix-cart</code></pre></figure></section><section class="lesson"><h2>Undoing things</h2><p><code>restore</code> discards file changes, <code>revert</code> adds a reversing commit and is safe on shared branches, and <code>reset</code> moves the branch, so use it only on unpushed commits. <code>reflog</code> finds lost commits.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git restore src/cart.js
+git restore --staged .env
+git commit --amend --no-edit
+git revert a1b2c3d
+git reset --soft HEAD~<i class="n">1</i>
+git reflog</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Working with history</h2>
+  <section class="lesson"><h2>Interactive rebase</h2><p>Squash and reorder commits before opening a pull request. Don't rebase branches others are using. Push with <code>--force-with-lease</code> so you don't overwrite someone's commits.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git rebase -i origin/main
+git push --force-with-lease</code></pre></figure><figure><figcaption>Git</figcaption><pre tabindex="0"><code>pick   a1b2c3d Add discount field
+fixup  d4e5f6a typo
+reword 0a1b2c3 wip</code></pre></figure></section><section class="lesson"><h2>Finding a bad commit</h2><p><code>bisect</code> does a binary search between a good and a bad version. <code>log -S</code> finds commits that added or removed a string.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git bisect start HEAD v1.<i class="n">2.0</i>
+git bisect run npm test
+git bisect reset
+git log -S <i class="s">"calculateTax"</i> --oneline
+git blame -L <i class="n">10</i>,<i class="n">20</i> src/cart.js</code></pre></figure></section><section class="lesson"><h2>Stash, worktrees, .gitignore</h2><p>A worktree checks out a second branch in another folder, handier than stash for urgent fixes. <code>.gitignore</code> doesn't affect files already tracked. Revoke any secret you pushed: removing it from history isn't enough.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git worktree add ../shop-hotfix main
+git stash push -m <i class="s">"half done"</i> &amp;&amp; git stash pop
+git rm --cached .env</code></pre></figure></section><section class="lesson"><h2>Git LFS for large files</h2><p>Git keeps every version of every file, so images, 3D models or videos bloat the repo after a few edits. Git LFS is a Git extension: the repo holds a small pointer file and the real file lives in separate storage. Turn it on before committing large files, since files already in history don't move over by themselves.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git lfs install                    <i class="c"># once per machine</i>
+git lfs track <i class="s">"*.fbx"</i> <i class="s">"*.psd"</i>      <i class="c"># writes the rules to .gitattributes</i>
+git add .gitattributes model.fbx
+git commit -m <i class="s">"Add model"</i>
+git lfs ls-files                   <i class="c"># lists files stored in LFS</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Reading AI-written code</h2>
+  <section class="lesson"><h2>Seeing what AI changed</h2><p>Commit before handing over, and <code>git diff</code> is exactly what AI did. Read the file list first and question anything unrelated to the request. Then look closely at what was deleted.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git commit -am <i class="s">"Before AI changes"</i>
+git diff --stat
+git diff --diff-filter=D --name-only      <i class="c"># deleted files</i>
+git diff <i class="c">-- '*test*'                      # were tests weakened?</i>
+git restore src/unrelated.js              <i class="c"># drop one file's changes</i></code></pre></figure></section><section class="lesson"><h2>Commands to stop at</h2><p>These commands delete uncommitted work, and <code>reflog</code> can't bring it back. Each has a safer version.</p><figure><figcaption>Git</figcaption><pre tabindex="0"><code>git reset --hard       ->  git stash push -u
+git clean -fdx         ->  git clean -ndx   (only lists)
+git checkout .         ->  git diff, then git restore FILE
+git push --force       ->  git push --force-with-lease</code></pre></figure></section><section class="lesson"><h2>A secret in a commit</h2><p>Deleting it in a later commit isn't enough: the key stays in history. First revoke it where it was issued, then clean up Git. Search before you push.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git diff --cached | grep -nEi <i class="s">"(api|secret|token|password).{0,20}[=:]"</i>
+git log --all -p -S <i class="s">"sk-"</i> --oneline | head
+git ls-files | grep -E <i class="s">"\.env|\.pem|\.key"</i></code></pre></figure></section>
+      <nav class="turn"><a href="github.html">Next station<b>GitHub</b></a></nav></div>
+</article>
+</body>
+</html>

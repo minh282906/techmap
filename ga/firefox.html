@@ -6,9 +6,11 @@
   <title>Gecko | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ máy bên trong Firefox, không dùng chung lõi với Chrome.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/firefox.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/firefox.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/firefox.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Gecko">
+  <meta property="og:title" content="Gecko | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ máy bên trong Firefox, không dùng chung lõi với Chrome.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/firefox.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Gecko</h1><img class="logo" src="../icons/gecko.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ゲッコー</p>
       <p class="lead">Bộ máy bên trong Firefox, không dùng chung lõi với Chrome.</p>
-<p class="open-app"><a href="../#doc-firefox">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-firefox">Mở ga này trên bản đồ công nghệ</a> <a href="../en/firefox.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm web cho Gecko</a><p>Công cụ riêng; Kiểm tra tương thích; Extension</p></li></ol></section>
       <section><h2>Trình duyệt dùng nhân này</h2><dl><div><dt>Firefox</dt><dd>Của Mozilla, có trên Windows, macOS, Linux, Android.</dd></div><div><dt>Tor Browser</dt><dd>Firefox chỉnh lại để ẩn danh, đi qua mạng Tor.</dd></div><div><dt>LibreWolf</dt><dd>Firefox bỏ phần gửi dữ liệu, siết chặt riêng tư.</dd></div><div><dt>Zen Browser</dt><dd>Tab dọc, chia màn hình, giao diện mới trên nền Firefox.</dd></div></dl></section><section><h2>Browser engine: phần dựng trang</h2><dl><div><dt>Browser engine</dt><dd>Đọc HTML, CSS rồi vẽ thành trang. Mỗi engine đi kèm một engine JavaScript riêng. Cùng một trang có thể hiện hơi khác nhau giữa các engine, nên phải thử trên cả ba.</dd></div><div><dt>Blink</dt><dd>Google tách từ WebKit năm 2013. Chạy trong Chrome, Edge, Opera, Brave và các app Electron, đi cùng V8.</dd></div><div><dt>WebKit</dt><dd>Của Apple, tách từ KHTML của dự án KDE. Chạy trong Safari, đi cùng JavaScriptCore.</dd></div><div><dt>Gecko</dt><dd>Của Mozilla, không chung gốc với hai engine kia. Chạy trong Firefox, đi cùng SpiderMonkey.</dd></div><div><dt>Trên iPhone, iPad</dt><dd>Chrome, Firefox, Edge cũng chạy WebKit, nên lỗi ở Safari thường có ở cả các trình duyệt đó. Apple đã cho phép engine khác ở EU (từ iOS 17.4) và Nhật (từ iOS 26.2), nhưng tới cuối năm 2026 chưa thấy trình duyệt lớn nào phát hành.</dd></div><div><dt>Engine đã ngừng</dt><dd>Trident chạy trong Internet Explorer. EdgeHTML là bản tách từ Trident cho Edge đời đầu, tới năm 2020 Edge chuyển sang Chromium. Presto là của Opera, tới năm 2013 Opera cũng chuyển sang Chromium.</dd></div></dl></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Gecko khi">Dùng Windows, Linux, ưu tiên chặn tracking</td><td data-l="Chọn WebKit khi">Debug trang trên iPhone qua cáp</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Làm web cho Gecko</h2>
-<section class="lesson"><h2>Công cụ riêng</h2><p>Inspector của Firefox vẽ rõ lưới Grid, Flexbox và cho biết vì sao một khai báo CSS không có tác dụng. Tab Fonts và Accessibility cũng chi tiết hơn.</p><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code>Ctrl+Shift+C   pick an element     Ctrl+Shift+M   responsive mode
+  <section class="lesson"><h2>Công cụ riêng</h2><p>Inspector của Firefox vẽ rõ lưới Grid, Flexbox và cho biết vì sao một khai báo CSS không có tác dụng. Tab Fonts và Accessibility cũng chi tiết hơn.</p><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code>Ctrl+Shift+C   pick an element     Ctrl+Shift+M   responsive mode
 Ctrl+Shift+K   console             about:debugging   extensions, workers, phones</code></pre></figure></section><section class="lesson"><h2>Kiểm tra tương thích</h2><p>Firefox dùng engine Gecko nên lộ ra những đoạn code chỉ chạy trên Chromium. Kiểm tra tính năng thay vì kiểm tra tên trình duyệt.</p><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code>@supports (animation-timeline: <i class="f">scroll</i>()) {
   .bar { animation: grow linear; animation-timeline: <i class="f">scroll</i>(); }
 }</code></pre></figure><figure><figcaption>Gecko</figcaption><pre tabindex="0"><code><i class="k">if</i> (<i class="s">"startViewTransition"</i> <i class="k">in</i> document) document.<i class="f">startViewTransition</i>(update);

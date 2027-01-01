@@ -6,9 +6,11 @@
   <title>Cassandra | Bản đồ công nghệ</title>
   <meta name="description" content="Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cassandra.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cassandra.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cassandra.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Cassandra">
+  <meta property="og:title" content="Cassandra | Bản đồ công nghệ">
   <meta property="og:description" content="Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cassandra.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Cassandra</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cassandra/cassandra-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">カサンドラ</p>
       <p class="lead">Lưu lượng dữ liệu khổng lồ trên nhiều máy, vài máy hỏng vẫn chạy.</p>
-<p class="open-app"><a href="../#doc-cassandra">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-cassandra">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cassandra.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kiến trúc không có master, dữ liệu chia theo hash của partition key. Consistency chọn theo từng truy vấn, ghi theo LSM tree.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Cassandra</a><p>Thiết kế theo truy vấn; Đọc và ghi; Consistency và tombstone</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Write vào commit log và memtable rồi flush thành SSTable bất biến, compaction gộp dần. Node điều phối gửi tới các replica và chờ đủ số xác nhận theo consistency level.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Cassandra khi">Tự vận hành, tránh phụ thuộc cloud</td><td data-l="Chọn DynamoDB khi">Muốn dịch vụ managed, trả theo mức dùng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Cassandra</h2>
-<section class="lesson"><h2>Thiết kế theo truy vấn</h2><p>Mỗi truy vấn có bảng riêng, chấp nhận lưu trùng. Partition key quyết định dữ liệu nằm ở node nào, clustering key quyết định thứ tự bên trong.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> KEYSPACE chat WITH replication = {<i class="s">'class'</i>: <i class="s">'NetworkTopologyStrategy'</i>, <i class="s">'dc1'</i>: <i class="n">3</i>};
+  <section class="lesson"><h2>Thiết kế theo truy vấn</h2><p>Mỗi truy vấn có bảng riêng, chấp nhận lưu trùng. Partition key quyết định dữ liệu nằm ở node nào, clustering key quyết định thứ tự bên trong.</p><figure><figcaption>Cassandra</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> KEYSPACE chat WITH replication = {<i class="s">'class'</i>: <i class="s">'NetworkTopologyStrategy'</i>, <i class="s">'dc1'</i>: <i class="n">3</i>};
 <i class="k">CREATE</i> <i class="k">TABLE</i> chat.messages (
   room_id uuid,
   day     date,

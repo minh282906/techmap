@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zsh | Tech map</title>
+  <meta name="description" content="Like Bash with better suggestions, and the default on Macs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/zsh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/zsh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zsh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Zsh | Tech map">
+  <meta property="og:description" content="Like Bash with better suggestions, and the default on Macs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/zsh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Zsh</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zsh</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zsh/zsh-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ズィーシェル</p>
+      <p class="lead">Like Bash with better suggestions, and the default on Macs.</p>
+<p class="open-app"><a href="../?lang=en#doc-zsh">Open this station on the tech map</a> <a href="../ga/zsh.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A largely Bash-compatible shell, strong in programmable completion, extended globbing and its line editor (ZLE). The default login shell on macOS.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Zsh</a><p>The .zshrc file; Extended globs; How it differs from Bash</p></li></ol></section>
+      <section><h2>How it works</h2><p>On startup Zsh reads .zshrc to load aliases, plugins and the prompt. Its completion system knows each command's arguments. Unlike Bash, unquoted variables aren't split on spaces by default.</p></section>
+      <section><h2>In practice</h2><p>A script with a bash shebang still runs in Bash even if you use Zsh. On macOS, add PATH entries to .zshrc or .zprofile, not .bashrc.</p></section>
+      <section><h2>Example</h2><figure><figcaption>~/.zshrc</figcaption><pre tabindex="0"><code>autoload -<i class="t">Uz</i> compinit &amp;&amp; compinit
+<i class="k">export</i> PATH=<i class="s">"$HOME/.local/bin:$PATH"</i>
+alias gs=<i class="s">"git status"</i>
+setopt HIST_IGNORE_ALL_DUPS</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>The interactive shell on a dev machine.</dd></div><div><dt>Avoid it when</dt><dd>Portable scripts: write POSIX sh or Bash.</dd></div><div><dt>Note</dt><dd>Oh My Zsh is a configuration framework for Zsh, not Zsh itself.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Powerful context-aware completion</li><li>Extended globbing and history shared across sessions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Missing on servers and minimal images</li><li>Differs from Bash in word splitting, and arrays start at 1</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Unix shell, command language</dd></div><div><dt>License</dt><dd>MIT-style</dd></div><div><dt>Technical keywords</dt><dd>tab completion, globbing, prompt theme, plugin, Oh My Zsh, .zshrc, macOS default shell</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.zsh.org" target="_blank" rel="noopener">www.zsh.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Zsh when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Pick Zsh when">You want a daily interactive shell with strong completion and plugins</td><td data-l="Pick Bash when">You write scripts for servers and CI and need a shell found on nearly every Linux</td></tr><tr><th scope="row"><a href="pwsh.html"><span class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a></th>
+        <td data-l="Pick Zsh when">You use macOS or Linux and know Unix syntax</td><td data-l="Pick PowerShell when">You use Windows, or want the same shell on all three systems</td></tr><tr><th scope="row"><a href="fish.html"><span class="code" aria-hidden="true">S<b>22</b></span><span>fish</span></a></th>
+        <td data-l="Pick Zsh when">You want something close to Bash with many plugins</td><td data-l="Pick fish when">You want it ready with no setup</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Zsh</h2>
+  <section class="lesson"><h2>The .zshrc file</h2><p><code>.zshrc</code> runs for each interactive shell. Enable completion with <code>compinit</code> and share history between windows.</p><figure><figcaption>Zsh</figcaption><pre tabindex="0"><code>autoload -<i class="t">Uz</i> compinit &amp;&amp; compinit
+HISTSIZE=<i class="n">50000</i> SAVEHIST=<i class="n">50000</i> HISTFILE=~/.zsh_history
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS AUTO_CD
+alias gs=<i class="s">'git status --short'</i>
+<i class="k">export</i> EDITOR=nvim
+typeset -U path
+path=(~/.local/bin $path)</code></pre></figure></section><section class="lesson"><h2>Extended globs</h2><p><code>**</code> searches all subfolders. The part in parentheses filters: <code>.</code> for files, <code>/</code> for folders and <code>om</code> to sort by modification time.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ls **<i class="c">/*.ts(.om[1,5])      # five most recently changed
+ls -d *(/)                # folders only
+ls **/</i>*(.<i class="t">Lm</i>+<i class="n">10</i>)           <i class="c"># files over 10 MB</i></code></pre></figure></section><section class="lesson"><h2>How it differs from Bash</h2><p>Zsh doesn't split unquoted variables, and arrays start at 1. A glob with no matches is an error. For shared scripts, write Bash with an explicit shebang.</p><figure><figcaption>Zsh</figcaption><pre tabindex="0"><code>files=(a.txt b.txt)
+echo $files[<i class="n">1</i>]        <i class="c"># a.txt</i>
+text=<i class="s">"one two"</i>
+print -l $text        <i class="c"># one line; print -l ${=text} splits it</i></code></pre></figure></section>
+      <nav class="turn"><a href="bash.html">Previous station<b>Bash</b></a><a href="pwsh.html">Next station<b>PowerShell</b></a></nav></div>
+</article>
+</body>
+</html>

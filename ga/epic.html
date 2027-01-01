@@ -6,9 +6,11 @@
   <title>Epic Games Store | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi bán game máy tính lấy phần chia thấp hơn Steam, đổi lại ít người mua hơn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/epic.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/epic.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/epic.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Epic Games Store">
+  <meta property="og:title" content="Epic Games Store | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi bán game máy tính lấy phần chia thấp hơn Steam, đổi lại ít người mua hơn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/epic.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Epic Games Store</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/epicgames.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エピックゲームズ</p>
       <p class="lead">Nơi bán game máy tính lấy phần chia thấp hơn Steam, đổi lại ít người mua hơn.</p>
-<p class="open-app"><a href="../#doc-epic">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-epic">Mở ga này trên bản đồ công nghệ</a> <a href="../en/epic.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Store cho PC và mobile. Developer giữ 100% của 1 triệu USD đầu tiên mỗi app mỗi năm, sau đó chia 88/12. Epic Online Services dùng được cả khi bán ở store khác.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên Epic Games Store</a><p>Quy trình; Đẩy bản build; Epic Online Services</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Upload build qua BuildPatchTool, chỉ gửi phần thay đổi. Epic Online Services cung cấp matchmaking, achievement, cloud save qua SDK độc lập với engine.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Epic Games Store khi">Muốn giữ phần doanh thu cao hơn, dùng Unreal</td><td data-l="Chọn Steam khi">Cần lượng người chơi PC lớn nhất, Workshop, wishlist</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Phát hành trên Epic Games Store</h2>
-<section class="lesson"><h2>Quy trình</h2><p>Đăng ký tổ chức trong Dev Portal, trả phí nộp game, rồi tạo sản phẩm, trang store và bản build. Epic duyệt nội dung trước khi mở bán. Nếu bán ở nhiều store, giữ cùng một bộ hình và mô tả để đỡ công cập nhật.</p></section><section class="lesson"><h2>Đẩy bản build</h2><p>BuildPatchTool tải lên theo từng phần thay đổi. Khóa bí mật nên truyền qua biến môi trường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="t">BuildPatchTool</i> -mode=<i class="t">UploadBinary</i> \
+  <section class="lesson"><h2>Quy trình</h2><p>Đăng ký tổ chức trong Dev Portal, trả phí nộp game, rồi tạo sản phẩm, trang store và bản build. Epic duyệt nội dung trước khi mở bán. Nếu bán ở nhiều store, giữ cùng một bộ hình và mô tả để đỡ công cập nhật.</p></section><section class="lesson"><h2>Đẩy bản build</h2><p>BuildPatchTool tải lên theo từng phần thay đổi. Khóa bí mật nên truyền qua biến môi trường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="t">BuildPatchTool</i> -mode=<i class="t">UploadBinary</i> \
   -<i class="t">OrganizationId</i>=<i class="s">"&lt;org>"</i> -<i class="t">ProductId</i>=<i class="s">"&lt;product>"</i> -<i class="t">ArtifactId</i>=<i class="s">"&lt;artifact>"</i> \
   -<i class="t">ClientId</i>=<i class="s">"&lt;client>"</i> -<i class="t">ClientSecretEnvVar</i>=EPIC_CLIENT_SECRET \
   -<i class="t">BuildRoot</i>=<i class="s">"./build"</i> -<i class="t">CloudDir</i>=<i class="s">"./cloud"</i> \

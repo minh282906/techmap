@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka | Tech map</title>
+  <meta name="description" content="A conveyor belt carrying millions of events between systems, kept so they can be replayed.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/kafka.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kafka.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kafka.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Kafka | Tech map">
+  <meta property="og:description" content="A conveyor belt carrying millions of events between systems, kept so they can be replayed.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/kafka.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Kafka</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kafka</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apachekafka/apachekafka-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">カフカ</p>
+      <p class="lead">A conveyor belt carrying millions of events between systems, kept so they can be replayed.</p>
+<p class="open-app"><a href="../?lang=en#doc-kafka">Open this station on the tech map</a> <a href="../ga/kafka.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A distributed append-only log split into partitions, stored durably and replayable. Consumer groups share load by partition. Version 4 runs only on KRaft, without ZooKeeper.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Kafka</a><p>Topics, partitions, consumer groups; Producers; Consumers</p></li></ol></section>
+      <section><h2>How it works</h2><p>Producers pick a partition by key, and order holds only within a partition. Brokers copy partitions to replicas. Consumers store offsets, so they can reread any retained point.</p></section>
+      <section><h2>In practice</h2><p>Make consumers idempotent, since delivery is at-least-once by default. Choose partition counts carefully: raising them later changes key mapping. Watch consumer lag.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large event-driven systems, CDC, logs and stream processing.</dd></div><div><dt>Avoid it when</dt><dd>Small task queues: RabbitMQ or Redis.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very high throughput with stored, replayable events</li><li>Kafka Connect and Streams for data pipelines</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex to operate</li><li>Overkill for a simple job queue</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed event streaming platform</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>topic, partition, consumer group, offset, KRaft, Kafka Connect</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://kafka.apache.org" target="_blank" rel="noopener">kafka.apache.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Kafka when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rabbitmq.html"><span class="code" aria-hidden="true">B<b>31</b></span><span>RabbitMQ</span></a></th>
+        <td data-l="Pick Kafka when">You stream large volumes of events and need to retain and replay them</td><td data-l="Pick RabbitMQ when">You queue tasks with flexible routing and per-message acknowledgement</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Kafka</h2>
+  <section class="lesson"><h2>Topics, partitions, consumer groups</h2><p>Order holds only within a partition, and equal keys go to the same one. Each partition is read by one consumer per group, so partitions cap parallelism.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kafka-topics.sh --bootstrap-server localhost:<i class="n">9092</i> --create --topic orders --partitions <i class="n">6</i> --replication-factor <i class="n">3</i>
+kafka-console-consumer.sh --bootstrap-server localhost:<i class="n">9092</i> --topic orders --from-beginning
+kafka-consumer-groups.sh --bootstrap-server localhost:<i class="n">9092</i> --describe --group billing</code></pre></figure></section><section class="lesson"><h2>Producers</h2><p><code>acks=all</code> with an idempotent producer avoids loss and duplicates from retries. <code>send</code> is asynchronous, so check the callback.</p><figure><figcaption>Kafka</figcaption><pre tabindex="0"><code>props.<i class="f">put</i>(<i class="s">"acks"</i>, <i class="s">"all"</i>);
+props.<i class="f">put</i>(<i class="s">"enable.idempotence"</i>, <i class="s">"true"</i>);
+<i class="k">try</i> (<i class="k">var</i> producer = <i class="k">new</i> <i class="t">KafkaProducer</i>&lt;<i class="t">String</i>, <i class="t">String</i>>(props)) {
+    producer.<i class="f">send</i>(<i class="k">new</i> <i class="t">ProducerRecord</i>&lt;>(<i class="s">"orders"</i>, order.<i class="f">customerId</i>(), json), (meta, error) -> {
+        <i class="k">if</i> (error != <i class="k">null</i>) log.<i class="f">error</i>(<i class="s">"send failed"</i>, error);
+    });
+}</code></pre></figure></section><section class="lesson"><h2>Consumers</h2><p>Committing offsets after processing gives at-least-once delivery, so duplicates can happen. Make processing idempotent, for example by upserting on the event id.</p><figure><figcaption>Kafka</figcaption><pre tabindex="0"><code>props.<i class="f">put</i>(<i class="s">"enable.auto.commit"</i>, <i class="s">"false"</i>);
+consumer.<i class="f">subscribe</i>(<i class="t">List</i>.<i class="f">of</i>(<i class="s">"orders"</i>));
+<i class="k">while</i> (running) {
+    <i class="k">for</i> (<i class="k">var</i> record : consumer.<i class="f">poll</i>(<i class="t">Duration</i>.<i class="f">ofMillis</i>(<i class="n">500</i>))) {
+        repository.<i class="f">upsert</i>(record.<i class="f">key</i>(), record.<i class="f">value</i>());
+    }
+    consumer.<i class="f">commitSync</i>();
+}</code></pre></figure></section>
+      <nav class="turn"><a href="phoenix.html">Previous station<b>Phoenix</b></a><a href="rabbitmq.html">Next station<b>RabbitMQ</b></a></nav></div>
+</article>
+</body>
+</html>

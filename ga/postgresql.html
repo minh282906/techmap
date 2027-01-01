@@ -6,9 +6,11 @@
   <title>PostgreSQL | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/postgresql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/postgresql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/postgresql.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="PostgreSQL">
+  <meta property="og:title" content="PostgreSQL | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/postgresql.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>PostgreSQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/postgresql/postgresql-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ポストグレスキューエル</p>
       <p class="lead">Nơi lưu dữ liệu dạng bảng, miễn phí và làm được nhiều việc, chọn nó thường không sai.</p>
-<p class="open-app"><a href="../#doc-postgresql">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-postgresql">Mở ga này trên bản đồ công nghệ</a> <a href="../en/postgresql.html" lang="en" hreflang="en">English</a></p>
       <p class="what">ACID với MVCC, WAL và cost-based optimizer. Index B-tree, GIN, GiST, BRIN; có JSONB, partitioning và logical replication. Mở rộng qua extension như PostGIS, pgvector.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng PostgreSQL</a><p>Bảng và ràng buộc; Upsert và RETURNING; JSONB</p></li><li><a class="" href="#chuong-2">Hiệu năng và vận hành</a><p>Index và EXPLAIN; Transaction và khóa; Sao lưu và kết nối</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>NOT IN gặp NULL; Migration khóa bảng; JOIN làm tổng tăng gấp đôi</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi kết nối là một process riêng. MVCC giữ nhiều phiên bản của một dòng, nên đọc không chặn ghi và ngược lại. Thay đổi được ghi vào WAL trước khi vào file dữ liệu, nhờ đó phục hồi được sau sự cố và dùng cho replication.</p></section>
@@ -65,7 +67,7 @@ EXPLAIN ANALYZE
         <td data-l="Chọn PostgreSQL khi">Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo</td><td data-l="Chọn Neo4j khi">Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng PostgreSQL</h2>
-<section class="lesson"><h2>Bảng và ràng buộc</h2><p>Để database giữ dữ liệu đúng bằng <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> và khóa ngoại. Dùng <code>timestamptz</code> cho thời gian, <code>numeric</code> cho tiền, <code>text</code> cho chữ.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> users (
+  <section class="lesson"><h2>Bảng và ràng buộc</h2><p>Để database giữ dữ liệu đúng bằng <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> và khóa ngoại. Dùng <code>timestamptz</code> cho thời gian, <code>numeric</code> cho tiền, <code>text</code> cho chữ.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> users (
   id    bigint GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
   email text <i class="k">NOT</i> NULL UNIQUE
 );
@@ -83,7 +85,7 @@ RETURNING id;</code></pre></figure></section><section class="lesson"><h2>JSONB</
 <i class="k">WHERE</i> data @> <i class="s">'{"type": "view"}'</i>
 <i class="k">GROUP</i> <i class="k">BY</i> <i class="n">1</i> <i class="k">ORDER</i> <i class="k">BY</i> <i class="n">2</i> DESC;</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Hiệu năng và vận hành</h2>
-<section class="lesson"><h2>Index và EXPLAIN</h2><p><code>EXPLAIN (ANALYZE, BUFFERS)</code> chạy thật truy vấn rồi cho biết từng bước tốn bao lâu. Index nhiều cột hiệu quả nhất khi điều kiện dùng cột đứng đầu. PostgreSQL không tự tạo index cho khóa ngoại.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>EXPLAIN (ANALYZE, BUFFERS)
+  <section class="lesson"><h2>Index và EXPLAIN</h2><p><code>EXPLAIN (ANALYZE, BUFFERS)</code> chạy thật truy vấn rồi cho biết từng bước tốn bao lâu. Index nhiều cột hiệu quả nhất khi điều kiện dùng cột đứng đầu. PostgreSQL không tự tạo index cho khóa ngoại.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>EXPLAIN (ANALYZE, BUFFERS)
 <i class="k">SELECT</i> * <i class="k">FROM</i> orders <i class="k">WHERE</i> user_id = <i class="n">42</i> <i class="k">ORDER</i> <i class="k">BY</i> created_at DESC <i class="k">LIMIT</i> <i class="n">20</i>;
 <i class="k">CREATE</i> INDEX CONCURRENTLY orders_user_created <i class="k">ON</i> orders (user_id, created_at DESC);</code></pre></figure></section><section class="lesson"><h2>Transaction và khóa</h2><p><code>FOR UPDATE</code> khóa dòng cho tới khi commit. <code>SKIP LOCKED</code> cho nhiều worker lấy việc từ cùng một bảng mà không chờ nhau. Transaction để mở lâu cản vacuum dọn dòng cũ.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code>BEGIN;
 <i class="k">SELECT</i> id, payload <i class="k">FROM</i> jobs
@@ -97,7 +99,7 @@ createdb shop_test
 pg_restore --dbname=shop_test shop.dump
 psql shop -c <i class="s">"SELECT pid, state, query FROM pg_stat_activity WHERE state &lt;> 'idle'"</i></code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
-<section class="lesson"><h2>NOT IN gặp NULL</h2><p>Chỉ cần một giá trị NULL trong danh sách là <code>NOT IN</code> không trả về dòng nào, và không báo lỗi. <code>NOT EXISTS</code> cho kết quả đúng. Ví dụ chạy trên SQLite, PostgreSQL cho cùng kết quả.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">users</i>(id INTEGER); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">orders</i>(user_id INTEGER);
+  <section class="lesson"><h2>NOT IN gặp NULL</h2><p>Chỉ cần một giá trị NULL trong danh sách là <code>NOT IN</code> không trả về dòng nào, và không báo lỗi. <code>NOT EXISTS</code> cho kết quả đúng. Ví dụ chạy trên SQLite, PostgreSQL cho cùng kết quả.</p><figure><figcaption>PostgreSQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">users</i>(id INTEGER); <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">orders</i>(user_id INTEGER);
 <i class="k">INSERT</i> <i class="k">INTO</i> users <i class="k">VALUES</i> (<i class="n">1</i>), (<i class="n">2</i>), (<i class="n">3</i>);
 <i class="k">INSERT</i> <i class="k">INTO</i> orders <i class="k">VALUES</i> (<i class="n">1</i>), (NULL);
 <i class="k">SELECT</i> <i class="f">count</i>(*) AS not_in <i class="k">FROM</i> users <i class="k">WHERE</i> id <i class="k">NOT</i> IN (<i class="k">SELECT</i> user_id <i class="k">FROM</i> orders);

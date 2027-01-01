@@ -6,9 +6,11 @@
   <title>Rattle | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rattle.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rattle.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rattle.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Rattle">
+  <meta property="og:title" content="Rattle | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rattle.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Rattle</h1></div>
       <p class="kana" lang="ja">ラトル</p>
       <p class="lead">Ngôn ngữ bắt code phải có chứng minh là chạy đúng. Hiện mới là bản nghiên cứu.</p>
-<p class="open-app"><a href="../#doc-rattle">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rattle">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rattle.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bản nghiên cứu của Anthropic. Mỗi hàm ghi điều kiện đầu vào và kết quả cam kết bằng công thức toán, compiler kiểm tra chứng minh rồi mới cho build. Chứng minh đi tới tận file chạy, dành cho thời mà phần lớn code do AI viết.</p>
       <section><h2>Lịch sử</h2><p>Anthropic đưa mã nguồn lên GitHub ngày 17/12/2026 dưới dạng bản nghiên cứu. Cú pháp và cách quản lý bộ nhớ theo Rust, phần chứng minh dựa trên nhiều năm nghiên cứu của giới học thuật như RustBelt và Iris.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm quen với Rattle</a><p>Hàm kèm lời cam kết; Định nghĩa thế nào là đúng; Đòi điều kiện ở người gọi</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Rattle khi">Tìm hiểu chứng minh phần mềm, có máy Linux mạnh</td><td data-l="Chọn Blood khi">Cài thử nhanh, viết app nhỏ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Làm quen với Rattle</h2>
-<section class="lesson"><h2>Hàm kèm lời cam kết</h2><p><code>ensures</code> ghi điều hàm phải bảo đảm: kết quả đúng bằng số lớn hơn trong hai số. <code>#[total]</code> nói hàm luôn chạy xong và không dừng vì lỗi. Compiler phải chứng minh được cả hai thì mới build.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
+  <section class="lesson"><h2>Hàm kèm lời cam kết</h2><p><code>ensures</code> ghi điều hàm phải bảo đảm: kết quả đúng bằng số lớn hơn trong hai số. <code>#[total]</code> nói hàm luôn chạy xong và không dừng vì lỗi. Compiler phải chứng minh được cả hai thì mới build.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
 <i class="k">pub</i> <i class="k">fn</i> <i class="f">max</i>(x: <i class="k">u8</i>, y: <i class="k">u8</i>) -> <i class="k">u8</i>
     <i class="k">ensures</i> { result ≡ specs.larger x y }
 {

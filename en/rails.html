@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rails | Tech map</title>
+  <meta name="description" content="Build websites in Ruby very quickly because most choices are already made.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rails.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rails.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rails.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Rails | Tech map">
+  <meta property="og:description" content="Build websites in Ruby very quickly because most choices are already made.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rails.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Rails</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rails</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rails/rails-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レイルズ</p>
+      <p class="lead">Build websites in Ruby very quickly because most choices are already made.</p>
+<p class="open-app"><a href="../?lang=en#doc-rails">Open this station on the tech map</a> <a href="../ga/rails.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">MVC built on convention over configuration. Active Record, migrations, jobs, mailers and Hotwire included. Rails 8 adds Solid Queue, Solid Cache and Kamal for deployment.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Rails</a><p>Scaffolds and routes; Active Record; Hotwire</p></li></ol></section>
+      <section><h2>How it works</h2><p>The router maps URLs to controller actions, and Active Record maps tables to classes by name. Turbo swaps page parts with server HTML, so little JavaScript is needed.</p></section>
+      <section><h2>In practice</h2><p>Catch N+1 queries with the bullet gem or strict_loading. Migrations on big tables must avoid locks; strong_migrations warns you.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>MVPs, SaaS and small full-stack teams.</dd></div><div><dt>Avoid it when</dt><dd>Low-latency services, or teams without Ruby.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Ships products fast through conventions</li><li>Complete, so small teams do a lot</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Lower throughput and high RAM use</li><li>Implicit magic is hard to trace</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Full-stack Ruby web framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>convention over configuration, Active Record, Hotwire, Turbo, Solid Queue, Kamal</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rubyonrails.org" target="_blank" rel="noopener">rubyonrails.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="ruby.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>07</b></span><span>Ruby</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Rails when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="laravel.html"><span class="code" aria-hidden="true">B<b>26</b></span><span>Laravel</span></a></th>
+        <td data-l="Pick Rails when">Your team uses Ruby and likes strong conventions and built-in testing</td><td data-l="Pick Laravel when">Your team uses PHP and ordinary hosting</td></tr><tr><th scope="row"><a href="symfony.html"><span class="code" aria-hidden="true">B<b>27</b></span><span>Symfony</span></a></th>
+        <td data-l="Pick Rails when">A Ruby team wants a working version very quickly</td><td data-l="Pick Symfony when">A PHP team needs decoupled components for a long-lived project</td></tr><tr><th scope="row"><a href="phoenix.html"><span class="code" aria-hidden="true">B<b>29</b></span><span>Phoenix</span></a></th>
+        <td data-l="Pick Rails when">Many libraries and more people who know it</td><td data-l="Pick Phoenix when">Real time and many connections</td></tr><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Pick Rails when">You like convention over configuration and Hotwire for the UI</td><td data-l="Pick Django when">You need the built-in admin and Python's ecosystem</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Rails</h2>
+  <section class="lesson"><h2>Scaffolds and routes</h2><p><code>resources</code> creates the seven standard REST routes. Generators make the model, migration, controller and tests.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rails <i class="k">new</i> blog &amp;&amp; cd blog
+bin/rails generate scaffold <i class="t">Post</i> title:string body:text
+bin/rails db:migrate
+bin/dev</code></pre></figure><figure><figcaption>Rails</figcaption><pre tabindex="0"><code><i class="t">Rails</i>.application.routes.draw <i class="k">do</i>
+  resources :posts <i class="k">do</i>
+    resources :comments, only: %i[create destroy]
+  end
+  root <i class="s">"posts#index"</i>
+end</code></pre></figure></section><section class="lesson"><h2>Active Record</h2><p>Declare associations and validations in the model. <code>includes</code> avoids N+1. Add a unique index in the database too, since <code>validates</code> can't stop two simultaneous requests.</p><figure><figcaption>Rails</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Post</i> &lt; <i class="t">ApplicationRecord</i>
+  belongs_to :author, class_name: <i class="s">"User"</i>
+  has_many :comments, dependent: :destroy
+  validates :title, presence: <i class="k">true</i>, length: { maximum: <i class="n">200</i> }
+  scope :published, -> { where.<i class="f">not</i>(published_at: <i class="k">nil</i>) }
+end
+<i class="t">Post</i>.published.<i class="f">includes</i>(:author).<i class="f">order</i>(published_at: :desc).<i class="f">limit</i>(<i class="n">20</i>)</code></pre></figure></section><section class="lesson"><h2>Hotwire</h2><p>A Turbo Frame replaces only the part of the page inside it. The server still returns HTML, so JavaScript is rarely needed.</p><figure><figcaption>Rails</figcaption><pre tabindex="0"><code>&lt;%= turbo_frame_tag post <i class="k">do</i> %>
+  &lt;h2>&lt;%= post.title %>&lt;/h2>
+  &lt;%= link_to <i class="s">"Edit"</i>, <i class="f">edit_post_path</i>(post) %>
+&lt;% end %></code></pre></figure><figure><figcaption>Rails</figcaption><pre tabindex="0"><code><i class="k">def</i> update
+  <i class="k">if</i> @post.<i class="f">update</i>(params.<i class="f">expect</i>(post: %i[title body]))
+    redirect_to @post
+  <i class="k">else</i>
+    render :edit, status: :unprocessable_content
+  end
+end</code></pre></figure></section>
+      <nav class="turn"><a href="symfony.html">Previous station<b>Symfony</b></a><a href="phoenix.html">Next station<b>Phoenix</b></a></nav></div>
+</article>
+</body>
+</html>

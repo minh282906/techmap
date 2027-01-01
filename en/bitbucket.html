@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitbucket | Tech map</title>
+  <meta name="description" content="A home for code, suited to teams that already use Jira.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/bitbucket.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/bitbucket.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bitbucket.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Bitbucket | Tech map">
+  <meta property="og:description" content="A home for code, suited to teams that already use Jira.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/bitbucket.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Bitbucket</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bitbucket</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bitbucket/bitbucket-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ビットバケット</p>
+      <p class="lead">A home for code, suited to teams that already use Jira.</p>
+<p class="open-app"><a href="../?lang=en#doc-bitbucket">Open this station on the tech map</a> <a href="../ga/bitbucket.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Git hosting with pull requests and Pipelines, tied closely to Jira and Confluence. Cloud and Data Center editions.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Bitbucket</a><p>Pipelines; Connecting to Jira</p></li></ol></section>
+      <section><h2>How it works</h2><p>An issue key in a branch or commit links to Jira automatically. Pipelines reads bitbucket-pipelines.yml and runs each step in a container.</p></section>
+      <section><h2>In practice</h2><p>Use repository access tokens instead of personal passwords. Pipelines minutes are metered, so cache dependencies.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies already on Jira and Confluence.</dd></div><div><dt>Avoid it when</dt><dd>Open-source projects, or teams not on Atlassian.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Deepest Jira integration</li><li>Detailed branch permissions and merge checks</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Small community and marketplace</li><li>Pipelines are less flexible than GitHub Actions</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Git hosting by Atlassian</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>pull request, Pipelines, Jira integration, workspace, Data Center</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://bitbucket.org" target="_blank" rel="noopener">bitbucket.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Bitbucket when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github.html"><span class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></th>
+        <td data-l="Pick Bitbucket when">Your team already uses Jira and other Atlassian products</td><td data-l="Pick GitHub when">You want the largest ecosystem and most integrations</td></tr><tr><th scope="row"><a href="gitlab.html"><span class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a></th>
+        <td data-l="Pick Bitbucket when">You only need code hosting tied to Jira with simple pipelines</td><td data-l="Pick GitLab when">You want the whole DevOps lifecycle in one place</td></tr><tr><th scope="row"><a href="gitbucket.html"><span class="code" aria-hidden="true">C<b>05</b></span><span>GitBucket</span></a></th>
+        <td data-l="Pick Bitbucket when">Your team uses Jira and needs commercial support</td><td data-l="Pick GitBucket when">You want something free, open source and self-hosted</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Bitbucket</h2>
+  <section class="lesson"><h2>Pipelines</h2><p>Each step runs in its own container and passes files along through <code>artifacts</code>.</p><figure><figcaption>Bitbucket</figcaption><pre tabindex="0"><code>image: node:<i class="n">22</i>
+pipelines:
+  pull-requests:
+    <i class="s">'**'</i>:
+      - step:
+          name: <i class="t">Test</i>
+          caches: [node]
+          script: [npm ci, npm test]
+  branches:
+    main:
+      - step:
+          name: <i class="t">Build</i>
+          script: [npm ci, npm run build]
+          artifacts: [dist/**]
+      - step:
+          name: <i class="t">Deploy</i>
+          deployment: production
+          trigger: manual
+          script: [./deploy.sh]</code></pre></figure></section><section class="lesson"><h2>Connecting to Jira</h2><p>Put the issue key in the branch name, commit or pull request title and Jira shows the status. Smart Commits can also log time and move the issue.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c SHOP-<i class="n">42</i>-fix-cart
+git commit -m <i class="s">"SHOP-42 #time 1h #comment Fix rounding"</i></code></pre></figure></section>
+      <nav class="turn"><a href="gitlab.html">Previous station<b>GitLab</b></a><a href="gitbucket.html">Next station<b>GitBucket</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homebrew | Tech map</title>
+  <meta name="description" content="Install software on a Mac with one command.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/homebrew.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/homebrew.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/homebrew.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Homebrew | Tech map">
+  <meta property="og:description" content="Install software on a Mac with one command.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/homebrew.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Homebrew</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Homebrew</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/homebrew/homebrew-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ホームブルー</p>
+      <p class="lead">Install software on a Mac with one command.</p>
+<p class="open-app"><a href="../?lang=en#doc-homebrew">Open this station on the tech map</a> <a href="../ga/homebrew.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Installs CLIs through formulae (usually prebuilt bottles) and GUI apps through casks. A Brewfile declares the whole environment.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Homebrew</a><p>Formulae and casks; Background services; Brewfile</p></li></ol></section>
+      <section><h2>APT, Homebrew, WinGet, Chocolatey: same job, which command</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">APT</th><th scope="col" class="mine">Homebrew</th><th scope="col">WinGet</th><th scope="col">Chocolatey</th></tr></thead>
+      <tbody><tr><th scope="row">Runs on</th><td data-l="APT">Debian, Ubuntu</td><td data-l="Homebrew" class="mine">macOS, Linux</td><td data-l="WinGet">Windows</td><td data-l="Chocolatey">Windows</td></tr><tr><th scope="row">Search</th><td data-l="APT"><code><span>apt</span> <span>search</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>search</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>search</span> <span>git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>search</span> <span>git</span></code></td></tr><tr><th scope="row">Install</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>install</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>install</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>install</span> <span>git</span></code></td></tr><tr><th scope="row">Update one program</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>--only-upgrade</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>upgrade</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>git</span></code></td></tr><tr><th scope="row">Update everything</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>update</span></code>, then <code><span>sudo</span> <span>apt</span> <span>upgrade</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>upgrade</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>upgrade</span> <span>--all</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>all</span></code></td></tr><tr><th scope="row">Uninstall</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>remove</span> <span>git</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>uninstall</span> <span>git</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>uninstall</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>uninstall</span> <span>git</span></code></td></tr><tr><th scope="row">List what is installed</th><td data-l="APT"><code><span>apt</span> <span>list</span> <span>--installed</span></code></td><td data-l="Homebrew" class="mine"><code><span>brew</span> <span>list</span></code></td><td data-l="WinGet"><code><span>winget</span> <span>list</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>list</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>How it works</h2><p>A formula describes how to install a command-line tool, while a cask is for apps. Prebuilt versions are called bottles, placed in the Cellar and symlinked into bin.</p></section>
+      <section><h2>In practice</h2><p>On Apple silicon Homebrew lives in /opt/homebrew, on Intel in /usr/local. If a new command isn't found, check PATH. Save your list in a Brewfile to rebuild a new machine.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>brew install git ripgrep jq
+brew install --cask visual-studio-code
+brew bundle dump        <i class="c"># write a Brewfile</i>
+brew bundle install     <i class="c"># restore from it</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Setting up macOS dev machines and sharing a toolchain via Brewfile.</dd></div><div><dt>Avoid it when</dt><dd>Production Linux or reproducible versions: use Nix or containers.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Near-rolling formula updates</li><li>Declarative environments with a Brewfile</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Old versions are hard to pin</li><li>brew upgrade may pull in unwanted dependency upgrades</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Package manager for macOS and Linux</dd></div><div><dt>License</dt><dd>BSD-2-Clause</dd></div><div><dt>Technical keywords</dt><dd>formula, cask, bottle, tap, Brewfile, prefix</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Homebrew when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="apt.html"><span class="code" aria-hidden="true">S<b>16</b></span><span>APT</span></a></th>
+        <td data-l="Pick Homebrew when">You install developer tools on macOS, or need newer versions than the distro ships</td><td data-l="Pick APT when">You install system packages on Debian or Ubuntu, especially servers</td></tr><tr><th scope="row"><a href="winget.html"><span class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a></th>
+        <td data-l="Pick Homebrew when">You use macOS, or want developer tools on Linux without root</td><td data-l="Pick WinGet when">You use Windows and install both desktop apps and command-line tools</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Homebrew</h2>
+  <section class="lesson"><h2>Formulae and casks</h2><p>Formulae are command-line tools and casks are GUI apps. On Apple silicon, Homebrew lives in <code>/opt/homebrew</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install ripgrep
+brew install --cask visual-studio-code
+brew update &amp;&amp; brew upgrade
+brew info postgresql@<i class="n">17</i>
+brew uninstall ripgrep &amp;&amp; brew autoremove</code></pre></figure></section><section class="lesson"><h2>Background services</h2><p><code>brew services</code> starts databases and keeps them running at login.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew services start postgresql@<i class="n">17</i>
+brew services list
+brew services stop postgresql@<i class="n">17</i></code></pre></figure></section><section class="lesson"><h2>Brewfile</h2><p>Record everything you've installed in a <code>Brewfile</code>, and a new machine takes one command.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew bundle dump --file=<i class="t">Brewfile</i>
+brew bundle install --file=<i class="t">Brewfile</i>
+brew cleanup
+brew doctor</code></pre></figure></section>
+      <nav class="turn"><a href="apt.html">Previous station<b>APT</b></a><a href="winget.html">Next station<b>WinGet</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>XGBoost | Bản đồ công nghệ</title>
   <meta name="description" content="Nhiều cây quyết định nhỏ góp lại để đoán cho đúng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/xgboost.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/xgboost.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/xgboost.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="XGBoost">
+  <meta property="og:title" content="XGBoost | Bản đồ công nghệ">
   <meta property="og:description" content="Nhiều cây quyết định nhỏ góp lại để đoán cho đúng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/xgboost.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>XGBoost</h1></div>
       <p class="kana" lang="ja">エックスジーブースト</p>
       <p class="lead">Nhiều cây quyết định nhỏ góp lại để đoán cho đúng.</p>
-<p class="open-app"><a href="../#doc-xgboost">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-xgboost">Mở ga này trên bản đồ công nghệ</a> <a href="../en/xgboost.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ghép hàng trăm cây quyết định nhỏ, cây sau sửa lỗi của cây trước (gradient boosting). Với dữ liệu bảng, nó thường ngang hoặc hơn deep learning mà huấn luyện nhanh hơn nhiều.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng XGBoost</a><p>Huấn luyện và chấm điểm; Cột nào quan trọng; Lưu và dùng lại</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi cây mới học phần sai số còn lại của các cây trước. Thuật toán dùng cả độ dốc và độ cong của hàm lỗi để chọn điểm chia, kèm mức phạt để cây không quá phức tạp.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn XGBoost khi">Dữ liệu dạng bảng</td><td data-l="Chọn PyTorch khi">Ảnh, âm thanh, văn bản</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng XGBoost</h2>
-<section class="lesson"><h2>Huấn luyện và chấm điểm</h2><p>Dùng y như một model của scikit-learn. <code>early_stopping_rounds</code> dừng khi 20 vòng liền không tốt hơn.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.datasets <i class="k">import</i> load_breast_cancer
+  <section class="lesson"><h2>Huấn luyện và chấm điểm</h2><p>Dùng y như một model của scikit-learn. <code>early_stopping_rounds</code> dừng khi 20 vòng liền không tốt hơn.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.datasets <i class="k">import</i> load_breast_cancer
 <i class="k">from</i> sklearn.model_selection <i class="k">import</i> train_test_split
 <i class="k">from</i> xgboost <i class="k">import</i> XGBClassifier
 X, y = <i class="f">load_breast_cancer</i>(return_X_y=<i class="k">True</i>)

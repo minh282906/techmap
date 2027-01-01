@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex | Tech map</title>
+  <meta name="description" content="OpenAI's coding helper: give it a task and it edits the files.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/codex.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/codex.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/codex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Codex | Tech map">
+  <meta property="og:description" content="OpenAI's coding helper: give it a task and it edits the files.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/codex.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Codex</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Codex</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/codex/codex-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コーデックス</p>
+      <p class="lead">OpenAI's coding helper: give it a task and it edits the files.</p>
+<p class="open-app"><a href="../?lang=en#doc-codex">Open this station on the tech map</a> <a href="../ga/codex.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Codex CLI is written in Rust and runs locally, with an OS-level sandbox and a separate approval policy. By default it blocks the network and writes only in the workspace. IDE and cloud versions exist too, and the desktop version is now part of the ChatGPT app.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Codex</a><p>Running and configuring; AGENTS.md; Non-interactive runs</p></li></ol></section>
+      <section><h2>Where Codex runs</h2><dl><div><dt>Codex CLI, IDE extension</dt><dd>On your machine, in the open folder, with a sandbox limiting what it may touch.</dd></div><div><dt>ChatGPT desktop app</dt><dd>Choose Codex, then where to work: a folder on your machine, or Cloud.</dd></div><div><dt>Codex Cloud on web and phone</dt><dd>In its own cloud environment, with repos from GitHub or GitLab. It can't see files that exist only on your machine. Work continues while your computer is off.</dd></div><div><dt>Which to choose</dt><dd>Run locally when you need files, a database or apps on your machine. Use the cloud for long tasks or several at once.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The CLI runs the agent loop on your machine. An OS sandbox limits which files and network a command can touch, while the approval policy decides when to ask you. They are separate layers, configured independently.</p></section>
+      <section><h2>In practice</h2><p>Put project conventions in AGENTS.md. The network is blocked by default, so install dependencies beforehand or approve when asked. Disable the sandbox only inside a container or disposable VM.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>codex --sandbox workspace-write --ask-for-approval on-request
+<i class="c"># non-interactive</i>
+codex exec <i class="s">"run the tests and explain the failures"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Teams on ChatGPT or OpenAI wanting a tightly sandboxed CLI agent.</dd></div><div><dt>Avoid it when</dt><dd>Switching freely between model providers: OpenCode.</dd></div><div><dt>Note</dt><dd>OpenAI's 2021 Codex model: same name, but today's Codex is a coding agent.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>OS-level sandbox with network off by default</li><li>Open-source CLI under Apache-2.0</li><li>Background tasks in the cloud</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tuned for OpenAI models</li><li>The network block gets in the way of installing dependencies</li><li>Output still needs review</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI, IDE, cloud)</dd></div><div><dt>License</dt><dd>Apache-2.0 (CLI)</dd></div><div><dt>Technical keywords</dt><dd>sandbox, approval policy, AGENTS.md, workspace-write, codex exec, MCP, Rust</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">developers.openai.com/codex</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Codex when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Pick Codex when">You have a ChatGPT plan and want an open-source CLI whose sandbox blocks the network by default</td><td data-l="Pick Claude Code when">You want deep customisation through hooks, skills, subagents and MCP</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Pick Codex when">You have a ChatGPT plan and want an open-source CLI that blocks the network by default</td><td data-l="Pick Antigravity CLI when">You have a Google plan and use Gemini models</td></tr><tr><th scope="row"><a href="gemini-cli.html"><span class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></th>
+        <td data-l="Pick Codex when">You have a ChatGPT plan and want the sandbox on by default</td><td data-l="Pick Gemini CLI when">Your company already has a Gemini Code Assist license</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick Codex when">You want the sandbox and network block on by default</td><td data-l="Pick Grok Build when">You use Grok models and will turn the sandbox on yourself</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Pick Codex when">You use OpenAI models and want an open-source CLI</td><td data-l="Pick Muse Code when">You use Meta's Muse models</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Codex when">You use OpenAI models and need an OS-level sandbox</td><td data-l="Pick OpenCode when">You don't want to depend on one provider and can manage API keys</td></tr><tr><th scope="row"><a href="pi.html"><span class="code" aria-hidden="true">V<b>10</b></span><span>Pi</span></a></th>
+        <td data-l="Pick Codex when">You need an OS-level sandbox on from the start</td><td data-l="Pick Pi when">You handle the sandbox and want a core that is easy to change</td></tr><tr><th scope="row"><a href="chatgpt.html"><span class="code" aria-hidden="true">V<b>13</b></span><span>ChatGPT</span></a></th>
+        <td data-l="Pick Codex when">You run the agent in the terminal or CI with your own sandbox settings</td><td data-l="Pick ChatGPT when">You want chat and Codex in one desktop app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Codex</h2>
+  <section class="lesson"><h2>Running and configuring</h2><p>The sandbox limits what commands can touch, and the approval policy decides when to ask. They're separate settings in <code>~/.codex/config.toml</code>.</p><figure><figcaption>Codex</figcaption><pre tabindex="0"><code>approval_policy = <i class="s">"on-request"</i>
+sandbox_mode = <i class="s">"workspace-write"</i>
+model_reasoning_effort = <i class="s">"medium"</i>
+web_search = <i class="s">"cached"</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @openai/codex
+cd shop &amp;&amp; codex</code></pre></figure></section><section class="lesson"><h2>AGENTS.md</h2><p>Codex reads <code>AGENTS.md</code> in the repo and its subfolders. Many other agents read it too, so one file serves the whole team.</p><figure><figcaption>Codex</figcaption><pre tabindex="0"><code># AGENTS.md
+- Install with `pnpm install`, test with `pnpm test`.
+- Use the existing helpers in `src/lib` before adding new ones.
+- Do not change database migrations that are already merged.</code></pre></figure></section><section class="lesson"><h2>Non-interactive runs</h2><p><code>codex exec</code> takes a request and exits when done. Start with read-only access in CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>codex exec --sandbox read-only <i class="s">"List risky changes in the last commit"</i>
+codex exec --sandbox workspace-write <i class="s">"Fix the lint errors"</i></code></pre></figure></section>
+      <nav class="turn"><a href="claude-code.html">Previous station<b>Claude Code</b></a><a href="agy.html">Next station<b>Antigravity CLI</b></a></nav></div>
+</article>
+</body>
+</html>

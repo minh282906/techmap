@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS | Tech map</title>
+  <meta name="description" content="Amazon's huge set of cloud services. Almost anything you need, paid by use.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/aws.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/aws.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aws.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="AWS | Tech map">
+  <meta property="og:description" content="Amazon's huge set of cloud services. Almost anything you need, paid by use.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/aws.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">AWS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>AWS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーダブリューエス</p>
+      <p class="lead">Amazon's huge set of cloud services. Almost anything you need, paid by use.</p>
+<p class="open-app"><a href="../?lang=en#doc-aws">Open this station on the tech map</a> <a href="../ga/aws.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">IaaS, PaaS and serverless across many regions and availability zones: EC2, S3, RDS, Lambda, ECS/EKS and VPC. Access through IAM, declared with CloudFormation, CDK or Terraform.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using AWS</a><p>Accounts and IAM; Choosing compute; Networking and cost</p></li></ol></section>
+      <section><h2>Which cloud to pick</h2><dl><div><dt>AWS</dt><dd>The most services, and the easiest to hire for.</dd></div><div><dt>Microsoft Azure</dt><dd>Companies already on Microsoft 365, Windows Server and .NET.</dd></div><div><dt>Google Cloud</dt><dd>Data analysis, Kubernetes and AI.</dd></div><div><dt>Alibaba Cloud</dt><dd>Users in China and Southeast Asia.</dd></div><div><dt>Oracle Cloud</dt><dd>Oracle Database, or a free virtual machine.</dd></div><div><dt>IBM Cloud</dt><dd>Banks, and existing IBM or OpenShift systems.</dd></div><div><dt>Market share</dt><dd>Q3 2026, by Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba and Oracle about 4% each.</dd></div></dl></section><section><h2>Other providers</h2><dl><div><dt>Tencent Cloud</dt><dd>A large Chinese cloud, strong in games and video.</dd></div><div><dt>DigitalOcean, Hetzner</dt><dd>Cheap, simple virtual machines with fewer services. See the VPS station.</dd></div><div><dt>Vietnamese clouds</dt><dd>Viettel, VNG, FPT, VNPT. Data stays in Vietnam, with local payment and support.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Resources live in regions, each with several isolated availability zones. A VPC is your private network. IAM controls every API call: denied by default, allowed only by policy. Most large services build on EC2, S3, IAM and VPC.</p></section>
+      <section><h2>In practice</h2><p>Don't use the root account day to day, and enable MFA. Prefer IAM roles to access keys. Create an AWS Budget on day one. NAT Gateways and data transfer are the usual surprise charges.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>aws s3 sync ./dist s3://my-site --delete
+aws cloudfront create-invalidation --distribution-id ID --paths <i class="s">"/*"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Production systems needing high availability, compliance and scale.</dd></div><div><dt>Avoid it when</dt><dd>Small personal projects: a VPS or PaaS is cheaper and simpler.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Broadest and most mature service catalogue</li><li>Fine-grained IAM and many compliance certifications</li><li>Wide region coverage</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex IAM and networking</li><li>Hard-to-predict pricing and egress fees</li><li>Managed services create lock-in</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Public cloud (IaaS/PaaS)</dd></div><div><dt>License</dt><dd>Proprietary (pay-as-you-go)</dd></div><div><dt>Technical keywords</dt><dd>EC2, S3, RDS, Lambda, VPC, IAM, ECS/EKS, CloudFront, region/availability zone, auto scaling</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://aws.amazon.com" target="_blank" rel="noopener">aws.amazon.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on AWS</dt><dd><a href="heroku.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="terraform.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick AWS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gcp.html"><span class="code" aria-hidden="true">H<b>16</b></span><span>Google Cloud</span></a></th>
+        <td data-l="Pick AWS when">You want the widest range of services and a large job market</td><td data-l="Pick Google Cloud when">You use BigQuery for analytics, GKE for Kubernetes, or TPUs</td></tr><tr><th scope="row"><a href="azure.html"><span class="code" aria-hidden="true">H<b>17</b></span><span>Microsoft Azure</span></a></th>
+        <td data-l="Pick AWS when">You run Linux infrastructure or a startup with no Microsoft licences</td><td data-l="Pick Microsoft Azure when">The company uses Microsoft 365, Entra ID and Windows Server</td></tr><tr><th scope="row"><a href="alibaba-cloud.html"><span class="code" aria-hidden="true">H<b>18</b></span><span>Alibaba Cloud</span></a></th>
+        <td data-l="Pick AWS when">Users worldwide, with many services and people who know it</td><td data-l="Pick Alibaba Cloud when">Users in mainland China or Southeast Asia</td></tr><tr><th scope="row"><a href="oracle-cloud.html"><span class="code" aria-hidden="true">H<b>19</b></span><span>Oracle Cloud</span></a></th>
+        <td data-l="Pick AWS when">You need many managed services and a wide ecosystem</td><td data-l="Pick Oracle Cloud when">You run Oracle Database, or send out a lot of data and want lower egress fees</td></tr><tr><th scope="row"><a href="digitalocean.html"><span class="code" aria-hidden="true">H<b>12</b></span><span>DigitalOcean</span></a></th>
+        <td data-l="Pick AWS when">Large systems with many services</td><td data-l="Pick DigitalOcean when">Small projects and clear prices</td></tr><tr><th scope="row"><a href="vps.html"><span class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Pick AWS when">You need autoscaling, several regions and managed services</td><td data-l="Pick VPS when">You run a few apps and want a simple fixed price</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using AWS</h2>
+  <section class="lesson"><h2>Accounts and IAM</h2><p>Enable MFA on the root account, then stop using it. People sign in through IAM Identity Center and services use roles. Avoid long-lived access keys. Set a budget alert on day one.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code>{
+  <i class="s">"Version"</i>: <i class="s">"2012-10-17"</i>,
+  <i class="s">"Statement"</i>: [{
+    <i class="s">"Effect"</i>: <i class="s">"Allow"</i>,
+    <i class="s">"Action"</i>: [<i class="s">"s3:GetObject"</i>, <i class="s">"s3:PutObject"</i>],
+    <i class="s">"Resource"</i>: <i class="s">"arn:aws:s3:::shop-assets/*"</i>
+  }]
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aws configure sso
+aws sts get-caller-identity</code></pre></figure></section><section class="lesson"><h2>Choosing compute</h2><p>Lambda suits short event-driven work, ECS Fargate long-running containers and EC2 full control of the machine. S3 holds files and RDS databases.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code><i class="k">import</i> { S3Client, <i class="t">PutObjectCommand</i> } <i class="k">from</i> <i class="s">"@aws-sdk/client-s3"</i>;
+<i class="k">const</i> s3 = <i class="k">new</i> <i class="f">S3Client</i>({});
+<i class="k">export</i> <i class="k">const</i> handler = <i class="k">async</i> (event) => {
+  <i class="k">const</i> body = JSON.<i class="f">parse</i>(event.body ?? <i class="s">"{}"</i>);
+  <i class="k">await</i> s3.<i class="f">send</i>(<i class="k">new</i> <i class="f">PutObjectCommand</i>({ <i class="t">Bucket</i>: process.env.BUCKET, <i class="t">Key</i>: <i class="s">`${body.id}.json`</i>, <i class="t">Body</i>: event.body }));
+  <i class="k">return</i> { statusCode: <i class="n">201</i>, body: JSON.<i class="f">stringify</i>({ ok: <i class="k">true</i> }) };
+};</code></pre></figure></section><section class="lesson"><h2>Networking and cost</h2><p>A security group is a per-resource firewall: a database should admit only the app's group. Common surprises on the bill are NAT Gateways, outbound traffic and forgotten disks and IPs.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aws ec2 authorize-security-group-ingress --group-id sg-db --protocol tcp --port <i class="n">5432</i> --source-group sg-app
+aws ce get-cost-and-usage --time-period <i class="t">Start</i>=<i class="n">2026</i>-<i class="n">05</i>-<i class="n">01</i>,<i class="t">End</i>=<i class="n">2026</i>-<i class="n">06</i>-<i class="n">01</i> \
+  --granularity MONTHLY --metrics <i class="t">UnblendedCost</i> --group-by <i class="t">Type</i>=DIMENSION,<i class="t">Key</i>=SERVICE
+aws logs tail /aws/<i class="k">lambda</i>/shop --follow</code></pre></figure></section>
+      <nav class="turn"><a href="vps.html">Previous station<b>VPS</b></a><a href="gcp.html">Next station<b>Google Cloud</b></a></nav></div>
+</article>
+</body>
+</html>

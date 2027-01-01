@@ -6,9 +6,11 @@
   <title>Laravel | Bản đồ công nghệ</title>
   <meta name="description" content="Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/laravel.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/laravel.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/laravel.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Laravel">
+  <meta property="og:title" content="Laravel | Bản đồ công nghệ">
   <meta property="og:description" content="Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/laravel.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Laravel</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/laravel/laravel-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ララベル</p>
       <p class="lead">Làm web bằng PHP, có sẵn hầu hết thứ cần và tài liệu dễ đọc.</p>
-<p class="open-app"><a href="../#doc-laravel">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-laravel">Mở ga này trên bản đồ công nghệ</a> <a href="../en/laravel.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kiến trúc MVC với Eloquent (Active Record), service container, queue, scheduler, broadcasting và Blade. First-party package phủ auth, billing, search.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Laravel</a><p>Route, validate, Eloquent; Quan hệ và N+1; Queue và lịch chạy</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Request vào public/index.php, qua middleware tới controller. Service container tự khởi tạo và inject phụ thuộc. Eloquent theo mẫu Active Record: mỗi model tương ứng một bảng. Việc nặng được đẩy vào queue cho worker xử lý.</p></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn Laravel khi">Đội PHP, muốn queue, mail, scheduler có sẵn</td><td data-l="Chọn Django khi">Đội Python, có phần dữ liệu hoặc AI</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Laravel</h2>
-<section class="lesson"><h2>Route, validate, Eloquent</h2><p>Khai kiểu model ở tham số thì Laravel tự tìm theo id và trả 404 nếu không có. <code>validate</code> lỗi thì tự quay lại form.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="t">Route</i>::<i class="f">get</i>(<i class="s">'/posts/{post}'</i>, <i class="k">fn</i> (<i class="t">Post</i> $post) => <i class="f">view</i>(<i class="s">'posts.show'</i>, <i class="f">compact</i>(<i class="s">'post'</i>)));
+  <section class="lesson"><h2>Route, validate, Eloquent</h2><p>Khai kiểu model ở tham số thì Laravel tự tìm theo id và trả 404 nếu không có. <code>validate</code> lỗi thì tự quay lại form.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="t">Route</i>::<i class="f">get</i>(<i class="s">'/posts/{post}'</i>, <i class="k">fn</i> (<i class="t">Post</i> $post) => <i class="f">view</i>(<i class="s">'posts.show'</i>, <i class="f">compact</i>(<i class="s">'post'</i>)));
 <i class="t">Route</i>::<i class="f">post</i>(<i class="s">'/posts'</i>, <i class="k">function</i> (<i class="t">Request</i> $request) {
     $data = $request-><i class="f">validate</i>([<i class="s">'title'</i> => <i class="s">'required|max:200'</i>, <i class="s">'body'</i> => <i class="s">'required'</i>]);
     $post = $request-><i class="f">user</i>()-><i class="f">posts</i>()-><i class="f">create</i>($data);

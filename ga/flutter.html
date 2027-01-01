@@ -6,9 +6,11 @@
   <title>Flutter | Bản đồ công nghệ</title>
   <meta name="description" content="Viết một lần, ra app cho cả Android, iPhone và máy tính.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/flutter.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/flutter.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/flutter.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Flutter">
+  <meta property="og:title" content="Flutter | Bản đồ công nghệ">
   <meta property="og:description" content="Viết một lần, ra app cho cả Android, iPhone và máy tính.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/flutter.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Flutter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/flutter/flutter-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">フラッター</p>
       <p class="lead">Viết một lần, ra app cho cả Android, iPhone và máy tính.</p>
-<p class="open-app"><a href="../#doc-flutter">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-flutter">Mở ga này trên bản đồ công nghệ</a> <a href="../en/flutter.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Widget tree bất biến render bằng engine riêng (Impeller, Skia) thay vì widget của OS. Gọi API native qua platform channel hoặc FFI.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Flutter</a><p>Widget và setState; Layout; Dữ liệu bất đồng bộ</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Dùng context sau await; Tạo mà không dọn; Khóa API trong app</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Flutter không dùng widget của hệ điều hành mà tự vẽ từng pixel bằng engine Impeller hoặc Skia. Giao diện là cây widget bất biến. Khi state đổi, Flutter dựng lại widget, so với cây element và chỉ vẽ lại phần thay đổi. Tính năng gốc được gọi qua platform channel.</p></section>
@@ -57,7 +59,7 @@
         <td data-l="Chọn Flutter khi">App cho nhiều người dùng, giao diện riêng</td><td data-l="Chọn .NET MAUI khi">Nhóm C#, app nội bộ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Flutter</h2>
-<section class="lesson"><h2>Widget và setState</h2><p>Giao diện là cây widget bất biến. State nằm trong lớp <code>State</code>, gọi <code>setState</code> thì Flutter dựng lại phần cây đó. Thêm <code>const</code> cho widget không đổi để bỏ qua việc dựng lại.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Counter</i> <i class="k">extends</i> <i class="t">StatefulWidget</i> {
+  <section class="lesson"><h2>Widget và setState</h2><p>Giao diện là cây widget bất biến. State nằm trong lớp <code>State</code>, gọi <code>setState</code> thì Flutter dựng lại phần cây đó. Thêm <code>const</code> cho widget không đổi để bỏ qua việc dựng lại.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Counter</i> <i class="k">extends</i> <i class="t">StatefulWidget</i> {
   <i class="k">const</i> <i class="f">Counter</i>({<i class="k">super</i>.key});
   @override
   <i class="t">State</i>&lt;<i class="t">Counter</i>> <i class="f">createState</i>() => <i class="f">_CounterState</i>();
@@ -84,7 +86,7 @@
       },
     );</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Dùng context sau await</h2><p>Trong lúc chờ mạng, người dùng có thể đã thoát màn hình. Dùng <code>context</code> hay <code>setState</code> lúc đó sẽ gây lỗi. Sau mỗi <code>await</code> trong State phải có <code>if (!mounted) return</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="t">Future</i>&lt;<i class="k">void</i>> <i class="f">submit</i>() <i class="k">async</i> {
+  <section class="lesson"><h2>Dùng context sau await</h2><p>Trong lúc chờ mạng, người dùng có thể đã thoát màn hình. Dùng <code>context</code> hay <code>setState</code> lúc đó sẽ gây lỗi. Sau mỗi <code>await</code> trong State phải có <code>if (!mounted) return</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="t">Future</i>&lt;<i class="k">void</i>> <i class="f">submit</i>() <i class="k">async</i> {
   <i class="f">setState</i>(() => busy = <i class="k">true</i>);
   final ok = <i class="k">await</i> api.<i class="f">save</i>(form);
   <i class="k">if</i> (!mounted) <i class="k">return</i>;

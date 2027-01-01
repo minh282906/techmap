@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket | Tech map</title>
+  <meta name="description" content="Like keeping a phone call open: either side can speak at any time without redialling.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/websocket.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/websocket.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/websocket.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="WebSocket | Tech map">
+  <meta property="og:description" content="Like keeping a phone call open: either side can speak at any time without redialling.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/websocket.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">WebSocket</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebSocket</h1><img class="logo" src="../icons/websocket.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブソケット</p>
+      <p class="lead">Like keeping a phone call open: either side can speak at any time without redialling.</p>
+<p class="open-app"><a href="../?lang=en#doc-websocket">Open this station on the tech map</a> <a href="../ga/websocket.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Starts as an HTTP request, then switches to a connection that stays open. From then on either side can send messages at any time, with no repeated polling.</p>
+      <section><h2>History</h2><p>Web pages used to ask the server again and again for news. The WebSocket idea appeared in 2008, Chrome 4 was first to support it in late 2009, and the IETF published it as RFC 6455 in December 2011.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using WebSocket</a><p>A small chat server; Connecting from a browser; Reconnecting after a drop</p></li></ol></section>
+      <section><h2>Kinds of API</h2><dl><div><dt>REST</dt><dd>One address per thing, HTTP methods, usually JSON. The most common.</dd></div><div><dt>GraphQL</dt><dd>Clients write a query and get exactly the fields they asked for.</dd></div><div><dt>gRPC</dt><dd>Remote function calls with binary data. Common between services.</dd></div><div><dt>WebSocket</dt><dd>An open connection where both sides send.</dd></div><div><dt>Server-Sent Events</dt><dd>One-way updates from the server over plain HTTP. AI chats often stream text this way.</dd></div><div><dt>Webhook</dt><dd>The other way round: when something happens, a service calls your address, for example to report a payment.</dd></div><div><dt>tRPC</dt><dd>Client and server both in TypeScript, sharing types with no separate schema.</dd></div><div><dt>SOAP</dt><dd>The older generation, with XML and strict standards. Still found in banks, insurers and government.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The client sends an HTTP request with an Upgrade header and the server agrees with status 101. The TCP connection then stays open and both sides exchange small frames of text or binary data.</p></section>
+      <section><h2>In practice</h2><p>Always use wss:// in production. Check the login and the Origin header when a connection opens. Send regular pings to detect dead connections. When reconnecting, wait longer each time instead of retrying rapidly.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Chat, games, shared editing, live prices.</dd></div><div><dt>Avoid it when</dt><dd>One-way updates from the server: Server-Sent Events. Ordinary request and reply: REST.</dd></div><div><dt>Note</dt><dd>Socket.IO is a library with its own protocol on top of WebSocket, so a plain WebSocket client can't connect to it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The server can send first</li><li>Low latency with little overhead</li><li>Built into every browser</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You must reconnect yourself when the network drops</li><li>Several servers need a shared way to pass messages</li><li>Can't use HTTP caching</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Two-way communication protocol</dd></div><div><dt>License</dt><dd>Open standard (RFC 6455)</dd></div><div><dt>Technical keywords</dt><dd>ws://, wss://, Upgrade, handshake, frame, ping/pong, real-time, Socket.IO, Server-Sent Events</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://websockets.spec.whatwg.org" target="_blank" rel="noopener">websockets.spec.whatwg.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick WebSocket when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Pick WebSocket when">The server must push news at once and both sides talk constantly</td><td data-l="Pick REST when">One question gets one answer</td></tr><tr><th scope="row"><a href="grpc.html"><span class="code" aria-hidden="true">B<b>16</b></span><span>gRPC</span></a></th>
+        <td data-l="Pick WebSocket when">You send real-time messages to browsers</td><td data-l="Pick gRPC when">You stream between services with clear types</td></tr><tr><th scope="row"><a href="mqtt.html"><span class="code" aria-hidden="true">B<b>32</b></span><span>MQTT</span></a></th>
+        <td data-l="Pick WebSocket when">A browser talking to a server</td><td data-l="Pick MQTT when">Many devices, organised by topic</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using WebSocket</h2>
+  <section class="lesson"><h2>A small chat server</h2><p>Install the library with <code>npm install ws</code>. Whatever one person sends, the server passes to everyone connected.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">WebSocketServer</i> } <i class="k">from</i> <i class="s">"ws"</i>;
+<i class="k">const</i> server = <i class="k">new</i> <i class="f">WebSocketServer</i>({ port: <i class="n">8080</i> });
+server.<i class="f">on</i>(<i class="s">"connection"</i>, (socket) => {
+  socket.<i class="f">on</i>(<i class="s">"message"</i>, (data) => {
+    <i class="k">for</i> (<i class="k">const</i> client <i class="k">of</i> server.clients) {
+      <i class="k">if</i> (client.readyState === client.OPEN) client.<i class="f">send</i>(data.<i class="f">toString</i>());
+    }
+  });
+});</code></pre></figure></section><section class="lesson"><h2>Connecting from a browser</h2><p><code>WebSocket</code> is built into browsers with no library needed. This also runs in Node.js from version 22.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">const</i> socket = <i class="k">new</i> <i class="f">WebSocket</i>(<i class="s">"ws://localhost:8080"</i>);
+socket.onopen = () => socket.<i class="f">send</i>(<i class="s">"hello"</i>);
+socket.onmessage = (event) => { console.<i class="f">log</i>(event.data); socket.<i class="f">close</i>(); };</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>hello</samp></pre></figure></section><section class="lesson"><h2>Reconnecting after a drop</h2><p>WebSocket doesn't reconnect by itself. Double the wait after each failure, up to 30 seconds, plus some randomness so clients don't all rush back together.</p><figure><figcaption>WebSocket</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">connect</i>(url, onMessage, failures = <i class="n">0</i>) {
+  <i class="k">const</i> socket = <i class="k">new</i> <i class="f">WebSocket</i>(url);
+  socket.onopen = () => { failures = <i class="n">0</i>; };
+  socket.onmessage = (event) => <i class="f">onMessage</i>(event.data);
+  socket.onclose = () => {
+    <i class="k">const</i> wait = <i class="t">Math</i>.<i class="f">min</i>(<i class="n">30000</i>, <i class="n">1000</i> * <i class="n">2</i> ** failures) + <i class="t">Math</i>.<i class="f">random</i>() * <i class="n">500</i>;
+    <i class="f">setTimeout</i>(() => <i class="f">connect</i>(url, onMessage, failures + <i class="n">1</i>), wait);
+  };
+}
+<i class="f">connect</i>(<i class="s">"ws://localhost:8080"</i>, (text) => console.<i class="f">log</i>(text));</code></pre></figure></section>
+      <nav class="turn"><a href="grpc.html">Previous station<b>gRPC</b></a><a href="prisma.html">Next station<b>Prisma</b></a></nav></div>
+</article>
+</body>
+</html>

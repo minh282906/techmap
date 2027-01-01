@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe | Tech map</title>
+  <meta name="description" content="The till for an online shop that sells worldwide.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/stripe.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/stripe.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/stripe.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Stripe | Tech map">
+  <meta property="og:description" content="The till for an online shop that sells worldwide.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/stripe.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Stripe</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Stripe</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/stripe.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ストライプ</p>
+      <p class="lead">The till for an online shop that sells worldwide.</p>
+<p class="open-app"><a href="../?lang=en#doc-stripe">Open this station on the tech map</a> <a href="../ga/stripe.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Takes cards, Apple Pay and Google Pay, bills subscriptions and sends invoices in many countries. It has a ready checkout page, excellent docs and a test environment. Businesses registered in Vietnam can't open an account yet.</p>
+      <section><h2>History</h2><p>Brothers Patrick and John Collison founded it in 2010 and launched publicly in September 2011, becoming known for adding payments in a few lines of code.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Stripe in test mode</a><p>Creating a checkout page; Confirming payment; Testing locally</p></li></ol></section>
+      <section><h2>How it works</h2><p>Customers type card details into Stripe's page or frame, so your server never sees them. When money arrives, Stripe calls your webhook, and only then is payment certain.</p></section>
+      <section><h2>In practice</h2><p>Deliver only after a webhook with a verified signature, never because the thank-you page opened. Take prices from the server, not the browser. Send an idempotency key so a double click charges once.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Selling internationally, monthly software subscriptions.</dd></div><div><dt>Avoid it when</dt><dd>Selling in Vietnam: VNPAY, MoMo, ZaloPay or payOS.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy API and documentation</li><li>You never store card numbers</li><li>Test cards for trying it out</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A fee on each transaction</li><li>No accounts in Vietnam yet</li><li>May close accounts it sees as high risk</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Online payment platform</dd></div><div><dt>License</dt><dd>Paid service, charged per transaction</dd></div><div><dt>Technical keywords</dt><dd>Checkout, Payment Intent, webhook, Price, Subscription, idempotency key, test mode, PCI DSS, Stripe CLI</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.stripe.com" target="_blank" rel="noopener">docs.stripe.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Stripe when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="shopify.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>32</b></span><span>Shopify</span></a></th>
+        <td data-l="Pick Stripe when">Adding payments to your own app</td><td data-l="Pick Shopify when">You want a ready-made shop</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Stripe in test mode</h2>
+  <section class="lesson"><h2>Creating a checkout page</h2><p>Keep the <code>sk_test_</code> key in an environment variable. The price comes from the server.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Stripe</i> <i class="k">from</i> <i class="s">"stripe"</i>;
+<i class="k">const</i> stripe = <i class="k">new</i> <i class="f">Stripe</i>(process.env.STRIPE_SECRET_KEY);
+<i class="k">const</i> PRICES = { pen: <i class="s">"price_123"</i>, bag: <i class="s">"price_456"</i> };
+app.<i class="f">post</i>(<i class="s">"/checkout"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> price = PRICES[req.body.item];
+  <i class="k">if</i> (!price) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">400</i>).<i class="f">send</i>(<i class="s">"Unknown item"</i>);
+  <i class="k">const</i> session = <i class="k">await</i> stripe.checkout.sessions.<i class="f">create</i>({
+    mode: <i class="s">"payment"</i>,
+    line_items: [{ price, quantity: <i class="n">1</i> }],
+    success_url: <i class="s">"http://localhost:3000/thanks"</i>,
+    cancel_url: <i class="s">"http://localhost:3000/cart"</i>,
+  });
+  res.<i class="f">redirect</i>(<i class="n">303</i>, session.url);
+});</code></pre></figure></section><section class="lesson"><h2>Confirming payment</h2><p>The raw body is needed to check the signature. An event can arrive twice, so remember the ones you handled.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>app.<i class="f">post</i>(<i class="s">"/webhook"</i>, express.<i class="f">raw</i>({ type: <i class="s">"application/json"</i> }), <i class="k">async</i> (req, res) => {
+  <i class="k">let</i> event;
+  <i class="k">try</i> {
+    event = stripe.webhooks.<i class="f">constructEvent</i>(
+      req.body, req.headers[<i class="s">"stripe-signature"</i>], process.env.STRIPE_WEBHOOK_SECRET
+    );
+  } <i class="k">catch</i> {
+    <i class="k">return</i> res.<i class="f">sendStatus</i>(<i class="n">400</i>);
+  }
+  <i class="k">if</i> (event.type === <i class="s">"checkout.session.completed"</i>) {
+    <i class="k">await</i> <i class="f">markPaidOnce</i>(event.id, event.data.object.id);
+  }
+  res.<i class="f">sendStatus</i>(<i class="n">200</i>);
+});</code></pre></figure></section><section class="lesson"><h2>Testing locally</h2><p><code>stripe listen</code> forwards webhooks to your machine. Test cards move no real money.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>stripe login
+stripe listen --forward-to localhost:<i class="n">3000</i>/webhook
+stripe trigger checkout.session.completed</code></pre></figure><figure><figcaption>Stripe</figcaption><pre tabindex="0"><code>4242 4242 4242 4242   succeeds
+4000 0000 0000 9995   declined: insufficient funds
+4000 0025 0000 3155   asks for extra authentication</code></pre></figure></section>
+      <nav class="turn"><a href="auth0.html">Previous station<b>Auth0</b></a></nav></div>
+</article>
+</body>
+</html>

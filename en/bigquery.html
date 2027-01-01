@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigQuery | Tech map</title>
+  <meta name="description" content="Google's giant data store: ask in SQL, pay for what you read.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/bigquery.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/bigquery.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bigquery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="BigQuery | Tech map">
+  <meta property="og:description" content="Google's giant data store: ask in SQL, pay for what you read.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/bigquery.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">BigQuery</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>BigQuery</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/googlebigquery.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ビッグクエリ</p>
+      <p class="lead">Google's giant data store: ask in SQL, pay for what you read.</p>
+<p class="open-app"><a href="../?lang=en#doc-bigquery">Open this station on the tech map</a> <a href="../ga/bigquery.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Query terabytes of data in SQL with no servers to manage. Pay by the data scanned or reserve capacity. Connects to Google Analytics, Sheets and Looker.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using BigQuery</a><p>Querying public data; Knowing the cost first; Partitioning by date</p></li></ol></section>
+      <section><h2>How it works</h2><p>Storage and computing are separate. Each query is split across many machines, which read only the columns they need.</p></section>
+      <section><h2>In practice</h2><p>Avoid SELECT *, since you pay per column read. Partition tables by date and require a date filter. Do a dry run to see how much will be read, and set a cap per query.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reports, large-scale analysis, Google Analytics data.</dd></div><div><dt>Avoid it when</dt><dd>A database for an app: PostgreSQL. A few GB of data: DuckDB.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No servers to set up or tune</li><li>Scans very large tables in seconds</li><li>A free allowance every month</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A careless query can cost a lot</li><li>Runs only on Google Cloud</li><li>Not meant for reading and writing single rows</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Serverless cloud data warehouse</dd></div><div><dt>License</dt><dd>Paid service</dd></div><div><dt>Technical keywords</dt><dd>dataset, table, partition, clustering, slot, GoogleSQL, bq CLI, dry run, federated query, BigQuery ML</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://cloud.google.com/bigquery/docs" target="_blank" rel="noopener">cloud.google.com/bigquery/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick BigQuery when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick BigQuery when">Company-wide data, terabytes of it</td><td data-l="Pick DuckDB when">Files on your own machine</td></tr><tr><th scope="row"><a href="snowflake.html"><span class="code" aria-hidden="true">D<b>19</b></span><span>Snowflake</span></a></th>
+        <td data-l="Pick BigQuery when">You use Google Cloud or Google Analytics</td><td data-l="Pick Snowflake when">You want it on more than one cloud</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using BigQuery</h2>
+  <section class="lesson"><h2>Querying public data</h2><p>Google hosts many public tables to practise on. Table names go in backticks.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> name, <i class="f">SUM</i>(number) AS total
+<i class="k">FROM</i> <i class="s">`bigquery-public-data.usa_names.usa_1910_2013`</i>
+<i class="k">WHERE</i> state = <i class="s">'TX'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> name
+<i class="k">ORDER</i> <i class="k">BY</i> total DESC
+<i class="k">LIMIT</i> <i class="n">10</i>;</code></pre></figure></section><section class="lesson"><h2>Knowing the cost first</h2><p><code>--dry_run</code> only reports how many bytes would be read, at no cost. <code>--maximum_bytes_billed</code> stops a runaway query.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>bq query --use_legacy_sql=<i class="k">false</i> --dry_run <i class="s">'SELECT name FROM shop.orders'</i>
+bq query --use_legacy_sql=<i class="k">false</i> --maximum_bytes_billed=<i class="n">1000000000</i> \
+  <i class="s">'SELECT name FROM shop.orders'</i></code></pre></figure></section><section class="lesson"><h2>Partitioning by date</h2><p>A date filter reads only those days. <code>require_partition_filter</code> makes everyone use one.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> shop.orders (
+  id INT64,
+  city STRING,
+  total NUMERIC,
+  created_at TIMESTAMP
+)
+PARTITION <i class="k">BY</i> <i class="f">DATE</i>(created_at)
+CLUSTER <i class="k">BY</i> city
+OPTIONS (require_partition_filter = TRUE);</code></pre></figure></section>
+      <nav class="turn"><a href="duckdb.html">Previous station<b>DuckDB</b></a><a href="snowflake.html">Next station<b>Snowflake</b></a></nav></div>
+</article>
+</body>
+</html>

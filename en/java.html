@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java | Tech map</title>
+  <meta name="description" content="A long-standing language that banks and big companies use for systems meant to last.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/java.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/java.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/java.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Java | Tech map">
+  <meta property="og:description" content="A long-standing language that banks and big companies use for systems meant to last.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/java.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Java</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Java</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/java/java-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジャバ</p>
+      <p class="lead">A long-standing language that banks and big companies use for systems meant to last.</p>
+<p class="open-app"><a href="../?lang=en#doc-java">Open this station on the tech map</a> <a href="../ga/java.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Compiles to bytecode for the JVM and is optimised by a tiered JIT. Offers several GCs (G1, ZGC) and virtual threads from Java 21.</p>
+      <section><h2>History</h2><p>James Gosling's team at Sun Microsystems started it in 1991 as Oak, for consumer electronics. It launched in 1995 with the slogan "write once, run anywhere". Oracle bought Sun in 2010. Since 2018 there is a release every six months. The HotSpot virtual machine is written in C++.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>A first program; Variables and primitives; Strings; null and Optional; == and equals; Text blocks and StringBuilder; Dates with java.time</p></li><li><a class="" href="#chuong-2">Conditions and loops</a><p>if and switch; for, for-each, while; Pattern matching</p></li><li><a class="" href="#chuong-3">Collections and streams</a><p>Arrays and lists; Maps and sets; Streams; Grouping and sorting; Queues, stacks, priorities</p></li><li><a class="" href="#chuong-4">Object-oriented programming</a><p>Classes and encapsulation; Inheritance and interfaces; record, enum, sealed; Generics and lambdas</p></li><li><a class="" href="#chuong-5">Errors, files, threads</a><p>Exceptions; Reading and writing files; Threads and virtual threads; CompletableFuture; Sharing a counter between threads</p></li><li><a class="" href="#chuong-6">In real projects</a><p>Maven and Gradle; An API with Spring Boot; Testing with JUnit</p></li></ol></section>
+      <section><h2>JVMs and distributions</h2><dl><div><dt>OpenJDK</dt><dd>Java's main source code. Nearly every distribution is built from it.</dd></div><div><dt>Eclipse Temurin, Amazon Corretto</dt><dd>Free OpenJDK builds with long-term patches, common on servers and in Docker.</dd></div><div><dt>Oracle JDK</dt><dd>Oracle's build, with commercial terms that vary by version.</dd></div><div><dt>GraalVM</dt><dd>Compiles ahead of time to a standalone executable that starts very fast, but reflection must be declared.</dd></div></dl></section><section><h2>Ecosystem by task</h2><dl><div><dt>Web, API</dt><dd>Spring Boot is the most common. Quarkus and Micronaut are lighter and start faster.</dd></div><div><dt>Database</dt><dd>Hibernate/JPA as an ORM, jOOQ for typed SQL, Flyway and Liquibase for migrations.</dd></div><div><dt>Big data, messaging</dt><dd>Kafka, Spark, Flink and Elasticsearch all run on the JVM.</dd></div><div><dt>Test</dt><dd>JUnit, AssertJ, Mockito and Testcontainers.</dd></div><div><dt>Build</dt><dd>Maven and Gradle.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>javac produces bytecode. The JVM first interprets it, then the JIT compiles hot paths to optimised machine code, so Java apps speed up after a warm-up period. Collectors such as G1 and ZGC let you trade throughput against latency.</p></section>
+      <section><h2>In practice</h2><p>In containers, size the heap to the available RAM, for example with MaxRAMPercentage, to avoid OOM kills. Virtual threads (Java 21+) let blocking code serve very many requests.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>java -XX:<i class="t">MaxRAMPercentage</i>=<i class="n">75</i> -XX:+<i class="t">UseZGC</i> -jar app.jar</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Enterprise backends, transactional systems and big data (Spark, Kafka).</dd></div><div><dt>Avoid it when</dt><dd>Cold-start-sensitive serverless without a GraalVM native image.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Mature JVM with high throughput after warm-up</li><li>Strong backward compatibility and LTS releases</li><li>Powerful profiling and observability (JFR)</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Large memory footprint and startup time</li><li>More verbose than Kotlin</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiled to bytecode, runs on the JVM</dd></div><div><dt>License</dt><dd>GPLv2 + Classpath Exception (OpenJDK)</dd></div><div><dt>Technical keywords</dt><dd>JVM, bytecode, JIT compilation, garbage collection, OOP, multithreading, virtual thread, Maven/Gradle, OpenJDK, Eclipse Temurin, GraalVM</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://dev.java" target="_blank" rel="noopener">dev.java</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="hibernate.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>19</b></span><span>Hibernate</span></a><a href="spring-boot.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a><a href="spark.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a><a href="junit.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>18</b></span><span>JUnit</span></a><a href="playwright.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a><a href="selenium.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>21</b></span><span>Selenium</span></a><a href="tomcat.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="android-studio.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>10</b></span><span>Android Studio</span></a><a href="eclipse.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>11</b></span><span>Eclipse</span></a><a href="maven.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>01</b></span><span>Maven</span></a><a href="gradle.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>02</b></span><span>Gradle</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Java when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Pick Java when">You build large business systems on Spring, JVM profilers and long-lived libraries</td><td data-l="Pick Go when">You write small services with compact binaries, fast startup and a small language</td></tr><tr><th scope="row"><a href="cobol.html"><span class="code" aria-hidden="true">N<b>22</b></span><span>COBOL</span></a></th>
+        <td data-l="Pick Java when">You write a new business system or rewrite an old one</td><td data-l="Pick COBOL when">You change a core system already on a mainframe</td></tr><tr><th scope="row"><a href="scala.html"><span class="code" aria-hidden="true">N<b>24</b></span><span>Scala</span></a></th>
+        <td data-l="Pick Java when">Many people maintain the code for years and compile time matters</td><td data-l="Pick Scala when">You process data with Spark or want functional programming with a strong type system</td></tr><tr><th scope="row"><a href="csharp.html"><span class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></th>
+        <td data-l="Pick Java when">You live on the JVM with Kafka and Spark and a large enterprise job market</td><td data-l="Pick C# when">You use the Microsoft stack or Unity, and like syntax such as LINQ and async/await</td></tr><tr><th scope="row"><a href="kotlin.html"><span class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></th>
+        <td data-l="Pick Java when">You have an existing Java project and don't want a second compiler</td><td data-l="Pick Kotlin when">You build Android apps, or want null safety and coroutines with Java libraries</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>A first program</h2><p>All Java code lives in classes and a program starts at the <code>main</code> method. <code>javac</code> compiles to <code>.class</code> bytecode, which the JVM runs on any operating system. Since Java 11 you can run <code>java Main.java</code> directly, and since Java 25 a bare <code>void main()</code> is allowed. Later examples leave out the class wrapper and <code>import</code> lines.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">public</i> <i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="t">String</i> name = <i class="s">"Java"</i>;
+        <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"Hello "</i> + name);
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Java</samp></pre></figure></section><section class="lesson"><h2>Variables and primitives</h2><p>There are 8 primitives, most often <code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code> and <code>char</code>. Everything else is an object and variables hold a reference. <code>var</code> lets the compiler infer the type and <code>final</code> forbids reassignment. <code>int</code> overflows silently; use <code>Math.addExact</code> to get an error instead.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">int</i> age = <i class="n">20</i>;
+<i class="k">long</i> big = 3_000_000_000L;
+<i class="k">final</i> <i class="k">double</i> PI = <i class="n">3.14159</i>;
+<i class="k">var</i> list = <i class="k">new</i> <i class="t">ArrayList</i>&lt;<i class="t">String</i>>();   <i class="c">// inferred type</i>
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="n">7</i> / <i class="n">2</i> + <i class="s">" "</i> + <i class="n">7</i> / <i class="n">2.0</i> + <i class="s">" "</i> + <i class="n">7</i> % <i class="n">2</i>);
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">Integer</i>.MAX_VALUE + <i class="n">1</i>);
+<i class="t">System</i>.out.<i class="f">println</i>((<i class="k">int</i>) <i class="n">3.99</i> + <i class="s">" "</i> + <i class="t">Integer</i>.<i class="f">parseInt</i>(<i class="s">"42"</i>));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 3.5 1
+-2147483648
+3 42</samp></pre></figure></section><section class="lesson"><h2>Strings</h2><p>Strings are immutable, so every change makes a new one. Compare contents with <code>equals</code>, because <code>==</code> compares references only. Use <code>StringBuilder</code> for repeated joins in a loop. Triple quotes make multi-line text.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="t">String</i> a = <i class="s">"tokyo"</i>, b = <i class="k">new</i> <i class="f">String</i>(<i class="s">"tokyo"</i>);
+<i class="t">System</i>.out.<i class="f">println</i>((a == b) + <i class="s">" "</i> + a.<i class="f">equals</i>(b));
+<i class="t">System</i>.out.<i class="f">println</i>(a.<i class="f">toUpperCase</i>() + <i class="s">" "</i> + a.<i class="f">substring</i>(<i class="n">0</i>, <i class="n">3</i>) + <i class="s">" "</i> + a.<i class="f">contains</i>(<i class="s">"ky"</i>));
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">String</i>.<i class="f">join</i>(<i class="s">"-"</i>, <i class="s">"a"</i>, <i class="s">"b"</i>) + <i class="s">" "</i> + <i class="s">" x "</i>.<i class="f">strip</i>() + <i class="s">"!"</i>);
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"%s: %.2f"</i>.<i class="f">formatted</i>(<i class="s">"total"</i>, <i class="n">12.5</i>));
+<i class="k">var</i> sb = <i class="k">new</i> <i class="f">StringBuilder</i>();
+<i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) sb.<i class="f">append</i>(i).<i class="f">append</i>(<i class="s">','</i>);
+<i class="t">System</i>.out.<i class="f">println</i>(sb);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>false true
+TOKYO tok true
+a-b x!
+total: 12.50
+0,1,2,</samp></pre></figure></section><section class="lesson"><h2>null and Optional</h2><p>Any object variable may be <code>null</code>, and calling a method on it throws <code>NullPointerException</code>. Return <code>Optional</code> when a result may be missing; don't use it for fields or parameters.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="t">Map</i>&lt;<i class="t">String</i>, <i class="t">Integer</i>> ages = <i class="t">Map</i>.<i class="f">of</i>(<i class="s">"An"</i>, <i class="n">20</i>);
+<i class="t">Optional</i>&lt;<i class="t">Integer</i>> found = <i class="t">Optional</i>.<i class="f">ofNullable</i>(ages.<i class="f">get</i>(<i class="s">"Binh"</i>));
+<i class="t">System</i>.out.<i class="f">println</i>(found.<i class="f">isPresent</i>() + <i class="s">" "</i> + found.<i class="f">orElse</i>(<i class="n">0</i>));
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">Optional</i>.<i class="f">of</i>(<i class="s">"an"</i>).<i class="f">map</i>(<i class="t">String</i>::toUpperCase).<i class="f">get</i>());</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>false 0
+AN</samp></pre></figure></section><section class="lesson"><h2>== and equals</h2><p>For objects, <code>==</code> asks whether it is the same object, while <code>equals</code> compares contents. The trap: <code>Integer</code> values from -128 to 127 are reused, so <code>==</code> seems to work until you go past them. Your own class needs both <code>equals</code> and <code>hashCode</code>; a <code>record</code> has them already.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.util.<i class="t">HashSet</i>;
+<i class="k">import</i> java.util.<i class="t">List</i>;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="t">Integer</i> a = <i class="n">127</i>, b = <i class="n">127</i>, c = <i class="n">1000</i>, d = <i class="n">1000</i>;
+        <i class="t">System</i>.out.<i class="f">println</i>((a == b) + <i class="s">" "</i> + (c == d) + <i class="s">" "</i> + c.<i class="f">equals</i>(d));
+        <i class="t">String</i> s = <i class="s">"tokyo"</i>, t = <i class="k">new</i> <i class="f">String</i>(<i class="s">"tokyo"</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>((s == t) + <i class="s">" "</i> + s.<i class="f">equals</i>(t));
+        <i class="k">var</i> points = <i class="k">new</i> <i class="t">HashSet</i>&lt;>(<i class="t">List</i>.<i class="f">of</i>(<i class="k">new</i> <i class="f">Point</i>(<i class="n">1</i>, <i class="n">2</i>)));
+        <i class="t">System</i>.out.<i class="f">println</i>(points.<i class="f">contains</i>(<i class="k">new</i> <i class="f">Point</i>(<i class="n">1</i>, <i class="n">2</i>)));
+    }
+}
+<i class="k">record</i> <i class="f">Point</i>(<i class="k">int</i> x, <i class="k">int</i> y) {}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>true false true
+false true
+true</samp></pre></figure></section><section class="lesson"><h2>Text blocks and StringBuilder</h2><p>Three double quotes let you write multi-line text such as JSON or SQL without <code>\n</code>. A <code>String</code> can't change, so joining in a loop creates many throwaway strings; use <code>StringBuilder</code> instead.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="t">String</i> json = <i class="s">"""
+            {
+              "city": "%s"
+            }
+            """</i>.<i class="f">formatted</i>(<i class="s">"Kyoto"</i>);
+        <i class="t">System</i>.out.<i class="f">print</i>(json);
+        <i class="k">var</i> out = <i class="k">new</i> <i class="f">StringBuilder</i>();
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">1</i>; i &lt;= <i class="n">5</i>; i++) out.<i class="f">append</i>(i).<i class="f">append</i>(i &lt; <i class="n">5</i> ? <i class="s">"-"</i> : <i class="s">""</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>(out);
+        <i class="t">System</i>.out.<i class="f">println</i>(out.<i class="f">reverse</i>());
+        <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"  a b "</i>.<i class="f">strip</i>() + <i class="s">"|"</i> + <i class="s">"ab"</i>.<i class="f">repeat</i>(<i class="n">3</i>) + <i class="s">"|"</i> + <i class="s">" "</i>.<i class="f">isBlank</i>());
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{
+  "city": "Kyoto"
+}
+1-2-3-4-5
+5-4-3-2-1
+a b|ababab|true</samp></pre></figure></section><section class="lesson"><h2>Dates with java.time</h2><p>Use <code>java.time</code>, not the old <code>Date</code> and <code>Calendar</code>. <code>LocalDate</code> is a day with no time, <code>Instant</code> a point in time, <code>ZonedDateTime</code> has a zone. None of them can change: <code>plusDays</code> returns a new date.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.time.*;
+<i class="k">import</i> java.time.format.<i class="t">DateTimeFormatter</i>;
+<i class="k">import</i> java.time.temporal.<i class="t">ChronoUnit</i>;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="t">LocalDate</i> day = <i class="t">LocalDate</i>.<i class="f">of</i>(<i class="n">2026</i>, <i class="n">12</i>, <i class="n">31</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>(day.<i class="f">plusDays</i>(<i class="n">1</i>) + <i class="s">" "</i> + day.<i class="f">getDayOfWeek</i>());
+        <i class="t">System</i>.out.<i class="f">println</i>(<i class="t">ChronoUnit</i>.DAYS.<i class="f">between</i>(day, <i class="t">LocalDate</i>.<i class="f">of</i>(<i class="n">2027</i>, <i class="n">2</i>, <i class="n">6</i>)));
+        <i class="k">var</i> hanoi = <i class="t">Instant</i>.<i class="f">parse</i>(<i class="s">"2026-12-31T17:00:00Z"</i>).<i class="f">atZone</i>(<i class="t">ZoneId</i>.<i class="f">of</i>(<i class="s">"Asia/Ho_Chi_Minh"</i>));
+        <i class="t">System</i>.out.<i class="f">println</i>(hanoi.<i class="f">format</i>(<i class="t">DateTimeFormatter</i>.<i class="f">ofPattern</i>(<i class="s">"dd/MM/yyyy HH:mm"</i>)));
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2027-01-01 THURSDAY
+37
+01/01/2027 00:00</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions and loops</h2>
+  <section class="lesson"><h2>if and switch</h2><p>Conditions must be <code>boolean</code>; numbers aren't converted. Since Java 14, a <code>switch</code> with arrows returns a value and never falls through.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">int</i> score = <i class="n">72</i>;
+<i class="k">if</i> (score >= <i class="n">80</i>) <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"A"</i>);
+<i class="k">else</i> <i class="k">if</i> (score >= <i class="n">65</i>) <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"B"</i>);
+<i class="k">else</i> <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"C"</i>);
+<i class="t">String</i> day = <i class="s">"SAT"</i>;
+<i class="k">int</i> hours = <i class="k">switch</i> (day) {
+    <i class="k">case</i> <i class="s">"SAT"</i>, <i class="s">"SUN"</i> -> <i class="n">0</i>;
+    <i class="k">case</i> <i class="s">"FRI"</i> -> <i class="n">6</i>;
+    <i class="k">default</i> -> <i class="n">8</i>;
+};
+<i class="t">System</i>.out.<i class="f">println</i>(hours);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B
+0</samp></pre></figure></section><section class="lesson"><h2>for, for-each, while</h2><p>Use for-each when you only need values and a plain <code>for</code> when you need the index. Don't remove items from a list during for-each; use <code>removeIf</code>. A label lets <code>break</code> leave an outer loop.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) <i class="t">System</i>.out.<i class="f">print</i>(i + <i class="s">" "</i>);
+<i class="k">for</i> (<i class="t">String</i> s : <i class="t">List</i>.<i class="f">of</i>(<i class="s">"a"</i>, <i class="s">"b"</i>)) <i class="t">System</i>.out.<i class="f">print</i>(s + <i class="s">" "</i>);
+<i class="k">int</i> n = <i class="n">27</i>, steps = <i class="n">0</i>;
+<i class="k">while</i> (n != <i class="n">1</i>) { n = n % <i class="n">2</i> == <i class="n">0</i> ? n / <i class="n">2</i> : <i class="n">3</i> * n + <i class="n">1</i>; steps++; }
+<i class="t">System</i>.out.<i class="f">println</i>(steps);
+outer:
+<i class="k">for</i> (<i class="k">int</i> i = <i class="n">1</i>; i &lt; <i class="n">5</i>; i++)
+    <i class="k">for</i> (<i class="k">int</i> j = <i class="n">1</i>; j &lt; <i class="n">5</i>; j++)
+        <i class="k">if</i> (i * j == <i class="n">6</i>) { <i class="t">System</i>.out.<i class="f">println</i>(i + <i class="s">"x"</i> + j); <i class="k">break</i> outer; }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1 2 a b 111
+2x3</samp></pre></figure></section><section class="lesson"><h2>Pattern matching</h2><p><code>instanceof</code> checks the type and gives you a cast variable. Since Java 21, <code>switch</code> matches on types and takes records apart, with extra conditions through <code>when</code>.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">record</i> <i class="f">Point</i>(<i class="k">int</i> x, <i class="k">int</i> y) {}
+<i class="k">for</i> (<i class="t">Object</i> o : <i class="k">new</i> <i class="t">Object</i>[]{<i class="n">42</i>, <i class="s">"hi"</i>, <i class="k">new</i> <i class="f">Point</i>(<i class="n">0</i>, <i class="n">5</i>), <i class="n">3.5</i>}) {
+    <i class="t">String</i> text = <i class="k">switch</i> (o) {
+        <i class="k">case</i> <i class="t">Integer</i> i <i class="k">when</i> i > <i class="n">40</i> -> <i class="s">"big "</i> + i;
+        <i class="k">case</i> <i class="t">Integer</i> i -> <i class="s">"int "</i> + i;
+        <i class="k">case</i> <i class="t">String</i> s -> <i class="s">"text "</i> + s.<i class="f">length</i>();
+        <i class="k">case</i> <i class="f">Point</i>(<i class="k">int</i> x, <i class="k">int</i> y) -> <i class="s">"point "</i> + (x + y);
+        <i class="k">default</i> -> <i class="s">"other"</i>;
+    };
+    <i class="t">System</i>.out.<i class="f">println</i>(text);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>big 42
+text 2
+point 5
+other</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Collections and streams</h2>
+  <section class="lesson"><h2>Arrays and lists</h2><p>Arrays have a fixed length. <code>ArrayList</code> grows and is the default choice. <code>List.of</code> makes an unmodifiable list. Generics take only objects, so write <code>List&lt;Integer></code>, not <code>List&lt;int></code>.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">int</i>[] nums = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>};
+<i class="t">Arrays</i>.<i class="f">sort</i>(nums);
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">Arrays</i>.<i class="f">toString</i>(nums) + <i class="s">" "</i> + nums.length);
+<i class="t">List</i>&lt;<i class="t">String</i>> names = <i class="k">new</i> <i class="t">ArrayList</i>&lt;>(<i class="t">List</i>.<i class="f">of</i>(<i class="s">"Binh"</i>, <i class="s">"An"</i>));
+names.<i class="f">add</i>(<i class="s">"Chi"</i>);
+names.<i class="f">sort</i>(<i class="t">Comparator</i>.<i class="f">naturalOrder</i>());
+names.<i class="f">removeIf</i>(s -> s.<i class="f">startsWith</i>(<i class="s">"B"</i>));
+<i class="t">System</i>.out.<i class="f">println</i>(names + <i class="s">" "</i> + names.<i class="f">get</i>(<i class="n">0</i>) + <i class="s">" "</i> + names.<i class="f">size</i>());</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[1, 2, 3] 3
+[An, Chi] An 2</samp></pre></figure></section><section class="lesson"><h2>Maps and sets</h2><p><code>HashMap</code> and <code>HashSet</code> are fast but unordered. <code>LinkedHashMap</code> keeps insertion order and <code>TreeMap</code> sorts by key. Your own classes need <code>equals</code> and <code>hashCode</code> to act as keys; a <code>record</code> has both.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="t">Map</i>&lt;<i class="t">String</i>, <i class="t">Integer</i>> count = <i class="k">new</i> <i class="t">TreeMap</i>&lt;>();
+<i class="k">for</i> (<i class="t">String</i> w : <i class="s">"to be or not to be"</i>.<i class="f">split</i>(<i class="s">" "</i>)) count.<i class="f">merge</i>(w, <i class="n">1</i>, <i class="t">Integer</i>::sum);
+<i class="t">System</i>.out.<i class="f">println</i>(count + <i class="s">" "</i> + count.<i class="f">getOrDefault</i>(<i class="s">"xyz"</i>, <i class="n">0</i>));
+<i class="k">for</i> (<i class="k">var</i> e : count.<i class="f">entrySet</i>()) <i class="t">System</i>.out.<i class="f">print</i>(e.<i class="f">getKey</i>() + <i class="s">"="</i> + e.<i class="f">getValue</i>() + <i class="s">";"</i>);
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="k">new</i> <i class="t">HashSet</i>&lt;>(<i class="t">List</i>.<i class="f">of</i>(<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>)).<i class="f">contains</i>(<i class="n">2</i>));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{be=2, not=1, or=1, to=2} 0
+be=2;not=1;or=1;to=2;true</samp></pre></figure></section><section class="lesson"><h2>Streams</h2><p>A declarative pipeline over data: <code>filter</code> and <code>map</code> do nothing until a final step such as <code>toList</code> or <code>sum</code>. Each stream works once. Don't modify outside variables inside it.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">record</i> <i class="f">Item</i>(<i class="t">String</i> name, <i class="t">String</i> <i class="k">type</i>, <i class="k">double</i> price) {}
+<i class="k">var</i> items = <i class="t">List</i>.<i class="f">of</i>(<i class="k">new</i> <i class="f">Item</i>(<i class="s">"pen"</i>, <i class="s">"office"</i>, <i class="n">2</i>), <i class="k">new</i> <i class="f">Item</i>(<i class="s">"lamp"</i>, <i class="s">"home"</i>, <i class="n">30</i>), <i class="k">new</i> <i class="f">Item</i>(<i class="s">"desk"</i>, <i class="s">"office"</i>, <i class="n">90</i>));
+<i class="t">System</i>.out.<i class="f">println</i>(items.<i class="f">stream</i>().<i class="f">filter</i>(i -> i.<i class="f">price</i>() > <i class="n">10</i>).<i class="f">map</i>(<i class="t">Item</i>::name).<i class="f">toList</i>());
+<i class="t">System</i>.out.<i class="f">println</i>(items.<i class="f">stream</i>().<i class="f">mapToDouble</i>(<i class="t">Item</i>::price).<i class="f">sum</i>());
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="k">new</i> <i class="t">TreeMap</i>&lt;>(items.<i class="f">stream</i>().<i class="f">collect</i>(
+    <i class="t">Collectors</i>.<i class="f">groupingBy</i>(<i class="t">Item</i>::<i class="k">type</i>, <i class="t">Collectors</i>.<i class="f">counting</i>()))));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[lamp, desk]
+122.0
+{home=1, office=2}</samp></pre></figure></section><section class="lesson"><h2>Grouping and sorting</h2><p><code>Collectors.groupingBy</code> groups by a key and can count or sum at once. <code>Comparator</code> chains several rules and reads almost like a sentence. <code>merge</code> is the neatest way to count in a <code>Map</code>.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.util.*;
+<i class="k">import</i> java.util.stream.<i class="t">Collectors</i>;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="k">var</i> trips = <i class="k">new</i> <i class="t">ArrayList</i>&lt;>(<i class="t">List</i>.<i class="f">of</i>(
+            <i class="k">new</i> <i class="f">Trip</i>(<i class="s">"Nara"</i>, <i class="n">1</i>), <i class="k">new</i> <i class="f">Trip</i>(<i class="s">"Osaka"</i>, <i class="n">3</i>), <i class="k">new</i> <i class="f">Trip</i>(<i class="s">"Kyoto"</i>, <i class="n">3</i>)));
+        trips.<i class="f">sort</i>(<i class="t">Comparator</i>.<i class="f">comparingInt</i>(<i class="t">Trip</i>::days).<i class="f">reversed</i>().<i class="f">thenComparing</i>(<i class="t">Trip</i>::city));
+        <i class="t">System</i>.out.<i class="f">println</i>(trips.<i class="f">stream</i>().<i class="f">map</i>(<i class="t">Trip</i>::city).<i class="f">toList</i>());
+        <i class="t">Map</i>&lt;<i class="t">Integer</i>, <i class="t">Long</i>> count = trips.<i class="f">stream</i>()
+            .<i class="f">collect</i>(<i class="t">Collectors</i>.<i class="f">groupingBy</i>(<i class="t">Trip</i>::days, <i class="t">TreeMap</i>::<i class="k">new</i>, <i class="t">Collectors</i>.<i class="f">counting</i>()));
+        <i class="t">System</i>.out.<i class="f">println</i>(count);
+        <i class="k">var</i> letters = <i class="k">new</i> <i class="t">TreeMap</i>&lt;<i class="t">Character</i>, <i class="t">Integer</i>>();
+        <i class="k">for</i> (<i class="k">char</i> c : <i class="s">"banana"</i>.<i class="f">toCharArray</i>()) letters.<i class="f">merge</i>(c, <i class="n">1</i>, <i class="t">Integer</i>::sum);
+        <i class="t">System</i>.out.<i class="f">println</i>(letters);
+    }
+}
+<i class="k">record</i> <i class="f">Trip</i>(<i class="t">String</i> city, <i class="k">int</i> days) {}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[Kyoto, Osaka, Nara]
+{1=1, 3=2}
+{a=3, b=1, n=2}</samp></pre></figure></section><section class="lesson"><h2>Queues, stacks, priorities</h2><p><code>ArrayDeque</code> works as both a queue and a stack, faster than the old <code>Stack</code> and <code>LinkedList</code>. <code>PriorityQueue</code> always gives the smallest item; printing it directly does not show sorted order.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.util.*;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="k">var</i> line = <i class="k">new</i> <i class="t">ArrayDeque</i>&lt;<i class="t">String</i>>(<i class="t">List</i>.<i class="f">of</i>(<i class="s">"An"</i>, <i class="s">"Binh"</i>));
+        line.<i class="f">addLast</i>(<i class="s">"Chi"</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>(line.<i class="f">pollFirst</i>() + <i class="s">" "</i> + line);
+        <i class="k">var</i> undo = <i class="k">new</i> <i class="t">ArrayDeque</i>&lt;<i class="t">String</i>>();
+        undo.<i class="f">push</i>(<i class="s">"type"</i>);
+        undo.<i class="f">push</i>(<i class="s">"delete"</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>(undo.<i class="f">pop</i>());
+        <i class="k">var</i> jobs = <i class="k">new</i> <i class="t">PriorityQueue</i>&lt;<i class="t">Integer</i>>(<i class="t">Comparator</i>.<i class="f">reverseOrder</i>());
+        jobs.<i class="f">addAll</i>(<i class="t">List</i>.<i class="f">of</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">1</i>));
+        <i class="k">while</i> (!jobs.<i class="f">isEmpty</i>()) <i class="t">System</i>.out.<i class="f">print</i>(jobs.<i class="f">poll</i>() + <i class="s">" "</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>();
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An [Binh, Chi]
+delete
+9 3 1</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Object-oriented programming</h2>
+  <section class="lesson"><h2>Classes and encapsulation</h2><p>Keep fields <code>private</code> and expose only the methods needed. <code>static</code> belongs to the class, not to an object. A file holds one <code>public</code> class and must share its name.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">static</i> <i class="k">class</i> <i class="t">Account</i> {
+    <i class="k">private</i> <i class="k">static</i> <i class="k">int</i> created = <i class="n">0</i>;
+    <i class="k">private</i> <i class="k">final</i> <i class="t">String</i> owner;
+    <i class="k">private</i> <i class="k">long</i> balance;
+    <i class="f">Account</i>(<i class="t">String</i> owner) { <i class="k">this</i>.owner = owner; created++; }
+    <i class="k">void</i> <i class="f">deposit</i>(<i class="k">long</i> amount) {
+        <i class="k">if</i> (amount &lt;= <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> <i class="f">IllegalArgumentException</i>(<i class="s">"amount must be positive"</i>);
+        balance += amount;
+    }
+    <i class="k">long</i> <i class="f">balance</i>() { <i class="k">return</i> balance; }
+    @<i class="t">Override</i> <i class="k">public</i> <i class="t">String</i> <i class="f">toString</i>() { <i class="k">return</i> owner + <i class="s">": "</i> + balance; }
+}
+<i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+    <i class="k">var</i> acc = <i class="k">new</i> <i class="f">Account</i>(<i class="s">"An"</i>);
+    acc.<i class="f">deposit</i>(<i class="n">50</i>);
+    <i class="t">System</i>.out.<i class="f">println</i>(acc + <i class="s">" "</i> + acc.<i class="f">balance</i>() + <i class="s">" "</i> + <i class="t">Account</i>.created);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An: 50 50 1</samp></pre></figure></section><section class="lesson"><h2>Inheritance and interfaces</h2><p>A class extends one class but can implement many <code>interface</code>s. Prefer interfaces and composition over deep inheritance. An <code>abstract</code> class is incomplete and can't be instantiated.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Shape</i> {
+    <i class="k">double</i> <i class="f">area</i>();
+    <i class="k">default</i> <i class="t">String</i> <i class="f">info</i>() { <i class="k">return</i> <i class="f">getClass</i>().<i class="f">getSimpleName</i>() + <i class="s">" "</i> + <i class="f">area</i>(); }
+}
+<i class="k">static</i> <i class="k">class</i> <i class="t">Square</i> <i class="k">implements</i> <i class="t">Shape</i> {
+    <i class="k">final</i> <i class="k">double</i> side;
+    <i class="f">Square</i>(<i class="k">double</i> side) { <i class="k">this</i>.side = side; }
+    <i class="k">public</i> <i class="k">double</i> <i class="f">area</i>() { <i class="k">return</i> side * side; }
+}
+<i class="k">static</i> <i class="k">class</i> <i class="t">Room</i> <i class="k">extends</i> <i class="t">Square</i> {
+    <i class="f">Room</i>(<i class="k">double</i> side) { <i class="f">super</i>(side); }
+    @<i class="t">Override</i> <i class="k">public</i> <i class="t">String</i> <i class="f">info</i>() { <i class="k">return</i> <i class="s">"Room: "</i> + <i class="k">super</i>.<i class="f">info</i>(); }
+}
+<i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+    <i class="k">for</i> (<i class="t">Shape</i> s : <i class="t">List</i>.<i class="f">of</i>(<i class="k">new</i> <i class="f">Square</i>(<i class="n">2</i>), <i class="k">new</i> <i class="f">Room</i>(<i class="n">3</i>))) <i class="t">System</i>.out.<i class="f">println</i>(s.<i class="f">info</i>());
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Square 4.0
+Room: Room 9.0</samp></pre></figure></section><section class="lesson"><h2>record, enum, sealed</h2><p>A <code>record</code> is an immutable data class with a generated constructor, <code>equals</code> and <code>toString</code>. An <code>enum</code> is a fixed set of values that can carry data. <code>sealed</code> limits who may implement an interface, so <code>switch</code> can check that every case is handled.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Level</i> { <i class="f">LOW</i>(<i class="n">1</i>), <i class="f">HIGH</i>(<i class="n">5</i>); <i class="k">final</i> <i class="k">int</i> weight; <i class="f">Level</i>(<i class="k">int</i> w) { weight = w; } }
+<i class="k">sealed</i> <i class="k">interface</i> <i class="t">Result</i> <i class="k">permits</i> <i class="t">Ok</i>, <i class="t">Err</i> {}
+<i class="k">record</i> <i class="f">Ok</i>(<i class="t">String</i> data) <i class="k">implements</i> <i class="t">Result</i> {}
+<i class="k">record</i> <i class="f">Err</i>(<i class="k">int</i> code) <i class="k">implements</i> <i class="t">Result</i> {}
+<i class="k">static</i> <i class="t">String</i> <i class="f">show</i>(<i class="t">Result</i> r) {
+    <i class="k">return</i> <i class="k">switch</i> (r) {              <i class="c">// no default needed</i>
+        <i class="k">case</i> <i class="t">Ok</i> ok -> <i class="s">"ok "</i> + ok.<i class="f">data</i>();
+        <i class="k">case</i> <i class="t">Err</i> err -> <i class="s">"error "</i> + err.<i class="f">code</i>();
+    };
+}
+<i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+    <i class="t">System</i>.out.<i class="f">println</i>(<i class="f">show</i>(<i class="k">new</i> <i class="f">Ok</i>(<i class="s">"map"</i>)) + <i class="s">", "</i> + <i class="f">show</i>(<i class="k">new</i> <i class="f">Err</i>(<i class="n">404</i>)));
+    <i class="t">System</i>.out.<i class="f">println</i>(<i class="k">new</i> <i class="f">Ok</i>(<i class="s">"a"</i>).<i class="f">equals</i>(<i class="k">new</i> <i class="f">Ok</i>(<i class="s">"a"</i>)) + <i class="s">" "</i> + <i class="k">new</i> <i class="f">Ok</i>(<i class="s">"a"</i>) + <i class="s">" "</i> + <i class="t">Level</i>.HIGH.weight);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>ok map, error 404
+true Ok[data=a] 5</samp></pre></figure></section><section class="lesson"><h2>Generics and lambdas</h2><p>Generics let one class or method work with many types while still being checked at compile time; the types are erased at runtime. A lambda is shorthand for an interface with exactly one method, such as <code>Function</code>, <code>Predicate</code> or <code>Supplier</code>.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">static</i> &lt;T <i class="k">extends</i> <i class="t">Comparable</i>&lt;T>> T <i class="f">max</i>(<i class="t">List</i>&lt;T> list) {
+    T best = list.<i class="f">get</i>(<i class="n">0</i>);
+    <i class="k">for</i> (T x : list) <i class="k">if</i> (x.<i class="f">compareTo</i>(best) > <i class="n">0</i>) best = x;
+    <i class="k">return</i> best;
+}
+<i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+    <i class="t">System</i>.out.<i class="f">println</i>(<i class="f">max</i>(<i class="t">List</i>.<i class="f">of</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>)) + <i class="s">" "</i> + <i class="f">max</i>(<i class="t">List</i>.<i class="f">of</i>(<i class="s">"a"</i>, <i class="s">"c"</i>, <i class="s">"b"</i>)));
+    <i class="t">Function</i>&lt;<i class="t">Integer</i>, <i class="t">Integer</i>> twice = x -> x * <i class="n">2</i>;
+    <i class="t">Predicate</i>&lt;<i class="t">String</i>> empty = <i class="t">String</i>::isEmpty;
+    <i class="t">System</i>.out.<i class="f">println</i>(twice.<i class="f">andThen</i>(x -> x + <i class="n">1</i>).<i class="f">apply</i>(<i class="n">5</i>) + <i class="s">" "</i> + empty.<i class="f">negate</i>().<i class="f">test</i>(<i class="s">"x"</i>));
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>9 c
+11 true</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Errors, files, threads</h2>
+  <section class="lesson"><h2>Exceptions</h2><p>Checked exceptions such as <code>IOException</code> must be caught or declared with <code>throws</code>; unchecked ones such as <code>IllegalArgumentException</code> needn't be. <code>try</code> with parentheses closes resources afterwards, even on failure. Never catch <code>Exception</code> and ignore it.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">static</i> <i class="k">class</i> <i class="t">Conn</i> <i class="k">implements</i> <i class="t">AutoCloseable</i> {
+    <i class="k">void</i> <i class="f">send</i>(<i class="t">String</i> s) { <i class="k">if</i> (s.<i class="f">isEmpty</i>()) <i class="k">throw</i> <i class="k">new</i> <i class="f">IllegalStateException</i>(<i class="s">"empty"</i>); <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"sent "</i> + s); }
+    <i class="k">public</i> <i class="k">void</i> <i class="f">close</i>() { <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"closed"</i>); }
+}
+<i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+    <i class="k">try</i> (<i class="k">var</i> c = <i class="k">new</i> <i class="f">Conn</i>()) {
+        c.<i class="f">send</i>(<i class="s">"a"</i>);
+        c.<i class="f">send</i>(<i class="s">""</i>);
+    } <i class="k">catch</i> (<i class="t">IllegalStateException</i> e) {
+        <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"error: "</i> + e.<i class="f">getMessage</i>());
+    } <i class="k">finally</i> {
+        <i class="t">System</i>.out.<i class="f">println</i>(<i class="s">"done"</i>);
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>sent a
+closed
+error: empty
+done</samp></pre></figure></section><section class="lesson"><h2>Reading and writing files</h2><p>Use <code>Path</code> and <code>Files</code> from <code>java.nio.file</code>; the default is UTF-8. For large files stream lines with <code>Files.lines</code> inside a <code>try</code> so it closes.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="t">Path</i> file = <i class="t">Files</i>.<i class="f">createTempFile</i>(<i class="s">"notes"</i>, <i class="s">".txt"</i>);
+<i class="t">Files</i>.<i class="f">writeString</i>(file, <i class="s">"line 1\nline 2\n"</i>);
+<i class="t">Files</i>.<i class="f">writeString</i>(file, <i class="s">"line 3\n"</i>, <i class="t">StandardOpenOption</i>.APPEND);
+<i class="k">try</i> (<i class="k">var</i> lines = <i class="t">Files</i>.<i class="f">lines</i>(file)) {
+    <i class="t">System</i>.out.<i class="f">println</i>(lines.<i class="f">filter</i>(l -> !l.<i class="f">endsWith</i>(<i class="s">"2"</i>)).<i class="f">toList</i>());
+}
+<i class="t">Files</i>.<i class="f">delete</i>(file);
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">Files</i>.<i class="f">exists</i>(file));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[line 1, line 3]
+false</samp></pre></figure></section><section class="lesson"><h2>Threads and virtual threads</h2><p>Don't create threads by hand; give work to an <code>ExecutorService</code>. Virtual threads (Java 21) are light enough to create by the hundred thousand and suit I/O waits. Protect shared data with <code>synchronized</code>, <code>AtomicInteger</code> or the collections in <code>java.util.concurrent</code>.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">var</i> total = <i class="k">new</i> java.util.concurrent.atomic.<i class="f">AtomicInteger</i>();
+<i class="k">try</i> (<i class="k">var</i> pool = <i class="t">Executors</i>.<i class="f">newVirtualThreadPerTaskExecutor</i>()) {
+    <i class="t">Future</i>&lt;<i class="t">String</i>> f = pool.<i class="f">submit</i>(() -> { <i class="t">Thread</i>.<i class="f">sleep</i>(<i class="n">50</i>); <i class="k">return</i> <i class="s">"loaded"</i>; });
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++) pool.<i class="f">submit</i>(total::incrementAndGet);
+    <i class="t">System</i>.out.<i class="f">println</i>(f.<i class="f">get</i>());
+}
+<i class="t">System</i>.out.<i class="f">println</i>(total.<i class="f">get</i>());
+<i class="t">System</i>.out.<i class="f">println</i>(<i class="t">CompletableFuture</i>.<i class="f">supplyAsync</i>(() -> <i class="n">20</i>).<i class="f">thenApply</i>(x -> x + <i class="n">1</i>).<i class="f">join</i>());</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>loaded
+1000
+21</samp></pre></figure></section><section class="lesson"><h2>CompletableFuture</h2><p>Runs work on another thread and attaches the next step without waiting. <code>thenCombine</code> joins two results and <code>exceptionally</code> supplies a fallback. Since Java 21, plain step-by-step code on virtual threads is often easier to read.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.util.concurrent.<i class="t">CompletableFuture</i>;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">static</i> <i class="k">int</i> <i class="f">price</i>() { <i class="k">return</i> <i class="n">200</i>; }
+    <i class="k">static</i> <i class="k">int</i> <i class="f">broken</i>() { <i class="k">throw</i> <i class="k">new</i> <i class="f">IllegalStateException</i>(<i class="s">"offline"</i>); }
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="k">var</i> price = <i class="t">CompletableFuture</i>.<i class="f">supplyAsync</i>(<i class="t">Main</i>::price);
+        <i class="k">var</i> discount = <i class="t">CompletableFuture</i>.<i class="f">supplyAsync</i>(<i class="t">Main</i>::broken).<i class="f">exceptionally</i>(e -> <i class="n">0</i>);
+        <i class="t">System</i>.out.<i class="f">println</i>(price.<i class="f">thenCombine</i>(discount, (p, d) -> p - d).<i class="f">join</i>());
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>200</samp></pre></figure></section><section class="lesson"><h2>Sharing a counter between threads</h2><p><code>count++</code> is three steps, so two threads can overwrite each other, and <code>HashMap</code> breaks when several threads write. Use <code>AtomicInteger</code>, <code>LongAdder</code> and <code>ConcurrentHashMap</code>. An <code>ExecutorService</code> in a <code>try</code> waits for all its work.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">import</i> java.util.concurrent.*;
+<i class="k">import</i> java.util.concurrent.atomic.<i class="t">AtomicInteger</i>;
+<i class="k">class</i> <i class="t">Main</i> {
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> <i class="f">main</i>(<i class="t">String</i>[] args) {
+        <i class="k">var</i> total = <i class="k">new</i> <i class="f">AtomicInteger</i>();
+        <i class="k">var</i> seen = <i class="k">new</i> <i class="t">ConcurrentHashMap</i>&lt;<i class="t">Integer</i>, <i class="t">Integer</i>>();
+        <i class="k">try</i> (<i class="k">var</i> pool = <i class="t">Executors</i>.<i class="f">newVirtualThreadPerTaskExecutor</i>()) {
+            <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++) {
+                <i class="k">int</i> n = i;
+                pool.<i class="f">submit</i>(() -> {
+                    total.<i class="f">incrementAndGet</i>();
+                    seen.<i class="f">merge</i>(n % <i class="n">3</i>, <i class="n">1</i>, <i class="t">Integer</i>::sum);
+                });
+            }
+        }
+        <i class="t">System</i>.out.<i class="f">println</i>(total + <i class="s">" "</i> + seen);
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1000 {0=334, 1=333, 2=333}</samp></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chapter 6: In real projects</h2>
+  <section class="lesson"><h2>Maven and Gradle</h2><p>The two main build tools fetch libraries from Maven Central, compile, test and package a <code>.jar</code>. Maven uses XML; Gradle uses Kotlin or Groovy and builds faster. Always run the <code>./mvnw</code> or <code>./gradlew</code> wrapper so the whole team uses one version.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>./gradlew build         <i class="c"># compile, test, package</i>
+./gradlew test
+./mvnw <i class="k">package</i>
+java -jar target/app.jar</code></pre></figure></section><section class="lesson"><h2>An API with Spring Boot</h2><p>Spring Boot is the most common choice for Java backends. Annotations declare routes, and Spring creates objects and passes dependencies through the constructor.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">record</i> <i class="f">NewUser</i>(@<i class="t">NotBlank</i> <i class="t">String</i> name) {}
+@<i class="t">RestController</i>
+@<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
+<i class="k">class</i> <i class="t">UserController</i> {
+    <i class="k">private</i> <i class="k">final</i> <i class="t">UserRepository</i> users;
+    <i class="f">UserController</i>(<i class="t">UserRepository</i> users) { <i class="k">this</i>.users = users; }
+    @<i class="f">GetMapping</i>(<i class="s">"/{id}"</i>)
+    <i class="t">User</i> <i class="f">one</i>(@<i class="t">PathVariable</i> <i class="k">long</i> id) {
+        <i class="k">return</i> users.<i class="f">findById</i>(id).<i class="f">orElseThrow</i>(() -> <i class="k">new</i> <i class="f">ResponseStatusException</i>(<i class="t">HttpStatus</i>.NOT_FOUND));
+    }
+    @<i class="t">PostMapping</i>
+    @<i class="f">ResponseStatus</i>(<i class="t">HttpStatus</i>.CREATED)
+    <i class="t">User</i> <i class="f">create</i>(@<i class="t">Valid</i> @<i class="t">RequestBody</i> <i class="t">NewUser</i> body) {
+        <i class="k">return</i> users.<i class="f">save</i>(<i class="k">new</i> <i class="f">User</i>(body.<i class="f">name</i>()));
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Testing with JUnit</h2><p>Each method marked <code>@Test</code> is an independent test. Use Mockito to fake dependencies and Testcontainers when you need a real database.</p><figure><figcaption>Java</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">CartTest</i> {
+    @<i class="t">Test</i>
+    <i class="k">void</i> <i class="f">addsUpPrices</i>() {
+        <i class="k">var</i> cart = <i class="k">new</i> <i class="f">Cart</i>();
+        cart.<i class="f">add</i>(<i class="s">"pen"</i>, <i class="n">2</i>);
+        cart.<i class="f">add</i>(<i class="s">"book"</i>, <i class="n">10</i>);
+        <i class="f">assertEquals</i>(<i class="n">12</i>, cart.<i class="f">total</i>());
+    }
+    @<i class="t">Test</i>
+    <i class="k">void</i> <i class="f">rejectsNegativePrice</i>() {
+        <i class="f">assertThrows</i>(<i class="t">IllegalArgumentException</i>.class, () -> <i class="k">new</i> <i class="f">Cart</i>().<i class="f">add</i>(<i class="s">"x"</i>, -<i class="n">1</i>));
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="cobol.html">Previous station<b>COBOL</b></a><a href="scala.html">Next station<b>Scala</b></a></nav></div>
+</article>
+</body>
+</html>

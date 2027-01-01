@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strapi | Tech map</title>
+  <meta name="description" content="A content store with a door for sites and apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/strapi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/strapi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/strapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Strapi | Tech map">
+  <meta property="og:description" content="A content store with a door for sites and apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/strapi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Strapi</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Strapi</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/strapi.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ストラピ</p>
+      <p class="lead">A content store with a door for sites and apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-strapi">Open this station on the tech map</a> <a href="../ga/strapi.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An open-source headless CMS written in Node.js. Create content types in the admin and Strapi provides REST and GraphQL APIs for sites and apps.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Strapi</a><p>Creating a project; Fetching articles from a site; Extra work on save</p></li></ol></section>
+      <section><h2>How it works</h2><p>When you create a content type, Strapi writes a description file, builds the database table and opens the matching API. Roles decide who can read or edit.</p></section>
+      <section><h2>In practice</h2><p>Create content types on your machine and commit them, since production locks this. The API is closed by default, so open only what you need. Use populate selectively to avoid fetching too much.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Sites and apps sharing content written by editors.</dd></div><div><dt>Avoid it when</dt><dd>Simple blogs: WordPress, or Astro with Markdown.</dd></div><div><dt>Note</dt><dd>Similar tools: Sanity, Contentful, Directus, Payload.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>An API at once, with no backend to write</li><li>Self-hosted, so the data is yours</li><li>Extend it in JavaScript</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You build the front end yourself</li><li>Major upgrades take work</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Headless CMS</dd></div><div><dt>License</dt><dd>MIT (some parts are paid)</dd></div><div><dt>Technical keywords</dt><dd>content type, single type, collection, role, API token, populate, draft, Document Service, plugin, GraphQL</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.strapi.io" target="_blank" rel="noopener">docs.strapi.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Strapi when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wordpress.html"><span class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Pick Strapi when">Your own front end, shared with an app</td><td data-l="Pick WordPress when">A site right away with many themes</td></tr><tr><th scope="row"><a href="supabase.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Pick Strapi when">Editors writing content</td><td data-l="Pick Supabase when">Apps with accounts and user data</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Strapi</h2>
+  <section class="lesson"><h2>Creating a project</h2><p>Open <code>http://localhost:1337/admin</code> to create the admin account.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx create-strapi@latest my-cms
+cd my-cms
+npm run develop</code></pre></figure></section><section class="lesson"><h2>Fetching articles from a site</h2><p>Create a read-only token in Settings. <code>populate</code> also fetches the cover image.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> params = <i class="k">new</i> <i class="f">URLSearchParams</i>({
+  <i class="s">"filters[slug][$eq]"</i>: <i class="s">"hello"</i>,
+  <i class="s">"populate"</i>: <i class="s">"cover"</i>,
+});
+<i class="k">const</i> res = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">`http://localhost:1337/api/articles?${params}`</i>, {
+  headers: { <i class="t">Authorization</i>: <i class="s">`Bearer ${process.env.STRAPI_TOKEN}`</i> },
+});
+<i class="k">if</i> (!res.ok) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(<i class="s">`Strapi: ${res.status}`</i>);
+<i class="k">const</i> { data } = <i class="k">await</i> res.<i class="f">json</i>();
+console.<i class="f">log</i>(data[<i class="n">0</i>]?.title);</code></pre></figure></section><section class="lesson"><h2>Extra work on save</h2><p>Lifecycles run before or after each write. Here the slug comes from the title.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// src/api/article/content-types/article/lifecycles.js</i>
+module.exports = {
+  <i class="f">beforeCreate</i>(event) {
+    <i class="k">const</i> { data } = event.params;
+    <i class="k">if</i> (data.title &amp;&amp; !data.slug) {
+      data.slug = data.title
+        .<i class="f">normalize</i>(<i class="s">"NFD"</i>).<i class="f">replace</i>(/[\u0300-\u036f]/g, <i class="s">""</i>)
+        .<i class="f">toLowerCase</i>().<i class="f">replace</i>(/đ/g, <i class="s">"d"</i>)
+        .<i class="f">replace</i>(/[^a-z0-<i class="n">9</i>]+/g, <i class="s">"-"</i>).<i class="f">replace</i>(/^-|-$/g, <i class="s">""</i>);
+    }
+  },
+};</code></pre></figure></section>
+      <nav class="turn"><a href="webflow.html">Previous station<b>Webflow</b></a><a href="shopify.html">Next station<b>Shopify</b></a></nav></div>
+</article>
+</body>
+</html>

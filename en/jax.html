@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAX | Tech map</title>
+  <meta name="description" content="Maths for AI research that does the calculus for you and runs fast on GPUs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jax.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jax.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jax.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="JAX | Tech map">
+  <meta property="og:description" content="Maths for AI research that does the calculus for you and runs fast on GPUs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jax.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">JAX</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>JAX</h1><img class="logo" src="../icons/jax.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジャックス</p>
+      <p class="lead">Maths for AI research that does the calculus for you and runs fast on GPUs.</p>
+<p class="open-app"><a href="../?lang=en#doc-jax">Open this station on the tech map</a> <a href="../ga/jax.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A NumPy-like API plus function transformations: grad, jit and vmap. XLA compiles for CPU, GPU and TPU. Widely used at Google DeepMind.</p>
+      <section><h2>History</h2><p>Released in 2018 by researchers at Google as a follow-up to Autograd, a library that differentiated NumPy code. Google DeepMind uses JAX for much of its research.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Function transformations</a><p>NumPy on GPU and TPU; grad; jit; vmap</p></li><li><a class="" href="#chuong-2">In practice</a><p>Random numbers; Neural networks with Flax and Optax; Several devices</p></li></ol></section>
+      <section><h2>How it works</h2><p>jit runs a function once with placeholder values to record operations, then XLA optimises and compiles them. The result is reused while shapes and dtypes stay the same.</p></section>
+      <section><h2>In practice</h2><p>Under jit, if and for on array values must use lax.cond and lax.scan. Random numbers need explicit keys. On Windows, GPUs work only through WSL2.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Research, scientific simulation and TPU training.</dd></div><div><dt>Avoid it when</dt><dd>Beginners, or needing many ready models: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast on TPUs and large clusters</li><li>Composable function transformations</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Requires pure functions and immutable arrays</li><li>Fewer ready models than PyTorch</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Composable numerical computing library</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>grad, jit, vmap, XLA, TPU, Flax, Optax</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.jax.dev" target="_blank" rel="noopener">docs.jax.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Stations based on JAX</dt><dd><a href="keras.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick JAX when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick JAX when">You train on TPUs, like pure functions and need transforms such as vmap</td><td data-l="Pick PyTorch when">You need many ready models and easy debugging</td></tr><tr><th scope="row"><a href="tensorflow.html"><span class="code" aria-hidden="true">L<b>15</b></span><span>TensorFlow</span></a></th>
+        <td data-l="Pick JAX when">You do research or scientific computing and like NumPy-style code</td><td data-l="Pick TensorFlow when">You need a mature deployment pipeline and mobile support</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Pick JAX when">You write the maths yourself and control compilation</td><td data-l="Pick Keras when">You want ready-made layers, optimisers and callbacks</td></tr><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Pick JAX when">You need gradients, vmap and XLA compilation for GPUs and TPUs</td><td data-l="Pick NumPy when">You want simple code with in-place updates</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Function transformations</h2>
+  <section class="lesson"><h2>NumPy on GPU and TPU</h2><p><code>jax.numpy</code> closely follows NumPy, but arrays can't be changed: write <code>x.at[0].set(1)</code> instead of <code>x[0] = 1</code>. Floats default to <code>float32</code>. JAX has no GPU support on Windows itself; use WSL2 or Linux.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> jax
+<i class="k">import</i> jax.numpy <i class="k">as</i> jnp
+x = jnp.<i class="f">arange</i>(<i class="n">5.0</i>)
+y = x.at[<i class="n">0</i>].<i class="f">set</i>(<i class="n">10.0</i>)
+<i class="f">print</i>(x, y, jax.<i class="f">devices</i>())</code></pre></figure></section><section class="lesson"><h2>grad</h2><p>Turns a function into one computing its derivative. The function must be pure: it depends only on its arguments and changes nothing outside. <code>value_and_grad</code> returns both.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">loss</i>(w, x, y):
+    <i class="k">return</i> jnp.<i class="f">mean</i>((x @ w - y) ** <i class="n">2</i>)
+gradient = jax.<i class="f">grad</i>(loss)              <i class="c"># with respect to the first argument</i>
+value, g = jax.<i class="f">value_and_grad</i>(loss)(w, x, y)</code></pre></figure></section><section class="lesson"><h2>jit</h2><p>Compiles a function with XLA. The first call is slow, and it recompiles when input shapes change. You can't branch with <code>if</code> on array values; use <code>jnp.where</code> or <code>lax.cond</code>. Call <code>block_until_ready</code> when timing.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>@jax.jit
+<i class="k">def</i> <i class="f">step</i>(w, x, y):
+    <i class="k">return</i> w - <i class="n">0.1</i> * jax.<i class="f">grad</i>(loss)(w, x, y)
+<i class="k">for</i> _ <i class="k">in</i> <i class="f">range</i>(<i class="n">100</i>):
+    w = <i class="f">step</i>(w, x, y)
+w.<i class="f">block_until_ready</i>()</code></pre></figure></section><section class="lesson"><h2>vmap</h2><p>Write a function for one sample and <code>vmap</code> gives a version for a whole batch. <code>in_axes</code> says which arguments have a batch dimension.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">predict</i>(w, sample):
+    <i class="k">return</i> jnp.<i class="f">dot</i>(w, sample)
+batch_predict = jax.<i class="f">vmap</i>(predict, in_axes=(<i class="k">None</i>, <i class="n">0</i>))
+per_sample_grads = jax.<i class="f">vmap</i>(jax.<i class="f">grad</i>(loss_one), in_axes=(<i class="k">None</i>, <i class="n">0</i>, <i class="n">0</i>))(w, xs, ys)</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: In practice</h2>
+  <section class="lesson"><h2>Random numbers</h2><p>There is no global seed. You hold a <code>key</code> and split it for each use; reusing a key gives the same numbers.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>key = jax.random.<i class="f">key</i>(<i class="n">42</i>)
+key, sub = jax.random.<i class="f">split</i>(key)
+w = jax.random.<i class="f">normal</i>(sub, (<i class="n">3</i>,))</code></pre></figure></section><section class="lesson"><h2>Neural networks with Flax and Optax</h2><p>JAX only does the computing. Flax NNX supplies layers, Optax optimisers and Orbax checkpoints.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> optax
+<i class="k">from</i> flax <i class="k">import</i> nnx
+<i class="k">class</i> <i class="f">MLP</i>(nnx.<i class="t">Module</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, rngs: nnx.<i class="t">Rngs</i>):
+        <i class="k">self</i>.a = nnx.<i class="f">Linear</i>(<i class="n">784</i>, <i class="n">128</i>, rngs=rngs)
+        <i class="k">self</i>.b = nnx.<i class="f">Linear</i>(<i class="n">128</i>, <i class="n">10</i>, rngs=rngs)
+    <i class="k">def</i> <i class="f">__call__</i>(<i class="k">self</i>, x):
+        <i class="k">return</i> <i class="k">self</i>.<i class="f">b</i>(nnx.<i class="f">relu</i>(<i class="k">self</i>.<i class="f">a</i>(x)))
+model = <i class="f">MLP</i>(nnx.<i class="f">Rngs</i>(<i class="n">0</i>))
+optimizer = nnx.<i class="f">Optimizer</i>(model, optax.<i class="f">adamw</i>(<i class="n">1e-3</i>), wrt=nnx.<i class="t">Param</i>)
+@nnx.jit
+<i class="k">def</i> <i class="f">train_step</i>(model, optimizer, x, y):
+    <i class="k">def</i> <i class="f">loss_fn</i>(m):
+        <i class="k">return</i> optax.<i class="f">softmax_cross_entropy_with_integer_labels</i>(<i class="f">m</i>(x), y).<i class="f">mean</i>()
+    loss, grads = nnx.<i class="f">value_and_grad</i>(loss_fn)(model)
+    optimizer.<i class="f">update</i>(model, grads)
+    <i class="k">return</i> loss</code></pre></figure></section><section class="lesson"><h2>Several devices</h2><p>Declare how arrays are split across GPUs or TPUs, and <code>jit</code> generates the communication.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">from</i> jax.sharding <i class="k">import</i> <i class="t">NamedSharding</i>, <i class="t">PartitionSpec</i>
+mesh = jax.<i class="f">make_mesh</i>((jax.<i class="f">device_count</i>(),), (<i class="s">"batch"</i>,))
+x = jax.<i class="f">device_put</i>(x, <i class="f">NamedSharding</i>(mesh, <i class="f">PartitionSpec</i>(<i class="s">"batch"</i>)))
+w = <i class="f">step</i>(w, x, y)</code></pre></figure></section>
+      <nav class="turn"><a href="keras.html">Previous station<b>Keras</b></a><a href="huggingface.html">Next station<b>Hugging Face</b></a></nav></div>
+</article>
+</body>
+</html>

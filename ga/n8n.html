@@ -6,9 +6,11 @@
   <title>n8n | Bản đồ công nghệ</title>
   <meta name="description" content="Kéo thả để các app tự làm việc với nhau, cài được trên máy chủ của bạn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/n8n.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/n8n.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/n8n.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="n8n">
+  <meta property="og:title" content="n8n | Bản đồ công nghệ">
   <meta property="og:description" content="Kéo thả để các app tự làm việc với nhau, cài được trên máy chủ của bạn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/n8n.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>n8n</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/n8n-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エヌエイトエヌ</p>
       <p class="lead">Kéo thả để các app tự làm việc với nhau, cài được trên máy chủ của bạn.</p>
-<p class="open-app"><a href="../#doc-n8n">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-n8n">Mở ga này trên bản đồ công nghệ</a> <a href="../en/n8n.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nối các app, API và model AI thành quy trình bằng cách kéo thả từng bước, chỗ nào khó thì viết JavaScript hoặc Python. Tự cài bằng Docker hoặc dùng bản cloud. Có hơn 1.500 tích hợp sẵn.</p>
       <section><h2>Lịch sử</h2><p>Jan Oberhauser làm ra ở Berlin và công bố năm 2019. Tên viết tắt của nodemation, giữa chữ n đầu và n cuối có 8 chữ cái. Từ năm 2022 dùng giấy phép Sustainable Use License.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng n8n</a><p>Chạy thử trên máy; Nhận dữ liệu bằng webhook; Chèn code vào giữa; Đưa AI vào cho đúng chỗ</p></li></ol></section>
@@ -52,7 +54,7 @@ docker run -it --rm --name n8n -p <i class="n">5678</i>:<i class="n">5678</i> \
         <td data-l="Chọn n8n khi">Dựng agent bằng kéo thả, nối nhiều app có sẵn</td><td data-l="Chọn LangChain khi">Viết agent bằng code, nằm trong sản phẩm, cần test</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng n8n</h2>
-<section class="lesson"><h2>Chạy thử trên máy</h2><p>Volume <code>n8n_data</code> giữ quy trình và khóa mã hóa, xóa container vẫn còn. Mở <code>localhost:5678</code> để tạo tài khoản chủ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker volume create n8n_data
+  <section class="lesson"><h2>Chạy thử trên máy</h2><p>Volume <code>n8n_data</code> giữ quy trình và khóa mã hóa, xóa container vẫn còn. Mở <code>localhost:5678</code> để tạo tài khoản chủ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker volume create n8n_data
 docker run -it --rm --name n8n -p <i class="n">5678</i>:<i class="n">5678</i> \
   -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n</code></pre></figure></section><section class="lesson"><h2>Nhận dữ liệu bằng webhook</h2><p>Node Webhook có hai địa chỉ. Địa chỉ test chỉ nghe khi bạn đang bấm chạy thử, địa chỉ thật hoạt động sau khi publish quy trình.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -X POST http://localhost:<i class="n">5678</i>/webhook-test/orders \
   -H <i class="s">"Content-Type: application/json"</i> \

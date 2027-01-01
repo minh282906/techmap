@@ -6,9 +6,11 @@
   <title>dbt | Bản đồ công nghệ</title>
   <meta name="description" content="Công thức nấu: biến dữ liệu thô thành bảng sạch để làm báo cáo.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/dbt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/dbt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/dbt.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="dbt">
+  <meta property="og:title" content="dbt | Bản đồ công nghệ">
   <meta property="og:description" content="Công thức nấu: biến dữ liệu thô thành bảng sạch để làm báo cáo.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/dbt.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>dbt</h1></div>
       <p class="kana" lang="ja">ディービーティー</p>
       <p class="lead">Công thức nấu: biến dữ liệu thô thành bảng sạch để làm báo cáo.</p>
-<p class="open-app"><a href="../#doc-dbt">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-dbt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/dbt.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Viết mỗi bảng là một câu SELECT, dbt lo thứ tự chạy, kiểm tra và tài liệu. Dữ liệu vẫn nằm trong kho như Snowflake, BigQuery, PostgreSQL.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng dbt</a><p>Một bảng là một câu SELECT; Khai báo nguồn và test; Chạy</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hàm ref cho dbt biết bảng nào phụ thuộc bảng nào, từ đó xếp thứ tự chạy. Câu SELECT được bọc thành lệnh tạo bảng hoặc view rồi gửi cho kho dữ liệu chạy.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn dbt khi">Viết các bước biến đổi bằng SQL</td><td data-l="Chọn Apache Airflow khi">Lên lịch và nối mọi loại việc</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng dbt</h2>
-<section class="lesson"><h2>Một bảng là một câu SELECT</h2><p><code>source</code> chỉ bảng thô, <code>ref</code> chỉ bảng dbt khác. Không viết tên bảng thẳng vào câu lệnh.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="c">-- models/staging/stg_orders.sql</i>
+  <section class="lesson"><h2>Một bảng là một câu SELECT</h2><p><code>source</code> chỉ bảng thô, <code>ref</code> chỉ bảng dbt khác. Không viết tên bảng thẳng vào câu lệnh.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="c">-- models/staging/stg_orders.sql</i>
 <i class="k">SELECT</i>
   id AS order_id,
   customer_id,

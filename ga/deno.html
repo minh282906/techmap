@@ -6,9 +6,11 @@
   <title>Deno | Bản đồ công nghệ</title>
   <meta name="description" content="Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/deno.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/deno.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/deno.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Deno">
+  <meta property="og:title" content="Deno | Bản đồ công nghệ">
   <meta property="og:description" content="Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/deno.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Deno</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/denojs/denojs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ディーノ</p>
       <p class="lead">Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.</p>
-<p class="open-app"><a href="../#doc-deno">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-deno">Mở ga này trên bản đồ công nghệ</a> <a href="../en/deno.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Runtime trên V8 viết bằng Rust, chạy TypeScript trực tiếp. Mặc định chặn file, mạng, env cho tới khi được cấp quyền. Có sẵn formatter, linter, test.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Deno</a><p>Quyền; Dependency và task; Công cụ có sẵn</p></li></ol></section>
       <section><h2>Node.js, Deno, Bun: cùng việc, lệnh nào</h2><table class="jobs">
@@ -48,7 +50,7 @@
         <td data-l="Chọn Deno khi">Ưu tiên bảo mật và chuẩn web API</td><td data-l="Chọn Bun khi">Ưu tiên tốc độ và thay thế trực tiếp cho Node.js</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Deno</h2>
-<section class="lesson"><h2>Quyền</h2><p>Mặc định script không đọc được file, mạng hay biến môi trường. Cấp quyền hẹp bằng cờ, thiếu quyền thì Deno hỏi hoặc báo lỗi.</p><figure><figcaption>Deno</figcaption><pre tabindex="0"><code><i class="t">Deno</i>.<i class="f">serve</i>({ port: <i class="n">8000</i> }, <i class="k">async</i> (req) => {
+  <section class="lesson"><h2>Quyền</h2><p>Mặc định script không đọc được file, mạng hay biến môi trường. Cấp quyền hẹp bằng cờ, thiếu quyền thì Deno hỏi hoặc báo lỗi.</p><figure><figcaption>Deno</figcaption><pre tabindex="0"><code><i class="t">Deno</i>.<i class="f">serve</i>({ port: <i class="n">8000</i> }, <i class="k">async</i> (req) => {
   <i class="k">const</i> url = <i class="k">new</i> <i class="f">URL</i>(req.url);
   <i class="k">if</i> (url.pathname === <i class="s">"/note"</i>) <i class="k">return</i> <i class="k">new</i> <i class="f">Response</i>(<i class="k">await</i> <i class="t">Deno</i>.<i class="f">readTextFile</i>(<i class="s">"note.txt"</i>));
   <i class="k">return</i> <i class="k">new</i> <i class="f">Response</i>(<i class="s">"Not found"</i>, { status: <i class="n">404</i> });

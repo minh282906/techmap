@@ -6,9 +6,11 @@
   <title>HashiCorp Vault | Bản đồ công nghệ</title>
   <meta name="description" content="Két sắt có người gác, ai lấy gì đều ghi sổ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vault.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vault.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vault.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="HashiCorp Vault">
+  <meta property="og:title" content="HashiCorp Vault | Bản đồ công nghệ">
   <meta property="og:description" content="Két sắt có người gác, ai lấy gì đều ghi sổ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vault.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>HashiCorp Vault</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vault/vault-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ヴォルト</p>
       <p class="lead">Két sắt có người gác, ai lấy gì đều ghi sổ.</p>
-<p class="open-app"><a href="../#doc-vault">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-vault">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vault.html" lang="en" hreflang="en">English</a></p>
       <p class="what">App hỏi Vault để lấy secret, Vault kiểm tra quyền và ghi lại ai đã lấy. Tạo được mật khẩu database dùng tạm, hết giờ tự hủy.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Vault</a><p>Chạy thử; Cất và lấy secret; Policy cho app</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Dữ liệu lưu xuống đĩa luôn ở dạng mã hóa. Khi khởi động, Vault bị khóa kín cho tới khi đủ số người giữ mảnh khóa mở ra, hoặc dùng khóa của cloud để tự mở.</p></section>
@@ -42,7 +44,7 @@
         <td data-l="Chọn HashiCorp Vault khi">Secret cho máy, cho app</td><td data-l="Chọn Keycloak khi">Tài khoản cho người dùng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Vault</h2>
-<section class="lesson"><h2>Chạy thử</h2><p>Chế độ dev giữ mọi thứ trong RAM. Không dùng cho hệ thống thật.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault server -dev
+  <section class="lesson"><h2>Chạy thử</h2><p>Chế độ dev giữ mọi thứ trong RAM. Không dùng cho hệ thống thật.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault server -dev
 <i class="c"># in another terminal (copy the values it printed)</i>
 <i class="k">export</i> VAULT_ADDR=http://<i class="n">127.0.0.1</i>:<i class="n">8200</i>
 vault status</code></pre></figure></section><section class="lesson"><h2>Cất và lấy secret</h2><p>Dấu <code>-</code> đọc từ bàn phím nên mật khẩu không nằm trong lịch sử lệnh.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault kv put secret/shop/db username=shop password=-

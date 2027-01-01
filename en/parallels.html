@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallels Desktop | Tech map</title>
+  <meta name="description" content="Opens Windows apps right on a Mac.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/parallels.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/parallels.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/parallels.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Parallels Desktop | Tech map">
+  <meta property="og:description" content="Opens Windows apps right on a Mac.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/parallels.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Parallels Desktop</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Parallels Desktop</h1></div>
+      <p class="kana" lang="ja">パラレルス・デスクトップ</p>
+      <p class="lead">Opens Windows apps right on a Mac.</p>
+<p class="open-app"><a href="../?lang=en#doc-parallels">Open this station on the tech map</a> <a href="../ga/parallels.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A paid app for macOS. It downloads and installs the Arm version of Windows 11, then opens Windows apps beside Mac ones. Microsoft officially authorises running Windows on Apple silicon Macs this way.</p>
+      <section><h2>History</h2><p>Launched in 2006, just as Apple moved Macs to Intel chips. The version for Apple silicon arrived in 2021.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Parallels Desktop</a><p>Installing Windows; Controlling it with prlctl</p></li></ol></section>
+      <section><h2>Which virtual machine software</h2><dl><div><dt>Learning, on any computer</dt><dd>VirtualBox. Free, open source and well covered by tutorials.</dd></div><div><dt>Windows, smooth Linux desktop</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, background or scripted</dt><dd>Hyper-V, already included.</dd></div><div><dt>Windows, Linux commands only</dt><dd>WSL, lighter than a full virtual machine.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, opened with virt-manager.</dd></div><div><dt>Mac, needs Windows</dt><dd>Parallels Desktop, paid. VMware Fusion and UTM are free.</dd></div><div><dt>A spare machine as a server</dt><dd>Proxmox VE.</dd></div><div><dt>A team needing identical machines</dt><dd>Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>On Apple silicon the guest must be the Arm version of Windows or Linux, because the CPU runs its instructions directly. Windows apps built for x86 still open, as Windows 11 translates them.</p></section>
+      <section><h2>In practice</h2><p>Drivers and game anti-cheat software built for x86 usually fail. Check your important apps with the trial before buying.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You have a Mac but need Windows apps or website testing.</dd></div><div><dt>Avoid it when</dt><dd>You only need Linux on a Mac: UTM is free, or OrbStack.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Installs Windows almost by clicking alone</li><li>Windows apps mix with Mac apps</li><li>Fast graphics</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Yearly fee, with the Windows licence sold separately</li><li>macOS only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Desktop hypervisor (macOS)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Coherence, Parallels Tools, prlctl, Windows on Arm, Apple silicon, Pro Edition, snapshot</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.parallels.com/" target="_blank" rel="noopener">docs.parallels.com/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Parallels Desktop when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vmware.html"><span class="code" aria-hidden="true">C<b>22</b></span><span>VMware Workstation</span></a></th>
+        <td data-l="Pick Parallels Desktop when">A Mac that needs smooth, easy Windows</td><td data-l="Pick VMware Workstation when">Windows, Linux, or a Mac without paying</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Parallels Desktop</h2>
+  <section class="lesson"><h2>Installing Windows</h2><p>Parallels downloads the Arm version of Windows 11 from Microsoft.</p><figure><figcaption>Parallels Desktop</figcaption><pre tabindex="0"><code>File > New > Get Windows 11 from Microsoft
+View > Enter Coherence    Windows apps beside Mac apps</code></pre></figure></section><section class="lesson"><h2>Controlling it with prlctl</h2><p>Useful for testing on Windows from a Mac script.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>prlctl list --all
+prlctl start <i class="s">"Windows 11"</i>
+prlctl snapshot <i class="s">"Windows 11"</i> --name clean
+prlctl exec <i class="s">"Windows 11"</i> cmd /c ver
+prlctl stop <i class="s">"Windows 11"</i></code></pre></figure></section>
+      <nav class="turn"><a href="qemu.html">Previous station<b>QEMU/KVM</b></a></nav></div>
+</article>
+</body>
+</html>

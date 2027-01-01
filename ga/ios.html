@@ -6,9 +6,11 @@
   <title>iOS | Bản đồ công nghệ</title>
   <meta name="description" content="Hệ điều hành của iPhone.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ios.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ios.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ios.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="iOS">
+  <meta property="og:title" content="iOS | Bản đồ công nghệ">
   <meta property="og:description" content="Hệ điều hành của iPhone.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ios.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>iOS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apple/apple-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アイオーエス</p>
       <p class="lead">Hệ điều hành của iPhone.</p>
-<p class="open-app"><a href="../#doc-ios">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-ios">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ios.html" lang="en" hreflang="en">English</a></p>
       <p class="what">App chạy trong sandbox, bắt buộc code signing và provisioning profile. Quyền khai báo qua entitlement và Info.plist. Background execution giới hạn chặt.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Nền tảng iOS</a><p>Sandbox và quyền; Lưu dữ liệu; Chạy nền và thử nghiệm</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>App chạy trong sandbox, chỉ truy cập được vùng dữ liệu của mình và phải xin quyền cho camera, vị trí. Mọi app phải được ký, provisioning profile quy định app nào chạy trên thiết bị nào. Hoạt động nền bị giới hạn rất chặt.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn iOS khi">Người dùng sẵn sàng trả tiền, ít loại thiết bị phải test</td><td data-l="Chọn Android khi">Cần nhiều phân khúc máy, phân phối ngoài store, phí đăng ký thấp</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Nền tảng iOS</h2>
-<section class="lesson"><h2>Sandbox và quyền</h2><p>Mỗi app chỉ thấy thư mục của mình. Dùng camera, vị trí phải có lời giải thích trong <code>Info.plist</code>, thiếu là app bị tắt ngay khi gọi.</p><figure><figcaption>iOS</figcaption><pre tabindex="0"><code>&lt;key>NSCameraUsageDescription&lt;/key>
+  <section class="lesson"><h2>Sandbox và quyền</h2><p>Mỗi app chỉ thấy thư mục của mình. Dùng camera, vị trí phải có lời giải thích trong <code>Info.plist</code>, thiếu là app bị tắt ngay khi gọi.</p><figure><figcaption>iOS</figcaption><pre tabindex="0"><code>&lt;key>NSCameraUsageDescription&lt;/key>
 &lt;string><i class="t">Scan</i> product barcodes&lt;/string></code></pre></figure><figure><figcaption>iOS</figcaption><pre tabindex="0"><code><i class="k">let</i> granted = <i class="k">await</i> AVCaptureDevice.<i class="f">requestAccess</i>(for: .video)</code></pre></figure></section><section class="lesson"><h2>Lưu dữ liệu</h2><p>Token để trong Keychain, thiết lập nhỏ để trong UserDefaults, file tạo lại được để trong Caches vì hệ thống có thể xóa.</p><figure><figcaption>iOS</figcaption><pre tabindex="0"><code><i class="k">let</i> query: [<i class="t">String</i>: <i class="t">Any</i>] = [
     kSecClass <i class="k">as</i> <i class="t">String</i>: kSecClassGenericPassword,
     kSecAttrAccount <i class="k">as</i> <i class="t">String</i>: <i class="s">"token"</i>,

@@ -6,9 +6,11 @@
   <title>IIS | Bản đồ công nghệ</title>
   <meta name="description" content="Web server của Windows.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/iis.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/iis.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/iis.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="IIS">
+  <meta property="og:title" content="IIS | Bản đồ công nghệ">
   <meta property="og:description" content="Web server của Windows.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/iis.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>IIS</h1></div>
       <p class="kana" lang="ja">アイアイエス</p>
       <p class="lead">Web server của Windows.</p>
-<p class="open-app"><a href="../#doc-iis">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-iis">Mở ga này trên bản đồ công nghệ</a> <a href="../en/iis.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Của Microsoft, bật lên là dùng, quản lý bằng cửa sổ. Hợp chạy ASP.NET và web nội bộ đăng nhập bằng tài khoản Windows.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng IIS</a><p>Bật IIS và tạo web; web.config; Đưa app ASP.NET Core lên</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Phần nhận kết nối nằm trong nhân Windows (HTTP.sys). Mỗi application pool là một tiến trình riêng, một web hỏng không kéo web khác theo.</p></section>
@@ -42,7 +44,7 @@
         <td data-l="Chọn IIS khi">Windows Server, ASP.NET, tài khoản công ty</td><td data-l="Chọn Nginx khi">Linux, web mới, nhiều kết nối</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng IIS</h2>
-<section class="lesson"><h2>Bật IIS và tạo web</h2><p>Chạy PowerShell bằng quyền quản trị, trên Windows Server.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Install</i>-<i class="t">WindowsFeature</i> <i class="t">Web</i>-<i class="t">Server</i> -<i class="t">IncludeManagementTools</i>
+  <section class="lesson"><h2>Bật IIS và tạo web</h2><p>Chạy PowerShell bằng quyền quản trị, trên Windows Server.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Install</i>-<i class="t">WindowsFeature</i> <i class="t">Web</i>-<i class="t">Server</i> -<i class="t">IncludeManagementTools</i>
 <i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> C:\sites\shop
 <i class="t">New</i>-<i class="t">WebAppPool</i> -<i class="t">Name</i> shop
 <i class="t">New</i>-<i class="t">Website</i> -<i class="t">Name</i> shop -<i class="t">PhysicalPath</i> C:\sites\shop -<i class="t">ApplicationPool</i> shop -<i class="t">Port</i> <i class="n">8080</i>

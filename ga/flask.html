@@ -6,9 +6,11 @@
   <title>Flask | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung Python rất nhỏ, cần gì thì tự gắn thêm.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/flask.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/flask.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/flask.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Flask">
+  <meta property="og:title" content="Flask | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung Python rất nhỏ, cần gì thì tự gắn thêm.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/flask.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Flask</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/flask/flask-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">フラスク</p>
       <p class="lead">Bộ khung Python rất nhỏ, cần gì thì tự gắn thêm.</p>
-<p class="open-app"><a href="../#doc-flask">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-flask">Mở ga này trên bản đồ công nghệ</a> <a href="../en/flask.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Lõi tối giản gồm routing và template Jinja trên Werkzeug. Database, auth, form chọn qua extension.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Flask</a><p>Route và template; create_app và blueprint; Test và chạy thật</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi request tạo application context và request context, nên biến request, g dùng được như toàn cục mà vẫn tách theo request. Blueprint chia app thành module.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Flask khi">Trang render bằng Jinja, hoặc dùng extension Flask sẵn có</td><td data-l="Chọn FastAPI khi">API mới, cần async và kiểm tra dữ liệu tự động</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Flask</h2>
-<section class="lesson"><h2>Route và template</h2><p>Jinja tự escape biến nên chống XSS mặc định. <code>request</code> là của riêng từng request dù trông như biến toàn cục.</p><figure><figcaption>Flask</figcaption><pre tabindex="0"><code><i class="k">from</i> flask <i class="k">import</i> <i class="t">Flask</i>, abort, redirect, render_template, request, url_for
+  <section class="lesson"><h2>Route và template</h2><p>Jinja tự escape biến nên chống XSS mặc định. <code>request</code> là của riêng từng request dù trông như biến toàn cục.</p><figure><figcaption>Flask</figcaption><pre tabindex="0"><code><i class="k">from</i> flask <i class="k">import</i> <i class="t">Flask</i>, abort, redirect, render_template, request, url_for
 app = <i class="f">Flask</i>(__name__)
 @app.<i class="f">get</i>(<i class="s">"/posts/&lt;int:post_id>"</i>)
 <i class="k">def</i> <i class="f">show</i>(post_id):

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pandas | Tech map</title>
+  <meta name="description" content="Excel inside Python: filter, combine and calculate tables with code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pandas.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pandas.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pandas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="pandas | Tech map">
+  <meta property="og:description" content="Excel inside Python: filter, combine and calculate tables with code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pandas.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">pandas</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pandas</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pandas/pandas-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パンダス</p>
+      <p class="lead">Excel inside Python: filter, combine and calculate tables with code.</p>
+<p class="open-app"><a href="../?lang=en#doc-pandas">Open this station on the tech map</a> <a href="../ga/pandas.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">DataFrames with named columns and an index read CSV, Excel, SQL and Parquet. Filtering, grouping, joining and time series take a few lines.</p>
+      <section><h2>History</h2><p>Wes McKinney began it in 2008 at the investment firm AQR and open-sourced it in 2009. The name comes from "panel data", a term in econometrics.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Tables</a><p>Series and DataFrame; Reading and writing; Selecting rows and columns</p></li><li><a class="" href="#chuong-2">Cleaning and transforming</a><p>New columns; Missing and duplicate data; Text and dates</p></li><li><a class="" href="#chuong-3">Grouping and joining</a><p>groupby; merge and concat; Pivot tables</p></li><li><a class="" href="#chuong-4">Performance</a><p>Large data</p></li><li><a class="" href="#chuong-5">Reading AI-written code</a><p>merge adds rows; Lost leading zeros; Silently skipped values</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each column is stored separately in NumPy or Arrow arrays. Operations align on the index, so adding Series with different indices gives NaN. Copy-on-write is the default since version 3.</p></section>
+      <section><h2>In practice</h2><p>Avoid row-wise apply and use whole-column operations. Declare dtypes when reading files, and save Parquet instead of CSV to keep types.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Cleaning, exploring and summarising data.</dd></div><div><dt>Avoid it when</dt><dd>Data beyond RAM, or speed needs: Polars, DuckDB or Spark.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Concise table operations reading nearly any format</li><li>Works well with scikit-learn and matplotlib</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Data must fit in RAM</li><li>Mostly single-threaded</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Tabular data analysis library</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>DataFrame, Series, groupby, merge, time series, Parquet, Arrow</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pandas.pydata.org" target="_blank" rel="noopener">pandas.pydata.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use pandas to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Use pandas to">Work on tables with named columns, mixed types and dates</td><td data-l="Use NumPy to">Compute on number arrays: linear algebra, images, signals</td></tr><tr><th scope="row"><a href="matplotlib.html"><span class="code" aria-hidden="true">L<b>05</b></span><span>Matplotlib</span></a></th>
+        <td data-l="Use pandas to">Loading, filtering and computing tables</td><td data-l="Use Matplotlib to">Turning the results into charts</td></tr><tr><th scope="row"><a href="seaborn.html"><span class="code" aria-hidden="true">L<b>06</b></span><span>Seaborn</span></a></th>
+        <td data-l="Use pandas to">Loading, filtering and shaping the table</td><td data-l="Use Seaborn to">Drawing straight from that table</td></tr><tr><th scope="row"><a href="csv.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>40</b></span><span>CSV</span></a></th>
+        <td data-l="Use pandas to">read, filter and calculate with it</td><td data-l="Use CSV to">store and pass on the table</td></tr><tr><th scope="row"><a href="jupyter.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>15</b></span><span>Jupyter</span></a></th>
+        <td data-l="Use pandas to">Loading, filtering and computing on tables of data</td><td data-l="Use Jupyter to">Writing and running code step by step and seeing results</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick pandas when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="polars.html"><span class="code" aria-hidden="true">L<b>08</b></span><span>Polars</span></a></th>
+        <td data-l="Pick pandas when">Small data and a wide choice of add-ons</td><td data-l="Pick Polars when">Large data and new code</td></tr><tr><th scope="row"><a href="duckdb.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick pandas when">You reshape data step by step in Python</td><td data-l="Pick DuckDB when">You know SQL or the file exceeds memory</td></tr><tr><th scope="row"><a href="spark.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a></th>
+        <td data-l="Pick pandas when">Data that fits in memory</td><td data-l="Pick Apache Spark when">Data too big for one machine</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Tables</h2>
+  <section class="lesson"><h2>Series and DataFrame</h2><p>A <code>DataFrame</code> is a table, each column is a <code>Series</code> with its own type, and rows carry an index label. <code>head</code>, <code>info</code> and <code>describe</code> are the first three commands on new data.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({
+    <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>],
+    <i class="s">"month"</i>: [<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>, <i class="n">2</i>],
+    <i class="s">"sales"</i>: [<i class="n">10</i>, <i class="n">25</i>, <i class="n">14</i>, <i class="n">31</i>],
+})
+<i class="f">print</i>(df.<i class="f">head</i>(<i class="n">2</i>))
+<i class="f">print</i>(df.shape, df.dtypes.<i class="f">to_dict</i>())
+<i class="f">print</i>(df[<i class="s">"sales"</i>].<i class="f">describe</i>()[[<i class="s">"mean"</i>, <i class="s">"min"</i>, <i class="s">"max"</i>]])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>    city  month  sales
+0    Hue      1     10
+1  Hanoi      1     25
+(4, 3) {'city': &lt;StringDtype(storage='python', na_value=nan)>, 'month': dtype('int64'), 'sales': dtype('int64')}
+mean    20.0
+min     10.0
+max     31.0
+Name: sales, dtype: float64</samp></pre></figure></section><section class="lesson"><h2>Reading and writing</h2><p><code>read_csv</code> guesses types; codes with leading zeros need <code>dtype=str</code> or the zeros vanish. Parquet is smaller and faster than CSV and keeps types, but needs <code>pyarrow</code>.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+<i class="k">import</i> pandas <i class="k">as</i> pd
+text = <i class="s">"code,date,amount\n007,2026-01-05,12.5\n012,2026-01-06,8\n"</i>
+df = pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text), dtype={<i class="s">"code"</i>: str}, parse_dates=[<i class="s">"date"</i>])
+<i class="f">print</i>(df)
+<i class="f">print</i>(df[<i class="s">"date"</i>].dt.<i class="f">day_name</i>().<i class="f">tolist</i>())
+<i class="f">print</i>(df.<i class="f">to_csv</i>(index=<i class="k">False</i>).<i class="f">splitlines</i>()[<i class="n">1</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>  code       date  amount
+0  007 2026-01-05    12.5
+1  012 2026-01-06     8.0
+['Monday', 'Tuesday']
+007,2026-01-05,12.5</samp></pre></figure></section><section class="lesson"><h2>Selecting rows and columns</h2><p><code>loc</code> selects by label or condition and <code>iloc</code> by position. Combine conditions with <code>&amp;</code> and <code>|</code> in parentheses. Since pandas 3, chained <code>df["a"][mask] = x</code> no longer changes the original; use a single <code>loc</code>.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"name"</i>: [<i class="s">"An"</i>, <i class="s">"Binh"</i>, <i class="s">"Chi"</i>], <i class="s">"age"</i>: [<i class="n">20</i>, <i class="n">35</i>, <i class="n">28</i>]})
+<i class="f">print</i>(df.loc[df[<i class="s">"age"</i>] > <i class="n">25</i>, [<i class="s">"name"</i>]])
+<i class="f">print</i>(df.iloc[<i class="n">0</i>][<i class="s">"name"</i>], df.<i class="f">query</i>(<i class="s">"20 &lt; age &lt; 30"</i>)[<i class="s">"name"</i>].<i class="f">tolist</i>())
+df.loc[df[<i class="s">"name"</i>] == <i class="s">"An"</i>, <i class="s">"age"</i>] = <i class="n">21</i>
+<i class="f">print</i>(df[<i class="s">"age"</i>].<i class="f">tolist</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>   name
+1  Binh
+2   Chi
+An ['Chi']
+[21, 35, 28]</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Cleaning and transforming</h2>
+  <section class="lesson"><h2>New columns</h2><p>Compute on whole columns rather than looping over rows. <code>assign</code> returns a new table and chains well. Row-wise <code>apply</code> is very slow; use it only as a last resort.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"item"</i>: [<i class="s">"pen"</i>, <i class="s">"desk"</i>], <i class="s">"price"</i>: [<i class="n">2.0</i>, <i class="n">90.0</i>], <i class="s">"qty"</i>: [<i class="n">10</i>, <i class="n">1</i>]})
+out = (
+    df.<i class="f">assign</i>(total=<i class="k">lambda</i> d: d[<i class="s">"price"</i>] * d[<i class="s">"qty"</i>])
+      .<i class="f">assign</i>(size=<i class="k">lambda</i> d: d[<i class="s">"total"</i>].<i class="f">where</i>(d[<i class="s">"total"</i>] > <i class="n">50</i>, <i class="n">0</i>))
+      .<i class="f">sort_values</i>(<i class="s">"total"</i>, ascending=<i class="k">False</i>)
+      .<i class="f">rename</i>(columns={<i class="s">"qty"</i>: <i class="s">"quantity"</i>})
+)
+<i class="f">print</i>(out)
+<i class="f">print</i>(pd.<i class="f">cut</i>(df[<i class="s">"price"</i>], [<i class="n">0</i>, <i class="n">10</i>, <i class="n">100</i>], labels=[<i class="s">"low"</i>, <i class="s">"high"</i>]).<i class="f">tolist</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>   item  price  quantity  total  size
+1  desk   90.0         1   90.0  90.0
+0   pen    2.0        10   20.0   0.0
+['low', 'high']</samp></pre></figure></section><section class="lesson"><h2>Missing and duplicate data</h2><p>Count what is missing before deciding to drop or fill. A missing value is <code>NaN</code>, which can't be compared with <code>==</code>; use <code>isna</code>.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"name"</i>: [<i class="s">"An"</i>, <i class="s">"An"</i>, <i class="s">"Chi"</i>], <i class="s">"age"</i>: [<i class="n">20</i>, <i class="n">20</i>, <i class="k">None</i>], <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hue"</i>, <i class="k">None</i>]})
+<i class="f">print</i>(df.<i class="f">isna</i>().<i class="f">sum</i>().<i class="f">to_dict</i>(), df.<i class="f">duplicated</i>().<i class="f">sum</i>())
+clean = df.<i class="f">drop_duplicates</i>().<i class="f">fillna</i>({<i class="s">"age"</i>: df[<i class="s">"age"</i>].<i class="f">median</i>(), <i class="s">"city"</i>: <i class="s">"unknown"</i>})
+<i class="f">print</i>(clean)
+<i class="f">print</i>(pd.<i class="f">to_numeric</i>(pd.<i class="f">Series</i>([<i class="s">"1"</i>, <i class="s">"x"</i>]), errors=<i class="s">"coerce"</i>).<i class="f">tolist</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{'name': 0, 'age': 1, 'city': 1} 1
+  name   age     city
+0   An  20.0      Hue
+2  Chi  20.0  unknown
+[1.0, nan]</samp></pre></figure></section><section class="lesson"><h2>Text and dates</h2><p><code>.str</code> and <code>.dt</code> apply operations to a whole column. <code>resample</code> groups by time period when the index holds dates.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+s = pd.<i class="f">Series</i>([<i class="s">" An Tran "</i>, <i class="s">"binh LE"</i>])
+<i class="f">print</i>(s.str.<i class="f">strip</i>().str.<i class="f">title</i>().str.<i class="f">split</i>().str[-<i class="n">1</i>].<i class="f">tolist</i>())
+daily = pd.<i class="f">Series</i>(<i class="f">range</i>(<i class="n">1</i>, <i class="n">32</i>), index=pd.<i class="f">date_range</i>(<i class="s">"2026-01-01"</i>, periods=<i class="n">31</i>))
+<i class="f">print</i>(daily.<i class="f">resample</i>(<i class="s">"W"</i>).<i class="f">sum</i>().<i class="f">head</i>(<i class="n">2</i>))
+<i class="f">print</i>(daily.<i class="f">rolling</i>(<i class="n">7</i>).<i class="f">mean</i>().iloc[-<i class="n">1</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>['Tran', 'Le']
+2026-01-04    10
+2026-01-11    56
+Freq: W-SUN, dtype: int64
+28.0</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Grouping and joining</h2>
+  <section class="lesson"><h2>groupby</h2><p>Split into groups, compute on each, combine. <code>agg</code> names each result column. <code>transform</code> returns as many rows as the original, handy for shares within a group.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"sales"</i>: [<i class="n">10</i>, <i class="n">25</i>, <i class="n">14</i>, <i class="n">31</i>]})
+<i class="f">print</i>(df.<i class="f">groupby</i>(<i class="s">"city"</i>).<i class="f">agg</i>(total=(<i class="s">"sales"</i>, <i class="s">"sum"</i>), orders=(<i class="s">"sales"</i>, <i class="s">"count"</i>)))
+df[<i class="s">"share"</i>] = (df[<i class="s">"sales"</i>] / df.<i class="f">groupby</i>(<i class="s">"city"</i>)[<i class="s">"sales"</i>].<i class="f">transform</i>(<i class="s">"sum"</i>)).<i class="f">round</i>(<i class="n">2</i>)
+<i class="f">print</i>(df)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>       total  orders
+city                
+Hanoi     56       2
+Hue       24       2
+    city  sales  share
+0    Hue     10   0.42
+1  Hanoi     25   0.45
+2    Hue     14   0.58
+3  Hanoi     31   0.55</samp></pre></figure></section><section class="lesson"><h2>merge and concat</h2><p><code>merge</code> joins on a key like SQL. Set <code>validate</code> to catch duplicate keys that would multiply rows. <code>concat</code> stacks tables.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+orders = pd.<i class="f">DataFrame</i>({<i class="s">"id"</i>: [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], <i class="s">"user"</i>: [<i class="s">"a"</i>, <i class="s">"b"</i>, <i class="s">"x"</i>]})
+users = pd.<i class="f">DataFrame</i>({<i class="s">"user"</i>: [<i class="s">"a"</i>, <i class="s">"b"</i>], <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>]})
+<i class="f">print</i>(orders.<i class="f">merge</i>(users, on=<i class="s">"user"</i>, how=<i class="s">"left"</i>, validate=<i class="s">"many_to_one"</i>))
+<i class="f">print</i>(<i class="f">len</i>(pd.<i class="f">concat</i>([orders, orders], ignore_index=<i class="k">True</i>)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>   id user   city
+0   1    a    Hue
+1   2    b  Hanoi
+2   3    x    NaN
+6</samp></pre></figure></section><section class="lesson"><h2>Pivot tables</h2><p><code>pivot_table</code> spreads one column's values into many columns and <code>melt</code> does the reverse. Long form, one observation per row, is usually easier to process and plot.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"month"</i>: [<i class="s">"Jan"</i>, <i class="s">"Feb"</i>, <i class="s">"Jan"</i>], <i class="s">"sales"</i>: [<i class="n">10</i>, <i class="n">14</i>, <i class="n">25</i>]})
+wide = df.<i class="f">pivot_table</i>(index=<i class="s">"city"</i>, columns=<i class="s">"month"</i>, values=<i class="s">"sales"</i>, aggfunc=<i class="s">"sum"</i>, fill_value=<i class="n">0</i>)
+<i class="f">print</i>(wide)
+<i class="f">print</i>(wide.<i class="f">reset_index</i>().<i class="f">melt</i>(id_vars=<i class="s">"city"</i>, value_name=<i class="s">"sales"</i>).shape)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>month  Feb  Jan
+city           
+Hanoi    0   25
+Hue     14   10
+(4, 3)</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Performance</h2>
+  <section class="lesson"><h2>Large data</h2><p>pandas holds everything in RAM. First read only the columns you need, turn repeated text into <code>category</code>, or read in pieces with <code>chunksize</code>. If that isn't enough, move to Polars or DuckDB.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+<i class="k">import</i> pandas <i class="k">as</i> pd
+city = pd.<i class="f">Series</i>([<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>] * <i class="n">50_000</i>)
+small = city.<i class="f">astype</i>(<i class="s">"category"</i>)
+<i class="f">print</i>(small.<i class="f">memory_usage</i>(deep=<i class="k">True</i>) &lt; city.<i class="f">memory_usage</i>(deep=<i class="k">True</i>) / <i class="n">5</i>)
+text = <i class="s">"a,b\n"</i> + <i class="s">"\n"</i>.<i class="f">join</i>(f<i class="s">"{i},{i * 2}"</i> <i class="k">for</i> i <i class="k">in</i> <i class="f">range</i>(<i class="n">1000</i>))
+total = <i class="f">sum</i>(part[<i class="s">"b"</i>].<i class="f">sum</i>() <i class="k">for</i> part <i class="k">in</i> pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text), usecols=[<i class="s">"b"</i>], chunksize=<i class="n">300</i>))
+<i class="f">print</i>(total)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>True
+999000</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Reading AI-written code</h2>
+  <section class="lesson"><h2>merge adds rows</h2><p>Duplicate keys on the right multiply rows on the left, and totals go wrong. Add <code>validate</code> so pandas raises at once, or compare <code>len</code> before and after.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+orders = pd.<i class="f">DataFrame</i>({<i class="s">"user"</i>: [<i class="n">1</i>, <i class="n">2</i>], <i class="s">"total"</i>: [<i class="n">100</i>, <i class="n">50</i>]})
+users = pd.<i class="f">DataFrame</i>({<i class="s">"user"</i>: [<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>], <i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>]})
+<i class="f">print</i>(orders[<i class="s">"total"</i>].<i class="f">sum</i>(), orders.<i class="f">merge</i>(users, on=<i class="s">"user"</i>)[<i class="s">"total"</i>].<i class="f">sum</i>())
+<i class="k">try</i>:
+    orders.<i class="f">merge</i>(users, on=<i class="s">"user"</i>, validate=<i class="s">"many_to_one"</i>)
+<i class="k">except</i> pd.errors.<i class="t">MergeError</i> <i class="k">as</i> e:
+    <i class="f">print</i>(<i class="s">"MergeError"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>150 250
+MergeError</samp></pre></figure></section><section class="lesson"><h2>Lost leading zeros</h2><p>When reading CSV, pandas guesses types, so postcodes and phone numbers lose their zeros. Set <code>dtype</code> for every column that is a code rather than a quantity.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+<i class="k">import</i> pandas <i class="k">as</i> pd
+csv = <i class="s">"code,qty\n00123,5\n04567,2\n"</i>
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(csv))[<i class="s">"code"</i>].<i class="f">tolist</i>())
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(csv), dtype={<i class="s">"code"</i>: str})[<i class="s">"code"</i>].<i class="f">tolist</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[123, 4567]
+['00123', '04567']</samp></pre></figure></section><section class="lesson"><h2>Silently skipped values</h2><p><code>groupby</code> drops rows with a missing key, and <code>mean</code> leaves missing cells out of the count. Neither says so. Count <code>isna</code> before trusting a number.</p><figure><figcaption>pandas</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+df = pd.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hue"</i>, <i class="s">"Hue"</i>, <i class="k">None</i>], <i class="s">"total"</i>: [<i class="n">10</i>, <i class="k">None</i>, <i class="n">30</i>]})
+<i class="f">print</i>(df.<i class="f">isna</i>().<i class="f">sum</i>().<i class="f">to_dict</i>())
+<i class="f">print</i>(df.<i class="f">groupby</i>(<i class="s">"city"</i>)[<i class="s">"total"</i>].<i class="f">sum</i>().<i class="f">to_dict</i>())
+<i class="f">print</i>(df.<i class="f">groupby</i>(<i class="s">"city"</i>, dropna=<i class="k">False</i>)[<i class="s">"total"</i>].<i class="f">sum</i>().<i class="f">sum</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{'city': 1, 'total': 1}
+{'Hue': 10.0}
+40.0</samp></pre></figure></section>
+      <nav class="turn"><a href="numpy.html">Previous station<b>NumPy</b></a><a href="matplotlib.html">Next station<b>Matplotlib</b></a></nav></div>
+</article>
+</body>
+</html>

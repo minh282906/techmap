@@ -6,9 +6,11 @@
   <title>shadcn/ui | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ nút, hộp thoại, biểu mẫu làm sẵn cho React, chép vào dự án rồi sửa thoải mái.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/shadcn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/shadcn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/shadcn.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="shadcn/ui">
+  <meta property="og:title" content="shadcn/ui | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ nút, hộp thoại, biểu mẫu làm sẵn cho React, chép vào dự án rồi sửa thoải mái.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/shadcn.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>shadcn/ui</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/shadcnui.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">シャドシーエヌ・ユーアイ</p>
       <p class="lead">Bộ nút, hộp thoại, biểu mẫu làm sẵn cho React, chép vào dự án rồi sửa thoải mái.</p>
-<p class="open-app"><a href="../#doc-shadcn">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-shadcn">Mở ga này trên bản đồ công nghệ</a> <a href="../en/shadcn.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Không phải thư viện cài qua npm: CLI chép mã nguồn component vào repo để bạn sửa tùy ý. Component dựng trên primitive không có style sẵn, trang trí bằng Tailwind, màu qua CSS variable.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng shadcn/ui</a><p>Thêm component; Dùng trong trang</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Lệnh <code>add</code> đọc cấu hình trong <code>components.json</code>, tải component từ registry, cài các package cần thiết rồi ghi file vào thư mục của bạn. Từ đó file thuộc về dự án, không còn liên kết với bản gốc.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn shadcn/ui khi">Dùng Tailwind, muốn sửa tận mã nguồn component</td><td data-l="Chọn Material UI khi">Muốn cài là dùng, cần data grid, date picker đầy đủ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng shadcn/ui</h2>
-<section class="lesson"><h2>Thêm component</h2><p><code>init</code> chạy một lần cho mỗi dự án. File được ghi vào <code>components/ui</code>, mở ra sửa như code của bạn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx shadcn@latest init
+  <section class="lesson"><h2>Thêm component</h2><p><code>init</code> chạy một lần cho mỗi dự án. File được ghi vào <code>components/ui</code>, mở ra sửa như code của bạn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx shadcn@latest init
 npx shadcn@latest add button dialog</code></pre></figure></section><section class="lesson"><h2>Dùng trong trang</h2><p><code>variant</code> đổi kiểu, <code>className</code> thêm class Tailwind. Muốn có kiểu nút mới thì thêm variant ngay trong <code>button.tsx</code>.</p><figure><figcaption>shadcn/ui</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Button</i> } <i class="k">from</i> <i class="s">"@/components/ui/button"</i>;
 <i class="k">export</i> <i class="k">function</i> <i class="f">CartActions</i>({ onClear }: { onClear: () => <i class="k">void</i> }) {
   <i class="k">return</i> (

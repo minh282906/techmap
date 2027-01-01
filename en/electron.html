@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electron | Tech map</title>
+  <meta name="description" content="Turn a website into a computer program. VS Code is made this way.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/electron.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/electron.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/electron.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Electron | Tech map">
+  <meta property="og:description" content="Turn a website into a computer program. VS Code is made this way.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/electron.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">Electron</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Electron</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/electron/electron-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エレクトロン</p>
+      <p class="lead">Turn a website into a computer program. VS Code is made this way.</p>
+<p class="open-app"><a href="../?lang=en#doc-electron">Open this station on the tech map</a> <a href="../ga/electron.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The main process runs Node.js, and each window is an isolated Chromium renderer that communicates over IPC and preload scripts. Every app bundles its own Chromium.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Electron</a><p>Main and renderer; IPC through preload; Packaging</p></li></ol></section>
+      <section><h2>How it works</h2><p>A main process running Node.js manages windows and system access. Each window is a renderer process running Chromium. They communicate over IPC, and the preload script exposes a small, safe API to the UI.</p></section>
+      <section><h2>In practice</h2><p>Keep contextIsolation on and nodeIntegration off, or an XSS bug can take over the whole machine. Update Electron regularly because it carries Chromium's security fixes. Releases need code signing.</p></section>
+      <section><h2>Example</h2><figure><figcaption>preload.js</figcaption><pre tabindex="0"><code><i class="k">const</i> { contextBridge, ipcRenderer } = <i class="f">require</i>(<i class="s">"electron"</i>);
+contextBridge.<i class="f">exposeInMainWorld</i>(<i class="s">"files"</i>, {
+  open: () => ipcRenderer.<i class="f">invoke</i>(<i class="s">"dialog:open"</i>),
+});</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Complex cross-platform desktop apps built by web teams.</dd></div><div><dt>Avoid it when</dt><dd>Small apps that must be light: Tauri.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Consistent rendering from bundled Chromium</li><li>The whole Node.js ecosystem</li><li>Mature auto-update and code-signing tooling</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Binaries over 100 MB and high RAM use</li><li>You must ship Chromium patches yourself</li><li>Large attack surface if misconfigured</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Desktop runtime (Chromium + Node.js)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>main process, renderer process, IPC, preload script, context isolation, auto update</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.electronjs.org" target="_blank" rel="noopener">www.electronjs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div><div><dt>Based on</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Electron when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tauri.html"><span class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a></th>
+        <td data-l="Pick Electron when">You need identical rendering everywhere and many Node.js modules</td><td data-l="Pick Tauri when">You want small installers and low memory use, and accept different webviews per OS</td></tr><tr><th scope="row"><a href="qt.html"><span class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a></th>
+        <td data-l="Pick Electron when">A web team wants to reuse HTML, CSS and JavaScript</td><td data-l="Pick Qt when">You build graphics-heavy or embedded apps in C++ or Python</td></tr><tr><th scope="row"><a href="flutter.html"><span class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a></th>
+        <td data-l="Pick Electron when">You only target desktop and already have a web app</td><td data-l="Pick Flutter when">Mobile comes first, with desktop as an extra</td></tr><tr><th scope="row"><a href="maui.html"><span class="code" aria-hidden="true">A<b>11</b></span><span>.NET MAUI</span></a></th>
+        <td data-l="Pick Electron when">Desktop only, with web skills</td><td data-l="Pick .NET MAUI when">Phones too, in C#</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Electron</h2>
+  <section class="lesson"><h2>Main and renderer</h2><p>The main process runs Node.js, creates windows and talks to the OS. The renderer is a web page. Keep <code>contextIsolation</code> on and <code>nodeIntegration</code> off: those defaults are your main protection.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="k">const</i> { app, <i class="t">BrowserWindow</i> } = <i class="f">require</i>(<i class="s">"electron"</i>);
+<i class="k">const</i> path = <i class="f">require</i>(<i class="s">"node:path"</i>);
+app.<i class="f">whenReady</i>().<i class="f">then</i>(() => {
+  <i class="k">const</i> win = <i class="k">new</i> <i class="f">BrowserWindow</i>({
+    width: <i class="n">1000</i>, height: <i class="n">700</i>,
+    webPreferences: { preload: path.<i class="f">join</i>(__dirname, <i class="s">"preload.js"</i>) }
+  });
+  win.<i class="f">loadFile</i>(<i class="s">"index.html"</i>);
+});</code></pre></figure></section><section class="lesson"><h2>IPC through preload</h2><p>Preload exposes only a few functions to the page. Never expose <code>ipcRenderer</code> itself, and validate arguments in main, since the page could be compromised.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="c">// preload.js</i>
+<i class="k">const</i> { contextBridge, ipcRenderer } = <i class="f">require</i>(<i class="s">"electron"</i>);
+contextBridge.<i class="f">exposeInMainWorld</i>(<i class="s">"files"</i>, { open: () => ipcRenderer.<i class="f">invoke</i>(<i class="s">"files:open"</i>) });
+<i class="c">// main.js</i>
+ipcMain.<i class="f">handle</i>(<i class="s">"files:open"</i>, <i class="k">async</i> () => {
+  <i class="k">const</i> { canceled, filePaths } = <i class="k">await</i> dialog.<i class="f">showOpenDialog</i>();
+  <i class="k">return</i> canceled ? <i class="k">null</i> : fs.<i class="f">readFile</i>(filePaths[<i class="n">0</i>], <i class="s">"utf8"</i>);
+});</code></pre></figure></section><section class="lesson"><h2>Packaging</h2><p>Electron Forge builds installers per OS. Code signing is needed for auto-update and to avoid warnings, plus notarisation on macOS.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create electron-app@latest notes
+cd notes &amp;&amp; npm start
+npm run make</code></pre></figure></section>
+      <nav class="turn"><a href="swiftui.html">Previous station<b>SwiftUI</b></a><a href="tauri.html">Next station<b>Tauri</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>GitBucket | Bản đồ công nghệ</title>
   <meta name="description" content="Một GitHub nhỏ tự cài trong mạng nội bộ, rất dễ dựng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gitbucket.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gitbucket.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gitbucket.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="GitBucket">
+  <meta property="og:title" content="GitBucket | Bản đồ công nghệ">
   <meta property="og:description" content="Một GitHub nhỏ tự cài trong mạng nội bộ, rất dễ dựng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gitbucket.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>GitBucket</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ギットバケット</p>
       <p class="lead">Một GitHub nhỏ tự cài trong mạng nội bộ, rất dễ dựng.</p>
-<p class="open-app"><a href="../#doc-gitbucket">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gitbucket">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gitbucket.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Git hosting mã nguồn mở chạy trên JVM, đóng gói thành một file gitbucket.war. Có pull request, issue, wiki, Git LFS, LDAP và API tương thích GitHub.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GitBucket</a><p>Chạy server; API và CI</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Ứng dụng web Scala chạy bằng java -jar gitbucket.war, mặc định ở cổng 8080. Repository, cấu hình và database H2 nằm trong thư mục ~/.gitbucket.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn GitBucket khi">Muốn miễn phí, mã nguồn mở và tự host</td><td data-l="Chọn Bitbucket khi">Đội dùng Jira, cần hỗ trợ thương mại</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng GitBucket</h2>
-<section class="lesson"><h2>Chạy server</h2><p>GitBucket là một file WAR, chỉ cần Java. Tài khoản đầu tiên là <code>root</code>, mật khẩu <code>root</code>, đổi ngay sau khi đăng nhập. Dữ liệu nằm trong một thư mục nên sao lưu cả thư mục đó.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>java -jar gitbucket.war --port=<i class="n">8080</i> --gitbucket.home=/srv/gitbucket
+  <section class="lesson"><h2>Chạy server</h2><p>GitBucket là một file WAR, chỉ cần Java. Tài khoản đầu tiên là <code>root</code>, mật khẩu <code>root</code>, đổi ngay sau khi đăng nhập. Dữ liệu nằm trong một thư mục nên sao lưu cả thư mục đó.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>java -jar gitbucket.war --port=<i class="n">8080</i> --gitbucket.home=/srv/gitbucket
 docker run -d -p <i class="n">8080</i>:<i class="n">8080</i> -v gitbucket:/gitbucket gitbucket/gitbucket</code></pre></figure></section><section class="lesson"><h2>API và CI</h2><p>API đi theo dạng của GitHub với đường dẫn <code>/api/v3</code>, nên nhiều công cụ dùng lại được. GitBucket không có CI sẵn, thường nối webhook sang Jenkins.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -H <i class="s">"Authorization: token $TOKEN"</i> http://git.internal:<i class="n">8080</i>/api/v3/repos/an/shop
 git clone http://git.internal:<i class="n">8080</i>/git/an/shop.git</code></pre></figure></section>
       <nav class="turn"><a href="bitbucket.html">Ga trước<b>Bitbucket</b></a><a href="docker.html">Ga sau<b>Docker</b></a></nav></div>

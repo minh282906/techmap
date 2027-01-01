@@ -6,9 +6,11 @@
   <title>GitHub Actions | Bản đồ công nghệ</title>
   <meta name="description" content="Mỗi lần đẩy code lên GitHub là máy tự chạy test và đăng bản mới.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/github-actions.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-actions.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-actions.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="GitHub Actions">
+  <meta property="og:title" content="GitHub Actions | Bản đồ công nghệ">
   <meta property="og:description" content="Mỗi lần đẩy code lên GitHub là máy tự chạy test và đăng bản mới.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/github-actions.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>GitHub Actions</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/githubactions/githubactions-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ギットハブアクションズ</p>
       <p class="lead">Mỗi lần đẩy code lên GitHub là máy tự chạy test và đăng bản mới.</p>
-<p class="open-app"><a href="../#doc-github-actions">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-github-actions">Mở ga này trên bản đồ công nghệ</a> <a href="../en/github-actions.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Workflow YAML kích hoạt bởi event của repo, chạy job trên hosted hoặc self-hosted runner. Hỗ trợ matrix, cache, reusable workflow và OIDC tới cloud.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GitHub Actions</a><p>Workflow CI; Build và đẩy image; An toàn</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>CI xanh giả; Quyền và pull request từ fork; Một workflow cần có gì</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Workflow là file YAML trong .github/workflows, được kích hoạt bởi event như push hay pull_request. Workflow gồm các job chạy song song trên runner riêng, mỗi job có các step chạy lần lượt. Runner của GitHub là máy ảo mới cho mỗi job.</p></section>
@@ -64,7 +66,7 @@ jobs:
         <td data-l="Chọn GitHub Actions khi">Repo đang ở GitHub, muốn dùng action có sẵn</td><td data-l="Chọn GitLab khi">Muốn repo, CI/CD và registry cùng một chỗ, tự host được</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng GitHub Actions</h2>
-<section class="lesson"><h2>Workflow CI</h2><p>File trong <code>.github/workflows</code> chạy khi có sự kiện. <code>matrix</code> thử nhiều phiên bản cùng lúc. Luôn khai <code>permissions</code> ở mức thấp nhất.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>name: CI
+  <section class="lesson"><h2>Workflow CI</h2><p>File trong <code>.github/workflows</code> chạy khi có sự kiện. <code>matrix</code> thử nhiều phiên bản cùng lúc. Luôn khai <code>permissions</code> ở mức thấp nhất.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>name: CI
 on:
   push: { branches: [main] }
   pull_request:
@@ -108,7 +110,7 @@ jobs:
 gh run view --log-failed
 gh workflow run deploy.yml -f env=staging</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>CI xanh giả</h2><p><code>continue-on-error</code> và <code>|| true</code> khiến bước hỏng vẫn tính là qua. Khi AI "sửa CI", xem nó sửa code hay chỉ tắt kiểm tra.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>- run: npm test || <i class="k">true</i>              <i class="c"># always green</i>
+  <section class="lesson"><h2>CI xanh giả</h2><p><code>continue-on-error</code> và <code>|| true</code> khiến bước hỏng vẫn tính là qua. Khi AI "sửa CI", xem nó sửa code hay chỉ tắt kiểm tra.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>- run: npm test || <i class="k">true</i>              <i class="c"># always green</i>
 - run: npm test
   continue-on-error: <i class="k">true</i>            <i class="c"># also green</i>
 - run: npm test                      <i class="c"># red when a test fails</i></code></pre></figure></section><section class="lesson"><h2>Quyền và pull request từ fork</h2><p><code>pull_request_target</code> chạy với secret của bạn. Kết hợp với checkout code của người gửi thì người lạ chạy được mã và lấy được secret. Dùng <code>pull_request</code> cho việc test.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>on: pull_request_target              <i class="c"># danger with the next step</i>

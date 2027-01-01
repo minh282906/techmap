@@ -6,9 +6,11 @@
   <title>Xcode | Bản đồ công nghệ</title>
   <meta name="description" content="Phần mềm bắt buộc phải có, và chỉ chạy trên Mac, để làm app iPhone.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/xcode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/xcode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/xcode.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Xcode">
+  <meta property="og:title" content="Xcode | Bản đồ công nghệ">
   <meta property="og:description" content="Phần mềm bắt buộc phải có, và chỉ chạy trên Mac, để làm app iPhone.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/xcode.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Xcode</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/xcode/xcode-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エックスコード</p>
       <p class="lead">Phần mềm bắt buộc phải có, và chỉ chạy trên Mac, để làm app iPhone.</p>
-<p class="open-app"><a href="../#doc-xcode">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-xcode">Mở ga này trên bản đồ công nghệ</a> <a href="../en/xcode.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Gồm compiler Swift/Clang, SDK, Simulator, Instruments, Interface Builder và SwiftUI preview. Quản lý code signing, provisioning, archive lên App Store Connect.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Xcode</a><p>Target, scheme, ký app; Debug và Instruments; Dòng lệnh</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Project gồm target và scheme, build system biên dịch Swift bằng swiftc và C, C++, Objective-C bằng Clang, rồi link và ký. Archive tạo gói để đẩy lên App Store Connect. Simulator chạy app dạng process trên macOS, không giả lập phần cứng.</p></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Xcode khi">Cần simulator, Instruments, ký app Apple</td><td data-l="Chọn VS Code khi">Viết Swift phía server hoặc code không phải app Apple</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Xcode</h2>
-<section class="lesson"><h2>Target, scheme, ký app</h2><p>Target là một sản phẩm, scheme chọn cách build, chạy, test. Bật Automatically manage signing và chọn team là chạy được trên iPhone của mình, kể cả tài khoản miễn phí.</p><figure><figcaption>Xcode</figcaption><pre tabindex="0"><code>Cmd+R          run              Cmd+B          build
+  <section class="lesson"><h2>Target, scheme, ký app</h2><p>Target là một sản phẩm, scheme chọn cách build, chạy, test. Bật Automatically manage signing và chọn team là chạy được trên iPhone của mình, kể cả tài khoản miễn phí.</p><figure><figcaption>Xcode</figcaption><pre tabindex="0"><code>Cmd+R          run              Cmd+B          build
 Cmd+U          test             Cmd+Shift+O    open quickly
 Cmd+Shift+K    clean            Cmd+Ctrl+E     edit all in scope</code></pre></figure></section><section class="lesson"><h2>Debug và Instruments</h2><p>Lệnh <code>po</code> trong LLDB in object. Time Profiler tìm chỗ tốn CPU, Leaks tìm bộ nhớ không được giải phóng. Bật Thread Sanitizer trong scheme để bắt data race.</p><figure><figcaption>Xcode</figcaption><pre tabindex="0"><code>(lldb) po user
 (lldb) expression count = <i class="n">5</i>

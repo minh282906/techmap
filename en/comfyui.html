@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ComfyUI | Tech map</title>
+  <meta name="description" content="An AI art workshop where you wire blocks into a production line.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/comfyui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/comfyui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/comfyui.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ComfyUI | Tech map">
+  <meta property="og:description" content="An AI art workshop where you wire blocks into a production line.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/comfyui.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">ComfyUI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ComfyUI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/comfyui-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コンフィユーアイ</p>
+      <p class="lead">An AI art workshop where you wire blocks into a production line.</p>
+<p class="open-app"><a href="../?lang=en#doc-comfyui">Open this station on the tech map</a> <a href="../ga/comfyui.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Runs open models such as Stable Diffusion, FLUX and Wan on your own machine. Each step is a node, and wiring nodes together makes a workflow you can save and share.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ComfyUI</a><p>Installing and opening; The basic workflow; Running it from code</p></li></ol></section>
+      <section><h2>Image and video models you can run yourself</h2><dl><div><dt>FLUX</dt><dd>Images, by Black Forest Labs. FLUX.2 klein 4B is Apache-2.0; dev and klein 9B need a paid licence for commercial use. Also has an API.</dd></div><div><dt>Qwen-Image, Z-Image</dt><dd>Images, by Alibaba. Qwen-Image-2512 and Z-Image Turbo are Apache-2.0, so commercial use is fine.</dd></div><div><dt>Stable Diffusion</dt><dd>Images, by Stability AI. Older, but with the most LoRAs and tutorials. SDXL is still widely used.</dd></div><div><dt>Wan</dt><dd>Video, by Alibaba. Wan 2.2 is Apache-2.0, and its 5B version is light enough to suit personal machines.</dd></div><div><dt>LTX</dt><dd>Video with sound, by Lightricks. It has its own licence, and companies with large revenue must pay. Also has an API.</dd></div><div><dt>MiniMax H3</dt><dd>Video with sound, by MiniMax, the maker of Hailuo. It has its own licence; read it before commercial use. Also has an API.</dd></div></dl></section><section><h2>Image and video models that are online only</h2><dl><div><dt>Kling</dt><dd>Video with sound, strong on people and movement, by Kuaishou. Version 4.0 opened to everyone on 15 Oct 2026 and makes clips of 3 to 30 seconds. Has an API.</dd></div><div><dt>Seedance</dt><dd>Video, by ByteDance, the company behind TikTok. Has an API on BytePlus ModelArk.</dd></div><div><dt>Runway</dt><dd>Video, with film editing tools as well. Has an API.</dd></div><div><dt>Nano Banana, Omni Flash</dt><dd>By Google: Nano Banana makes images, Omni Flash makes video with sound. Called through the Gemini API. Google Flow is a film-making website built on these models.</dd></div><div><dt>GPT Image</dt><dd>Images, by OpenAI. Available in ChatGPT and the OpenAI API.</dd></div><div><dt>Midjourney</dt><dd>Images known for their artistic style, plus short videos. No widely available official API found.</dd></div><div><dt>Sora</dt><dd>Video, by OpenAI. The Sora 2 API closed on 24 Sep 2026.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A model starts from random noise and removes it step by step to match your text. ComfyUI splits loading, reading the prompt, denoising and export into nodes and reruns only what changed.</p></section>
+      <section><h2>In practice</h2><p>Start from a built-in template and change it gradually. Install nodes only from authors you trust, since they run code on your machine. Prefer safetensors model files to ckpt.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Producing images or video in bulk with a consistent style.</dd></div><div><dt>Avoid it when</dt><dd>A few pictures: use an online service.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Control over every step</li><li>Supports new models very early</li><li>Open source, and images stay on your machine</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Overwhelming at first</li><li>Needs a decent graphics card, ideally NVIDIA</li><li>Community nodes can contain malware</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Node-based generative AI interface</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>node, workflow, checkpoint, LoRA, VAE, sampler, ControlNet, custom node, latent, prompt, Stable Diffusion, FLUX, Qwen-Image, Wan, LTX, Kling, Seedance, Runway, Midjourney, Google Flow, Sora</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.comfy.org" target="_blank" rel="noopener">docs.comfy.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ComfyUI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Pick ComfyUI when">Generating images and video</td><td data-l="Pick Ollama when">Running text and chat models</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ComfyUI</h2>
+  <section class="lesson"><h2>Installing and opening</h2><p>There are desktop installers for Windows and macOS. This runs it from source; open <code>http://127.0.0.1:8188</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/<i class="t">Comfy</i>-<i class="t">Org</i>/<i class="t">ComfyUI</i>
+cd <i class="t">ComfyUI</i>
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python main.py</code></pre></figure></section><section class="lesson"><h2>The basic workflow</h2><p>Read it left to right. A higher <code>cfg</code> follows the prompt more closely, and the same <code>seed</code> gives the same image.</p><figure><figcaption>ComfyUI</figcaption><pre tabindex="0"><code>Load Checkpoint ─┬─ CLIP Text Encode (what you want) ──┐
+                 ├─ CLIP Text Encode (what to avoid) ──┤
+                 └─ model ─────────────────────────────┤
+Empty Latent Image ────────────────────────────────────┤
+                                                 KSampler ─ VAE Decode ─ Save Image
+KSampler: seed 42, steps 25, cfg 7</code></pre></figure></section><section class="lesson"><h2>Running it from code</h2><p>Save the workflow with Export (API) and send it to the queue. <code>"6"</code> and <code>"3"</code> are node numbers from your own file.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">import</i> urllib.request
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"workflow_api.json"</i>, encoding=<i class="s">"utf-8"</i>) <i class="k">as</i> f:
+    flow = json.<i class="f">load</i>(f)
+flow[<i class="s">"6"</i>][<i class="s">"inputs"</i>][<i class="s">"text"</i>] = <i class="s">"a quiet train station at dawn"</i>
+flow[<i class="s">"3"</i>][<i class="s">"inputs"</i>][<i class="s">"seed"</i>] = <i class="n">42</i>
+req = urllib.request.<i class="f">Request</i>(
+    <i class="s">"http://127.0.0.1:8188/prompt"</i>,
+    data=json.<i class="f">dumps</i>({<i class="s">"prompt"</i>: flow}).<i class="f">encode</i>(),
+    headers={<i class="s">"Content-Type"</i>: <i class="s">"application/json"</i>},
+)
+<i class="f">print</i>(urllib.request.<i class="f">urlopen</i>(req).<i class="f">read</i>())</code></pre></figure></section>
+      <nav class="turn"><a href="vllm.html">Previous station<b>vLLM</b></a><a href="qwen.html">Next station<b>Qwen</b></a></nav></div>
+</article>
+</body>
+</html>

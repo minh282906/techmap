@@ -6,9 +6,11 @@
   <title>Supabase | Bản đồ công nghệ</title>
   <meta name="description" content="Có sẵn database, đăng nhập và nơi lưu file, bạn chỉ lo làm app.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/supabase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/supabase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/supabase.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Supabase">
+  <meta property="og:title" content="Supabase | Bản đồ công nghệ">
   <meta property="og:description" content="Có sẵn database, đăng nhập và nơi lưu file, bạn chỉ lo làm app.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/supabase.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Supabase</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/supabase/supabase-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">スーパベース</p>
       <p class="lead">Có sẵn database, đăng nhập và nơi lưu file, bạn chỉ lo làm app.</p>
-<p class="open-app"><a href="../#doc-supabase">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-supabase">Mở ga này trên bản đồ công nghệ</a> <a href="../en/supabase.html" lang="en" hreflang="en">English</a></p>
       <p class="what">PostgreSQL kèm PostgREST, Auth (JWT), Realtime, Storage, Edge Functions. Phân quyền bằng Row Level Security ngay trong database.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Supabase</a><p>Truy vấn từ client; Row Level Security; Auth, realtime, chạy local</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi dự án là một PostgreSQL thật. PostgREST tự sinh REST API từ schema. Người dùng đăng nhập nhận JWT, và Row Level Security trong database dùng JWT đó để quyết định dòng nào được đọc hoặc ghi.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Supabase khi">Một app, cần cả database</td><td data-l="Chọn Keycloak khi">Nhiều app, chuẩn doanh nghiệp</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Supabase</h2>
-<section class="lesson"><h2>Truy vấn từ client</h2><p>Supabase là PostgreSQL có API sinh sẵn. Khóa publishable được phép nằm trong web, còn secret key thì chỉ dùng ở server.</p><figure><figcaption>Supabase</figcaption><pre tabindex="0"><code><i class="k">import</i> { createClient } <i class="k">from</i> <i class="s">"@supabase/supabase-js"</i>;
+  <section class="lesson"><h2>Truy vấn từ client</h2><p>Supabase là PostgreSQL có API sinh sẵn. Khóa publishable được phép nằm trong web, còn secret key thì chỉ dùng ở server.</p><figure><figcaption>Supabase</figcaption><pre tabindex="0"><code><i class="k">import</i> { createClient } <i class="k">from</i> <i class="s">"@supabase/supabase-js"</i>;
 <i class="k">const</i> supabase = <i class="f">createClient</i>(<i class="k">import</i>.meta.env.VITE_SUPABASE_URL, <i class="k">import</i>.meta.env.VITE_SUPABASE_KEY);
 <i class="k">const</i> { data, error } = <i class="k">await</i> supabase.<i class="f">from</i>(<i class="s">"posts"</i>)
   .<i class="f">select</i>(<i class="s">"id, title, author:profiles(name)"</i>)

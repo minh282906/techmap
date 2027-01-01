@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composer | Tech map</title>
+  <meta name="description" content="Fetches libraries for PHP projects.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/composer.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/composer.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/composer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Composer | Tech map">
+  <meta property="og:description" content="Fetches libraries for PHP projects.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/composer.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Composer</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Composer</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/composer/composer-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コンポーザー</p>
+      <p class="lead">Fetches libraries for PHP projects.</p>
+<p class="open-app"><a href="../?lang=en#doc-composer">Open this station on the tech map</a> <a href="../ga/composer.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Lists the libraries a project needs in composer.json and fetches them from Packagist. Laravel, Symfony and nearly all modern PHP projects use it. It also loads classes for you, so there is no require for each file.</p>
+      <section><h2>History</h2><p>Nils Adermann and Jordi Boggiano released it in 2012, inspired by npm and Bundler. PHP had used PEAR before, which installed for the whole machine.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Composer</a><p>Adding a library; Using it in code; install versus update</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Composer reads composer.json, picks versions that fit each other and your PHP, writes composer.lock and downloads into the vendor folder. It also creates vendor/autoload.php so PHP can find classes.</p></section>
+      <section><h2>In practice</h2><p>Commit composer.lock but not vendor. On a server run composer install --no-dev --optimize-autoloader, never update. composer audit tells you which libraries have known holes.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any PHP project that uses libraries.</dd></div><div><dt>Avoid it when</dt><dd>A small WordPress plugin with no outside libraries.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The PHP standard</li><li>Loads classes automatically</li><li>Locks versions in composer.lock</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Resolving versions takes memory on large projects</li><li>Plugins can run code during install</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>PHP dependency manager</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>composer.json, composer.lock, Packagist, vendor, autoload, PSR-4, require-dev, scripts, composer audit</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://getcomposer.org/doc/" target="_blank" rel="noopener">getcomposer.org/doc/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="php.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Composer when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bundler.html"><span class="code" aria-hidden="true">S<b>31</b></span><span>Bundler</span></a></th>
+        <td data-l="Pick Composer when">PHP projects</td><td data-l="Pick Bundler when">Ruby projects</td></tr><tr><th scope="row"><a href="npm.html"><span class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a></th>
+        <td data-l="Pick Composer when">PHP libraries on the server</td><td data-l="Pick npm when">JavaScript libraries, including a PHP site's front end</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Composer</h2>
+  <section class="lesson"><h2>Adding a library</h2><p><code>--dev</code> marks libraries needed only in development.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>composer init
+composer require monolog/monolog
+composer require --dev phpunit/phpunit</code></pre></figure></section><section class="lesson"><h2>Using it in code</h2><p>Load one autoload file and every class is available.</p><figure><figcaption>Composer</figcaption><pre tabindex="0"><code>&lt;?php
+require __DIR__ . <i class="s">"/vendor/autoload.php"</i>;
+<i class="k">use</i> <i class="t">Monolog</i>\<i class="t">Handler</i>\<i class="t">StreamHandler</i>;
+<i class="k">use</i> <i class="t">Monolog</i>\<i class="t">Logger</i>;
+$log = <i class="k">new</i> <i class="f">Logger</i>(<i class="s">"app"</i>);
+$log-><i class="f">pushHandler</i>(<i class="k">new</i> <i class="f">StreamHandler</i>(<i class="s">"app.log"</i>));
+$log-><i class="f">info</i>(<i class="s">"Started"</i>);</code></pre></figure></section><section class="lesson"><h2>install versus update</h2><p><code>install</code> uses the locked versions. <code>update</code> looks for newer ones and rewrites composer.lock.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>composer install
+composer update monolog/monolog
+composer audit</code></pre></figure></section>
+      <nav class="turn"><a href="cargo.html">Previous station<b>Cargo</b></a><a href="nuget.html">Next station<b>NuGet</b></a></nav></div>
+</article>
+</body>
+</html>

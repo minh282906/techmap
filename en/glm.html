@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLM | Tech map</title>
+  <meta name="description" content="Z.ai's AI models, known for good coding and free downloads.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/glm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/glm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/glm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GLM | Tech map">
+  <meta property="og:description" content="Z.ai's AI models, known for good coding and free downloads.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/glm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">GLM</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GLM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/zdotai.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジーエルエム</p>
+      <p class="lead">Z.ai's AI models, known for good coding and free downloads.</p>
+<p class="open-app"><a href="../?lang=en#doc-glm">Open this station on the tech map</a> <a href="../ga/glm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A model family from Z.ai, formerly Zhipu AI. GLM-5.4 is the strongest, with about 750 billion parameters. GLM-5.3-Flash is lighter: 320 billion parameters with only 18 billion active per token, image input and a much lower price.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GLM</a><p>Which version; Calling the API; Hosting it yourself</p></li></ol></section>
+      <section><h2>How it works</h2><p>Flash is an MoE mixing sparse and linear attention, which makes long inputs cheaper. GLM-5.4 moves to a Loop Transformer design to match much larger models with fewer parameters.</p></section>
+      <section><h2>In practice</h2><p>Check the licence of each version: GLM-5.2 and GLM-5.3-Flash are MIT, while GLM-5.3 and GLM-5.4 have their own. Flash defaults <code>reasoning_effort</code> to <code>max</code>; set <code>low</code> for speed.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Coding agents through the API, or a company hosting it on large servers.</dd></div><div><dt>Avoid it when</dt><dd>Running on a laptop: Gemma or a small Qwen.</dd></div><div><dt>Note</dt><dd>LLM is the general term for large language models. GLM is the name of one family.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Strong at code and agents</li><li>GLM-5.3-Flash is MIT licensed</li><li>Runs on vLLM and SGLang</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Recent versions still need a multi-GPU server</li><li>GLM-5.4 has its own licence, not MIT</li><li>The API is hosted abroad, so mind sensitive data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-weight LLM family</dd></div><div><dt>License</dt><dd>MIT or GLM licence, by model</dd></div><div><dt>Technical keywords</dt><dd>MoE, GLM-5.4, GLM-5.3-Flash, Z.ai, Loop Transformer, agentic coding, reasoning effort</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://huggingface.co/zai-org" target="_blank" rel="noopener">huggingface.co/zai-org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GLM when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="deepseek.html"><span class="code" aria-hidden="true">L<b>39</b></span><span>DeepSeek</span></a></th>
+        <td data-l="Pick GLM when">Coding agents come first</td><td data-l="Pick DeepSeek when">Low cost at high volume comes first</td></tr><tr><th scope="row"><a href="kimi.html"><span class="code" aria-hidden="true">L<b>40</b></span><span>Kimi</span></a></th>
+        <td data-l="Pick GLM when">You want to host a lighter, MIT-licensed version</td><td data-l="Pick Kimi when">You want the strongest model over an API, with images</td></tr><tr><th scope="row"><a href="hy.html"><span class="code" aria-hidden="true">L<b>43</b></span><span>Tencent Hy</span></a></th>
+        <td data-l="Pick GLM when">Coding agents come first</td><td data-l="Pick Tencent Hy when">You need light, high-volume use</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GLM</h2>
+  <section class="lesson"><h2>Which version</h2><p>This list is from December 2026. Flash versions are smaller and cheaper, so try those first.</p><figure><figcaption>GLM</figcaption><pre tabindex="0"><code>GLM-5.2         Jun 2026   MIT
+GLM-5.3-Flash   Aug 2026   MIT, 320B total, 18B active, images
+GLM-5.3         Aug 2026   own licence
+GLM-5.4         Dec 2026   own licence, strongest</code></pre></figure></section><section class="lesson"><h2>Calling the API</h2><p>Z.ai accepts OpenAI-style calls, so change only the address, key and model name.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"ZAI_API_KEY"</i>],
+    base_url=<i class="s">"https://api.z.ai/api/paas/v4/"</i>,
+)
+reply = client.chat.completions.<i class="f">create</i>(
+    model=<i class="s">"glm-5.4"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Write a SQL query for the 5 newest orders."</i>}],
+)
+<i class="f">print</i>(reply.choices[<i class="n">0</i>].message.content)</code></pre></figure></section><section class="lesson"><h2>Hosting it yourself</h2><p>vLLM splits the model across GPUs and opens an OpenAI-style API. Match the GPU count to your hardware. This is a server job, not a laptop one.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vllm serve zai-org/GLM-<i class="n">5.3</i>-<i class="t">Flash</i> --tensor-parallel-size <i class="n">8</i></code></pre></figure></section>
+      <nav class="turn"><a href="kimi.html">Previous station<b>Kimi</b></a><a href="minimax.html">Next station<b>MiniMax</b></a></nav></div>
+</article>
+</body>
+</html>

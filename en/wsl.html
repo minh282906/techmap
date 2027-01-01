@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSL | Tech map</title>
+  <meta name="description" content="A Linux machine tucked inside Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/wsl.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/wsl.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wsl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="WSL | Tech map">
+  <meta property="og:description" content="A Linux machine tucked inside Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/wsl.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">WSL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WSL</h1></div>
+      <p class="kana" lang="ja">ダブリューエスエル</p>
+      <p class="lead">A Linux machine tucked inside Windows.</p>
+<p class="open-app"><a href="../?lang=en#doc-wsl">Open this station on the tech map</a> <a href="../ga/wsl.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Windows Subsystem for Linux. Install Ubuntu, Debian or Fedora like an app, sharing files and network with Windows. Version 2 runs a real Linux kernel in a light virtual machine. Docker Desktop runs on top of it.</p>
+      <section><h2>History</h2><p>Microsoft introduced it in 2016, at first translating Linux calls to Windows. WSL 2 switched to a real Linux kernel in 2019. Microsoft made WSL open source in May 2025.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using WSL</a><p>Installing; Keeping code in the right place; Capping memory and backing up</p></li></ol></section>
+      <section><h2>How it works</h2><p>WSL 2 is a light virtual machine running a Linux kernel, with a virtual disk for each distribution. Windows files appear under /mnt/c but pass through a file-sharing protocol, which is slow.</p></section>
+      <section><h2>In practice</h2><p>Keep your code in the Linux home folder, not under /mnt/c. Cap memory in .wslconfig. Export a backup before wsl --unregister, which erases the distribution.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Developers on Windows whose code runs on Linux servers.</dd></div><div><dt>Avoid it when</dt><dd>Windows-only apps, or machines short on memory.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One command to install, no disk partitioning</li><li>Almost every Linux tool works</li><li>VS Code opens WSL folders directly</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Very slow with files on the Windows drive</li><li>Uses a lot of memory</li><li>No replacement for a real Linux server</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Linux compatibility environment for Windows</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>WSL 2, distro, wsl.exe, .wslconfig, wsl.conf, /mnt/c, WSLg, Hyper-V, VHDX, systemd</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/windows/wsl/" target="_blank" rel="noopener">learn.microsoft.com/windows/wsl/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick WSL when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="msys2.html"><span class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></th>
+        <td data-l="Pick WSL when">A real Linux environment</td><td data-l="Pick MSYS2 when">Building .exe files for Windows</td></tr><tr><th scope="row"><a href="virtualbox.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Pick WSL when">Linux commands on Windows</td><td data-l="Pick VirtualBox when">A full desktop and snapshots</td></tr><tr><th scope="row"><a href="hyper-v.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>23</b></span><span>Hyper-V</span></a></th>
+        <td data-l="Pick WSL when">You just need Linux for commands and coding</td><td data-l="Pick Hyper-V when">You need a full machine with any system</td></tr><tr><th scope="row"><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></th>
+        <td data-l="Pick WSL when">You still need Windows every day</td><td data-l="Pick Linux (Ubuntu) when">A machine just for development, or a server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using WSL</h2>
+  <section class="lesson"><h2>Installing</h2><p>Open PowerShell as administrator, then restart when it finishes. The default is Ubuntu.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wsl --install
+wsl --list --online
+wsl --install -d <i class="t">Debian</i>
+wsl --list --verbose</code></pre></figure></section><section class="lesson"><h2>Keeping code in the right place</h2><p>The Linux home folder is many times faster than <code>/mnt/c</code>. <code>explorer.exe .</code> opens it in Windows.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd ~ &amp;&amp; mkdir -p code &amp;&amp; cd code
+git clone https://github.com/example/shop.git
+cd shop
+code .
+explorer.exe .</code></pre></figure></section><section class="lesson"><h2>Capping memory and backing up</h2><p>Save this as <code>.wslconfig</code> in your Windows user folder, then shut WSL down to apply it.</p><figure><figcaption>WSL</figcaption><pre tabindex="0"><code>[wsl2]
+memory=6GB
+processors=4</code></pre></figure><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wsl --shutdown
+wsl --export <i class="t">Ubuntu</i> D:\backup\ubuntu.tar
+wsl --import <i class="t">Ubuntu2</i> D:\wsl\ubuntu2 D:\backup\ubuntu.tar</code></pre></figure></section>
+      <nav class="turn"><a href="ghostty.html">Previous station<b>Ghostty</b></a><a href="cargo.html">Next station<b>Cargo</b></a></nav></div>
+</article>
+</body>
+</html>

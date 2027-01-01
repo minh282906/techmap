@@ -6,9 +6,11 @@
   <title>Apache HTTP Server | Bản đồ công nghệ</title>
   <meta name="description" content="Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/apache.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/apache.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/apache.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Apache HTTP Server">
+  <meta property="og:title" content="Apache HTTP Server | Bản đồ công nghệ">
   <meta property="og:description" content="Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/apache.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Apache HTTP Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apache/apache-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アパッチ</p>
       <p class="lead">Người gác cổng lâu đời, có mặt ở phần lớn hosting giá rẻ.</p>
-<p class="open-app"><a href="../#doc-apache">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-apache">Mở ga này trên bản đồ công nghệ</a> <a href="../en/apache.html" lang="en" hreflang="en">English</a></p>
       <p class="what">HTTP server với MPM chọn được (event, worker, prefork), cấu hình theo thư mục qua .htaccess, module cho proxy, rewrite, auth.</p>
       <section><h2>Lịch sử</h2><p>Ra đời năm 1995 từ các bản vá mà một nhóm quản trị web viết thêm cho NCSA HTTPd. Chỉ khoảng một năm sau, nó thành web server được dùng nhiều nhất và giữ vị trí đó rất lâu. Nhóm này lập ra Apache Software Foundation năm 1999, nay quản lý hàng trăm dự án như Tomcat, Kafka, Maven, nên chữ Apache đứng trước tên phần mềm chỉ cho biết nó thuộc tổ chức này.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Apache HTTP Server</a><p>Virtual host; .htaccess và rewrite; Reverse proxy và MPM</p></li></ol></section>
@@ -57,7 +59,7 @@
         <td data-l="Chọn Apache HTTP Server khi">Phụ thuộc module và cấu hình Apache có sẵn</td><td data-l="Chọn Caddy khi">Dựng server mới, ít thời gian cấu hình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Apache HTTP Server</h2>
-<section class="lesson"><h2>Virtual host</h2><p>Một server phục vụ nhiều tên miền. Trên Debian, bật site bằng <code>a2ensite</code>, bật module bằng <code>a2enmod</code>.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
+  <section class="lesson"><h2>Virtual host</h2><p>Một server phục vụ nhiều tên miền. Trên Debian, bật site bằng <code>a2ensite</code>, bật module bằng <code>a2enmod</code>.</p><figure><figcaption>Apache HTTP Server</figcaption><pre tabindex="0"><code>&lt;<i class="t">VirtualHost</i> *:<i class="n">80</i>>
     <i class="t">ServerName</i> shop.example.com
     <i class="t">DocumentRoot</i> /srv/shop/<i class="k">public</i>
     &lt;<i class="t">Directory</i> /srv/shop/<i class="k">public</i>>

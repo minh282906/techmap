@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aseprite | Tech map</title>
+  <meta name="description" content="A pencil for the squares of retro games.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/aseprite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/aseprite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aseprite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Aseprite | Tech map">
+  <meta property="og:description" content="A pencil for the squares of retro games.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/aseprite.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b1dd">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-thiet-ke">Design</a><span aria-current="page">Aseprite</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Aseprite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/aseprite.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エースプライト</p>
+      <p class="lead">A pencil for the squares of retro games.</p>
+<p class="open-app"><a href="../?lang=en#doc-aseprite">Open this station on the tech map</a> <a href="../ga/aseprite.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Draw pixel by pixel, animate frame by frame and export sprite sheets for game engines. The source is public, so building it yourself is free, while the ready-made version is a one-time purchase.</p>
+      <section><h2>History</h2><p>David Capello began it in 2001. In 2016 the licence changed from GPL to its own terms, and others continued the old GPL version as LibreSprite.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Aseprite</a><p>Useful keys; Exporting from the command line; Using it in Godot</p></li></ol></section>
+      <section><h2>How it works</h2><p>The file keeps each frame, each layer and the palette. In indexed mode a pixel stores only a colour number, so changing one palette entry recolours the whole picture.</p></section>
+      <section><h2>In practice</h2><p>Draw at the small real size and scale by whole numbers. Limit yourself to 8 to 16 colours for consistency. Turn on nearest filtering in the engine, or it will look blurry.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Characters, tiles and icons for 2D games.</dd></div><div><dt>Avoid it when</dt><dd>Paintings and large images: Krita. Completely free: LibreSprite, Piskel.</dd></div><div><dt>Note</dt><dd>The licence lets you view and build the source for your own use, but not redistribute it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Does one job extremely well</li><li>Full timeline, layers and palettes</li><li>Command line for automatic exports</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Only suits pixel art</li><li>Not fully open source</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Pixel art and sprite editor</dd></div><div><dt>License</dt><dd>Source-available (EULA)</dd></div><div><dt>Technical keywords</dt><dd>sprite sheet, frame, tag, onion skin, palette, indexed color, tileset, slice, Lua script, CLI</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.aseprite.org/docs/" target="_blank" rel="noopener">www.aseprite.org/docs/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Aseprite when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="photoshop.html"><span class="code" aria-hidden="true">T<b>06</b></span><span>Photoshop</span></a></th>
+        <td data-l="Pick Aseprite when">You only need pixel art</td><td data-l="Pick Photoshop when">Photo editing and general graphics</td></tr><tr><th scope="row"><a href="krita.html"><span class="code" aria-hidden="true">T<b>11</b></span><span>Krita</span></a></th>
+        <td data-l="Pick Aseprite when">Pixel art and game animation</td><td data-l="Pick Krita when">Hand-painted and large artwork</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Aseprite</h2>
+  <section class="lesson"><h2>Useful keys</h2><p>Enough to draw and animate.</p><figure><figcaption>Aseprite</figcaption><pre tabindex="0"><code>B        pencil
+E        eraser
+G        paint bucket
+I        pick a colour
+M        select
+Tab      show or hide the timeline
+Alt+N    new frame
+F3       onion skin (see neighbouring frames)
+Enter    play</code></pre></figure></section><section class="lesson"><h2>Exporting from the command line</h2><p><code>-b</code> runs without a window. The JSON lists each frame's position and duration.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aseprite -b hero.aseprite --list-tags \
+  --sheet hero.png --sheet-type packed \
+  --data hero.json --format json-array</code></pre></figure></section><section class="lesson"><h2>Using it in Godot</h2><p>Turn filtering off to keep hard edges, then change frames over time.</p><figure><figcaption>Aseprite</figcaption><pre tabindex="0"><code># hero.gd, on a Sprite2D with Hframes set to the frame count
+extends Sprite2D
+const FPS := 8.0
+var elapsed := 0.0
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+func _process(delta: float) -> void:
+	elapsed += delta
+	frame = int(elapsed * FPS) % hframes</code></pre></figure></section>
+      <nav class="turn"><a href="cinema4d.html">Previous station<b>Cinema 4D</b></a><a href="rive.html">Next station<b>Rive</b></a></nav></div>
+</article>
+</body>
+</html>

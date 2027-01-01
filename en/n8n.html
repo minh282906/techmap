@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>n8n | Tech map</title>
+  <meta name="description" content="Drag and drop to make apps work together by themselves, on your own server if you like.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/n8n.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/n8n.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/n8n.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="n8n | Tech map">
+  <meta property="og:description" content="Drag and drop to make apps work together by themselves, on your own server if you like.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/n8n.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">n8n</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>n8n</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/n8n-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エヌエイトエヌ</p>
+      <p class="lead">Drag and drop to make apps work together by themselves, on your own server if you like.</p>
+<p class="open-app"><a href="../?lang=en#doc-n8n">Open this station on the tech map</a> <a href="../ga/n8n.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Joins apps, APIs and AI models into workflows by dragging steps together, with JavaScript or Python where that isn't enough. Install it yourself with Docker or use the cloud version. Over 1,500 integrations are built in.</p>
+      <section><h2>History</h2><p>Created in Berlin by Jan Oberhauser and released in 2019. The name shortens nodemation: eight letters sit between the first and last n. It has used the Sustainable Use License since 2022.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using n8n</a><p>Trying it locally; Receiving data with a webhook; Adding code in the middle; Putting AI in the right place</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each step is a node. Data moves between nodes as a list of JSON items, and a node usually runs once per item. Workflows start from a webhook, a schedule or an app event. Data is kept in SQLite by default; use PostgreSQL for heavier loads.</p></section>
+      <section><h2>In practice</h2><p>Put it behind HTTPS and don't expose the admin page to the whole internet. Back up both the database and the encryption key: without the key, saved credentials are lost. Turn on webhook authentication. Add an error workflow so you hear about failed runs.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>docker volume create n8n_data
+docker run -it --rm --name n8n -p <i class="n">5678</i>:<i class="n">5678</i> \
+  -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+<i class="c"># open http://localhost:5678</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Developers automating internal work who want to keep data in-house.</dd></div><div><dt>Avoid it when</dt><dd>Core product logic that needs tests and review: write it in your backend.</dd></div><div><dt>Note</dt><dd>Not strictly open source: the code is public and free for internal use, but the licence restricts reselling. n8n calls this fair-code.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Data and credentials stay on your server</li><li>Code can sit in the middle of a workflow</li><li>Builds AI agents with tools and approval steps</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Self-hosting means handling updates, backups and security</li><li>Harder than Make or Zapier for non-programmers</li><li>The licence forbids reselling it as a service</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Workflow automation platform</dd></div><div><dt>License</dt><dd>Sustainable Use License (fair-code)</dd></div><div><dt>Technical keywords</dt><dd>node, workflow, trigger, webhook, Code node, credential, execution, self-hosted, AI agent, MCP</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.n8n.io" target="_blank" rel="noopener">docs.n8n.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick n8n when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="make.html"><span class="code" aria-hidden="true">B<b>34</b></span><span>Make</span></a></th>
+        <td data-l="Pick n8n when">You need self-hosting, custom code and data kept in-house</td><td data-l="Pick Make when">You don't want to run a server and like building with diagrams</td></tr><tr><th scope="row"><a href="zapier.html"><span class="code" aria-hidden="true">B<b>35</b></span><span>Zapier</span></a></th>
+        <td data-l="Pick n8n when">You have a developer, run a lot and want to control costs</td><td data-l="Pick Zapier when">Nobody writes code and you need a few apps connected fast</td></tr><tr><th scope="row"><a href="openclaw.html"><span style="--c:#b074d6" class="code" aria-hidden="true">K<b>01</b></span><span>OpenClaw</span></a></th>
+        <td data-l="Pick n8n when">The steps are fixed and must run the same way every time</td><td data-l="Pick OpenClaw when">The task varies and AI should decide the steps</td></tr><tr><th scope="row"><a href="airflow.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>21</b></span><span>Apache Airflow</span></a></th>
+        <td data-l="Pick n8n when">Connecting apps by dragging boxes</td><td data-l="Pick Apache Airflow when">Data processing written in Python</td></tr><tr><th scope="row"><a href="langchain.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Pick n8n when">You build agents visually and connect existing apps</td><td data-l="Pick LangChain when">You write agents in code, inside a product, with tests</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using n8n</h2>
+  <section class="lesson"><h2>Trying it locally</h2><p>The <code>n8n_data</code> volume keeps workflows and the encryption key even if the container is removed. Open <code>localhost:5678</code> to create the owner account.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker volume create n8n_data
+docker run -it --rm --name n8n -p <i class="n">5678</i>:<i class="n">5678</i> \
+  -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n</code></pre></figure></section><section class="lesson"><h2>Receiving data with a webhook</h2><p>The Webhook node has two addresses. The test one only listens while you run a test; the production one works once the workflow is published.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -X POST http://localhost:<i class="n">5678</i>/webhook-test/orders \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d <i class="s">'{"customer": "An", "total": 1500000}'</i></code></pre></figure></section><section class="lesson"><h2>Adding code in the middle</h2><p>The Code node receives a list of items, each with its data in <code>json</code>, and must return the same shape.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// Code node, mode: Run Once for All Items</i>
+<i class="k">const</i> big = $input.<i class="f">all</i>().<i class="f">filter</i>((item) => item.json.total > <i class="n">1000000</i>);
+<i class="k">return</i> big.<i class="f">map</i>((item) => ({
+  json: { ...item.json, label: <i class="s">"VIP"</i> }
+}));</code></pre></figure></section><section class="lesson"><h2>Putting AI in the right place</h2><p>AI suits reading tasks such as sorting email. For clear conditions an IF node is cheaper and more reliable. Payments and deletions need a person to approve.</p><figure><figcaption>n8n</figcaption><pre tabindex="0"><code><i class="t">Gmail</i> trigger: <i class="k">new</i> email
+  > AI: refund, question <i class="k">or</i> spam?
+  > <i class="t">Switch</i> on the answer
+      refund    > wait <i class="k">for</i> approval > create refund task
+      question  > draft a reply (<i class="k">do</i> <i class="k">not</i> send)
+      spam      > archive</code></pre></figure></section>
+      <nav class="turn"><a href="mqtt.html">Previous station<b>MQTT</b></a><a href="make.html">Next station<b>Make</b></a></nav></div>
+</article>
+</body>
+</html>

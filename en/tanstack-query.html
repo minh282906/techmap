@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TanStack Query | Tech map</title>
+  <meta name="description" content="Loads data from a server, remembers it and keeps it fresh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tanstack-query.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tanstack-query.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tanstack-query.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="TanStack Query | Tech map">
+  <meta property="og:description" content="Loads data from a server, remembers it and keeps it fresh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tanstack-query.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">TanStack Query</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>TanStack Query</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/TanStack/query@3118b7f612f935f14092d6f42946c5ad9b6c2feb/media/emblem-light.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">タンスタック・クエリ</p>
+      <p class="lead">Loads data from a server, remembers it and keeps it fresh.</p>
+<p class="open-app"><a href="../?lang=en#doc-tanstack-query">Open this station on the tech map</a> <a href="../ga/tanstack-query.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Each piece of data has a query key. The library handles caching, merging duplicate requests, retries and background refetching of stale data. Formerly React Query, it now has versions for Vue, Svelte, Solid and Angular.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Reading data</a><p>useQuery; Query keys and parameters; When data counts as stale</p></li><li><a class="" href="#chuong-2">Writing data</a><p>useMutation and invalidation; Updating the cache directly</p></li></ol></section>
+      <section><h2>How it works</h2><p>A component subscribes to a query key. Cached data shows at once, and stale data is refetched in the background and then updated. Several components with the same key share one request.</p></section>
+      <section><h2>In practice</h2><p>Set <code>staleTime</code> to match how often the data changes, since the default is 0. Put every variable the fetch function uses in the query key. After a write, call <code>invalidateQueries</code> for the related keys.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>SPAs that read and write a lot through an API.</dd></div><div><dt>Avoid it when</dt><dd>Pure UI state such as open menus or filters: useState, Zustand or Redux.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Replaces most useEffect code and loading or error variables</li><li>Caching and background refetching built in</li><li>DevTools show every query</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Data counts as stale right away by default, so it may call the API more than expected</li><li>Query keys must stay consistent, and a missed invalidation leaves old data on screen</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Server data fetching and caching library</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>React Query, query key, cache, staleTime, invalidate, mutation, stale-while-revalidate</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://tanstack.com/query" target="_blank" rel="noopener">tanstack.com/query</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Made for</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a><a href="vue.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a><a href="angular.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a><a href="svelte.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a><a href="solidjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use TanStack Query to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redux.html"><span class="code" aria-hidden="true">F<b>21</b></span><span>Redux</span></a></th>
+        <td data-l="Use TanStack Query to">Load, cache and refresh data from the server</td><td data-l="Use Redux to">Hold interface state that many screens share</td></tr><tr><th scope="row"><a href="zustand.html"><span class="code" aria-hidden="true">F<b>22</b></span><span>Zustand</span></a></th>
+        <td data-l="Use TanStack Query to">Load, cache and refresh data from the server</td><td data-l="Use Zustand to">Hold interface state: cart, filters, theme</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Reading data</h2>
+  <section class="lesson"><h2>useQuery</h2><p><code>queryKey</code> names the data and <code>queryFn</code> loads it. The library hands back the loading state, error and data. <code>fetch</code> doesn't fail on a 404 or 500, so check <code>res.ok</code> yourself.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">QueryClient</i>, <i class="t">QueryClientProvider</i>, useQuery } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">QueryClient</i>();
+<i class="k">function</i> <i class="f">Posts</i>() {
+  <i class="k">const</i> { data, error, isPending } = <i class="f">useQuery</i>({
+    queryKey: [<i class="s">"posts"</i>],
+    queryFn: <i class="k">async</i> () => {
+      <i class="k">const</i> res = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">"/api/posts"</i>);
+      <i class="k">if</i> (!res.ok) <i class="k">throw</i> <i class="k">new</i> <i class="f">Error</i>(<i class="s">"HTTP "</i> + res.status);
+      <i class="k">return</i> res.<i class="f">json</i>();
+    }
+  });
+  <i class="k">if</i> (isPending) <i class="k">return</i> &lt;p>Đang tải...&lt;/p>;
+  <i class="k">if</i> (error) <i class="k">return</i> &lt;p>Lỗi: {error.message}&lt;/p>;
+  <i class="k">return</i> &lt;ul>{data.<i class="f">map</i>((p) => &lt;li key={p.id}>{p.title}&lt;/li>)}&lt;/ul>;
+}
+<i class="k">function</i> <i class="f">App</i>() {
+  <i class="k">return</i> &lt;<i class="t">QueryClientProvider</i> client={client}>&lt;<i class="t">Posts</i> />&lt;/<i class="t">QueryClientProvider</i>>;
+}</code></pre></figure></section><section class="lesson"><h2>Query keys and parameters</h2><p>Every variable <code>queryFn</code> uses belongs in the key. When the key changes, new data loads, while the old key stays cached so going back is instant. <code>enabled</code> holds a query until its parameters are ready.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { useQuery } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+<i class="k">function</i> <i class="f">Orders</i>({ userId, page }) {
+  <i class="k">const</i> { data = [] } = <i class="f">useQuery</i>({
+    queryKey: [<i class="s">"orders"</i>, userId, page],
+    queryFn: () => <i class="f">fetch</i>(<i class="s">`/api/users/${userId}/orders?page=${page}`</i>).<i class="f">then</i>((r) => r.<i class="f">json</i>()),
+    enabled: userId != <i class="k">null</i>
+  });
+  <i class="k">return</i> &lt;p>{data.length} đơn hàng&lt;/p>;
+}</code></pre></figure></section><section class="lesson"><h2>When data counts as stale</h2><p><code>staleTime</code> is how long data stays fresh, and the API isn't called again during it. The default is 0, so remounting a component or returning to the tab refetches in the background. <code>gcTime</code> is different: how long unused data is kept before removal, 5 minutes by default.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">QueryClient</i> } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">QueryClient</i>();
+<i class="k">let</i> calls = <i class="n">0</i>;
+<i class="k">const</i> load = (staleTime) => client.<i class="f">fetchQuery</i>({
+  queryKey: [<i class="s">"rate"</i>],
+  queryFn: <i class="k">async</i> () => { calls++; <i class="k">return</i> <i class="n">25000</i>; },
+  staleTime
+});
+<i class="k">await</i> <i class="f">load</i>(<i class="n">60_000</i>);
+<i class="k">await</i> <i class="f">load</i>(<i class="n">60_000</i>);
+console.<i class="f">log</i>(<i class="s">"staleTime 1 phút:"</i>, calls);
+<i class="k">await</i> <i class="f">load</i>(<i class="n">0</i>);
+console.<i class="f">log</i>(<i class="s">"staleTime 0:"</i>, calls);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>staleTime 1 phút: 1
+staleTime 0: 2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Writing data</h2>
+  <section class="lesson"><h2>useMutation and invalidation</h2><p><code>useMutation</code> is for creating, updating and deleting. Afterwards call <code>invalidateQueries</code> so related queries reload, instead of editing lists by hand. <code>["posts"]</code> matches every key that starts with <code>posts</code>.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { useMutation, useQueryClient } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+<i class="k">function</i> <i class="f">AddPost</i>() {
+  <i class="k">const</i> client = <i class="f">useQueryClient</i>();
+  <i class="k">const</i> add = <i class="f">useMutation</i>({
+    mutationFn: (title) => <i class="f">fetch</i>(<i class="s">"/api/posts"</i>, {
+      method: <i class="s">"POST"</i>,
+      headers: { <i class="s">"Content-Type"</i>: <i class="s">"application/json"</i> },
+      body: JSON.<i class="f">stringify</i>({ title })
+    }),
+    onSuccess: () => client.<i class="f">invalidateQueries</i>({ queryKey: [<i class="s">"posts"</i>] })
+  });
+  <i class="k">return</i> &lt;button disabled={add.isPending} onClick={() => add.<i class="f">mutate</i>(<i class="s">"Bài mới"</i>)}><i class="t">Th</i>êm&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Updating the cache directly</h2><p>If the server already returned the new version, write it to the cache with <code>setQueryData</code> instead of refetching. Return a new array or object rather than changing the old one, or React won't see the change.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">QueryClient</i> } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+<i class="k">const</i> client = <i class="k">new</i> <i class="f">QueryClient</i>();
+client.<i class="f">setQueryData</i>([<i class="s">"posts"</i>], [{ id: <i class="n">1</i>, title: <i class="s">"Cũ"</i> }, { id: <i class="n">2</i>, title: <i class="s">"Hai"</i> }]);
+<i class="k">const</i> saved = { id: <i class="n">1</i>, title: <i class="s">"Mới"</i> };
+client.<i class="f">setQueryData</i>([<i class="s">"posts"</i>], (old) => old.<i class="f">map</i>((p) => (p.id === saved.id ? saved : p)));
+console.<i class="f">log</i>(client.<i class="f">getQueryData</i>([<i class="s">"posts"</i>]).<i class="f">map</i>((p) => p.title).<i class="f">join</i>(<i class="s">", "</i>));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Mới, Hai</samp></pre></figure></section>
+      <nav class="turn"><a href="zustand.html">Previous station<b>Zustand</b></a><a href="threejs.html">Next station<b>Three.js</b></a></nav></div>
+</article>
+</body>
+</html>

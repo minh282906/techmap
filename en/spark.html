@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache Spark | Tech map</title>
+  <meta name="description" content="Splits a huge calculation among a hundred machines.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/spark.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/spark.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/spark.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Apache Spark | Tech map">
+  <meta property="og:description" content="Splits a huge calculation among a hundred machines.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/spark.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Apache Spark</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Apache Spark</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apachespark/apachespark-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アパッチスパーク</p>
+      <p class="lead">Splits a huge calculation among a hundred machines.</p>
+<p class="open-app"><a href="../?lang=en#doc-spark">Open this station on the tech map</a> <a href="../ga/spark.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Splits data across a cluster of machines and combines the results. Write in Python (PySpark), SQL, Scala or Java. Does batch jobs, continuous streams and machine learning.</p>
+      <section><h2>History</h2><p>Matei Zaharia began it at the University of California, Berkeley in 2009; keeping data in memory made it faster than Hadoop MapReduce. It moved to Apache in 2013, the year the team founded Databricks.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using PySpark</a><p>Running it locally; Writing SQL; Writing results by date</p></li></ol></section>
+      <section><h2>How it works</h2><p>Commands don't run right away; they build a plan that runs when a result is needed. The costly step is the shuffle, when machines exchange data to group it.</p></section>
+      <section><h2>In practice</h2><p>Filter rows and drop columns as early as you can. Don't call collect on large data, since it pulls everything to one machine. Check the Spark UI for the slow step before adding machines.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Data too big for one machine, nightly data cleaning.</dd></div><div><dt>Avoid it when</dt><dd>Data that fits one machine: DuckDB, Polars or pandas.</dd></div><div><dt>Note</dt><dd>Databricks: the company founded by Spark's creators, selling a service that runs it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Processes terabytes and petabytes</li><li>The same code runs on a laptop and a cluster</li><li>Ready on Databricks and the big clouds</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Heavy and slow for small data</li><li>Slow jobs are hard to diagnose</li><li>Needs people who understand clusters</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Distributed data processing engine</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>DataFrame, RDD, executor, driver, partition, shuffle, Catalyst, Structured Streaming, PySpark, Spark SQL, YARN</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://spark.apache.org/docs/latest/" target="_blank" rel="noopener">spark.apache.org/docs/latest/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="sql.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>19</b></span><span>SQL</span></a><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="scala.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>24</b></span><span>Scala</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Apache Spark when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dbt.html"><span class="code" aria-hidden="true">D<b>22</b></span><span>dbt</span></a></th>
+        <td data-l="Pick Apache Spark when">Raw data is huge and needs code</td><td data-l="Pick dbt when">Data is already in a warehouse and you know SQL</td></tr><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick Apache Spark when">You need a whole cluster</td><td data-l="Pick DuckDB when">One machine is enough</td></tr><tr><th scope="row"><a href="pandas.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Pick Apache Spark when">Data too big for one machine</td><td data-l="Pick pandas when">Data that fits in memory</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using PySpark</h2>
+  <section class="lesson"><h2>Running it locally</h2><p>You need Java. <code>local[*]</code> uses every CPU core instead of a cluster.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install pyspark</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> pyspark.sql <i class="k">import</i> <i class="t">SparkSession</i>, functions <i class="k">as</i> F
+spark = <i class="t">SparkSession</i>.builder.<i class="f">master</i>(<i class="s">"local[*]"</i>).<i class="f">appName</i>(<i class="s">"shop"</i>).<i class="f">getOrCreate</i>()
+orders = spark.read.<i class="f">csv</i>(<i class="s">"orders.csv"</i>, header=<i class="k">True</i>, inferSchema=<i class="k">True</i>)
+(orders
+    .<i class="f">where</i>(F.<i class="f">col</i>(<i class="s">"total"</i>) > <i class="n">0</i>)
+    .<i class="f">groupBy</i>(<i class="s">"city"</i>)
+    .<i class="f">agg</i>(F.<i class="f">sum</i>(<i class="s">"total"</i>).<i class="f">alias</i>(<i class="s">"revenue"</i>))
+    .<i class="f">orderBy</i>(F.<i class="f">desc</i>(<i class="s">"revenue"</i>))
+    .<i class="f">show</i>())</code></pre></figure></section><section class="lesson"><h2>Writing SQL</h2><p>Name a temporary view and query it like a database.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>orders.<i class="f">createOrReplaceTempView</i>(<i class="s">"orders"</i>)
+spark.<i class="f">sql</i>(<i class="s">"""
+    SELECT city, COUNT(*) AS n
+    FROM orders
+    GROUP BY city
+    HAVING COUNT(*) > 100
+"""</i>).<i class="f">show</i>()</code></pre></figure></section><section class="lesson"><h2>Writing results by date</h2><p>Each day gets a folder, so later reads open only the days they need.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>(orders
+    .<i class="f">withColumn</i>(<i class="s">"day"</i>, F.<i class="f">to_date</i>(<i class="s">"created_at"</i>))
+    .write.<i class="f">mode</i>(<i class="s">"overwrite"</i>)
+    .<i class="f">partitionBy</i>(<i class="s">"day"</i>)
+    .<i class="f">parquet</i>(<i class="s">"clean/orders"</i>))</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>spark-submit --master <i class="s">"local[4]"</i> clean_orders.py</code></pre></figure></section>
+      <nav class="turn"><a href="snowflake.html">Previous station<b>Snowflake</b></a><a href="airflow.html">Next station<b>Apache Airflow</b></a></nav></div>
+</article>
+</body>
+</html>

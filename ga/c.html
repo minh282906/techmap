@@ -6,9 +6,11 @@
   <title>C | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ sát phần cứng nhất mà vẫn dễ đọc, dùng để viết hệ điều hành và thiết bị nhỏ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/c.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/c.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/c.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="C">
+  <meta property="og:title" content="C | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ sát phần cứng nhất mà vẫn dễ đọc, dùng để viết hệ điều hành và thiết bị nhỏ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/c.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>C</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/c/c-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">シー</p>
       <p class="lead">Ngôn ngữ sát phần cứng nhất mà vẫn dễ đọc, dùng để viết hệ điều hành và thiết bị nhỏ.</p>
-<p class="open-app"><a href="../#doc-c">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-c">Mở ga này trên bản đồ công nghệ</a> <a href="../en/c.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ngôn ngữ thủ tục biên dịch native, ánh xạ gần như trực tiếp xuống mã máy. C ABI là giao diện chung để các ngôn ngữ khác gọi lẫn nhau.</p>
       <section><h2>Lịch sử</h2><p>Dennis Ritchie tạo ra tại Bell Labs khoảng 1972, phát triển từ ngôn ngữ B, để viết lại Unix. Cuốn sách của Kernighan và Ritchie (1978) là chuẩn không chính thức cho tới khi có ANSI C năm 1989. Bản chuẩn mới nhất là C23. Linux, CPython và SQLite đều viết bằng C.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Biến và kiểu số; printf và scanf; Phép tính, ép kiểu, math.h</p></li><li><a class="" href="#chuong-2">Điều kiện, vòng lặp, hàm</a><p>if và switch; Vòng lặp; Vòng lặp lồng nhau; Hàm và file header; Đệ quy</p></li><li><a class="" href="#chuong-3">Mảng</a><p>Mảng một chiều; Đếm số lần xuất hiện; Mảng hai chiều và ma trận; Ma trận xoáy ốc</p></li><li><a class="" href="#chuong-4">Số học</a><p>Tách chữ số, số đối xứng; Số nguyên tố và sàng; Ước chung lớn nhất, thừa số nguyên tố; Lũy thừa nhanh</p></li><li><a class="" href="#chuong-5">Con trỏ và bộ nhớ</a><p>Con trỏ; Mảng và con trỏ; malloc và free; calloc và realloc; Tìm lỗi bộ nhớ</p></li><li><a class="" href="#chuong-6">Ký tự và chuỗi</a><p>Ký tự và mã ASCII; Chuỗi là mảng char; Nhập chuỗi từ bàn phím; Duyệt, đếm, đảo ngược; Chép, nối, so sánh; Tìm và tách chuỗi; Đổi chuỗi thành số; Chuỗi tiếng Việt và UTF-8</p></li><li><a class="" href="#chuong-7">Dữ liệu và file</a><p>struct, enum, typedef; union; Mảng struct và sắp xếp; Danh sách liên kết; Đọc và ghi file; File nhị phân; Con trỏ hàm và macro; Dự án nhiều file với CMake</p></li><li><a class="" href="#chuong-8">Thuật toán</a><p>Sắp xếp; Tìm kiếm nhị phân; Mảng cộng dồn; Cửa sổ trượt và hai con trỏ; Đoạn con có tổng lớn nhất; Quy hoạch động</p></li><li><a class="" href="#chuong-9">Cấu trúc dữ liệu tự viết</a><p>Ngăn xếp; Hàng đợi vòng; Cây nhị phân tìm kiếm; Bảng băm</p></li><li><a class="" href="#chuong-10">C nâng cao</a><p>Toán tử bit; Tham số dòng lệnh; Hàm nhận số tham số tùy ý; Thread và mutex</p></li></ol></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn C khi">Gần như mọi việc bậc thấp, muốn chạy được trên nhiều CPU</td><td data-l="Chọn Assembly khi">Đoạn rất ngắn cần lệnh CPU mà C không gọi được</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Preprocessor chép nội dung <code>#include</code> vào, compiler dịch từng file <code>.c</code> thành file object, linker ghép lại thành file chạy. <code>main</code> trả về <code>0</code> là thành công. Luôn bật cảnh báo vì compiler C cho qua rất nhiều code sai.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Preprocessor chép nội dung <code>#include</code> vào, compiler dịch từng file <code>.c</code> thành file object, linker ghép lại thành file chạy. <code>main</code> trả về <code>0</code> là thành công. Luôn bật cảnh báo vì compiler C cho qua rất nhiều code sai.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="f">printf</i>(<i class="s">"Hello %s\n"</i>, <i class="s">"C"</i>);
     <i class="k">return</i> <i class="n">0</i>;
@@ -90,7 +92,7 @@
 2 3 3
 9 1</samp></pre></figure><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>gcc -std=c17 main.c -o main -lm</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện, vòng lặp, hàm</h2>
-<section class="lesson"><h2>if và switch</h2><p>Số <code>0</code> là sai, khác <code>0</code> là đúng. Viết nhầm <code>=</code> thay cho <code>==</code> vẫn biên dịch được, cảnh báo <code>-Wall</code> sẽ bắt lỗi này. <code>switch</code> cần <code>break</code> ở mỗi nhánh.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>if và switch</h2><p>Số <code>0</code> là sai, khác <code>0</code> là đúng. Viết nhầm <code>=</code> thay cho <code>==</code> vẫn biên dịch được, cảnh báo <code>-Wall</code> sẽ bắt lỗi này. <code>switch</code> cần <code>break</code> ở mỗi nhánh.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="k">int</i> score = <i class="n">72</i>;
     <i class="k">char</i> grade;
@@ -157,7 +159,7 @@ even</samp></pre></figure></section><section class="lesson"><h2>Vòng lặp</h2>
 2: A -> C
 1: B -> C</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Mảng</h2>
-<section class="lesson"><h2>Mảng một chiều</h2><p>Mảng chứa nhiều giá trị cùng kiểu, đánh số từ <code>0</code> tới <code>n - 1</code>. Hai bài hay gặp nhất: tìm số lớn nhất và lớn thứ hai chỉ với một lượt duyệt, và đảo ngược mảng bằng cách đổi chỗ hai đầu.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Mảng một chiều</h2><p>Mảng chứa nhiều giá trị cùng kiểu, đánh số từ <code>0</code> tới <code>n - 1</code>. Hai bài hay gặp nhất: tìm số lớn nhất và lớn thứ hai chỉ với một lượt duyệt, và đảo ngược mảng bằng cách đổi chỗ hai đầu.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="k">int</i> a[] = {<i class="n">7</i>, <i class="n">2</i>, <i class="n">9</i>, <i class="n">9</i>, <i class="n">4</i>};
     <i class="k">int</i> n = <i class="k">sizeof</i> a / <i class="k">sizeof</i> a[<i class="n">0</i>];
@@ -238,7 +240,7 @@ most common: 5</samp></pre></figure></section><section class="lesson"><h2>Mảng
  11 16 15  6
  10  9  8  7</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Số học</h2>
-<section class="lesson"><h2>Tách chữ số, số đối xứng</h2><p><code>n % 10</code> lấy chữ số cuối, <code>n / 10</code> bỏ chữ số cuối. Lặp tới khi hết là đi qua mọi chữ số. Từ đó tính được tổng chữ số, đảo số, kiểm tra số đọc xuôi ngược như nhau.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Tách chữ số, số đối xứng</h2><p><code>n % 10</code> lấy chữ số cuối, <code>n / 10</code> bỏ chữ số cuối. Lặp tới khi hết là đi qua mọi chữ số. Từ đó tính được tổng chữ số, đảo số, kiểm tra số đọc xuôi ngược như nhau.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="k">int</i> n = <i class="n">12321</i>, sum = <i class="n">0</i>, reversed = <i class="n">0</i>;
     <i class="k">for</i> (<i class="k">int</i> rest = n; rest > <i class="n">0</i>; rest /= <i class="n">10</i>) {
@@ -304,7 +306,7 @@ palindrome</samp></pre></figure></section><section class="lesson"><h2>Số nguy�
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1024
 235939645</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Con trỏ và bộ nhớ</h2>
-<section class="lesson"><h2>Con trỏ</h2><p>Con trỏ là biến chứa địa chỉ. <code>&amp;x</code> lấy địa chỉ, <code>*p</code> đọc hoặc ghi tại địa chỉ đó. Muốn hàm sửa được biến của nơi gọi thì truyền con trỏ. Đọc qua con trỏ <code>NULL</code> hoặc con trỏ đã giải phóng sẽ hỏng chương trình.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Con trỏ</h2><p>Con trỏ là biến chứa địa chỉ. <code>&amp;x</code> lấy địa chỉ, <code>*p</code> đọc hoặc ghi tại địa chỉ đó. Muốn hàm sửa được biến của nơi gọi thì truyền con trỏ. Đọc qua con trỏ <code>NULL</code> hoặc con trỏ đã giải phóng sẽ hỏng chương trình.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">void</i> <i class="f">swap</i>(<i class="k">int</i> *a, <i class="k">int</i> *b) {
     <i class="k">int</i> t = *a;
     *a = *b;
@@ -368,7 +370,7 @@ malloc accepts, calloc refuses</samp></pre></figure></section><section class="le
 valgrind --leak-check=full ./main
 gdb ./main</code></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Ký tự và chuỗi</h2>
-<section class="lesson"><h2>Ký tự và mã ASCII</h2><p><code>char</code> thật ra là một số nhỏ: chữ <code>'a'</code> được lưu là 97. Vì vậy cộng trừ được, <code>'7' - '0'</code> cho ra số 7. Nháy đơn là một ký tự, nháy kép là chuỗi. Các hàm trong <code>ctype.h</code> cần <code>unsigned char</code>.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Ký tự và mã ASCII</h2><p><code>char</code> thật ra là một số nhỏ: chữ <code>'a'</code> được lưu là 97. Vì vậy cộng trừ được, <code>'7' - '0'</code> cho ra số 7. Nháy đơn là một ký tự, nháy kép là chuỗi. Các hàm trong <code>ctype.h</code> cần <code>unsigned char</code>.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 #include &lt;ctype.h>
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="k">char</i> c = <i class="s">'a'</i>;
@@ -473,7 +475,7 @@ cut off
     <i class="f">printf</i>(<i class="s">"%zu %d\n"</i>, <i class="f">strlen</i>(s), letters);
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>9 6</samp></pre></figure></section>
       <h2 class="name" id="chuong-7">Chương 7: Dữ liệu và file</h2>
-<section class="lesson"><h2>struct, enum, typedef</h2><p><code>struct</code> gom nhiều trường. Gán struct là chép toàn bộ, nên với struct lớn hãy truyền <code>const</code> con trỏ. <code>-></code> truy cập trường qua con trỏ. <code>enum</code> đặt tên cho hằng số nguyên.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>struct, enum, typedef</h2><p><code>struct</code> gom nhiều trường. Gán struct là chép toàn bộ, nên với struct lớn hãy truyền <code>const</code> con trỏ. <code>-></code> truy cập trường qua con trỏ. <code>enum</code> đặt tên cho hằng số nguyên.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">typedef</i> <i class="k">enum</i> { LOW, MID = <i class="n">5</i>, HIGH } <i class="t">Level</i>;
 <i class="k">typedef</i> <i class="k">struct</i> {
     <i class="k">const</i> <i class="k">char</i> *name;
@@ -591,7 +593,7 @@ No such file or directory</samp></pre></figure></section><section class="lesson"
 <i class="f">target_include_directories</i>(app PRIVATE include)
 <i class="f">target_compile_options</i>(app PRIVATE -<i class="t">Wall</i> -<i class="t">Wextra</i>)</code></pre></figure></section>
       <h2 class="name" id="chuong-8">Chương 8: Thuật toán</h2>
-<section class="lesson"><h2>Sắp xếp</h2><p>Sắp xếp chèn dễ viết và đủ nhanh với vài chục phần tử. Quicksort chọn một mốc, dồn số nhỏ sang trái, số lớn sang phải rồi làm tiếp từng bên, nên nhanh hơn hẳn với mảng lớn. Khi làm thật hãy dùng <code>qsort</code> có sẵn.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Sắp xếp</h2><p>Sắp xếp chèn dễ viết và đủ nhanh với vài chục phần tử. Quicksort chọn một mốc, dồn số nhỏ sang trái, số lớn sang phải rồi làm tiếp từng bên, nên nhanh hơn hẳn với mảng lớn. Khi làm thật hãy dùng <code>qsort</code> có sẵn.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">void</i> <i class="f">insertion_sort</i>(<i class="k">int</i> *a, <i class="k">int</i> n) {
     <i class="k">for</i> (<i class="k">int</i> i = <i class="n">1</i>; i &lt; n; i++) {
         <i class="k">int</i> x = a[i], j = i - <i class="n">1</i>;
@@ -699,7 +701,7 @@ sum 0..4 = 19</samp></pre></figure></section><section class="lesson"><h2>Cửa s
     <i class="f">printf</i>(<i class="s">"%d coins\n"</i>, least[amount]);
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2 coins</samp></pre></figure></section>
       <h2 class="name" id="chuong-9">Chương 9: Cấu trúc dữ liệu tự viết</h2>
-<section class="lesson"><h2>Ngăn xếp</h2><p>Vào sau ra trước, như chồng đĩa. Ứng dụng kinh điển là kiểm tra ngoặc: gặp ngoặc mở thì cất ngoặc đóng tương ứng, gặp ngoặc đóng thì lấy ra so. Lời gọi hàm và nút Undo cũng hoạt động theo kiểu này.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Ngăn xếp</h2><p>Vào sau ra trước, như chồng đĩa. Ứng dụng kinh điển là kiểm tra ngoặc: gặp ngoặc mở thì cất ngoặc đóng tương ứng, gặp ngoặc đóng thì lấy ra so. Lời gọi hàm và nút Undo cũng hoạt động theo kiểu này.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 #include &lt;stdbool.h>
 #define MAX <i class="n">100</i>
 <i class="k">typedef</i> <i class="k">struct</i> { <i class="k">char</i> data[MAX]; <i class="k">int</i> size; } <i class="t">Stack</i>;
@@ -808,7 +810,7 @@ add 4: 0
     <i class="f">printf</i>(<i class="s">"to %d, or %d\n"</i>, *<i class="f">get</i>(table, <i class="s">"to"</i>), *<i class="f">get</i>(table, <i class="s">"or"</i>));
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>to 2, or 1</samp></pre></figure></section>
       <h2 class="name" id="chuong-10">Chương 10: C nâng cao</h2>
-<section class="lesson"><h2>Toán tử bit</h2><p><code>&amp;</code> giữ lại, <code>|</code> bật, <code>^</code> đảo, <code>~</code> lật hết, <code>&lt;&lt;</code> và <code>>></code> dịch bit. Nhiều cờ bật tắt gói gọn trong một số, như quyền đọc, ghi, chạy của file. Mẹo hay: <code>x &amp; (x - 1)</code> xóa bit 1 cuối cùng, và <code>a ^ a</code> luôn bằng 0.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+  <section class="lesson"><h2>Toán tử bit</h2><p><code>&amp;</code> giữ lại, <code>|</code> bật, <code>^</code> đảo, <code>~</code> lật hết, <code>&lt;&lt;</code> và <code>>></code> dịch bit. Nhiều cờ bật tắt gói gọn trong một số, như quyền đọc, ghi, chạy của file. Mẹo hay: <code>x &amp; (x - 1)</code> xóa bit 1 cuối cùng, và <code>a ^ a</code> luôn bằng 0.</p><figure><figcaption>C</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
 <i class="k">enum</i> { READ = <i class="n">1</i> &lt;&lt; <i class="n">0</i>, WRITE = <i class="n">1</i> &lt;&lt; <i class="n">1</i>, EXEC = <i class="n">1</i> &lt;&lt; <i class="n">2</i> };
 <i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
     <i class="k">unsigned</i> p = READ | WRITE;       <i class="c">// turn on</i>

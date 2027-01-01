@@ -6,9 +6,11 @@
   <title>Go | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ đơn giản của Google để viết server chịu được nhiều người dùng cùng lúc.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/go.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/go.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/go.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Go">
+  <meta property="og:title" content="Go | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ đơn giản của Google để viết server chịu được nhiều người dùng cùng lúc.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/go.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Go</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/go/go-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ゴー</p>
       <p class="lead">Ngôn ngữ đơn giản của Google để viết server chịu được nhiều người dùng cùng lúc.</p>
-<p class="open-app"><a href="../#doc-go">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-go">Mở ga này trên bản đồ công nghệ</a> <a href="../en/go.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Biên dịch AOT ra static binary, concurrency theo CSP với goroutine và channel trên scheduler M:N. GC concurrent ưu tiên độ trễ thấp.</p>
       <section><h2>Lịch sử</h2><p>Robert Griesemer, Rob Pike và Ken Thompson (đồng tác giả Unix) bắt đầu tại Google năm 2007, vì chán cảnh chờ C++ biên dịch. Mở mã nguồn năm 2009, bản 1.0 năm 2012, thêm generics năm 2022. Compiler ban đầu viết bằng C, từ bản 1.5 viết bằng chính Go.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Biến và kiểu; Chuỗi, byte, rune</p></li><li><a class="" href="#chuong-2">Điều kiện và vòng lặp</a><p>if và switch; for</p></li><li><a class="" href="#chuong-3">Dữ liệu</a><p>Slice; Map; Struct và phương thức; Con trỏ; Bẫy của slice; slices và maps; Nhúng struct thay cho kế thừa; Hằng số tăng dần với iota</p></li><li><a class="" href="#chuong-4">Hàm, interface, lỗi</a><p>Hàm và defer; Interface; Xử lý lỗi; Generic; errors.Is và errors.As; Tự viết dãy để range; nil interface không bằng nil</p></li><li><a class="" href="#chuong-5">Chạy đồng thời</a><p>Goroutine và channel; WaitGroup và Mutex; select và context; Worker pool; Đếm an toàn với atomic và Once</p></li><li><a class="" href="#chuong-6">Dùng trong dự án thật</a><p>Module và lệnh go; JSON; HTTP server; Test; Đọc từng dòng, ghép chuỗi; Nhúng file vào chương trình</p></li></ol></section>
@@ -59,7 +61,7 @@
         <td data-l="Chọn Go khi">Cần viết và compile nhanh, chấp nhận garbage collector</td><td data-l="Chọn Rust khi">Không được có GC pause, cần kiểm soát bộ nhớ từng byte</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>File thuộc một <code>package</code>, chương trình chạy từ hàm <code>main</code> trong <code>package main</code>. <code>go run</code> chạy thử, <code>go build</code> ra một file chạy duy nhất, không cần cài gì thêm trên server. Import hay biến không dùng tới là lỗi biên dịch. Các ví dụ sau bỏ dòng <code>package</code> và <code>import</code> cho ngắn.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>File thuộc một <code>package</code>, chương trình chạy từ hàm <code>main</code> trong <code>package main</code>. <code>go run</code> chạy thử, <code>go build</code> ra một file chạy duy nhất, không cần cài gì thêm trên server. Import hay biến không dùng tới là lỗi biên dịch. Các ví dụ sau bỏ dòng <code>package</code> và <code>import</code> cho ngắn.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
 <i class="k">import</i> <i class="s">"fmt"</i>
 <i class="k">func</i> <i class="f">main</i>() {
 	name := <i class="s">"Go"</i>
@@ -89,7 +91,7 @@ HÀ NỘI [a b c] true
 0 strconv.Atoi: parsing "4x": invalid syntax
 0;1;2;</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện và vòng lặp</h2>
-<section class="lesson"><h2>if và switch</h2><p>Không có ngoặc tròn quanh điều kiện, ngoặc nhọn là bắt buộc. <code>if</code> có thể kèm câu lệnh khai báo, biến chỉ sống trong khối đó. <code>switch</code> không rơi xuống nhánh dưới và có thể bỏ trống giá trị để thay chuỗi if-else.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">grade</i>(score <i class="k">int</i>) <i class="k">string</i> {
+  <section class="lesson"><h2>if và switch</h2><p>Không có ngoặc tròn quanh điều kiện, ngoặc nhọn là bắt buộc. <code>if</code> có thể kèm câu lệnh khai báo, biến chỉ sống trong khối đó. <code>switch</code> không rơi xuống nhánh dưới và có thể bỏ trống giá trị để thay chuỗi if-else.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">grade</i>(score <i class="k">int</i>) <i class="k">string</i> {
 	<i class="k">switch</i> {
 	<i class="k">case</i> score >= <i class="n">80</i>:
 		<i class="k">return</i> <i class="s">"A"</i>
@@ -127,7 +129,7 @@ rest</samp></pre></figure></section><section class="lesson"><h2>for</h2><p>Go ch
 	fmt.<i class="f">Println</i>(steps)
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>0 1 2 0a 1b 111</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Dữ liệu</h2>
-<section class="lesson"><h2>Slice</h2><p>Slice là cửa sổ nhìn vào một mảng: gồm con trỏ, độ dài, sức chứa. <code>append</code> trả về slice mới nên phải gán lại. Cắt slice không chép dữ liệu, sửa phần cắt là sửa cả bản gốc; cần bản riêng thì dùng <code>slices.Clone</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+  <section class="lesson"><h2>Slice</h2><p>Slice là cửa sổ nhìn vào một mảng: gồm con trỏ, độ dài, sức chứa. <code>append</code> trả về slice mới nên phải gán lại. Cắt slice không chép dữ liệu, sửa phần cắt là sửa cả bản gốc; cần bản riêng thì dùng <code>slices.Clone</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
 	nums := []<i class="k">int</i>{<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
 	nums = <i class="f">append</i>(nums, <i class="n">5</i>)
 	part := nums[<i class="n">1</i>:<i class="n">3</i>]
@@ -256,7 +258,7 @@ Nozomi at 285 km/h</samp></pre></figure></section><section class="lesson"><h2>H�
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>paid true 2
 5 7</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Hàm, interface, lỗi</h2>
-<section class="lesson"><h2>Hàm và defer</h2><p>Hàm trả về được nhiều giá trị và là giá trị truyền đi được. <code>defer</code> hoãn lời gọi tới khi hàm kết thúc, theo thứ tự ngược, thường để đóng file hoặc mở khóa.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">divmod</i>(a, b <i class="k">int</i>) (<i class="k">int</i>, <i class="k">int</i>) { <i class="k">return</i> a / b, a % b }
+  <section class="lesson"><h2>Hàm và defer</h2><p>Hàm trả về được nhiều giá trị và là giá trị truyền đi được. <code>defer</code> hoãn lời gọi tới khi hàm kết thúc, theo thứ tự ngược, thường để đóng file hoặc mở khóa.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">divmod</i>(a, b <i class="k">int</i>) (<i class="k">int</i>, <i class="k">int</i>) { <i class="k">return</i> a / b, a % b }
 <i class="k">func</i> <i class="f">sum</i>(nums ...int) (total <i class="k">int</i>) {
 	<i class="k">for</i> _, n := <i class="k">range</i> nums {
 		total += n
@@ -386,7 +388,7 @@ max 100</samp></pre></figure></section><section class="lesson"><h2>Tự viết d
 	fmt.<i class="f">Println</i>(<i class="f">wrong</i>() == <i class="k">nil</i>, <i class="f">right</i>() == <i class="k">nil</i>)
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>false true</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Chạy đồng thời</h2>
-<section class="lesson"><h2>Goroutine và channel</h2><p><code>go f()</code> chạy hàm trong một goroutine, nhẹ hơn thread nhiều. Channel chuyển dữ liệu giữa các goroutine: gửi sẽ chờ tới khi có người nhận, trừ khi channel có bộ đệm. Bên gửi đóng channel để báo hết dữ liệu.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">produce</i>(n <i class="k">int</i>, out <i class="k">chan</i>&lt;- <i class="k">int</i>) {
+  <section class="lesson"><h2>Goroutine và channel</h2><p><code>go f()</code> chạy hàm trong một goroutine, nhẹ hơn thread nhiều. Channel chuyển dữ liệu giữa các goroutine: gửi sẽ chờ tới khi có người nhận, trừ khi channel có bộ đệm. Bên gửi đóng channel để báo hết dữ liệu.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">produce</i>(n <i class="k">int</i>, out <i class="k">chan</i>&lt;- <i class="k">int</i>) {
 	<i class="k">for</i> i := <i class="k">range</i> n {
 		out &lt;- i * i
 	}
@@ -477,7 +479,7 @@ max 100</samp></pre></figure></section><section class="lesson"><h2>Tự viết d
 	fmt.<i class="f">Println</i>(loads.<i class="f">Load</i>(), hits.<i class="f">Load</i>())
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1 1000</samp></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Dùng trong dự án thật</h2>
-<section class="lesson"><h2>Module và lệnh go</h2><p><code>go.mod</code> khai báo tên module và thư viện, <code>go.sum</code> ghi mã kiểm tra, cả hai đều commit. Mọi công cụ có sẵn trong lệnh <code>go</code>, gồm cả format và test. Thư mục <code>internal</code> chỉ module của bạn import được.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>go mod init example.com/app
+  <section class="lesson"><h2>Module và lệnh go</h2><p><code>go.mod</code> khai báo tên module và thư viện, <code>go.sum</code> ghi mã kiểm tra, cả hai đều commit. Mọi công cụ có sẵn trong lệnh <code>go</code>, gồm cả format và test. Thư mục <code>internal</code> chỉ module của bạn import được.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>go mod init example.com/app
 go get github.com/jackc/pgx/v5
 go mod tidy
 gofmt -w .

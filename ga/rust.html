@@ -6,9 +6,11 @@
   <title>Rust | Bản đồ công nghệ</title>
   <meta name="description" content="Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rust.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rust.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rust.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Rust">
+  <meta property="og:title" content="Rust | Bản đồ công nghệ">
   <meta property="og:description" content="Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rust.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Rust</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rust/rust-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ラスト</p>
       <p class="lead">Nhanh như C++ nhưng chặn sẵn phần lớn lỗi bộ nhớ trước khi chương trình chạy.</p>
-<p class="open-app"><a href="../#doc-rust">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rust">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rust.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Biên dịch qua LLVM, đảm bảo memory safety và thread safety bằng ownership, borrowing và lifetime lúc compile. Zero-cost abstraction, không có GC.</p>
       <section><h2>Lịch sử</h2><p>Graydon Hoare bắt đầu như dự án cá nhân năm 2006, Mozilla tài trợ từ 2009, bản 1.0 ra tháng 5/2015. Compiler đầu tiên viết bằng OCaml, sau đó viết lại bằng chính Rust. Rust Foundation lập năm 2021, và nhân Linux bắt đầu nhận code Rust từ cuối 2022.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Biến và kiểu; String và &amp;str</p></li><li><a class="" href="#chuong-2">Điều kiện và vòng lặp</a><p>if và match; Vòng lặp</p></li><li><a class="" href="#chuong-3">Ownership</a><p>Sở hữu và move; Mượn; Lifetime; Box, Rc, RefCell</p></li><li><a class="" href="#chuong-4">Kiểu dữ liệu và trait</a><p>Struct và impl; Enum và Option; Trait và generic; Pattern matching sâu hơn; Trait có sẵn nên biết; dyn Trait hay generic</p></li><li><a class="" href="#chuong-5">Collection và lỗi</a><p>Vec, HashMap, HashSet; Iterator và closure; Result và dấu ?; Tự định nghĩa kiểu lỗi; Đếm và gom nhóm với entry; Tràn số và ép kiểu</p></li><li><a class="" href="#chuong-6">Đồng thời và dự án</a><p>Thread, Arc, Mutex; async với Tokio; Cargo, module, test; Gửi tin nhắn giữa các thread; Macro</p></li></ol></section>
@@ -62,7 +64,7 @@
         <td data-l="Chọn Rust khi">Viết program cho Solana, hoặc phần mềm ngoài blockchain</td><td data-l="Chọn Solidity khi">Viết smart contract cho Ethereum và các chain chạy EVM</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p><code>cargo</code> lo mọi việc: tạo dự án, tải thư viện, build, test. <code>println!</code> có dấu chấm than vì là macro, sinh code lúc biên dịch. Bản debug build nhanh nhưng chạy chậm, đo tốc độ phải dùng <code>--release</code>.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() {
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p><code>cargo</code> lo mọi việc: tạo dự án, tải thư viện, build, test. <code>println!</code> có dấu chấm than vì là macro, sinh code lúc biên dịch. Bản debug build nhanh nhưng chạy chậm, đo tốc độ phải dùng <code>--release</code>.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() {
     <i class="k">let</i> name = <i class="s">"Rust"</i>;
     println!(<i class="s">"Hello {name}"</i>);
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Rust</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cargo <i class="k">new</i> app &amp;&amp; cd app
@@ -92,7 +94,7 @@ cargo build --release</code></pre></figure></section><section class="lesson"><h2
 Some('H') ["Hà", "Nội"]
     ab|3.14|007</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện và vòng lặp</h2>
-<section class="lesson"><h2>if và match</h2><p><code>if</code> là biểu thức nên trả về giá trị. <code>match</code> phải xử lý đủ mọi trường hợp, thiếu là lỗi biên dịch. Mẫu có thể là khoảng, nhiều giá trị, hoặc kèm điều kiện.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() {
+  <section class="lesson"><h2>if và match</h2><p><code>if</code> là biểu thức nên trả về giá trị. <code>match</code> phải xử lý đủ mọi trường hợp, thiếu là lỗi biên dịch. Mẫu có thể là khoảng, nhiều giá trị, hoặc kèm điều kiện.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() {
     <i class="k">let</i> score = <i class="n">72</i>;
     <i class="k">let</i> grade = <i class="k">match</i> score {
         <i class="n">80</i>.. => <i class="s">"A"</i>,
@@ -129,7 +131,7 @@ on axis 5</samp></pre></figure></section><section class="lesson"><h2>Vòng lặp
     println!(<i class="s">"{steps} {power}"</i>);
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1 2 3 0a 1b 111 128</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Ownership</h2>
-<section class="lesson"><h2>Sở hữu và move</h2><p>Mỗi giá trị có đúng một chủ, chủ hết phạm vi thì giá trị được giải phóng. Gán <code>String</code> hay truyền vào hàm là chuyển quyền sở hữu, biến cũ không dùng được nữa. Kiểu nhỏ như số cài <code>Copy</code> nên được chép.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">consume</i>(s: <i class="t">String</i>) -> <i class="k">usize</i> { s.<i class="f">len</i>() }
+  <section class="lesson"><h2>Sở hữu và move</h2><p>Mỗi giá trị có đúng một chủ, chủ hết phạm vi thì giá trị được giải phóng. Gán <code>String</code> hay truyền vào hàm là chuyển quyền sở hữu, biến cũ không dùng được nữa. Kiểu nhỏ như số cài <code>Copy</code> nên được chép.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">consume</i>(s: <i class="t">String</i>) -> <i class="k">usize</i> { s.<i class="f">len</i>() }
 <i class="k">fn</i> <i class="f">main</i>() {
     <i class="k">let</i> a = <i class="t">String</i>::<i class="f">from</i>(<i class="s">"hi"</i>);
     <i class="k">let</i> b = a.<i class="f">clone</i>();      <i class="c">// explicit deep copy</i>
@@ -207,7 +209,7 @@ hello</samp></pre></figure></section><section class="lesson"><h2>Box, Rc, RefCel
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>6
 ["shared"] owners: 2</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Kiểu dữ liệu và trait</h2>
-<section class="lesson"><h2>Struct và impl</h2><p>Phương thức nằm trong khối <code>impl</code>. <code>&amp;self</code> để đọc, <code>&amp;mut self</code> để sửa, <code>self</code> để tiêu thụ. Hàm không có <code>self</code> gọi bằng <code>Type::new</code>. <code>derive</code> tự sinh các khả năng thường dùng.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code>#[<i class="f">derive</i>(<i class="t">Debug</i>, <i class="t">Clone</i>, <i class="t">PartialEq</i>)]
+  <section class="lesson"><h2>Struct và impl</h2><p>Phương thức nằm trong khối <code>impl</code>. <code>&amp;self</code> để đọc, <code>&amp;mut self</code> để sửa, <code>self</code> để tiêu thụ. Hàm không có <code>self</code> gọi bằng <code>Type::new</code>. <code>derive</code> tự sinh các khả năng thường dùng.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code>#[<i class="f">derive</i>(<i class="t">Debug</i>, <i class="t">Clone</i>, <i class="t">PartialEq</i>)]
 <i class="k">struct</i> <i class="t">Account</i> { owner: <i class="t">String</i>, balance: <i class="k">u32</i> }
 <i class="k">impl</i> <i class="t">Account</i> {
     <i class="k">fn</i> <i class="f">new</i>(owner: &amp;<i class="k">str</i>) -> <i class="t">Self</i> {
@@ -313,7 +315,7 @@ Some(42) true</samp></pre></figure></section><section class="lesson"><h2>Trait c
     println!(<i class="s">"{total:.2} {}"</i>, <i class="f">double</i>(&amp;<i class="f">Square</i>(<i class="n">3.0</i>)));
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>7.14 18</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Collection và lỗi</h2>
-<section class="lesson"><h2>Vec, HashMap, HashSet</h2><p><code>Vec</code> là mảng co giãn. <code>v[i]</code> panic khi vượt giới hạn, <code>v.get(i)</code> trả về <code>Option</code>. <code>entry</code> cập nhật map gọn, không tra hai lần. <code>BTreeMap</code> giữ thứ tự khóa.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">use</i> std::collections::{BTreeMap, <i class="t">HashSet</i>};
+  <section class="lesson"><h2>Vec, HashMap, HashSet</h2><p><code>Vec</code> là mảng co giãn. <code>v[i]</code> panic khi vượt giới hạn, <code>v.get(i)</code> trả về <code>Option</code>. <code>entry</code> cập nhật map gọn, không tra hai lần. <code>BTreeMap</code> giữ thứ tự khóa.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">use</i> std::collections::{BTreeMap, <i class="t">HashSet</i>};
 <i class="k">fn</i> <i class="f">main</i>() {
     <i class="k">let</i> <i class="k">mut</i> v = vec![<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>];
     v.<i class="f">sort</i>();
@@ -409,7 +411,7 @@ not a number (invalid digit found in string)
 255 4
 44 true</samp></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Đồng thời và dự án</h2>
-<section class="lesson"><h2>Thread, Arc, Mutex</h2><p>Compiler không cho chia sẻ dữ liệu sai cách giữa các thread. <code>Arc</code> đếm tham chiếu để nhiều thread cùng giữ, <code>Mutex</code> bọc dữ liệu nên phải khóa mới chạm vào được. Channel chuyển dữ liệu mà không chia sẻ.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">use</i> std::sync::{<i class="t">Arc</i>, <i class="t">Mutex</i>, mpsc};
+  <section class="lesson"><h2>Thread, Arc, Mutex</h2><p>Compiler không cho chia sẻ dữ liệu sai cách giữa các thread. <code>Arc</code> đếm tham chiếu để nhiều thread cùng giữ, <code>Mutex</code> bọc dữ liệu nên phải khóa mới chạm vào được. Channel chuyển dữ liệu mà không chia sẻ.</p><figure><figcaption>Rust</figcaption><pre tabindex="0"><code><i class="k">use</i> std::sync::{<i class="t">Arc</i>, <i class="t">Mutex</i>, mpsc};
 <i class="k">use</i> std::thread;
 <i class="k">fn</i> <i class="f">main</i>() {
     <i class="k">let</i> total = <i class="t">Arc</i>::<i class="f">new</i>(<i class="t">Mutex</i>::<i class="f">new</i>(<i class="n">0</i>));

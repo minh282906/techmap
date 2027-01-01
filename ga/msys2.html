@@ -6,9 +6,11 @@
   <title>MSYS2 | Bản đồ công nghệ</title>
   <meta name="description" content="Cửa hàng đồ nghề C cho máy Windows.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/msys2.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/msys2.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/msys2.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MSYS2">
+  <meta property="og:title" content="MSYS2 | Bản đồ công nghệ">
   <meta property="og:description" content="Cửa hàng đồ nghề C cho máy Windows.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/msys2.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MSYS2</h1></div>
       <p class="kana" lang="ja">エムシスツー</p>
       <p class="lead">Cửa hàng đồ nghề C cho máy Windows.</p>
-<p class="open-app"><a href="../#doc-msys2">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-msys2">Mở ga này trên bản đồ công nghệ</a> <a href="../en/msys2.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Cho bạn một terminal kiểu Linux và lệnh pacman để cài GCC, GDB, Make, thư viện C. Chương trình biên dịch ra là file .exe chạy thẳng trên Windows.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MSYS2</a><p>Cài GCC; Cho VS Code thấy GCC; Chạy code C</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Trong MSYS2 có vài môi trường tách nhau. UCRT64 tạo chương trình Windows thật, dùng thư viện C có sẵn của Windows 10 trở lên. MSYS thì chỉ để chạy các công cụ kiểu Unix.</p></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn MSYS2 khi">Nơi tải trình biên dịch về Windows</td><td data-l="Chọn GCC khi">Trình biên dịch</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MSYS2</h2>
-<section class="lesson"><h2>Cài GCC</h2><p>Cài MSYS2 xong, mở biểu tượng MSYS2 UCRT64 rồi gõ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pacman -<i class="t">Syu</i>
+  <section class="lesson"><h2>Cài GCC</h2><p>Cài MSYS2 xong, mở biểu tượng MSYS2 UCRT64 rồi gõ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pacman -<i class="t">Syu</i>
 pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 gcc --version</code></pre></figure></section><section class="lesson"><h2>Cho VS Code thấy GCC</h2><p>VS Code chỉ là nơi gõ, nó gọi <code>gcc</code> qua PATH. Thêm xong phải đóng hẳn VS Code rồi mở lại. Nếu <code>gcc --version</code> ra bản cũ, <code>where.exe gcc</code> chỉ ra bản nào đang đứng trước trong PATH, ví dụ bản kèm Strawberry Perl.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$bin = <i class="s">"C:\msys64\ucrt64\bin"</i>
 $old = [<i class="t">Environment</i>]::<i class="f">GetEnvironmentVariable</i>(<i class="s">"Path"</i>, <i class="s">"User"</i>)

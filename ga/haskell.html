@@ -6,9 +6,11 @@
   <title>Haskell | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/haskell.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/haskell.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/haskell.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Haskell">
+  <meta property="og:title" content="Haskell | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/haskell.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Haskell</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/haskell/haskell-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ハスケル</p>
       <p class="lead">Ngôn ngữ viết chương trình như công thức toán, khó học nhưng rèn cách nghĩ rất tốt.</p>
-<p class="open-app"><a href="../#doc-haskell">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-haskell">Mở ga này trên bản đồ công nghệ</a> <a href="../en/haskell.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Purely functional, lazy evaluation, static typing với type inference mạnh. Side effect được tách rõ trong type system qua IO.</p>
       <section><h2>Lịch sử</h2><p>Một ủy ban học thuật lập ra năm 1987 để thống nhất các ngôn ngữ hàm lazy đang phân tán, bản đặc tả đầu tiên ra năm 1990. Tên theo nhà logic học Haskell Curry. Compiler chính, GHC, chủ yếu viết bằng Haskell. Ý tưởng của nó ảnh hưởng tới Rust, Swift, Scala.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Kiểu và biểu thức; List và chuỗi</p></li><li><a class="" href="#chuong-2">Hàm và dữ liệu</a><p>Khớp mẫu và guard; Hàm bậc cao; Kiểu dữ liệu riêng; Type class; Lười tính và danh sách vô hạn; Data.Map và gấp danh sách</p></li><li><a class="" href="#chuong-3">Maybe, monad, IO</a><p>Maybe và Either; Functor, Applicative, Monad; IO; Cabal và Stack; traverse và foldM</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn Haskell khi">Compiler, DSL, logic phức tạp cần type system kiểm chứng</td><td data-l="Chọn Elixir khi">Hệ thống phân tán chạy liên tục, web realtime với Phoenix</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Haskell là ngôn ngữ hàm thuần: hàm chỉ phụ thuộc tham số, tác dụng phụ như in ra màn hình phải ghi rõ trong kiểu <code>IO</code>. Giá trị chỉ được tính khi cần. GHC là compiler, <code>ghci</code> để gõ thử.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>main :: IO ()
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Haskell là ngôn ngữ hàm thuần: hàm chỉ phụ thuộc tham số, tác dụng phụ như in ra màn hình phải ghi rõ trong kiểu <code>IO</code>. Giá trị chỉ được tính khi cần. GHC là compiler, <code>ghci</code> để gõ thử.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>main :: IO ()
 main = <i class="k">do</i>
   <i class="k">let</i> name = <i class="s">"Haskell"</i>
   putStrLn (<i class="s">"Hello "</i> ++ name)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Haskell</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>runghc <i class="t">Main</i>.hs
@@ -73,7 +75,7 @@ main = <i class="k">do</i>
 ("TOKYO","tok","oykot",["a","b","c"])
 ([1,2,4,8,16],[1,4,9,16])</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Hàm và dữ liệu</h2>
-<section class="lesson"><h2>Khớp mẫu và guard</h2><p>Định nghĩa hàm bằng nhiều dòng, mỗi dòng một mẫu. Guard <code>|</code> chọn theo điều kiện. Thay vì vòng lặp thì dùng đệ quy hoặc hàm có sẵn. <code>where</code> đặt tên cho phần phụ.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>grade :: <i class="t">Int</i> -> <i class="t">Char</i>
+  <section class="lesson"><h2>Khớp mẫu và guard</h2><p>Định nghĩa hàm bằng nhiều dòng, mỗi dòng một mẫu. Guard <code>|</code> chọn theo điều kiện. Thay vì vòng lặp thì dùng đệ quy hoặc hàm có sẵn. <code>where</code> đặt tên cho phần phụ.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code>grade :: <i class="t">Int</i> -> <i class="t">Char</i>
 grade s
   | s >= <i class="n">80</i> = <i class="s">'A'</i>
   | s >= <i class="n">65</i> = <i class="s">'B'</i>
@@ -168,7 +170,7 @@ main = <i class="k">do</i>
 (Just 2,0)
 [2,4,6]</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Maybe, monad, IO</h2>
-<section class="lesson"><h2>Maybe và Either</h2><p>Không có null: <code>Maybe</code> là <code>Just x</code> hoặc <code>Nothing</code>. <code>Either</code> mang lý do lỗi ở <code>Left</code>. Khối <code>do</code> nối nhiều bước, gặp lỗi đầu tiên là dừng.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Text</i>.<i class="t">Read</i> (readMaybe)
+  <section class="lesson"><h2>Maybe và Either</h2><p>Không có null: <code>Maybe</code> là <code>Just x</code> hoặc <code>Nothing</code>. <code>Either</code> mang lý do lỗi ở <code>Left</code>. Khối <code>do</code> nối nhiều bước, gặp lỗi đầu tiên là dừng.</p><figure><figcaption>Haskell</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Text</i>.<i class="t">Read</i> (readMaybe)
 port :: <i class="t">String</i> -> <i class="t">Either</i> <i class="t">String</i> <i class="t">Int</i>
 port text = <i class="k">do</i>
   n &lt;- maybe (<i class="t">Left</i> (<i class="s">"not a number: "</i> ++ text)) <i class="t">Right</i> (readMaybe text)

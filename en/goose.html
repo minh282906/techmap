@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>goose | Tech map</title>
+  <meta name="description" content="An open-source AI assistant that works on your machine.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/goose.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/goose.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/goose.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="goose | Tech map">
+  <meta property="og:description" content="An open-source AI assistant that works on your machine.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/goose.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">goose</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>goose</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/goose.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グース</p>
+      <p class="lead">An open-source AI assistant that works on your machine.</p>
+<p class="open-app"><a href="../?lang=en#doc-goose">Open this station on the tech map</a> <a href="../ga/goose.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Created by Block and now part of the Agentic AI Foundation. Comes as a desktop app and a command, connects to many model providers and extends through MCP.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using goose</a><p>Choosing a model and starting; One task, then exit; A recipe for repeated work</p></li></ol></section>
+      <section><h2>How it works</h2><p>A Rust core runs the loop: ask the model, call a tool, feed back the result. Every tool is an MCP server, so adding or removing one is easy.</p></section>
+      <section><h2>In practice</h2><p>Enable only the extensions you need, since each costs tokens. Use an approval mode before letting it run commands. Write a recipe for weekly tasks.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Automating work on your machine with a neutral tool.</dd></div><div><dt>Avoid it when</dt><dd>If you pay for Claude or ChatGPT: use that company's agent.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Works with most models, including local ones</li><li>Every extension is MCP</li><li>Save repeated work as recipes</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You handle API keys and costs</li><li>Results depend on the model</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-source AI agent</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>session, extension, recipe, provider, MCP, .goosehints, subagent, goose run</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://goose-docs.ai" target="_blank" rel="noopener">goose-docs.ai</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick goose when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick goose when">Tasks beyond programming too</td><td data-l="Pick OpenCode when">Focused on coding in the terminal</td></tr><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Pick goose when">Your own choice of model, open source</td><td data-l="Pick Claude Code when">Claude models with no setup</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using goose</h2>
+  <section class="lesson"><h2>Choosing a model and starting</h2><p><code>configure</code> asks for a provider and API key once.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>goose configure
+cd my-project
+goose session</code></pre></figure></section><section class="lesson"><h2>One task, then exit</h2><p><code>-t</code> is the task and <code>--no-session</code> keeps no history.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>goose run --no-session -t <i class="s">"List the TODO comments in this project by file"</i></code></pre></figure></section><section class="lesson"><h2>A recipe for repeated work</h2><p>Parameters sit in <code>{{ }}</code> and are filled in when you run it.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>version: <i class="s">"1.0.0"</i>
+title: <i class="t">Release</i> notes
+description: <i class="t">Write</i> release notes <i class="k">from</i> <i class="t">Git</i> history
+parameters:
+  - key: since
+    input_type: string
+    requirement: required
+    description: <i class="t">Tag</i> to start <i class="k">from</i>
+prompt: |
+  <i class="t">Read</i> the <i class="t">Git</i> log since {{ since }} <i class="k">and</i> write short release notes
+  grouped into <i class="t">New</i>, <i class="t">Fixed</i> <i class="k">and</i> <i class="t">Changed</i>.</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>goose run --recipe release-notes.yaml --params since=v1.<i class="n">2.0</i></code></pre></figure></section>
+      <nav class="turn"><a href="pi.html">Previous station<b>Pi</b></a><a href="claude-desktop.html">Next station<b>Claude Desktop</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antigravity CLI | Tech map</title>
+  <meta name="description" content="Google's coding helper, used inside the terminal.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/agy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/agy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/agy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Antigravity CLI | Tech map">
+  <meta property="og:description" content="Google's coding helper, used inside the terminal.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/agy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Antigravity CLI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Antigravity CLI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/antigravity/antigravity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンチグラビティ・シーエルアイ</p>
+      <p class="lead">Google's coding helper, used inside the terminal.</p>
+<p class="open-app"><a href="../?lang=en#doc-agy">Open this station on the tech map</a> <a href="../ga/agy.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The terminal version of Antigravity, started with agy. It shares its agent with the Antigravity App but is lighter, which suits SSH and keyboard-driven work. Includes plan mode, subagents, MCP, a sandbox and headless mode.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Antigravity CLI</a><p>Installing and starting; Choosing how much freedom; Allowing specific commands; In scripts and CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>The CLI and the Antigravity App run the same agent, but each stores its own permissions. Actions that need permission ask you first unless they match an allow rule. Headless mode has nobody to ask, so anything not allowed is skipped.</p></section>
+      <section><h2>In practice</h2><p>Sign in once in an interactive session before going headless. In CI, set --mode explicitly and allow individual commands instead of using --dangerously-skip-permissions. Exit code 0 doesn't prove the job was done: check stderr for refused tools.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>agy --mode plan
+<i class="c"># headless, JSON output</i>
+agy -p <i class="s">"explain the failing tests"</i> --output-format json</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You have a Google plan or use Gemini models, and work mostly in the terminal or over SSH.</dd></div><div><dt>Avoid it when</dt><dd>You want to follow several agents in a graphical interface: the Antigravity App.</dd></div><div><dt>Note</dt><dd>Antigravity App and Antigravity IDE: the graphical versions from the same vendor. Gemini CLI: Google's earlier terminal tool.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Shares its agent, skills and sign-in with the App</li><li>Lightweight and works well over SSH</li><li>Headless JSON output, optionally bound to a JSON Schema</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Closed source and needs a Google account</li><li>New, with commands and flags changing fast</li><li>Usage limits by plan</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>agy, TUI, plan mode, headless mode, sandbox, permission rule, subagent, MCP, Gemini</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://antigravity.google/docs/cli/overview/" target="_blank" rel="noopener">antigravity.google/docs/cli/overview/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Antigravity CLI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You have a Google plan and want to move between the terminal and the Antigravity App</td><td data-l="Pick Claude Code when">You use Claude models and want deep customisation with hooks, skills and the Agent SDK</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You have a Google plan and use Gemini models</td><td data-l="Pick Codex when">You have a ChatGPT plan and want an open-source CLI that blocks the network by default</td></tr><tr><th scope="row"><a href="gemini-cli.html"><span class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You have a personal Google account, or use Gemini 4 and later</td><td data-l="Pick Gemini CLI when">Your company has a Gemini Code Assist license and needs an open-source tool</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You have a Google plan and use Gemini models</td><td data-l="Pick Grok Build when">You use a Grok plan or API</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You have a Google plan and move to and from the Antigravity App</td><td data-l="Pick Muse Code when">You use Muse models and drive the agent with a TypeScript SDK</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You want to sign in with a Google account and start</td><td data-l="Pick OpenCode when">You want open source and your own choice of model provider</td></tr><tr><th scope="row"><a href="antigravity-app.html"><span class="code" aria-hidden="true">V<b>14</b></span><span>Antigravity App</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You work in the terminal, over SSH, in scripts or CI</td><td data-l="Pick Antigravity App when">You follow several agents, diffs and the browser in a graphical app</td></tr><tr><th scope="row"><a href="antigravity.html"><span class="code" aria-hidden="true">V<b>26</b></span><span>Antigravity IDE</span></a></th>
+        <td data-l="Pick Antigravity CLI when">You work in the terminal, over SSH, in scripts or CI</td><td data-l="Pick Antigravity IDE when">You write code in an editor with AI beside you</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Antigravity CLI</h2>
+  <section class="lesson"><h2>Installing and starting</h2><p>Download the script and read it before running. Windows has an <code>install.ps1</code>. On first start <code>agy</code> opens the browser for Google sign-in; over SSH it prints a link.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://antigravity.google/cli/install.sh -o install.sh
+less install.sh &amp;&amp; bash install.sh
+cd shop &amp;&amp; agy
+agy -c            <i class="c"># continue the latest conversation</i>
+agy update</code></pre></figure></section><section class="lesson"><h2>Choosing how much freedom</h2><p>Shift+Tab switches modes. For big jobs start in plan and approve the approach first. Auto needs the terminal sandbox and isn't available for business accounts.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>agy --mode plan
+agy --mode accept-edits
+agy --sandbox</code></pre></figure><figure><figcaption>Antigravity CLI</figcaption><pre tabindex="0"><code>/plan add a discount field to the cart
+/diff        review what changed
+/rewind      go back to an earlier message
+/compact     free up context
+/usage       check your quota</code></pre></figure></section><section class="lesson"><h2>Allowing specific commands</h2><p>Add rules to <code>~/.gemini/antigravity-cli/settings.json</code> or use <code>/permissions</code>. Allow the checking commands only; allowing all of <code>git</code> lets the agent push.</p><figure><figcaption>Antigravity CLI</figcaption><pre tabindex="0"><code>{
+  <i class="s">"permissions"</i>: {
+    <i class="s">"allow"</i>: [
+      <i class="s">"command(regex:npm run (build|lint|test))"</i>,
+      <i class="s">"write_file(/tmp/build-output)"</i>
+    ]
+  }
+}</code></pre></figure></section><section class="lesson"><h2>In scripts and CI</h2><p><code>--json-schema</code> forces the answer into the shape you need. Actions without permission are skipped while the exit code stays 0, so keep stderr and read it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>agy -p <i class="s">"Rate the risk of the last commit from 1 to 5"</i> \
+  --output-format json \
+  --json-schema <i class="s">'{"type":"object","properties":{"risk":{"type":"integer"}},"required":["risk"]}'</i> \
+  <i class="n">2</i>> agy.log | jq <i class="s">'.structured_output.risk'</i>
+cat agy.log</code></pre></figure></section>
+      <nav class="turn"><a href="codex.html">Previous station<b>Codex</b></a><a href="gemini-cli.html">Next station<b>Gemini CLI</b></a></nav></div>
+</article>
+</body>
+</html>

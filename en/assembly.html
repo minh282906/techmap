@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assembly | Tech map</title>
+  <meta name="description" content="Giving the CPU orders directly, one tiny step at a time.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/assembly.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/assembly.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/assembly.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Assembly | Tech map">
+  <meta property="og:description" content="Giving the CPU orders directly, one tiny step at a time.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/assembly.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Assembly</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Assembly</h1><img class="logo" src="../icons/assembly.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アセンブリ</p>
+      <p class="lead">Giving the CPU orders directly, one tiny step at a time.</p>
+<p class="open-app"><a href="../?lang=en#doc-assembly">Open this station on the tech map</a> <a href="../ga/assembly.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Almost every line maps to one machine instruction, and an assembler translates it to machine code. Each CPU architecture has its own instruction set: x86-64, ARM64, RISC-V. A single CPU can also have several syntaxes, such as NASM and GNU as.</p>
+      <section><h2>History</h2><p>It appeared in the late 1940s so people no longer had to write machine code as numbers. Kathleen Booth is often credited with the idea, around 1947 in London. In 1973 Unix was largely rewritten in C, opening the way for operating systems in higher-level languages.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Reading assembly</a><p>Registers and instructions; Loops are compare and jump; Memory and the stack</p></li><li><a class="" href="#chuong-2">Writing and running</a><p>A first program on Linux; Calling from C; The same job on ARM64</p></li><li><a class="" href="#chuong-3">In practice</a><p>Seeing compiler output; Stepping with gdb; Try intrinsics first</p></li></ol></section>
+      <section><h2>Assembly versus WebAssembly</h2><dl><div><dt>What it is</dt><dd>Assembly is a text language that an assembler turns into machine code. WebAssembly is a binary format; its text form is called WAT.</dd></div><div><dt>Runs on</dt><dd>Assembly runs directly on a real CPU. WebAssembly runs on a virtual machine, which translates it to the CPU at hand.</dd></div><div><dt>Portability</dt><dd>Assembly written for x86 doesn't run on ARM. One .wasm file runs on both.</dd></div><div><dt>How it computes</dt><dd>Assembly uses the CPU's named registers. WebAssembly uses a stack and local variables.</dd></div><div><dt>Access</dt><dd>Assembly can do anything the operating system allows. WebAssembly sits in a sandbox and can only call functions it is given.</dd></div><div><dt>Who writes it</dt><dd>People still write assembly by hand for kernels, codecs and cryptography. WebAssembly is almost always produced by a compiler.</dd></div></dl></section><section><h2>Common instruction sets</h2><dl><div><dt>x86-64</dt><dd>By Intel and AMD. Most Windows PCs, servers, PlayStation and Xbox.</dd></div><div><dt>ARM64 (AArch64)</dt><dd>By Arm. Most phones, Macs with Apple chips, and some cloud servers.</dd></div><div><dt>RISC-V</dt><dd>An open instruction set anyone can build chips for without a fee. Common in embedded chips.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>CPUs work fastest on registers, a few dozen small storage slots inside the chip. A program loads data from RAM into registers, computes, then writes it back. Loops and ifs are just a comparison followed by a jump to a label.</p></section>
+      <section><h2>In practice</h2><p>Write most code in C or Rust, use assembly only where measurements show a slow spot, and try intrinsics first. Calls to and from C must follow the calling convention: Linux and Windows pass arguments in different registers.</p></section>
+      <section><h2>Example</h2><figure><figcaption>loop.asm (x86-64, NASM)</figcaption><pre tabindex="0"><code>    mov eax, <i class="n">0</i>          ; total
+    mov ecx, <i class="n">1</i>          ; i
+again:
+    add eax, ecx
+    inc ecx
+    cmp ecx, <i class="n">10</i>
+    jle again           ; i &lt;= <i class="n">10</i>, eax ends at <i class="n">55</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Bootloaders, kernels, cryptography, video codecs and reverse engineering.</dd></div><div><dt>Avoid it when</dt><dd>Most software: write C, C++ or Rust and leave it to the compiler.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Control over every instruction and register</li><li>Access to CPU instructions other languages lack</li><li>Lets you read compiler output to optimise and debug</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tied to one CPU family; other CPUs need a rewrite</li><li>Long, hard to read and maintain</li><li>Compilers usually optimise better than hand-written code</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Low-level programming language, one per CPU architecture</dd></div><div><dt>License</dt><dd>No single standard (NASM: BSD-2-Clause)</dd></div><div><dt>Technical keywords</dt><dd>ASM, register, x86-64, ARM64, RISC-V, NASM, GNU as, syscall, calling convention, SIMD, stack</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.nasm.us" target="_blank" rel="noopener">www.nasm.us</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Assembly when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wasm.html"><span class="code" aria-hidden="true">N<b>18</b></span><span>WebAssembly</span></a></th>
+        <td data-l="Pick Assembly when">You need exact instructions on one CPU family</td><td data-l="Pick WebAssembly when">You need to run in a browser or on many kinds of machine</td></tr><tr><th scope="row"><a href="c.html"><span class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a></th>
+        <td data-l="Pick Assembly when">A very short section needs CPU instructions C can't reach</td><td data-l="Pick C when">Almost any low-level work that should run on many CPUs</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Reading assembly</h2>
+  <section class="lesson"><h2>Registers and instructions</h2><p>Examples here use x86-64 with NASM syntax: destination first, source second. <code>rax</code> is a 64-bit register and <code>eax</code> is its lower 32 bits. Each instruction does one small thing.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">mov</i> eax, <i class="n">7</i>        <i class="c">; eax = 7</i>
+<i class="k">add</i> eax, <i class="n">5</i>        <i class="c">; eax = 12</i>
+<i class="k">sub</i> eax, <i class="n">2</i>        <i class="c">; eax = 10</i>
+<i class="k">imul</i> eax, <i class="n">3</i>       <i class="c">; eax = 30</i>
+<i class="k">xor</i> ecx, ecx      <i class="c">; ecx = 0</i></code></pre></figure></section><section class="lesson"><h2>Loops are compare and jump</h2><p><code>cmp</code> compares two numbers and sets flags; <code>jle</code> jumps if less or equal. There is no <code>for</code> or <code>if</code>. This program adds 1 to 10 and returns the total as its exit code.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">section</i> .text
+<i class="k">global</i> _start
+_start:
+    <i class="k">mov</i> eax, <i class="n">0</i>          <i class="c">; total</i>
+    <i class="k">mov</i> ecx, <i class="n">1</i>          <i class="c">; i</i>
+again:
+    <i class="k">add</i> eax, ecx
+    <i class="k">inc</i> ecx
+    <i class="k">cmp</i> ecx, <i class="n">10</i>
+    <i class="k">jle</i> again           <i class="c">; i &lt;= 10</i>
+    <i class="k">mov</i> edi, eax        <i class="c">; exit code = 55</i>
+    <i class="k">mov</i> eax, <i class="n">60</i>
+    <i class="k">syscall</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nasm -f elf64 loop.asm -o loop.o &amp;&amp; ld loop.o -o loop
+./loop; echo $?</code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>55</samp></pre></figure></section><section class="lesson"><h2>Memory and the stack</h2><p>Square brackets read memory at that address: <code>[rdi + rcx*4]</code> is element <code>rcx</code> of an int array. The stack is last in, first out; <code>call</code> saves the return address there and <code>ret</code> takes it back. Every <code>push</code> needs a matching <code>pop</code>.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">push</i> rax
+<i class="k">push</i> rbx
+<i class="k">pop</i> rax           <i class="c">; rax takes the old rbx</i>
+<i class="k">pop</i> rbx           <i class="c">; rbx takes the old rax</i>
+<i class="k">mov</i> eax, [rdi + rcx*<i class="n">4</i>]</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Writing and running</h2>
+  <section class="lesson"><h2>A first program on Linux</h2><p>Printing means asking the kernel through <code>syscall</code>: <code>rax</code> holds the call number and the arguments go in <code>rdi</code>, <code>rsi</code> and <code>rdx</code>. These numbers are only valid on Linux x86-64. On Windows, use WSL.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">section</i> .data
+    text <i class="k">db</i> <i class="s">"Hello"</i>, <i class="n">10</i>
+    size <i class="k">equ</i> $ - text
+<i class="k">section</i> .text
+<i class="k">global</i> _start
+_start:
+    <i class="k">mov</i> rax, <i class="n">1</i>          <i class="c">; write</i>
+    <i class="k">mov</i> rdi, <i class="n">1</i>          <i class="c">; stdout</i>
+    <i class="k">mov</i> rsi, text
+    <i class="k">mov</i> rdx, size
+    <i class="k">syscall</i>
+    <i class="k">mov</i> rax, <i class="n">60</i>         <i class="c">; exit</i>
+    <i class="k">xor</i> rdi, rdi
+    <i class="k">syscall</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nasm -f elf64 hello.asm -o hello.o &amp;&amp; ld hello.o -o hello
+./hello</code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>Hello</samp></pre></figure></section><section class="lesson"><h2>Calling from C</h2><p>On x86-64 Linux and macOS the first two arguments arrive in <code>rdi</code> and <code>rsi</code>, and the result goes in <code>eax</code> or <code>rax</code>. Windows uses <code>rcx</code> and <code>rdx</code>, so this same code would be wrong there.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">section</i> .text
+<i class="k">global</i> sum
+sum:                        <i class="c">; int sum(const int *data, long count)</i>
+    <i class="k">xor</i> eax, eax            <i class="c">; total = 0</i>
+    <i class="k">xor</i> ecx, ecx            <i class="c">; i = 0</i>
+.next:
+    <i class="k">cmp</i> rcx, rsi
+    <i class="k">jge</i> .done
+    <i class="k">add</i> eax, [rdi + rcx*<i class="n">4</i>]  <i class="c">; total += data[i]</i>
+    <i class="k">inc</i> rcx
+    <i class="k">jmp</i> .next
+.done:
+    <i class="k">ret</i></code></pre></figure><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+<i class="k">int</i> <i class="f">sum</i>(<i class="k">const</i> <i class="k">int</i> *data, long count);
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    <i class="k">int</i> data[] = {<i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>};
+    <i class="f">printf</i>(<i class="s">"%d\n"</i>, <i class="f">sum</i>(data, <i class="n">3</i>));
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>12</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nasm -f elf64 sum.asm -o sum.o
+gcc main.c sum.o -o app &amp;&amp; ./app</code></pre></figure></section><section class="lesson"><h2>The same job on ARM64</h2><p>ARM64 separates memory access from arithmetic: <code>ldr</code> loads a number, then <code>add</code> adds it. Arguments arrive in <code>x0</code> and <code>x1</code>. It differs enough from x86-64 that you start over.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code>sum:
+    <i class="k">mov</i> w2, #<i class="n">0</i>          <i class="c">// total = 0</i>
+next:
+    <i class="k">cbz</i> x1, done        <i class="c">// stop when count is 0</i>
+    <i class="k">ldr</i> w3, [x0], #<i class="n">4</i>    <i class="c">// load, then move to the next int</i>
+    <i class="k">add</i> w2, w2, w3
+    <i class="k">sub</i> x1, x1, #<i class="n">1</i>
+    <i class="k">b</i> next
+done:
+    <i class="k">mov</i> w0, w2
+    <i class="k">ret</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: In practice</h2>
+  <section class="lesson"><h2>Seeing compiler output</h2><p>This is how most people use assembly: reading, not writing. GCC turns a multiplication by 3 into one faster <code>lea</code>. Compiler Explorer (godbolt.org) shows this in the browser.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code><i class="k">int</i> <i class="f">triple</i>(<i class="k">int</i> x) {
+    <i class="k">return</i> x * <i class="n">3</i>;
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -O2 -S -masm=intel triple.c -o -</code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>triple:
+        lea     eax, [rdi+rdi*2]
+        ret</samp></pre></figure></section><section class="lesson"><h2>Stepping with gdb</h2><p><code>layout asm</code> shows the running code, <code>si</code> executes a single instruction and <code>info registers</code> prints registers. It is the quickest way to learn, since you see every value change.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gdb ./loop
+(gdb) <i class="k">break</i> _start
+(gdb) run
+(gdb) layout asm
+(gdb) si
+(gdb) info registers eax ecx</code></pre></figure></section><section class="lesson"><h2>Try intrinsics first</h2><p>Intrinsics are C functions that map almost one-to-one to CPU instructions, here SIMD multiplying four numbers at once. The compiler still manages registers, so it is easier to maintain than a separate <code>.asm</code> file.</p><figure><figcaption>Assembly</figcaption><pre tabindex="0"><code>#include &lt;stdio.h>
+#include &lt;immintrin.h>
+<i class="k">int</i> <i class="f">main</i>(<i class="k">void</i>) {
+    __m128 a = <i class="f">_mm_setr_ps</i>(<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>);
+    __m128 <i class="k">b</i> = <i class="f">_mm_set1_ps</i>(<i class="n">10</i>);
+    <i class="k">float</i> out[<i class="n">4</i>];
+    <i class="f">_mm_storeu_ps</i>(out, <i class="f">_mm_mul_ps</i>(a, <i class="k">b</i>));
+    <i class="f">printf</i>(<i class="s">"%g %g %g %g\n"</i>, out[<i class="n">0</i>], out[<i class="n">1</i>], out[<i class="n">2</i>], out[<i class="n">3</i>]);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>10 20 30 40</samp></pre></figure></section>
+      <nav class="turn"><a href="pascal.html">Previous station<b>Pascal</b></a><a href="wasm.html">Next station<b>WebAssembly</b></a></nav></div>
+</article>
+</body>
+</html>

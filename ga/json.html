@@ -6,9 +6,11 @@
   <title>JSON | Bản đồ công nghệ</title>
   <meta name="description" content="Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/json.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/json.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/json.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="JSON">
+  <meta property="og:title" content="JSON | Bản đồ công nghệ">
   <meta property="og:description" content="Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/json.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>JSON</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/json/json-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェイソン</p>
       <p class="lead">Cách ghi dữ liệu thành chữ để các chương trình gửi cho nhau.</p>
-<p class="open-app"><a href="../#doc-json">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-json">Mở ga này trên bản đồ công nghệ</a> <a href="../en/json.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Không phải ngôn ngữ lập trình: chỉ chứa dữ liệu, không có lệnh. Gồm object, array, chuỗi, số, true, false và null. Cú pháp lấy từ JavaScript nhưng ngôn ngữ nào cũng đọc được.</p>
       <section><h2>Lịch sử</h2><p>Douglas Crockford đặt tên và mô tả JSON đầu những năm 2000, lấy từ cách viết object có sẵn trong JavaScript. Nó dần thay XML trong web API vì gọn hơn. Hiện có hai chuẩn cùng mô tả một cú pháp: ECMA-404 và RFC 8259 (2017).</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết JSON đúng</a><p>Sáu kiểu giá trị; Lỗi hay gặp; Số lớn và khóa trùng</p></li><li><a class="" href="#chuong-2">Dùng JSON</a><p>Đọc và ghi bằng Python; Mỗi dòng một JSON; Kiểm tra bằng JSON Schema</p></li></ol></section>
@@ -55,7 +57,7 @@
         <td data-l="Chọn JSON khi">Dữ liệu lồng nhau, cần phân biệt số với chữ</td><td data-l="Chọn CSV khi">Một bảng phẳng, cần mở bằng Excel hoặc pandas</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Viết JSON đúng</h2>
-<section class="lesson"><h2>Sáu kiểu giá trị</h2><p>Chỉ có object, array, chuỗi, số, boolean và <code>null</code>, lồng nhau tùy ý. Tên khóa và chuỗi luôn dùng ngoặc kép. Ngày giờ phải ghi thành chuỗi.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <section class="lesson"><h2>Sáu kiểu giá trị</h2><p>Chỉ có object, array, chuỗi, số, boolean và <code>null</code>, lồng nhau tùy ý. Tên khóa và chuỗi luôn dùng ngoặc kép. Ngày giờ phải ghi thành chuỗi.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
   <i class="s">"id"</i>: <i class="n">7</i>,
   <i class="s">"name"</i>: <i class="s">"An"</i>,
   <i class="s">"score"</i>: <i class="n">8.5</i>,
@@ -77,7 +79,7 @@ ok    {"a":1}</samp></pre></figure></section><section class="lesson"><h2>Số l�
 console.<i class="f">log</i>(JSON.<i class="f">parse</i>(<i class="s">'{"a":1,"a":2}'</i>).a);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>9007199254740992
 2</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Dùng JSON</h2>
-<section class="lesson"><h2>Đọc và ghi bằng Python</h2><p><code>json.loads</code> đọc chuỗi thành dict, <code>json.dumps</code> làm ngược lại. Đặt <code>ensure_ascii=False</code> để giữ nguyên tiếng Việt.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+  <section class="lesson"><h2>Đọc và ghi bằng Python</h2><p><code>json.loads</code> đọc chuỗi thành dict, <code>json.dumps</code> làm ngược lại. Đặt <code>ensure_ascii=False</code> để giữ nguyên tiếng Việt.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code><i class="k">import</i> json
 user = json.<i class="f">loads</i>(<i class="s">'{"name": "Bình", "tags": ["dev"]}'</i>)
 user[<i class="s">"tags"</i>].<i class="f">append</i>(<i class="s">"admin"</i>)
 <i class="f">print</i>(json.<i class="f">dumps</i>(user, ensure_ascii=<i class="k">False</i>))

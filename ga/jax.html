@@ -6,9 +6,11 @@
   <title>JAX | Bản đồ công nghệ</title>
   <meta name="description" content="Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jax.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jax.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jax.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="JAX">
+  <meta property="og:title" content="JAX | Bản đồ công nghệ">
   <meta property="og:description" content="Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jax.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>JAX</h1><img class="logo" src="../icons/jax.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジャックス</p>
       <p class="lead">Tính toán cho nghiên cứu AI, tự làm đạo hàm và chạy nhanh trên GPU.</p>
-<p class="open-app"><a href="../#doc-jax">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-jax">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jax.html" lang="en" hreflang="en">English</a></p>
       <p class="what">API kiểu NumPy cộng các phép biến đổi hàm: grad, jit, vmap. Biên dịch bằng XLA cho CPU, GPU, TPU. Google DeepMind dùng nhiều.</p>
       <section><h2>Lịch sử</h2><p>Nhóm nghiên cứu ở Google phát hành năm 2018, nối tiếp Autograd, thư viện tính đạo hàm cho code NumPy. Google DeepMind dùng JAX cho nhiều nghiên cứu lớn.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Biến đổi hàm</a><p>NumPy trên GPU và TPU; grad; jit; vmap</p></li><li><a class="" href="#chuong-2">Dùng thật</a><p>Số ngẫu nhiên; Mạng nơ-ron với Flax và Optax; Nhiều thiết bị</p></li></ol></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn JAX khi">Cần gradient, vmap, biên dịch XLA cho GPU, TPU</td><td data-l="Chọn NumPy khi">Code đơn giản, sửa mảng tại chỗ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Biến đổi hàm</h2>
-<section class="lesson"><h2>NumPy trên GPU và TPU</h2><p><code>jax.numpy</code> gần giống NumPy nhưng mảng không sửa được: thay <code>x[0] = 1</code> bằng <code>x.at[0].set(1)</code>. Số thực mặc định là <code>float32</code>. JAX không có GPU trên Windows, phải dùng WSL2 hoặc Linux.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> jax
+  <section class="lesson"><h2>NumPy trên GPU và TPU</h2><p><code>jax.numpy</code> gần giống NumPy nhưng mảng không sửa được: thay <code>x[0] = 1</code> bằng <code>x.at[0].set(1)</code>. Số thực mặc định là <code>float32</code>. JAX không có GPU trên Windows, phải dùng WSL2 hoặc Linux.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> jax
 <i class="k">import</i> jax.numpy <i class="k">as</i> jnp
 x = jnp.<i class="f">arange</i>(<i class="n">5.0</i>)
 y = x.at[<i class="n">0</i>].<i class="f">set</i>(<i class="n">10.0</i>)
@@ -64,7 +66,7 @@ w.<i class="f">block_until_ready</i>()</code></pre></figure></section><section c
 batch_predict = jax.<i class="f">vmap</i>(predict, in_axes=(<i class="k">None</i>, <i class="n">0</i>))
 per_sample_grads = jax.<i class="f">vmap</i>(jax.<i class="f">grad</i>(loss_one), in_axes=(<i class="k">None</i>, <i class="n">0</i>, <i class="n">0</i>))(w, xs, ys)</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Dùng thật</h2>
-<section class="lesson"><h2>Số ngẫu nhiên</h2><p>Không có seed toàn cục. Bạn cầm một <code>key</code> và tách ra cho mỗi lần dùng; dùng lại key cũ sẽ ra đúng số cũ.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>key = jax.random.<i class="f">key</i>(<i class="n">42</i>)
+  <section class="lesson"><h2>Số ngẫu nhiên</h2><p>Không có seed toàn cục. Bạn cầm một <code>key</code> và tách ra cho mỗi lần dùng; dùng lại key cũ sẽ ra đúng số cũ.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code>key = jax.random.<i class="f">key</i>(<i class="n">42</i>)
 key, sub = jax.random.<i class="f">split</i>(key)
 w = jax.random.<i class="f">normal</i>(sub, (<i class="n">3</i>,))</code></pre></figure></section><section class="lesson"><h2>Mạng nơ-ron với Flax và Optax</h2><p>JAX chỉ lo phần tính toán. Flax NNX cho layer, Optax cho optimizer, Orbax để lưu.</p><figure><figcaption>JAX</figcaption><pre tabindex="0"><code><i class="k">import</i> optax
 <i class="k">from</i> flax <i class="k">import</i> nnx

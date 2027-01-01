@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft Store | Tech map</title>
+  <meta name="description" content="The store built into Windows. Apps from it install without scary warnings.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/microsoft-store.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/microsoft-store.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/microsoft-store.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Microsoft Store | Tech map">
+  <meta property="og:description" content="The store built into Windows. Apps from it install without scary warnings.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/microsoft-store.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">Microsoft Store</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Microsoft Store</h1><img class="logo" src="../icons/microsoft-store.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マイクロソフトストア</p>
+      <p class="lead">The store built into Windows. Apps from it install without scary warnings.</p>
+<p class="open-app"><a href="../?lang=en#doc-microsoft-store">Open this station on the tech map</a> <a href="../ga/microsoft-store.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Accepts MSIX, MSI, EXE and PWA. The Store re-signs MSIX packages with a Microsoft certificate, while MSI and EXE must be signed by you. Offers package flights, gradual rollout and the msstore CLI for CI.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on the Microsoft Store</a><p>Choosing a package; Publishing from the command line; Testing and gradual rollout</p></li></ol></section>
+      <section><h2>How it works</h2><p>You reserve a name in Partner Center, then submit an MSIX package or an HTTPS link to an MSI or EXE. Packages pass certification before going live. For MSIX, the Store replaces your signature with Microsoft's, so users see no warnings.</p></section>
+      <section><h2>In practice</h2><p>MSI and EXE installers must support silent install, and each version needs its own URL. Roll out by percentage before going to everyone. Microsoft's own payment system takes 15% for apps and 12% for games.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>winget install <i class="s">"Microsoft Store Developer CLI"</i>
+msstore init .
+msstore publish . --packageRolloutPercentage <i class="n">10</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Windows apps that should install and update cleanly without warnings.</dd></div><div><dt>Avoid it when</dt><dd>Developer tools: listing them in WinGet is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free developer registration</li><li>No certificate to buy for MSIX</li><li>Non-game apps keep 100% of revenue with their own payment system</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many Windows users still download installers from websites</li><li>MSI and EXE need your own signature and file hosting</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>App distribution platform (Windows)</dd></div><div><dt>License</dt><dd>Service (free registration)</dd></div><div><dt>Technical keywords</dt><dd>Partner Center, MSIX, MSI, EXE, PWA, package flight, gradual rollout, msstore CLI, certification</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/windows/apps/publish/" target="_blank" rel="noopener">learn.microsoft.com/windows/apps/publish/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Microsoft Store when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="google-play.html"><span class="code" aria-hidden="true">P<b>01</b></span><span>Google Play Console</span></a></th>
+        <td data-l="Pick Microsoft Store when">Your app runs on Windows PCs</td><td data-l="Pick Google Play Console when">Your app runs on Android phones</td></tr><tr><th scope="row"><a href="app-store.html"><span class="code" aria-hidden="true">P<b>02</b></span><span>App Store Connect</span></a></th>
+        <td data-l="Pick Microsoft Store when">Your app targets Windows and you want no yearly fee</td><td data-l="Pick App Store Connect when">Your app targets iPhone and Mac</td></tr><tr><th scope="row"><a href="winget.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a></th>
+        <td data-l="Pick Microsoft Store when">Everyday users browse and click to install</td><td data-l="Pick WinGet when">Developers install with one command</td></tr><tr><th scope="row"><a href="steam.html"><span class="code" aria-hidden="true">P<b>08</b></span><span>Steam</span></a></th>
+        <td data-l="Pick Microsoft Store when">You ship Windows software or tools</td><td data-l="Pick Steam when">You ship a PC game and need a player community</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on the Microsoft Store</h2>
+  <section class="lesson"><h2>Choosing a package</h2><p>MSIX is the simplest choice: the Store re-signs it, hosts it and handles updates. With MSI or EXE you sign it, host it at an HTTPS link and support silent install.</p><figure><figcaption>Microsoft Store</figcaption><pre tabindex="0"><code>MSIX       signed, hosted and updated by the Store
+PWA        packaged from your website
+MSI, EXE   you sign, you host, silent install required</code></pre></figure></section><section class="lesson"><h2>Publishing from the command line</h2><p><code>msstore</code> recognises WinUI, MAUI, Flutter and Electron projects and packages them. <code>--noCommit</code> keeps the submission as a draft so you can check it first.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>msstore init .
+msstore <i class="k">package</i> .
+msstore publish . --noCommit</code></pre></figure></section><section class="lesson"><h2>Testing and gradual rollout</h2><p>A package flight sends a test build to a chosen group. Gradual rollout sends an update to a percentage of users, and you can halt it without a new submission.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>msstore publish . --packageRolloutPercentage <i class="n">10</i></code></pre></figure></section>
+      <nav class="turn"><a href="f-droid.html">Previous station<b>F-Droid</b></a><a href="chrome-web-store.html">Next station<b>Chrome Web Store</b></a></nav></div>
+</article>
+</body>
+</html>

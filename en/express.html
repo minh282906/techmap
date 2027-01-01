@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Express | Tech map</title>
+  <meta name="description" content="The smallest common starting point for a JavaScript server.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/express.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/express.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/express.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Express | Tech map">
+  <meta property="og:description" content="The smallest common starting point for a JavaScript server.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/express.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Express</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Express</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/express/express-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エクスプレス</p>
+      <p class="lead">The smallest common starting point for a JavaScript server.</p>
+<p class="open-app"><a href="../?lang=en#doc-express">Open this station on the tech map</a> <a href="../ga/express.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A thin router and middleware chain over Node.js's http module. Imposes no architecture; you choose validation and ORM.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Express</a><p>Routes and middleware; Error handling; Validating input</p></li></ol></section>
+      <section><h2>How it works</h2><p>Express is a chain of middleware. Each function receives (req, res, next) and either responds or calls next() to continue. Declaration order is execution order. Error-handling middleware takes four parameters and goes last.</p></section>
+      <section><h2>In practice</h2><p>From Express 5, errors in async handlers reach the error middleware automatically; in Express 4 you must catch them and call next(err). Behind a proxy, configure trust proxy to get the real client IP.</p></section>
+      <section><h2>Example</h2><figure><figcaption>server.js</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+<i class="k">const</i> app = <i class="f">express</i>();
+app.<i class="f">use</i>(express.<i class="f">json</i>());
+app.<i class="f">get</i>(<i class="s">"/users/:id"</i>, <i class="k">async</i> (req, res) => {
+  res.<i class="f">json</i>(<i class="k">await</i> <i class="f">findUser</i>(req.params.id));
+});
+app.<i class="f">use</i>((err, req, res, next) => res.<i class="f">status</i>(<i class="n">500</i>).<i class="f">json</i>({ error: <i class="s">"Internal error"</i> }));
+app.<i class="f">listen</i>(<i class="n">3000</i>, <i class="s">"127.0.0.1"</i>);</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Small APIs, BFFs and Node.js prototypes.</dd></div><div><dt>Avoid it when</dt><dd>Large codebases that need structure: NestJS.</dd></div><div><dt>Note</dt><dd>Node.js: that's the runtime, and Express is a framework running on it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Large middleware ecosystem</li><li>Small, easy-to-grasp API</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No conventions, so large codebases get messy</li><li>Lower throughput than Fastify</li><li>No built-in validation or types</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Minimal web framework (Node.js)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>middleware, routing, request/response cycle, non-blocking I/O, REST API</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://expressjs.com" target="_blank" rel="noopener">expressjs.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="nodejs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>07</b></span><span>Node.js</span></a></dd></div><div><dt>Stations based on Express</dt><dd><a href="nestjs.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Express when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nestjs.html"><span class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></th>
+        <td data-l="Pick Express when">You build a small API and choose the structure yourself</td><td data-l="Pick NestJS when">A large team needs modules, dependency injection and shared conventions</td></tr><tr><th scope="row"><a href="fastapi.html"><span class="code" aria-hidden="true">B<b>02</b></span><span>FastAPI</span></a></th>
+        <td data-l="Pick Express when">A JavaScript team shares code with the frontend</td><td data-l="Pick FastAPI when">A Python team wants validation and OpenAPI generated from type hints</td></tr><tr><th scope="row"><a href="fastify.html"><span class="code" aria-hidden="true">B<b>05</b></span><span>Fastify</span></a></th>
+        <td data-l="Pick Express when">Existing projects, many middlewares and guides</td><td data-l="Pick Fastify when">New APIs that need speed and built-in checks</td></tr><tr><th scope="row"><a href="hono.html"><span class="code" aria-hidden="true">B<b>06</b></span><span>Hono</span></a></th>
+        <td data-l="Pick Express when">Node.js only, with many middlewares</td><td data-l="Pick Hono when">Edge and several runtimes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Express</h2>
+  <section class="lesson"><h2>Routes and middleware</h2><p>Requests pass through middleware in declaration order. Each one either responds or calls <code>next()</code>. Group routes with a <code>Router</code>.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+<i class="k">const</i> app = <i class="f">express</i>();
+app.<i class="f">use</i>(express.<i class="f">json</i>({ limit: <i class="s">"100kb"</i> }));
+<i class="k">const</i> users = express.<i class="f">Router</i>();
+users.<i class="f">get</i>(<i class="s">"/:id"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> user = <i class="k">await</i> db.<i class="f">findUser</i>(req.params.id);
+  <i class="k">if</i> (!user) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">404</i>).<i class="f">json</i>({ error: <i class="s">"Not found"</i> });
+  res.<i class="f">json</i>(user);
+});
+app.<i class="f">use</i>(<i class="s">"/users"</i>, users);
+app.<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section><section class="lesson"><h2>Error handling</h2><p>Express 5 forwards errors from async handlers to the error middleware. That middleware takes four arguments and goes last. Never send stack traces to clients.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code>app.<i class="f">use</i>((err, req, res, next) => {
+  console.<i class="f">error</i>(err);
+  res.<i class="f">status</i>(err.status ?? <i class="n">500</i>).<i class="f">json</i>({ error: err.expose ? err.message : <i class="s">"Internal error"</i> });
+});</code></pre></figure></section><section class="lesson"><h2>Validating input</h2><p>Express doesn't validate bodies. Use Zod or similar before touching the database.</p><figure><figcaption>Express</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">NewUser</i> = z.<i class="f">object</i>({ email: z.<i class="f">email</i>(), age: z.<i class="f">number</i>().<i class="f">int</i>().<i class="f">min</i>(<i class="n">13</i>) });
+app.<i class="f">post</i>(<i class="s">"/users"</i>, <i class="k">async</i> (req, res) => {
+  <i class="k">const</i> parsed = <i class="t">NewUser</i>.<i class="f">safeParse</i>(req.body);
+  <i class="k">if</i> (!parsed.success) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">400</i>).<i class="f">json</i>({ errors: parsed.error.issues });
+  res.<i class="f">status</i>(<i class="n">201</i>).<i class="f">json</i>(<i class="k">await</i> db.<i class="f">createUser</i>(parsed.data));
+});</code></pre></figure></section>
+      <nav class="turn"><a href="flask.html">Previous station<b>Flask</b></a><a href="fastify.html">Next station<b>Fastify</b></a></nav></div>
+</article>
+</body>
+</html>

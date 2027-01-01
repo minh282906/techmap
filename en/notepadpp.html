@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notepad++ | Tech map</title>
+  <meta name="description" content="A better Notepad that colours code and opens many files at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/notepadpp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/notepadpp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/notepadpp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Notepad++ | Tech map">
+  <meta property="og:description" content="A better Notepad that colours code and opens many files at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/notepadpp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Notepad++</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Notepad++</h1><img class="logo" src="../icons/notepadpp.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ノートパッドプラスプラス</p>
+      <p class="lead">A better Notepad that colours code and opens many files at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-notepadpp">Open this station on the tech map</a> <a href="../ga/notepadpp.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A native C++ editor built on the Scintilla component, talking directly to the Win32 API. It has tabs, regex search and replace across folders, macros, and encoding and line-ending conversion. No built-in language server or debugger.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Notepad++</a><p>Everyday shortcuts; Bulk replace with regex; Opening from the command line</p></li></ol></section>
+      <section><h2>How it works</h2><p>Scintilla does the rendering and colours text with a per-language lexer, with no semantic analysis. Sessions keep even unsaved tabs for next time. Plugins are DLLs loaded into the same process.</p></section>
+      <section><h2>In practice</h2><p>In late 2025 its update channel was hijacked to serve malicious files, so download from the official site and use 8.9.2 or newer. When editing scripts for Linux, convert line endings to LF before saving.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reading logs, editing config files and quick code fixes on Windows.</dd></div><div><dt>Avoid it when</dt><dd>Multi-file projects that need a debugger and refactoring: use VS Code or an IDE.</dd></div><div><dt>Note</dt><dd>Notepad: the note app that ships with Windows, a different program.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Opens instantly, very light, fine on weak machines</li><li>Bulk regex search and replace</li><li>Quick encoding and line-ending conversion</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Windows only</li><li>No smart code completion or debugger built in</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Text and code editor for Windows</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>Scintilla, syntax highlighting, macro, session, regex replace, encoding, EOL, Plugins Admin</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://notepad-plus-plus.org" target="_blank" rel="noopener">notepad-plus-plus.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Notepad++ when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick Notepad++ when">You just read logs or fix a few files on Windows</td><td data-l="Pick VS Code when">You code whole projects and want completion and debugging</td></tr><tr><th scope="row"><a href="sublime.html"><span class="code" aria-hidden="true">E<b>05</b></span><span>Sublime Text</span></a></th>
+        <td data-l="Pick Notepad++ when">You use Windows and want something fully free</td><td data-l="Pick Sublime Text when">You use macOS or Linux, or often edit huge files</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Notepad++</h2>
+  <section class="lesson"><h2>Everyday shortcuts</h2><p>Column selection is handy for tables and logs: hold <code>Alt</code> and drag.</p><figure><figcaption>Notepad++</figcaption><pre tabindex="0"><code>Ctrl+D             duplicate the line
+Ctrl+L             cut the line
+Ctrl+Shift+Up      move the line up
+Ctrl+Q             toggle comment
+Ctrl+G             go to line
+Ctrl+Shift+F       find in files
+Alt+drag           column selection</code></pre></figure></section><section class="lesson"><h2>Bulk replace with regex</h2><p>Open <code>Ctrl+H</code> and choose Regular expression. <code>$1</code> and <code>$2</code> are the bracketed matches. This example turns <code>31/12/2025</code> into <code>2025-12-31</code>.</p><figure><figcaption>Notepad++</figcaption><pre tabindex="0"><code>Find what:     (\d{2})/(\d{2})/(\d{4})
+Replace with:  $3-$2-$1</code></pre></figure></section><section class="lesson"><h2>Opening from the command line</h2><p><code>-n</code> jumps to a line and <code>-ro</code> opens read-only. Useful in scripts or as the editor for Git.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>&amp; <i class="s">"C:\Program Files\Notepad++\notepad++.exe"</i> -n42 app.log
+git config --global core.editor <i class="s">"'C:/Program Files/Notepad++/notepad++.exe' -multiInst -nosession"</i></code></pre></figure></section>
+      <nav class="turn"><a href="sublime.html">Previous station<b>Sublime Text</b></a><a href="jetbrains.html">Next station<b>JetBrains IDEs</b></a></nav></div>
+</article>
+</body>
+</html>

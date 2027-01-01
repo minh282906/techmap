@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentry | Tech map</title>
+  <meta name="description" content="Tells you when a user hits an error and points at the line of code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sentry.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sentry.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sentry.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Sentry | Tech map">
+  <meta property="og:description" content="Tells you when a user hits an error and points at the line of code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sentry.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Sentry</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Sentry</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sentry/sentry-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">セントリー</p>
+      <p class="lead">Tells you when a user hits an error and points at the line of code.</p>
+<p class="open-app"><a href="../?lang=en#doc-sentry">Open this station on the tech map</a> <a href="../ga/sentry.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">SDKs capture exceptions, stack traces, breadcrumbs, releases and distributed traces. Fingerprinting groups events into issues, and source maps restore minified stacks.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Sentry</a><p>Sending errors; Adding context; Source maps</p></li></ol></section>
+      <section><h2>How it works</h2><p>The SDK catches unhandled exceptions with the stack trace, breadcrumbs and release version, and sends them to the server. Sentry groups similar errors into one issue. For frontends, source maps turn minified stack traces back into original code.</p></section>
+      <section><h2>In practice</h2><p>Upload source maps in CI but don't publish them. Strip personal data before sending. Set a tracing sample rate to control cost, and tag releases so you know which version caused an error.</p></section>
+      <section><h2>Example</h2><figure><figcaption>main.py</figcaption><pre tabindex="0"><code><i class="k">import</i> sentry_sdk
+sentry_sdk.<i class="f">init</i>(
+    dsn=<i class="s">"https://KEY@oXXX.ingest.sentry.io/YYY"</i>,
+    release=<i class="s">"web@1.4.0"</i>,
+    traces_sample_rate=<i class="n">0.1</i>,
+)</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Catching production errors in frontend, backend and mobile.</dd></div><div><dt>Avoid it when</dt><dd>Replacing infrastructure metrics: use Prometheus.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fingerprint-based issue grouping with full context</li><li>Source maps, release health and distributed tracing</li><li>SDKs for most languages</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Per-event cost requires sampling</li><li>Heavy self-hosting with many services</li><li>PII must be scrubbed</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Error tracking, APM</dd></div><div><dt>License</dt><dd>FSL (source-available), SaaS</dd></div><div><dt>Technical keywords</dt><dd>stack trace, source map, breadcrumb, release health, distributed tracing, sampling, alert rule</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://sentry.io" target="_blank" rel="noopener">sentry.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Sentry to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="uptime-kuma.html"><span class="code" aria-hidden="true">M<b>10</b></span><span>Uptime Kuma</span></a></th>
+        <td data-l="Use Sentry to">See where in the code an error is and which release caused it</td><td data-l="Use Uptime Kuma to">See whether the site is up, and get told when it goes down</td></tr><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Use Sentry to">Follow single errors and slow requests</td><td data-l="Use Prometheus to">Follow totals: CPU, RAM, error rate</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Sentry when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jaeger.html"><span class="code" aria-hidden="true">M<b>04</b></span><span>Jaeger</span></a></th>
+        <td data-l="Pick Sentry when">Errors in code</td><td data-l="Pick Jaeger when">Slow spots between services</td></tr><tr><th scope="row"><a href="datadog.html"><span class="code" aria-hidden="true">M<b>05</b></span><span>Datadog</span></a></th>
+        <td data-l="Pick Sentry when">Errors in your app</td><td data-l="Pick Datadog when">The whole system</td></tr><tr><th scope="row"><a href="posthog.html"><span class="code" aria-hidden="true">M<b>07</b></span><span>PostHog</span></a></th>
+        <td data-l="Pick Sentry when">Where code breaks</td><td data-l="Pick PostHog when">What users do</td></tr><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Pick Sentry when">You want quick setup and a ready-made error page</td><td data-l="Pick OpenTelemetry when">You have many services and want to choose where data goes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Sentry</h2>
+  <section class="lesson"><h2>Sending errors</h2><p>Initialise as early as possible. The DSN may be public. Set <code>release</code> to see which version introduced an error.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> <i class="t">Sentry</i> <i class="k">from</i> <i class="s">"@sentry/browser"</i>;
+<i class="t">Sentry</i>.<i class="f">init</i>({
+  dsn: <i class="k">import</i>.meta.env.VITE_SENTRY_DSN,
+  release: <i class="k">import</i>.meta.env.VITE_COMMIT,
+  environment: <i class="k">import</i>.meta.env.MODE,
+  tracesSampleRate: <i class="n">0.1</i>,
+  <i class="f">beforeSend</i>(event) {
+    <i class="k">if</i> (event.request?.headers) delete event.request.headers.<i class="t">Authorization</i>;
+    <i class="k">return</i> event;
+  }
+});</code></pre></figure></section><section class="lesson"><h2>Adding context</h2><p>Tags are for filtering and context for reading. Send only a user id, not emails or sensitive data, unless you must.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="t">Sentry</i>.<i class="f">setUser</i>({ id: user.id });
+<i class="t">Sentry</i>.<i class="f">setTag</i>(<i class="s">"plan"</i>, user.plan);
+<i class="k">try</i> {
+  <i class="k">await</i> <i class="f">checkout</i>(cart);
+} <i class="k">catch</i> (error) {
+  <i class="t">Sentry</i>.<i class="f">captureException</i>(error, { extra: { cartId: cart.id } });
+  <i class="k">throw</i> error;
+}</code></pre></figure></section><section class="lesson"><h2>Source maps</h2><p>Without source maps, stack traces show minified code. Upload them at build time and drop them from the deployment.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx sentry-cli sourcemaps inject dist
+npx sentry-cli sourcemaps upload --release <i class="s">"$COMMIT"</i> dist
+find dist -name <i class="s">"*.map"</i> -delete</code></pre></figure></section>
+      <nav class="turn"><a href="opentelemetry.html">Previous station<b>OpenTelemetry</b></a><a href="uptime-kuma.html">Next station<b>Uptime Kuma</b></a></nav></div>
+</article>
+</body>
+</html>

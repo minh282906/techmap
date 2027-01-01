@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pip | Tech map</title>
+  <meta name="description" content="Download Python libraries with one command.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pip.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pip.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="pip | Tech map">
+  <meta property="og:description" content="Download Python libraries with one command.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pip.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">pip</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pip</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pypi/pypi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ピップ</p>
+      <p class="lead">Download Python libraries with one command.</p>
+<p class="open-app"><a href="../?lang=en#doc-pip">Open this station on the tech map</a> <a href="../ga/pip.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A resolver and installer for PyPI packages that prefers wheels and falls back to PEP 517 sdist builds. Installs into the calling interpreter's environment.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using pip</a><p>Virtual environments; Pinning versions; Installing your own project</p></li></ol></section>
+      <section><h2>How it works</h2><p>pip finds versions that satisfy every constraint, downloads wheels (prebuilt packages) or source, and copies them into the site-packages of the Python running it.</p></section>
+      <section><h2>In practice</h2><p>Call python -m pip to be sure you target the right Python. Always install in a virtual environment; many Linux distributions block installs into the system Python. Check package names carefully, because look-alike malicious packages exist.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip list --outdated</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Minimal images, simple CI and requirements.txt projects.</dd></div><div><dt>Avoid it when</dt><dd>New projects that need a lockfile and reproducible environments: use uv.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Bundled with CPython and compatible with all of PyPI</li><li>Works with any virtual environment</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't manage venvs or Python versions</li><li>A lockfile isn't the default workflow</li><li>Slower resolution than uv</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Package installer for Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>PyPI, wheel, requirements.txt, virtual environment, dependency resolver, editable install</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pip.pypa.io" target="_blank" rel="noopener">pip.pypa.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use pip to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="venv.html"><span class="code" aria-hidden="true">S<b>10</b></span><span>venv</span></a></th>
+        <td data-l="Use pip to">It downloads and installs packages</td><td data-l="Use venv to">It creates a separate place per project to install into</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick pip when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Pick pip when">Your packages are on PyPI and you already have an environment</td><td data-l="Pick conda when">You want one command for environments, Python and native libraries</td></tr><tr><th scope="row"><a href="uv.html"><span class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Pick pip when">The environment is minimal and you want nothing beyond Python itself</td><td data-l="Pick uv when">You start a new project and want a lockfile, fast installs and Python version management</td></tr><tr><th scope="row"><a href="anaconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>01</b></span><span>Anaconda</span></a></th>
+        <td data-l="Pick pip when">Your packages ship wheels on PyPI, as in web apps and scripts</td><td data-l="Pick Anaconda when">You need non-Python libraries such as CUDA, MKL or GDAL in the same environment</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using pip</h2>
+  <section class="lesson"><h2>Virtual environments</h2><p>Give each project its own environment. Call <code>python -m pip</code> to be sure you install into the right Python.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate        <i class="c"># Windows: .venv\Scripts\Activate.ps1</i>
+python -m pip install requests
+python -m pip list --outdated</code></pre></figure></section><section class="lesson"><h2>Pinning versions</h2><p><code>pip freeze</code> records everything installed. pip-tools separates the packages you chose in an <code>.in</code> file from the full lock file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+pip-compile requirements.in --generate-hashes</code></pre></figure></section><section class="lesson"><h2>Installing your own project</h2><p>Install with <code>-e</code> so code changes take effect at once. Declare optional groups in <code>pyproject.toml</code>.</p><figure><figcaption>pip</figcaption><pre tabindex="0"><code>[project]
+name = <i class="s">"shop"</i>
+version = <i class="s">"0.1.0"</i>
+dependencies = [<i class="s">"httpx>=0.27"</i>]
+[project.optional-dependencies]
+dev = [<i class="s">"pytest"</i>, <i class="s">"ruff"</i>]</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip install -e <i class="s">".[dev]"</i></code></pre></figure></section>
+      <nav class="turn"><a href="tmux.html">Previous station<b>tmux</b></a><a href="venv.html">Next station<b>venv</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Zustand | Bản đồ công nghệ</title>
   <meta name="description" content="Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/zustand.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/zustand.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zustand.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Zustand">
+  <meta property="og:title" content="Zustand | Bản đồ công nghệ">
   <meta property="og:description" content="Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/zustand.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Zustand</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zustand/zustand-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ズスタンド</p>
       <p class="lead">Cất dữ liệu nhiều màn hình cùng cần vào một chỗ, chỉ với vài dòng code.</p>
-<p class="open-app"><a href="../#doc-zustand">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-zustand">Mở ga này trên bản đồ công nghệ</a> <a href="../en/zustand.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Store là một hook tạo bằng create, không cần Provider hay reducer. Component chọn phần state cần đọc qua selector và chỉ render lại khi phần đó đổi. Middleware có sẵn: persist, devtools, immer.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Zustand</a><p>Tạo store và đọc; Lấy nhiều trường cùng lúc; Gọi API trong store</p></li><li><a class="" href="#chuong-2">Ngoài component</a><p>Đọc, sửa và theo dõi store; Lưu lại sau khi tải trang</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Store nằm ngoài cây component. <code>set</code> gộp phần mới vào state rồi báo cho mọi nơi đang đăng ký, mỗi component chạy lại selector và so kết quả bằng <code>Object.is</code> để quyết định có render hay không.</p></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Zustand khi">App vừa và nhỏ, muốn ít code, không cần Provider</td><td data-l="Chọn Redux khi">Đội lớn, luồng state phức tạp, cần quy ước chặt và xem lại từng action</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Zustand</h2>
-<section class="lesson"><h2>Tạo store và đọc</h2><p><code>create</code> trả về một hook. State và hàm sửa state nằm chung một chỗ, sửa bằng <code>set</code>. Component truyền selector để chỉ lấy phần mình cần, phần khác đổi thì nó không render lại.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+  <section class="lesson"><h2>Tạo store và đọc</h2><p><code>create</code> trả về một hook. State và hàm sửa state nằm chung một chỗ, sửa bằng <code>set</code>. Component truyền selector để chỉ lấy phần mình cần, phần khác đổi thì nó không render lại.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
 <i class="k">const</i> useCart = <i class="f">create</i>((set) => ({
   items: [],
   add: (item) => <i class="f">set</i>((s) => ({ items: [...s.items, item] })),
@@ -82,7 +84,7 @@
   }
 }));</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Ngoài component</h2>
-<section class="lesson"><h2>Đọc, sửa và theo dõi store</h2><p>Store dùng được ở bất cứ đâu, không chỉ trong component: <code>getState</code> đọc, <code>setState</code> sửa, <code>subscribe</code> nghe thay đổi và trả về hàm để ngừng nghe. Tiện cho WebSocket, hàm gọi API và test.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
+  <section class="lesson"><h2>Đọc, sửa và theo dõi store</h2><p>Store dùng được ở bất cứ đâu, không chỉ trong component: <code>getState</code> đọc, <code>setState</code> sửa, <code>subscribe</code> nghe thay đổi và trả về hàm để ngừng nghe. Tiện cho WebSocket, hàm gọi API và test.</p><figure><figcaption>Zustand</figcaption><pre tabindex="0"><code><i class="k">import</i> { create } <i class="k">from</i> <i class="s">"zustand"</i>;
 <i class="k">const</i> useCounter = <i class="f">create</i>((set) => ({
   count: <i class="n">0</i>,
   inc: () => <i class="f">set</i>((s) => ({ count: s.count + <i class="n">1</i> }))

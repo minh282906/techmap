@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epic Games Store | Tech map</title>
+  <meta name="description" content="A PC game shop that takes a smaller cut than Steam but has fewer buyers.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/epic.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/epic.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/epic.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Epic Games Store | Tech map">
+  <meta property="og:description" content="A PC game shop that takes a smaller cut than Steam but has fewer buyers.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/epic.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">Epic Games Store</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Epic Games Store</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/epicgames.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エピックゲームズ</p>
+      <p class="lead">A PC game shop that takes a smaller cut than Steam but has fewer buyers.</p>
+<p class="open-app"><a href="../?lang=en#doc-epic">Open this station on the tech map</a> <a href="../ga/epic.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A store for PC and mobile. Developers keep 100% of the first 1 million USD per app per year, then 88/12. Epic Online Services works on other stores too.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on the Epic Games Store</a><p>The process; Uploading builds; Epic Online Services</p></li></ol></section>
+      <section><h2>How it works</h2><p>BuildPatchTool uploads builds and sends only changes. Epic Online Services offers matchmaking, achievements and cloud saves in an engine-independent SDK.</p></section>
+      <section><h2>In practice</h2><p>The 100% tier counts per calendar year and per product. Read the First Run terms before accepting exclusivity, since you can't sell on other PC stores during it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>An extra channel next to Steam, and Unreal Engine games.</dd></div><div><dt>Avoid it when</dt><dd>You can only handle one store: Steam has more players.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Best revenue share among major stores</li><li>Free, cross-platform Epic Online Services</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer buyers than Steam</li><li>Thinner community features: reviews, workshop</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>PC and mobile game store</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Epic Online Services, revenue share, First Run, BuildPatch, Dev Portal</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://store.epicgames.com/en-US/distribution" target="_blank" rel="noopener">store.epicgames.com/en-US/distribution</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Epic Games Store when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="itch.html"><span class="code" aria-hidden="true">P<b>06</b></span><span>itch.io</span></a></th>
+        <td data-l="Pick Epic Games Store when">The game is polished and aimed at a mass market</td><td data-l="Pick itch.io when">The game is experimental and should go up without waiting for review</td></tr><tr><th scope="row"><a href="steam.html"><span class="code" aria-hidden="true">P<b>08</b></span><span>Steam</span></a></th>
+        <td data-l="Pick Epic Games Store when">You want to keep a larger revenue share and use Unreal</td><td data-l="Pick Steam when">You need the largest PC audience, Workshop and wishlists</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on the Epic Games Store</h2>
+  <section class="lesson"><h2>The process</h2><p>Register an organisation in the Dev Portal, pay the submission fee, then create the product, store page and build. Epic reviews the content before it goes on sale. If you sell on several stores, keep one set of images and copy to save work.</p></section><section class="lesson"><h2>Uploading builds</h2><p>BuildPatchTool uploads only changed chunks. Pass the client secret through an environment variable.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="t">BuildPatchTool</i> -mode=<i class="t">UploadBinary</i> \
+  -<i class="t">OrganizationId</i>=<i class="s">"&lt;org>"</i> -<i class="t">ProductId</i>=<i class="s">"&lt;product>"</i> -<i class="t">ArtifactId</i>=<i class="s">"&lt;artifact>"</i> \
+  -<i class="t">ClientId</i>=<i class="s">"&lt;client>"</i> -<i class="t">ClientSecretEnvVar</i>=EPIC_CLIENT_SECRET \
+  -<i class="t">BuildRoot</i>=<i class="s">"./build"</i> -<i class="t">CloudDir</i>=<i class="s">"./cloud"</i> \
+  -<i class="t">BuildVersion</i>=<i class="s">"1.2.0-win"</i> -<i class="t">AppLaunch</i>=<i class="s">"Game.exe"</i> -<i class="t">AppArgs</i>=<i class="s">""</i></code></pre></figure></section><section class="lesson"><h2>Epic Online Services</h2><p>EOS offers lobbies, matchmaking, achievements and anti-cheat on any platform, including games sold on Steam. Separate development from live so data doesn't mix.</p></section>
+      <nav class="turn"><a href="itch.html">Previous station<b>itch.io</b></a><a href="steam.html">Next station<b>Steam</b></a></nav></div>
+</article>
+</body>
+</html>

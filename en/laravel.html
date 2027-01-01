@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel | Tech map</title>
+  <meta name="description" content="Build websites in PHP with most things included and friendly docs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/laravel.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/laravel.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/laravel.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Laravel | Tech map">
+  <meta property="og:description" content="Build websites in PHP with most things included and friendly docs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/laravel.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Laravel</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Laravel</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/laravel/laravel-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ララベル</p>
+      <p class="lead">Build websites in PHP with most things included and friendly docs.</p>
+<p class="open-app"><a href="../?lang=en#doc-laravel">Open this station on the tech map</a> <a href="../ga/laravel.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">MVC with Eloquent (Active Record), a service container, queues, a scheduler, broadcasting and Blade. First-party packages cover auth, billing and search.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Laravel</a><p>Routes, validation, Eloquent; Relationships and N+1; Queues and scheduling</p></li></ol></section>
+      <section><h2>How it works</h2><p>A request enters public/index.php and passes middleware to a controller. The service container builds and injects dependencies. Eloquent follows Active Record: one model per table. Heavy work goes to a queue for workers.</p></section>
+      <section><h2>In practice</h2><p>Eager load with with() to avoid N+1. When deploying, run config:cache and route:cache; after that, env() only works inside config files. The web root must be the public folder, not the project root.</p></section>
+      <section><h2>Example</h2><figure><figcaption>OrderController.php</figcaption><pre tabindex="0"><code><i class="k">public</i> <i class="k">function</i> <i class="f">index</i>()
+{
+    <i class="k">return</i> <i class="t">Order</i>::<i class="f">with</i>(<i class="s">'customer'</i>)
+        -><i class="f">where</i>(<i class="s">'status'</i>, <i class="s">'paid'</i>)
+        -><i class="f">latest</i>()
+        -><i class="f">paginate</i>(<i class="n">20</i>);
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>SaaS, PHP web apps and products that must ship fast.</dd></div><div><dt>Avoid it when</dt><dd>Low-latency or high-density realtime services.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>First-party queues, scheduler and auth</li><li>Productive Eloquent and migrations</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Eloquent easily produces N+1 queries</li><li>Facades and magic methods hinder static analysis</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Full-stack web framework (PHP)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>MVC, Eloquent ORM, Blade, Artisan, migrations, queue, service container, middleware</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://laravel.com" target="_blank" rel="noopener">laravel.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="php.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Laravel when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="symfony.html"><span class="code" aria-hidden="true">B<b>27</b></span><span>Symfony</span></a></th>
+        <td data-l="Pick Laravel when">You want speed, friendly docs and many first-party packages</td><td data-l="Pick Symfony when">A long-term project needs decoupled components and LTS releases</td></tr><tr><th scope="row"><a href="rails.html"><span class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a></th>
+        <td data-l="Pick Laravel when">Your team uses PHP and ordinary hosting</td><td data-l="Pick Rails when">Your team uses Ruby and likes strong conventions and built-in testing</td></tr><tr><th scope="row"><a href="phoenix.html"><span class="code" aria-hidden="true">B<b>29</b></span><span>Phoenix</span></a></th>
+        <td data-l="Pick Laravel when">Ordinary sites on cheap PHP hosting</td><td data-l="Pick Phoenix when">Live apps with a team that knows Elixir</td></tr><tr><th scope="row"><a href="django.html"><span class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Pick Laravel when">Your team uses PHP and wants queues, mail and scheduling included</td><td data-l="Pick Django when">Your team uses Python and has data or AI work</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Laravel</h2>
+  <section class="lesson"><h2>Routes, validation, Eloquent</h2><p>Type-hint a model and Laravel finds it by id or returns 404. If <code>validate</code> fails, it redirects back to the form.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="t">Route</i>::<i class="f">get</i>(<i class="s">'/posts/{post}'</i>, <i class="k">fn</i> (<i class="t">Post</i> $post) => <i class="f">view</i>(<i class="s">'posts.show'</i>, <i class="f">compact</i>(<i class="s">'post'</i>)));
+<i class="t">Route</i>::<i class="f">post</i>(<i class="s">'/posts'</i>, <i class="k">function</i> (<i class="t">Request</i> $request) {
+    $data = $request-><i class="f">validate</i>([<i class="s">'title'</i> => <i class="s">'required|max:200'</i>, <i class="s">'body'</i> => <i class="s">'required'</i>]);
+    $post = $request-><i class="f">user</i>()-><i class="f">posts</i>()-><i class="f">create</i>($data);
+    <i class="k">return</i> <i class="f">redirect</i>(<i class="s">"/posts/{$post->id}"</i>);
+})-><i class="f">middleware</i>(<i class="s">'auth'</i>);</code></pre></figure></section><section class="lesson"><h2>Relationships and N+1</h2><p>Eager load relations with <code>with</code>. Turn on <code>preventLazyLoading</code> in development so N+1 fails loudly.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Post</i> <i class="k">extends</i> <i class="t">Model</i>
+{
+    <i class="k">protected</i> $fillable = [<i class="s">'title'</i>, <i class="s">'body'</i>];
+    <i class="k">public</i> <i class="k">function</i> <i class="f">author</i>() { <i class="k">return</i> $this-><i class="f">belongsTo</i>(<i class="t">User</i>::<i class="k">class</i>, <i class="s">'user_id'</i>); }
+}
+$posts = <i class="t">Post</i>::<i class="f">with</i>(<i class="s">'author'</i>)-><i class="f">latest</i>()-><i class="f">paginate</i>(<i class="n">20</i>);
+<i class="t">Model</i>::<i class="f">preventLazyLoading</i>(! <i class="f">app</i>()-><i class="f">isProduction</i>());   <i class="c">// AppServiceProvider::boot</i></code></pre></figure></section><section class="lesson"><h2>Queues and scheduling</h2><p>Push slow work such as email to a queue. Production needs a running <code>queue:work</code> process, restarted after each deploy.</p><figure><figcaption>Laravel</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">SendInvoice</i> <i class="k">implements</i> <i class="t">ShouldQueue</i>
+{
+    <i class="k">use</i> <i class="t">Queueable</i>;
+    <i class="k">public</i> int $tries = <i class="n">3</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(<i class="k">public</i> <i class="t">Order</i> $order) {}
+    <i class="k">public</i> <i class="k">function</i> <i class="f">handle</i>(): <i class="k">void</i> { <i class="t">Mail</i>::<i class="f">to</i>($this->order->email)-><i class="f">send</i>(<i class="k">new</i> <i class="f">InvoiceMail</i>($this->order)); }
+}
+<i class="t">SendInvoice</i>::<i class="f">dispatch</i>($order);
+<i class="t">Schedule</i>::<i class="f">command</i>(<i class="s">'reports:daily'</i>)-><i class="f">dailyAt</i>(<i class="s">'07:00'</i>);</code></pre></figure></section>
+      <nav class="turn"><a href="aspnet.html">Previous station<b>ASP.NET Core</b></a><a href="symfony.html">Next station<b>Symfony</b></a></nav></div>
+</article>
+</body>
+</html>

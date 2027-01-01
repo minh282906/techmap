@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replit | Tech map</title>
+  <meta name="description" content="A coding room on the web with an AI helper.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/replit.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/replit.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/replit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Replit | Tech map">
+  <meta property="og:description" content="A coding room on the web with an AI helper.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/replit.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Replit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Replit</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/replit/replit-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レプリット</p>
+      <p class="lead">A coding room on the web with an AI helper.</p>
+<p class="open-app"><a href="../?lang=en#doc-replit">Open this station on the tech map</a> <a href="../ga/replit.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A browser IDE with a Linux machine for each project, running dozens of languages. Replit Agent builds apps from a description, with a database and hosting included.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Replit</a><p>Saying how to run it; Using a secret; A small web server</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each project runs in its own Linux machine in the cloud, with tools installed by Nix. The agent works in stages and saves a checkpoint after each.</p></section>
+      <section><h2>In practice</h2><p>Keep API keys in Secrets. Separate the development and production databases and don't let the agent touch the real one. Set a spending limit before large tasks.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning to program, prototypes, small tools.</dd></div><div><dt>Avoid it when</dt><dd>Large projects or sensitive data.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Nothing to install, just open a link</li><li>Runs Python, Node.js, Go and more</li><li>Several people can edit together</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Heavy use gets expensive</li><li>The free plan is limited</li><li>Needs a connection and ties you to one company</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cloud IDE and AI app builder</dd></div><div><dt>License</dt><dd>Paid service with a free plan</dd></div><div><dt>Technical keywords</dt><dd>Repl, Agent, checkpoint, Secrets, Deployments, multiplayer, Nix, rollback</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.replit.com" target="_blank" rel="noopener">docs.replit.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Replit when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bolt.html"><span class="code" aria-hidden="true">V<b>23</b></span><span>Bolt</span></a></th>
+        <td data-l="Pick Replit when">Many languages with a real server</td><td data-l="Pick Bolt when">JavaScript sites running in the browser</td></tr><tr><th scope="row"><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick Replit when">Working on the web, weak machines, learning together</td><td data-l="Pick VS Code when">Working locally on long projects</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Replit</h2>
+  <section class="lesson"><h2>Saying how to run it</h2><p>The <code>.replit</code> file says what the Run button does.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>run = <i class="s">"python main.py"</i>
+modules = [<i class="s">"python-3.12"</i>]
+[deployment]
+run = [<i class="s">"python"</i>, <i class="s">"main.py"</i>]</code></pre></figure></section><section class="lesson"><h2>Using a secret</h2><p>Add the key under Secrets and read it as an environment variable.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+api_key = os.environ.<i class="f">get</i>(<i class="s">"WEATHER_API_KEY"</i>)
+<i class="k">if</i> <i class="k">not</i> api_key:
+    <i class="k">raise</i> <i class="f">SystemExit</i>(<i class="s">"Add WEATHER_API_KEY in Secrets first"</i>)
+<i class="f">print</i>(<i class="s">"Key loaded, length"</i>, <i class="f">len</i>(api_key))</code></pre></figure></section><section class="lesson"><h2>A small web server</h2><p>Listen on <code>0.0.0.0</code>, or Replit can't show the page.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> flask <i class="k">import</i> <i class="t">Flask</i>
+app = <i class="f">Flask</i>(__name__)
+@app.<i class="f">get</i>(<i class="s">"/"</i>)
+<i class="k">def</i> <i class="f">home</i>():
+    <i class="k">return</i> <i class="s">"Hello from Replit"</i>
+<i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+    app.<i class="f">run</i>(host=<i class="s">"0.0.0.0"</i>, port=<i class="n">8080</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="bolt.html">Previous station<b>Bolt</b></a><a href="cursor.html">Next station<b>Cursor</b></a></nav></div>
+</article>
+</body>
+</html>

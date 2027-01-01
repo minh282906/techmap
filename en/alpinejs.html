@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine.js | Tech map</title>
+  <meta name="description" content="Add small touches like opening a menu by writing them straight into the HTML.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/alpinejs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/alpinejs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/alpinejs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Alpine.js | Tech map">
+  <meta property="og:description" content="Add small touches like opening a menu by writing them straight into the HTML.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/alpinejs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Alpine.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Alpine.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/alpinejs/alpinejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アルパイン</p>
+      <p class="lead">Add small touches like opening a menu by writing them straight into the HTML.</p>
+<p class="open-app"><a href="../?lang=en#doc-alpinejs">Open this station on the tech map</a> <a href="../ga/alpinejs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Declares state and behaviour in HTML through directives such as x-data, x-show and x-on. Uses Vue's reactivity engine. No build step.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Alpine.js</a><p>x-data and events; Lists and forms; Extracting components</p></li></ol></section>
+      <section><h2>How it works</h2><p>On startup Alpine walks the DOM, creates a reactive object per x-data and attaches effects per directive. A MutationObserver handles nodes added later.</p></section>
+      <section><h2>In practice</h2><p>Move long logic into Alpine.data. The standard build evaluates expressions dynamically, so use the CSP build if your policy forbids unsafe-eval.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Dropdowns, modals and tabs on Laravel, Django or Rails pages.</dd></div><div><dt>Avoid it when</dt><dd>Multi-screen SPAs.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Tens of KB, added with one script tag</li><li>Fits server-rendered templates</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long logic in attributes is hard to maintain</li><li>No router or SSR</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Lightweight JavaScript framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>x-data, x-show, x-on, directive, progressive enhancement</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://alpinejs.dev" target="_blank" rel="noopener">alpinejs.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Alpine.js when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="htmx.html"><span class="code" aria-hidden="true">F<b>14</b></span><span>htmx</span></a></th>
+        <td data-l="Pick Alpine.js when">You need small client-side interactions such as dropdowns, tabs and modals</td><td data-l="Pick htmx when">The server returns HTML fragments and pages update in parts</td></tr><tr><th scope="row"><a href="jquery.html"><span class="code" aria-hidden="true">F<b>15</b></span><span>jQuery</span></a></th>
+        <td data-l="Pick Alpine.js when">You write new code and want behaviour declared in HTML</td><td data-l="Pick jQuery when">You maintain an old site or plugins that already use jQuery</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Alpine.js</h2>
+  <section class="lesson"><h2>x-data and events</h2><p><code>x-data</code> declares state for a piece of HTML. <code>@click</code> attaches events, <code>x-show</code> toggles visibility and <code>:class</code> binds attributes to state.</p><figure><figcaption>Alpine.js</figcaption><pre tabindex="0"><code>&lt;div x-data=<i class="s">"{ open: false }"</i> @keydown.escape=<i class="s">"open = false"</i>>
+  &lt;button @click=<i class="s">"open = !open"</i> :aria-expanded=<i class="s">"open"</i>><i class="t">Menu</i>&lt;/button>
+  &lt;ul x-show=<i class="s">"open"</i> @click.outside=<i class="s">"open = false"</i> x-cloak>
+    &lt;li>&lt;a href=<i class="s">"/profile"</i>><i class="t">Profile</i>&lt;/a>&lt;/li>
+  &lt;/ul>
+&lt;/div></code></pre></figure></section><section class="lesson"><h2>Lists and forms</h2><p><code>x-model</code> binds an input to state, and <code>x-for</code> goes on a <code>template</code> tag. Add <code>[x-cloak] { display: none }</code> to avoid a flash while loading.</p><figure><figcaption>Alpine.js</figcaption><pre tabindex="0"><code>&lt;div x-data=<i class="s">"{ q: '', names: ['An', 'Binh', 'Chi'] }"</i>>
+  &lt;input x-model=<i class="s">"q"</i> placeholder=<i class="s">"Filter"</i>>
+  &lt;template x-for=<i class="s">"n in names.filter(n => n.toLowerCase().includes(q.toLowerCase()))"</i> :key=<i class="s">"n"</i>>
+    &lt;p x-text=<i class="s">"n"</i>>&lt;/p>
+  &lt;/template>
+&lt;/div></code></pre></figure></section><section class="lesson"><h2>Extracting components</h2><p>When <code>x-data</code> grows past a few lines, move it to <code>Alpine.data</code>. <code>Alpine.store</code> holds state shared across the page.</p><figure><figcaption>Alpine.js</figcaption><pre tabindex="0"><code>document.<i class="f">addEventListener</i>(<i class="s">"alpine:init"</i>, () => {
+  <i class="t">Alpine</i>.<i class="f">store</i>(<i class="s">"cart"</i>, { count: <i class="n">0</i> });
+  <i class="t">Alpine</i>.<i class="f">data</i>(<i class="s">"addButton"</i>, (id) => ({
+    busy: <i class="k">false</i>,
+    <i class="k">async</i> <i class="f">add</i>() {
+      <i class="k">this</i>.busy = <i class="k">true</i>;
+      <i class="k">await</i> <i class="f">fetch</i>(<i class="s">`/cart/${id}`</i>, { method: <i class="s">"POST"</i> });
+      <i class="k">this</i>.$store.cart.count++;
+      <i class="k">this</i>.busy = <i class="k">false</i>;
+    }
+  }));
+});</code></pre></figure></section>
+      <nav class="turn"><a href="solidjs.html">Previous station<b>SolidJS</b></a><a href="htmx.html">Next station<b>htmx</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Anaconda | Bản đồ công nghệ</title>
   <meta name="description" content="Cài một lần có sẵn Python và nhiều thư viện dữ liệu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/anaconda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/anaconda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/anaconda.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Anaconda">
+  <meta property="og:title" content="Anaconda | Bản đồ công nghệ">
   <meta property="og:description" content="Cài một lần có sẵn Python và nhiều thư viện dữ liệu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/anaconda.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Anaconda</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/anaconda/anaconda-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アナコンダ</p>
       <p class="lead">Cài một lần có sẵn Python và nhiều thư viện dữ liệu.</p>
-<p class="open-app"><a href="../#doc-anaconda">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-anaconda">Mở ga này trên bản đồ công nghệ</a> <a href="../en/anaconda.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ cài gồm conda, Python, hơn 600 package data science và app Navigator. conda là công cụ bên trong, cài cả package Python lẫn thư viện native như CUDA, MKL, tách theo environment.</p>
       <section><h2>Lịch sử</h2><p>Travis Oliphant và Peter Wang lập công ty Continuum Analytics năm 2012 để việc cài các gói khoa học đỡ khổ, rồi đổi tên công ty thành Anaconda năm 2017.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Môi trường</a><p>conda, Miniconda, Miniforge; Tạo và dùng môi trường; environment.yml; Dùng chung với pip; Dùng Navigator thay cho gõ lệnh; Có cần conda không</p></li></ol></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Anaconda khi">Stack khoa học dùng nhiều thư viện native không có wheel</td><td data-l="Chọn uv khi">Dự án Python thông thường, cần nhanh và có lockfile</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Môi trường</h2>
-<section class="lesson"><h2>conda, Miniconda, Miniforge</h2><p>Anaconda cài sẵn hàng trăm gói, Miniconda chỉ có conda, Miniforge giống Miniconda nhưng lấy gói từ conda-forge. Kho mặc định của Anaconda thu phí với tổ chức trên 200 người, còn conda-forge thì miễn phí.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda --version
+  <section class="lesson"><h2>conda, Miniconda, Miniforge</h2><p>Anaconda cài sẵn hàng trăm gói, Miniconda chỉ có conda, Miniforge giống Miniconda nhưng lấy gói từ conda-forge. Kho mặc định của Anaconda thu phí với tổ chức trên 200 người, còn conda-forge thì miễn phí.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda --version
 conda config --add channels conda-forge
 conda config --set channel_priority strict</code></pre></figure></section><section class="lesson"><h2>Tạo và dùng môi trường</h2><p>Mỗi dự án một môi trường riêng để phiên bản không đụng nhau. Đừng cài gì vào <code>base</code>. Khác với venv, conda cài được cả phiên bản Python và thư viện C như CUDA, GDAL.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda create -n vision python=<i class="n">3.12</i> numpy pandas
 conda activate vision

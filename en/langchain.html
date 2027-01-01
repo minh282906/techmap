@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LangChain | Tech map</title>
+  <meta name="description" content="A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/langchain.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/langchain.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/langchain.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="LangChain | Tech map">
+  <meta property="og:description" content="A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/langchain.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">LangChain</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LangChain</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/langchain-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラングチェーン</p>
+      <p class="lead">A toolkit for joining AI like ChatGPT or Claude with your own data and tools into one app.</p>
+<p class="open-app"><a href="../?lang=en#doc-langchain">Open this station on the tech map</a> <a href="../ga/langchain.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Python and TypeScript libraries that connect LLMs to tools, documents and databases through one interface for many model providers. LangGraph runs underneath, handling the agent loop, saved state and human approval steps.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using LangChain</a><p>Calling a model; An agent with a tool</p></li></ol></section>
+      <section><h2>How it works</h2><p>An agent is a loop: send the conversation to the model, the model asks for a tool, the library runs it and sends the result back, until the model finishes. Tool schemas come from the function's type hints and docstring.</p></section>
+      <section><h2>In practice</h2><p>Start with the provider's SDK and add a framework once you keep repeating yourself. Limit the number of loops. Treat documents and tool results as untrusted. Tools that write or delete data need human approval. Record every step so you can debug.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Multi-step agents, RAG and apps using several model providers.</dd></div><div><dt>Avoid it when</dt><dd>Calling a model once or twice: use the provider's SDK directly.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Switch model providers with few code changes</li><li>Many integrations: vector stores, loaders, tools</li><li>LangGraph can save and resume long-running agents</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many layers of abstraction, hard to debug</li><li>The API has changed a lot, so old tutorials mislead</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>LLM application framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>agent, tool calling, RAG, retriever, vector store, LangGraph, LangSmith</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.langchain.com" target="_blank" rel="noopener">www.langchain.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick LangChain when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="llamaindex.html"><span class="code" aria-hidden="true">L<b>45</b></span><span>LlamaIndex</span></a></th>
+        <td data-l="Pick LangChain when">Multi-step agents with many tools that must save and resume</td><td data-l="Pick LlamaIndex when">The main job is answering questions from your own documents</td></tr><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Pick LangChain when">You use Python, or long-running agents that must save and resume</td><td data-l="Pick AI SDK when">Your app is in TypeScript and streams answers to a UI</td></tr><tr><th scope="row"><a href="mcp.html"><span class="code" aria-hidden="true">L<b>47</b></span><span>MCP</span></a></th>
+        <td data-l="Pick LangChain when">Writing the logic of an AI app</td><td data-l="Pick MCP when">Sharing tools with many AI apps</td></tr><tr><th scope="row"><a href="n8n.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Pick LangChain when">You write agents in code, inside a product, with tests</td><td data-l="Pick n8n when">You build agents visually and connect existing apps</td></tr><tr><th scope="row"><a href="huggingface.html"><span class="code" aria-hidden="true">L<b>18</b></span><span>Hugging Face</span></a></th>
+        <td data-l="Pick LangChain when">You connect an existing model to tools and documents</td><td data-l="Pick Hugging Face when">You download, run or fine-tune the model itself</td></tr><tr><th scope="row"><a href="aistudio.html"><span class="code" aria-hidden="true">L<b>50</b></span><span>Google AI Studio</span></a></th>
+        <td data-l="Pick LangChain when">You write code joining models from many providers to tools and data</td><td data-l="Pick Google AI Studio when">You try prompts on Google's models, get an API key and build a prototype</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Pick LangChain when">You join several providers, steps and data sources</td><td data-l="Pick Claude API when">You use one provider and want fewer layers and easier debugging</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using LangChain</h2>
+  <section class="lesson"><h2>Calling a model</h2><p>Model names use <code>provider:model</code>. API keys are read from environment variables, so keep them out of the code.</p><figure><figcaption>LangChain</figcaption><pre tabindex="0"><code><i class="c"># pip install langchain langchain-anthropic</i>
+<i class="k">from</i> langchain.chat_models <i class="k">import</i> init_chat_model
+model = <i class="f">init_chat_model</i>(<i class="s">"anthropic:claude-sonnet-5-6"</i>)
+reply = model.<i class="f">invoke</i>(<i class="s">"Explain a database index in one sentence."</i>)
+<i class="f">print</i>(reply.text)</code></pre></figure></section><section class="lesson"><h2>An agent with a tool</h2><p>The docstring tells the model when to use the tool, so write it clearly. The function runs on your machine, so check its arguments yourself.</p><figure><figcaption>LangChain</figcaption><pre tabindex="0"><code><i class="k">from</i> langchain.agents <i class="k">import</i> create_agent
+STOCK = {<i class="s">"mouse"</i>: <i class="n">12</i>, <i class="s">"keyboard"</i>: <i class="n">0</i>}
+<i class="k">def</i> <i class="f">check_stock</i>(product: str) -> str:
+    <i class="s">"""Return how many units of a product are in stock."""</i>
+    <i class="k">if</i> product <i class="k">not</i> <i class="k">in</i> STOCK:
+        <i class="k">return</i> <i class="s">"Unknown product"</i>
+    <i class="k">return</i> <i class="f">str</i>(STOCK[product])
+agent = <i class="f">create_agent</i>(<i class="s">"anthropic:claude-sonnet-5-6"</i>, tools=[check_stock])
+result = agent.<i class="f">invoke</i>({<i class="s">"messages"</i>: [{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Any keyboards left?"</i>}]})
+<i class="f">print</i>(result[<i class="s">"messages"</i>][-<i class="n">1</i>].text)</code></pre></figure></section>
+      <nav class="turn"><a href="hy.html">Previous station<b>Tencent Hy</b></a><a href="llamaindex.html">Next station<b>LlamaIndex</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Playwright | Bản đồ công nghệ</title>
   <meta name="description" content="Tự mở trình duyệt, bấm và gõ như người dùng để xem web có lỗi không.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/playwright.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/playwright.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/playwright.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Playwright">
+  <meta property="og:title" content="Playwright | Bản đồ công nghệ">
   <meta property="og:description" content="Tự mở trình duyệt, bấm và gõ như người dùng để xem web có lỗi không.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/playwright.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Playwright</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/playwright/playwright-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">プレイライト</p>
       <p class="lead">Tự mở trình duyệt, bấm và gõ như người dùng để xem web có lỗi không.</p>
-<p class="open-app"><a href="../#doc-playwright">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-playwright">Mở ga này trên bản đồ công nghệ</a> <a href="../en/playwright.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Framework của Microsoft điều khiển ba engine bằng một API, tự chờ phần tử sẵn sàng. Có trace viewer, codegen, chạy song song miễn phí.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Playwright</a><p>Locator và kiểm tra; Giả API; Cấu hình và gỡ lỗi</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Test luôn xanh; Chờ bằng số giây; Selector dễ gãy</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Test runner giữ kết nối liên tục tới trình duyệt. Mỗi test có một browser context riêng, cô lập cookie và storage mà không phải mở trình duyệt mới.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Playwright khi">Thử cả app như người dùng thật</td><td data-l="Chọn Storybook khi">Xem, thử từng component</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Playwright</h2>
-<section class="lesson"><h2>Locator và kiểm tra</h2><p>Locator tự chờ phần tử sẵn sàng. <code>expect</code> của Playwright thử lại tới khi đúng hoặc hết giờ, nên không cần chờ bằng số giây cố định.</p><figure><figcaption>Playwright</figcaption><pre tabindex="0"><code><i class="k">import</i> { expect, test } <i class="k">from</i> <i class="s">"@playwright/test"</i>;
+  <section class="lesson"><h2>Locator và kiểm tra</h2><p>Locator tự chờ phần tử sẵn sàng. <code>expect</code> của Playwright thử lại tới khi đúng hoặc hết giờ, nên không cần chờ bằng số giây cố định.</p><figure><figcaption>Playwright</figcaption><pre tabindex="0"><code><i class="k">import</i> { expect, test } <i class="k">from</i> <i class="s">"@playwright/test"</i>;
 <i class="f">test</i>(<i class="s">"user can sign in"</i>, <i class="k">async</i> ({ page }) => {
   <i class="k">await</i> page.<i class="f">goto</i>(<i class="s">"/login"</i>);
   <i class="k">await</i> page.<i class="f">getByLabel</i>(<i class="s">"Email"</i>).<i class="f">fill</i>(<i class="s">"an@example.com"</i>);
@@ -71,7 +73,7 @@
 npx playwright codegen http://localhost:<i class="n">3000</i>
 npx playwright show-trace trace.zip</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Test luôn xanh</h2><p>Thiếu <code>await</code> trước <code>expect</code> thì test kết thúc trước khi kiểm tra xong. Cách thử chắc nhất: cố ý làm hỏng tính năng, test phải đỏ. Không đỏ thì test đó không có tác dụng.</p><figure><figcaption>Playwright</figcaption><pre tabindex="0"><code><i class="f">expect</i>(page.<i class="f">getByText</i>(<i class="s">"Saved"</i>)).<i class="f">toBeVisible</i>();          <i class="c">// never checked</i>
+  <section class="lesson"><h2>Test luôn xanh</h2><p>Thiếu <code>await</code> trước <code>expect</code> thì test kết thúc trước khi kiểm tra xong. Cách thử chắc nhất: cố ý làm hỏng tính năng, test phải đỏ. Không đỏ thì test đó không có tác dụng.</p><figure><figcaption>Playwright</figcaption><pre tabindex="0"><code><i class="f">expect</i>(page.<i class="f">getByText</i>(<i class="s">"Saved"</i>)).<i class="f">toBeVisible</i>();          <i class="c">// never checked</i>
 <i class="k">await</i> <i class="f">expect</i>(page.<i class="f">getByText</i>(<i class="s">"Saved"</i>)).<i class="f">toBeVisible</i>();
 <i class="k">if</i> (<i class="k">await</i> page.<i class="f">getByText</i>(<i class="s">"Error"</i>).<i class="f">isVisible</i>()) { }      <i class="c">// checks once, no waiting</i>
 <i class="k">await</i> <i class="f">expect</i>(page.<i class="f">getByText</i>(<i class="s">"Error"</i>)).<i class="f">toBeHidden</i>();</code></pre></figure></section><section class="lesson"><h2>Chờ bằng số giây</h2><p><code>wait_for_timeout</code> làm test chậm khi máy nhanh và hỏng khi máy chậm. <code>expect</code> tự chờ tới khi đúng. Ví dụ này chạy thật với một trang hiện chữ sau 0,3 giây.</p><figure><figcaption>Playwright</figcaption><pre tabindex="0"><code><i class="k">from</i> playwright.sync_api <i class="k">import</i> expect, sync_playwright

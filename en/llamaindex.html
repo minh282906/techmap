@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LlamaIndex | Tech map</title>
+  <meta name="description" content="Helps AI read your documents and answer from them.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/llamaindex.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/llamaindex.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/llamaindex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="LlamaIndex | Tech map">
+  <meta property="og:description" content="Helps AI read your documents and answer from them.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/llamaindex.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">LlamaIndex</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LlamaIndex</h1><img class="logo" src="../icons/llamaindex.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラマインデックス</p>
+      <p class="lead">Helps AI read your documents and answer from them.</p>
+<p class="open-app"><a href="../?lang=en#doc-llamaindex">Open this station on the tech map</a> <a href="../ga/llamaindex.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A Python library that loads documents, splits them, builds an index, then finds relevant passages for an LLM to answer from (RAG). Over 300 integration packages cover models, vector stores and data sources. It can build agents too.</p>
+      <section><h2>History</h2><p>Jerry Liu started the project in late 2022 as GPT Index, so LLMs could answer from private data, and later renamed it LlamaIndex. A company followed in 2023. It now focuses on LlamaParse, a service for reading and extracting data from documents, while the framework stays open for anyone to use.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using LlamaIndex</a><p>Q&amp;A over a folder; Saving the index; Running fully on your machine</p></li></ol></section>
+      <section><h2>How it works</h2><p>Documents are split into nodes, each turned into an embedding vector and stored in an index. A question becomes a vector too, the library fetches the closest nodes, adds them to the prompt and calls the LLM. By default the index lives in memory.</p></section>
+      <section><h2>In practice</h2><p>Save the index to disk or a vector store so you don't rebuild it, since every embedding run costs money. Check the retrieved passages before blaming the model for a wrong answer. For confidential documents, run the LLM and embeddings locally.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Chatbots answering from internal documents, search across PDFs.</dd></div><div><dt>Avoid it when</dt><dd>Multi-step agents with many tools: LangChain. Short documents that fit in the prompt don't need it.</dd></div><div><dt>Note</dt><dd>Not related to Meta's Llama models; only the word Llama is shared.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Q&A over documents in a few lines of code</li><li>Reads many sources: PDFs, web pages, databases</li><li>Answers can include their source passages</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The company now focuses on its paid LlamaParse service more than the framework</li><li>The API has changed a lot, so old tutorials mislead</li><li>Calls OpenAI by default; other models need setting up</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Data framework for LLM applications</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>RAG, index, node, embedding, vector store, query engine, retriever, LlamaParse, FunctionAgent</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developers.llamaindex.ai/python/framework/" target="_blank" rel="noopener">developers.llamaindex.ai/python/framework/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick LlamaIndex when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="langchain.html"><span class="code" aria-hidden="true">L<b>44</b></span><span>LangChain</span></a></th>
+        <td data-l="Pick LlamaIndex when">The main job is answering questions from your own documents</td><td data-l="Pick LangChain when">Multi-step agents with many tools that must save and resume</td></tr><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Pick LlamaIndex when">The main job is Q&amp;A over a document collection, in Python</td><td data-l="Pick AI SDK when">You need chat and tool calls in a TypeScript app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using LlamaIndex</h2>
+  <section class="lesson"><h2>Q&A over a folder</h2><p>Read a folder, build an index, then ask. It uses OpenAI models by default, so set <code>OPENAI_API_KEY</code>. Print <code>source_nodes</code> to see which files the answer came from.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index</i>
+<i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">SimpleDirectoryReader</i>, <i class="t">VectorStoreIndex</i>
+documents = <i class="f">SimpleDirectoryReader</i>(<i class="s">"docs"</i>).<i class="f">load_data</i>()
+index = <i class="t">VectorStoreIndex</i>.<i class="f">from_documents</i>(documents)
+answer = index.<i class="f">as_query_engine</i>().<i class="f">query</i>(<i class="s">"How long do I have to return an item?"</i>)
+<i class="f">print</i>(answer)
+<i class="k">for</i> source <i class="k">in</i> answer.source_nodes:
+    <i class="f">print</i>(source.node.metadata[<i class="s">"file_name"</i>], source.score)</code></pre></figure></section><section class="lesson"><h2>Saving the index</h2><p>Building an index calls an embedding model for every passage, which is slow and costs money. Save it to disk and just open it next time.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">StorageContext</i>, load_index_from_storage
+index.storage_context.<i class="f">persist</i>(persist_dir=<i class="s">"storage"</i>)
+storage = <i class="t">StorageContext</i>.<i class="f">from_defaults</i>(persist_dir=<i class="s">"storage"</i>)
+index = <i class="f">load_index_from_storage</i>(storage)</code></pre></figure></section><section class="lesson"><h2>Running fully on your machine</h2><p>Switch the LLM to Ollama and embeddings to a Hugging Face model, and documents never leave your machine. Set <code>Settings</code> before building the index. Changing the embedding model means rebuilding it.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index-llms-ollama llama-index-embeddings-huggingface</i>
+<i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">Settings</i>
+<i class="k">from</i> llama_index.embeddings.huggingface <i class="k">import</i> <i class="t">HuggingFaceEmbedding</i>
+<i class="k">from</i> llama_index.llms.ollama <i class="k">import</i> <i class="t">Ollama</i>
+<i class="t">Settings</i>.llm = <i class="f">Ollama</i>(model=<i class="s">"qwen3:8b"</i>, request_timeout=<i class="n">360</i>)
+<i class="t">Settings</i>.embed_model = <i class="f">HuggingFaceEmbedding</i>(model_name=<i class="s">"BAAI/bge-m3"</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="langchain.html">Previous station<b>LangChain</b></a><a href="ai-sdk.html">Next station<b>AI SDK</b></a></nav></div>
+</article>
+</body>
+</html>

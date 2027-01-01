@@ -6,9 +6,11 @@
   <title>Terraform | Bản đồ công nghệ</title>
   <meta name="description" content="Ghi ra file những server mình muốn có, nó tự tạo trên cloud đúng như vậy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/terraform.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/terraform.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/terraform.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Terraform">
+  <meta property="og:title" content="Terraform | Bản đồ công nghệ">
   <meta property="og:description" content="Ghi ra file những server mình muốn có, nó tự tạo trên cloud đúng như vậy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/terraform.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Terraform</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/terraform/terraform-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">テラフォーム</p>
       <p class="lead">Ghi ra file những server mình muốn có, nó tự tạo trên cloud đúng như vậy.</p>
-<p class="open-app"><a href="../#doc-terraform">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-terraform">Mở ga này trên bản đồ công nghệ</a> <a href="../en/terraform.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Khai báo hạ tầng bằng HCL, so với state rồi tạo plan trước khi apply. Provider cho hầu hết cloud và SaaS. OpenTofu là fork mã nguồn mở.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Terraform</a><p>Resource và plan; State; Module, for_each, import</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Terraform dựng dependency graph từ tham chiếu giữa các resource, refresh state từ API thật, rồi tính tập create, update, destroy và chạy song song theo graph.</p></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn Terraform khi">Dùng HCP Terraform, được HashiCorp hỗ trợ</td><td data-l="Chọn OpenTofu khi">Cần giấy phép mở, mã hóa state</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Terraform</h2>
-<section class="lesson"><h2>Resource và plan</h2><p>Khai báo hạ tầng cần có, <code>plan</code> cho xem sẽ thêm, sửa, xóa gì. Đọc kỹ dòng <code>must be replaced</code> vì nó nghĩa là xóa rồi tạo lại.</p><figure><figcaption>Terraform</figcaption><pre tabindex="0"><code>terraform {
+  <section class="lesson"><h2>Resource và plan</h2><p>Khai báo hạ tầng cần có, <code>plan</code> cho xem sẽ thêm, sửa, xóa gì. Đọc kỹ dòng <code>must be replaced</code> vì nó nghĩa là xóa rồi tạo lại.</p><figure><figcaption>Terraform</figcaption><pre tabindex="0"><code>terraform {
   required_providers {
     aws = { source = <i class="s">"hashicorp/aws"</i>, version = <i class="s">"~> 6.0"</i> }
   }

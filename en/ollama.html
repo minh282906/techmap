@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama | Tech map</title>
+  <meta name="description" content="Download and chat with an AI on your own computer with one command, no internet needed.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ollama.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ollama.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ollama.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ollama | Tech map">
+  <meta property="og:description" content="Download and chat with an AI on your own computer with one command, no internet needed.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ollama.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Ollama</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ollama</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ollama/ollama-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オラマ</p>
+      <p class="lead">Download and chat with an AI on your own computer with one command, no internet needed.</p>
+<p class="open-app"><a href="../?lang=en#doc-ollama">Open this station on the tech map</a> <a href="../ga/ollama.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Packages a model, its template and parameters so one command downloads and runs it. Includes an OpenAI-compatible API server, splits work between GPU and CPU, and connects to Claude Code, Codex and OpenCode.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ollama</a><p>Running a first model; Calling it from code; A larger context; With a coding agent</p></li></ol></section>
+      <section><h2>How it works</h2><p>A background server listens on port 11434 and the ollama command is only a client. On request it loads the model into VRAM; whatever doesn't fit spills to RAM and runs on the CPU, much slower.</p></section>
+      <section><h2>In practice</h2><p>Use ollama ps to see what share of a model is on the GPU. Agents need at least 64000 tokens of context, which also costs VRAM. Don't expose port 11434 to the Internet, since the API has no login.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b
+ollama ps</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Trying models on your machine or building an app on a local LLM.</dd></div><div><dt>Avoid it when</dt><dd>Serving many users at once: vLLM.</dd></div><div><dt>Note</dt><dd>Llama: Meta's model family. Tags containing cloud run on Ollama's servers, not on your machine.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Up and running in minutes</li><li>Built-in OpenAI-compatible API</li><li>Large model library, customisable with a Modelfile</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Less fine control than llama.cpp</li><li>Small default context on low VRAM</li><li>Lower throughput than vLLM with many users</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Local LLM runner</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>ollama run, Modelfile, GGUF, quantization, VRAM, context length, OpenAI-compatible API</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.ollama.com" target="_blank" rel="noopener">docs.ollama.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="llamacpp.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Ollama when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="lmstudio.html"><span class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></th>
+        <td data-l="Pick Ollama when">You build apps on the API, like the command line or run a server</td><td data-l="Pick LM Studio when">You want a graphical app to find, compare and chat with models</td></tr><tr><th scope="row"><a href="llamacpp.html"><span class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></th>
+        <td data-l="Pick Ollama when">You want to start at once with a ready model library</td><td data-l="Pick llama.cpp when">You need to embed it in an app or tune memory and quantisation</td></tr><tr><th scope="row"><a href="vllm.html"><span class="code" aria-hidden="true">L<b>31</b></span><span>vLLM</span></a></th>
+        <td data-l="Pick Ollama when">One user on a personal Windows or Mac machine</td><td data-l="Pick vLLM when">Many simultaneous users on a Linux GPU server</td></tr><tr><th scope="row"><a href="comfyui.html"><span class="code" aria-hidden="true">L<b>32</b></span><span>ComfyUI</span></a></th>
+        <td data-l="Pick Ollama when">Running text and chat models</td><td data-l="Pick ComfyUI when">Generating images and video</td></tr><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Pick Ollama when">Data must stay on your machine and smaller models are fine</td><td data-l="Pick OpenAI API when">You need the strongest models and no hardware to manage</td></tr><tr><th scope="row"><a href="aistudio.html"><span class="code" aria-hidden="true">L<b>50</b></span><span>Google AI Studio</span></a></th>
+        <td data-l="Pick Ollama when">You run models on your own machine and keep data there</td><td data-l="Pick Google AI Studio when">You use large models on Google's cloud</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ollama</h2>
+  <section class="lesson"><h2>Running a first model</h2><p>Pick a size that fits your VRAM. An 8 GB card suits files of about 4 to 6 GB, since context needs room too. You want <code>ollama ps</code> to show 100% GPU under PROCESSOR.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b <i class="s">"Explain what a mutex is in two sentences"</i>
+ollama ls        <i class="c"># downloaded models and their size</i>
+ollama ps        <i class="c"># what is loaded, GPU or CPU</i>
+ollama rm gemma4:e2b</code></pre></figure></section><section class="lesson"><h2>Calling it from code</h2><p>The API matches OpenAI's, so existing libraries work with a different address. <code>api_key</code> is required but its value is ignored.</p><figure><figcaption>Ollama</figcaption><pre tabindex="0"><code><i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(base_url=<i class="s">"http://localhost:11434/v1"</i>, api_key=<i class="s">"ollama"</i>)
+reply = client.chat.completions.<i class="f">create</i>(
+    model=<i class="s">"gemma4:e2b"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Give me three names for a cat"</i>}],
+)
+<i class="f">print</i>(reply.choices[<i class="n">0</i>].message.content)</code></pre></figure></section><section class="lesson"><h2>A larger context</h2><p>Below 24 GB of VRAM the default is only 4k tokens, and the start of the conversation gets cut. Make your own version with a Modelfile, then check <code>ollama ps</code> to be sure it still fits on the GPU.</p><figure><figcaption>Ollama</figcaption><pre tabindex="0"><code><i class="k">FROM</i> gemma4:e2b
+PARAMETER num_ctx <i class="n">16384</i>
+PARAMETER temperature <i class="n">0.2</i>
+SYSTEM <i class="t">You</i> review <i class="t">Python</i> code. <i class="t">Point</i> out bugs first.</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama create reviewer -f <i class="t">Modelfile</i>
+ollama run reviewer</code></pre></figure></section><section class="lesson"><h2>With a coding agent</h2><p>A local agent keeps code on your machine, but small models often misuse tools. Start with small jobs.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>OLLAMA_CONTEXT_LENGTH=<i class="n">64000</i> ollama serve
+ollama launch opencode --model gemma4:12b</code></pre></figure></section>
+      <nav class="turn"><a href="onnx.html">Previous station<b>ONNX</b></a><a href="lmstudio.html">Next station<b>LM Studio</b></a></nav></div>
+</article>
+</body>
+</html>

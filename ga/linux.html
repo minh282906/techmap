@@ -6,9 +6,11 @@
   <title>Linux (Ubuntu) | Bản đồ công nghệ</title>
   <meta name="description" content="Hệ điều hành miễn phí chạy phần lớn server trên thế giới, Ubuntu là bản dễ bắt đầu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/linux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/linux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/linux.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Linux (Ubuntu)">
+  <meta property="og:title" content="Linux (Ubuntu) | Bản đồ công nghệ">
   <meta property="og:description" content="Hệ điều hành miễn phí chạy phần lớn server trên thế giới, Ubuntu là bản dễ bắt đầu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/linux.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Linux (Ubuntu)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ubuntu/ubuntu-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リナックス</p>
       <p class="lead">Hệ điều hành miễn phí chạy phần lớn server trên thế giới, Ubuntu là bản dễ bắt đầu.</p>
-<p class="open-app"><a href="../#doc-linux">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-linux">Mở ga này trên bản đồ công nghệ</a> <a href="../en/linux.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kernel monolithic có module, cung cấp namespace, cgroup, epoll, eBPF làm nền cho container và cloud. Ubuntu LTS dùng systemd, APT, hỗ trợ bảo mật 5 năm tiêu chuẩn.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Linux</a><p>File và quyền; Tiến trình và cổng; Service và log; Khi server chậm</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Kernel quản lý process, bộ nhớ, thiết bị và mạng, chương trình ở user space gọi kernel qua system call. Nhiều thứ được biểu diễn như file, kể cả thiết bị và socket. Trên Ubuntu, systemd khởi động và giám sát service, journald gom log.</p></section>
@@ -51,7 +53,7 @@ df -h &amp;&amp; free -h    <i class="c"># disk and memory</i></code></pre></fig
         <td data-l="Chọn Linux (Ubuntu) khi">Muốn tùy biến, chạy trên phần cứng bất kỳ</td><td data-l="Chọn macOS khi">Cần Unix kèm phần mềm thương mại, hoặc build app iOS</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Linux</h2>
-<section class="lesson"><h2>File và quyền</h2><p>Mỗi file có quyền đọc, ghi, chạy cho chủ, nhóm và người khác. <code>640</code> nghĩa là chủ đọc ghi, nhóm chỉ đọc. Thư mục cần quyền <code>x</code> mới vào được. <code>chmod 777</code> gần như luôn là cách sửa sai.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ls -l /etc/shop.env
+  <section class="lesson"><h2>File và quyền</h2><p>Mỗi file có quyền đọc, ghi, chạy cho chủ, nhóm và người khác. <code>640</code> nghĩa là chủ đọc ghi, nhóm chỉ đọc. Thư mục cần quyền <code>x</code> mới vào được. <code>chmod 777</code> gần như luôn là cách sửa sai.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ls -l /etc/shop.env
 sudo chown root:deploy /etc/shop.env
 sudo chmod <i class="n">640</i> /etc/shop.env
 namei -l /srv/shop/<i class="k">public</i>/index.html</code></pre></figure></section><section class="lesson"><h2>Tiến trình và cổng</h2><p>Gửi SIGTERM trước để app kịp dọn dẹp, chỉ dùng <code>-9</code> khi không còn cách khác. <code>ss</code> cho biết ai đang giữ cổng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ps aux --sort=-%mem | head

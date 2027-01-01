@@ -6,9 +6,11 @@
   <title>Valkey | Bản đồ công nghệ</title>
   <meta name="description" content="Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/valkey.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/valkey.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/valkey.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Valkey">
+  <meta property="og:title" content="Valkey | Bản đồ công nghệ">
   <meta property="og:description" content="Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/valkey.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Valkey</h1></div>
       <p class="kana" lang="ja">ヴァルキー</p>
       <p class="lead">Anh em sinh đôi của Redis, hoàn toàn mã nguồn mở.</p>
-<p class="open-app"><a href="../#doc-valkey">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-valkey">Mở ga này trên bản đồ công nghệ</a> <a href="../en/valkey.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Tách ra tháng 3/2024 khi Redis đổi giấy phép, do Linux Foundation quản lý, AWS, Google Cloud, Oracle cùng góp sức. Dùng chung lệnh và thư viện với Redis.</p>
       <section><h2>Lịch sử</h2><p>Tháng 3/2024, Redis bỏ giấy phép BSD. Chỉ vài ngày sau, nhiều người từng phát triển Redis lập Valkey từ bản 7.2.4. Redis thêm lại một giấy phép mở là AGPL vào năm 2025.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Valkey</a><p>Chạy thử; Nối từ Python; Dùng làm cache</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Valkey khi">Cần giấy phép BSD, dùng dịch vụ của AWS, Google Cloud</td><td data-l="Chọn Redis khi">Cần tính năng mới nhất và hỗ trợ từ hãng Redis</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Valkey</h2>
-<section class="lesson"><h2>Chạy thử</h2><p>Lệnh y như Redis. <code>EX 60</code> là tự xóa sau 60 giây.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name valkey -p <i class="n">127.0.0.1</i>:<i class="n">6379</i>:<i class="n">6379</i> valkey/valkey
+  <section class="lesson"><h2>Chạy thử</h2><p>Lệnh y như Redis. <code>EX 60</code> là tự xóa sau 60 giây.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name valkey -p <i class="n">127.0.0.1</i>:<i class="n">6379</i>:<i class="n">6379</i> valkey/valkey
 docker exec -it valkey valkey-cli</code></pre></figure><figure><figcaption>Valkey</figcaption><pre tabindex="0"><code>SET session:42 "an" EX 60
 TTL session:42
 INCR visits

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XML | Tech map</title>
+  <meta name="description" content="A way to write data with tags you name yourself, similar to HTML.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/xml.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/xml.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/xml.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="XML | Tech map">
+  <meta property="og:description" content="A way to write data with tags you name yourself, similar to HTML.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/xml.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">XML</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>XML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/xml/xml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エックスエムエル</p>
+      <p class="lead">A way to write data with tags you name yourself, similar to HTML.</p>
+<p class="open-app"><a href="../?lang=en#doc-xml">Open this station on the tech map</a> <a href="../ga/xml.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Not a programming language: it holds content and data between opening and closing tags, like HTML, but you choose the tag names. SVG, RSS, Word and Excel files and Maven's pom.xml are all based on XML.</p>
+      <section><h2>History</h2><p>The W3C published XML 1.0 in February 1998 as a simplified form of SGML, a document markup standard from the 1980s. In the 2000s it was the main format for web services, then gave way to JSON in web APIs. The version in use is the fifth edition of XML 1.0 (2008).</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using XML</a><p>Tags, attributes, text; Reading it in Python; Let a library handle special characters; Be careful with untrusted files</p></li></ol></section>
+      <section><h2>How it works</h2><p>A parser reads the tags into a tree: each tag is a node with attributes, text and child nodes. Unlike HTML, a single syntax error makes the parser stop. Namespaces let several sets of tags mix without name clashes.</p></section>
+      <section><h2>In practice</h2><p>For XML from outside, turn off DTDs and external entities to avoid XXE attacks. In Python, use the defusedxml package. Write &amp; and &lt; in content as &amp;amp; and &amp;lt;. Let a library write the file instead of joining strings.</p></section>
+      <section><h2>Example</h2><figure><figcaption>order.xml</figcaption><pre tabindex="0"><code>&lt;?xml version=<i class="s">"1.0"</i> encoding=<i class="s">"UTF-8"</i>?>
+&lt;order id=<i class="s">"7"</i>>
+  <i class="c">&lt;!-- comment --></i>
+  &lt;item qty=<i class="s">"2"</i>><i class="t">Mouse</i>&lt;/item>
+  &lt;note><i class="t">Salt</i> &amp;amp; pepper&lt;/note>
+&lt;/order></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You must follow an existing format: pom.xml, Android layouts, RSS, e-invoices.</dd></div><div><dt>Avoid it when</dt><dd>Designing a new web API: JSON is more compact. New configuration files: YAML or TOML.</dd></div><div><dt>Note</dt><dd>HTML: a fixed set of tags for web pages. XML: your own tags for holding data.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Suits documents that mix text and structure</li><li>Can be checked strictly against a schema</li><li>Tools to read and write it on every platform</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Wordy, with names repeated in closing tags</li><li>Every value is text; you convert numbers and dates</li><li>Reading untrusted files with the wrong settings is a security hole</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Markup language</dd></div><div><dt>License</dt><dd>Open standard (W3C)</dd></div><div><dt>Technical keywords</dt><dd>element, attribute, namespace, DTD, XSD, XPath, XSLT, SAX, DOM, SOAP, RSS, XXE</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener">www.w3.org/TR/xml/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="android-studio.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>10</b></span><span>Android Studio</span></a><a href="maven.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>01</b></span><span>Maven</span></a><a href="tomcat.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></dd></div><div><dt>Stations based on XML</dt><dd><a href="svg.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>36</b></span><span>SVG</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick XML when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Pick XML when">You must follow an existing format, or content mixes text with tags</td><td data-l="Pick JSON when">You build a new web API with objects and lists</td></tr><tr><th scope="row"><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></th>
+        <td data-l="Pick XML when">You need your own tags to hold data</td><td data-l="Pick HTML when">You make web pages for a browser</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using XML</h2>
+  <section class="lesson"><h2>Tags, attributes, text</h2><p>There is exactly one root tag, and every opened tag must be closed. An empty tag is written <code>&lt;gift/></code>. Tag names are case-sensitive.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;order id=<i class="s">"7"</i>>
+  &lt;item qty=<i class="s">"2"</i>><i class="t">Mouse</i>&lt;/item>
+  &lt;item qty=<i class="s">"1"</i>><i class="t">Keyboard</i>&lt;/item>
+  &lt;gift/>
+&lt;/order></code></pre></figure></section><section class="lesson"><h2>Reading it in Python</h2><p>Attributes and content are always text, so convert them before doing arithmetic.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code><i class="k">import</i> xml.etree.<i class="t">ElementTree</i> <i class="k">as</i> ET
+text = <i class="s">"""
+&lt;order id="7">
+  &lt;item qty="2">Mouse&lt;/item>
+  &lt;item qty="1">Keyboard&lt;/item>
+&lt;/order>"""</i>
+order = ET.<i class="f">fromstring</i>(text)
+<i class="k">for</i> item <i class="k">in</i> order.<i class="f">findall</i>(<i class="s">"item"</i>):
+    <i class="f">print</i>(item.text, <i class="f">int</i>(item.<i class="f">get</i>(<i class="s">"qty"</i>)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Mouse 2
+Keyboard 1</samp></pre></figure></section><section class="lesson"><h2>Let a library handle special characters</h2><p>A <code>&amp;</code> or <code>&lt;</code> in the content breaks a file built by joining strings. A library turns them into <code>&amp;amp;</code> and <code>&amp;lt;</code>.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code><i class="k">import</i> xml.etree.<i class="t">ElementTree</i> <i class="k">as</i> ET
+item = ET.<i class="f">Element</i>(<i class="s">"item"</i>, qty=<i class="s">"1"</i>)
+item.text = <i class="s">"Salt &amp; pepper &lt; 50g"</i>
+<i class="f">print</i>(ET.<i class="f">tostring</i>(item, encoding=<i class="s">"unicode"</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>&lt;item qty="1">Salt &amp;amp; pepper &amp;lt; 50g&lt;/item></samp></pre></figure></section><section class="lesson"><h2>Be careful with untrusted files</h2><p>XML allows entities to be declared at the top of a file. Attackers use them to read server files or fill up memory. <code>defusedxml</code> blocks these tricks.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code><i class="c"># pip install defusedxml</i>
+<i class="k">from</i> defusedxml.<i class="t">ElementTree</i> <i class="k">import</i> parse
+order = <i class="f">parse</i>(<i class="s">"upload.xml"</i>).<i class="f">getroot</i>()
+<i class="f">print</i>(order.tag)</code></pre></figure></section>
+      <nav class="turn"><a href="typst.html">Previous station<b>Typst</b></a><a href="svg.html">Next station<b>SVG</b></a></nav></div>
+</article>
+</body>
+</html>

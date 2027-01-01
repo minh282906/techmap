@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLite | Tech map</title>
+  <meta name="description" content="A whole database in a single file, good for phone apps and small programs.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sqlite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sqlite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SQLite | Tech map">
+  <meta property="og:description" content="A whole database in a single file, good for phone apps and small programs.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sqlite.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">SQLite</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SQLite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sqlite/sqlite-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスキューライト</p>
+      <p class="lead">A whole database in a single file, good for phone apps and small programs.</p>
+<p class="open-app"><a href="../?lang=en#doc-sqlite">Open this station on the tech map</a> <a href="../ga/sqlite.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A C library embedded in the process that keeps the whole database in one B-tree file. ACID, with WAL mode allowing many readers alongside one writer.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SQLite</a><p>Opening and settings; From code; The shell and backups</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Number columns that accept text; Writes without a commit; Dates stored as text</p></li></ol></section>
+      <section><h2>How it works</h2><p>SQLite is a library running inside your app's process, with no network involved. All data sits in one file of B-tree pages. In WAL mode many connections can read while one writes, but there is only one writer at a time.</p></section>
+      <section><h2>In practice</h2><p>Turn on WAL and busy_timeout to avoid "database is locked". Foreign keys are off by default and must be enabled per connection. Don't put the file on a network drive. Back up with .backup rather than copying the file mid-write.</p></section>
+      <section><h2>Example</h2><figure><figcaption>setup.sql</figcaption><pre tabindex="0"><code>PRAGMA journal_mode = WAL;
+PRAGMA busy_timeout = <i class="n">5000</i>;
+PRAGMA foreign_keys = <i class="k">ON</i>;
+<i class="c">-- shell: sqlite3 app.db ".backup backup.db"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mobile, desktop, edge, tests and single-node web apps.</dd></div><div><dt>Avoid it when</dt><dd>Several app servers writing at once: use PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Zero configuration and no network round trips</li><li>One file that's easy to back up and ship</li><li>ACID with very high test coverage</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>One writer at a time</li><li>No users or network access</li><li>Loose typing unless tables are STRICT</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Embedded relational database</dd></div><div><dt>License</dt><dd>Public domain</dd></div><div><dt>Technical keywords</dt><dd>serverless (in-process), ACID, WAL mode, single writer, B-tree, FTS5</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.sqlite.org" target="_blank" rel="noopener">www.sqlite.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SQLite when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick SQLite when">You have a mobile, desktop or small single-machine web app</td><td data-l="Pick PostgreSQL when">Several servers or processes write at once</td></tr><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Pick SQLite when">You don't want to run a server and data fits in one file</td><td data-l="Pick MySQL when">The database lives on its own server with many clients</td></tr><tr><th scope="row"><a href="csv.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>40</b></span><span>CSV</span></a></th>
+        <td data-l="Pick SQLite when">You edit, filter and join tables repeatedly</td><td data-l="Pick CSV when">You send one table to another person or program</td></tr><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick SQLite when">You store app data in many small writes</td><td data-l="Pick DuckDB when">You sum and group millions of rows</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SQLite</h2>
+  <section class="lesson"><h2>Opening and settings</h2><p>The database is one file and the library runs inside your app. WAL allows reads during a write, but there's still one writer at a time. Foreign keys are off by default and must be enabled per connection.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code>PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = <i class="k">ON</i>;
+PRAGMA busy_timeout = <i class="n">5000</i>;
+<i class="k">CREATE</i> <i class="k">TABLE</i> notes (
+  id   INTEGER <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  body TEXT <i class="k">NOT</i> NULL,
+  at   TEXT <i class="k">NOT</i> NULL DEFAULT CURRENT_TIMESTAMP
+) STRICT;</code></pre></figure></section><section class="lesson"><h2>From code</h2><p>Group writes into one transaction: it's far faster because the disk syncs once. Pass values with <code>?</code>.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">import</i> sqlite3
+db = sqlite3.<i class="f">connect</i>(<i class="s">"notes.db"</i>)
+<i class="k">with</i> db:                                  <i class="c"># commit, or roll back on error</i>
+    db.<i class="f">executemany</i>(<i class="s">"INSERT INTO notes (body) VALUES (?)"</i>, [(<i class="s">"a"</i>,), (<i class="s">"b"</i>,)])
+<i class="k">for</i> row <i class="k">in</i> db.<i class="f">execute</i>(<i class="s">"SELECT id, body FROM notes WHERE body = ?"</i>, (<i class="s">"a"</i>,)):
+    <i class="f">print</i>(row)</code></pre></figure></section><section class="lesson"><h2>The shell and backups</h2><p>Don't copy the file while the app is writing: use <code>.backup</code> or <code>VACUUM INTO</code>. Full-text search is built in as FTS5.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sqlite3 notes.db <i class="s">".schema"</i>
+sqlite3 -box notes.db <i class="s">"SELECT * FROM notes LIMIT 5"</i>
+sqlite3 notes.db <i class="s">".backup notes-backup.db"</i></code></pre></figure><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> VIRTUAL <i class="k">TABLE</i> docs USING <i class="f">fts5</i>(title, body);
+<i class="k">SELECT</i> title <i class="k">FROM</i> docs <i class="k">WHERE</i> docs MATCH <i class="s">'sqlite AND wal'</i> <i class="k">ORDER</i> <i class="k">BY</i> rank;</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Number columns that accept text</h2><p>Column types in SQLite are only hints. Text goes into an INTEGER column and breaks something elsewhere. Add <code>STRICT</code> when creating tables.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">loose</i>(age INTEGER);
+<i class="k">INSERT</i> <i class="k">INTO</i> loose <i class="k">VALUES</i> (<i class="s">'abc'</i>), (<i class="s">'42'</i>);
+<i class="k">SELECT</i> age, <i class="f">typeof</i>(age) <i class="k">FROM</i> loose;
+<i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">tight</i>(age INTEGER) STRICT;
+<i class="k">INSERT</i> <i class="k">INTO</i> tight <i class="k">VALUES</i> (<i class="s">'abc'</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>age  typeof(age)
+---  -----------
+abc  text
+42   integer
+Runtime error near line 6: cannot store TEXT value in INTEGER column tight.age (19)</samp></pre></figure></section><section class="lesson"><h2>Writes without a commit</h2><p>Python opens a transaction automatically on a write. Forget <code>commit</code> and the data is gone when the connection closes, even though it was visible while running.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">import</i> os, sqlite3, tempfile
+path = os.path.<i class="f">join</i>(tempfile.<i class="f">mkdtemp</i>(), <i class="s">"app.db"</i>)
+db = sqlite3.<i class="f">connect</i>(path)
+db.<i class="f">execute</i>(<i class="s">"CREATE TABLE notes(body)"</i>)
+db.<i class="f">execute</i>(<i class="s">"INSERT INTO notes VALUES('hello')"</i>)
+<i class="f">print</i>(<i class="s">"same connection:"</i>, db.<i class="f">execute</i>(<i class="s">"SELECT count(*) FROM notes"</i>).<i class="f">fetchone</i>()[<i class="n">0</i>])
+db.<i class="f">close</i>()
+<i class="f">print</i>(<i class="s">"after reopening:"</i>, sqlite3.<i class="f">connect</i>(path).<i class="f">execute</i>(<i class="s">"SELECT count(*) FROM notes"</i>).<i class="f">fetchone</i>()[<i class="n">0</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>same connection: 1
+after reopening: 0</samp></pre></figure></section><section class="lesson"><h2>Dates stored as text</h2><p>SQLite has no date type. Stored as <code>YYYY-MM-DD</code>, text comparison keeps the right order. With <code>D/M/YYYY</code> it's silently wrong.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="s">'2026-02-01'</i> &lt; <i class="s">'2026-10-01'</i> AS iso_correct;
+<i class="k">SELECT</i> <i class="s">'1/10/2026'</i> &lt; <i class="s">'2/2/2026'</i> AS slash_wrong;
+<i class="k">SELECT</i> <i class="f">date</i>(<i class="s">'2026-01-31'</i>, <i class="s">'+1 month'</i>) AS overflow;</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>iso_correct
+-----------
+1
+slash_wrong
+-----------
+1
+overflow
+----------
+2026-03-03</samp></pre></figure></section>
+      <nav class="turn"><a href="oracle-db.html">Previous station<b>Oracle Database</b></a><a href="mongodb.html">Next station<b>MongoDB</b></a></nav></div>
+</article>
+</body>
+</html>

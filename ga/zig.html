@@ -6,9 +6,11 @@
   <title>Zig | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/zig.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/zig.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zig.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Zig">
+  <meta property="og:title" content="Zig | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/zig.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Zig</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zig/zig-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジグ</p>
       <p class="lead">Ngôn ngữ mới muốn thay C: cũng gần phần cứng nhưng ít bẫy hơn.</p>
-<p class="open-app"><a href="../#doc-zig">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-zig">Mở ga này trên bản đồ công nghệ</a> <a href="../en/zig.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Quản lý bộ nhớ thủ công qua allocator truyền tường minh, không có control flow ẩn. comptime chạy code lúc compile thay cho macro và generic.</p>
       <section><h2>Lịch sử</h2><p>Andrew Kelley công bố năm 2016, mong có một ngôn ngữ thay C mà không có macro và hành vi ngầm. Zig Software Foundation, tổ chức phi lợi nhuận, lập năm 2020. Compiler ban đầu viết bằng C++, nay viết bằng Zig. TigerBeetle và Ghostty là hai dự án nổi tiếng viết bằng Zig. Bun cũng từng viết bằng Zig, tới bản 1.4 thì chuyển sang Rust.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; Biến và kiểu; Mảng, slice, chuỗi</p></li><li><a class="" href="#chuong-2">Điều khiển và hàm</a><p>if và switch; Vòng lặp; Optional; Lỗi</p></li><li><a class="" href="#chuong-3">Dữ liệu và bộ nhớ</a><p>Struct, enum, union; Allocator và defer; comptime; Test và build; Tagged union và switch; Hàm generic với comptime; Tràn số do bạn chọn cách xử lý</p></li></ol></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Zig khi">Muốn ngôn ngữ nhỏ, không có luồng điều khiển ẩn, gọi thư viện C trực tiếp</td><td data-l="Chọn C++ khi">Dự án lớn cần thư viện và tooling trưởng thành</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Zig là ngôn ngữ hệ thống nhỏ gọn, nhắm thay C: không có macro, không cấp phát bộ nhớ ngầm, không có luồng điều khiển ẩn. Zig chưa ra bản 1.0 nên cú pháp và thư viện chuẩn còn đổi giữa các phiên bản; các ví dụ ở đây chạy với Zig 0.17.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Zig là ngôn ngữ hệ thống nhỏ gọn, nhắm thay C: không có macro, không cấp phát bộ nhớ ngầm, không có luồng điều khiển ẩn. Zig chưa ra bản 1.0 nên cú pháp và thư viện chuẩn còn đổi giữa các phiên bản; các ví dụ ở đây chạy với Zig 0.17.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
 <i class="k">pub</i> <i class="k">fn</i> <i class="f">main</i>() <i class="k">void</i> {
     std.debug.<i class="f">print</i>(<i class="s">"Hello {s}\n"</i>, .{<i class="s">"Zig"</i>});
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Zig</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>zig run main.zig
@@ -70,7 +72,7 @@ zig cc main.c -o main      <i class="c"># Zig also compiles C</i></code></pre></
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3 { 1, 2 } tok
 true</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều khiển và hàm</h2>
-<section class="lesson"><h2>if và switch</h2><p>Cả hai đều là biểu thức. <code>switch</code> phải xử lý đủ trường hợp và nhận được khoảng giá trị.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
+  <section class="lesson"><h2>if và switch</h2><p>Cả hai đều là biểu thức. <code>switch</code> phải xử lý đủ trường hợp và nhận được khoảng giá trị.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
 <i class="k">fn</i> <i class="f">grade</i>(score: <i class="k">u8</i>) <i class="k">u8</i> {
     <i class="k">return</i> <i class="k">switch</i> (score) {
         <i class="n">80...100</i> => <i class="s">'A'</i>,
@@ -125,7 +127,7 @@ error: Empty
 error: InvalidCharacter
 error: TooBig</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Dữ liệu và bộ nhớ</h2>
-<section class="lesson"><h2>Struct, enum, union</h2><p>Struct có thể chứa hàm, hàm nhận chính nó ở tham số đầu thì gọi được bằng dấu chấm. <code>union(enum)</code> là một trong nhiều dạng kèm dữ liệu.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
+  <section class="lesson"><h2>Struct, enum, union</h2><p>Struct có thể chứa hàm, hàm nhận chính nó ở tham số đầu thì gọi được bằng dấu chấm. <code>union(enum)</code> là một trong nhiều dạng kèm dữ liệu.</p><figure><figcaption>Zig</figcaption><pre tabindex="0"><code><i class="k">const</i> std = @<i class="f">import</i>(<i class="s">"std"</i>);
 <i class="k">const</i> <i class="t">Account</i> = <i class="k">struct</i> {
     owner: []<i class="k">const</i> <i class="k">u8</i>,
     balance: <i class="k">u32</i> = <i class="n">0</i>,

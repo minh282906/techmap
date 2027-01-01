@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESLint | Tech map</title>
+  <meta name="description" content="Reads your JavaScript and underlines risky spots, like a spell checker.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/eslint.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/eslint.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/eslint.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ESLint | Tech map">
+  <meta property="og:description" content="Reads your JavaScript and underlines risky spots, like a spell checker.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/eslint.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">ESLint</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ESLint</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/eslint/eslint-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イーエスリント</p>
+      <p class="lead">Reads your JavaScript and underlines risky spots, like a spell checker.</p>
+<p class="open-app"><a href="../?lang=en#doc-eslint">Open this station on the tech map</a> <a href="../ga/eslint.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads code without running it to find bugs and breaks from convention. Every rule can be switched on or off, and plugins add rules for TypeScript and React. Configured in `eslint.config.js`.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ESLint</a><p>Configuration; Running it</p></li></ol></section>
+      <section><h2>How it works</h2><p>ESLint parses code into a syntax tree (AST); each rule subscribes to the node types it cares about and reports problems. The config is an array where later entries override earlier ones. Rules that use TypeScript types run the type checker, so they're slower.</p></section>
+      <section><h2>In practice</h2><p>Start from the <code>recommended</code> set and add rules only for a reason. Run it in CI and in the editor. Leave formatting to Prettier. When you disable a rule on a line, say why.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any JavaScript or TypeScript project with several authors.</dd></div><div><dt>Avoid it when</dt><dd>Only formatting code: Prettier.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Catches mistakes before running</li><li>Many plugins, and you can write rules</li><li>`--fix` repairs many problems for you</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Configs with many plugins get messy</li><li>Slower than Biome or Oxlint on large repos</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Linter for JavaScript and TypeScript</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>lint, rule, AST, flat config, plugin, autofix, typescript-eslint</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://eslint.org" target="_blank" rel="noopener">eslint.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use ESLint to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prettier.html"><span class="code" aria-hidden="true">Q<b>08</b></span><span>Prettier</span></a></th>
+        <td data-l="Use ESLint to">Find mistakes and enforce coding rules</td><td data-l="Use Prettier to">Tidy line breaks, indents and quotes</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ESLint when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="biome.html"><span class="code" aria-hidden="true">Q<b>09</b></span><span>Biome</span></a></th>
+        <td data-l="Pick ESLint when">Framework plugins</td><td data-l="Pick Biome when">New projects with few custom rules</td></tr><tr><th scope="row"><a href="sonarqube.html"><span class="code" aria-hidden="true">Q<b>10</b></span><span>SonarQube</span></a></th>
+        <td data-l="Pick ESLint when">One JavaScript project</td><td data-l="Pick SonarQube when">A whole company with many languages</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ESLint</h2>
+  <section class="lesson"><h2>Configuration</h2><p>Each entry in the array applies to the files it matches. An entry with only <code>ignores</code> skips whole folders.</p><figure><figcaption>ESLint</figcaption><pre tabindex="0"><code><i class="c">// eslint.config.js</i>
+<i class="k">import</i> js <i class="k">from</i> <i class="s">"@eslint/js"</i>;
+<i class="k">import</i> globals <i class="k">from</i> <i class="s">"globals"</i>;
+<i class="k">import</i> { defineConfig } <i class="k">from</i> <i class="s">"eslint/config"</i>;
+<i class="k">export</i> <i class="k">default</i> <i class="f">defineConfig</i>([
+  { ignores: [<i class="s">"dist/"</i>] },
+  {
+    files: [<i class="s">"**/*.js"</i>],
+    plugins: { js },
+    extends: [<i class="s">"js/recommended"</i>],
+    languageOptions: { globals: globals.browser },
+    rules: { eqeqeq: <i class="s">"error"</i>, <i class="s">"prefer-const"</i>: <i class="s">"warn"</i> },
+  },
+]);</code></pre></figure></section><section class="lesson"><h2>Running it</h2><p><code>--max-warnings 0</code> makes CI fail on warnings too, so they don't pile up.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install --save-dev eslint @eslint/js globals
+npx eslint .
+npx eslint . --fix
+npx eslint . --max-warnings <i class="n">0</i></code></pre></figure></section>
+      <nav class="turn"><a href="gnu-make.html">Previous station<b>GNU Make</b></a><a href="prettier.html">Next station<b>Prettier</b></a></nav></div>
+</article>
+</body>
+</html>

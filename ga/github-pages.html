@@ -6,9 +6,11 @@
   <title>GitHub Pages | Bản đồ công nghệ</title>
   <meta name="description" content="Đăng web tĩnh miễn phí từ GitHub, trang bạn đang xem dùng nó.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/github-pages.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-pages.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-pages.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="GitHub Pages">
+  <meta property="og:title" content="GitHub Pages | Bản đồ công nghệ">
   <meta property="og:description" content="Đăng web tĩnh miễn phí từ GitHub, trang bạn đang xem dùng nó.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/github-pages.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>GitHub Pages</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/github/github-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ギットハブページズ</p>
       <p class="lead">Đăng web tĩnh miễn phí từ GitHub, trang bạn đang xem dùng nó.</p>
-<p class="open-app"><a href="../#doc-github-pages">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-github-pages">Mở ga này trên bản đồ công nghệ</a> <a href="../en/github-pages.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Phục vụ static asset qua CDN kèm TLS tự động, deploy từ branch hoặc artifact của Actions. Hỗ trợ custom domain.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GitHub Pages</a><p>Xuất bản từ nhánh; Build bằng Actions; Tên miền riêng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>GitHub lấy file từ một branch hoặc từ artifact do Actions tạo ra, rồi phục vụ qua CDN kèm HTTPS. Không có code nào chạy ở phía server, mọi logic phải nằm trong trình duyệt hoặc gọi API bên ngoài.</p></section>
@@ -47,7 +49,7 @@ www   CNAME   username.github.io.</code></pre></figure></section>
         <td data-l="Chọn GitHub Pages khi">Muốn đơn giản nhất, gắn với repo GitHub</td><td data-l="Chọn Cloudflare khi">Cần băng thông lớn, custom header, code chạy ở edge</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng GitHub Pages</h2>
-<section class="lesson"><h2>Xuất bản từ nhánh</h2><p>Web tĩnh không cần build thì chọn nhánh <code>main</code> là xong. Trang dự án nằm ở <code>user.github.io/repo/</code>, nên link phải là tương đối. Thêm file <code>.nojekyll</code> nếu có thư mục bắt đầu bằng dấu gạch dưới.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>touch .nojekyll
+  <section class="lesson"><h2>Xuất bản từ nhánh</h2><p>Web tĩnh không cần build thì chọn nhánh <code>main</code> là xong. Trang dự án nằm ở <code>user.github.io/repo/</code>, nên link phải là tương đối. Thêm file <code>.nojekyll</code> nếu có thư mục bắt đầu bằng dấu gạch dưới.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>touch .nojekyll
 gh api -X POST repos/{owner}/{repo}/pages -f <i class="s">"source[branch]=main"</i> -f <i class="s">"source[path]=/"</i>
 gh api repos/{owner}/{repo}/pages --jq <i class="s">'.status, .html_url'</i></code></pre></figure></section><section class="lesson"><h2>Build bằng Actions</h2><p>Dự án cần build thì đổi nguồn sang GitHub Actions. App một trang nên có <code>404.html</code> giống <code>index.html</code> để tải lại không lỗi.</p><figure><figcaption>GitHub Pages</figcaption><pre tabindex="0"><code>permissions: { contents: read, pages: write, id-token: write }
 jobs:

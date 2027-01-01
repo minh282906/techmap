@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker | Tech map</title>
+  <meta name="description" content="Pack an app with everything it needs into a box that runs the same on any machine.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/docker.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/docker.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/docker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Docker | Tech map">
+  <meta property="og:description" content="Pack an app with everything it needs into a box that runs the same on any machine.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/docker.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Docker</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Docker</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/docker/docker-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ドッカー</p>
+      <p class="lead">Pack an app with everything it needs into a box that runs the same on any machine.</p>
+<p class="open-app"><a href="../?lang=en#doc-docker">Open this station on the tech map</a> <a href="../ga/docker.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Builds layered images with BuildKit and runs containers through containerd and runc using namespaces and cgroups. Compose declares multiple services on one host.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Images and containers</a><p>Running containers; Dockerfile; Volumes and .dockerignore</p></li><li><a class="" href="#chuong-2">Compose and production</a><p>Docker Compose; Clean shutdown and build secrets; Multi-platform builds</p></li><li><a class="" href="#chuong-3">Reading AI-written code</a><p>Reading a Compose file; Commands that delete data; When a container won't start</p></li></ol></section>
+      <section><h2>How it works</h2><p>A container is an ordinary process on the host, isolated by namespaces and limited by cgroups. An image is a stack of read-only layers, and Dockerfile instructions can each create a cached layer. On Windows and Mac, Linux containers run in a light virtual machine.</p></section>
+      <section><h2>In practice</h2><p>Copy dependency manifests before source code to benefit from caching. Data written inside a container vanishes when it's removed, so use volumes. Don't run as root or COPY secrets into an image. Ports published with -p can bypass ufw.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Dockerfile</figcaption><pre tabindex="0"><code><i class="k">FROM</i> python:<i class="n">3.13</i>-slim
+<i class="k">WORKDIR</i> /app
+<i class="k">COPY</i> requirements.txt .
+<i class="k">RUN</i> pip install --no-cache-dir -r requirements.txt
+<i class="k">COPY</i> . .
+<i class="k">RUN</i> useradd app
+USER app
+<i class="k">CMD</i> [<i class="s">"uvicorn"</i>, <i class="s">"main:app"</i>, <i class="s">"--host"</i>, <i class="s">"0.0.0.0"</i>, <i class="s">"--port"</i>, <i class="s">"8000"</i>]</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Packaging services, dev environments, CI and single-host Compose deployments.</dd></div><div><dt>Avoid it when</dt><dd>Multi-node orchestration with autoscaling: Kubernetes.</dd></div><div><dt>Note</dt><dd>Virtual machines: containers share the host kernel, while a VM has its own kernel on a hypervisor.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Reproducible environments from dev to production</li><li>Largest image and Compose ecosystem</li><li>Layer caching and multi-stage builds</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Daemon runs as root by default</li><li>Docker Desktop needs a paid licence in larger companies</li><li>macOS and Windows run through a VM</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Container platform</dd></div><div><dt>License</dt><dd>Apache-2.0 (Engine)</dd></div><div><dt>Technical keywords</dt><dd>image, container, layer, Dockerfile, multi-stage build, registry, volume, bridge network, Compose, OCI, namespaces/cgroups</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.docker.com" target="_blank" rel="noopener">www.docker.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div><div><dt>Stations based on Docker</dt><dd><a href="orbstack.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a><a href="coolify.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>13</b></span><span>Coolify</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="traefik.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Docker to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Use Docker to">Package the app as an image</td><td data-l="Use GitHub Actions to">Build and push that image on every commit</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Docker when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Pick Docker when">Your team needs Compose and the largest ecosystem and documentation</td><td data-l="Pick Podman when">You need rootless, daemonless containers on RHEL or Fedora</td></tr><tr><th scope="row"><a href="kiri.html"><span class="code" aria-hidden="true">C<b>08</b></span><span>Kiri</span></a></th>
+        <td data-l="Pick Docker when">You need production stability</td><td data-l="Pick Kiri when">You want to try a light Rust engine while keeping the Docker CLI</td></tr><tr><th scope="row"><a href="orbstack.html"><span class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a></th>
+        <td data-l="Pick Docker when">You use Linux or Windows, or want the whole team on one tool</td><td data-l="Pick OrbStack when">You develop on a Mac and want lower memory and battery use</td></tr><tr><th scope="row"><a href="kubernetes.html"><span class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></th>
+        <td data-l="Pick Docker when">One host and a few services run fine with Compose</td><td data-l="Pick Kubernetes (K8s) when">You have many nodes and need autoscaling, rolling updates and self-healing</td></tr><tr><th scope="row"><a href="virtualbox.html"><span class="code" aria-hidden="true">C<b>20</b></span><span>VirtualBox</span></a></th>
+        <td data-l="Pick Docker when">You just run apps and want fast starts</td><td data-l="Pick VirtualBox when">You need a whole operating system</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Images and containers</h2>
+  <section class="lesson"><h2>Running containers</h2><p>An image is a read-only template and a container is a process started from it. <code>-p 127.0.0.1:...</code> exposes a port only locally, while <code>-p 5432:5432</code> opens it on every interface.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name db -p <i class="n">127.0.0.1</i>:<i class="n">5432</i>:<i class="n">5432</i> -e POSTGRES_PASSWORD=dev -v pgdata:/<i class="k">var</i>/lib/postgresql postgres:<i class="n">18</i>
+docker logs -f db
+docker exec -it db psql -U postgres
+docker stop db &amp;&amp; docker rm db</code></pre></figure></section><section class="lesson"><h2>Dockerfile</h2><p>Each instruction is a cached layer. Copy dependency files before the code so code edits don't trigger a reinstall. Multi-stage builds keep the final image small, and run as a normal user instead of root.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code><i class="k">FROM</i> node:<i class="n">22</i>-slim AS build
+<i class="k">WORKDIR</i> /app
+<i class="k">COPY</i> <i class="k">package</i>*.json ./
+<i class="k">RUN</i> npm ci
+<i class="k">COPY</i> . .
+<i class="k">RUN</i> npm run build &amp;&amp; npm prune --omit=dev
+<i class="k">FROM</i> node:<i class="n">22</i>-slim
+<i class="k">WORKDIR</i> /app
+<i class="k">ENV</i> NODE_ENV=production
+<i class="k">COPY</i> --from=build /app/node_modules ./node_modules
+<i class="k">COPY</i> --from=build /app/dist ./dist
+USER node
+<i class="k">EXPOSE</i> <i class="n">3000</i>
+<i class="k">CMD</i> [<i class="s">"node"</i>, <i class="s">"dist/server.js"</i>]</code></pre></figure></section><section class="lesson"><h2>Volumes and .dockerignore</h2><p>Data inside a container goes away with it, so keep it in a volume. <code>.dockerignore</code> keeps <code>node_modules</code> and secrets out of the image.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>node_modules
+dist
+.git
+.env*</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker volume ls
+docker system df
+docker image prune</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Compose and production</h2>
+  <section class="lesson"><h2>Docker Compose</h2><p>Services reach each other by name: here <code>api</code> connects to host <code>db</code>. <code>depends_on</code> with <code>service_healthy</code> waits until the database is really ready.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  api:
+    build: .
+    ports: [<i class="s">"3000:3000"</i>]
+    environment:
+      DATABASE_URL: postgres://postgres:dev@db:<i class="n">5432</i>/postgres
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:<i class="n">18</i>
+    environment: { POSTGRES_PASSWORD: dev }
+    volumes: [<i class="s">"pgdata:/var/lib/postgresql"</i>]
+    healthcheck:
+      test: [<i class="s">"CMD-SHELL"</i>, <i class="s">"pg_isready -U postgres"</i>]
+      interval: 5s
+volumes:
+  pgdata:</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose up -d --build
+docker compose logs -f api
+docker compose down</code></pre></figure></section><section class="lesson"><h2>Clean shutdown and build secrets</h2><p>Use the array form of <code>CMD</code> so the app receives SIGTERM. Don't pass tokens through <code>ARG</code>, since they stay in the image history; use a secret mount.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code><i class="k">RUN</i> --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker build --secret id=npmrc,src=$HOME/.npmrc -t shop:<i class="n">1.2.0</i> .
+docker run --init --memory 512m --read-only --tmpfs /tmp shop:<i class="n">1.2.0</i></code></pre></figure></section><section class="lesson"><h2>Multi-platform builds</h2><p>An ARM Mac builds ARM images that x86 servers can't run. State the platform and tag by version rather than relying on <code>latest</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/an/shop:<i class="n">1.2.0</i> --push .
+docker scout cves shop:<i class="n">1.2.0</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Reading AI-written code</h2>
+  <section class="lesson"><h2>Reading a Compose file</h2><p>For each service answer four questions: which image, who can reach the port, where data lives and where passwords come from. The file below has three problems: the database is open to the Internet, data disappears with the container and the password sits in Git.</p><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  db:
+    image: postgres:latest          <i class="c"># which version tomorrow?</i>
+    ports: [<i class="s">"5432:5432"</i>]            <i class="c"># open on every interface</i>
+    environment:
+      POSTGRES_PASSWORD: admin123   <i class="c"># committed to Git</i>
+    <i class="c"># no volume: data is lost with the container</i></code></pre></figure><figure><figcaption>Docker</figcaption><pre tabindex="0"><code>services:
+  db:
+    image: postgres:<i class="n">18</i>
+    ports: [<i class="s">"127.0.0.1:5432:5432"</i>]
+    env_file: .env                  <i class="c"># listed in .gitignore</i>
+    volumes: [<i class="s">"pgdata:/var/lib/postgresql"</i>]
+volumes:
+  pgdata:</code></pre></figure></section><section class="lesson"><h2>Commands that delete data</h2><p>AI often suggests <code>down -v</code> or <code>system prune</code> to "clean up and retry". The <code>-v</code> deletes volumes, which means the database. Look at the list before agreeing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose down           <i class="c"># containers only, data stays</i>
+docker compose down -v        <i class="c"># deletes the volumes too</i>
+docker volume ls
+docker run --rm -v shop_pgdata:/data -v .:/out alpine tar czf /out/pgdata.tgz /data</code></pre></figure></section><section class="lesson"><h2>When a container won't start</h2><p>Before editing the Dockerfile by guesswork, collect the facts: the exit code and the logs. 137 means out of memory or killed, 127 command not found, and 126 not executable.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker ps -a --format <i class="s">"{{.Names}} {{.Status}}"</i>
+docker logs --tail <i class="n">50</i> api
+docker inspect api --format <i class="s">"{{.State.ExitCode}} {{.State.OOMKilled}}"</i>
+docker run --rm -it --entrypoint sh shop</code></pre></figure></section>
+      <nav class="turn"><a href="gitbucket.html">Previous station<b>GitBucket</b></a><a href="podman.html">Next station<b>Podman</b></a></nav></div>
+</article>
+</body>
+</html>

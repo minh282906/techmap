@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCV | Tech map</title>
+  <meta name="description" content="Lets programs work with images and video: crop, clean up, find shapes.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/opencv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opencv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opencv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenCV | Tech map">
+  <meta property="og:description" content="Lets programs work with images and video: crop, clean up, find shapes.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/opencv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenCV</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenCV</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opencv/opencv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンシーブイ</p>
+      <p class="lead">Lets programs work with images and video: crop, clean up, find shapes.</p>
+<p class="open-app"><a href="../?lang=en#doc-opencv">Open this station on the tech map</a> <a href="../ga/opencv.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Thousands of image and video algorithms in SIMD-optimised C++, with Python bindings. The DNN module runs trained models.</p>
+      <section><h2>History</h2><p>Started by Gary Bradski at Intel in 1999 and made public in 2000. It is maintained by the community and the non-profit OpenCV.org.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Images</a><p>Images are NumPy arrays; Reading, writing, resizing; Colour spaces</p></li><li><a class="" href="#chuong-2">Processing</a><p>Filtering and thresholding; Edges and contours; Morphology; Rotation and perspective</p></li><li><a class="" href="#chuong-3">Video and detection</a><p>Webcam and video; Matching features; Running deep learning models</p></li><li><a class="" href="#chuong-4">Reading AI-written code</a><p>BGR and RGB; Additions that wrap around; imread doesn't raise</p></li></ol></section>
+      <section><h2>How it works</h2><p>Images are NumPy arrays of height x width x channel in Python and cv::Mat in C++. Functions run in C++, far faster than per-pixel loops.</p></section>
+      <section><h2>In practice</h2><p>Channels default to BGR, so convert to RGB for models or matplotlib. On servers use the opencv-python-headless package.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Image preprocessing, cameras, measurement and robotics.</dd></div><div><dt>Avoid it when</dt><dd>Training recognition models: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast, even on embedded devices</li><li>Broad algorithms: filters, contours, calibration</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Old C++-style API with uneven docs</li><li>Complex recognition needs deep learning</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Computer vision library</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>image processing, cv2, contour, calibration, DNN module, SIMD</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://opencv.org" target="_blank" rel="noopener">opencv.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenCV when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="yolo.html"><span class="code" aria-hidden="true">L<b>13</b></span><span>YOLO (Ultralytics)</span></a></th>
+        <td data-l="Pick OpenCV when">Cropping, filtering, transforming, reading cameras</td><td data-l="Pick YOLO (Ultralytics) when">Recognising what and where things are</td></tr><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick OpenCV when">You process images with algorithms: filtering, calibration, camera input</td><td data-l="Pick PyTorch when">You do recognition or segmentation with learned models</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Images</h2>
+  <section class="lesson"><h2>Images are NumPy arrays</h2><p>A colour image is a <code>(height, width, 3)</code> array of <code>uint8</code>. OpenCV orders channels as BGR while matplotlib, PIL and most models use RGB; forget to convert and colours come out wrong. Arrays index as <code>[y, x]</code> but drawing functions take <code>(x, y)</code>.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">100</i>, <i class="n">200</i>, <i class="n">3</i>), dtype=np.uint8)
+cv2.<i class="f">rectangle</i>(img, (<i class="n">20</i>, <i class="n">30</i>), (<i class="n">80</i>, <i class="n">70</i>), (<i class="n">0</i>, <i class="n">0</i>, <i class="n">255</i>), thickness=-<i class="n">1</i>)
+<i class="f">print</i>(img.shape, img[<i class="n">50</i>, <i class="n">40</i>], img[<i class="n">5</i>, <i class="n">5</i>])
+<i class="f">print</i>(cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2RGB)[<i class="n">50</i>, <i class="n">40</i>])
+<i class="f">print</i>(cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2GRAY)[<i class="n">50</i>, <i class="n">40</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(100, 200, 3) [  0   0 255] [0 0 0]
+[255   0   0]
+76</samp></pre></figure></section><section class="lesson"><h2>Reading, writing, resizing</h2><p><code>imread</code> returns <code>None</code> for a bad path rather than raising, so check it. Shrink with <code>INTER_AREA</code> and enlarge with <code>INTER_CUBIC</code>. On Windows, paths with accents may fail to load.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2, os, tempfile
+<i class="k">import</i> numpy <i class="k">as</i> np
+path = os.path.<i class="f">join</i>(tempfile.<i class="f">mkdtemp</i>(), <i class="s">"a.png"</i>)
+cv2.<i class="f">imwrite</i>(path, np.<i class="f">full</i>((<i class="n">60</i>, <i class="n">120</i>, <i class="n">3</i>), <i class="n">200</i>, np.uint8))
+img = cv2.<i class="f">imread</i>(path)
+<i class="k">if</i> img <i class="k">is</i> <i class="k">None</i>:
+    <i class="k">raise</i> <i class="f">FileNotFoundError</i>(path)
+small = cv2.<i class="f">resize</i>(img, (<i class="n">60</i>, <i class="n">30</i>), interpolation=cv2.INTER_AREA)   <i class="c"># (width, height)</i>
+<i class="f">print</i>(img.shape, small.shape, img[<i class="n">10</i>:<i class="n">20</i>, <i class="n">30</i>:<i class="n">50</i>].shape)
+ok, data = cv2.<i class="f">imencode</i>(<i class="s">".jpg"</i>, img)
+<i class="f">print</i>(ok, data.dtype)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(60, 120, 3) (30, 60, 3) (10, 20, 3)
+True uint8</samp></pre></figure></section><section class="lesson"><h2>Colour spaces</h2><p>To find things by colour convert to HSV, where hue (H) is separate from brightness. In OpenCV, H runs from 0 to 179. Red sits at both ends of the scale.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">50</i>, <i class="n">100</i>, <i class="n">3</i>), np.uint8)
+img[:, :<i class="n">50</i>] = (<i class="n">0</i>, <i class="n">200</i>, <i class="n">0</i>)
+img[:, <i class="n">50</i>:] = (<i class="n">200</i>, <i class="n">0</i>, <i class="n">0</i>)
+hsv = cv2.<i class="f">cvtColor</i>(img, cv2.COLOR_BGR2HSV)
+mask = cv2.<i class="f">inRange</i>(hsv, (<i class="n">40</i>, <i class="n">80</i>, <i class="n">80</i>), (<i class="n">80</i>, <i class="n">255</i>, <i class="n">255</i>))
+<i class="f">print</i>(hsv[<i class="n">0</i>, <i class="n">0</i>], cv2.<i class="f">countNonZero</i>(mask))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[ 60 255 200] 2500</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Processing</h2>
+  <section class="lesson"><h2>Filtering and thresholding</h2><p>Blur to reduce noise before thresholding. Otsu picks the threshold itself, and <code>adaptiveThreshold</code> suits uneven lighting.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">0</i>)
+gray = np.<i class="f">full</i>((<i class="n">100</i>, <i class="n">100</i>), <i class="n">60</i>, np.uint8)
+gray[<i class="n">30</i>:<i class="n">70</i>, <i class="n">30</i>:<i class="n">70</i>] = <i class="n">180</i>
+noisy = cv2.<i class="f">add</i>(gray, rng.<i class="f">integers</i>(<i class="n">0</i>, <i class="n">40</i>, gray.shape, dtype=np.uint8))
+blur = cv2.<i class="f">GaussianBlur</i>(noisy, (<i class="n">5</i>, <i class="n">5</i>), <i class="n">0</i>)
+level, binary = cv2.<i class="f">threshold</i>(blur, <i class="n">0</i>, <i class="n">255</i>, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+<i class="f">print</i>(<i class="n">80</i> &lt; level &lt; <i class="n">200</i>, np.<i class="f">unique</i>(binary), binary[<i class="n">50</i>, <i class="n">50</i>], binary[<i class="n">5</i>, <i class="n">5</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>True [  0 255] 255 0</samp></pre></figure></section><section class="lesson"><h2>Edges and contours</h2><p><code>Canny</code> finds edges. <code>findContours</code> traces white regions in a binary image, giving area, bounding box and shape.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">200</i>, <i class="n">300</i>), np.uint8)
+cv2.<i class="f">rectangle</i>(img, (<i class="n">20</i>, <i class="n">20</i>), (<i class="n">80</i>, <i class="n">100</i>), <i class="n">255</i>, -<i class="n">1</i>)
+cv2.<i class="f">circle</i>(img, (<i class="n">200</i>, <i class="n">100</i>), <i class="n">40</i>, <i class="n">255</i>, -<i class="n">1</i>)
+contours, _ = cv2.<i class="f">findContours</i>(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+<i class="k">for</i> c <i class="k">in</i> <i class="f">sorted</i>(contours, key=<i class="k">lambda</i> c: cv2.<i class="f">boundingRect</i>(c)[<i class="n">0</i>]):
+    corners = cv2.<i class="f">approxPolyDP</i>(c, <i class="n">0.03</i> * cv2.<i class="f">arcLength</i>(c, <i class="k">True</i>), <i class="k">True</i>)
+    <i class="f">print</i>(cv2.<i class="f">boundingRect</i>(c), <i class="s">"rectangle"</i> <i class="k">if</i> <i class="f">len</i>(corners) == <i class="n">4</i> <i class="k">else</i> <i class="s">"round"</i>)
+<i class="f">print</i>(cv2.<i class="f">Canny</i>(img, <i class="n">50</i>, <i class="n">150</i>).<i class="f">any</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(20, 20, 61, 81) rectangle
+(160, 60, 81, 81) round
+True</samp></pre></figure></section><section class="lesson"><h2>Morphology</h2><p>These work on binary images: <code>OPEN</code> removes small specks and <code>CLOSE</code> fills small holes.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+m = np.<i class="f">zeros</i>((<i class="n">60</i>, <i class="n">60</i>), np.uint8)
+m[<i class="n">15</i>:<i class="n">45</i>, <i class="n">15</i>:<i class="n">45</i>] = <i class="n">255</i>
+m[<i class="n">30</i>, <i class="n">30</i>] = <i class="n">0</i>
+m[<i class="n">5</i>, <i class="n">5</i>] = <i class="n">255</i>
+k = np.<i class="f">ones</i>((<i class="n">3</i>, <i class="n">3</i>), np.uint8)
+clean = cv2.<i class="f">morphologyEx</i>(cv2.<i class="f">morphologyEx</i>(m, cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
+<i class="f">print</i>(m[<i class="n">30</i>, <i class="n">30</i>], m[<i class="n">5</i>, <i class="n">5</i>], <i class="s">"->"</i>, clean[<i class="n">30</i>, <i class="n">30</i>], clean[<i class="n">5</i>, <i class="n">5</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 255 -> 255 0</samp></pre></figure></section><section class="lesson"><h2>Rotation and perspective</h2><p>Affine transforms keep parallel lines parallel. A perspective transform needs four point pairs and is used to straighten photographed documents.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+img = np.<i class="f">zeros</i>((<i class="n">200</i>, <i class="n">200</i>), np.uint8)
+cv2.<i class="f">fillPoly</i>(img, [np.<i class="f">array</i>([[<i class="n">60</i>, <i class="n">40</i>], [<i class="n">150</i>, <i class="n">50</i>], [<i class="n">170</i>, <i class="n">170</i>], [<i class="n">30</i>, <i class="n">160</i>]])], <i class="n">255</i>)
+src = np.<i class="f">float32</i>([[<i class="n">60</i>, <i class="n">40</i>], [<i class="n">150</i>, <i class="n">50</i>], [<i class="n">170</i>, <i class="n">170</i>], [<i class="n">30</i>, <i class="n">160</i>]])
+dst = np.<i class="f">float32</i>([[<i class="n">0</i>, <i class="n">0</i>], [<i class="n">100</i>, <i class="n">0</i>], [<i class="n">100</i>, <i class="n">140</i>], [<i class="n">0</i>, <i class="n">140</i>]])
+flat = cv2.<i class="f">warpPerspective</i>(img, cv2.<i class="f">getPerspectiveTransform</i>(src, dst), (<i class="n">100</i>, <i class="n">140</i>))
+<i class="f">print</i>(flat.shape, (flat > <i class="n">0</i>).<i class="f">mean</i>() > <i class="n">0.95</i>)
+M = cv2.<i class="f">getRotationMatrix2D</i>((<i class="n">100</i>, <i class="n">100</i>), <i class="n">90</i>, <i class="n">1.0</i>)
+<i class="f">print</i>(cv2.<i class="f">warpAffine</i>(img, M, (<i class="n">200</i>, <i class="n">200</i>)).shape)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(140, 100) True
+(200, 200)</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Video and detection</h2>
+  <section class="lesson"><h2>Webcam and video</h2><p><code>VideoCapture</code> takes a camera number, a file or an RTSP address. Always check <code>ok</code> and <code>release</code> when done. The <code>opencv-python-headless</code> build has no <code>imshow</code> and suits servers.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+cap = cv2.<i class="f">VideoCapture</i>(<i class="n">0</i>)
+<i class="k">while</i> <i class="k">True</i>:
+    ok, frame = cap.<i class="f">read</i>()
+    <i class="k">if</i> <i class="k">not</i> ok:
+        <i class="k">break</i>
+    gray = cv2.<i class="f">cvtColor</i>(frame, cv2.COLOR_BGR2GRAY)
+    cv2.<i class="f">imshow</i>(<i class="s">"camera"</i>, gray)
+    <i class="k">if</i> cv2.<i class="f">waitKey</i>(<i class="n">1</i>) == <i class="f">ord</i>(<i class="s">"q"</i>):
+        <i class="k">break</i>
+cap.<i class="f">release</i>()
+cv2.<i class="f">destroyAllWindows</i>()</code></pre></figure></section><section class="lesson"><h2>Matching features</h2><p>ORB finds distinctive points and describes them, so the same object is recognised even when rotated or scaled. It is used for panoramas and locating objects.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.<i class="f">default_rng</i>(<i class="n">1</i>)
+img = cv2.<i class="f">resize</i>(rng.<i class="f">integers</i>(<i class="n">0</i>, <i class="n">255</i>, (<i class="n">30</i>, <i class="n">30</i>), np.uint8), (<i class="n">300</i>, <i class="n">300</i>), interpolation=cv2.INTER_NEAREST)
+turned = cv2.<i class="f">rotate</i>(img, cv2.ROTATE_90_CLOCKWISE)
+orb = cv2.<i class="f">ORB_create</i>(<i class="n">500</i>)
+k1, d1 = orb.<i class="f">detectAndCompute</i>(img, <i class="k">None</i>)
+k2, d2 = orb.<i class="f">detectAndCompute</i>(turned, <i class="k">None</i>)
+matches = cv2.<i class="f">BFMatcher</i>(cv2.NORM_HAMMING, crossCheck=<i class="k">True</i>).<i class="f">match</i>(d1, d2)
+<i class="f">print</i>(<i class="f">len</i>(matches) > <i class="n">100</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>True</samp></pre></figure></section><section class="lesson"><h2>Running deep learning models</h2><p>The <code>dnn</code> module runs ONNX models without PyTorch. Images must be resized, scaled and converted to RGB exactly as in training. Object detection today usually relies on the YOLO family.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+net = cv2.dnn.<i class="f">readNetFromONNX</i>(<i class="s">"classifier.onnx"</i>)
+img = cv2.<i class="f">imread</i>(<i class="s">"cat.jpg"</i>)
+blob = cv2.dnn.<i class="f">blobFromImage</i>(img, scalefactor=<i class="n">1</i> / <i class="n">255</i>, size=(<i class="n">224</i>, <i class="n">224</i>), swapRB=<i class="k">True</i>)
+net.<i class="f">setInput</i>(blob)
+scores = net.<i class="f">forward</i>()[<i class="n">0</i>]
+<i class="f">print</i>(scores.<i class="f">argmax</i>())</code></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Reading AI-written code</h2>
+  <section class="lesson"><h2>BGR and RGB</h2><p>OpenCV reads images as blue, green, red. Passed straight to Pillow, matplotlib or a model, red turns blue and the model gets worse with no error.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+red = np.<i class="f">zeros</i>((<i class="n">1</i>, <i class="n">1</i>, <i class="n">3</i>), np.uint8)
+red[..., <i class="n">2</i>] = <i class="n">255</i>
+<i class="f">print</i>(<i class="s">"OpenCV:"</i>, red[<i class="n">0</i>, <i class="n">0</i>].<i class="f">tolist</i>())
+<i class="f">print</i>(<i class="s">"RGB:   "</i>, cv2.<i class="f">cvtColor</i>(red, cv2.COLOR_BGR2RGB)[<i class="n">0</i>, <i class="n">0</i>].<i class="f">tolist</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>OpenCV: [0, 0, 255]
+RGB:    [255, 0, 0]</samp></pre></figure></section><section class="lesson"><h2>Additions that wrap around</h2><p>Images are 8-bit numbers. Adding with NumPy wraps past 255 back to 0, turning bright areas dark. <code>cv2.add</code> stops at 255.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+pixel = np.<i class="f">array</i>([[<i class="n">200</i>]], np.uint8)
+extra = np.<i class="f">array</i>([[<i class="n">100</i>]], np.uint8)
+<i class="f">print</i>(<i class="s">"numpy:"</i>, (pixel + extra)[<i class="n">0</i>, <i class="n">0</i>], <i class="s">" cv2.add:"</i>, cv2.<i class="f">add</i>(pixel, extra)[<i class="n">0</i>, <i class="n">0</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>numpy: 44  cv2.add: 255</samp></pre></figure></section><section class="lesson"><h2>imread doesn't raise</h2><p>With a wrong path <code>imread</code> returns <code>None</code>, and the error shows up on a later line. Check right after reading. For paths with Japanese or accented characters on Windows, reading bytes in Python and decoding them always works.</p><figure><figcaption>OpenCV</figcaption><pre tabindex="0"><code><i class="k">import</i> cv2
+<i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">def</i> <i class="f">read</i>(path):
+    <i class="k">try</i>:
+        data = np.<i class="f">fromfile</i>(path, np.uint8)
+    <i class="k">except</i> <i class="t">FileNotFoundError</i>:
+        <i class="k">raise</i> <i class="f">SystemExit</i>(f<i class="s">"no such image: {path}"</i>)
+    <i class="k">return</i> cv2.<i class="f">imdecode</i>(data, cv2.IMREAD_COLOR)
+<i class="f">print</i>(cv2.<i class="f">imread</i>(<i class="s">"missing.png"</i>))
+<i class="f">read</i>(<i class="s">"missing.png"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>None
+no such image: missing.png</samp></pre></figure></section>
+      <nav class="turn"><a href="xgboost.html">Previous station<b>XGBoost</b></a><a href="yolo.html">Next station<b>YOLO (Ultralytics)</b></a></nav></div>
+</article>
+</body>
+</html>

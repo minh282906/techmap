@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerShell | Tech map</title>
+  <meta name="description" content="Where you type commands to control and automate Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pwsh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pwsh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pwsh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PowerShell | Tech map">
+  <meta property="og:description" content="Where you type commands to control and automate Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pwsh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">PowerShell</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PowerShell</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/powershell/powershell-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パワーシェル</p>
+      <p class="lead">Where you type commands to control and automate Windows.</p>
+<p class="open-app"><a href="../?lang=en#doc-pwsh">Open this station on the tech map</a> <a href="../ga/pwsh.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A shell and scripting language that passes .NET objects through the pipeline instead of text. Cmdlets follow Verb-Noun naming and ship as modules. PowerShell 7 is cross-platform.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using PowerShell</a><p>Pipelines carry objects; JSON, APIs, CSV; Functions and errors; Hashtables, splatting, counting; Matching text and regex; Running in parallel</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Try it with -WhatIf; External programs don't stop scripts; One item isn't an array</p></li></ol></section>
+      <section><h2>How it works</h2><p>PowerShell runs on .NET. Cmdlets follow a Verb-Noun pattern and push objects through the pipeline, so the next command reads properties directly. Results become text only when displayed.</p></section>
+      <section><h2>In practice</h2><p>Use Get-Member to see an object's properties. Cmdlet errors don't stop a script by default; set $ErrorActionPreference = 'Stop'. Don't disable execution policy machine-wide just to run one script.</p></section>
+      <section><h2>Example</h2><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Get</i>-<i class="t">Process</i> |
+  <i class="t">Where</i>-<i class="t">Object</i> { $_.<i class="t">WorkingSet64</i> -gt 200MB } |
+  <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">WorkingSet64</i> -<i class="t">Descending</i> |
+  <i class="t">Select</i>-<i class="t">Object</i> -<i class="t">First</i> <i class="n">5</i> <i class="t">Name</i>, <i class="t">Id</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Automation on Windows, Azure and Active Directory.</dd></div><div><dt>Avoid it when</dt><dd>Scripts inside minimal Linux images.</dd></div><div><dt>Note</dt><dd>Windows PowerShell 5.1 (powershell) ships with Windows; PowerShell 7 (pwsh) is a separate install.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Typed object pipeline with no text parsing</li><li>Deep administration of Windows, Azure and Microsoft 365</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slower startup than Bash</li><li>Verbose, and less common in Linux CI</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Object-based shell, scripting language</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>cmdlet, object pipeline, Verb-Noun, module, execution policy, .NET, remoting</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/powershell/" target="_blank" rel="noopener">learn.microsoft.com/powershell/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></dd></div><div><dt>Made for</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick PowerShell when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Pick PowerShell when">You manage Windows or Azure and want pipelines that pass objects instead of text</td><td data-l="Pick Bash when">You work on Linux and chain Unix commands through text</td></tr><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Pick PowerShell when">You use Windows, or want the same shell on all three systems</td><td data-l="Pick Zsh when">You use macOS or Linux and know Unix syntax</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using PowerShell</h2>
+  <section class="lesson"><h2>Pipelines carry objects</h2><p>Commands return objects with properties, not text, so filtering and sorting need no string cutting. <code>Get-Member</code> shows what an object has.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Get</i>-<i class="t">ChildItem</i> -<i class="t">Recurse</i> -<i class="t">File</i> |
+  <i class="t">Where</i>-<i class="t">Object</i> <i class="t">Length</i> -gt 10MB |
+  <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">Length</i> -<i class="t">Descending</i> |
+  <i class="t">Select</i>-<i class="t">Object</i> -<i class="t">First</i> <i class="n">5</i> <i class="t">Name</i>, @{ n = <i class="s">'MB'</i>; e = { [math]::<i class="f">Round</i>($_.<i class="t">Length</i> / 1MB, <i class="n">1</i>) } }
+<i class="t">Get</i>-<i class="t">Process</i> | <i class="t">Get</i>-<i class="t">Member</i></code></pre></figure></section><section class="lesson"><h2>JSON, APIs, CSV</h2><p><code>Invoke-RestMethod</code> turns JSON into objects. When exporting nested JSON, set <code>-Depth</code>; the default is only 2 levels.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$repo = <i class="t">Invoke</i>-<i class="t">RestMethod</i> https://api.github.com/repos/<i class="t">PowerShell</i>/<i class="t">PowerShell</i>
+<i class="s">"$($repo.full_name): $($repo.stargazers_count)"</i>
+<i class="t">Import</i>-<i class="t">Csv</i> users.csv | <i class="t">Where</i>-<i class="t">Object</i> <i class="t">City</i> -eq <i class="s">'Hue'</i> | <i class="t">ConvertTo</i>-<i class="t">Json</i> -<i class="t">Depth</i> <i class="n">5</i> | <i class="t">Set</i>-<i class="t">Content</i> hue.json</code></pre></figure></section><section class="lesson"><h2>Functions and errors</h2><p>Many errors don't stop a script by default. Set <code>$ErrorActionPreference = 'Stop'</code> so <code>try/catch</code> sees them. For external programs, check <code>$LASTEXITCODE</code>.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$<i class="t">ErrorActionPreference</i> = <i class="s">'Stop'</i>
+<i class="k">function</i> <i class="t">Backup</i>-<i class="t">Folder</i> {
+    <i class="f">param</i>([<i class="f">Parameter</i>(<i class="t">Mandatory</i>)][string]$<i class="t">Path</i>, [string]$<i class="t">To</i> = <i class="s">"$HOME\Backup"</i>)
+    <i class="k">try</i> {
+        <i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> -<i class="t">Force</i> $<i class="t">To</i> | <i class="t">Out</i>-<i class="t">Null</i>
+        <i class="t">Compress</i>-<i class="t">Archive</i> -<i class="t">Path</i> $<i class="t">Path</i> -<i class="t">DestinationPath</i> <i class="s">"$To\$(Get-Date -Format yyyy-MM-dd).zip"</i>
+    } <i class="k">catch</i> {
+        <i class="t">Write</i>-<i class="t">Error</i> <i class="s">"Backup failed: $_"</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Hashtables, splatting, counting</h2><p>Write hashtables with <code>@{}</code>, and add <code>[ordered]</code> to keep the order. For commands with many parameters, put them in a hashtable and pass it as <code>@name</code>, called splatting, instead of one long line. <code>Group-Object</code> counts and groups.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$stock = [ordered]@{ pen = <i class="n">3</i>; book = <i class="n">7</i> }
+$stock[<i class="s">'cup'</i>] = <i class="n">1</i>
+$stock.<i class="f">GetEnumerator</i>() | <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="s">"$($_.Key)=$($_.Value)"</i> }
+<i class="k">function</i> <i class="t">Show</i>-<i class="t">Trip</i> { <i class="f">param</i>([string]$<i class="t">City</i>, [int]$<i class="t">Days</i> = <i class="n">1</i>) <i class="s">"$City for $Days days"</i> }
+$options = @{ <i class="t">City</i> = <i class="s">'Kyoto'</i>; <i class="t">Days</i> = <i class="n">3</i> }
+<i class="t">Show</i>-<i class="t">Trip</i> @options
+<i class="s">'to be or not to be'</i> -split <i class="s">' '</i> | <i class="t">Group</i>-<i class="t">Object</i> | <i class="t">Sort</i>-<i class="t">Object</i> <i class="t">Name</i> |
+    <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="s">"$($_.Name) $($_.Count)"</i> }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>pen=3
+book=7
+cup=1
+Kyoto for 3 days
+be 2
+not 1
+or 1
+to 2</samp></pre></figure></section><section class="lesson"><h2>Matching text and regex</h2><p><code>-like</code> uses <code>*</code>, <code>-match</code> uses regex and leaves the result in <code>$Matches</code>, and <code>-replace</code> substitutes. All ignore upper and lower case by default; add a <code>c</code>, as in <code>-cmatch</code>, to be strict.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$line = <i class="s">'09:15 ERROR disk full'</i>
+<i class="k">if</i> ($line -match <i class="s">'^(?&lt;time>\d\d:\d\d) ERROR (?&lt;text>.+)$'</i>) {
+    <i class="s">"$($Matches.time) -> $($Matches.text)"</i>
+}
+<i class="s">'photo.PNG'</i> -like <i class="s">'*.png'</i>
+<i class="s">'Tokyo'</i> -cmatch <i class="s">'tokyo'</i>
+<i class="s">'2026-12-31'</i> -replace <i class="s">'(\d+)-(\d+)-(\d+)'</i>, <i class="s">'$3/$2/$1'</i>
+<i class="s">'{0:N2} | {1,6} | {2:yyyy}'</i> -f <i class="n">3.14159</i>, <i class="s">'right'</i>, [datetime]<i class="s">'2026-12-31'</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>09:15 -> disk full
+True
+False
+31/12/2026
+3.14 |  right | 2026</samp></pre></figure></section><section class="lesson"><h2>Running in parallel</h2><p><code>ForEach-Object -Parallel</code> arrived in PowerShell 7; limit it with <code>-ThrottleLimit</code>. Each job runs in its own space, so outside variables are written <code>$using:name</code>. For tiny jobs, running in parallel is actually slower.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$rate = <i class="n">10</i>
+$result = <i class="n">1..4</i> | <i class="t">ForEach</i>-<i class="t">Object</i> -<i class="t">ThrottleLimit</i> <i class="n">4</i> -<i class="t">Parallel</i> {
+    <i class="t">Start</i>-<i class="t">Sleep</i> -<i class="t">Milliseconds</i> <i class="n">50</i>
+    $_ * $using:rate
+}
+($result | <i class="t">Sort</i>-<i class="t">Object</i>) -join <i class="s">' '</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>10 20 30 40</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Try it with -WhatIf</h2><p>Delete, move and rename commands accept <code>-WhatIf</code>, which prints the plan without acting. Make it a habit to run that version first for anything AI hands you.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$dir = <i class="t">New</i>-<i class="t">Item</i> -<i class="t">ItemType</i> <i class="t">Directory</i> (<i class="t">Join</i>-<i class="t">Path</i> ([IO.<i class="t">Path</i>]::<i class="f">GetTempPath</i>()) <i class="s">"demo-$PID"</i>)
+<i class="n">1..3</i> | <i class="t">ForEach</i>-<i class="t">Object</i> { <i class="t">New</i>-<i class="t">Item</i> (<i class="t">Join</i>-<i class="t">Path</i> $dir <i class="s">"log$_.txt"</i>) | <i class="t">Out</i>-<i class="t">Null</i> }
+<i class="t">Remove</i>-<i class="t">Item</i> <i class="s">"$dir\*.txt"</i> -<i class="t">WhatIf</i>
+<i class="s">"still there: $((Get-ChildItem $dir).Count)"</i>
+<i class="t">Remove</i>-<i class="t">Item</i> $dir -<i class="t">Recurse</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>What if: Performing the operation "Remove File" on target "C:\Temp\demo\log1.txt".
+What if: Performing the operation "Remove File" on target "C:\Temp\demo\log2.txt".
+What if: Performing the operation "Remove File" on target "C:\Temp\demo\log3.txt".
+still there: 3</samp></pre></figure></section><section class="lesson"><h2>External programs don't stop scripts</h2><p><code>$ErrorActionPreference = 'Stop'</code> doesn't cover <code>git</code>, <code>npm</code> or <code>python</code>. The command fails and the script carries on to deploy. Check <code>$LASTEXITCODE</code>, or enable the option below in 7.4 and later.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$<i class="t">ErrorActionPreference</i> = <i class="s">'Stop'</i>
+$PSNativeCommandUseErrorActionPreference = $<i class="k">false</i>
+cmd /c exit <i class="n">3</i>
+<i class="s">"kept going, exit code $LASTEXITCODE"</i>
+$PSNativeCommandUseErrorActionPreference = $<i class="k">true</i>
+<i class="k">try</i> { cmd /c exit <i class="n">3</i>; <i class="s">"not reached"</i> } <i class="k">catch</i> { <i class="s">"stopped"</i> }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>kept going, exit code 3
+stopped</samp></pre></figure></section><section class="lesson"><h2>One item isn't an array</h2><p>When a result has one item, PowerShell returns the item, not an array. Code that works with many files breaks with just one. Wrap it in <code>@()</code>.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$names = <i class="s">'an'</i>, <i class="s">'binh'</i> | <i class="t">Where</i>-<i class="t">Object</i> { $_ -like <i class="s">'b*'</i> }
+<i class="s">"first: $($names[0])"</i>
+$names = @(<i class="s">'an'</i>, <i class="s">'binh'</i> | <i class="t">Where</i>-<i class="t">Object</i> { $_ -like <i class="s">'b*'</i> })
+<i class="s">"first: $($names[0])"</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>first: b
+first: binh</samp></pre></figure></section>
+      <nav class="turn"><a href="zsh.html">Previous station<b>Zsh</b></a><a href="curl.html">Next station<b>curl</b></a></nav></div>
+</article>
+</body>
+</html>

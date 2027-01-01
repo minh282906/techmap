@@ -6,9 +6,11 @@
   <title>curl | Bản đồ công nghệ</title>
   <meta name="description" content="Gửi yêu cầu tới một địa chỉ web bằng một dòng lệnh, để tải file hoặc thử API.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/curl.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/curl.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/curl.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="curl">
+  <meta property="og:title" content="curl | Bản đồ công nghệ">
   <meta property="og:description" content="Gửi yêu cầu tới một địa chỉ web bằng một dòng lệnh, để tải file hoặc thử API.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/curl.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>curl</h1><img class="logo" src="../icons/curl.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">カール</p>
       <p class="lead">Gửi yêu cầu tới một địa chỉ web bằng một dòng lệnh, để tải file hoặc thử API.</p>
-<p class="open-app"><a href="../#doc-curl">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-curl">Mở ga này trên bản đồ công nghệ</a> <a href="../en/curl.html" lang="en" hreflang="en">English</a></p>
       <p class="what">CLI trên nền libcurl, hỗ trợ HTTP/1.1, HTTP/2, HTTP/3, TLS, FTP và nhiều giao thức khác. Kiểm soát chi tiết header, method, redirect, retry.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng curl</a><p>Gọi API; Dùng trong script; Đo thời gian</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>curl phân giải tên miền, mở kết nối TCP hoặc QUIC, bắt tay TLS rồi gửi request và ghi phần body ra stdout. Phần lõi libcurl được nhúng trong rất nhiều phần mềm khác.</p></section>
@@ -47,7 +49,7 @@ curl --fail --silent --show-error \
         <td data-l="Dùng curl để">Gọi API từ terminal</td><td data-l="Dùng jq để">Lọc JSON mà API trả về</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng curl</h2>
-<section class="lesson"><h2>Gọi API</h2><p><code>--json</code> đặt sẵn POST cùng header JSON. <code>-i</code> in header trả về, <code>-v</code> in cả quá trình bắt tay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl https://api.example.com/users/<i class="n">1</i>
+  <section class="lesson"><h2>Gọi API</h2><p><code>--json</code> đặt sẵn POST cùng header JSON. <code>-i</code> in header trả về, <code>-v</code> in cả quá trình bắt tay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl https://api.example.com/users/<i class="n">1</i>
 curl --json <i class="s">'{"name": "An"}'</i> https://api.example.com/users
 curl -i -X <i class="k">DELETE</i> -H <i class="s">"Authorization: Bearer $TOKEN"</i> https://api.example.com/users/<i class="n">1</i>
 curl -F <i class="s">"file=@photo.jpg"</i> https://api.example.com/upload</code></pre></figure></section><section class="lesson"><h2>Dùng trong script</h2><p>Mặc định curl trả mã 0 cả khi server báo 500. <code>--fail</code> sửa điều đó. Thêm thời hạn và số lần thử lại.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl --fail --silent --show-error --location \

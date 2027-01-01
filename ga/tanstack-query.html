@@ -6,9 +6,11 @@
   <title>TanStack Query | Bản đồ công nghệ</title>
   <meta name="description" content="Lo việc tải dữ liệu từ server về, nhớ tạm và tự làm mới.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tanstack-query.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tanstack-query.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tanstack-query.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="TanStack Query">
+  <meta property="og:title" content="TanStack Query | Bản đồ công nghệ">
   <meta property="og:description" content="Lo việc tải dữ liệu từ server về, nhớ tạm và tự làm mới.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tanstack-query.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>TanStack Query</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/TanStack/query@3118b7f612f935f14092d6f42946c5ad9b6c2feb/media/emblem-light.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">タンスタック・クエリ</p>
       <p class="lead">Lo việc tải dữ liệu từ server về, nhớ tạm và tự làm mới.</p>
-<p class="open-app"><a href="../#doc-tanstack-query">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-tanstack-query">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tanstack-query.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Mỗi dữ liệu có một query key. Thư viện lo cache, gộp request trùng, thử lại khi lỗi và tải lại ngầm khi dữ liệu cũ. Tên cũ là React Query, nay có bản cho Vue, Svelte, Solid, Angular.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Đọc dữ liệu</a><p>useQuery; Query key và tham số; Khi nào dữ liệu bị coi là cũ</p></li><li><a class="" href="#chuong-2">Ghi dữ liệu</a><p>useMutation và invalidate; Sửa thẳng trong cache</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Component đăng ký theo dõi một query key. Có dữ liệu trong cache thì hiện ngay, nếu đã cũ thì tải lại ngầm rồi cập nhật. Nhiều component cùng key chỉ tạo một request.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Dùng TanStack Query để">Tải, cache và làm mới dữ liệu từ server</td><td data-l="Dùng Zustand để">Giữ state của giao diện: giỏ hàng, bộ lọc, theme</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Đọc dữ liệu</h2>
-<section class="lesson"><h2>useQuery</h2><p>Khai báo <code>queryKey</code> để đặt tên cho dữ liệu và <code>queryFn</code> để tải nó. Thư viện trả về sẵn trạng thái đang tải, lỗi và dữ liệu. <code>fetch</code> không tự báo lỗi khi server trả 404 hay 500, nên phải tự kiểm tra <code>res.ok</code>.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">QueryClient</i>, <i class="t">QueryClientProvider</i>, useQuery } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+  <section class="lesson"><h2>useQuery</h2><p>Khai báo <code>queryKey</code> để đặt tên cho dữ liệu và <code>queryFn</code> để tải nó. Thư viện trả về sẵn trạng thái đang tải, lỗi và dữ liệu. <code>fetch</code> không tự báo lỗi khi server trả 404 hay 500, nên phải tự kiểm tra <code>res.ok</code>.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">QueryClient</i>, <i class="t">QueryClientProvider</i>, useQuery } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
 <i class="k">const</i> client = <i class="k">new</i> <i class="f">QueryClient</i>();
 <i class="k">function</i> <i class="f">Posts</i>() {
   <i class="k">const</i> { data, error, isPending } = <i class="f">useQuery</i>({
@@ -83,7 +85,7 @@ console.<i class="f">log</i>(<i class="s">"staleTime 1 phút:"</i>, calls);
 console.<i class="f">log</i>(<i class="s">"staleTime 0:"</i>, calls);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>staleTime 1 phút: 1
 staleTime 0: 2</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Ghi dữ liệu</h2>
-<section class="lesson"><h2>useMutation và invalidate</h2><p><code>useMutation</code> dùng cho thêm, sửa, xóa. Ghi xong thì gọi <code>invalidateQueries</code> để các query liên quan tự tải lại, không phải sửa danh sách bằng tay. <code>["posts"]</code> khớp với mọi key bắt đầu bằng <code>posts</code>.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { useMutation, useQueryClient } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
+  <section class="lesson"><h2>useMutation và invalidate</h2><p><code>useMutation</code> dùng cho thêm, sửa, xóa. Ghi xong thì gọi <code>invalidateQueries</code> để các query liên quan tự tải lại, không phải sửa danh sách bằng tay. <code>["posts"]</code> khớp với mọi key bắt đầu bằng <code>posts</code>.</p><figure><figcaption>TanStack Query</figcaption><pre tabindex="0"><code><i class="k">import</i> { useMutation, useQueryClient } <i class="k">from</i> <i class="s">"@tanstack/react-query"</i>;
 <i class="k">function</i> <i class="f">AddPost</i>() {
   <i class="k">const</i> client = <i class="f">useQueryClient</i>();
   <i class="k">const</i> add = <i class="f">useMutation</i>({

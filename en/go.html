@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go | Tech map</title>
+  <meta name="description" content="Google's simple language for servers that handle many users at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/go.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/go.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/go.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Go | Tech map">
+  <meta property="og:description" content="Google's simple language for servers that handle many users at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/go.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Go</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Go</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/go/go-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゴー</p>
+      <p class="lead">Google's simple language for servers that handle many users at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-go">Open this station on the tech map</a> <a href="../ga/go.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Compiles ahead of time to a static binary, with CSP-style concurrency through goroutines and channels on an M:N scheduler. The concurrent GC favours low latency.</p>
+      <section><h2>History</h2><p>Robert Griesemer, Rob Pike and Ken Thompson, co-creator of Unix, started it at Google in 2007, tired of waiting for C++ builds. Open-sourced in 2009, 1.0 in 2012, generics in 2022. The compiler began in C and has been written in Go since version 1.5.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>A first program; Variables and types; Strings, bytes, runes</p></li><li><a class="" href="#chuong-2">Conditions and loops</a><p>if and switch; for</p></li><li><a class="" href="#chuong-3">Data</a><p>Slices; Maps; Structs and methods; Pointers; Slice traps; slices and maps; Embedding instead of inheritance; Numbered constants with iota</p></li><li><a class="" href="#chuong-4">Functions, interfaces, errors</a><p>Functions and defer; Interfaces; Error handling; Generics; errors.Is and errors.As; Writing your own range sequence; A nil interface that isn't nil</p></li><li><a class="" href="#chuong-5">Concurrency</a><p>Goroutines and channels; WaitGroup and Mutex; select and context; Worker pool; Safe counting with atomic and Once</p></li><li><a class="" href="#chuong-6">In real projects</a><p>Modules and the go command; JSON; An HTTP server; Testing; Reading lines, building strings; Embedding files in the program</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Web, API</dt><dd>The built-in net/http is enough for many projects. Gin, Echo and chi add routing and middleware.</dd></div><div><dt>Database</dt><dd>pgx for PostgreSQL, sqlc to generate code from SQL, GORM as an ORM.</dd></div><div><dt>CLI</dt><dd>Cobra for subcommands, Bubble Tea for terminal interfaces.</dd></div><div><dt>Infrastructure</dt><dd>Docker, Kubernetes, Terraform and Prometheus are all written in Go.</dd></div><div><dt>Code quality</dt><dd>gofmt and go vet are built in; golangci-lint bundles many checkers.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A goroutine is a very light thread managed by Go's runtime, starting with a stack of a few KB. The scheduler multiplexes many goroutines onto few OS threads. Goroutines exchange data through channels. The GC runs concurrently, so pauses are very short.</p></section>
+      <section><h2>In practice</h2><p>A common bug is a goroutine leak: one waits forever because nobody closes the channel or cancels the context. Pass context.Context to I/O operations and run tests with -race.</p></section>
+      <section><h2>Example</h2><figure><figcaption>main.go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> <i class="s">"net/http"</i>
+<i class="k">func</i> <i class="f">main</i>() {
+	http.<i class="f">HandleFunc</i>(<i class="s">"/"</i>, <i class="f">func</i>(w http.<i class="t">ResponseWriter</i>, r *http.<i class="t">Request</i>) {
+		w.<i class="f">Write</i>([]<i class="f">byte</i>(<i class="s">"hello"</i>))
+	})
+	http.<i class="f">ListenAndServe</i>(<i class="s">"127.0.0.1:8080"</i>, <i class="k">nil</i>)
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Network services, high-load APIs, CLIs and cloud-native infrastructure.</dd></div><div><dt>Avoid it when</dt><dd>ML, GUIs, or systems that can't tolerate a GC.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Lightweight goroutines built into the language</li><li>Static binaries with easy cross-compilation</li><li>Fast compiles and standard tooling</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Repetitive if err != nil handling</li><li>Simple type system without sum types</li><li>GC overhead</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiled, statically typed language</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>goroutine, channel, CSP, garbage collection, static binary, interface, cross-compilation, go modules</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://go.dev" target="_blank" rel="noopener">go.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="gin.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>11</b></span><span>Gin</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Go when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="java.html"><span class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></th>
+        <td data-l="Pick Go when">You write small services with compact binaries, fast startup and a small language</td><td data-l="Pick Java when">You build large business systems on Spring, JVM profilers and long-lived libraries</td></tr><tr><th scope="row"><a href="elixir.html"><span class="code" aria-hidden="true">N<b>26</b></span><span>Elixir</span></a></th>
+        <td data-l="Pick Go when">You need raw compute speed, single-binary deploys and easy hiring</td><td data-l="Pick Elixir when">You hold huge numbers of live connections and want supervision to recover from faults</td></tr><tr><th scope="row"><a href="erlang.html"><span class="code" aria-hidden="true">N<b>27</b></span><span>Erlang</span></a></th>
+        <td data-l="Pick Go when">You want small binaries and easy hiring</td><td data-l="Pick Erlang when">You need self-healing and nonstop running</td></tr><tr><th scope="row"><a href="csharp.html"><span class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></th>
+        <td data-l="Pick Go when">You write infrastructure tools, CLIs and services in small containers</td><td data-l="Pick C# when">You build ASP.NET Core backends, Windows apps or Unity games</td></tr><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick Go when">You run highly concurrent services and want a single binary with low memory use</td><td data-l="Pick Python when">You do machine learning, data analysis or prototypes</td></tr><tr><th scope="row"><a href="typescript.html"><span class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></th>
+        <td data-l="Pick Go when">The service must use many CPU cores, start fast and stay light on memory</td><td data-l="Pick TypeScript when">Frontend and backend share types and the work is mostly I/O</td></tr><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Pick Go when">You want fast development and compile times, and a garbage collector is acceptable</td><td data-l="Pick Rust when">GC pauses are unacceptable and you need control over every byte</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>A first program</h2><p>Files belong to a <code>package</code>, and a program starts at <code>main</code> in <code>package main</code>. <code>go run</code> tries it out and <code>go build</code> produces a single executable that needs nothing else on the server. Unused imports and variables are compile errors. Later examples leave out the <code>package</code> and <code>import</code> lines.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> <i class="s">"fmt"</i>
+<i class="k">func</i> <i class="f">main</i>() {
+	name := <i class="s">"Go"</i>
+	fmt.<i class="f">Println</i>(<i class="s">"Hello"</i>, name)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Go</samp></pre></figure></section><section class="lesson"><h2>Variables and types</h2><p><code>:=</code> declares and infers the type, inside functions only. Unassigned variables hold a zero value: <code>0</code>, <code>""</code>, <code>false</code> or <code>nil</code>. Go never converts types for you, not even between <code>int</code> and <code>float64</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">Max</i> = <i class="n">100</i>
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">var</i> count <i class="k">int</i>
+	<i class="k">var</i> name <i class="k">string</i>
+	x, y := <i class="n">7</i>, <i class="n">2</i>
+	fmt.<i class="f">Println</i>(count, name == <i class="s">""</i>, x/y, <i class="f">float64</i>(x)/<i class="f">float64</i>(y), x%y)
+	x, y = y, x
+	fmt.<i class="f">Printf</i>(<i class="s">"%d %d %T %v\n"</i>, x, y, <i class="n">3.5</i>, <i class="t">Max</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 true 3 3.5 1
+2 7 float64 100</samp></pre></figure></section><section class="lesson"><h2>Strings, bytes, runes</h2><p>A string is an immutable run of UTF-8 bytes. <code>len</code> counts bytes, not characters. <code>range</code> yields <code>rune</code>s, each a Unicode code point. The <code>strings</code> package has helpers and <code>strconv</code> converts numbers.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+	s := <i class="s">"Hà Nội"</i>
+	fmt.<i class="f">Println</i>(<i class="f">len</i>(s), <i class="f">len</i>([]<i class="f">rune</i>(s)), s[:<i class="n">1</i>])
+	fmt.<i class="f">Println</i>(strings.<i class="f">ToUpper</i>(s), strings.<i class="f">Split</i>(<i class="s">"a,b,c"</i>, <i class="s">","</i>), strings.<i class="f">Contains</i>(s, <i class="s">"Nội"</i>))
+	n, err := strconv.<i class="f">Atoi</i>(<i class="s">"4x"</i>)
+	fmt.<i class="f">Println</i>(n, err)
+	<i class="k">var</i> b strings.<i class="t">Builder</i>
+	<i class="k">for</i> i := <i class="k">range</i> <i class="n">3</i> {
+		fmt.<i class="f">Fprintf</i>(&amp;b, <i class="s">"%d;"</i>, i)
+	}
+	fmt.<i class="f">Println</i>(b.<i class="f">String</i>())
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>9 6 H
+HÀ NỘI [a b c] true
+0 strconv.Atoi: parsing "4x": invalid syntax
+0;1;2;</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions and loops</h2>
+  <section class="lesson"><h2>if and switch</h2><p>No parentheses around conditions, and braces are required. <code>if</code> can include a short statement whose variable lives only in that block. <code>switch</code> doesn't fall through, and with no value it replaces an if-else chain.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">grade</i>(score <i class="k">int</i>) <i class="k">string</i> {
+	<i class="k">switch</i> {
+	<i class="k">case</i> score >= <i class="n">80</i>:
+		<i class="k">return</i> <i class="s">"A"</i>
+	<i class="k">case</i> score >= <i class="n">65</i>:
+		<i class="k">return</i> <i class="s">"B"</i>
+	<i class="k">default</i>:
+		<i class="k">return</i> <i class="s">"C"</i>
+	}
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">if</i> g := <i class="f">grade</i>(<i class="n">72</i>); g != <i class="s">"C"</i> {
+		fmt.<i class="f">Println</i>(<i class="s">"pass"</i>, g)
+	}
+	<i class="k">switch</i> day := <i class="s">"SAT"</i>; day {
+	<i class="k">case</i> <i class="s">"SAT"</i>, <i class="s">"SUN"</i>:
+		fmt.<i class="f">Println</i>(<i class="s">"rest"</i>)
+	}
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>pass B
+rest</samp></pre></figure></section><section class="lesson"><h2>for</h2><p>Go has a single loop keyword, <code>for</code>: the full form, a condition-only form like <code>while</code>, an infinite one, and <code>range</code>. Since Go 1.22 you can <code>range</code> over an integer, and each iteration gets its own variable.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">for</i> i := <i class="n">0</i>; i &lt; <i class="n">3</i>; i++ {
+		fmt.<i class="f">Print</i>(i, <i class="s">" "</i>)
+	}
+	<i class="k">for</i> i, v := <i class="k">range</i> []<i class="k">string</i>{<i class="s">"a"</i>, <i class="s">"b"</i>} {
+		fmt.<i class="f">Print</i>(i, v, <i class="s">" "</i>)
+	}
+	n, steps := <i class="n">27</i>, <i class="n">0</i>
+	<i class="k">for</i> n != <i class="n">1</i> {
+		<i class="k">if</i> n%<i class="n">2</i> == <i class="n">0</i> {
+			n /= <i class="n">2</i>
+		} <i class="k">else</i> {
+			n = <i class="n">3</i>*n + <i class="n">1</i>
+		}
+		steps++
+	}
+	fmt.<i class="f">Println</i>(steps)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1 2 0a 1b 111</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Data</h2>
+  <section class="lesson"><h2>Slices</h2><p>A slice is a window onto an array: a pointer, a length and a capacity. <code>append</code> returns a new slice, so assign it back. Slicing copies nothing, so editing the part edits the original; use <code>slices.Clone</code> for a separate copy.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+	nums := []<i class="k">int</i>{<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
+	nums = <i class="f">append</i>(nums, <i class="n">5</i>)
+	part := nums[<i class="n">1</i>:<i class="n">3</i>]
+	part[<i class="n">0</i>] = <i class="n">99</i>
+	fmt.<i class="f">Println</i>(nums, part, <i class="f">len</i>(part), <i class="f">cap</i>(part))
+	own := slices.<i class="f">Clone</i>(nums)
+	slices.<i class="f">Sort</i>(own)
+	fmt.<i class="f">Println</i>(own, nums[<i class="n">0</i>], slices.<i class="f">Contains</i>(own, <i class="n">5</i>))
+	buf := <i class="f">make</i>([]<i class="k">int</i>, <i class="n">0</i>, <i class="n">10</i>) <i class="c">// length 0, capacity 10</i>
+	fmt.<i class="f">Println</i>(<i class="f">len</i>(buf), <i class="f">cap</i>(buf))
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[3 99 2 5] [99 2] 2 5
+[2 3 5 99] 3 true
+0 10</samp></pre></figure></section><section class="lesson"><h2>Maps</h2><p>A missing key returns the zero value; use the two-variable form to know whether it exists. Map iteration order is random, so sort the keys if you need it fixed. Writing to a <code>nil</code> map panics.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+	count := <i class="k">map</i>[<i class="k">string</i>]<i class="k">int</i>{}
+	<i class="k">for</i> _, w := <i class="k">range</i> strings.<i class="f">Fields</i>(<i class="s">"to be or not to be"</i>) {
+		count[w]++
+	}
+	v, ok := count[<i class="s">"xyz"</i>]
+	fmt.<i class="f">Println</i>(count[<i class="s">"to"</i>], v, ok, <i class="f">len</i>(count))
+	<i class="f">delete</i>(count, <i class="s">"or"</i>)
+	<i class="k">for</i> _, k := <i class="k">range</i> slices.<i class="f">Sorted</i>(maps.<i class="f">Keys</i>(count)) {
+		fmt.<i class="f">Print</i>(k, <i class="s">"="</i>, count[k], <i class="s">" "</i>)
+	}
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2 0 false 4
+be=2 not=1 to=2</samp></pre></figure></section><section class="lesson"><h2>Structs and methods</h2><p>Go has no classes. A method is a function attached to a type through a receiver. Only a pointer receiver <code>*T</code> can change the original. Capitalised names are visible to other packages, lower-case ones aren't. Embed structs to reuse code instead of inheriting.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Account</i> <i class="k">struct</i> {
+	<i class="t">Owner</i>   <i class="k">string</i>
+	balance <i class="k">int</i>
+}
+<i class="k">func</i> (a *<i class="t">Account</i>) <i class="f">Deposit</i>(n <i class="k">int</i>) { a.balance += n }
+<i class="k">func</i> (a <i class="t">Account</i>) <i class="f">Balance</i>() <i class="k">int</i>   { <i class="k">return</i> a.balance }
+<i class="k">type</i> <i class="t">Premium</i> <i class="k">struct</i> {
+	<i class="t">Account</i>
+	<i class="t">Level</i> <i class="k">int</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	p := <i class="t">Premium</i>{<i class="t">Account</i>{<i class="t">Owner</i>: <i class="s">"An"</i>}, <i class="n">3</i>}
+	p.<i class="f">Deposit</i>(<i class="n">50</i>)
+	fmt.<i class="f">Println</i>(p.<i class="t">Owner</i>, p.<i class="f">Balance</i>())
+	fmt.<i class="f">Printf</i>(<i class="s">"%+v\n"</i>, p)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An 50
+{Account:{Owner:An balance:50} Level:3}</samp></pre></figure></section><section class="lesson"><h2>Pointers</h2><p><code>&amp;</code> takes an address and <code>*</code> reads the value there. Arguments are always copied, so pass a pointer if a function should change your variable. There is no pointer arithmetic as in C, and the garbage collector frees memory.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">byValue</i>(n <i class="k">int</i>)    { n++ }
+<i class="k">func</i> <i class="f">byPointer</i>(n *<i class="k">int</i>) { *n++ }
+<i class="k">func</i> <i class="f">main</i>() {
+	x := <i class="n">1</i>
+	<i class="f">byValue</i>(x)
+	fmt.<i class="f">Println</i>(x)
+	<i class="f">byPointer</i>(&amp;x)
+	fmt.<i class="f">Println</i>(x)
+	<i class="k">var</i> p *<i class="k">int</i>
+	fmt.<i class="f">Println</i>(p == <i class="k">nil</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1
+2
+true</samp></pre></figure></section><section class="lesson"><h2>Slice traps</h2><p>Slicing copies nothing: both slices share one array, so changing one changes the other. <code>append</code> sometimes overwrites the other slice's data and sometimes makes a new array, depending on spare room. Use <code>slices.Clone</code> for a real copy.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"fmt"</i>
+	<i class="s">"slices"</i>
+)
+<i class="k">func</i> <i class="f">main</i>() {
+	all := []<i class="k">int</i>{<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>}
+	first := all[:<i class="n">2</i>]
+	first = <i class="f">append</i>(first, <i class="n">99</i>) <i class="c">// room left, so it overwrites all[2]</i>
+	fmt.<i class="f">Println</i>(all, first)
+	all = []<i class="k">int</i>{<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>}
+	safe := <i class="f">append</i>(slices.<i class="f">Clone</i>(all[:<i class="n">2</i>]), <i class="n">99</i>)
+	fmt.<i class="f">Println</i>(all, safe)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[1 2 99 4] [1 2 99]
+[1 2 3 4] [1 2 99]</samp></pre></figure></section><section class="lesson"><h2>slices and maps</h2><p>Two built-in packages replace loops people used to write: sorting, searching, removing duplicates, listing keys. A <code>map</code> is visited in random order, so for stable output take the keys and sort them.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"cmp"</i>
+	<i class="s">"fmt"</i>
+	<i class="s">"maps"</i>
+	<i class="s">"slices"</i>
+)
+<i class="k">type</i> <i class="t">Trip</i> <i class="k">struct</i> {
+	<i class="t">City</i> <i class="k">string</i>
+	<i class="t">Days</i> <i class="k">int</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	trips := []<i class="t">Trip</i>{{<i class="s">"Nara"</i>, <i class="n">1</i>}, {<i class="s">"Kyoto"</i>, <i class="n">3</i>}, {<i class="s">"Osaka"</i>, <i class="n">3</i>}}
+	slices.<i class="f">SortFunc</i>(trips, <i class="f">func</i>(a, b <i class="t">Trip</i>) <i class="k">int</i> {
+		<i class="k">return</i> cmp.<i class="f">Or</i>(cmp.<i class="f">Compare</i>(b.<i class="t">Days</i>, a.<i class="t">Days</i>), cmp.<i class="f">Compare</i>(a.<i class="t">City</i>, b.<i class="t">City</i>))
+	})
+	fmt.<i class="f">Println</i>(trips)
+	stock := <i class="k">map</i>[<i class="k">string</i>]<i class="k">int</i>{<i class="s">"pen"</i>: <i class="n">3</i>, <i class="s">"book"</i>: <i class="n">7</i>, <i class="s">"cup"</i>: <i class="n">0</i>}
+	fmt.<i class="f">Println</i>(slices.<i class="f">Sorted</i>(maps.<i class="f">Keys</i>(stock)))
+	nums := []<i class="k">int</i>{<i class="n">3</i>, <i class="n">1</i>, <i class="n">3</i>, <i class="n">2</i>, <i class="n">1</i>}
+	slices.<i class="f">Sort</i>(nums)
+	fmt.<i class="f">Println</i>(slices.<i class="f">Compact</i>(nums), slices.<i class="f">Contains</i>(nums, <i class="n">9</i>))
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[{Kyoto 3} {Osaka 3} {Nara 1}]
+[book cup pen]
+[1 2 3] false</samp></pre></figure></section><section class="lesson"><h2>Embedding instead of inheritance</h2><p>Go has no inheritance. Put one struct inside another without a field name and all its fields and methods are available directly. This means "has a", not "is a": an <code>Express</code> can't be passed where a <code>Train</code> is expected.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> <i class="s">"fmt"</i>
+<i class="k">type</i> <i class="t">Train</i> <i class="k">struct</i> {
+	<i class="t">Name</i>  <i class="k">string</i>
+	<i class="t">Speed</i> <i class="k">int</i>
+}
+<i class="k">func</i> (t <i class="t">Train</i>) <i class="f">Describe</i>() <i class="k">string</i> { <i class="k">return</i> fmt.<i class="f">Sprintf</i>(<i class="s">"%s at %d km/h"</i>, t.<i class="t">Name</i>, t.<i class="t">Speed</i>) }
+<i class="k">type</i> <i class="t">Express</i> <i class="k">struct</i> {
+	<i class="t">Train</i>
+	<i class="t">Stops</i> []<i class="k">string</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	e := <i class="t">Express</i>{<i class="t">Train</i>{<i class="s">"Nozomi"</i>, <i class="n">285</i>}, []<i class="k">string</i>{<i class="s">"Nagoya"</i>, <i class="s">"Kyoto"</i>}}
+	fmt.<i class="f">Println</i>(e.<i class="t">Name</i>, <i class="f">len</i>(e.<i class="t">Stops</i>))
+	fmt.<i class="f">Println</i>(e.<i class="f">Describe</i>())
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Nozomi 2
+Nozomi at 285 km/h</samp></pre></figure></section><section class="lesson"><h2>Numbered constants with iota</h2><p>Go has no <code>enum</code>. Instead you use your own type with <code>iota</code>, which counts by itself. Add a <code>String</code> method to print names rather than numbers. The compiler doesn't check that you covered every case.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> <i class="s">"fmt"</i>
+<i class="k">type</i> <i class="t">Status</i> <i class="k">int</i>
+<i class="k">const</i> (
+	<i class="t">New</i> <i class="t">Status</i> = iota
+	<i class="t">Paid</i>
+	<i class="t">Shipped</i>
+)
+<i class="k">func</i> (s <i class="t">Status</i>) <i class="f">String</i>() <i class="k">string</i> {
+	<i class="k">return</i> [...]<i class="k">string</i>{<i class="s">"new"</i>, <i class="s">"paid"</i>, <i class="s">"shipped"</i>}[s]
+}
+<i class="k">const</i> (
+	<i class="t">Read</i> = <i class="n">1</i> &lt;&lt; iota
+	<i class="t">Write</i>
+	<i class="t">Exec</i>
+)
+<i class="k">func</i> <i class="f">main</i>() {
+	fmt.<i class="f">Println</i>(<i class="t">Paid</i>, <i class="t">Shipped</i> > <i class="t">New</i>, <i class="f">int</i>(<i class="t">Shipped</i>))
+	fmt.<i class="f">Println</i>(<i class="t">Read</i>|<i class="t">Exec</i>, <i class="t">Read</i>|<i class="t">Write</i>|<i class="t">Exec</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>paid true 2
+5 7</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Functions, interfaces, errors</h2>
+  <section class="lesson"><h2>Functions and defer</h2><p>Functions can return several values and can be passed around. <code>defer</code> postpones a call until the function ends, in reverse order, usually to close a file or release a lock.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">divmod</i>(a, b <i class="k">int</i>) (<i class="k">int</i>, <i class="k">int</i>) { <i class="k">return</i> a / b, a % b }
+<i class="k">func</i> <i class="f">sum</i>(nums ...int) (total <i class="k">int</i>) {
+	<i class="k">for</i> _, n := <i class="k">range</i> nums {
+		total += n
+	}
+	<i class="k">return</i>
+}
+<i class="k">func</i> <i class="f">counter</i>() <i class="f">func</i>() <i class="k">int</i> {
+	n := <i class="n">0</i>
+	<i class="k">return</i> <i class="f">func</i>() <i class="k">int</i> { n++; <i class="k">return</i> n }
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">defer</i> fmt.<i class="f">Println</i>(<i class="s">"last"</i>)
+	<i class="k">defer</i> fmt.<i class="f">Println</i>(<i class="s">"second to last"</i>)
+	q, r := <i class="f">divmod</i>(<i class="n">7</i>, <i class="n">2</i>)
+	next := <i class="f">counter</i>()
+	fmt.<i class="f">Println</i>(q, r, <i class="f">sum</i>(<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>), <i class="f">next</i>(), <i class="f">next</i>())
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 1 6 1 2
+second to last
+last</samp></pre></figure></section><section class="lesson"><h2>Interfaces</h2><p>A type satisfies an interface automatically when it has the methods; nothing is declared. Keep interfaces small, one or two methods. Recover the concrete type with a type switch. <code>any</code> accepts every value.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Shape</i> <i class="k">interface</i>{ <i class="f">Area</i>() <i class="k">float64</i> }
+<i class="k">type</i> <i class="t">Square</i> <i class="k">struct</i>{ <i class="t">Side</i> <i class="k">float64</i> }
+<i class="k">type</i> <i class="t">Rect</i> <i class="k">struct</i>{ W, H <i class="k">float64</i> }
+<i class="k">func</i> (s <i class="t">Square</i>) <i class="f">Area</i>() <i class="k">float64</i> { <i class="k">return</i> s.<i class="t">Side</i> * s.<i class="t">Side</i> }
+<i class="k">func</i> (r <i class="t">Rect</i>) <i class="f">Area</i>() <i class="k">float64</i>   { <i class="k">return</i> r.W * r.H }
+<i class="k">func</i> (r <i class="t">Rect</i>) <i class="f">String</i>() <i class="k">string</i>  { <i class="k">return</i> fmt.<i class="f">Sprintf</i>(<i class="s">"%vx%v"</i>, r.W, r.H) }
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">for</i> _, s := <i class="k">range</i> []<i class="t">Shape</i>{<i class="t">Square</i>{<i class="n">2</i>}, <i class="t">Rect</i>{<i class="n">2</i>, <i class="n">3</i>}} {
+		<i class="k">switch</i> v := s.(<i class="k">type</i>) {
+		<i class="k">case</i> <i class="t">Square</i>:
+			fmt.<i class="f">Println</i>(<i class="s">"square"</i>, v.<i class="t">Side</i>, s.<i class="f">Area</i>())
+		<i class="k">case</i> fmt.<i class="t">Stringer</i>:
+			fmt.<i class="f">Println</i>(<i class="s">"printable"</i>, v, s.<i class="f">Area</i>())
+		}
+	}
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>square 2 4
+printable 2x3 6</samp></pre></figure></section><section class="lesson"><h2>Error handling</h2><p>Errors are ordinary return values, checked right after the call. <code>%w</code> wraps the cause with context. <code>errors.Is</code> compares with a known error and <code>errors.As</code> extracts a specific type. <code>panic</code> is only for programming mistakes.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">var</i> <i class="t">ErrNotFound</i> = errors.<i class="f">New</i>(<i class="s">"not found"</i>)
+<i class="k">func</i> <i class="f">find</i>(id <i class="k">int</i>) (<i class="k">string</i>, error) {
+	<i class="k">if</i> id != <i class="n">1</i> {
+		<i class="k">return</i> <i class="s">""</i>, fmt.<i class="f">Errorf</i>(<i class="s">"find user %d: %w"</i>, id, <i class="t">ErrNotFound</i>)
+	}
+	<i class="k">return</i> <i class="s">"An"</i>, <i class="k">nil</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">if</i> name, err := <i class="f">find</i>(<i class="n">1</i>); err == <i class="k">nil</i> {
+		fmt.<i class="f">Println</i>(name)
+	}
+	_, err := <i class="f">find</i>(<i class="n">7</i>)
+	fmt.<i class="f">Println</i>(err)
+	fmt.<i class="f">Println</i>(errors.<i class="f">Is</i>(err, <i class="t">ErrNotFound</i>))
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An
+find user 7: not found
+true</samp></pre></figure></section><section class="lesson"><h2>Generics</h2><p>Available since Go 1.18. Type parameters go in square brackets and constraints are interfaces. Use them for collection helpers and data structures; most Go code doesn't need them.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="t">Map</i>[T, U <i class="k">any</i>](list []T, f <i class="f">func</i>(T) U) []U {
+	out := <i class="f">make</i>([]U, <i class="n">0</i>, <i class="f">len</i>(list))
+	<i class="k">for</i> _, v := <i class="k">range</i> list {
+		out = <i class="f">append</i>(out, <i class="f">f</i>(v))
+	}
+	<i class="k">return</i> out
+}
+<i class="k">func</i> <i class="t">Largest</i>[T cmp.<i class="t">Ordered</i>](first T, rest ...T) T {
+	<i class="k">for</i> _, v := <i class="k">range</i> rest {
+		first = <i class="f">max</i>(first, v)
+	}
+	<i class="k">return</i> first
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	fmt.<i class="f">Println</i>(<i class="f">Map</i>([]<i class="k">int</i>{<i class="n">1</i>, <i class="n">2</i>}, <i class="f">func</i>(n <i class="k">int</i>) <i class="k">string</i> { <i class="k">return</i> fmt.<i class="f">Sprint</i>(n * <i class="n">10</i>) }))
+	fmt.<i class="f">Println</i>(<i class="f">Largest</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>), <i class="f">Largest</i>(<i class="s">"a"</i>, <i class="s">"c"</i>))
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[10 20]
+9 c</samp></pre></figure></section><section class="lesson"><h2>errors.Is and errors.As</h2><p>Wrap errors with <code>%w</code> to add context while keeping the original. <code>errors.Is</code> asks whether it is that error; <code>errors.As</code> pulls out a typed error so you can read its fields. Comparing error text breaks easily.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"errors"</i>
+	<i class="s">"fmt"</i>
+)
+<i class="k">var</i> <i class="t">ErrNotFound</i> = errors.<i class="f">New</i>(<i class="s">"not found"</i>)
+<i class="k">type</i> <i class="t">LimitError</i> <i class="k">struct</i>{ <i class="t">Max</i> <i class="k">int</i> }
+<i class="k">func</i> (e *<i class="t">LimitError</i>) <i class="f">Error</i>() <i class="k">string</i> { <i class="k">return</i> fmt.<i class="f">Sprintf</i>(<i class="s">"limit is %d"</i>, e.<i class="t">Max</i>) }
+<i class="k">func</i> <i class="f">find</i>(id <i class="k">int</i>) error {
+	<i class="k">switch</i> {
+	<i class="k">case</i> id > <i class="n">100</i>:
+		<i class="k">return</i> fmt.<i class="f">Errorf</i>(<i class="s">"find %d: %w"</i>, id, &amp;<i class="t">LimitError</i>{<i class="n">100</i>})
+	<i class="k">case</i> id != <i class="n">1</i>:
+		<i class="k">return</i> fmt.<i class="f">Errorf</i>(<i class="s">"find %d: %w"</i>, id, <i class="t">ErrNotFound</i>)
+	}
+	<i class="k">return</i> <i class="k">nil</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	err := <i class="f">find</i>(<i class="n">7</i>)
+	fmt.<i class="f">Println</i>(err, errors.<i class="f">Is</i>(err, <i class="t">ErrNotFound</i>))
+	<i class="k">var</i> limit *<i class="t">LimitError</i>
+	<i class="k">if</i> errors.<i class="f">As</i>(<i class="f">find</i>(<i class="n">500</i>), &amp;limit) {
+		fmt.<i class="f">Println</i>(<i class="s">"max"</i>, limit.<i class="t">Max</i>)
+	}
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>find 7: not found true
+max 100</samp></pre></figure></section><section class="lesson"><h2>Writing your own range sequence</h2><p>Since Go 1.23, a function that takes <code>yield</code> can be used with <code>range</code>. Items are produced one at a time, so endless sequences work. <code>yield</code> returns <code>false</code> when the loop stops early, and then you must <code>return</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"fmt"</i>
+	<i class="s">"iter"</i>
+)
+<i class="k">func</i> <i class="f">fibonacci</i>() iter.<i class="t">Seq</i>[<i class="k">int</i>] {
+	<i class="k">return</i> <i class="f">func</i>(<i class="k">yield</i> <i class="f">func</i>(<i class="k">int</i>) <i class="k">bool</i>) {
+		a, b := <i class="n">0</i>, <i class="n">1</i>
+		<i class="k">for</i> {
+			<i class="k">if</i> !<i class="f">yield</i>(a) {
+				<i class="k">return</i>
+			}
+			a, b = b, a+b
+		}
+	}
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">for</i> n := <i class="k">range</i> <i class="f">fibonacci</i>() {
+		<i class="k">if</i> n > <i class="n">50</i> {
+			<i class="k">break</i>
+		}
+		fmt.<i class="f">Print</i>(n, <i class="s">" "</i>)
+	}
+	fmt.<i class="f">Println</i>()
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1 1 2 3 5 8 13 21 34</samp></pre></figure></section><section class="lesson"><h2>A nil interface that isn't nil</h2><p>An interface holds two things: a type and a value. Put a <code>nil</code> pointer in it and the type is still there, so <code>err != nil</code> is true with no error at all. In a function that returns <code>error</code>, write <code>return nil</code> directly.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> <i class="s">"fmt"</i>
+<i class="k">type</i> <i class="t">MyError</i> <i class="k">struct</i>{}
+<i class="k">func</i> (*<i class="t">MyError</i>) <i class="f">Error</i>() <i class="k">string</i> { <i class="k">return</i> <i class="s">"failed"</i> }
+<i class="k">func</i> <i class="f">wrong</i>() error {
+	<i class="k">var</i> e *<i class="t">MyError</i> <i class="c">// nil</i>
+	<i class="k">return</i> e
+}
+<i class="k">func</i> <i class="f">right</i>() error { <i class="k">return</i> <i class="k">nil</i> }
+<i class="k">func</i> <i class="f">main</i>() {
+	fmt.<i class="f">Println</i>(<i class="f">wrong</i>() == <i class="k">nil</i>, <i class="f">right</i>() == <i class="k">nil</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>false true</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Concurrency</h2>
+  <section class="lesson"><h2>Goroutines and channels</h2><p><code>go f()</code> runs a function in a goroutine, far lighter than a thread. Channels move data between goroutines: a send waits for a receiver unless the channel is buffered. The sender closes the channel to signal the end.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">produce</i>(n <i class="k">int</i>, out <i class="k">chan</i>&lt;- <i class="k">int</i>) {
+	<i class="k">for</i> i := <i class="k">range</i> n {
+		out &lt;- i * i
+	}
+	<i class="f">close</i>(out)
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	ch := <i class="f">make</i>(<i class="k">chan</i> <i class="k">int</i>)
+	<i class="k">go</i> <i class="f">produce</i>(<i class="n">4</i>, ch)
+	<i class="k">for</i> v := <i class="k">range</i> ch {
+		fmt.<i class="f">Print</i>(v, <i class="s">" "</i>)
+	}
+	v, ok := &lt;-ch
+	fmt.<i class="f">Println</i>(v, ok)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1 4 9 0 false</samp></pre></figure></section><section class="lesson"><h2>WaitGroup and Mutex</h2><p><code>WaitGroup</code> waits for a group of goroutines; since Go 1.25 there is the shorter <code>wg.Go</code>. <code>Mutex</code> protects shared data. Run tests with <code>go test -race</code> to detect goroutines racing on a variable.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">var</i> wg sync.<i class="t">WaitGroup</i>
+	<i class="k">var</i> mu sync.<i class="t">Mutex</i>
+	total := <i class="n">0</i>
+	<i class="k">for</i> i := <i class="k">range</i> <i class="n">100</i> {
+		wg.<i class="f">Go</i>(<i class="f">func</i>() {
+			mu.<i class="f">Lock</i>()
+			<i class="k">defer</i> mu.<i class="f">Unlock</i>()
+			total += i
+		})
+	}
+	wg.<i class="f">Wait</i>()
+	fmt.<i class="f">Println</i>(total)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>4950</samp></pre></figure></section><section class="lesson"><h2>select and context</h2><p><code>select</code> waits on several channels and runs whichever is ready first. <code>context</code> carries cancellation and deadlines through your functions, always as the first parameter. A goroutine with no way out leaks.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">slow</i>(ctx context.<i class="t">Context</i>) error {
+	<i class="k">select</i> {
+	<i class="k">case</i> &lt;-time.<i class="f">After</i>(<i class="n">5</i> * time.<i class="t">Second</i>):
+		<i class="k">return</i> <i class="k">nil</i>
+	<i class="k">case</i> &lt;-ctx.<i class="f">Done</i>():
+		<i class="k">return</i> ctx.<i class="f">Err</i>()
+	}
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	ctx, cancel := context.<i class="f">WithTimeout</i>(context.<i class="f">Background</i>(), <i class="n">30</i>*time.<i class="t">Millisecond</i>)
+	<i class="k">defer</i> <i class="f">cancel</i>()
+	fmt.<i class="f">Println</i>(<i class="f">slow</i>(ctx))
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>context deadline exceeded</samp></pre></figure></section><section class="lesson"><h2>Worker pool</h2><p>A few goroutines take jobs from one channel, so the number running at once is always limited. Close the jobs channel to tell workers there is no more, and close the results channel only after they all finish. <code>wg.Go</code> needs Go 1.25; older versions use <code>wg.Add</code> and <code>wg.Done</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"fmt"</i>
+	<i class="s">"sync"</i>
+)
+<i class="k">func</i> <i class="f">main</i>() {
+	jobs, results := <i class="f">make</i>(<i class="k">chan</i> <i class="k">int</i>), <i class="f">make</i>(<i class="k">chan</i> <i class="k">int</i>)
+	<i class="k">var</i> wg sync.<i class="t">WaitGroup</i>
+	<i class="k">for</i> <i class="k">range</i> <i class="n">3</i> {
+		wg.<i class="f">Go</i>(<i class="f">func</i>() {
+			<i class="k">for</i> n := <i class="k">range</i> jobs {
+				results &lt;- n * n
+			}
+		})
+	}
+	<i class="k">go</i> <i class="f">func</i>() {
+		<i class="k">for</i> n := <i class="k">range</i> <i class="n">10</i> {
+			jobs &lt;- n
+		}
+		<i class="f">close</i>(jobs)
+		wg.<i class="f">Wait</i>()
+		<i class="f">close</i>(results)
+	}()
+	sum := <i class="n">0</i>
+	<i class="k">for</i> r := <i class="k">range</i> results {
+		sum += r
+	}
+	fmt.<i class="f">Println</i>(sum)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>285</samp></pre></figure></section><section class="lesson"><h2>Safe counting with atomic and Once</h2><p>For one shared number, <code>atomic</code> is simpler than a <code>Mutex</code>. <code>sync.OnceValue</code> makes sure setup runs only once even when many goroutines call it. Run tests with <code>go test -race</code> and Go finds races for you.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"fmt"</i>
+	<i class="s">"sync"</i>
+	<i class="s">"sync/atomic"</i>
+)
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">var</i> loads, hits atomic.<i class="t">Int64</i>
+	config := sync.<i class="f">OnceValue</i>(<i class="f">func</i>() <i class="k">string</i> {
+		loads.<i class="f">Add</i>(<i class="n">1</i>)
+		<i class="k">return</i> <i class="s">"ready"</i>
+	})
+	<i class="k">var</i> wg sync.<i class="t">WaitGroup</i>
+	<i class="k">for</i> <i class="k">range</i> <i class="n">1000</i> {
+		wg.<i class="f">Go</i>(<i class="f">func</i>() {
+			<i class="k">if</i> <i class="f">config</i>() == <i class="s">"ready"</i> {
+				hits.<i class="f">Add</i>(<i class="n">1</i>)
+			}
+		})
+	}
+	wg.<i class="f">Wait</i>()
+	fmt.<i class="f">Println</i>(loads.<i class="f">Load</i>(), hits.<i class="f">Load</i>())
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1 1000</samp></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chapter 6: In real projects</h2>
+  <section class="lesson"><h2>Modules and the go command</h2><p><code>go.mod</code> declares the module name and libraries, <code>go.sum</code> records checksums, and both are committed. Every tool is part of the <code>go</code> command, including formatting and tests. Only your own module can import from an <code>internal</code> directory.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>go mod init example.com/app
+go get github.com/jackc/pgx/v5
+go mod tidy
+gofmt -w .
+go vet ./...
+GOOS=linux GOARCH=arm64 go build -o app ./cmd/app</code></pre></figure></section><section class="lesson"><h2>JSON</h2><p>Only capitalised fields are exported to JSON. Tags set the key name, and <code>omitempty</code> skips empty values.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">User</i> <i class="k">struct</i> {
+	<i class="t">Name</i>  <i class="k">string</i> <i class="s">`json:"name"`</i>
+	<i class="t">Email</i> <i class="k">string</i> <i class="s">`json:"email,omitempty"`</i>
+	age   <i class="k">int</i>
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	out, _ := json.<i class="f">Marshal</i>(<i class="t">User</i>{<i class="t">Name</i>: <i class="s">"An"</i>, age: <i class="n">20</i>})
+	fmt.<i class="f">Println</i>(<i class="f">string</i>(out))
+	<i class="k">var</i> u <i class="t">User</i>
+	err := json.<i class="f">Unmarshal</i>([]<i class="f">byte</i>(<i class="s">`{"name":"Binh","email":"b@example.com"}`</i>), &amp;u)
+	fmt.<i class="f">Println</i>(u.<i class="t">Name</i>, u.<i class="t">Email</i>, err)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{"name":"An"}
+Binh b@example.com &lt;nil></samp></pre></figure></section><section class="lesson"><h2>An HTTP server</h2><p>The standard library is enough for an API: since Go 1.22 the router understands methods and path parameters. Each request runs in its own goroutine. The example uses <code>httptest</code> to call it without opening a real port.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">routes</i>() http.<i class="t">Handler</i> {
+	mux := http.<i class="f">NewServeMux</i>()
+	mux.<i class="f">HandleFunc</i>(<i class="s">"GET /users/{id}"</i>, <i class="f">func</i>(w http.<i class="t">ResponseWriter</i>, r *http.<i class="t">Request</i>) {
+		w.<i class="f">Header</i>().<i class="f">Set</i>(<i class="s">"Content-Type"</i>, <i class="s">"application/json"</i>)
+		json.<i class="f">NewEncoder</i>(w).<i class="f">Encode</i>(<i class="k">map</i>[<i class="k">string</i>]<i class="k">string</i>{<i class="s">"id"</i>: r.<i class="f">PathValue</i>(<i class="s">"id"</i>)})
+	})
+	<i class="k">return</i> mux
+}
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="c">// real server: http.ListenAndServe(":8080", routes())</i>
+	rec := httptest.<i class="f">NewRecorder</i>()
+	<i class="f">routes</i>().<i class="f">ServeHTTP</i>(rec, httptest.<i class="f">NewRequest</i>(<i class="s">"GET"</i>, <i class="s">"/users/7"</i>, <i class="k">nil</i>))
+	fmt.<i class="f">Print</i>(rec.<i class="t">Code</i>, <i class="s">" "</i>, rec.<i class="t">Body</i>)
+	rec = httptest.<i class="f">NewRecorder</i>()
+	<i class="f">routes</i>().<i class="f">ServeHTTP</i>(rec, httptest.<i class="f">NewRequest</i>(<i class="s">"POST"</i>, <i class="s">"/users/7"</i>, <i class="k">nil</i>))
+	fmt.<i class="f">Println</i>(rec.<i class="t">Code</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>200 {"id":"7"}
+405</samp></pre></figure></section><section class="lesson"><h2>Testing</h2><p>Files end in <code>_test.go</code> and functions start with <code>Test</code>. The usual style is a table test: a list of cases, each run with <code>t.Run</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">TestSlug</i>(t *testing.T) {
+	cases := <i class="k">map</i>[<i class="k">string</i>]<i class="k">string</i>{
+		<i class="s">"Hello World"</i>: <i class="s">"hello-world"</i>,
+		<i class="s">"  a  b "</i>:     <i class="s">"a-b"</i>,
+	}
+	<i class="k">for</i> <i class="k">in</i>, want := <i class="k">range</i> cases {
+		t.<i class="f">Run</i>(<i class="k">in</i>, <i class="f">func</i>(t *testing.T) {
+			<i class="k">if</i> got := <i class="f">Slug</i>(<i class="k">in</i>); got != want {
+				t.<i class="f">Errorf</i>(<i class="s">"Slug(%q) = %q, want %q"</i>, <i class="k">in</i>, got, want)
+			}
+		})
+	}
+}</code></pre></figure></section><section class="lesson"><h2>Reading lines, building strings</h2><p><code>bufio.Scanner</code> reads line by line, so big files use little memory; check <code>Err</code> after the loop. Anything with <code>Read</code> works: files, network, strings. To join many strings use <code>strings.Builder</code>, because <code>+=</code> copies everything each time.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"bufio"</i>
+	<i class="s">"fmt"</i>
+	<i class="s">"strings"</i>
+)
+<i class="k">func</i> <i class="f">main</i>() {
+	input := strings.<i class="f">NewReader</i>(<i class="s">"GET /home 200\nGET /x 404\nPOST /login 200\n"</i>)
+	count := <i class="k">map</i>[<i class="k">string</i>]<i class="k">int</i>{}
+	<i class="k">var</i> out strings.<i class="t">Builder</i>
+	scanner := bufio.<i class="f">NewScanner</i>(input)
+	<i class="k">for</i> scanner.<i class="f">Scan</i>() {
+		f := strings.<i class="f">Fields</i>(scanner.<i class="f">Text</i>())
+		count[f[<i class="n">2</i>]]++
+		fmt.<i class="f">Fprintf</i>(&amp;out, <i class="s">"%-6s|"</i>, f[<i class="n">1</i>])
+	}
+	<i class="k">if</i> err := scanner.<i class="f">Err</i>(); err != <i class="k">nil</i> {
+		<i class="f">panic</i>(err)
+	}
+	fmt.<i class="f">Println</i>(count, out.<i class="f">String</i>())
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>map[200:2 404:1] /home |/x    |/login|</samp></pre></figure></section><section class="lesson"><h2>Embedding files in the program</h2><p>The <code>//go:embed</code> line puts files into the program at build time. A web server with its HTML and CSS becomes a single file you copy to the server and run. There must be no space after <code>//</code>.</p><figure><figcaption>Go</figcaption><pre tabindex="0"><code><i class="k">package</i> main
+<i class="k">import</i> (
+	<i class="s">"embed"</i>
+	<i class="s">"io/fs"</i>
+	<i class="s">"log"</i>
+	<i class="s">"net/http"</i>
+)
+<i class="c">//go:embed public</i>
+<i class="k">var</i> files embed.FS
+<i class="k">func</i> <i class="f">main</i>() {
+	<i class="k">public</i>, err := fs.<i class="f">Sub</i>(files, <i class="s">"public"</i>)
+	<i class="k">if</i> err != <i class="k">nil</i> {
+		log.<i class="f">Fatal</i>(err)
+	}
+	http.<i class="f">Handle</i>(<i class="s">"/"</i>, http.<i class="f">FileServer</i>(http.<i class="f">FS</i>(<i class="k">public</i>)))
+	log.<i class="f">Fatal</i>(http.<i class="f">ListenAndServe</i>(<i class="s">":8080"</i>, <i class="k">nil</i>))
+}</code></pre></figure></section>
+      <nav class="turn"><a href="perl.html">Previous station<b>Perl</b></a><a href="rust.html">Next station<b>Rust</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LM Studio | Tech map</title>
+  <meta name="description" content="An app with a window for downloading and chatting with AI on your own computer.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/lmstudio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lmstudio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lmstudio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="LM Studio | Tech map">
+  <meta property="og:description" content="An app with a window for downloading and chatting with AI on your own computer.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/lmstudio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">LM Studio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LM Studio</h1><img class="logo" src="../icons/lmstudio.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エルエムスタジオ</p>
+      <p class="lead">An app with a window for downloading and chatting with AI on your own computer.</p>
+<p class="open-app"><a href="../?lang=en#doc-lmstudio">Open this station on the tech map</a> <a href="../ga/lmstudio.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A graphical app for finding models, seeing whether they fit your machine, chatting and tuning parameters with sliders. It can start an OpenAI-compatible server and ships the lms command.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using LM Studio</a><p>Choosing a quantised version; From the terminal; Calling the server</p></li></ol></section>
+      <section><h2>How it works</h2><p>The app runs GGUF files with llama.cpp, plus MLX on a Mac. Each runtime is a separate package, so you can change versions without reinstalling the app.</p></section>
+      <section><h2>In practice</h2><p>One model comes in several quantised versions: Q4 is light, Q8 stays closer to the original. The server is only reachable from your own machine by default; think before opening it to the network.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>lms server start
+lms ps</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You're new to local models and want to try several in a graphical app.</dd></div><div><dt>Avoid it when</dt><dd>Headless servers or an open-source requirement: Ollama, llama.cpp.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy interface, no terminal needed</li><li>Compares quantised versions of a model</li><li>API server plus JS and Python SDKs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The main app is closed source</li><li>Uses more RAM than command-line tools</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Local LLM desktop app</dd></div><div><dt>License</dt><dd>Proprietary (lms CLI: MIT)</dd></div><div><dt>Technical keywords</dt><dd>GGUF, MLX, quantization, GPU offload, context length, lms, local server</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://lmstudio.ai/docs" target="_blank" rel="noopener">lmstudio.ai/docs</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="llamacpp.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick LM Studio when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Pick LM Studio when">You want a graphical app to find, compare and chat with models</td><td data-l="Pick Ollama when">You build apps on the API, like the command line or run a server</td></tr><tr><th scope="row"><a href="llamacpp.html"><span class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></th>
+        <td data-l="Pick LM Studio when">You like a graphical app and don't want to learn options</td><td data-l="Pick llama.cpp when">You need open source, in scripts or inside your own app</td></tr><tr><th scope="row"><a href="vllm.html"><span class="code" aria-hidden="true">L<b>31</b></span><span>vLLM</span></a></th>
+        <td data-l="Pick LM Studio when">You try models on a laptop</td><td data-l="Pick vLLM when">You serve a product with many requests per second</td></tr><tr><th scope="row"><a href="cherry-studio.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>17</b></span><span>Cherry Studio</span></a></th>
+        <td data-l="Pick LM Studio when">You only need to download and run models on your machine</td><td data-l="Pick Cherry Studio when">You want one interface for cloud and local models</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using LM Studio</h2>
+  <section class="lesson"><h2>Choosing a quantised version</h2><p>The file name tells you the bits. Q4_K_M is a good start. With VRAM to spare, move up to Q6 or Q8. Below Q4, quality drops noticeably.</p><figure><figcaption>LM Studio</figcaption><pre tabindex="0"><code>Q4_K_M   about 0.6 GB per billion parameters
+Q6_K     about 0.8 GB
+Q8_0     about 1.1 GB
+F16      about 2 GB</code></pre></figure></section><section class="lesson"><h2>From the terminal</h2><p>Open the app at least once before <code>lms</code> works. <code>--gpu</code> is the share to place on the graphics card.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>lms get              <i class="c"># search and download</i>
+lms ls
+lms load openai/gpt-oss-20b --gpu=max --context-length=<i class="n">16384</i> --identifier=<i class="s">"local"</i>
+lms server start</code></pre></figure></section><section class="lesson"><h2>Calling the server</h2><p>The server listens on port 1234. Watch the log to see the exact prompt sent to the model.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">1234</i>/v1/chat/completions \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d <i class="s">'{"model":"local","messages":[{"role":"user","content":"Hello"}]}'</i>
+lms log stream</code></pre></figure></section>
+      <nav class="turn"><a href="ollama.html">Previous station<b>Ollama</b></a><a href="llamacpp.html">Next station<b>llama.cpp</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>macOS | Bản đồ công nghệ</title>
   <meta name="description" content="Hệ điều hành của máy Mac, cần có để làm app iPhone.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/macos.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/macos.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/macos.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="macOS">
+  <meta property="og:title" content="macOS | Bản đồ công nghệ">
   <meta property="og:description" content="Hệ điều hành của máy Mac, cần có để làm app iPhone.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/macos.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>macOS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apple/apple-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">マックオーエス</p>
       <p class="lead">Hệ điều hành của máy Mac, cần có để làm app iPhone.</p>
-<p class="open-app"><a href="../#doc-macos">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-macos">Mở ga này trên bản đồ công nghệ</a> <a href="../en/macos.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kernel XNU với userland BSD, chứng nhận UNIX. Bắt buộc để build và ký app Apple bằng Xcode. App phân phối ngoài App Store cần Developer ID và notarization.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">macOS cho dev</a><p>Công cụ và khác biệt với Linux; Gatekeeper và quyền; launchd và thiết lập</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>macOS chạy trên kernel XNU với lớp Unix bên trên, nên phần lớn công cụ dòng lệnh quen thuộc đều có. App phát hành ngoài App Store cần ký bằng Developer ID và notarize để Gatekeeper cho mở.</p></section>
@@ -46,7 +48,7 @@ sed -i <i class="s">''</i> <i class="s">'s/old/new/'</i> file.txt     <i class="
         <td data-l="Chọn macOS khi">Cần Unix kèm phần mềm thương mại, hoặc build app iOS</td><td data-l="Chọn Linux (Ubuntu) khi">Muốn tùy biến, chạy trên phần cứng bất kỳ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: macOS cho dev</h2>
-<section class="lesson"><h2>Công cụ và khác biệt với Linux</h2><p>Command Line Tools cho <code>git</code>, <code>clang</code>. Lệnh trên macOS là bản BSD, ví dụ <code>sed -i</code> cần thêm tham số rỗng. Muốn giống Linux thì cài bản GNU qua Homebrew.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xcode-select --install
+  <section class="lesson"><h2>Công cụ và khác biệt với Linux</h2><p>Command Line Tools cho <code>git</code>, <code>clang</code>. Lệnh trên macOS là bản BSD, ví dụ <code>sed -i</code> cần thêm tham số rỗng. Muốn giống Linux thì cài bản GNU qua Homebrew.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xcode-select --install
 sed -i <i class="s">''</i> <i class="s">'s/old/new/g'</i> file.txt
 brew install coreutils gnu-sed
 lsof -nP -iTCP:<i class="n">3000</i> -sTCP:LISTEN</code></pre></figure></section><section class="lesson"><h2>Gatekeeper và quyền</h2><p>App tải về bị gắn cờ quarantine. Chỉ bỏ cờ với phần mềm bạn chắc về nguồn gốc. Terminal cần quyền Full Disk Access để đọc một số thư mục.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>xattr -l <i class="t">MyTool</i>.app

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pnpm | Tech map</title>
+  <meta name="description" content="Like npm, but faster and lighter on disk because projects share files.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pnpm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pnpm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pnpm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="pnpm | Tech map">
+  <meta property="og:description" content="Like npm, but faster and lighter on disk because projects share files.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pnpm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">pnpm</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pnpm</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pnpm/pnpm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ピーエヌピーエム</p>
+      <p class="lead">Like npm, but faster and lighter on disk because projects share files.</p>
+<p class="open-app"><a href="../?lang=en#doc-pnpm">Open this station on the tech map</a> <a href="../ga/pnpm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stores each package file once and hard-links it into node_modules. An isolated symlink layout prevents phantom dependencies. Strong workspace support.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using pnpm</a><p>How it differs from npm; Workspaces; Install scripts</p></li></ol></section>
+      <section><h2>npm, pnpm, Yarn, Bun: same job, which command</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">npm</th><th scope="col" class="mine">pnpm</th><th scope="col">Yarn</th><th scope="col">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Install everything</th><td data-l="npm"><code><span>npm</span> <span>install</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>install</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span></code></td><td data-l="Bun"><code><span>bun</span> <span>install</span></code></td></tr><tr><th scope="row">Add a library</th><td data-l="npm"><code><span>npm</span> <span>install</span> <span>zod</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>add</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>zod</span></code></td></tr><tr><th scope="row">Add for development only</th><td data-l="npm"><code><span>npm</span> <span>install</span> <span>-D</span> <span>vite</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>--dev</span> <span>vite</span></code></td></tr><tr><th scope="row">Remove a library</th><td data-l="npm"><code><span>npm</span> <span>uninstall</span> <span>zod</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>remove</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>remove</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>remove</span> <span>zod</span></code></td></tr><tr><th scope="row">Run a project script</th><td data-l="npm"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>run</span> <span>dev</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>run</span> <span>dev</span></code></td><td data-l="Bun"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Run a tool without adding it</th><td data-l="npm"><code><span>npx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code>, since Yarn 2</td><td data-l="Bun"><code><span>bunx</span> <span>cowsay</span> <span>hi</span></code></td></tr><tr><th scope="row">Install exactly the lock file, for CI</th><td data-l="npm"><code><span>npm</span> <span>ci</span></code></td><td data-l="pnpm" class="mine"><code><span>pnpm</span> <span>install</span> <span>--frozen-lockfile</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span> <span>--immutable</span></code>, since Yarn 2</td><td data-l="Bun"><code><span>bun</span> <span>ci</span></code></td></tr><tr><th scope="row">Lock file</th><td data-l="npm">package-lock.json</td><td data-l="pnpm" class="mine">pnpm-lock.yaml</td><td data-l="Yarn">yarn.lock</td><td data-l="Bun">bun.lock</td></tr></tbody>
+    </table></section>
+      <section><h2>How it works</h2><p>Each package file is stored once and hard-linked into node_modules. Symlinks build the true dependency tree, so code can only import packages declared in package.json.</p></section>
+      <section><h2>In practice</h2><p>A missing-module error after moving from npm usually means an undeclared dependency; add it to package.json. Don't keep both package-lock.json and pnpm-lock.yaml in one project.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>pnpm install
+pnpm add zod
+pnpm --filter web dev      <i class="c"># one package in a monorepo</i>
+pnpm install --frozen-lockfile</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Monorepos, many Node.js projects on one machine, and cached CI.</dd></div><div><dt>Avoid it when</dt><dd>Toolchains that rely on a flat node_modules.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Content-addressable store saves disk</li><li>Strict node_modules with no phantom dependencies</li><li>Filters and catalogs for monorepos</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Packages with undeclared dependencies break</li><li>Some tools handle symlinks badly</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript package manager</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>content-addressable store, hard link, symlink, workspace, monorepo, strict node_modules</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pnpm.io" target="_blank" rel="noopener">pnpm.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick pnpm when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="npm.html"><span class="code" aria-hidden="true">S<b>13</b></span><span>npm</span></a></th>
+        <td data-l="Pick pnpm when">You have a monorepo or many projects and want to save disk and block phantom dependencies</td><td data-l="Pick npm when">You want what ships with Node.js for a small project</td></tr><tr><th scope="row"><a href="yarn.html"><span class="code" aria-hidden="true">S<b>15</b></span><span>Yarn</span></a></th>
+        <td data-l="Pick pnpm when">You want a strict node_modules that tools still understand</td><td data-l="Pick Yarn when">You want to drop node_modules entirely with Plug'n'Play</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using pnpm</h2>
+  <section class="lesson"><h2>How it differs from npm</h2><p>Packages live in one store on disk and are linked into projects, which saves space. Code can import only declared packages, exposing missing dependencies.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pnpm add zod
+pnpm add -D vitest
+pnpm install --frozen-lockfile
+pnpm why react
+pnpm dlx create-vite</code></pre></figure></section><section class="lesson"><h2>Workspaces</h2><p>Declare a monorepo in <code>pnpm-workspace.yaml</code>. A <code>catalog</code> keeps one shared version across packages.</p><figure><figcaption>pnpm</figcaption><pre tabindex="0"><code>packages:
+  - <i class="s">"apps/*"</i>
+  - <i class="s">"packages/*"</i>
+catalog:
+  react: ^<i class="n">19.0.0</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pnpm --filter web dev
+pnpm --filter <i class="s">"./packages/*"</i> build
+pnpm -r test</code></pre></figure></section><section class="lesson"><h2>Install scripts</h2><p>Since version 10 pnpm doesn't run dependency install scripts unless you approve them, which reduces supply chain risk.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pnpm approve-builds
+pnpm store prune</code></pre></figure></section>
+      <nav class="turn"><a href="npm.html">Previous station<b>npm</b></a><a href="yarn.html">Next station<b>Yarn</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL | Tech map</title>
+  <meta name="description" content="How you ask a data store a question, such as the 10 customers who buy the most.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SQL | Tech map">
+  <meta property="og:description" content="How you ask a data store a question, such as the 10 customers who buy the most.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">SQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SQL</h1></div>
+      <p class="kana" lang="ja">エスキューエル</p>
+      <p class="lead">How you ask a data store a question, such as the 10 customers who buy the most.</p>
+<p class="open-app"><a href="../?lang=en#doc-sql">Open this station on the tech map</a> <a href="../ga/sql.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">You describe the data you want and the database works out how to get it. There is an ISO standard, but each database adds its own parts, called a dialect. PostgreSQL, MySQL, SQLite and BigQuery all use SQL.</p>
+      <section><h2>History</h2><p>Donald Chamberlin and Raymond Boyce designed it at IBM in 1974, based on Edgar Codd's relational model. It was first named SEQUEL. It became an ANSI standard in 1986 and an ISO standard in 1987.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Querying</a><p>Filtering and sorting; Joining tables and adding up; Comparing within each group; Changing data safely</p></li></ol></section>
+      <section><h2>How it works</h2><p>The database reads the statement, considers several ways to run it and picks the one it estimates as cheapest, called the query plan. An index lets it jump to the right rows without reading the whole table.</p></section>
+      <section><h2>In practice</h2><p>Always pass values as parameters, never by joining strings. For a slow query, look at EXPLAIN before adding an index. Try a SELECT with the same condition before an UPDATE or DELETE.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any app with a relational database, data analysis and reports.</dd></div><div><dt>Avoid it when</dt><dd>Writing a whole app's logic: use a general-purpose language.</dd></div><div><dt>Note</dt><dd>SQL: the language. MySQL, PostgreSQL, SQL Server: database software that uses it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Learn it once and use it with almost any database</li><li>Filter, join and sum in a few lines</li><li>Over 50 years old, so the knowledge lasts</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Every database differs slightly</li><li>Long queries are hard to read and test</li><li>Building statements by joining strings invites SQL injection</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Declarative query language</dd></div><div><dt>License</dt><dd>ISO/IEC 9075 standard</dd></div><div><dt>Technical keywords</dt><dd>SELECT, JOIN, GROUP BY, window function, CTE, DDL, DML, transaction, index, prepared statement, dialect</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.postgresql.org/docs/current/tutorial-sql.html" target="_blank" rel="noopener">www.postgresql.org/docs/current/tutorial-sql.html</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="spark.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a><a href="dbt.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>22</b></span><span>dbt</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SQL when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick SQL when">You filter and join data inside the database</td><td data-l="Pick Python when">You need many steps, API calls or charts</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Querying</h2>
+  <section class="lesson"><h2>Filtering and sorting</h2><p>A statement reads almost like English. <code>LIMIT</code> keeps results short while you experiment.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> name, price
+<i class="k">FROM</i> products
+<i class="k">WHERE</i> price &lt; <i class="n">200000</i> <i class="k">AND</i> stock > <i class="n">0</i>
+<i class="k">ORDER</i> <i class="k">BY</i> price DESC
+<i class="k">LIMIT</i> <i class="n">10</i>;</code></pre></figure></section><section class="lesson"><h2>Joining tables and adding up</h2><p><code>JOIN</code> matches rows of two tables by key. <code>LEFT JOIN</code> also keeps customers with no orders. <code>HAVING</code> filters after grouping.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> c.name, <i class="f">COUNT</i>(o.id) AS orders, <i class="f">SUM</i>(o.total) AS spent
+<i class="k">FROM</i> customers c
+<i class="k">JOIN</i> orders o <i class="k">ON</i> o.customer_id = c.id
+<i class="k">WHERE</i> o.created_at >= <i class="s">'2026-01-01'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> c.id, c.name
+HAVING <i class="f">SUM</i>(o.total) > <i class="n">1000000</i>
+<i class="k">ORDER</i> <i class="k">BY</i> spent DESC;</code></pre></figure></section><section class="lesson"><h2>Comparing within each group</h2><p>A window function works per group but keeps each row. Here it finds the dearest product in each category. <code>WITH</code> names a step in between.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code>WITH ranked AS (
+  <i class="k">SELECT</i> name, category, price,
+         <i class="f">ROW_NUMBER</i>() OVER (PARTITION <i class="k">BY</i> category <i class="k">ORDER</i> <i class="k">BY</i> price DESC) AS place
+  <i class="k">FROM</i> products
+)
+<i class="k">SELECT</i> name, category, price
+<i class="k">FROM</i> ranked
+<i class="k">WHERE</i> place = <i class="n">1</i>;</code></pre></figure></section><section class="lesson"><h2>Changing data safely</h2><p>Open a transaction, change, check, then <code>COMMIT</code>. If something looks wrong, <code>ROLLBACK</code> undoes it.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code>BEGIN;
+<i class="k">UPDATE</i> accounts <i class="k">SET</i> balance = balance - <i class="n">50000</i> <i class="k">WHERE</i> id = <i class="n">1</i>;
+<i class="k">UPDATE</i> accounts <i class="k">SET</i> balance = balance + <i class="n">50000</i> <i class="k">WHERE</i> id = <i class="n">2</i>;
+<i class="k">SELECT</i> id, balance <i class="k">FROM</i> accounts <i class="k">WHERE</i> id IN (<i class="n">1</i>, <i class="n">2</i>);
+COMMIT;</code></pre></figure></section>
+      <nav class="turn"><a href="wasm.html">Previous station<b>WebAssembly</b></a><a href="matlab.html">Next station<b>MATLAB</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH (OpenSSH) | Tech map</title>
+  <meta name="description" content="Type commands on another computer from your own, over an encrypted connection.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ssh.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ssh.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ssh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SSH (OpenSSH) | Tech map">
+  <meta property="og:description" content="Type commands on another computer from your own, over an encrypted connection.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ssh.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">SSH (OpenSSH)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SSH (OpenSSH)</h1><img class="logo" src="../icons/ssh.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスエスエイチ</p>
+      <p class="lead">Type commands on another computer from your own, over an encrypted connection.</p>
+<p class="open-app"><a href="../?lang=en#doc-ssh">Open this station on the tech map</a> <a href="../ga/ssh.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A remote shell protocol with host and public key authentication. One connection multiplexes shells, SFTP, port forwarding and agent forwarding.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SSH</a><p>Keys and config; Port forwarding; Hardening the server</p></li></ol></section>
+      <section><h2>How it works</h2><p>Both sides exchange keys to create an encrypted channel, and the client checks the server's host key against known_hosts. You then prove your identity with a private key; the server only holds the public key in authorized_keys.</p></section>
+      <section><h2>In practice</h2><p>A private key never leaves your machine and should have a passphrase. When changing sshd settings, keep the old session open and test a login in a new window first. Investigate host key change warnings rather than ignoring them.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
+ssh-copy-id deploy@server.example.com
+ssh deploy@server.example.com
+<i class="c"># reach a remote database through a tunnel</i>
+ssh -L <i class="n">5433</i>:<i class="n">127.0.0.1</i>:<i class="n">5432</i> deploy@server.example.com</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Server administration, tunnels to internal databases and Git over SSH.</dd></div><div><dt>Avoid it when</dt><dd>Repeated manual deployments: move to CI/CD or IaC.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Public key authentication with an encrypted channel</li><li>Tunnels through local, remote and dynamic port forwarding</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Key management and revocation get hard at scale</li><li>Public port 22 is brute-forced constantly</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Secure remote login protocol and client</dd></div><div><dt>License</dt><dd>BSD-style</dd></div><div><dt>Technical keywords</dt><dd>public key authentication, Ed25519, port forwarding, known_hosts, scp/sftp, ssh-agent, sshd</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.openssh.com" target="_blank" rel="noopener">www.openssh.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use SSH (OpenSSH) to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vps.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Use SSH (OpenSSH) to">Log in, run commands and copy files remotely</td><td data-l="Use VPS to">Have your own server to run the app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SSH</h2>
+  <section class="lesson"><h2>Keys and config</h2><p>Create an Ed25519 key with a passphrase and copy only the <code>.pub</code> part to servers. <code>~/.ssh/config</code> gives each host a short name.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
+ssh-copy-id deploy@<i class="n">203.0.113.10</i>
+ssh web</code></pre></figure><figure><figcaption>SSH (OpenSSH)</figcaption><pre tabindex="0"><code><i class="t">Host</i> web
+  <i class="t">HostName</i> <i class="n">203.0.113.10</i>
+  <i class="t">User</i> deploy
+  <i class="t">IdentityFile</i> ~/.ssh/id_ed25519
+  <i class="t">IdentitiesOnly</i> yes
+<i class="t">Host</i> db
+  <i class="t">HostName</i> <i class="n">10.0.0.5</i>
+  <i class="t">ProxyJump</i> web</code></pre></figure></section><section class="lesson"><h2>Port forwarding</h2><p><code>-L</code> brings a remote port to your machine, useful for a database that isn't exposed to the Internet. <code>-R</code> goes the other way.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh -N -L <i class="n">5433</i>:localhost:<i class="n">5432</i> web      <i class="c"># then psql -h localhost -p 5433</i>
+ssh -N -R <i class="n">8080</i>:localhost:<i class="n">3000</i> web
+rsync -avz --delete dist/ web:/srv/app/</code></pre></figure></section><section class="lesson"><h2>Hardening the server</h2><p>Turn off password and root logins. Keep one session open while reloading, so you still have a way in if the config is wrong.</p><figure><figcaption>SSH (OpenSSH)</figcaption><pre tabindex="0"><code><i class="c"># /etc/ssh/sshd_config.d/10-hardening.conf</i>
+<i class="t">PasswordAuthentication</i> no
+<i class="t">PermitRootLogin</i> no
+<i class="t">AllowUsers</i> deploy</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre></figure></section>
+      <nav class="turn"><a href="jq.html">Previous station<b>jq</b></a><a href="ripgrep.html">Next station<b>ripgrep (rg)</b></a></nav></div>
+</article>
+</body>
+</html>

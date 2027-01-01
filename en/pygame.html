@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pygame | Tech map</title>
+  <meta name="description" content="Write small games in Python.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pygame.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pygame.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pygame.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="pygame | Tech map">
+  <meta property="og:description" content="Write small games in Python.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pygame.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">pygame</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>pygame</h1></div>
+      <p class="kana" lang="ja">パイゲーム</p>
+      <p class="lead">Write small games in Python.</p>
+<p class="open-app"><a href="../?lang=en#doc-pygame">Open this station on the tech map</a> <a href="../ga/pygame.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A library for drawing, playing sound and reading the keyboard. You write the game loop yourself, so you see how games really work. Great for learning to program.</p>
+      <section><h2>History</h2><p>Pete Shinners wrote pygame in 2000. In 2023 a group of contributors forked it as pygame-ce.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using pygame</a><p>A moving square; Collisions; Text and sound</p></li></ol></section>
+      <section><h2>How it works</h2><p>It sits on SDL, written in C. Each loop reads keys, works out new positions, clears the screen, draws and flips the frame. About 60 times a second looks like movement.</p></section>
+      <section><h2>In practice</h2><p>Multiply speed by the time between frames so fast and slow machines behave alike. Call convert on loaded images for much faster drawing. Install only one of pygame and pygame-ce.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning through games, small games, trying ideas.</dd></div><div><dt>Avoid it when</dt><dd>Games to sell: Godot or Unity.</dd></div><div><dt>Note</dt><dd>pygame-ce is a community fork with steadier updates. The code is almost identical.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy for Python beginners</li><li>Many tutorials</li><li>Free</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow with many images</li><li>No editor, you build everything</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python 2D game library</dd></div><div><dt>License</dt><dd>LGPL-2.1</dd></div><div><dt>Technical keywords</dt><dd>game loop, Surface, Rect, blit, event, Clock, sprite, delta time, SDL, pygame-ce</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pyga.me/docs/" target="_blank" rel="noopener">pyga.me/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick pygame when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="raylib.html"><span class="code" aria-hidden="true">G<b>09</b></span><span>raylib</span></a></th>
+        <td data-l="Pick pygame when">You write Python</td><td data-l="Pick raylib when">You write C or C++ and want more speed</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick pygame when">Learning Python and writing the loop yourself</td><td data-l="Pick Godot when">Finishing a whole game with an editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using pygame</h2>
+  <section class="lesson"><h2>A moving square</h2><p>The four jobs of every game: read keys, update, draw, repeat.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install pygame-ce</code></pre></figure><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> pygame
+pygame.<i class="f">init</i>()
+screen = pygame.display.<i class="f">set_mode</i>((<i class="n">640</i>, <i class="n">360</i>))
+clock = pygame.time.<i class="f">Clock</i>()
+player = pygame.<i class="f">Rect</i>(<i class="n">300</i>, <i class="n">160</i>, <i class="n">40</i>, <i class="n">40</i>)
+speed = <i class="n">240</i>  <i class="c"># pixels per second</i>
+x = <i class="f">float</i>(player.x)
+running = <i class="k">True</i>
+<i class="k">while</i> running:
+    dt = clock.<i class="f">tick</i>(<i class="n">60</i>) / <i class="n">1000</i>
+    <i class="k">for</i> event <i class="k">in</i> pygame.event.<i class="f">get</i>():
+        <i class="k">if</i> event.type == pygame.QUIT:
+            running = <i class="k">False</i>
+    keys = pygame.key.<i class="f">get_pressed</i>()
+    x += (keys[pygame.K_RIGHT] - keys[pygame.K_LEFT]) * speed * dt
+    x = <i class="f">max</i>(<i class="n">0</i>, <i class="f">min</i>(x, <i class="n">600</i>))
+    player.x = <i class="f">round</i>(x)
+    screen.<i class="f">fill</i>(<i class="s">"#101418"</i>)
+    pygame.draw.<i class="f">rect</i>(screen, <i class="s">"#ffd84a"</i>, player)
+    pygame.display.<i class="f">flip</i>()
+pygame.<i class="f">quit</i>()</code></pre></figure></section><section class="lesson"><h2>Collisions</h2><p><code>Rect</code> already knows how to check whether two rectangles touch.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> pygame
+player = pygame.<i class="f">Rect</i>(<i class="n">0</i>, <i class="n">0</i>, <i class="n">40</i>, <i class="n">40</i>)
+coins = [pygame.<i class="f">Rect</i>(<i class="n">30</i>, <i class="n">30</i>, <i class="n">16</i>, <i class="n">16</i>), pygame.<i class="f">Rect</i>(<i class="n">200</i>, <i class="n">30</i>, <i class="n">16</i>, <i class="n">16</i>)]
+hit = player.<i class="f">collidelistall</i>(coins)
+coins = [c <i class="k">for</i> i, c <i class="k">in</i> <i class="f">enumerate</i>(coins) <i class="k">if</i> i <i class="k">not</i> <i class="k">in</i> hit]
+<i class="f">print</i>(<i class="f">len</i>(hit), <i class="s">"collected,"</i>, <i class="f">len</i>(coins), <i class="s">"left"</i>)</code></pre></figure></section><section class="lesson"><h2>Text and sound</h2><p>Load fonts and sounds once before the loop, not every frame.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>font = pygame.font.<i class="f">Font</i>(<i class="k">None</i>, <i class="n">32</i>)      <i class="c"># None = built-in font</i>
+coin_sound = pygame.mixer.<i class="f">Sound</i>(<i class="s">"coin.wav"</i>)
+<i class="c"># inside the loop</i>
+screen.<i class="f">blit</i>(font.<i class="f">render</i>(f<i class="s">"Score: {score}"</i>, <i class="k">True</i>, <i class="s">"white"</i>), (<i class="n">16</i>, <i class="n">16</i>))
+<i class="k">if</i> hit:
+    coin_sound.<i class="f">play</i>()</code></pre></figure></section>
+      <nav class="turn"><a href="bevy.html">Previous station<b>Bevy</b></a><a href="raylib.html">Next station<b>raylib</b></a></nav></div>
+</article>
+</body>
+</html>

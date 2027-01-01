@@ -6,9 +6,11 @@
   <title>Phaser | Bản đồ công nghệ</title>
   <meta name="description" content="Làm game 2D chơi thẳng trên trình duyệt.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/phaser.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/phaser.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/phaser.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Phaser">
+  <meta property="og:title" content="Phaser | Bản đồ công nghệ">
   <meta property="og:description" content="Làm game 2D chơi thẳng trên trình duyệt.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/phaser.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Phaser</h1><img class="logo" src="../icons/phaser.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">フェイザー</p>
       <p class="lead">Làm game 2D chơi thẳng trên trình duyệt.</p>
-<p class="open-app"><a href="../#doc-phaser">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-phaser">Mở ga này trên bản đồ công nghệ</a> <a href="../en/phaser.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Framework 2D chạy trên WebGL hoặc Canvas, gồm scene manager, loader, tween, input và physics (Arcade, Matter). Viết bằng JavaScript hoặc TypeScript.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Phaser</a><p>Scene; Va chạm và nhóm; Co giãn màn hình</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Phaser chạy game loop dựa trên requestAnimationFrame và vẽ bằng WebGL hoặc Canvas. Mỗi scene có ba hàm chính: preload tải asset, create dựng đối tượng, update chạy mỗi frame.</p></section>
@@ -54,7 +56,7 @@
         <td data-l="Chọn Phaser khi">Game nhẹ nhúng trong trang web</td><td data-l="Chọn Godot khi">Game desktop, mobile, cần editor</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Phaser</h2>
-<section class="lesson"><h2>Scene</h2><p>Mỗi scene có <code>preload</code> nạp tài nguyên, <code>create</code> dựng cảnh, <code>update</code> chạy mỗi khung hình.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Play</i> <i class="k">extends</i> <i class="t">Phaser</i>.<i class="t">Scene</i> {
+  <section class="lesson"><h2>Scene</h2><p>Mỗi scene có <code>preload</code> nạp tài nguyên, <code>create</code> dựng cảnh, <code>update</code> chạy mỗi khung hình.</p><figure><figcaption>Phaser</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Play</i> <i class="k">extends</i> <i class="t">Phaser</i>.<i class="t">Scene</i> {
   <i class="f">preload</i>() { <i class="k">this</i>.load.<i class="f">image</i>(<i class="s">"ship"</i>, <i class="s">"ship.png"</i>); }
   <i class="f">create</i>() {
     <i class="k">this</i>.ship = <i class="k">this</i>.physics.add.<i class="f">image</i>(<i class="n">400</i>, <i class="n">300</i>, <i class="s">"ship"</i>).<i class="f">setCollideWorldBounds</i>(<i class="k">true</i>);

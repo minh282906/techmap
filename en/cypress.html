@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cypress | Tech map</title>
+  <meta name="description" content="Tests a site like a user and lets you watch every step.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cypress.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cypress.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cypress.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Cypress | Tech map">
+  <meta property="og:description" content="Tests a site like a user and lets you watch every step.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cypress.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Cypress</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cypress</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cypressio/cypressio-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サイプレス</p>
+      <p class="lead">Tests a site like a user and lets you watch every step.</p>
+<p class="open-app"><a href="../?lang=en#doc-cypress">Open this station on the tech map</a> <a href="../ga/cypress.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Tests run in the browser alongside the app, with a UI to replay each step. Waits automatically and mocks the network with cy.intercept.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Cypress</a><p>Commands and retrying; Intercepting requests; Login and CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>cy.* commands queue and run asynchronously, and queries retry until assertions pass or time out. A Node.js process proxies the network.</p></section>
+      <section><h2>In practice</h2><p>Don't assign cy.get results to variables like synchronous code. Select with data-cy and avoid fixed cy.wait times.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>E2E and component tests for SPAs, and teams wanting a visual UI.</dd></div><div><dt>Avoid it when</dt><dd>Solid WebKit support and free parallelism: Playwright.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Visual debugging with time travel</li><li>Automatic waiting reduces flakiness</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Parallel runs need a paid service or your own setup</li><li>Limits with multiple tabs and domains</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>End-to-end and component testing</dd></div><div><dt>License</dt><dd>MIT (app)</dd></div><div><dt>Technical keywords</dt><dd>time travel, automatic waiting, cy.intercept, component testing</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.cypress.io" target="_blank" rel="noopener">www.cypress.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Cypress when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="playwright.html"><span class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a></th>
+        <td data-l="Pick Cypress when">You like watching each step in the browser and write component tests</td><td data-l="Pick Playwright when">You need Chromium, Firefox and WebKit, multiple tabs and free parallel runs</td></tr><tr><th scope="row"><a href="selenium.html"><span class="code" aria-hidden="true">Q<b>21</b></span><span>Selenium</span></a></th>
+        <td data-l="Pick Cypress when">A frontend team writes tests in JavaScript</td><td data-l="Pick Selenium when">A QA team uses Java, Python or C# across many browsers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Cypress</h2>
+  <section class="lesson"><h2>Commands and retrying</h2><p><code>cy</code> commands are queued and don't return Promises, so don't <code>await</code> them. Queries and <code>should</code> retry until they pass.</p><figure><figcaption>Cypress</figcaption><pre tabindex="0"><code><i class="f">describe</i>(<i class="s">"todos"</i>, () => {
+  <i class="f">beforeEach</i>(() => cy.<i class="f">visit</i>(<i class="s">"/"</i>));
+  <i class="f">it</i>(<i class="s">"adds a todo"</i>, () => {
+    cy.<i class="f">get</i>(<i class="s">"[data-cy=new]"</i>).<i class="f">type</i>(<i class="s">"Buy milk{enter}"</i>);
+    cy.<i class="f">get</i>(<i class="s">"[data-cy=item]"</i>).<i class="f">should</i>(<i class="s">"have.length"</i>, <i class="n">1</i>).<i class="f">first</i>().<i class="f">should</i>(<i class="s">"contain"</i>, <i class="s">"Buy milk"</i>);
+  });
+});</code></pre></figure></section><section class="lesson"><h2>Intercepting requests</h2><p><code>cy.intercept</code> stubs responses or waits for real requests by alias, instead of <code>cy.wait</code> with milliseconds.</p><figure><figcaption>Cypress</figcaption><pre tabindex="0"><code>cy.<i class="f">intercept</i>(<i class="s">"GET"</i>, <i class="s">"/api/users"</i>, { fixture: <i class="s">"users.json"</i> }).<i class="f">as</i>(<i class="s">"users"</i>);
+cy.<i class="f">visit</i>(<i class="s">"/users"</i>);
+cy.<i class="f">wait</i>(<i class="s">"@users"</i>);
+cy.<i class="f">contains</i>(<i class="s">"An"</i>).<i class="f">should</i>(<i class="s">"be.visible"</i>);</code></pre></figure></section><section class="lesson"><h2>Login and CI</h2><p><code>cy.session</code> caches a login between tests. Sign in through the API rather than the UI each time.</p><figure><figcaption>Cypress</figcaption><pre tabindex="0"><code><i class="t">Cypress</i>.<i class="t">Commands</i>.<i class="f">add</i>(<i class="s">"login"</i>, (email) => {
+  cy.<i class="f">session</i>(email, () => {
+    cy.<i class="f">request</i>(<i class="s">"POST"</i>, <i class="s">"/api/login"</i>, { email, password: <i class="s">"test-password"</i> });
+  });
+});</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx cypress open
+npx cypress run --browser chrome --spec <i class="s">"cypress/e2e/login.cy.js"</i></code></pre></figure></section>
+      <nav class="turn"><a href="playwright.html">Previous station<b>Playwright</b></a><a href="selenium.html">Next station<b>Selenium</b></a></nav></div>
+</article>
+</body>
+</html>

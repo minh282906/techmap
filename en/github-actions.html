@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions | Tech map</title>
+  <meta name="description" content="Runs your tests and releases automatically each time you push to GitHub.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/github-actions.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-actions.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-actions.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GitHub Actions | Tech map">
+  <meta property="og:description" content="Runs your tests and releases automatically each time you push to GitHub.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/github-actions.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">GitHub Actions</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitHub Actions</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/githubactions/githubactions-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギットハブアクションズ</p>
+      <p class="lead">Runs your tests and releases automatically each time you push to GitHub.</p>
+<p class="open-app"><a href="../?lang=en#doc-github-actions">Open this station on the tech map</a> <a href="../ga/github-actions.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">YAML workflows triggered by repository events, running jobs on hosted or self-hosted runners. Supports matrices, caching, reusable workflows and OIDC to clouds.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GitHub Actions</a><p>A CI workflow; Building and pushing an image; Security</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>A fake green build; Permissions and forked pull requests; What a workflow should have</p></li></ol></section>
+      <section><h2>How it works</h2><p>A workflow is a YAML file in .github/workflows triggered by events such as push or pull_request. Its jobs run in parallel on separate runners, and each job runs its steps in order. GitHub-hosted runners are fresh virtual machines per job.</p></section>
+      <section><h2>In practice</h2><p>Give the token minimal permissions. Pin third-party actions to a commit SHA. Use OIDC to reach your cloud instead of storing long-lived keys. Be careful with pull_request_target, which can access secrets.</p></section>
+      <section><h2>Example</h2><figure><figcaption>ci.yml</figcaption><pre tabindex="0"><code>name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: <i class="s">"3.13"</i> }
+      - run: pip install -r requirements.txt
+      - run: pytest</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>CI/CD for repositories on GitHub.</dd></div><div><dt>Avoid it when</dt><dd>Complex pipelines in isolated internal networks.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Direct pull request integration</li><li>Large action marketplace</li><li>OIDC removes long-lived cloud keys</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to run and debug locally</li><li>Third-party actions are a supply-chain risk</li><li>Per-minute billing on private repos</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>CI/CD (managed)</dd></div><div><dt>License</dt><dd>Proprietary (SaaS)</dd></div><div><dt>Technical keywords</dt><dd>workflow, job, step, runner, matrix build, artifact, secret, OIDC, YAML, reusable workflow</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/features/actions" target="_blank" rel="noopener">github.com/features/actions</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div><div><dt>Made for</dt><dd><a href="github.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use GitHub Actions to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Use GitHub Actions to">Build and push that image on every commit</td><td data-l="Use Docker to">Package the app as an image</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GitHub Actions when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jenkins.html"><span class="code" aria-hidden="true">C<b>14</b></span><span>Jenkins</span></a></th>
+        <td data-l="Pick GitHub Actions when">Your code is on GitHub and you don't want to run a CI server</td><td data-l="Pick Jenkins when">You need full self-hosting, deep pipeline customisation or an internal network</td></tr><tr><th scope="row"><a href="argocd.html"><span class="code" aria-hidden="true">C<b>15</b></span><span>Argo CD</span></a></th>
+        <td data-l="Pick GitHub Actions when">Building, testing and packing images</td><td data-l="Pick Argo CD when">Keeping a cluster matched to Git</td></tr><tr><th scope="row"><a href="airflow.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>21</b></span><span>Apache Airflow</span></a></th>
+        <td data-l="Pick GitHub Actions when">Testing and releasing code on push</td><td data-l="Pick Apache Airflow when">Scheduled data jobs</td></tr><tr><th scope="row"><a href="gitlab.html"><span class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a></th>
+        <td data-l="Pick GitHub Actions when">Your repo is on GitHub and you want ready-made actions</td><td data-l="Pick GitLab when">You want repo, CI/CD and registry together and self-hostable</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GitHub Actions</h2>
+  <section class="lesson"><h2>A CI workflow</h2><p>Files in <code>.github/workflows</code> run on events. <code>matrix</code> tests several versions at once. Always set the lowest <code>permissions</code> you need.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: <i class="k">true</i>
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: <i class="n">10</i>
+    strategy:
+      matrix: { node: [<i class="n">22</i>, <i class="n">24</i>] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: <i class="s">"${{ matrix.node }}"</i>, cache: npm }
+      - run: npm ci
+      - run: npm test</code></pre></figure></section><section class="lesson"><h2>Building and pushing an image</h2><p><code>GITHUB_TOKEN</code> already exists; just grant <code>packages: write</code>. The buildx cache speeds up later runs.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          push: <i class="k">true</i>
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max</code></pre></figure></section><section class="lesson"><h2>Security</h2><p>Never insert issue titles or branch names straight into <code>run</code>, since outsiders can inject commands; go through <code>env</code>. Pin third-party actions to a commit SHA. Use OIDC for cloud access instead of long-lived keys.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>steps:
+  - env:
+      TITLE: ${{ github.event.issue.title }}
+    run: echo <i class="s">"$TITLE"</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gh run list --limit <i class="n">5</i>
+gh run view --log-failed
+gh workflow run deploy.yml -f env=staging</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>A fake green build</h2><p><code>continue-on-error</code> and <code>|| true</code> turn a failed step into a pass. When AI "fixes CI", check whether it fixed the code or switched the check off.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>- run: npm test || <i class="k">true</i>              <i class="c"># always green</i>
+- run: npm test
+  continue-on-error: <i class="k">true</i>            <i class="c"># also green</i>
+- run: npm test                      <i class="c"># red when a test fails</i></code></pre></figure></section><section class="lesson"><h2>Permissions and forked pull requests</h2><p><code>pull_request_target</code> runs with your secrets. Combined with checking out the contributor's code, a stranger can run code and take them. Use <code>pull_request</code> for tests.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>on: pull_request_target              <i class="c"># danger with the next step</i>
+jobs:
+  test:
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: <i class="s">"${{ github.event.pull_request.head.sha }}"</i> }
+      - run: npm ci &amp;&amp; npm test      <i class="c"># runs the stranger's code</i></code></pre></figure></section><section class="lesson"><h2>What a workflow should have</h2><p>Read from the top with this list. Without <code>timeout-minutes</code>, a hung job can run for 6 hours.</p><figure><figcaption>GitHub Actions</figcaption><pre tabindex="0"><code>on              does it run when it should, and only then?
+permissions     contents: read unless it must write
+concurrency     old runs cancelled on a new push
+timeout-minutes set on every job
+uses            third-party actions pinned to a commit
+secrets         only in the steps that need them</code></pre></figure></section>
+      <nav class="turn"><a href="github-desktop.html">Previous station<b>GitHub Desktop</b></a><a href="jenkins.html">Next station<b>Jenkins</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>DuckDB | Bản đồ công nghệ</title>
   <meta name="description" content="Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/duckdb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/duckdb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/duckdb.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="DuckDB">
+  <meta property="og:title" content="DuckDB | Bản đồ công nghệ">
   <meta property="og:description" content="Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/duckdb.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>DuckDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/duckdb/duckdb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ダックデービー</p>
       <p class="lead">Hỏi file Excel, CSV khổng lồ bằng SQL mà không cần server.</p>
-<p class="open-app"><a href="../#doc-duckdb">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-duckdb">Mở ga này trên bản đồ công nghệ</a> <a href="../en/duckdb.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Giống SQLite nhưng dành cho phân tích: không cần server, hỏi thẳng file CSV, Parquet, JSON bằng SQL. Dùng trong Python, R, Node.js, dòng lệnh, cả trong trình duyệt.</p>
       <section><h2>Lịch sử</h2><p>Mark Raasveldt và Hannes Mühleisen làm ở viện nghiên cứu CWI tại Amsterdam, công bố năm 2019. Bản 1.0 ra tháng 6/2024.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng DuckDB</a><p>Hỏi thẳng file CSV; Dùng trong Python; Đổi CSV sang Parquet</p></li></ol></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn DuckDB khi">Thích viết bằng SQL</td><td data-l="Chọn Polars khi">Thích viết bằng Python</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng DuckDB</h2>
-<section class="lesson"><h2>Hỏi thẳng file CSV</h2><p>Tên file đặt ở chỗ tên bảng. Kiểu dữ liệu được tự đoán.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> city, <i class="f">COUNT</i>(*) AS orders, <i class="f">SUM</i>(total) AS revenue
+  <section class="lesson"><h2>Hỏi thẳng file CSV</h2><p>Tên file đặt ở chỗ tên bảng. Kiểu dữ liệu được tự đoán.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> city, <i class="f">COUNT</i>(*) AS orders, <i class="f">SUM</i>(total) AS revenue
 <i class="k">FROM</i> <i class="s">'orders.csv'</i>
 <i class="k">GROUP</i> <i class="k">BY</i> city
 <i class="k">ORDER</i> <i class="k">BY</i> revenue DESC;</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>duckdb -c <i class="s">"SELECT COUNT(*) FROM 'orders/*.parquet'"</i></code></pre></figure></section><section class="lesson"><h2>Dùng trong Python</h2><p>DuckDB thấy luôn biến DataFrame trong code. <code>.df()</code> trả kết quả về pandas.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> duckdb

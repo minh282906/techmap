@@ -6,9 +6,11 @@
   <title>CSV | Bản đồ công nghệ</title>
   <meta name="description" content="Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/csv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/csv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/csv.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="CSV">
+  <meta property="og:title" content="CSV | Bản đồ công nghệ">
   <meta property="og:description" content="Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/csv.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>CSV</h1></div>
       <p class="kana" lang="ja">シーエスブイ</p>
       <p class="lead">Bảng dữ liệu lưu thành chữ, mở được bằng Excel lẫn Notepad.</p>
-<p class="open-app"><a href="../#doc-csv">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-csv">Mở ga này trên bản đồ công nghệ</a> <a href="../en/csv.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Mỗi dòng là một hàng, các cột ngăn bằng dấu phẩy. Excel, Google Sheets, database và pandas đều mở được. File chỉ chứa giá trị, không có kiểu dữ liệu, công thức hay định dạng.</p>
       <section><h2>Lịch sử</h2><p>Cách ghi bảng bằng dấu phẩy đã có từ thập niên 1970, trước cả máy tính cá nhân, nên không có tác giả hay chuẩn gốc. Tới tháng 10/2005 RFC 4180 mới ghi lại cách viết phổ biến nhất. Vì vậy mỗi phần mềm vẫn có khác biệt nhỏ.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng CSV</a><p>Đừng tự tách bằng dấu phẩy; Đọc theo tên cột; Ghi file cho Excel; Giữ số 0 đứng đầu với pandas</p></li></ol></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn CSV khi">Gửi một bảng cho người hoặc phần mềm khác</td><td data-l="Chọn SQLite khi">Cần sửa, lọc, nối bảng nhiều lần</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng CSV</h2>
-<section class="lesson"><h2>Đừng tự tách bằng dấu phẩy</h2><p>Ô có dấu phẩy được bọc trong ngoặc kép, nên <code>split</code> cắt sai. Thư viện <code>csv</code> hiểu đúng.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
+  <section class="lesson"><h2>Đừng tự tách bằng dấu phẩy</h2><p>Ô có dấu phẩy được bọc trong ngoặc kép, nên <code>split</code> cắt sai. Thư viện <code>csv</code> hiểu đúng.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
 line = <i class="s">'007,"Mouse, wireless",250000'</i>
 <i class="f">print</i>(line.<i class="f">split</i>(<i class="s">","</i>))
 <i class="f">print</i>(<i class="f">next</i>(csv.<i class="f">reader</i>([line])))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>['007', '"Mouse', ' wireless"', '250000']

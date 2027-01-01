@@ -6,9 +6,11 @@
   <title>Jaeger | Bản đồ công nghệ</title>
   <meta name="description" content="Camera hành trình cho một request.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jaeger.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jaeger.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jaeger.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Jaeger">
+  <meta property="og:title" content="Jaeger | Bản đồ công nghệ">
   <meta property="og:description" content="Camera hành trình cho một request.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jaeger.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Jaeger</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jaegertracing/jaegertracing-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">イェーガー</p>
       <p class="lead">Camera hành trình cho một request.</p>
-<p class="open-app"><a href="../#doc-jaeger">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-jaeger">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jaeger.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hiện từng chặng của request dưới dạng thanh thời gian: service nào chậm, lỗi bắt đầu từ đâu. Nhận dữ liệu từ OpenTelemetry.</p>
       <section><h2>Lịch sử</h2><p>Uber viết năm 2015, đặt theo từ tiếng Đức nghĩa là thợ săn. Vào CNCF năm 2017. Bản 2 dựng lại trên OpenTelemetry Collector.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jaeger</a><p>Chạy thử; Gửi trace từ Python; Đọc một trace</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Jaeger khi">Chỗ chậm giữa các service</td><td data-l="Chọn Sentry khi">Lỗi trong code</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Jaeger</h2>
-<section class="lesson"><h2>Chạy thử</h2><p>Mở <code>http://localhost:16686</code>. Cổng 4318 nhận dữ liệu OpenTelemetry.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name jaeger \
+  <section class="lesson"><h2>Chạy thử</h2><p>Mở <code>http://localhost:16686</code>. Cổng 4318 nhận dữ liệu OpenTelemetry.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name jaeger \
   -p <i class="n">127.0.0.1</i>:<i class="n">16686</i>:<i class="n">16686</i> \
   -p <i class="n">127.0.0.1</i>:<i class="n">4318</i>:<i class="n">4318</i> \
   cr.jaegertracing.io/jaegertracing/jaeger:<i class="n">2.23.0</i></code></pre></figure></section><section class="lesson"><h2>Gửi trace từ Python</h2><p>Hai span lồng nhau, trong Jaeger hiện thành hai thanh.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install opentelemetry-sdk opentelemetry-exporter-otlp-proto-http</i>

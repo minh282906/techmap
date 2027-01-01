@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafana | Tech map</title>
+  <meta name="description" content="Turns server numbers into charts you can read at a glance.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/grafana.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grafana.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grafana.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Grafana | Tech map">
+  <meta property="og:description" content="Turns server numbers into charts you can read at a glance.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/grafana.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Grafana</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Grafana</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/grafana/grafana-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グラファナ</p>
+      <p class="lead">Turns server numbers into charts you can read at a glance.</p>
+<p class="open-app"><a href="../?lang=en#doc-grafana">Open this station on the tech map</a> <a href="../ga/grafana.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Queries and displays many sources: Prometheus, Loki, PostgreSQL and CloudWatch. It doesn't store metrics itself; it reads from data sources.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Grafana</a><p>Data sources and dashboards; Variables; Configuration as files</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each panel sends queries through the backend to a data source, then transforms and draws the result. Dashboards are JSON, so keep them in Git and load them with provisioning.</p></section>
+      <section><h2>In practice</h2><p>Change the default admin password before exposing it. Manage dashboards as files instead of editing in the UI.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>System observability and shared operations dashboards.</dd></div><div><dt>Avoid it when</dt><dd>Business analytics and reports: Metabase or Superset.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Combines many data sources in one dashboard</li><li>Reusable community dashboards</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs separate data stores behind it</li><li>Hand-edited dashboards sprawl and get hard to maintain</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Observability dashboards</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>dashboard, data source, panel, alerting, Loki, Tempo, provisioning</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://grafana.com/oss/grafana/" target="_blank" rel="noopener">grafana.com/oss/grafana/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Grafana to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Use Grafana to">Turn those metrics into dashboards</td><td data-l="Use Prometheus to">Collect and store metrics, and raise alerts</td></tr><tr><th scope="row"><a href="google-analytics.html"><span class="code" aria-hidden="true">M<b>06</b></span><span>Google Analytics</span></a></th>
+        <td data-l="Use Grafana to">See system health from many data sources</td><td data-l="Use Google Analytics to">See visitor behaviour, traffic sources and conversion</td></tr><tr><th scope="row"><a href="opentelemetry.html"><span class="code" aria-hidden="true">M<b>08</b></span><span>OpenTelemetry</span></a></th>
+        <td data-l="Use Grafana to">View that data on dashboards</td><td data-l="Use OpenTelemetry to">Emit traces, metrics and logs from your app</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Grafana when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="datadog.html"><span class="code" aria-hidden="true">M<b>05</b></span><span>Datadog</span></a></th>
+        <td data-l="Pick Grafana when">Self-hosted at low cost</td><td data-l="Pick Datadog when">Paid and managed for you</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Grafana</h2>
+  <section class="lesson"><h2>Data sources and dashboards</h2><p>Grafana doesn't store metrics: it queries Prometheus, Loki, PostgreSQL and more. Each dashboard should answer one question, with key numbers at the top.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code>Row 1   requests per second, error rate, p95 latency
+Row 2   the same, split by route
+Row 3   CPU, memory, database connections</code></pre></figure></section><section class="lesson"><h2>Variables</h2><p>Variables let one dashboard serve many services. <code>$__rate_interval</code> picks a window that fits the zoom level.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code><i class="f">label_values</i>(up, job)
+sum by (route) (<i class="f">rate</i>(http_request_duration_seconds_count{job=<i class="s">"$job"</i>}[$__rate_interval]))</code></pre></figure></section><section class="lesson"><h2>Configuration as files</h2><p>Declare data sources and dashboards in files and commit them, so a rebuilt server has everything. Dashboards edited only in the UI are easy to lose.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code><i class="c"># provisioning/datasources/prometheus.yml</i>
+apiVersion: <i class="n">1</i>
+datasources:
+  - name: <i class="t">Prometheus</i>
+    type: prometheus
+    url: http://prometheus:<i class="n">9090</i>
+    isDefault: <i class="k">true</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d -p <i class="n">127.0.0.1</i>:<i class="n">3000</i>:<i class="n">3000</i> -v grafana:/<i class="k">var</i>/lib/grafana \
+  -v ./provisioning:/etc/grafana/provisioning grafana/grafana</code></pre></figure></section>
+      <nav class="turn"><a href="prometheus.html">Previous station<b>Prometheus</b></a><a href="loki.html">Next station<b>Grafana Loki</b></a></nav></div>
+</article>
+</body>
+</html>

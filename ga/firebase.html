@@ -6,9 +6,11 @@
   <title>Firebase | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ dịch vụ của Google cho app: đăng nhập, dữ liệu, thông báo.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/firebase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/firebase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/firebase.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Firebase">
+  <meta property="og:title" content="Firebase | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ dịch vụ của Google cho app: đăng nhập, dữ liệu, thông báo.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/firebase.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Firebase</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/firebase/firebase-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ファイアベース</p>
       <p class="lead">Bộ dịch vụ của Google cho app: đăng nhập, dữ liệu, thông báo.</p>
-<p class="open-app"><a href="../#doc-firebase">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-firebase">Mở ga này trên bản đồ công nghệ</a> <a href="../en/firebase.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Firestore (NoSQL document, realtime sync, offline cache), Authentication, Cloud Messaging, Crashlytics, Hosting. Phân quyền bằng security rules.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Firebase</a><p>Firestore; Security Rules; Emulator và deploy</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Client dùng SDK nói chuyện trực tiếp với Firestore, server của Google kiểm tra security rules cho từng request. SDK giữ bản cache cục bộ nên app chạy được khi mất mạng và đồng bộ lại sau. FCM lo việc gửi push notification.</p></section>
@@ -53,7 +55,7 @@ service cloud.firestore {
         <td data-l="Chọn Firebase khi">App di động, đã dùng Firebase</td><td data-l="Chọn Auth0 khi">Doanh nghiệp, SSO, nhiều quy tắc riêng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Firebase</h2>
-<section class="lesson"><h2>Firestore</h2><p>Firestore lưu document trong collection và đẩy thay đổi về client ngay. Tính tiền theo số document đọc, nên luôn có <code>limit</code>.</p><figure><figcaption>Firebase</figcaption><pre tabindex="0"><code><i class="k">import</i> { addDoc, collection, limit, onSnapshot, orderBy, query, serverTimestamp, where } <i class="k">from</i> <i class="s">"firebase/firestore"</i>;
+  <section class="lesson"><h2>Firestore</h2><p>Firestore lưu document trong collection và đẩy thay đổi về client ngay. Tính tiền theo số document đọc, nên luôn có <code>limit</code>.</p><figure><figcaption>Firebase</figcaption><pre tabindex="0"><code><i class="k">import</i> { addDoc, collection, limit, onSnapshot, orderBy, query, serverTimestamp, where } <i class="k">from</i> <i class="s">"firebase/firestore"</i>;
 <i class="k">await</i> <i class="f">addDoc</i>(<i class="f">collection</i>(db, <i class="s">"messages"</i>), { room: <i class="s">"a"</i>, text, uid: user.uid, at: <i class="f">serverTimestamp</i>() });
 <i class="k">const</i> latest = <i class="f">query</i>(<i class="f">collection</i>(db, <i class="s">"messages"</i>), <i class="f">where</i>(<i class="s">"room"</i>, <i class="s">"=="</i>, <i class="s">"a"</i>), <i class="f">orderBy</i>(<i class="s">"at"</i>, <i class="s">"desc"</i>), <i class="f">limit</i>(<i class="n">50</i>));
 <i class="k">const</i> stop = <i class="f">onSnapshot</i>(latest, (snap) => <i class="f">show</i>(snap.docs.<i class="f">map</i>((d) => ({ id: d.id, ...d.<i class="f">data</i>() }))));</code></pre></figure></section><section class="lesson"><h2>Security Rules</h2><p>Config của Firebase trong web là công khai, rule mới là thứ bảo vệ dữ liệu. Không để rule cho phép tất cả sau khi thử xong. Kiểm tra cả dữ liệu ghi vào.</p><figure><figcaption>Firebase</figcaption><pre tabindex="0"><code>rules_version = <i class="s">'2'</i>;

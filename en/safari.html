@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebKit | Tech map</title>
+  <meta name="description" content="The machinery inside Safari and nearly every iPhone browser. It can differ from Chrome, so test it separately.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/safari.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/safari.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/safari.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="WebKit | Tech map">
+  <meta property="og:description" content="The machinery inside Safari and nearly every iPhone browser. It can differ from Chrome, so test it separately.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/safari.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">WebKit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WebKit</h1><img class="logo" src="../icons/webkit.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブキット</p>
+      <p class="lead">The machinery inside Safari and nearly every iPhone browser. It can differ from Chrome, so test it separately.</p>
+<p class="open-app"><a href="../?lang=en#doc-safari">Open this station on the tech map</a> <a href="../ga/safari.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An open source engine led by Apple, paired with JavaScriptCore and required for nearly all iOS browsers. Intelligent Tracking Prevention limits cookies and storage. Debugged with Web Inspector on macOS.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Developing for WebKit</a><p>Web Inspector; Common iPhone issues; Home Screen web apps</p></li></ol></section>
+      <section><h2>Browsers on this engine</h2><dl><div><dt>Safari</dt><dd>Apple's own, built into iPhone, iPad and Mac.</dd></div><div><dt>Chrome, Firefox and Edge on iPhone</dt><dd>The same names as on desktop, but WebKit inside.</dd></div><div><dt>GNOME Web</dt><dd>The GNOME desktop's browser on Linux, using WebKitGTK.</dd></div><div><dt>Orion</dt><dd>By Kagi, for Mac and iPhone.</dd></div></dl></section><section><h2>Browser engines: the part that draws the page</h2><dl><div><dt>Browser engine</dt><dd>Reads HTML and CSS and draws the page. Each comes with its own JavaScript engine. The same page can look slightly different from one engine to another, so test on all three.</dd></div><div><dt>Blink</dt><dd>Forked from WebKit by Google in 2013. Runs in Chrome, Edge, Opera, Brave and Electron apps, alongside V8.</dd></div><div><dt>WebKit</dt><dd>Apple's engine, forked from KHTML of the KDE project. Runs in Safari, alongside JavaScriptCore.</dd></div><div><dt>Gecko</dt><dd>Mozilla's engine, with no shared origin with the other two. Runs in Firefox, alongside SpiderMonkey.</dd></div><div><dt>On iPhone and iPad</dt><dd>Chrome, Firefox and Edge run WebKit too, so a Safari bug usually shows up in them as well. Apple allows other engines in the EU (since iOS 17.4) and Japan (since iOS 26.2), but as of late 2026 no major browser appears to have shipped one.</dd></div><div><dt>Discontinued engines</dt><dd>Trident ran in Internet Explorer. EdgeHTML was forked from Trident for the first Edge, until Edge moved to Chromium in 2020. Presto was Opera's own, until Opera moved to Chromium in 2013.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>WebKit renders pages and JavaScriptCore runs JavaScript. On iPhone, almost every other browser also runs WebKit underneath, so a Safari bug usually appears in Chrome for iOS too. Intelligent Tracking Prevention limits third-party cookies and storage.</p></section>
+      <section><h2>In practice</h2><p>Use 100dvh rather than 100vh, because the address bar changes the height. Inputs with text under 16px trigger auto-zoom. Debugging on an iPhone needs Web Inspector on a Mac.</p></section>
+      <section><h2>Example</h2><figure><figcaption>safari.css</figcaption><pre tabindex="0"><code>.screen { min-height: 100vh; min-height: 100dvh; }
+input   { font-size: 16px; }
+.bar    { padding-bottom: <i class="f">env</i>(safe-area-inset-bottom); }</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mandatory testing if you have iPhone users.</dd></div><div><dt>Avoid it when</dt><dd>Targeting Chromium-only APIs.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Tuned for battery and speed on Apple silicon</li><li>Privacy-protecting ITP by default</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Some web APIs arrive later than in Chromium</li><li>Releases follow OS versions</li><li>Debugging needs a Mac</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Browser engine (with JavaScriptCore)</dd></div><div><dt>License</dt><dd>LGPL / BSD</dd></div><div><dt>Technical keywords</dt><dd>Safari, Intelligent Tracking Prevention, Web Inspector, PWA support, vendor prefix</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://webkit.org" target="_blank" rel="noopener">webkit.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick WebKit when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="chrome.html"><span class="code" aria-hidden="true">O<b>10</b></span><span>Chromium</span></a></th>
+        <td data-l="Pick WebKit when">You must check WebKit and iPhone or Mac users</td><td data-l="Pick Chromium when">You need full DevTools and the most common engine</td></tr><tr><th scope="row"><a href="firefox.html"><span class="code" aria-hidden="true">O<b>12</b></span><span>Gecko</span></a></th>
+        <td data-l="Pick WebKit when">You debug pages on a connected iPhone</td><td data-l="Pick Gecko when">You use Windows or Linux and want tracking protection first</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Developing for WebKit</h2>
+  <section class="lesson"><h2>Web Inspector</h2><p>Turn on the Develop menu under Advanced in Settings. On an iPhone enable Web Inspector and connect it to a Mac to debug the open page. Without a Mac, use a cloud service with real devices.</p></section><section class="lesson"><h2>Common iPhone issues</h2><p>Use <code>dvh</code> instead of <code>vh</code>, since the address bar resizes. Inputs under 16px make the page zoom in. Autoplaying video needs <code>muted</code> and <code>playsinline</code>.</p><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>.screen { min-height: 100dvh; padding-bottom: <i class="f">env</i>(safe-area-inset-bottom); }
+input, select, textarea { font-size: 16px; }</code></pre></figure><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>&lt;meta name=<i class="s">"viewport"</i> content=<i class="s">"width=device-width, initial-scale=1, viewport-fit=cover"</i>>
+&lt;video autoplay muted loop playsinline src=<i class="s">"intro.mp4"</i>>&lt;/video></code></pre></figure></section><section class="lesson"><h2>Home Screen web apps</h2><p>Push works only after the user adds the site to the Home Screen, and permission must be requested from a tap. Script-written storage may be deleted after seven days without use.</p><figure><figcaption>WebKit</figcaption><pre tabindex="0"><code>{
+  <i class="s">"name"</i>: <i class="s">"Shop"</i>,
+  <i class="s">"start_url"</i>: <i class="s">"/"</i>,
+  <i class="s">"display"</i>: <i class="s">"standalone"</i>,
+  <i class="s">"icons"</i>: [{ <i class="s">"src"</i>: <i class="s">"/icon-512.png"</i>, <i class="s">"sizes"</i>: <i class="s">"512x512"</i>, <i class="s">"type"</i>: <i class="s">"image/png"</i> }]
+}</code></pre></figure></section>
+      <nav class="turn"><a href="chrome.html">Previous station<b>Chromium</b></a><a href="firefox.html">Next station<b>Gecko</b></a></nav></div>
+</article>
+</body>
+</html>

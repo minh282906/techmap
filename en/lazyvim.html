@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LazyVim | Tech map</title>
+  <meta name="description" content="Neovim already set up, ready to use like a full IDE.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/lazyvim.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lazyvim.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lazyvim.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="LazyVim | Tech map">
+  <meta property="og:description" content="Neovim already set up, ready to use like a full IDE.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/lazyvim.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">LazyVim</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>LazyVim</h1><img class="logo" src="../icons/lazyvim.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レイジービム</p>
+      <p class="lead">Neovim already set up, ready to use like a full IDE.</p>
+<p class="open-app"><a href="../?lang=en#doc-lazyvim">Open this station on the tech map</a> <a href="../ga/lazyvim.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A configuration distribution on lazy.nvim, a plugin manager with lazy loading and a lockfile. LSP, completion, fuzzy finding and formatting are preconfigured, with languages added as extras.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using LazyVim</a><p>Installing; Main keys; Making it yours</p></li></ol></section>
+      <section><h2>How it works</h2><p>lazy.nvim reads plugin specs, merges LazyVim's with yours, then loads plugins by event, filetype, command or key. Extras are optional spec groups per language. mason.nvim installs language servers and formatters.</p></section>
+      <section><h2>In practice</h2><p>Start from the starter repo and only add files under lua/plugins rather than editing the original. Commit lazy-lock.json. When something breaks, narrow it down with enabled = false.</p></section>
+      <section><h2>Example</h2><figure><figcaption>lua/plugins/editor.lua</figcaption><pre tabindex="0"><code><i class="k">return</i> {
+  { <i class="s">"folke/flash.nvim"</i>, enabled = <i class="k">false</i> },
+  {
+    <i class="s">"nvim-treesitter/nvim-treesitter"</i>,
+    opts = { ensure_installed = { <i class="s">"go"</i>, <i class="s">"rust"</i>, <i class="s">"python"</i> } },
+  },
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Using Neovim right away while keeping it customisable.</dd></div><div><dt>Avoid it when</dt><dd>Understanding every config line: start from kickstart.nvim.</dd></div><div><dt>Note</dt><dd>lazy.nvim: that's the plugin manager, while LazyVim is a configuration built on it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Turns Neovim into an IDE right after cloning</li><li>Lazy loading keeps startup fast</li><li>Override any plugin with a Lua spec</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Layers of abstraction are hard to debug without knowing Neovim</li><li>Follows upstream, with occasional breaking changes</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Neovim configuration distribution</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>lazy.nvim, plugin spec, lazy loading, extras, mason.nvim, lazy-lock.json, which-key</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.lazyvim.org" target="_blank" rel="noopener">www.lazyvim.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="lua.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>08</b></span><span>Lua</span></a></dd></div><div><dt>Based on</dt><dd><a href="neovim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>20</b></span><span>Neovim</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick LazyVim when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vim.html"><span class="code" aria-hidden="true">E<b>19</b></span><span>Vim</span></a></th>
+        <td data-l="Pick LazyVim when">You want LSP, a fuzzy finder and formatting enabled from the start</td><td data-l="Pick Vim when">You just edit files with minimal configuration</td></tr><tr><th scope="row"><a href="neovim.html"><span class="code" aria-hidden="true">E<b>20</b></span><span>Neovim</span></a></th>
+        <td data-l="Pick LazyVim when">You want an IDE-like Neovim now and will adjust it later</td><td data-l="Pick Neovim when">You want to write your own config and understand every plugin</td></tr><tr><th scope="row"><a href="emacs.html"><span class="code" aria-hidden="true">E<b>22</b></span><span>Emacs</span></a></th>
+        <td data-l="Pick LazyVim when">You want a ready-made Vim-style setup</td><td data-l="Pick Emacs when">You want notes, agenda and Git inside one editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using LazyVim</h2>
+  <section class="lesson"><h2>Installing</h2><p>Back up your old config, clone the starter, then remove <code>.git</code> so the config becomes yours.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mv ~/.config/nvim ~/.config/nvim.bak
+mv ~/.local/share/nvim ~/.local/share/nvim.bak
+git clone https://github.com/<i class="t">LazyVim</i>/starter ~/.config/nvim
+rm -rf ~/.config/nvim/.git
+nvim</code></pre></figure></section><section class="lesson"><h2>Main keys</h2><p>Press space and wait: which-key lists what comes next.</p><figure><figcaption>LazyVim</figcaption><pre tabindex="0"><code>&lt;Space>&lt;Space>   find a file         &lt;Space>/    search the project
+&lt;Space>e         file explorer       &lt;Space>gg   lazygit
+gd  gr           definition, references
+&lt;Space>ca        code action         &lt;Space>cr   rename
+&lt;Space>l         plugin manager      :LazyExtras language packs</code></pre></figure></section><section class="lesson"><h2>Making it yours</h2><p>Every file in <code>lua/plugins/</code> merges with the defaults. Override with <code>opts</code> and disable with <code>enabled = false</code>.</p><figure><figcaption>LazyVim</figcaption><pre tabindex="0"><code><i class="c">-- lua/plugins/custom.lua</i>
+<i class="k">return</i> {
+  { <i class="s">"LazyVim/LazyVim"</i>, opts = { colorscheme = <i class="s">"tokyonight-night"</i> } },
+  { <i class="s">"folke/flash.nvim"</i>, enabled = <i class="k">false</i> },
+  { <i class="s">"stevearc/conform.nvim"</i>, opts = { formatters_by_ft = { python = { <i class="s">"ruff_format"</i> } } } },
+}</code></pre></figure></section>
+      <nav class="turn"><a href="neovim.html">Previous station<b>Neovim</b></a><a href="emacs.html">Next station<b>Emacs</b></a></nav></div>
+</article>
+</body>
+</html>

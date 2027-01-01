@@ -6,9 +6,11 @@
   <title>MLflow | Bản đồ công nghệ</title>
   <meta name="description" content="Sổ thí nghiệm của người làm AI.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mlflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mlflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mlflow.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MLflow">
+  <meta property="og:title" content="MLflow | Bản đồ công nghệ">
   <meta property="og:description" content="Sổ thí nghiệm của người làm AI.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mlflow.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MLflow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mlflow.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エムエルフロー</p>
       <p class="lead">Sổ thí nghiệm của người làm AI.</p>
-<p class="open-app"><a href="../#doc-mlflow">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-mlflow">Mở ga này trên bản đồ công nghệ</a> <a href="../en/mlflow.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Lưu tham số, điểm số, file model của từng lần chạy để so sánh và làm lại được. Có kho quản lý phiên bản model, và phần theo dõi app dùng LLM.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MLflow</a><p>Ghi một lần chạy; Để nó tự ghi; Xem và so sánh</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi lần chạy ghi tham số và điểm vào một database, file lớn để ở kho riêng. Trang web đọc hai nơi đó để vẽ bảng so sánh.</p></section>
@@ -36,7 +38,7 @@
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Ghi lại mọi lần huấn luyện model</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>run, experiment, param, metric, artifact, autolog, model registry, tracing, evaluation</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://mlflow.org/docs/latest/" target="_blank" rel="noopener">mlflow.org/docs/latest/</a></dd></div></dl></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MLflow</h2>
-<section class="lesson"><h2>Ghi một lần chạy</h2><p>Ghi tham số trước, điểm số sau. Mọi thứ trong khối <code>with</code> thuộc cùng một lần chạy.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> mlflow
+  <section class="lesson"><h2>Ghi một lần chạy</h2><p>Ghi tham số trước, điểm số sau. Mọi thứ trong khối <code>with</code> thuộc cùng một lần chạy.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> mlflow
 mlflow.<i class="f">set_experiment</i>(<i class="s">"price-model"</i>)
 <i class="k">with</i> mlflow.<i class="f">start_run</i>(run_name=<i class="s">"baseline"</i>):
     mlflow.<i class="f">log_params</i>({<i class="s">"depth"</i>: <i class="n">4</i>, <i class="s">"learning_rate"</i>: <i class="n">0.05</i>})

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hibernate | Tech map</title>
+  <meta name="description" content="Read and write a database in Java with little SQL.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/hibernate.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hibernate.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hibernate.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Hibernate | Tech map">
+  <meta property="og:description" content="Read and write a database in Java with little SQL.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/hibernate.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Hibernate</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Hibernate</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hibernate/hibernate-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハイバネート</p>
+      <p class="lead">Read and write a database in Java with little SQL.</p>
+<p class="open-app"><a href="../?lang=en#doc-hibernate">Open this station on the tech map</a> <a href="../ga/hibernate.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The most widely used JVM ORM and Spring Data JPA's default. The persistence context tracks entities and generates SQL on flush.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Hibernate</a><p>Entities and dirty checking; N+1 and LazyInitializationException; Bulk writes</p></li></ol></section>
+      <section><h2>How it works</h2><p>The session keeps entity snapshots, compares them on flush and issues INSERT, UPDATE and DELETE. Lazy relations are proxies that query only when read in an open session.</p></section>
+      <section><h2>In practice</h2><p>Log SQL in development. Use fetch joins or entity graphs against N+1, and return DTOs rather than entities from APIs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Complex domain models on the JVM.</dd></div><div><dt>Avoid it when</dt><dd>Heavy reporting queries: jOOQ or plain SQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Dirty checking, caching and many databases</li><li>JPA standard with Spring integration</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Frequent LazyInitializationException and N+1</li><li>Generated SQL is hard to predict</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Java ORM, JPA implementation</dd></div><div><dt>License</dt><dd>Apache-2.0 (v7), LGPL-2.1 (earlier)</dd></div><div><dt>Technical keywords</dt><dd>JPA, entity, session, lazy loading, HQL, second-level cache</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://hibernate.org" target="_blank" rel="noopener">hibernate.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Hibernate when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prisma.html"><span class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a></th>
+        <td data-l="Pick Hibernate when">Your backend is Java or Kotlin with JPA</td><td data-l="Pick Prisma when">Your backend is TypeScript</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Hibernate</h2>
+  <section class="lesson"><h2>Entities and dirty checking</h2><p>Entities loaded in a transaction are tracked: change a property and Hibernate issues the <code>UPDATE</code> at commit without a save call.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code>@<i class="t">Entity</i>
+<i class="k">class</i> <i class="t">Book</i> {
+    @<i class="t">Id</i> @<i class="f">GeneratedValue</i>(strategy = <i class="t">GenerationType</i>.SEQUENCE) <i class="t">Long</i> id;
+    <i class="t">String</i> title;
+    @<i class="f">ManyToOne</i>(fetch = <i class="t">FetchType</i>.LAZY) <i class="t">Author</i> author;
+    @<i class="t">Version</i> int version;          <i class="c">// optimistic locking</i>
+}
+sessionFactory.<i class="f">inTransaction</i>(session -> {
+    <i class="t">Book</i> book = session.<i class="f">find</i>(<i class="t">Book</i>.class, 1L);
+    book.title = <i class="s">"New title"</i>;      <i class="c">// UPDATE on commit</i>
+});</code></pre></figure></section><section class="lesson"><h2>N+1 and LazyInitializationException</h2><p><code>@ManyToOne</code> is EAGER by default, so switch it to LAZY. Load the relations you need with <code>join fetch</code> instead of keeping the session open until the view.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code><i class="t">List</i>&lt;<i class="t">Book</i>> books = session.<i class="f">createSelectionQuery</i>(
+        <i class="s">"from Book b join fetch b.author where b.title like :q"</i>, <i class="t">Book</i>.class)
+    .<i class="f">setParameter</i>(<i class="s">"q"</i>, <i class="s">"%java%"</i>)
+    .<i class="f">setMaxResults</i>(<i class="n">20</i>)
+    .<i class="f">getResultList</i>();</code></pre></figure></section><section class="lesson"><h2>Bulk writes</h2><p>Enable batching and clear the session periodically so it doesn't hold thousands of entities. <code>IDENTITY</code> ids disable batched inserts.</p><figure><figcaption>Hibernate</figcaption><pre tabindex="0"><code><i class="c">// hibernate.jdbc.batch_size=50, hibernate.order_inserts=true</i>
+<i class="k">for</i> (int i = <i class="n">0</i>; i &lt; rows.<i class="f">size</i>(); i++) {
+    session.<i class="f">persist</i>(rows.<i class="f">get</i>(i));
+    <i class="k">if</i> (i % <i class="n">50</i> == <i class="n">49</i>) { session.<i class="f">flush</i>(); session.<i class="f">clear</i>(); }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="prisma.html">Previous station<b>Prisma</b></a><a href="drizzle.html">Next station<b>Drizzle ORM</b></a></nav></div>
+</article>
+</body>
+</html>

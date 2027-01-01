@@ -6,9 +6,11 @@
   <title>Jetpack Compose | Bản đồ công nghệ</title>
   <meta name="description" content="Cách mới của Google để dựng màn hình cho app Android.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jetpack-compose.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jetpack-compose.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jetpack-compose.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Jetpack Compose">
+  <meta property="og:title" content="Jetpack Compose | Bản đồ công nghệ">
   <meta property="og:description" content="Cách mới của Google để dựng màn hình cho app Android.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jetpack-compose.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Jetpack Compose</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jetpackcompose/jetpackcompose-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェットパックコンポーズ</p>
       <p class="lead">Cách mới của Google để dựng màn hình cho app Android.</p>
-<p class="open-app"><a href="../#doc-jetpack-compose">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-jetpack-compose">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jetpack-compose.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hàm @Composable phát ra UI tree, compiler plugin theo dõi state để recompose đúng phạm vi. Interop với View cũ. Compose Multiplatform mở rộng sang nền tảng khác.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Jetpack Compose</a><p>Composable và remember; State hoisting và ViewModel; Danh sách và side effect</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hàm @Composable mô tả giao diện. Khi state được đọc bên trong thay đổi, Compose chạy lại những hàm đó (recomposition) và bỏ qua hàm có tham số không đổi. remember giữ giá trị qua các lần recomposition.</p></section>
@@ -50,7 +52,7 @@ fun <i class="f">Counter</i>() {
         <td data-l="Chọn Jetpack Compose khi">Chỉ làm Android, muốn tích hợp hệ thống sâu</td><td data-l="Chọn Flutter khi">Cần cả iOS với một codebase</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Jetpack Compose</h2>
-<section class="lesson"><h2>Composable và remember</h2><p>Hàm <code>@Composable</code> mô tả giao diện và được gọi lại khi state nó đọc thay đổi. <code>remember</code> giữ giá trị giữa các lần gọi, <code>rememberSaveable</code> giữ cả khi xoay màn hình.</p><figure><figcaption>Jetpack Compose</figcaption><pre tabindex="0"><code>@<i class="t">Composable</i>
+  <section class="lesson"><h2>Composable và remember</h2><p>Hàm <code>@Composable</code> mô tả giao diện và được gọi lại khi state nó đọc thay đổi. <code>remember</code> giữ giá trị giữa các lần gọi, <code>rememberSaveable</code> giữ cả khi xoay màn hình.</p><figure><figcaption>Jetpack Compose</figcaption><pre tabindex="0"><code>@<i class="t">Composable</i>
 fun <i class="f">Counter</i>() {
     <i class="k">var</i> count by rememberSaveable { <i class="f">mutableIntStateOf</i>(<i class="n">0</i>) }
     <i class="f">Column</i>(<i class="t">Modifier</i>.<i class="f">padding</i>(<i class="n">16.</i>dp)) {

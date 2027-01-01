@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angular | Tech map</title>
+  <meta name="description" content="Google's complete kit for large web apps, with one set way to do things.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/angular.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/angular.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/angular.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Angular | Tech map">
+  <meta property="og:description" content="Google's complete kit for large web apps, with one set way to do things.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/angular.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Angular</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Angular</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/angular/angular-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンギュラー</p>
+      <p class="lead">Google's complete kit for large web apps, with one set way to do things.</p>
+<p class="open-app"><a href="../?lang=en#doc-angular">Open this station on the tech map</a> <a href="../ga/angular.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An opinionated framework with dependency injection, router, forms, HTTP client and CLI built in. AOT-compiled templates with signal-based change detection.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Angular</a><p>Components and signals; Services and dependency injection; RxJS and signals</p></li></ol></section>
+      <section><h2>How it works</h2><p>Angular has a dependency injection container: a class declares what it needs and the framework supplies the instance. Templates compile ahead of time into DOM update instructions. Signals tell the framework exactly what must update.</p></section>
+      <section><h2>In practice</h2><p>Unsubscribe from RxJS, for example with the async pipe or takeUntilDestroyed, to avoid leaks. New projects should use standalone components and signals; many older guides still use NgModule.</p></section>
+      <section><h2>Example</h2><figure><figcaption>counter.component.ts</figcaption><pre tabindex="0"><code>@<i class="f">Component</i>({
+  selector: <i class="s">"app-counter"</i>,
+  template: <i class="s">`&lt;button (click)="n.set(n() + 1)">{{ n() }}&lt;/button>`</i>,
+})
+<i class="k">export</i> <i class="k">class</i> <i class="t">CounterComponent</i> {
+  n = <i class="f">signal</i>(<i class="n">0</i>);
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Long-lived enterprise apps with several teams.</dd></div><div><dt>Avoid it when</dt><dd>Prototypes or small sites.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Batteries included with uniform conventions</li><li>Hierarchical dependency injection</li><li>CLI schematics migrate between versions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Steep learning curve with many concepts</li><li>Larger initial bundle than Svelte or Vue</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Full-featured SPA framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>dependency injection, signal, RxJS, standalone component, AOT compilation, two-way binding, Angular CLI</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://angular.dev" target="_blank" rel="noopener">angular.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Angular when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Pick Angular when">A large team needs one framework with DI, routing and forms included</td><td data-l="Pick React when">You want to choose your own router, forms and state</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Pick Angular when">You build large enterprise apps with enforced TypeScript and conventions</td><td data-l="Pick Vue when">You have a small team or add it gradually to existing pages</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Pick Angular when">A large team needs a complete framework with fixed conventions</td><td data-l="Pick Svelte when">A small team wants less code and small bundles</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Angular</h2>
+  <section class="lesson"><h2>Components and signals</h2><p><code>signal</code> holds state and <code>computed</code> derives values. Templates use built-in <code>@if</code> and <code>@for</code>. Components are standalone by default, with no NgModule.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>@<i class="f">Component</i>({
+  selector: <i class="s">"app-cart"</i>,
+  template: <i class="s">`
+    @for (item of items(); track item.id) { &lt;li>{{ item.name }}&lt;/li> }
+    @empty { &lt;p>Cart is empty&lt;/p> }
+    &lt;b>{{ total() }}&lt;/b>`</i>
+})
+<i class="k">export</i> <i class="k">class</i> <i class="t">Cart</i> {
+  items = signal&lt;<i class="t">Item</i>[]>([]);
+  total = <i class="f">computed</i>(() => <i class="k">this</i>.<i class="f">items</i>().<i class="f">reduce</i>((s, i) => s + i.price, <i class="n">0</i>));
+  <i class="f">add</i>(item: <i class="t">Item</i>) { <i class="k">this</i>.items.<i class="f">update</i>((old) => [...old, item]); }
+}</code></pre></figure></section><section class="lesson"><h2>Services and dependency injection</h2><p>Services hold shared logic. <code>providedIn: "root"</code> creates one instance per app. <code>inject()</code> retrieves it where needed, and tests can swap in a fake.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>@<i class="f">Injectable</i>({ providedIn: <i class="s">"root"</i> })
+<i class="k">export</i> <i class="k">class</i> <i class="t">UserService</i> {
+  <i class="k">private</i> http = <i class="f">inject</i>(<i class="t">HttpClient</i>);
+  <i class="f">find</i>(id: string) { <i class="k">return</i> <i class="k">this</i>.http.get&lt;<i class="t">User</i>>(<i class="s">`/api/users/${id}`</i>); }
+}</code></pre></figure></section><section class="lesson"><h2>RxJS and signals</h2><p>HTTP returns Observables, which run only when subscribed. <code>toSignal</code> subscribes and cleans up with the component. <code>switchMap</code> drops the old request when a new value arrives.</p><figure><figcaption>Angular</figcaption><pre tabindex="0"><code>query = <i class="k">new</i> <i class="f">FormControl</i>(<i class="s">""</i>, { nonNullable: <i class="k">true</i> });
+results = <i class="f">toSignal</i>(<i class="k">this</i>.query.valueChanges.<i class="f">pipe</i>(
+  <i class="f">debounceTime</i>(<i class="n">300</i>),
+  <i class="f">distinctUntilChanged</i>(),
+  <i class="f">switchMap</i>((q) => <i class="k">this</i>.api.<i class="f">search</i>(q))
+), { initialValue: [] });</code></pre></figure></section>
+      <nav class="turn"><a href="vue.html">Previous station<b>Vue</b></a><a href="svelte.html">Next station<b>Svelte</b></a></nav></div>
+</article>
+</body>
+</html>

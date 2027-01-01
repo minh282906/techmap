@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turborepo | Tech map</title>
+  <meta name="description" content="A coordinator that never repeats finished work.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/turborepo.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/turborepo.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/turborepo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Turborepo | Tech map">
+  <meta property="og:description" content="A coordinator that never repeats finished work.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/turborepo.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Turborepo</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Turborepo</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/turborepo.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ターボレポ</p>
+      <p class="lead">A coordinator that never repeats finished work.</p>
+<p class="open-app"><a href="../?lang=en#doc-turborepo">Open this station on the tech map</a> <a href="../ga/turborepo.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Many apps and libraries share one repo. Turborepo knows what depends on what, runs work in parallel and reuses results for anything unchanged. Made by Vercel.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Turborepo</a><p>Creating a monorepo; Declaring tasks; Running only what you need</p></li></ol></section>
+      <section><h2>How it works</h2><p>For each task it hashes the source files, environment variables and dependencies. If the hash matches an earlier run, it copies the result instead of running.</p></section>
+      <section><h2>In practice</h2><p>List every output and env variable, or you may get a wrong build. Use --affected to run only what changed. Tasks such as dev need cache set to false.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>JavaScript and TypeScript monorepos.</dd></div><div><dt>Avoid it when</dt><dd>A single app: Vite is enough.</dd></div><div><dt>Note</dt><dd>Similar tools: Nx, Bazel.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Never repeats finished work</li><li>Easy to add to an existing project</li><li>Shares its cache between machines and CI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Only helps with several packages</li><li>Wrongly declared outputs mean a wrong cache</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Monorepo build system</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>monorepo, workspace, task, cache, dependsOn, outputs, filter, remote cache, turbo.json, pipeline</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://turborepo.com/docs" target="_blank" rel="noopener">turborepo.com/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Turborepo when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></th>
+        <td data-l="Pick Turborepo when">Coordinating many packages in a repo</td><td data-l="Pick Vite when">Building one app</td></tr><tr><th scope="row"><a href="gnu-make.html"><span class="code" aria-hidden="true">Q<b>06</b></span><span>GNU Make</span></a></th>
+        <td data-l="Pick Turborepo when">JavaScript monorepos with caching</td><td data-l="Pick GNU Make when">Small jobs in any language</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Turborepo</h2>
+  <section class="lesson"><h2>Creating a monorepo</h2><p>Apps go in <code>apps</code> and shared parts in <code>packages</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx create-turbo@latest
+<i class="c"># or add it to an existing workspace</i>
+npm install turbo --save-dev</code></pre></figure><figure><figcaption>Turborepo</figcaption><pre tabindex="0"><code>apps/web          a Next.js site
+apps/docs         another site
+packages/ui       shared components
+packages/config   shared settings
+turbo.json</code></pre></figure></section><section class="lesson"><h2>Declaring tasks</h2><p><code>^build</code> builds dependencies first. <code>outputs</code> is what gets cached.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"$schema"</i>: <i class="s">"https://turborepo.com/schema.json"</i>,
+  <i class="s">"tasks"</i>: {
+    <i class="s">"build"</i>: {
+      <i class="s">"dependsOn"</i>: [<i class="s">"^build"</i>],
+      <i class="s">"outputs"</i>: [<i class="s">"dist/**"</i>, <i class="s">".next/**"</i>, <i class="s">"!.next/cache/**"</i>],
+      <i class="s">"env"</i>: [<i class="s">"API_URL"</i>]
+    },
+    <i class="s">"test"</i>: { <i class="s">"dependsOn"</i>: [<i class="s">"^build"</i>] },
+    <i class="s">"dev"</i>: { <i class="s">"cache"</i>: <i class="k">false</i>, <i class="s">"persistent"</i>: <i class="k">true</i> }
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Running only what you need</h2><p>Run it twice and you see <code>FULL TURBO</code>, as everything came from the cache.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx turbo run build test
+npx turbo run build --filter=web       <i class="c"># web and what it needs</i>
+npx turbo run test --affected          <i class="c"># only changed packages</i>
+npx turbo run build --dry              <i class="c"># show the plan</i></code></pre></figure></section>
+      <nav class="turn"><a href="sonarqube.html">Previous station<b>SonarQube</b></a><a href="webpack.html">Next station<b>webpack</b></a></nav></div>
+</article>
+</body>
+</html>

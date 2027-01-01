@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D3.js | Tech map</title>
+  <meta name="description" content="Draw custom charts on the web, controlling every line.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/d3.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/d3.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/d3.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="D3.js | Tech map">
+  <meta property="og:description" content="Draw custom charts on the web, controlling every line.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/d3.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">D3.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>D3.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/d3js/d3js-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ディースリー</p>
+      <p class="lead">Draw custom charts on the web, controlling every line.</p>
+<p class="open-app"><a href="../?lang=en#doc-d3">Open this station on the tech map</a> <a href="../ga/d3.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Low-level modules for scales, axes, shapes, layouts and geo, plus a data join binding data to SVG elements. No ready-made charts.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using D3</a><p>Scales and axes; The data join; Together with React</p></li></ol></section>
+      <section><h2>How it works</h2><p>Scales map a data domain to pixels or colours. A data join compares data with existing elements and splits them into enter, update and exit.</p></section>
+      <section><h2>In practice</h2><p>In React, let D3 compute and React render the SVG so they don't both edit the DOM. Draw large data on Canvas.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Custom charts, data journalism and network graphs.</dd></div><div><dt>Avoid it when</dt><dd>Standard charts: Observable Plot, Chart.js or ECharts are quicker.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Complete control over every detail</li><li>Rich layouts: force, hierarchy, geo</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Steep learning curve and lots of code for simple charts</li><li>SVG slows with tens of thousands of elements</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Data visualisation library</dd></div><div><dt>License</dt><dd>ISC</dd></div><div><dt>Technical keywords</dt><dd>scale, axis, selection, data join, SVG, force layout</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://d3js.org" target="_blank" rel="noopener">d3js.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick D3.js when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="threejs.html"><span class="code" aria-hidden="true">F<b>24</b></span><span>Three.js</span></a></th>
+        <td data-l="Pick D3.js when">You need 2D charts and data maps with SVG or canvas</td><td data-l="Pick Three.js when">You need 3D scenes, models and lighting with WebGL or WebGPU</td></tr><tr><th scope="row"><a href="chartjs.html"><span class="code" aria-hidden="true">F<b>26</b></span><span>Chart.js</span></a></th>
+        <td data-l="Pick D3.js when">Custom graphics with full control</td><td data-l="Pick Chart.js when">Familiar charts made quickly</td></tr><tr><th scope="row"><a href="matplotlib.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>05</b></span><span>Matplotlib</span></a></th>
+        <td data-l="Pick D3.js when">You want interactive, animated charts on a web page</td><td data-l="Pick Matplotlib when">You draw in Python and export images for reports</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using D3</h2>
+  <section class="lesson"><h2>Scales and axes</h2><p>Scales turn data into coordinates. Screen y grows downwards, so its range is reversed.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code><i class="k">const</i> x = d3.<i class="f">scaleBand</i>().<i class="f">domain</i>(data.<i class="f">map</i>((d) => d.name)).<i class="f">range</i>([<i class="n">40</i>, <i class="n">600</i>]).<i class="f">padding</i>(<i class="n">0.2</i>);
+<i class="k">const</i> y = d3.<i class="f">scaleLinear</i>().<i class="f">domain</i>([<i class="n">0</i>, d3.<i class="f">max</i>(data, (d) => d.value)]).<i class="f">nice</i>().<i class="f">range</i>([<i class="n">280</i>, <i class="n">20</i>]);
+svg.<i class="f">append</i>(<i class="s">"g"</i>).<i class="f">attr</i>(<i class="s">"transform"</i>, <i class="s">"translate(0,280)"</i>).<i class="f">call</i>(d3.<i class="f">axisBottom</i>(x));
+svg.<i class="f">append</i>(<i class="s">"g"</i>).<i class="f">attr</i>(<i class="s">"transform"</i>, <i class="s">"translate(40,0)"</i>).<i class="f">call</i>(d3.<i class="f">axisLeft</i>(y));</code></pre></figure></section><section class="lesson"><h2>The data join</h2><p><code>join</code> creates, updates and removes elements to match the data. Pass a key function so D3 recognises the same row when the order changes.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code>svg.<i class="f">selectAll</i>(<i class="s">"rect"</i>).<i class="f">data</i>(data, (d) => d.name).<i class="f">join</i>(<i class="s">"rect"</i>)
+  .<i class="f">attr</i>(<i class="s">"x"</i>, (d) => <i class="f">x</i>(d.name))
+  .<i class="f">attr</i>(<i class="s">"width"</i>, x.<i class="f">bandwidth</i>())
+  .<i class="f">transition</i>().<i class="f">duration</i>(<i class="n">400</i>)
+  .<i class="f">attr</i>(<i class="s">"y"</i>, (d) => <i class="f">y</i>(d.value))
+  .<i class="f">attr</i>(<i class="s">"height"</i>, (d) => <i class="f">y</i>(<i class="n">0</i>) - <i class="f">y</i>(d.value));</code></pre></figure></section><section class="lesson"><h2>Together with React</h2><p>Let React render the SVG and D3 do the maths. That avoids two libraries editing the same DOM.</p><figure><figcaption>D3.js</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Line</i>({ data, width = <i class="n">600</i>, height = <i class="n">200</i> }) {
+  <i class="k">const</i> x = d3.<i class="f">scaleUtc</i>(d3.<i class="f">extent</i>(data, (d) => d.date), [<i class="n">0</i>, width]);
+  <i class="k">const</i> y = d3.<i class="f">scaleLinear</i>([<i class="n">0</i>, d3.<i class="f">max</i>(data, (d) => d.value)], [height, <i class="n">0</i>]);
+  <i class="k">const</i> path = d3.<i class="f">line</i>((d) => <i class="f">x</i>(d.date), (d) => <i class="f">y</i>(d.value));
+  <i class="k">return</i> &lt;svg viewBox={<i class="s">`0 0 ${width} ${height}`</i>}>&lt;path d={<i class="f">path</i>(data)} fill=<i class="s">"none"</i> stroke=<i class="s">"currentColor"</i> />&lt;/svg>;
+}</code></pre></figure></section>
+      <nav class="turn"><a href="threejs.html">Previous station<b>Three.js</b></a><a href="chartjs.html">Next station<b>Chart.js</b></a></nav></div>
+</article>
+</body>
+</html>

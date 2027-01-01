@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polars | Tech map</title>
+  <meta name="description" content="A faster take on pandas for large tables.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/polars.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/polars.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/polars.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Polars | Tech map">
+  <meta property="og:description" content="A faster take on pandas for large tables.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/polars.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Polars</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Polars</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/polars.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポーラーズ</p>
+      <p class="lead">A faster take on pandas for large tables.</p>
+<p class="open-app"><a href="../?lang=en#doc-polars">Open this station on the tech map</a> <a href="../ga/polars.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Works like pandas but is written in Rust and uses every CPU core. Lazy mode looks at the whole chain of steps and optimises it before running.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Polars</a><p>Filtering and grouping; Lazy mode; Adding columns</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data is stored by column in the Apache Arrow format. In lazy mode Polars reads only the columns and rows it needs and splits work across CPU cores.</p></section>
+      <section><h2>In practice</h2><p>Use scan_csv and scan_parquet instead of read to get the optimiser. Write pl.col expressions and avoid map_elements, which calls Python row by row. Convert with to_pandas when another library needs it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Tables of millions of rows, new data pipelines.</dd></div><div><dt>Avoid it when</dt><dd>Small tables, or pandas code that already works.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Much faster than pandas on large data</li><li>Handles data larger than memory</li><li>Consistent syntax with few traps</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer guides than pandas</li><li>Some libraries accept only pandas DataFrames</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>DataFrame library</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>DataFrame, LazyFrame, expression, scan_csv, collect, streaming, Apache Arrow, Rust</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.pola.rs" target="_blank" rel="noopener">docs.pola.rs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Polars when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Pick Polars when">Large data and new code</td><td data-l="Pick pandas when">Small data and a wide choice of add-ons</td></tr><tr><th scope="row"><a href="duckdb.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick Polars when">You prefer Python</td><td data-l="Pick DuckDB when">You prefer SQL</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Polars</h2>
+  <section class="lesson"><h2>Filtering and grouping</h2><p><code>pl.col</code> refers to a column. Several calculations in one call run in parallel.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> polars <i class="k">as</i> pl
+df = pl.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"total"</i>: [<i class="n">50</i>, <i class="n">20</i>, <i class="n">30</i>]})
+<i class="f">print</i>(
+    df.<i class="f">filter</i>(pl.<i class="f">col</i>(<i class="s">"total"</i>) > <i class="n">10</i>)
+    .<i class="f">group_by</i>(<i class="s">"city"</i>)
+    .<i class="f">agg</i>(pl.<i class="f">col</i>(<i class="s">"total"</i>).<i class="f">sum</i>().<i class="f">alias</i>(<i class="s">"revenue"</i>), pl.<i class="f">len</i>().<i class="f">alias</i>(<i class="s">"orders"</i>))
+    .<i class="f">sort</i>(<i class="s">"revenue"</i>, descending=<i class="k">True</i>)
+)</code></pre></figure></section><section class="lesson"><h2>Lazy mode</h2><p><code>scan_csv</code> doesn't read the file yet. <code>collect</code> runs the plan and reads only what it needs.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> polars <i class="k">as</i> pl
+plan = (
+    pl.<i class="f">scan_csv</i>(<i class="s">"orders.csv"</i>)
+    .<i class="f">filter</i>(pl.<i class="f">col</i>(<i class="s">"city"</i>) == <i class="s">"Hanoi"</i>)
+    .<i class="f">select</i>(<i class="s">"id"</i>, <i class="s">"total"</i>)
+)
+<i class="f">print</i>(plan.<i class="f">explain</i>())
+df = plan.<i class="f">collect</i>()</code></pre></figure></section><section class="lesson"><h2>Adding columns</h2><p><code>when</code> / <code>then</code> / <code>otherwise</code> is an if statement for a whole column.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> polars <i class="k">as</i> pl
+df = pl.<i class="f">DataFrame</i>({<i class="s">"total"</i>: [<i class="n">50</i>, <i class="n">20</i>, <i class="n">300</i>]})
+df = df.<i class="f">with_columns</i>(
+    (pl.<i class="f">col</i>(<i class="s">"total"</i>) * <i class="n">1.1</i>).<i class="f">alias</i>(<i class="s">"with_tax"</i>),
+    pl.<i class="f">when</i>(pl.<i class="f">col</i>(<i class="s">"total"</i>) > <i class="n">100</i>)
+    .<i class="f">then</i>(pl.<i class="f">lit</i>(<i class="s">"big"</i>))
+    .<i class="f">otherwise</i>(pl.<i class="f">lit</i>(<i class="s">"small"</i>))
+    .<i class="f">alias</i>(<i class="s">"size"</i>),
+)
+<i class="f">print</i>(df)</code></pre></figure></section>
+      <nav class="turn"><a href="scipy.html">Previous station<b>SciPy</b></a><a href="plotly.html">Next station<b>Plotly</b></a></nav></div>
+</article>
+</body>
+</html>

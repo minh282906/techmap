@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphQL | Tech map</title>
+  <meta name="description" content="Lets an app ask the server for exactly the data it needs, no more and no less.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/graphql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/graphql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/graphql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GraphQL | Tech map">
+  <meta property="og:description" content="Lets an app ask the server for exactly the data it needs, no more and no less.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/graphql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">GraphQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GraphQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/graphql/graphql-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グラフキューエル</p>
+      <p class="lead">Lets an app ask the server for exactly the data it needs, no more and no less.</p>
+<p class="open-app"><a href="../?lang=en#doc-graphql">Open this station on the tech map</a> <a href="../ga/graphql.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Clients declare exactly the fields they need against a typed schema, and resolvers return them. One endpoint for queries, mutations and subscriptions.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GraphQL</a><p>Schemas and queries; Resolvers and DataLoader; Protecting the API</p></li></ol></section>
+      <section><h2>Kinds of API</h2><dl><div><dt>REST</dt><dd>One address per thing, HTTP methods, usually JSON. The most common.</dd></div><div><dt>GraphQL</dt><dd>Clients write a query and get exactly the fields they asked for.</dd></div><div><dt>gRPC</dt><dd>Remote function calls with binary data. Common between services.</dd></div><div><dt>WebSocket</dt><dd>An open connection where both sides send.</dd></div><div><dt>Server-Sent Events</dt><dd>One-way updates from the server over plain HTTP. AI chats often stream text this way.</dd></div><div><dt>Webhook</dt><dd>The other way round: when something happens, a service calls your address, for example to report a payment.</dd></div><div><dt>tRPC</dt><dd>Client and server both in TypeScript, sharing types with no separate schema.</dd></div><div><dt>SOAP</dt><dd>The older generation, with XML and strict standards. Still found in banks, insurers and government.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The server validates a query against the schema and calls resolvers field by field down the tree. Resolvers run independently, so nested lists easily cause N+1 queries.</p></section>
+      <section><h2>In practice</h2><p>Batch with DataLoader. Limit depth and complexity, authorise in the business layer, and use persisted queries for your own clients.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Several clients with different needs, or combining data sources.</dd></div><div><dt>Avoid it when</dt><dd>Simple or public APIs relying on HTTP caching: REST.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fetches exact data, avoiding over-fetching</li><li>Typed schema with client code generation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Harder HTTP caching than REST</li><li>Prone to N+1 and overly deep queries</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>API query language and spec</dd></div><div><dt>License</dt><dd>MIT (spec: OWFa)</dd></div><div><dt>Technical keywords</dt><dd>schema, resolver, query, mutation, Apollo, DataLoader, federation</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://graphql.org" target="_blank" rel="noopener">graphql.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GraphQL when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Pick GraphQL when">Many screens need different data and you want exactly what each needs</td><td data-l="Pick REST when">Your API is public, needs caching and has simple data</td></tr><tr><th scope="row"><a href="grpc.html"><span class="code" aria-hidden="true">B<b>16</b></span><span>gRPC</span></a></th>
+        <td data-l="Pick GraphQL when">Web pages and apps fetch data from a server</td><td data-l="Pick gRPC when">Servers call other servers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GraphQL</h2>
+  <section class="lesson"><h2>Schemas and queries</h2><p>The schema declares types, and <code>!</code> means non-null. Clients choose exactly the fields they need and pass values as variables.</p><figure><figcaption>GraphQL</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">User</i> { id: ID!  name: <i class="t">String</i>!  <i class="f">posts</i>(first: <i class="t">Int</i> = <i class="n">10</i>): [<i class="t">Post</i>!]! }
+<i class="k">type</i> <i class="t">Post</i> { id: ID!  title: <i class="t">String</i>!  author: <i class="t">User</i>! }
+<i class="k">type</i> <i class="t">Query</i> { <i class="f">user</i>(id: ID!): <i class="t">User</i> }
+<i class="k">type</i> <i class="t">Mutation</i> { <i class="f">addPost</i>(title: <i class="t">String</i>!): <i class="t">Post</i>! }</code></pre></figure><figure><figcaption>GraphQL</figcaption><pre tabindex="0"><code>query <i class="f">UserPage</i>($id: ID!) {
+  <i class="f">user</i>(id: $id) { name <i class="f">posts</i>(first: <i class="n">5</i>) { title } }
+}</code></pre></figure></section><section class="lesson"><h2>Resolvers and DataLoader</h2><p>Each field has a resolver. Fetching authors for 20 posts becomes 20 queries; DataLoader batches them into one. Create loaders per request.</p><figure><figcaption>GraphQL</figcaption><pre tabindex="0"><code><i class="k">const</i> context = () => ({
+  users: <i class="k">new</i> <i class="f">DataLoader</i>(<i class="k">async</i> (ids) => {
+    <i class="k">const</i> rows = <i class="k">await</i> db.users.<i class="f">findMany</i>({ where: { id: { in: ids } } });
+    <i class="k">return</i> ids.<i class="f">map</i>((id) => rows.<i class="f">find</i>((r) => r.id === id));
+  })
+});
+<i class="k">const</i> resolvers = {
+  <i class="t">Query</i>: { user: (_, { id }, ctx) => ctx.users.<i class="f">load</i>(id) },
+  <i class="t">Post</i>: { author: (post, _, ctx) => ctx.users.<i class="f">load</i>(post.authorId) }
+};</code></pre></figure></section><section class="lesson"><h2>Protecting the API</h2><p>A deeply nested query can take a server down. Limit depth and complexity, and use an allow-list if only your own clients connect. Errors arrive in an <code>errors</code> array, often with HTTP 200.</p></section>
+      <nav class="turn"><a href="openapi.html">Previous station<b>OpenAPI (Swagger)</b></a><a href="grpc.html">Next station<b>gRPC</b></a></nav></div>
+</article>
+</body>
+</html>

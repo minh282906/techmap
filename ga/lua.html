@@ -6,9 +6,11 @@
   <title>Lua | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/lua.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lua.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lua.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Lua">
+  <meta property="og:title" content="Lua | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/lua.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Lua</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/lua/lua-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ルア</p>
       <p class="lead">Ngôn ngữ nhỏ xíu để gắn vào game hay phần mềm khác, cho người dùng tự viết thêm tính năng.</p>
-<p class="open-app"><a href="../#doc-lua">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-lua">Mở ga này trên bản đồ công nghệ</a> <a href="../en/lua.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ngôn ngữ nhỏ gọn thiết kế để nhúng vào ứng dụng C/C++ qua stack-based C API. Table là cấu trúc dữ liệu duy nhất, có coroutine và metatable.</p>
       <section><h2>Lịch sử</h2><p>Ra đời năm 1993 tại đại học PUC-Rio, Brazil. Lua nghĩa là mặt trăng trong tiếng Bồ Đào Nha. Viết bằng ANSI C thuần để nhúng được ở mọi nơi, nên có mặt trong World of Warcraft, Redis, Nginx, Neovim.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Lua; Biến và kiểu; Chuỗi</p></li><li><a class="" href="#chuong-2">Điều kiện, vòng lặp, hàm</a><p>if và vòng lặp; Hàm; Closure và iterator riêng</p></li><li><a class="" href="#chuong-3">Table</a><p>Table làm mảng; Table làm map; Metatable; Class và kế thừa; Sắp xếp, ghép, tách; Bẫy của table và #</p></li><li><a class="" href="#chuong-4">Lỗi, coroutine, module</a><p>Xử lý lỗi; Coroutine; Module; Script Roblox; Cấu hình Neovim</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn Lua khi">Nhúng ngôn ngữ script vào game hoặc phần mềm C, runtime phải thật nhỏ</td><td data-l="Chọn Python khi">Viết ứng dụng độc lập, cần standard library đầy đủ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy Lua</h2><p>Lua nhỏ, nhanh, sinh ra để nhúng vào chương trình khác: Roblox, Neovim, Nginx, nhiều game engine. Bản chuẩn viết bằng C, LuaJIT nhanh hơn nhiều nhưng dừng ở cú pháp gần Lua 5.1. Chú thích bắt đầu bằng <code>--</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> name = <i class="s">"Lua"</i>
+  <section class="lesson"><h2>Chạy Lua</h2><p>Lua nhỏ, nhanh, sinh ra để nhúng vào chương trình khác: Roblox, Neovim, Nginx, nhiều game engine. Bản chuẩn viết bằng C, LuaJIT nhanh hơn nhiều nhưng dừng ở cú pháp gần Lua 5.1. Chú thích bắt đầu bằng <code>--</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> name = <i class="s">"Lua"</i>
 <i class="f">print</i>(<i class="s">"Hello "</i> .. name)
 <i class="f">print</i>(_VERSION)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Lua
 Lua 5.4</samp></pre></figure></section><section class="lesson"><h2>Biến và kiểu</h2><p>Luôn viết <code>local</code>, quên thì biến thành toàn cục và rất khó tìm lỗi. Có 8 kiểu: <code>nil</code>, <code>boolean</code>, <code>number</code>, <code>string</code>, <code>table</code>, <code>function</code>, <code>userdata</code>, <code>thread</code>. Chỉ <code>nil</code> và <code>false</code> là sai, <code>0</code> là đúng.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> a, b = <i class="n">7</i>, <i class="n">2</i>
@@ -66,7 +68,7 @@ true	43	5x</samp></pre></figure></section><section class="lesson"><h2>Chuỗi</h
 2026	12
 a_b_c</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện, vòng lặp, hàm</h2>
-<section class="lesson"><h2>if và vòng lặp</h2><p>Khối kết thúc bằng <code>end</code>. <code>for</code> số gồm cả giá trị cuối. Lua không có <code>continue</code>, thường thay bằng <code>goto continue</code>. <code>repeat ... until</code> chạy ít nhất một lần.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> score = <i class="n">72</i>
+  <section class="lesson"><h2>if và vòng lặp</h2><p>Khối kết thúc bằng <code>end</code>. <code>for</code> số gồm cả giá trị cuối. Lua không có <code>continue</code>, thường thay bằng <code>goto continue</code>. <code>repeat ... until</code> chạy ít nhất một lần.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> score = <i class="n">72</i>
 <i class="k">if</i> score >= <i class="n">80</i> <i class="k">then</i>
   <i class="f">print</i>(<i class="s">"A"</i>)
 <i class="k">elseif</i> score >= <i class="n">65</i> <i class="k">then</i>
@@ -126,7 +128,7 @@ Hi An	Yo Binh</samp></pre></figure></section><section class="lesson"><h2>Closure
 <i class="f">print</i>(table.<i class="f">concat</i>(out, <i class="s">" "</i>))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>3	1
 1 5 9</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Table</h2>
-<section class="lesson"><h2>Table làm mảng</h2><p><code>table</code> là cấu trúc dữ liệu duy nhất. Dùng làm mảng thì chỉ số bắt đầu từ 1. Đừng để <code>nil</code> ở giữa mảng vì <code>#</code> sẽ cho kết quả không chắc chắn.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> list = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
+  <section class="lesson"><h2>Table làm mảng</h2><p><code>table</code> là cấu trúc dữ liệu duy nhất. Dùng làm mảng thì chỉ số bắt đầu từ 1. Đừng để <code>nil</code> ở giữa mảng vì <code>#</code> sẽ cho kết quả không chắc chắn.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> list = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
 table.<i class="f">insert</i>(list, <i class="n">5</i>)
 table.<i class="f">insert</i>(list, <i class="n">1</i>, <i class="n">0</i>)
 table.<i class="f">remove</i>(list, <i class="n">2</i>)
@@ -199,7 +201,7 @@ a[<i class="n">1</i>] = <i class="n">99</i>
 <i class="f">print</i>(same[<i class="n">1</i>], copy[<i class="n">1</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1	5
 99	1</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Lỗi, coroutine, module</h2>
-<section class="lesson"><h2>Xử lý lỗi</h2><p>Quy ước là trả về <code>nil</code> kèm thông báo khi thất bại. <code>error</code> ném lỗi, <code>pcall</code> gọi hàm và bắt lỗi. <code>assert</code> ném lỗi khi giá trị là sai.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">port</i>(text)
+  <section class="lesson"><h2>Xử lý lỗi</h2><p>Quy ước là trả về <code>nil</code> kèm thông báo khi thất bại. <code>error</code> ném lỗi, <code>pcall</code> gọi hàm và bắt lỗi. <code>assert</code> ném lỗi khi giá trị là sai.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">port</i>(text)
   <i class="k">local</i> n = <i class="f">tonumber</i>(text)
   <i class="k">if</i> <i class="k">not</i> n <i class="k">then</i> <i class="k">return</i> <i class="k">nil</i>, <i class="s">"not a number: "</i> .. text <i class="k">end</i>
   <i class="k">if</i> n > <i class="n">65535</i> <i class="k">then</i> <i class="f">error</i>({code = <i class="s">"RANGE"</i>, value = n}) <i class="k">end</i>

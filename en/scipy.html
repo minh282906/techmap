@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SciPy | Tech map</title>
+  <meta name="description" content="Ready-made maths and science formulas: finding minimums, areas and statistical tests.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/scipy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/scipy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/scipy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SciPy | Tech map">
+  <meta property="og:description" content="Ready-made maths and science formulas: finding minimums, areas and statistical tests.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/scipy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">SciPy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SciPy</h1><img class="logo" src="../icons/scipy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サイパイ</p>
+      <p class="lead">Ready-made maths and science formulas: finding minimums, areas and statistical tests.</p>
+<p class="open-app"><a href="../?lang=en#doc-scipy">Open this station on the tech map</a> <a href="../ga/scipy.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Adds ready-made algorithms to NumPy: optimisation, integration, differential equations, statistics, signal processing, interpolation and sparse matrices. The core uses long-proven Fortran, C and C++ libraries.</p>
+      <section><h2>History</h2><p>Travis Oliphant, Eric Jones and Pearu Peterson merged Python's scattered scientific modules into SciPy in 2001. Version 1.0 only came in 2017. Oliphant later created NumPy too.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SciPy</a><p>Finding minimums and roots; Do two groups really differ; Integrals and differential equations</p></li></ol></section>
+      <section><h2>How it works</h2><p>SciPy is split into modules by task: optimize, integrate, stats, signal, sparse and linalg. Python functions check the input, then hand the work to compiled code such as LAPACK. Many algorithms call your Python function over and over.</p></section>
+      <section><h2>In practice</h2><p>Write your function with NumPy operations, since SciPy calls it many times. Always check result.success when optimising, because the algorithm may stop without an answer. For matrices that are nearly all zeros, use scipy.sparse.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Scientific and engineering computing, statistical tests, signal processing.</dd></div><div><dt>Avoid it when</dt><dd>Machine learning: scikit-learn. Plain array maths: NumPy.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Algorithms are ready, no need to write your own</li><li>Fast, since the core is compiled code</li><li>Works directly on NumPy arrays</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Runs mainly on the CPU</li><li>You must understand the problem to pick the right function</li><li>R and statsmodels go further in advanced statistics</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Scientific computing library</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>optimize, integrate, stats, signal, sparse, interpolate, LAPACK, ndarray</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://scipy.org" target="_blank" rel="noopener">scipy.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Stations based on SciPy</dt><dd><a href="sklearn.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use SciPy to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Use SciPy to">Ready-made algorithms: optimisation, integration, tests</td><td data-l="Use NumPy to">Creating arrays and doing basic maths on them</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SciPy when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="sklearn.html"><span class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></th>
+        <td data-l="Pick SciPy when">You solve equations, optimise or run statistical tests</td><td data-l="Pick scikit-learn when">You train models that predict from data</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SciPy</h2>
+  <section class="lesson"><h2>Finding minimums and roots</h2><p><code>minimize_scalar</code> finds the x that makes a function smallest. <code>brentq</code> finds a root inside an interval, provided the function changes sign between its ends.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy.optimize <i class="k">import</i> brentq, minimize_scalar
+<i class="k">def</i> <i class="f">cost</i>(x):
+    <i class="k">return</i> (x - <i class="n">3</i>) ** <i class="n">2</i> + <i class="n">5</i>
+result = <i class="f">minimize_scalar</i>(cost)
+<i class="f">print</i>(<i class="f">round</i>(result.x, <i class="n">3</i>), <i class="f">round</i>(result.fun, <i class="n">3</i>))
+root = <i class="f">brentq</i>(<i class="k">lambda</i> x: x ** <i class="n">2</i> - <i class="n">2</i>, <i class="n">0</i>, <i class="n">2</i>)
+<i class="f">print</i>(<i class="f">round</i>(root, <i class="n">6</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3.0 5.0
+1.414214</samp></pre></figure></section><section class="lesson"><h2>Do two groups really differ</h2><p>A t-test compares two groups. A small <code>pvalue</code> means such a gap would rarely arise by chance alone. It doesn't say whether the gap matters in practice.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy <i class="k">import</i> stats
+old = [<i class="n">12.1</i>, <i class="n">11.8</i>, <i class="n">12.5</i>, <i class="n">12.0</i>, <i class="n">12.3</i>]
+<i class="k">new</i> = [<i class="n">11.2</i>, <i class="n">11.5</i>, <i class="n">11.0</i>, <i class="n">11.6</i>, <i class="n">11.3</i>]
+result = stats.<i class="f">ttest_ind</i>(old, <i class="k">new</i>, equal_var=<i class="k">False</i>)
+<i class="f">print</i>(<i class="f">round</i>(result.pvalue, <i class="n">5</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0.00099</samp></pre></figure></section><section class="lesson"><h2>Integrals and differential equations</h2><p><code>quad</code> computes the area under a curve. <code>solve_ivp</code> simulates change over time, here a 90-degree coffee cooling in a 25-degree room.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">from</i> scipy.integrate <i class="k">import</i> quad, solve_ivp
+area, error = <i class="f">quad</i>(np.sin, <i class="n">0</i>, np.pi)
+<i class="f">print</i>(<i class="f">round</i>(area, <i class="n">6</i>))
+cooling = <i class="f">solve_ivp</i>(<i class="k">lambda</i> t, temp: -<i class="n">0.1</i> * (temp - <i class="n">25</i>), (<i class="n">0</i>, <i class="n">30</i>), [<i class="n">90</i>], t_eval=[<i class="n">0</i>, <i class="n">10</i>, <i class="n">30</i>])
+<i class="f">print</i>(cooling.y[<i class="n">0</i>].<i class="f">round</i>(<i class="n">1</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2.0
+[90.  48.9 28.2]</samp></pre></figure></section>
+      <nav class="turn"><a href="seaborn.html">Previous station<b>Seaborn</b></a><a href="polars.html">Next station<b>Polars</b></a></nav></div>
+</article>
+</body>
+</html>

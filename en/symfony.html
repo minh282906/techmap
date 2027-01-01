@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symfony | Tech map</title>
+  <meta name="description" content="A strict PHP base for large projects. Laravel reuses many of its parts.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/symfony.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/symfony.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/symfony.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Symfony | Tech map">
+  <meta property="og:description" content="A strict PHP base for large projects. Laravel reuses many of its parts.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/symfony.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Symfony</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Symfony</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/symfony/symfony-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">シンフォニー</p>
+      <p class="lead">A strict PHP base for large projects. Laravel reuses many of its parts.</p>
+<p class="open-app"><a href="../?lang=en#doc-symfony">Open this station on the tech map</a> <a href="../ga/symfony.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Decoupled PHP components assembled into a framework with a service container, Doctrine ORM and Twig. Laravel and Drupal reuse many of them.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Symfony</a><p>Controllers and autowiring; Doctrine; Messenger and the console</p></li></ol></section>
+      <section><h2>How it works</h2><p>HttpKernel turns a Request into a Response through events. The container compiles to plain PHP, so autowiring has no runtime cost. Doctrine batches changes with a Unit of Work.</p></section>
+      <section><h2>In practice</h2><p>Warm the cache and use OPcache preloading in production. Call flush once at the end, not inside loops.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Long-lived enterprise PHP systems.</dd></div><div><dt>Avoid it when</dt><dd>MVPs that must ship fast: Laravel.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Clear architecture with strong dependency injection</li><li>LTS releases and strict BC policy</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>More configuration and learning than Laravel</li><li>Doctrine is complex</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>PHP framework and components</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>bundle, service container, Doctrine, Twig, Messenger, autowiring</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://symfony.com" target="_blank" rel="noopener">symfony.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="php.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>06</b></span><span>PHP</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Symfony when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="laravel.html"><span class="code" aria-hidden="true">B<b>26</b></span><span>Laravel</span></a></th>
+        <td data-l="Pick Symfony when">A long-term project needs decoupled components and LTS releases</td><td data-l="Pick Laravel when">You want speed, friendly docs and many first-party packages</td></tr><tr><th scope="row"><a href="rails.html"><span class="code" aria-hidden="true">B<b>28</b></span><span>Rails</span></a></th>
+        <td data-l="Pick Symfony when">A PHP team needs decoupled components for a long-lived project</td><td data-l="Pick Rails when">A Ruby team wants a working version very quickly</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Symfony</h2>
+  <section class="lesson"><h2>Controllers and autowiring</h2><p>Routes are declared with attributes. The container passes services by parameter type with almost no configuration.</p><figure><figcaption>Symfony</figcaption><pre tabindex="0"><code>final <i class="k">class</i> <i class="t">PostController</i> <i class="k">extends</i> <i class="t">AbstractController</i>
+{
+    #[<i class="f">Route</i>(<i class="s">'/posts/{id}'</i>, methods: [<i class="s">'GET'</i>])]
+    <i class="k">public</i> <i class="k">function</i> <i class="f">show</i>(<i class="t">Post</i> $post): <i class="t">Response</i>
+    {
+        <i class="k">return</i> $this-><i class="f">render</i>(<i class="s">'post/show.html.twig'</i>, [<i class="s">'post'</i> => $post]);
+    }
+    #[<i class="f">Route</i>(<i class="s">'/api/posts'</i>, methods: [<i class="s">'POST'</i>])]
+    <i class="k">public</i> <i class="k">function</i> <i class="f">create</i>(#[<i class="t">MapRequestPayload</i>] <i class="t">NewPost</i> $input, <i class="t">PostService</i> $posts): <i class="t">JsonResponse</i>
+    {
+        <i class="k">return</i> $this-><i class="f">json</i>($posts-><i class="f">create</i>($input), <i class="n">201</i>);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Doctrine</h2><p>Entities are plain PHP classes. <code>persist</code> marks them and <code>flush</code> writes everything in one transaction.</p><figure><figcaption>Symfony</figcaption><pre tabindex="0"><code>#[ORM\<i class="f">Entity</i>(repositoryClass: <i class="t">PostRepository</i>::<i class="k">class</i>)]
+<i class="k">class</i> <i class="t">Post</i>
+{
+    #[ORM\<i class="t">Id</i>, ORM\<i class="t">GeneratedValue</i>, ORM\<i class="t">Column</i>] <i class="k">private</i> ?int $id = <i class="k">null</i>;
+    <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(#[ORM\<i class="f">Column</i>(length: <i class="n">200</i>)] <i class="k">private</i> string $title) {}
+}
+$em-><i class="f">persist</i>(<i class="k">new</i> <i class="f">Post</i>(<i class="s">'Hello'</i>));
+$em-><i class="f">flush</i>();</code></pre></figure></section><section class="lesson"><h2>Messenger and the console</h2><p>Messenger hands messages to background workers. <code>make</code> commands scaffold code and <code>debug</code> lists routes and services.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>php bin/console make:entity <i class="t">Post</i>
+php bin/console make:migration &amp;&amp; php bin/console doctrine:migrations:migrate
+php bin/console debug:router
+php bin/console messenger:consume <i class="k">async</i> --time-limit=<i class="n">3600</i></code></pre></figure></section>
+      <nav class="turn"><a href="laravel.html">Previous station<b>Laravel</b></a><a href="rails.html">Next station<b>Rails</b></a></nav></div>
+</article>
+</body>
+</html>

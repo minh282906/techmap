@@ -6,9 +6,11 @@
   <title>OpenClaw | Bản đồ công nghệ</title>
   <meta name="description" content="Trợ lý AI chạy trên máy bạn, nhắn việc cho nó qua Telegram hay WhatsApp.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openclaw.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openclaw.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openclaw.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenClaw">
+  <meta property="og:title" content="OpenClaw | Bản đồ công nghệ">
   <meta property="og:description" content="Trợ lý AI chạy trên máy bạn, nhắn việc cho nó qua Telegram hay WhatsApp.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openclaw.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenClaw</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openclaw-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンクロー</p>
       <p class="lead">Trợ lý AI chạy trên máy bạn, nhắn việc cho nó qua Telegram hay WhatsApp.</p>
-<p class="open-app"><a href="../#doc-openclaw">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-openclaw">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openclaw.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bạn nhắn cho nó qua Telegram, WhatsApp, Slack, Discord như nhắn cho một người. Một tiến trình tên Gateway chạy trên máy bạn, giữ bộ nhớ, mật khẩu và nối tới model bạn chọn: Claude, GPT hoặc model local.</p>
       <section><h2>Lịch sử</h2><p>Peter Steinberger, lập trình viên người Áo, công bố tháng 11/2025 với tên Warelay. Đầu năm 2026 dự án đổi tên thành Moltbot sau khi Anthropic phản đối vì tên cũ giống Claude, ba ngày sau đổi tiếp thành OpenClaw. Tháng 2/2026 tác giả sang OpenAI, dự án giao cho một quỹ phi lợi nhuận.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenClaw</a><p>Cài và mở lần đầu; Cho ai nhắn tới; Bật sandbox; Tự kiểm tra</p></li><li><a class="" href="#chuong-2">Agent cá nhân: hiểu và làm app cho nó</a><p>Khác chatbot ở đâu; Lệnh giấu trong email; Việc nào phải hỏi; Làm app cho agent gọi vào</p></li></ol></section>
@@ -50,7 +52,7 @@ openclaw security audit</code></pre></figure></section>
         <td data-l="Chọn OpenClaw khi">Việc mỗi lần một khác, cần AI tự quyết các bước</td><td data-l="Chọn n8n khi">Các bước cố định, cần chạy giống nhau mọi lần</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OpenClaw</h2>
-<section class="lesson"><h2>Cài và mở lần đầu</h2><p><code>onboard</code> hỏi bạn dùng model nào, tạo thư mục làm việc và cho Gateway chạy nền. <code>dashboard</code> mở trang điều khiển để nhắn thử.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g openclaw@latest --allow-scripts=openclaw
+  <section class="lesson"><h2>Cài và mở lần đầu</h2><p><code>onboard</code> hỏi bạn dùng model nào, tạo thư mục làm việc và cho Gateway chạy nền. <code>dashboard</code> mở trang điều khiển để nhắn thử.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g openclaw@latest --allow-scripts=openclaw
 openclaw onboard --install-daemon
 openclaw gateway status
 openclaw dashboard</code></pre></figure></section><section class="lesson"><h2>Cho ai nhắn tới</h2><p>Người lạ nhắn tới sẽ nhận một mã. Bạn duyệt mã đó thì họ mới nói chuyện được với agent. Chỉ duyệt người bạn biết.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openclaw pairing approve telegram &lt;CODE></code></pre></figure></section><section class="lesson"><h2>Bật sandbox</h2><p>Sandbox tắt sẵn. Cấu hình này cho mọi phiên ngoài phiên chính chạy trong container và không thấy thư mục làm việc của bạn.</p><figure><figcaption>OpenClaw</figcaption><pre tabindex="0"><code>{
@@ -65,7 +67,7 @@ openclaw dashboard</code></pre></figure></section><section class="lesson"><h2>Ch
   }
 }</code></pre></figure></section><section class="lesson"><h2>Tự kiểm tra</h2><p>Lệnh này tìm các chỗ cấu hình hở, như Gateway mở ra mạng hay nhóm chat không giới hạn người.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>openclaw security audit</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Agent cá nhân: hiểu và làm app cho nó</h2>
-<section class="lesson"><h2>Khác chatbot ở đâu</h2><p>Model có thể giống nhau. Khác ở phần bao quanh: có máy riêng, có quyền vào app, có lịch chạy và bộ nhớ.</p><figure><figcaption>OpenClaw</figcaption><pre tabindex="0"><code>               <i class="t">Chatbot</i>     <i class="t">Coding</i> agent  <i class="t">Personal</i> agent
+  <section class="lesson"><h2>Khác chatbot ở đâu</h2><p>Model có thể giống nhau. Khác ở phần bao quanh: có máy riêng, có quyền vào app, có lịch chạy và bộ nhớ.</p><figure><figcaption>OpenClaw</figcaption><pre tabindex="0"><code>               <i class="t">Chatbot</i>     <i class="t">Coding</i> agent  <i class="t">Personal</i> agent
 starts when    you ask     you ask       you ask, <i class="k">or</i> on its own
 works <i class="k">in</i>       the chat    your repo     email, calendar, web
 keeps running  no          until done    day <i class="k">and</i> night

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qt | Tech map</title>
+  <meta name="description" content="A toolkit for desktop software and for screens in cars and devices.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/qt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/qt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/qt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Qt | Tech map">
+  <meta property="og:description" content="A toolkit for desktop software and for screens in cars and devices.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/qt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">Qt</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Qt</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/qt/qt-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キュート</p>
+      <p class="lead">A toolkit for desktop software and for screens in cars and devices.</p>
+<p class="open-app"><a href="../?lang=en#doc-qt">Open this station on the tech map</a> <a href="../ga/qt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A C++ framework for desktop and embedded, with UI in Qt Widgets or QML. Signals and slots connect objects, and PySide provides Python bindings.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Qt</a><p>Signals and slots; QML; Licensing</p></li></ol></section>
+      <section><h2>How it works</h2><p>moc generates extra C++ for signals, slots and reflection. An event loop handles UI events, and QML is a declarative language on a GPU scene graph.</p></section>
+      <section><h2>In practice</h2><p>Keep heavy work off the main thread with QThread or QtConcurrent. Under the LGPL, link dynamically and let users replace the library.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Engineering software, automotive HMIs and fast desktop apps.</dd></div><div><dt>Avoid it when</dt><dd>Web teams with small apps: Tauri or Electron.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Native performance, including embedded devices</li><li>Complete libraries: network, multimedia, 3D</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>LGPL and commercial licensing need care</li><li>C++ and moc complicate builds</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cross-platform C++ application framework</dd></div><div><dt>License</dt><dd>LGPL-3.0 / GPL / Commercial</dd></div><div><dt>Technical keywords</dt><dd>QML, Qt Widgets, signals and slots, PySide, moc, embedded HMI</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.qt.io" target="_blank" rel="noopener">www.qt.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Qt when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Pick Qt when">You build graphics-heavy or embedded apps in C++ or Python</td><td data-l="Pick Electron when">A web team wants to reuse HTML, CSS and JavaScript</td></tr><tr><th scope="row"><a href="tauri.html"><span class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a></th>
+        <td data-l="Pick Qt when">You need mature widgets that also run on embedded devices</td><td data-l="Pick Tauri when">The UI is web-based with a Rust core</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Qt</h2>
+  <section class="lesson"><h2>Signals and slots</h2><p>Objects emit signals and slots receive them. Use the function pointer syntax so the compiler checks types. A child with a parent is freed by that parent.</p><figure><figcaption>Qt</figcaption><pre tabindex="0"><code>#include &lt;QApplication>
+#include &lt;QPushButton>
+#include &lt;QVBoxLayout>
+int <i class="f">main</i>(int argc, char *argv[]) {
+    QApplication <i class="f">app</i>(argc, argv);
+    QWidget window;
+    auto *layout = <i class="k">new</i> <i class="f">QVBoxLayout</i>(&amp;window);
+    auto *button = <i class="k">new</i> <i class="f">QPushButton</i>(<i class="s">"Clicked 0"</i>);
+    layout-><i class="f">addWidget</i>(button);
+    int count = <i class="n">0</i>;
+    QObject::<i class="f">connect</i>(button, &amp;QPushButton::clicked, [&amp;] {
+        button-><i class="f">setText</i>(<i class="f">QString</i>(<i class="s">"Clicked %1"</i>).<i class="f">arg</i>(++count));
+    });
+    window.<i class="f">show</i>();
+    <i class="k">return</i> app.<i class="f">exec</i>();
+}</code></pre></figure></section><section class="lesson"><h2>QML</h2><p>QML describes the UI and heavy logic stays in C++. Properties are bindings: when the source changes, the value recomputes.</p><figure><figcaption>Qt</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">QtQuick</i>
+<i class="k">import</i> <i class="t">QtQuick</i>.<i class="t">Controls</i>
+<i class="t">ApplicationWindow</i> {
+    visible: <i class="k">true</i>; width: <i class="n">320</i>; height: <i class="n">200</i>
+    property int count: <i class="n">0</i>
+    <i class="t">Column</i> {
+        anchors.centerIn: parent
+        <i class="t">Label</i> { text: <i class="s">"Count: "</i> + count }
+        <i class="t">Button</i> { text: <i class="s">"Add"</i>; onClicked: count++ }
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Licensing</h2><p>The open-source edition is LGPL: closed apps may use it if they link dynamically and let users replace the library. Some modules are GPL or commercial only, so check first.</p></section>
+      <nav class="turn"><a href="tauri.html">Previous station<b>Tauri</b></a><a href="capacitor.html">Next station<b>Capacitor</b></a></nav></div>
+</article>
+</body>
+</html>

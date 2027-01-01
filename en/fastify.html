@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fastify | Tech map</title>
+  <meta name="description" content="A faster, stricter take on Express.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/fastify.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fastify.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fastify.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Fastify | Tech map">
+  <meta property="og:description" content="A faster, stricter take on Express.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/fastify.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Fastify</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Fastify</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastify/fastify-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ファスティファイ</p>
+      <p class="lead">A faster, stricter take on Express.</p>
+<p class="open-app"><a href="../?lang=en#doc-fastify">Open this station on the tech map</a> <a href="../ga/fastify.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Routes look like Express, but it is faster, and JSON Schema descriptions check incoming data for you. It grows through plugins.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Fastify</a><p>A first API; Checking data with a schema; Testing with no open port</p></li></ol></section>
+      <section><h2>How it works</h2><p>Fastify turns schemas into ready-made functions for checking input and writing JSON, so nothing is guessed at run time. Each plugin has its own scope, and what it registers stays inside.</p></section>
+      <section><h2>In practice</h2><p>Declare response schemas too: it is faster and stops sensitive fields leaking. Test with app.inject, with no open port. In a container, listen on 0.0.0.0.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>New Node.js APIs that need speed and strictness.</dd></div><div><dt>Avoid it when</dt><dd>A full structure for big teams: NestJS. Running at the edge: Hono.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Clearly faster than Express</li><li>Input checks and logging built in</li><li>Good TypeScript support</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer guides than Express</li><li>Plugin scopes take some getting used to</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Node.js web framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>route, plugin, hook, decorator, JSON Schema, Ajv, Pino, encapsulation, reply, inject</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://fastify.dev/docs/latest/" target="_blank" rel="noopener">fastify.dev/docs/latest/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Fastify when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Pick Fastify when">New APIs that need speed and built-in checks</td><td data-l="Pick Express when">Existing projects, many middlewares and guides</td></tr><tr><th scope="row"><a href="hono.html"><span class="code" aria-hidden="true">B<b>06</b></span><span>Hono</span></a></th>
+        <td data-l="Pick Fastify when">Long-running Node.js servers</td><td data-l="Pick Hono when">Cloudflare Workers, Bun or Deno</td></tr><tr><th scope="row"><a href="nestjs.html"><span class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></th>
+        <td data-l="Pick Fastify when">You like it light and arrange code yourself</td><td data-l="Pick NestJS when">Large teams that need a shared structure</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Fastify</h2>
+  <section class="lesson"><h2>A first API</h2><p>Return an object and it becomes JSON. <code>logger: true</code> logs each request.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Fastify</i> <i class="k">from</i> <i class="s">"fastify"</i>;
+<i class="k">const</i> app = <i class="f">Fastify</i>({ logger: <i class="k">true</i> });
+app.<i class="f">get</i>(<i class="s">"/hello/:name"</i>, <i class="k">async</i> (request) => {
+  <i class="k">return</i> { message: <i class="s">`Hello ${request.params.name}`</i> };
+});
+<i class="k">await</i> app.<i class="f">listen</i>({ port: <i class="n">3000</i>, host: <i class="s">"0.0.0.0"</i> });</code></pre></figure></section><section class="lesson"><h2>Checking data with a schema</h2><p>Bad data gets a 400 error before it reaches your code.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>app.<i class="f">post</i>(<i class="s">"/products"</i>, {
+  schema: {
+    body: {
+      type: <i class="s">"object"</i>,
+      required: [<i class="s">"name"</i>, <i class="s">"price"</i>],
+      properties: {
+        name: { type: <i class="s">"string"</i>, minLength: <i class="n">1</i> },
+        price: { type: <i class="s">"number"</i>, minimum: <i class="n">0</i> },
+      },
+      additionalProperties: <i class="k">false</i>,
+    },
+  },
+}, <i class="k">async</i> (request, reply) => {
+  reply.<i class="f">code</i>(<i class="n">201</i>);
+  <i class="k">return</i> request.body;
+});</code></pre></figure></section><section class="lesson"><h2>Testing with no open port</h2><p><code>inject</code> sends a pretend request into the app.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">assert</i> <i class="k">from</i> <i class="s">"node:assert/strict"</i>;
+<i class="k">import</i> test <i class="k">from</i> <i class="s">"node:test"</i>;
+<i class="f">test</i>(<i class="s">"rejects a product with no price"</i>, <i class="k">async</i> () => {
+  <i class="k">const</i> res = <i class="k">await</i> app.<i class="f">inject</i>({ method: <i class="s">"POST"</i>, url: <i class="s">"/products"</i>, payload: { name: <i class="s">"Pen"</i> } });
+  <i class="k">assert</i>.<i class="f">equal</i>(res.statusCode, <i class="n">400</i>);
+});</code></pre></figure></section>
+      <nav class="turn"><a href="express.html">Previous station<b>Express</b></a><a href="hono.html">Next station<b>Hono</b></a></nav></div>
+</article>
+</body>
+</html>

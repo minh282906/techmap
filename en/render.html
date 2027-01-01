@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Render | Tech map</title>
+  <meta name="description" content="Push your code and the site is running.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/render.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/render.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/render.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Render | Tech map">
+  <meta property="og:description" content="Push your code and the site is running.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/render.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Render</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Render</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/render.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レンダー</p>
+      <p class="lead">Push your code and the site is running.</p>
+<p class="open-app"><a href="../?lang=en#doc-render">Open this station on the tech map</a> <a href="../ga/render.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Connect a repo and every push builds and runs. Web services, static sites, scheduled jobs and PostgreSQL are included. A common replacement for Heroku.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Render</a><p>Making an app ready; Describing it in a file; When it won't start</p></li></ol></section>
+      <section><h2>How it works</h2><p>Render builds your code into a container, starts the new version and sends visitors there only once it answers, so updates cause no downtime.</p></section>
+      <section><h2>In practice</h2><p>Your app must listen on 0.0.0.0 and the PORT variable. The default disk is wiped on restart, so keep user files in object storage. Set a health check.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Personal projects and small backends that must keep running.</dd></div><div><dt>Avoid it when</dt><dd>Only static pages: Cloudflare Pages or GitHub Pages.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Simple, with no server knowledge</li><li>A free plan for trying it</li><li>Runs Docker</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Free services sleep when nobody visits</li><li>Costs more than a VPS as you grow</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Platform as a service</dd></div><div><dt>License</dt><dd>Paid service with a free plan</dd></div><div><dt>Technical keywords</dt><dd>web service, background worker, cron job, blueprint, render.yaml, health check, preview environment, persistent disk</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://render.com/docs" target="_blank" rel="noopener">render.com/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Render when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Pick Render when">Always-on backends with a database</td><td data-l="Pick Vercel when">Front ends and Next.js</td></tr><tr><th scope="row"><a href="railway.html"><span class="code" aria-hidden="true">H<b>06</b></span><span>Railway</span></a></th>
+        <td data-l="Pick Render when">A free plan and fixed prices</td><td data-l="Pick Railway when">Several services shown on a canvas</td></tr><tr><th scope="row"><a href="fly-io.html"><span class="code" aria-hidden="true">H<b>07</b></span><span>Fly.io</span></a></th>
+        <td data-l="Pick Render when">One region, kept simple</td><td data-l="Pick Fly.io when">Many regions and real-time apps</td></tr><tr><th scope="row"><a href="heroku.html"><span class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></th>
+        <td data-l="Pick Render when">New projects, with a free plan</td><td data-l="Pick Heroku when">Older apps already on Heroku</td></tr><tr><th scope="row"><a href="digitalocean.html"><span class="code" aria-hidden="true">H<b>12</b></span><span>DigitalOcean</span></a></th>
+        <td data-l="Pick Render when">You never want to touch a server</td><td data-l="Pick DigitalOcean when">You want to manage the server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Render</h2>
+  <section class="lesson"><h2>Making an app ready</h2><p>The two most common mistakes: port and address.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+<i class="k">const</i> app = <i class="f">express</i>();
+app.<i class="f">get</i>(<i class="s">"/healthz"</i>, (req, res) => res.<i class="f">send</i>(<i class="s">"ok"</i>));
+app.<i class="f">get</i>(<i class="s">"/"</i>, (req, res) => res.<i class="f">send</i>(<i class="s">"Hello"</i>));
+app.<i class="f">listen</i>(process.env.PORT || <i class="n">3000</i>, <i class="s">"0.0.0.0"</i>);</code></pre></figure></section><section class="lesson"><h2>Describing it in a file</h2><p><code>render.yaml</code> in the repo root creates the app and database together.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  - type: web
+    name: shop
+    runtime: node
+    plan: free
+    buildCommand: npm ci &amp;&amp; npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shop-db
+          property: connectionString
+databases:
+  - name: shop-db
+    plan: free</code></pre></figure></section><section class="lesson"><h2>When it won't start</h2><p>Check in this order.</p><figure><figcaption>Render</figcaption><pre tabindex="0"><code>1. Build log: did npm ci fail? Is the lock file committed?
+2. Start command: does it work on your machine?
+3. Port: does the app read PORT and use 0.0.0.0?
+4. Environment: are all variables set?
+5. Free plan: the first visit after sleeping is slow</code></pre></figure></section>
+      <nav class="turn"><a href="cloudflare.html">Previous station<b>Cloudflare</b></a><a href="railway.html">Next station<b>Railway</b></a></nav></div>
+</article>
+</body>
+</html>

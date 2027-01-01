@@ -6,9 +6,11 @@
   <title>Tencent Hy | Bản đồ công nghệ</title>
   <meta name="description" content="Model AI của Tencent, hãng làm WeChat, nhẹ và rẻ so với sức của nó.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/hy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Tencent Hy">
+  <meta property="og:title" content="Tencent Hy | Bản đồ công nghệ">
   <meta property="og:description" content="Model AI của Tencent, hãng làm WeChat, nhẹ và rẻ so với sức của nó.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/hy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Tencent Hy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/hunyuan-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">テンセント・エイチワイ</p>
       <p class="lead">Model AI của Tencent, hãng làm WeChat, nhẹ và rẻ so với sức của nó.</p>
-<p class="open-app"><a href="../#doc-hy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-hy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/hy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dòng model của Tencent, tên cũ là Hunyuan. Hy4.1 flash có 220 tỉ tham số nhưng mỗi token chỉ dùng 12 tỉ, đọc được ảnh và nhớ tới 1 triệu token. Cuối 2026 nó đứng nhóm đầu về lượng dùng trên OpenRouter.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Tencent Hy</a><p>Các bản hiện có; Chạy trên server; Gọi từ code</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Trong 220 tỉ tham số có khoảng 64 tỉ là bảng tra Engram: các cụm hai, ba từ hay gặp được lưu sẵn để tra, thay vì tính lại. Phần còn lại là MoE, mỗi token chỉ bật 16 trong 512 chuyên gia.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Tencent Hy khi">Cần chạy nhẹ, gọi số lượng lớn</td><td data-l="Chọn GLM khi">Ưu tiên agent viết code</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Tencent Hy</h2>
-<section class="lesson"><h2>Các bản hiện có</h2><p>Danh sách lấy tháng 12/2026.</p><figure><figcaption>Tencent Hy</figcaption><pre tabindex="0"><code>Hy4.1-flash        220B total, 12B active, images
+  <section class="lesson"><h2>Các bản hiện có</h2><p>Danh sách lấy tháng 12/2026.</p><figure><figcaption>Tencent Hy</figcaption><pre tabindex="0"><code>Hy4.1-flash        220B total, 12B active, images
 Hy4.1-flash-INT4   same model, 4-bit
 Hy4-flash          Nov 2026, older
 Hy-MT3-1.8B, 7B    translation, small, Apache-2.0</code></pre></figure></section><section class="lesson"><h2>Chạy trên server</h2><p>Lệnh rút gọn từ tài liệu của Tencent, dùng image vLLM dựng sẵn và 8 GPU.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --gpus all -p <i class="n">8000</i>:<i class="n">8000</i> --ipc=host \

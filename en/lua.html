@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lua | Tech map</title>
+  <meta name="description" content="A tiny language placed inside games and apps so people can add their own features.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/lua.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lua.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lua.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Lua | Tech map">
+  <meta property="og:description" content="A tiny language placed inside games and apps so people can add their own features.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/lua.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Lua</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Lua</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/lua/lua-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ルア</p>
+      <p class="lead">A tiny language placed inside games and apps so people can add their own features.</p>
+<p class="open-app"><a href="../?lang=en#doc-lua">Open this station on the tech map</a> <a href="../ga/lua.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A small language designed to be embedded in C/C++ applications through a stack-based C API. Tables are the only data structure, with coroutines and metatables.</p>
+      <section><h2>History</h2><p>Created in 1993 at PUC-Rio in Brazil. Lua means moon in Portuguese. It is written in plain ANSI C so it embeds anywhere, which put it in World of Warcraft, Redis, Nginx and Neovim.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>Running Lua; Variables and types; Strings</p></li><li><a class="" href="#chuong-2">Conditions, loops, functions</a><p>if and loops; Functions; Closures and your own iterators</p></li><li><a class="" href="#chuong-3">Tables</a><p>Tables as arrays; Tables as maps; Metatables; Classes and inheritance; Sorting, joining, splitting; Traps with tables and #</p></li><li><a class="" href="#chuong-4">Errors, coroutines, modules</a><p>Error handling; Coroutines; Modules; A Roblox script; Configuring Neovim</p></li></ol></section>
+      <section><h2>Implementations</h2><dl><div><dt>Lua (PUC-Rio)</dt><dd>The official implementation, written in C.</dd></div><div><dt>LuaJIT</dt><dd>Very fast and close to 5.1 syntax. Used in Neovim and OpenResty.</dd></div><div><dt>Luau</dt><dd>Roblox's version, with gradual types.</dd></div></dl></section><section><h2>Ecosystem by task</h2><dl><div><dt>Game</dt><dd>Roblox, LÖVE, Defold, and mods for many games.</dd></div><div><dt>Editor</dt><dd>Neovim uses Lua for configuration and plugins.</dd></div><div><dt>Server</dt><dd>OpenResty runs Lua inside Nginx, and Redis runs Lua scripts.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A host creates a lua_State, registers C functions in it and runs scripts. Data crosses between C and Lua on a virtual stack. Metatables redefine operators and implement inheritance.</p></section>
+      <section><h2>In practice</h2><p>Always declare local, or a variable becomes global. When running user scripts, load only safe libraries and cap instructions with a debug hook.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Game scripting, Neovim configuration and extending Nginx or Redis.</dd></div><div><dt>Avoid it when</dt><dd>Standalone apps that need many libraries.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runtime of a few hundred KB that embeds easily</li><li>LuaJIT is very fast</li><li>Built-in coroutines</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Minimal standard library</li><li>Globals by default and 1-based indexing</li><li>Split between Lua 5.x and LuaJIT</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Embeddable scripting language</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>table, coroutine, metatable, LuaJIT, C API, embedding</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.lua.org" target="_blank" rel="noopener">www.lua.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="neovim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>20</b></span><span>Neovim</span></a><a href="lazyvim.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>21</b></span><span>LazyVim</span></a><a href="roblox.html"><span style="--c:#ffa500" class="code" aria-hidden="true">G<b>05</b></span><span>Roblox Studio</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Lua when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick Lua when">You embed scripting in a game or C program and need a tiny runtime</td><td data-l="Pick Python when">You write standalone programs and need a full standard library</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>Running Lua</h2><p>Lua is small, fast and made for embedding in other programs: Roblox, Neovim, Nginx and many game engines. The standard version is written in C; LuaJIT is far faster but stays close to Lua 5.1 syntax. Comments start with <code>--</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> name = <i class="s">"Lua"</i>
+<i class="f">print</i>(<i class="s">"Hello "</i> .. name)
+<i class="f">print</i>(_VERSION)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Lua
+Lua 5.4</samp></pre></figure></section><section class="lesson"><h2>Variables and types</h2><p>Always write <code>local</code>; without it a variable is global and bugs get hard to trace. There are 8 types: <code>nil</code>, <code>boolean</code>, <code>number</code>, <code>string</code>, <code>table</code>, <code>function</code>, <code>userdata</code> and <code>thread</code>. Only <code>nil</code> and <code>false</code> are falsy, so <code>0</code> is true.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> a, b = <i class="n">7</i>, <i class="n">2</i>
+<i class="f">print</i>(a / b, a // b, a % b, a ^ b)
+<i class="f">print</i>(<i class="f">type</i>(<i class="k">nil</i>), <i class="f">type</i>(<i class="n">3.5</i>), <i class="f">type</i>({}), <i class="f">type</i>(print))
+<i class="f">print</i>(<i class="n">0</i> <i class="k">and</i> <i class="s">"zero is true"</i>, <i class="k">nil</i> <i class="k">or</i> <i class="s">"default"</i>, <i class="k">not</i> <i class="k">nil</i>)
+<i class="f">print</i>(a ~= b, <i class="f">tonumber</i>(<i class="s">"42"</i>) + <i class="n">1</i>, <i class="f">tostring</i>(<i class="n">5</i>) .. <i class="s">"x"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3.5	3	1	49.0
+nil	number	table	function
+zero is true	default	true
+true	43	5x</samp></pre></figure></section><section class="lesson"><h2>Strings</h2><p>Strings are immutable, joined with <code>..</code>, and their length is <code>#</code>. Positions start at 1. Lua has its own patterns, simpler than regex, with <code>%</code> as the escape character.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> s = <i class="s">"tokyo"</i>
+<i class="f">print</i>(#s, s:<i class="f">upper</i>(), s:<i class="f">sub</i>(<i class="n">1</i>, <i class="n">3</i>), s:<i class="f">sub</i>(-<i class="n">1</i>))
+<i class="f">print</i>(s:<i class="f">find</i>(<i class="s">"ky"</i>), s:<i class="f">rep</i>(<i class="n">2</i>, <i class="s">"-"</i>))
+<i class="f">print</i>(string.<i class="f">format</i>(<i class="s">"%05.1f|%03d"</i>, <i class="n">3.14159</i>, <i class="n">7</i>))
+<i class="f">print</i>((<i class="s">"2026-12-30"</i>):<i class="f">match</i>(<i class="s">"(%d+)-(%d+)"</i>))
+<i class="f">print</i>(((<i class="s">"a b c"</i>):<i class="f">gsub</i>(<i class="s">" "</i>, <i class="s">"_"</i>)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>5	TOKYO	tok	o
+3	tokyo-tokyo
+003.1|007
+2026	12
+a_b_c</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions, loops, functions</h2>
+  <section class="lesson"><h2>if and loops</h2><p>Blocks finish with <code>end</code>. A numeric <code>for</code> includes its final value. Lua has no <code>continue</code>; <code>goto continue</code> is the usual substitute. <code>repeat ... until</code> runs at least once.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> score = <i class="n">72</i>
+<i class="k">if</i> score >= <i class="n">80</i> <i class="k">then</i>
+  <i class="f">print</i>(<i class="s">"A"</i>)
+<i class="k">elseif</i> score >= <i class="n">65</i> <i class="k">then</i>
+  <i class="f">print</i>(<i class="s">"B"</i>)
+<i class="k">else</i>
+  <i class="f">print</i>(<i class="s">"C"</i>)
+<i class="k">end</i>
+<i class="k">for</i> i = <i class="n">1</i>, <i class="n">5</i> <i class="k">do</i>
+  <i class="k">if</i> i % <i class="n">2</i> == <i class="n">0</i> <i class="k">then</i> <i class="k">goto</i> <i class="k">continue</i> <i class="k">end</i>
+  io.<i class="f">write</i>(i, <i class="s">" "</i>)
+  ::continue::
+<i class="k">end</i>
+<i class="k">for</i> i = <i class="n">10</i>, <i class="n">1</i>, -<i class="n">4</i> <i class="k">do</i> io.<i class="f">write</i>(i, <i class="s">" "</i>) <i class="k">end</i>
+<i class="k">local</i> n, steps = <i class="n">27</i>, <i class="n">0</i>
+<i class="k">while</i> n ~= <i class="n">1</i> <i class="k">do</i>
+  n = n % <i class="n">2</i> == <i class="n">0</i> <i class="k">and</i> n // <i class="n">2</i> <i class="k">or</i> <i class="n">3</i> * n + <i class="n">1</i>
+  steps = steps + <i class="n">1</i>
+<i class="k">end</i>
+<i class="f">print</i>(steps)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B
+1 3 5 10 6 2 111</samp></pre></figure></section><section class="lesson"><h2>Functions</h2><p>Functions are values and can return several results. Missing arguments become <code>nil</code> and extras are dropped. <code>...</code> collects any number of arguments.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">minmax</i>(first, ...)
+  <i class="k">local</i> lo, hi = first, first
+  <i class="k">for</i> _, v <i class="k">in</i> <i class="f">ipairs</i>({...}) <i class="k">do</i>
+    lo, hi = math.<i class="f">min</i>(lo, v), math.<i class="f">max</i>(hi, v)
+  <i class="k">end</i>
+  <i class="k">return</i> lo, hi
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">minmax</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>))
+<i class="k">local</i> <i class="k">function</i> <i class="f">counter</i>()
+  <i class="k">local</i> n = <i class="n">0</i>
+  <i class="k">return</i> <i class="f">function</i>() n = n + <i class="n">1</i>; <i class="k">return</i> n <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> next_id = <i class="f">counter</i>()
+<i class="f">next_id</i>()
+<i class="f">print</i>(<i class="f">next_id</i>())
+<i class="k">local</i> <i class="k">function</i> <i class="f">greet</i>(name, prefix)
+  prefix = prefix <i class="k">or</i> <i class="s">"Hi"</i>
+  <i class="k">return</i> prefix .. <i class="s">" "</i> .. name
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">greet</i>(<i class="s">"An"</i>), <i class="f">greet</i>(<i class="s">"Binh"</i>, <i class="s">"Yo"</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3	9
+2
+Hi An	Yo Binh</samp></pre></figure></section><section class="lesson"><h2>Closures and your own iterators</h2><p>A function remembers the variables around it, so it can keep state without a class. <code>for ... in</code> just needs a function that returns the next value and stops at <code>nil</code>.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">counter</i>()
+  <i class="k">local</i> n = <i class="n">0</i>
+  <i class="k">return</i> <i class="f">function</i>() n = n + <i class="n">1</i>; <i class="k">return</i> n <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> a, b = <i class="f">counter</i>(), <i class="f">counter</i>()
+<i class="f">a</i>(); <i class="f">a</i>()
+<i class="f">print</i>(<i class="f">a</i>(), <i class="f">b</i>())
+<i class="k">local</i> <i class="k">function</i> <i class="f">range</i>(<i class="k">from</i>, to, step)
+  <i class="k">local</i> i = <i class="k">from</i> - step
+  <i class="k">return</i> <i class="f">function</i>()
+    i = i + step
+    <i class="k">if</i> i &lt;= to <i class="k">then</i> <i class="k">return</i> i <i class="k">end</i>
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">local</i> out = {}
+<i class="k">for</i> i <i class="k">in</i> <i class="f">range</i>(<i class="n">1</i>, <i class="n">10</i>, <i class="n">4</i>) <i class="k">do</i> out[#out + <i class="n">1</i>] = i <i class="k">end</i>
+<i class="f">print</i>(table.<i class="f">concat</i>(out, <i class="s">" "</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3	1
+1 5 9</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Tables</h2>
+  <section class="lesson"><h2>Tables as arrays</h2><p><code>table</code> is the only data structure. As an array it starts at index 1. Don't leave <code>nil</code> in the middle, because <code>#</code> becomes unreliable.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> list = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>}
+table.<i class="f">insert</i>(list, <i class="n">5</i>)
+table.<i class="f">insert</i>(list, <i class="n">1</i>, <i class="n">0</i>)
+table.<i class="f">remove</i>(list, <i class="n">2</i>)
+table.<i class="f">sort</i>(list, <i class="f">function</i>(a, b) <i class="k">return</i> a > b <i class="k">end</i>)
+<i class="f">print</i>(#list, list[<i class="n">1</i>], table.<i class="f">concat</i>(list, <i class="s">","</i>))
+<i class="k">for</i> i, v <i class="k">in</i> <i class="f">ipairs</i>(list) <i class="k">do</i> io.<i class="f">write</i>(i, <i class="s">":"</i>, v, <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()
+<i class="f">print</i>(table.<i class="f">unpack</i>(list, <i class="n">1</i>, <i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>4	5	5,2,1,0
+1:5 2:2 3:1 4:0 
+5	2</samp></pre></figure></section><section class="lesson"><h2>Tables as maps</h2><p><code>t.name</code> is short for <code>t["name"]</code>. Assign <code>nil</code> to delete a key. <code>pairs</code> walks every key in no particular order. Assigning a table copies the reference.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> user = {name = <i class="s">"An"</i>, age = <i class="n">20</i>, [<i class="s">"home city"</i>] = <i class="s">"Hue"</i>}
+user.age = <i class="k">nil</i>
+user.tags = {<i class="s">"dev"</i>}
+<i class="f">print</i>(user.name, user[<i class="s">"home city"</i>], user.phone, user.tags[<i class="n">1</i>])
+<i class="k">local</i> same = user
+same.name = <i class="s">"Binh"</i>
+<i class="f">print</i>(user.name)
+<i class="k">local</i> count, words = {}, {}
+<i class="k">for</i> w <i class="k">in</i> (<i class="s">"to be or not to be"</i>):<i class="f">gmatch</i>(<i class="s">"%a+"</i>) <i class="k">do</i>
+  <i class="k">if</i> <i class="k">not</i> count[w] <i class="k">then</i> words[#words + <i class="n">1</i>] = w <i class="k">end</i>
+  count[w] = (count[w] <i class="k">or</i> <i class="n">0</i>) + <i class="n">1</i>
+<i class="k">end</i>
+<i class="k">for</i> _, w <i class="k">in</i> <i class="f">ipairs</i>(words) <i class="k">do</i> io.<i class="f">write</i>(w, <i class="s">"="</i>, count[w], <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An	Hue	nil	dev
+Binh
+to=2 be=2 or=1 not=1</samp></pre></figure></section><section class="lesson"><h2>Metatables</h2><p>A metatable changes how a table reacts to addition, comparison, printing or a missing key. <code>__index</code> is where lookup continues when a key is absent, and it is the basis of classes.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Vec</i> = {}
+<i class="t">Vec</i>.__index = <i class="t">Vec</i>
+<i class="t">Vec</i>.__add = <i class="f">function</i>(a, b) <i class="k">return</i> <i class="t">Vec</i>.<i class="f">new</i>(a.x + b.x, a.y + b.y) <i class="k">end</i>
+<i class="t">Vec</i>.__eq = <i class="f">function</i>(a, b) <i class="k">return</i> a.x == b.x <i class="k">and</i> a.y == b.y <i class="k">end</i>
+<i class="t">Vec</i>.__tostring = <i class="f">function</i>(v) <i class="k">return</i> <i class="s">"("</i> .. v.x .. <i class="s">", "</i> .. v.y .. <i class="s">")"</i> <i class="k">end</i>
+<i class="k">function</i> <i class="t">Vec</i>.<i class="f">new</i>(x, y) <i class="k">return</i> <i class="f">setmetatable</i>({x = x, y = y}, <i class="t">Vec</i>) <i class="k">end</i>
+<i class="f">print</i>(<i class="f">tostring</i>(<i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">2</i>) + <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">3</i>, <i class="n">4</i>)), <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">1</i>) == <i class="t">Vec</i>.<i class="f">new</i>(<i class="n">1</i>, <i class="n">1</i>))
+<i class="k">local</i> defaults = <i class="f">setmetatable</i>({}, {__index = <i class="f">function</i>(_, key) <i class="k">return</i> <i class="s">"no "</i> .. key <i class="k">end</i>})
+<i class="f">print</i>(defaults.color)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(4, 6)	true
+no color</samp></pre></figure></section><section class="lesson"><h2>Classes and inheritance</h2><p>Lua has no class keyword; you build classes from tables and metatables. The colon in <code>obj:method()</code> passes <code>self</code> automatically, and writing a dot by mistake is a very common bug.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Animal</i> = {}
+<i class="t">Animal</i>.__index = <i class="t">Animal</i>
+<i class="k">function</i> <i class="t">Animal</i>.<i class="f">new</i>(name) <i class="k">return</i> <i class="f">setmetatable</i>({name = name}, <i class="t">Animal</i>) <i class="k">end</i>
+<i class="k">function</i> <i class="t">Animal</i>:<i class="f">speak</i>() <i class="k">return</i> <i class="k">self</i>.name .. <i class="s">": ..."</i> <i class="k">end</i>
+<i class="k">local</i> <i class="t">Dog</i> = <i class="f">setmetatable</i>({}, {__index = <i class="t">Animal</i>})
+<i class="t">Dog</i>.__index = <i class="t">Dog</i>
+<i class="k">function</i> <i class="t">Dog</i>.<i class="f">new</i>(name) <i class="k">return</i> <i class="f">setmetatable</i>(<i class="t">Animal</i>.<i class="f">new</i>(name), <i class="t">Dog</i>) <i class="k">end</i>
+<i class="k">function</i> <i class="t">Dog</i>:<i class="f">speak</i>() <i class="k">return</i> <i class="t">Animal</i>.<i class="f">speak</i>(<i class="k">self</i>) .. <i class="s">" woof"</i> <i class="k">end</i>
+<i class="f">print</i>(<i class="t">Animal</i>.<i class="f">new</i>(<i class="s">"Cat"</i>):<i class="f">speak</i>())
+<i class="f">print</i>(<i class="t">Dog</i>.<i class="f">new</i>(<i class="s">"Rex"</i>):<i class="f">speak</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Cat: ...
+Rex: ... woof</samp></pre></figure></section><section class="lesson"><h2>Sorting, joining, splitting</h2><p>Lua's library is tiny, so short helpers like this <code>split</code> are common. <code>table.concat</code> is far faster than <code>..</code> in a loop. A <code>table.sort</code> comparison must return <code>false</code> for equal items.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">split</i>(text, sep)
+  <i class="k">local</i> parts = {}
+  <i class="k">for</i> part <i class="k">in</i> (text .. sep):<i class="f">gmatch</i>(<i class="s">"(.-)"</i> .. sep:<i class="f">gsub</i>(<i class="s">"%p"</i>, <i class="s">"%%%0"</i>)) <i class="k">do</i>
+    parts[#parts + <i class="n">1</i>] = part
+  <i class="k">end</i>
+  <i class="k">return</i> parts
+<i class="k">end</i>
+<i class="k">local</i> names = <i class="f">split</i>(<i class="s">"Chi,An,Binh"</i>, <i class="s">","</i>)
+table.<i class="f">sort</i>(names)
+<i class="f">print</i>(table.<i class="f">concat</i>(names, <i class="s">" &lt; "</i>), #names)
+<i class="k">local</i> count = { pen = <i class="n">3</i>, book = <i class="n">7</i>, cup = <i class="n">3</i> }
+<i class="k">local</i> keys = {}
+<i class="k">for</i> k <i class="k">in</i> <i class="f">pairs</i>(count) <i class="k">do</i> keys[#keys + <i class="n">1</i>] = k <i class="k">end</i>
+table.<i class="f">sort</i>(keys, <i class="f">function</i>(a, b)
+  <i class="k">if</i> count[a] ~= count[b] <i class="k">then</i> <i class="k">return</i> count[a] > count[b] <i class="k">end</i>
+  <i class="k">return</i> a &lt; b
+<i class="k">end</i>)
+<i class="f">print</i>(table.<i class="f">concat</i>(keys, <i class="s">" "</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An &lt; Binh &lt; Chi	3
+book cup pen</samp></pre></figure></section><section class="lesson"><h2>Traps with tables and #</h2><p>Putting <code>nil</code> in the middle of an array makes a hole, and <code>#</code> may then return any border. Use <code>table.remove</code> to delete. To delete several while looping, walk from the end. Assigning a table shares it; it is not a copy.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> t = { <i class="n">2</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>, <i class="n">8</i> }
+<i class="k">for</i> i = #t, <i class="n">1</i>, -<i class="n">1</i> <i class="k">do</i>
+  <i class="k">if</i> t[i] % <i class="n">2</i> == <i class="n">0</i> <i class="k">then</i> table.<i class="f">remove</i>(t, i) <i class="k">end</i>
+<i class="k">end</i>
+<i class="f">print</i>(#t, t[<i class="n">1</i>])
+<i class="k">local</i> a = { <i class="n">1</i>, <i class="n">2</i> }
+<i class="k">local</i> same, copy = a, { table.<i class="f">unpack</i>(a) }
+a[<i class="n">1</i>] = <i class="n">99</i>
+<i class="f">print</i>(same[<i class="n">1</i>], copy[<i class="n">1</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1	5
+99	1</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Errors, coroutines, modules</h2>
+  <section class="lesson"><h2>Error handling</h2><p>The convention is to return <code>nil</code> plus a message on failure. <code>error</code> raises, and <code>pcall</code> calls a function and catches. <code>assert</code> raises when its value is falsy.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">port</i>(text)
+  <i class="k">local</i> n = <i class="f">tonumber</i>(text)
+  <i class="k">if</i> <i class="k">not</i> n <i class="k">then</i> <i class="k">return</i> <i class="k">nil</i>, <i class="s">"not a number: "</i> .. text <i class="k">end</i>
+  <i class="k">if</i> n > <i class="n">65535</i> <i class="k">then</i> <i class="f">error</i>({code = <i class="s">"RANGE"</i>, value = n}) <i class="k">end</i>
+  <i class="k">return</i> n
+<i class="k">end</i>
+<i class="f">print</i>(<i class="f">port</i>(<i class="s">"80"</i>))
+<i class="f">print</i>(<i class="f">port</i>(<i class="s">"x"</i>))
+<i class="k">local</i> ok, err = <i class="f">pcall</i>(port, <i class="s">"99999"</i>)
+<i class="f">print</i>(ok, err.code, err.value)
+<i class="f">print</i>(<i class="f">select</i>(<i class="n">2</i>, <i class="f">pcall</i>(<i class="f">function</i>() <i class="f">error</i>(<i class="s">"boom"</i>, <i class="n">0</i>) <i class="k">end</i>)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>80
+nil	not a number: x
+false	RANGE	99999
+boom</samp></pre></figure></section><section class="lesson"><h2>Coroutines</h2><p>A coroutine is a function that pauses with <code>yield</code> and continues with <code>resume</code>. They take turns on one thread and don't run in parallel. Games use them for scripts that span many frames.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="k">function</i> <i class="f">range</i>(n)
+  <i class="k">return</i> coroutine.<i class="f">wrap</i>(<i class="f">function</i>()
+    <i class="k">for</i> i = <i class="n">1</i>, n <i class="k">do</i> coroutine.<i class="f">yield</i>(i * i) <i class="k">end</i>
+  <i class="k">end</i>)
+<i class="k">end</i>
+<i class="k">for</i> v <i class="k">in</i> <i class="f">range</i>(<i class="n">4</i>) <i class="k">do</i> io.<i class="f">write</i>(v, <i class="s">" "</i>) <i class="k">end</i>
+<i class="f">print</i>()
+<i class="k">local</i> co = coroutine.<i class="f">create</i>(<i class="f">function</i>(a)
+  <i class="k">local</i> b = coroutine.<i class="f">yield</i>(a + <i class="n">1</i>)
+  <i class="k">return</i> a + b
+<i class="k">end</i>)
+<i class="f">print</i>(coroutine.<i class="f">resume</i>(co, <i class="n">10</i>))
+<i class="f">print</i>(coroutine.<i class="f">resume</i>(co, <i class="n">5</i>))
+<i class="f">print</i>(coroutine.<i class="f">status</i>(co))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>1 4 9 16 
+true	11
+true	15
+dead</samp></pre></figure></section><section class="lesson"><h2>Modules</h2><p>A module is a file returning a table; <code>require</code> loads it and runs it only once. LuaRocks is the package manager.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="c">-- geometry.lua</i>
+<i class="k">local</i> M = {}
+<i class="k">local</i> <i class="k">function</i> <i class="f">check</i>(n) <i class="f">assert</i>(n > <i class="n">0</i>, <i class="s">"must be positive"</i>) <i class="k">end</i>   <i class="c">-- private</i>
+<i class="k">function</i> M.<i class="f">area</i>(w, h)
+  <i class="f">check</i>(w)
+  <i class="k">return</i> w * h
+<i class="k">end</i>
+<i class="k">return</i> M
+<i class="c">-- main.lua</i>
+<i class="k">local</i> geometry = <i class="f">require</i>(<i class="s">"geometry"</i>)
+<i class="f">print</i>(geometry.<i class="f">area</i>(<i class="n">2</i>, <i class="n">3</i>))</code></pre></figure></section><section class="lesson"><h2>A Roblox script</h2><p>Roblox uses Luau, a Lua variant with types. Code reacts to events. Important actions such as awarding points must run on the server, because clients can be tampered with.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code><i class="k">local</i> <i class="t">Players</i> = game:<i class="f">GetService</i>(<i class="s">"Players"</i>)
+<i class="k">local</i> coin = script.<i class="t">Parent</i>
+coin.<i class="t">Touched</i>:<i class="f">Connect</i>(<i class="f">function</i>(hit)
+    <i class="k">local</i> player = <i class="t">Players</i>:<i class="f">GetPlayerFromCharacter</i>(hit.<i class="t">Parent</i>)
+    <i class="k">if</i> <i class="k">not</i> player <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    player.leaderstats.<i class="t">Coins</i>.<i class="t">Value</i> += <i class="n">1</i>
+    coin:<i class="f">Destroy</i>()
+<i class="k">end</i>)</code></pre></figure></section><section class="lesson"><h2>Configuring Neovim</h2><p>Neovim reads its configuration from <code>init.lua</code>. The API lives in the <code>vim</code> table.</p><figure><figcaption>Lua</figcaption><pre tabindex="0"><code>vim.opt.number = <i class="k">true</i>
+vim.opt.expandtab = <i class="k">true</i>
+vim.opt.shiftwidth = <i class="n">2</i>
+vim.g.mapleader = <i class="s">" "</i>
+vim.keymap.<i class="f">set</i>(<i class="s">"n"</i>, <i class="s">"&lt;leader>w"</i>, <i class="s">"&lt;cmd>write&lt;cr>"</i>, { desc = <i class="s">"Save file"</i> })
+vim.api.<i class="f">nvim_create_autocmd</i>(<i class="s">"TextYankPost"</i>, {
+  callback = <i class="f">function</i>() vim.hl.<i class="f">on_yank</i>() <i class="k">end</i>,
+})</code></pre></figure></section>
+      <nav class="turn"><a href="ruby.html">Previous station<b>Ruby</b></a><a href="perl.html">Next station<b>Perl</b></a></nav></div>
+</article>
+</body>
+</html>

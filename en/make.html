@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make | Tech map</title>
+  <meta name="description" content="Draw a diagram and apps pass data to each other, no code needed.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/make.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/make.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/make.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Make | Tech map">
+  <meta property="og:description" content="Draw a diagram and apps pass data to each other, no code needed.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/make.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Make</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Make</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/make-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メイク</p>
+      <p class="lead">Draw a diagram and apps pass data to each other, no code needed.</p>
+<p class="open-app"><a href="../?lang=en#doc-make">Open this station on the tech map</a> <a href="../ga/make.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A cloud service formerly called Integromat. Each workflow is a diagram, called a scenario, that shows data moving through every step. Branching, looping over lists and error handling are all done with the mouse.</p>
+      <section><h2>History</h2><p>It began in the Czech Republic as Integromat. Celonis bought it in 2020 and renamed it Make in 2022, so older tutorials still say Integromat.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Make</a><p>A first scenario; Filter early to save credits; Branches and loops; When a step fails</p></li></ol></section>
+      <section><h2>How it works</h2><p>The first module receives or polls for new data. Each record becomes a bundle that passes through the following modules. A router splits paths, an iterator breaks a list into records and an aggregator joins them again.</p></section>
+      <section><h2>In practice</h2><p>Filter early so records you don't need don't use credits. Prefer webhooks to polling every few minutes. Add error handlers to steps that call outside APIs. Grant only the minimum permissions when connecting accounts.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Scenario</figcaption><pre tabindex="0"><code><i class="t">Webhook</i>: <i class="k">new</i> order
+  > <i class="t">Filter</i>: total over <i class="n">1</i>,<i class="n">000</i>,<i class="n">000</i>
+  > <i class="t">Google</i> <i class="t">Sheets</i>: add a row
+  > <i class="t">Router</i>
+      > <i class="t">Slack</i>: tell the sales team
+      > <i class="t">Gmail</i>: thank the customer</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Workflows with many branches, built by non-programmers.</dd></div><div><dt>Avoid it when</dt><dd>Data that can't leave your systems: self-hosted n8n. Just two or three steps: Zapier.</dd></div><div><dt>Note</dt><dd>GNU Make: a build tool that reads Makefiles; only the name is the same.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Clear diagrams that show where data goes</li><li>Strong branching and looping without code</li><li>No server to look after</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Cloud only, so data passes through Make</li><li>Billed in credits: many steps and records cost more</li><li>Diagrams get messy as workflows grow</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Workflow automation platform (SaaS)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>make.com, Integromat, scenario, module, bundle, router, iterator, aggregator, credit, no-code</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://help.make.com" target="_blank" rel="noopener">help.make.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Make when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="n8n.html"><span class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Pick Make when">You don't want to run a server and like building with diagrams</td><td data-l="Pick n8n when">You need self-hosting, custom code and data kept in-house</td></tr><tr><th scope="row"><a href="zapier.html"><span class="code" aria-hidden="true">B<b>35</b></span><span>Zapier</span></a></th>
+        <td data-l="Pick Make when">The workflow branches and loops over lists</td><td data-l="Pick Zapier when">It is two or three steps in a row, or needs a rare app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Make</h2>
+  <section class="lesson"><h2>A first scenario</h2><p>Pick a trigger module, connect the next one, then map data from earlier steps into its fields. Press Run once to watch real data pass through.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code><i class="t">Google</i> <i class="t">Forms</i>: watch responses
+  > <i class="t">Google</i> <i class="t">Sheets</i>: add a row
+      <i class="t">Name</i>   = <i class="n">1</i>. <i class="t">Name</i>
+      <i class="t">Email</i>  = <i class="n">1</i>. <i class="t">Email</i>
+      <i class="t">Date</i>   = {{<i class="f">formatDate</i>(now; <i class="s">"YYYY-MM-DD"</i>)}}</code></pre></figure></section><section class="lesson"><h2>Filter early to save credits</h2><p>Steps after the trigger usually cost one credit per record. 1,000 records through 4 steps is about 4,000 credits; filtering to 100 records at the start brings it to about 400.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code>without a filter   <i class="n">1</i>,<i class="n">000</i> records x <i class="n">4</i> steps = <i class="n">4</i>,<i class="n">000</i>
+<i class="k">with</i> a filter        <i class="n">100</i> records x <i class="n">4</i> steps =   <i class="n">400</i></code></pre></figure></section><section class="lesson"><h2>Branches and loops</h2><p>A router splits data by condition. An iterator breaks an order into items, and an aggregator joins the results into one message.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code><i class="t">Webhook</i>: <i class="k">new</i> order
+  > <i class="t">Iterator</i>: order.items
+  > <i class="t">Inventory</i>: check stock <i class="k">for</i> each item
+  > <i class="t">Text</i> aggregator: one line per item
+  > <i class="t">Slack</i>: send a single message</code></pre></figure></section><section class="lesson"><h2>When a step fails</h2><p>Attach an error handler to steps that call outside APIs. Break stores the run to retry later, Ignore skips the bad record and Resume carries on with a substitute value.</p><figure><figcaption>Make</figcaption><pre tabindex="0"><code>API <i class="k">is</i> briefly down        <i class="t">Break</i>, then retry
+<i class="t">One</i> record has bad data    <i class="t">Ignore</i>, <i class="k">and</i> log it
+<i class="t">Optional</i> value <i class="k">is</i> missing  <i class="t">Resume</i> <i class="k">with</i> a <i class="k">default</i></code></pre></figure></section>
+      <nav class="turn"><a href="n8n.html">Previous station<b>n8n</b></a><a href="zapier.html">Next station<b>Zapier</b></a></nav></div>
+</article>
+</body>
+</html>

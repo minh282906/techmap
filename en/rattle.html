@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rattle | Tech map</title>
+  <meta name="description" content="A language where code comes with proof that it works. It is still a research project.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rattle.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rattle.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rattle.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Rattle | Tech map">
+  <meta property="og:description" content="A language where code comes with proof that it works. It is still a research project.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rattle.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Rattle</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rattle</h1></div>
+      <p class="kana" lang="ja">ラトル</p>
+      <p class="lead">A language where code comes with proof that it works. It is still a research project.</p>
+<p class="open-app"><a href="../?lang=en#doc-rattle">Open this station on the tech map</a> <a href="../ga/rattle.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A research preview from Anthropic. Each function states its input conditions and promised result as maths, and the compiler checks the proofs before it builds. The proofs reach down to the executable, aimed at a time when AI writes most code.</p>
+      <section><h2>History</h2><p>Anthropic put the source on GitHub on 17 December 2026 as a research preview. Its syntax and memory rules follow Rust, and its proofs build on years of academic work such as RustBelt and Iris.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Getting to know Rattle</a><p>A function with a promise; Defining what correct means; Asking something of the caller</p></li></ol></section>
+      <section><h2>How it works</h2><p>Conditions go in <code>requires</code> and <code>ensures</code>, written in AnTT, a proof language. The compiler handles most of the reasoning about memory and leaves the rest to automation or to you. Only what you state gets proved, so a missing condition still lets a bug through.</p></section>
+      <section><h2>In practice</h2><p>Start with <code>#![dialect(Rust)]</code> to write almost ordinary Rust without conditions. The <code>--unproved</code> flag builds fast but drops every guarantee. The toolchain has known holes, so don't use it to check untrusted code.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning how software can be proved correct, and research.</dd></div><div><dt>Avoid it when</dt><dd>Real products: its own authors advise against it. For memory safety choose Rust.</dd></div><div><dt>Note</dt><dd>Research preview: released in December 2026, not maintained and not accepting contributions.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Proves code correct instead of trying a few cases</li><li>Syntax close to Rust</li><li>Checks unsafe code too</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Research preview, not maintained</li><li>x86-64 Linux only, and building it takes 4 to 6 hours</li><li>You must also learn to write proofs</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Verified systems language</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>contract, requires, ensures, proof, AnTT, dependent types, formal verification, borrow checker, x86-64 Linux, research preview</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Rattle when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Pick Rattle when">You are researching how to prove code fully correct</td><td data-l="Pick Rust when">You want memory safety in everyday work</td></tr><tr><th scope="row"><a href="blood.html"><span class="code" aria-hidden="true">N<b>14</b></span><span>Blood</span></a></th>
+        <td data-l="Pick Rattle when">You want to study software proofs and have a powerful Linux machine</td><td data-l="Pick Blood when">You want a quick install and small apps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Getting to know Rattle</h2>
+  <section class="lesson"><h2>A function with a promise</h2><p><code>ensures</code> states what the function must guarantee: the result equals the larger number. <code>#[total]</code> says it always finishes and never stops on an error. The compiler must prove both before it builds.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">max</i>(x: <i class="k">u8</i>, y: <i class="k">u8</i>) -> <i class="k">u8</i>
+    <i class="k">ensures</i> { result ≡ specs.larger x y }
+{
+    <i class="k">if</i> x &lt; y { y } <i class="k">else</i> { x }
+}</code></pre></figure></section><section class="lesson"><h2>Defining what correct means</h2><p><code>specs.larger</code> above lives in its own file, written in AnTT. The first line says it takes two natural numbers and returns one, and the next says how. A reader only has to check this short part, and the machine checks the proof.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</code></pre></figure></section><section class="lesson"><h2>Asking something of the caller</h2><p><code>requires</code> makes each caller prove the position is inside the list. The function can then skip the run-time check and still never read the wrong memory.</p><figure><figcaption>Rattle</figcaption><pre tabindex="0"><code>#[total]
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(&amp;<i class="k">self</i>, index: <i class="k">usize</i>) -> &amp;T
+    <i class="k">requires</i> { index &lt; length <i class="k">self</i>.now }
+    <i class="k">ensures</i> { specs.<i class="t">IsAt</i> <i class="k">self</i>.now index result.now }
+{
+    <i class="k">unsafe</i> { &amp;*<i class="k">self</i>.buffer.<i class="f">as_ptr</i>().<i class="f">add</i>(index) }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="blood.html">Previous station<b>Blood</b></a><a href="pascal.html">Next station<b>Pascal</b></a></nav></div>
+</article>
+</body>
+</html>

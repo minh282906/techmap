@@ -6,9 +6,11 @@
   <title>Scala | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/scala.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/scala.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/scala.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Scala">
+  <meta property="og:title" content="Scala | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/scala.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Scala</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/scala/scala-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">スカラ</p>
       <p class="lead">Chạy chung nền với Java nhưng viết ngắn hơn, hay dùng để xử lý dữ liệu rất lớn.</p>
-<p class="open-app"><a href="../#doc-scala">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-scala">Mở ga này trên bản đồ công nghệ</a> <a href="../en/scala.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Static typing trên JVM, kết hợp functional programming với OOP. Type system mạnh: higher-kinded type, given/using, union type ở Scala 3.</p>
       <section><h2>Lịch sử</h2><p>Martin Odersky thiết kế tại EPFL (Thụy Sĩ) từ 2001, phát hành khoảng 2004. Tên ghép từ "scalable language". Phổ biến nhờ Twitter và Apache Spark, vốn viết bằng Scala. Scala 3 (2021) thay compiler và làm gọn cú pháp.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; val, var, chuỗi; if, match, vòng lặp</p></li><li><a class="" href="#chuong-2">Lập trình hàm</a><p>Hàm; Collection; Option, Either, Try; for là phép ghép nhiều bước; foldLeft, groupMap, LazyList</p></li><li><a class="" href="#chuong-3">Kiểu dữ liệu</a><p>Class, case class, object; Trait và enum; given, using, extension; Opaque type và union</p></li><li><a class="" href="#chuong-4">Đồng thời và dữ liệu lớn</a><p>Future; Spark; sbt</p></li></ol></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Scala khi">Cần functional programming nhưng vẫn dùng thư viện JVM</td><td data-l="Chọn Haskell khi">Muốn ngôn ngữ thuần functional, side effect thể hiện ngay trong kiểu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Scala chạy trên JVM, kết hợp hướng đối tượng với lập trình hàm, là ngôn ngữ của Apache Spark và Akka. Scala 3 cho phép dùng thụt lề thay ngoặc nhọn. Các ví dụ dùng Scala 3; nhiều dự án Spark vẫn ở Scala 2.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">hello</i>(): <i class="t">Unit</i> =
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Scala chạy trên JVM, kết hợp hướng đối tượng với lập trình hàm, là ngôn ngữ của Apache Spark và Akka. Scala 3 cho phép dùng thụt lề thay ngoặc nhọn. Các ví dụ dùng Scala 3; nhiều dự án Spark vẫn ở Scala 2.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">hello</i>(): <i class="t">Unit</i> =
   <i class="k">val</i> name = <i class="s">"Scala"</i>
   <i class="f">println</i>(s<i class="s">"Hello $name"</i>)</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Scala</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>scala run hello.scala
 sbt <i class="k">new</i> scala/scala3.g8</code></pre></figure></section><section class="lesson"><h2>val, var, chuỗi</h2><p><code>val</code> không gán lại được và là mặc định, <code>var</code> ít dùng. Kiểu tự suy ra. <code>s"..."</code> chèn biểu thức, <code>f"..."</code> có định dạng. <code>==</code> so sánh nội dung.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code>@main <i class="k">def</i> <i class="f">run</i>(): <i class="t">Unit</i> =
@@ -81,7 +83,7 @@ List(big 42, int 7, list from 1, pair 1 x, other)
 Vector((1,2), (1,3), (2,3))
 0 1 2</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Lập trình hàm</h2>
-<section class="lesson"><h2>Hàm</h2><p>Hàm là giá trị. <code>_</code> là tham số ngắn gọn. Hàm nhiều nhóm tham số có thể gọi từng phần. Đệ quy đuôi ghi <code>@tailrec</code> để compiler bảo đảm không tràn stack.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.annotation.tailrec
+  <section class="lesson"><h2>Hàm</h2><p>Hàm là giá trị. <code>_</code> là tham số ngắn gọn. Hàm nhiều nhóm tham số có thể gọi từng phần. Đệ quy đuôi ghi <code>@tailrec</code> để compiler bảo đảm không tràn stack.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.annotation.tailrec
 <i class="k">def</i> <i class="f">greet</i>(name: <i class="t">String</i>, prefix: <i class="t">String</i> = <i class="s">"Hi"</i>) = s<i class="s">"$prefix $name"</i>
 <i class="k">def</i> <i class="f">scale</i>(factor: <i class="t">Int</i>)(x: <i class="t">Int</i>) = x * factor
 @tailrec
@@ -148,7 +150,7 @@ List(0, 4, 6, 13)
 List(0, 1, 1, 2, 3, 5, 8, 13, 21, 34)
 354224848179261915075</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Kiểu dữ liệu</h2>
-<section class="lesson"><h2>Class, case class, object</h2><p><code>case class</code> là dữ liệu bất biến, tự có so sánh, <code>copy</code> và tách được trong <code>match</code>. <code>object</code> là singleton, thường đặt cùng tên với class để chứa hàm tạo.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Account</i>(<i class="k">val</i> owner: <i class="t">String</i>):
+  <section class="lesson"><h2>Class, case class, object</h2><p><code>case class</code> là dữ liệu bất biến, tự có so sánh, <code>copy</code> và tách được trong <code>match</code>. <code>object</code> là singleton, thường đặt cùng tên với class để chứa hàm tạo.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Account</i>(<i class="k">val</i> owner: <i class="t">String</i>):
   <i class="k">private</i> <i class="k">var</i> _balance = <i class="n">0</i>
   <i class="k">def</i> balance = _balance
   <i class="k">def</i> <i class="f">deposit</i>(amount: <i class="t">Int</i>): <i class="k">this</i>.type =
@@ -203,7 +205,7 @@ I AM REX!</samp></pre></figure></section><section class="lesson"><h2>given, usin
 None
 7</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Đồng thời và dữ liệu lớn</h2>
-<section class="lesson"><h2>Future</h2><p><code>Future</code> bắt đầu chạy ngay khi tạo, trên một <code>ExecutionContext</code>. Muốn chạy song song thì tạo trước rồi mới ghép bằng <code>for</code>. Dự án lớn hay dùng Cats Effect hoặc ZIO.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.concurrent.*
+  <section class="lesson"><h2>Future</h2><p><code>Future</code> bắt đầu chạy ngay khi tạo, trên một <code>ExecutionContext</code>. Muốn chạy song song thì tạo trước rồi mới ghép bằng <code>for</code>. Dự án lớn hay dùng Cats Effect hoặc ZIO.</p><figure><figcaption>Scala</figcaption><pre tabindex="0"><code><i class="k">import</i> scala.concurrent.*
 <i class="k">import</i> scala.concurrent.duration.*
 <i class="k">import</i> <i class="t">ExecutionContext</i>.<i class="t">Implicits</i>.global
 <i class="k">def</i> <i class="f">load</i>(name: <i class="t">String</i>, ms: <i class="t">Int</i>) = <i class="t">Future</i> { <i class="t">Thread</i>.<i class="f">sleep</i>(ms); s<i class="s">"$name done"</i> }

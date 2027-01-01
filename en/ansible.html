@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansible | Tech map</title>
+  <meta name="description" content="Set up many servers the same way from one instruction file.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ansible.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ansible.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ansible.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ansible | Tech map">
+  <meta property="og:description" content="Set up many servers the same way from one instruction file.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ansible.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Ansible</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ansible</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ansible/ansible-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンシブル</p>
+      <p class="lead">Set up many servers the same way from one instruction file.</p>
+<p class="open-app"><a href="../?lang=en#doc-ansible">Open this station on the tech map</a> <a href="../ga/ansible.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Runs YAML playbooks over SSH to install and configure servers. Modules are idempotent, so reruns change nothing when the state is already right.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ansible</a><p>Inventory and playbooks; Running safely; Roles and Vault</p></li></ol></section>
+      <section><h2>How it works</h2><p>For each task Ansible pushes a Python module over SSH, runs it, reads JSON back and removes it. Handlers run only when a task reports changed.</p></section>
+      <section><h2>In practice</h2><p>Try --check --diff first. Encrypt secrets with ansible-vault. Avoid the shell module when a dedicated one exists, or you lose idempotency.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Configuring VPSs, deploying apps and mass patching.</dd></div><div><dt>Avoid it when</dt><dd>Creating cloud resources: Terraform.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Agentless, needing only SSH and Python</li><li>Readable YAML and many roles</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow across many hosts</li><li>Complex logic in YAML is hard to read</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Agentless configuration management</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Technical keywords</dt><dd>playbook, inventory, role, idempotent, SSH, Vault, Galaxy</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.ansible.com" target="_blank" rel="noopener">docs.ansible.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Ansible to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="terraform.html"><span class="code" aria-hidden="true">C<b>16</b></span><span>Terraform</span></a></th>
+        <td data-l="Use Ansible to">Set up machines that exist: packages, files, services</td><td data-l="Use Terraform to">Create cloud infrastructure: networks, VMs, databases</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Ansible when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opentofu.html"><span class="code" aria-hidden="true">C<b>17</b></span><span>OpenTofu</span></a></th>
+        <td data-l="Pick Ansible when">Setting up what is inside a server</td><td data-l="Pick OpenTofu when">Creating servers, networks and databases</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ansible</h2>
+  <section class="lesson"><h2>Inventory and playbooks</h2><p>Ansible connects over SSH with no agent. Tasks describe a state, so running them again gives the same result.</p><figure><figcaption>Ansible</figcaption><pre tabindex="0"><code><i class="c"># inventory.ini</i>
+[web]
+<i class="n">203.0.113.10</i>
+<i class="n">203.0.113.11</i>
+[web:vars]
+ansible_user=deploy</code></pre></figure><figure><figcaption>Ansible</figcaption><pre tabindex="0"><code>- hosts: web
+  become: <i class="k">true</i>
+  tasks:
+    - name: <i class="t">Install</i> nginx
+      ansible.builtin.apt: { name: nginx, state: present, update_cache: <i class="k">true</i> }
+    - name: <i class="t">Copy</i> the site config
+      ansible.builtin.template: { src: site.conf.j2, dest: /etc/nginx/conf.d/site.conf }
+      notify: <i class="t">Reload</i> nginx
+  handlers:
+    - name: <i class="t">Reload</i> nginx
+      ansible.builtin.service: { name: nginx, state: reloaded }</code></pre></figure></section><section class="lesson"><h2>Running safely</h2><p><code>--check --diff</code> previews changes. <code>--limit</code> tries one machine first. Handlers run only when a task changed something.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ansible -i inventory.ini web -m ping
+ansible-playbook -i inventory.ini site.yml --check --diff
+ansible-playbook -i inventory.ini site.yml --limit <i class="n">203.0.113.10</i></code></pre></figure></section><section class="lesson"><h2>Roles and Vault</h2><p>A role bundles tasks, templates and variables for reuse. Vault encrypts secret variable files so they can be committed.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ansible-galaxy role init roles/app
+ansible-vault create group_vars/web/vault.yml
+ansible-playbook site.yml --ask-vault-pass</code></pre></figure></section>
+      <nav class="turn"><a href="opentofu.html">Previous station<b>OpenTofu</b></a><a href="vault.html">Next station<b>HashiCorp Vault</b></a></nav></div>
+</article>
+</body>
+</html>

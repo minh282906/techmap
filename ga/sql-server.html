@@ -6,9 +6,11 @@
   <title>Microsoft SQL Server | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sql-server.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sql-server.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sql-server.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Microsoft SQL Server">
+  <meta property="og:title" content="Microsoft SQL Server | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sql-server.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Microsoft SQL Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エスキューエルサーバー</p>
       <p class="lead">Nơi lưu dữ liệu dạng bảng của Microsoft, bản đầy đủ phải trả tiền.</p>
-<p class="open-app"><a href="../#doc-sql-server">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sql-server">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sql-server.html" lang="en" hreflang="en">English</a></p>
       <p class="what">RDBMS với T-SQL, columnstore index, In-Memory OLTP, Query Store. High availability bằng Always On availability group. Chạy trên Windows, Linux, Azure SQL.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SQL Server</a><p>T-SQL cơ bản; Procedure và lỗi; Index và execution plan</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong các page 8 KB, bảng thường được sắp theo clustered index. Trình tối ưu chọn execution plan dựa trên thống kê và lưu lại để dùng tiếp. Mức cô lập mặc định dùng khóa, nên người đọc và người ghi có thể chờ nhau.</p></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn Microsoft SQL Server khi">Công ty dùng nhiều sản phẩm Microsoft</td><td data-l="Chọn Oracle Database khi">Hệ thống lớn chạy trên Linux, Unix</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SQL Server</h2>
-<section class="lesson"><h2>T-SQL cơ bản</h2><p>Dùng <code>NVARCHAR</code> và tiền tố <code>N</code> cho chữ Unicode. <code>OUTPUT</code> trả về dòng vừa ghi. Phân trang bằng <code>OFFSET ... FETCH</code>.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> dbo.<i class="t">Products</i> (
+  <section class="lesson"><h2>T-SQL cơ bản</h2><p>Dùng <code>NVARCHAR</code> và tiền tố <code>N</code> cho chữ Unicode. <code>OUTPUT</code> trả về dòng vừa ghi. Phân trang bằng <code>OFFSET ... FETCH</code>.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> dbo.<i class="t">Products</i> (
   <i class="t">Id</i>    INT IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
   <i class="t">Name</i>  <i class="f">NVARCHAR</i>(<i class="n">200</i>) <i class="k">NOT</i> NULL,
   <i class="t">Price</i> <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL

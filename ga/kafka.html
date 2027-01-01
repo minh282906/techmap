@@ -6,9 +6,11 @@
   <title>Kafka | Bản đồ công nghệ</title>
   <meta name="description" content="Băng chuyền chở hàng triệu sự kiện giữa các hệ thống và giữ lại để xem lại được.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kafka.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kafka.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kafka.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kafka">
+  <meta property="og:title" content="Kafka | Bản đồ công nghệ">
   <meta property="og:description" content="Băng chuyền chở hàng triệu sự kiện giữa các hệ thống và giữ lại để xem lại được.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kafka.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kafka</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apachekafka/apachekafka-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">カフカ</p>
       <p class="lead">Băng chuyền chở hàng triệu sự kiện giữa các hệ thống và giữ lại để xem lại được.</p>
-<p class="open-app"><a href="../#doc-kafka">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kafka">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kafka.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Log phân tán append-only chia theo partition, lưu bền và đọc lại được. Consumer group chia tải theo partition. Từ bản 4 chỉ dùng KRaft, bỏ ZooKeeper.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kafka</a><p>Topic, partition, consumer group; Producer; Consumer</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Producer chọn partition theo key, thứ tự chỉ đảm bảo trong một partition. Broker sao chép partition sang replica. Consumer tự lưu offset nên đọc lại được từ bất kỳ điểm nào còn giữ.</p></section>
@@ -42,7 +44,7 @@
         <td data-l="Chọn Kafka khi">Luồng event lớn, cần lưu lại và đọc lại từ đầu</td><td data-l="Chọn RabbitMQ khi">Hàng đợi tác vụ, routing linh hoạt, ack từng message</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kafka</h2>
-<section class="lesson"><h2>Topic, partition, consumer group</h2><p>Thứ tự chỉ đảm bảo trong một partition. Cùng key vào cùng partition. Mỗi partition chỉ do một consumer trong group đọc, nên số partition là giới hạn song song.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kafka-topics.sh --bootstrap-server localhost:<i class="n">9092</i> --create --topic orders --partitions <i class="n">6</i> --replication-factor <i class="n">3</i>
+  <section class="lesson"><h2>Topic, partition, consumer group</h2><p>Thứ tự chỉ đảm bảo trong một partition. Cùng key vào cùng partition. Mỗi partition chỉ do một consumer trong group đọc, nên số partition là giới hạn song song.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kafka-topics.sh --bootstrap-server localhost:<i class="n">9092</i> --create --topic orders --partitions <i class="n">6</i> --replication-factor <i class="n">3</i>
 kafka-console-consumer.sh --bootstrap-server localhost:<i class="n">9092</i> --topic orders --from-beginning
 kafka-consumer-groups.sh --bootstrap-server localhost:<i class="n">9092</i> --describe --group billing</code></pre></figure></section><section class="lesson"><h2>Producer</h2><p><code>acks=all</code> cùng producer idempotent tránh mất và tránh trùng do gửi lại. <code>send</code> là bất đồng bộ, phải xem kết quả trong callback.</p><figure><figcaption>Kafka</figcaption><pre tabindex="0"><code>props.<i class="f">put</i>(<i class="s">"acks"</i>, <i class="s">"all"</i>);
 props.<i class="f">put</i>(<i class="s">"enable.idempotence"</i>, <i class="s">"true"</i>);

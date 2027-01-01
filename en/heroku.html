@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heroku | Tech map</title>
+  <meta name="description" content="Hand over your code and it runs, with no server to manage.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/heroku.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/heroku.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/heroku.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Heroku | Tech map">
+  <meta property="og:description" content="Hand over your code and it runs, with no server to manage.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/heroku.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Heroku</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Heroku</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/heroku/heroku-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヘロク</p>
+      <p class="lead">Hand over your code and it runs, with no server to manage.</p>
+<p class="open-app"><a href="../?lang=en#doc-heroku">Open this station on the tech map</a> <a href="../ga/heroku.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A PaaS running apps in dynos, built with buildpacks or containers, with databases as add-ons. It shaped the twelve-factor model. Since 2026 it is in maintenance, with few new features.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Heroku</a><p>Deploying with Git; Config and add-ons; The ephemeral disk</p></li></ol></section>
+      <section><h2>How it works</h2><p>Buildpacks detect the language and package a slug, and the Procfile declares web and worker processes. A router spreads requests over dynos.</p></section>
+      <section><h2>In practice</h2><p>A dyno's filesystem is temporary, so store uploads in S3. Dynos restart daily, so shut down cleanly on SIGTERM.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Existing apps running well on Heroku.</dd></div><div><dt>Avoid it when</dt><dd>New projects: Render, Railway, Fly.io or a VPS.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Simple git push deployment</li><li>Ready PostgreSQL and Redis add-ons</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Now in a maintenance phase</li><li>No free plan, and pricey next to a VPS</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Platform as a service</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>dyno, buildpack, Procfile, add-on, git push, twelve-factor</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.heroku.com" target="_blank" rel="noopener">www.heroku.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="aws.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Heroku when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Pick Heroku when">An existing app with always-on processes already lives on Heroku</td><td data-l="Pick Vercel when">You start a new project with a frontend and serverless functions</td></tr><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Pick Heroku when">Older apps already on Heroku</td><td data-l="Pick Render when">New projects, with a free plan</td></tr><tr><th scope="row"><a href="coolify.html"><span class="code" aria-hidden="true">H<b>13</b></span><span>Coolify</span></a></th>
+        <td data-l="Pick Heroku when">Nothing to operate</td><td data-l="Pick Coolify when">Your own server at low cost</td></tr><tr><th scope="row"><a href="vps.html"><span class="code" aria-hidden="true">H<b>14</b></span><span>VPS</span></a></th>
+        <td data-l="Pick Heroku when">An existing app runs well and you don't want to manage servers</td><td data-l="Pick VPS when">You want low cost and full control</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Heroku</h2>
+  <section class="lesson"><h2>Deploying with Git</h2><p>Heroku detects the language and builds the app. A <code>Procfile</code> declares the processes, and the app must listen on <code>PORT</code>.</p><figure><figcaption>Heroku</figcaption><pre tabindex="0"><code>web: node server.js
+worker: node worker.js
+release: npx prisma migrate deploy</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>heroku create my-shop
+git push heroku main
+heroku logs --tail
+heroku ps:scale web=<i class="n">1</i> worker=<i class="n">1</i></code></pre></figure></section><section class="lesson"><h2>Config and add-ons</h2><p>Keep keys in config vars; changing one restarts the app. Add a database as an add-on. Its <code>DATABASE_URL</code> can change, so always read it from the environment.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>heroku addons:create heroku-postgresql:essential-<i class="n">0</i>
+heroku config:set API_KEY=change-me
+heroku pg:psql
+heroku rollback</code></pre></figure></section><section class="lesson"><h2>The ephemeral disk</h2><p>Dynos restart at least daily and lose any written files. Store user uploads in S3 or a similar service.</p></section>
+      <nav class="turn"><a href="fly-io.html">Previous station<b>Fly.io</b></a><a href="supabase.html">Next station<b>Supabase</b></a></nav></div>
+</article>
+</body>
+</html>

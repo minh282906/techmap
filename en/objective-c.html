@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objective-C | Tech map</title>
+  <meta name="description" content="The older language of iPhone apps, now giving way to Swift.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/objective-c.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/objective-c.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/objective-c.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Objective-C | Tech map">
+  <meta property="og:description" content="The older language of iPhone apps, now giving way to Swift.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/objective-c.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Objective-C</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Objective-C</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/objectivec/objectivec-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オブジェクティブシー</p>
+      <p class="lead">The older language of iPhone apps, now giving way to Swift.</p>
+<p class="open-app"><a href="../?lang=en#doc-objective-c">Open this station on the tech map</a> <a href="../ga/objective-c.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">C plus Smalltalk-style objects, with calls written in square brackets. Many Apple frameworks and long-lived apps still use it. It can share a project with Swift.</p>
+      <section><h2>History</h2><p>Brad Cox and Tom Love created it in the early 1980s. Steve Jobs's NeXT adopted it in 1988, and when Apple bought NeXT it came to Mac OS X and the iPhone. Swift arrived in 2014 to replace it.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>Declaring a class; Calling methods; Sharing with Swift</p></li></ol></section>
+      <section><h2>How it works</h2><p>A call is really a message sent to an object, and the matching method is found at run time. ARC adds the memory retain and release calls at compile time.</p></section>
+      <section><h2>In practice</h2><p>Mark nonnull and nullable in headers so Swift reads them correctly. Use weak for delegates so objects don't keep each other alive. Move to Swift file by file rather than rewriting everything.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Maintaining older iOS and macOS apps, bridging to C++.</dd></div><div><dt>Avoid it when</dt><dd>New apps: use Swift.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Uses any C or C++ library directly</li><li>Mixes with Swift in one app</li><li>Supported by all older Apple APIs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long syntax that is hard for newcomers</li><li>Calling a method on nil fails silently, hiding bugs</li><li>SwiftUI and newer APIs are Swift only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Object-oriented superset of C</dd></div><div><dt>License</dt><dd>Clang: Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>message passing, selector, @interface, @property, ARC, category, protocol, block, nil, Foundation, bridging header</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/" target="_blank" rel="noopener">developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Objective-C when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="swift.html"><span class="code" aria-hidden="true">N<b>42</b></span><span>Swift</span></a></th>
+        <td data-l="Pick Objective-C when">You have an older app or call a lot of C++</td><td data-l="Pick Swift when">Every new Apple app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>Declaring a class</h2><p>The <code>.h</code> file says what a class offers; the <code>.m</code> file says how.</p><figure><figcaption>Objective-C</figcaption><pre tabindex="0"><code>#import &lt;Foundation/Foundation.h>
+@interface Cart : NSObject
+@property (nonatomic, readonly) double total;
+- (void)addItem:(NSString *)name price:(double)price;
+@end</code></pre></figure><figure><figcaption>Objective-C</figcaption><pre tabindex="0"><code>#import "Cart.h"
+@implementation Cart
+- (void)addItem:(NSString *)name price:(double)price {
+    _total += price;
+    NSLog(@"Added %@", name);
+}
+@end</code></pre></figure></section><section class="lesson"><h2>Calling methods</h2><p>The object comes first, then the method name with values placed inside it.</p><figure><figcaption>Objective-C</figcaption><pre tabindex="0"><code>Cart *cart = [[Cart alloc] init];
+[cart addItem:@"Pen" price:5.0];
+NSLog(@"Total: %.2f", cart.total);
+Cart *missing = nil;
+[missing addItem:@"Book" price:20.0];   // does nothing, no crash</code></pre></figure></section><section class="lesson"><h2>Sharing with Swift</h2><p>Import the header in the bridging header and Swift sees the class as its own.</p><figure><figcaption>Objective-C</figcaption><pre tabindex="0"><code>// MyApp-Bridging-Header.h
+#import "Cart.h"</code></pre></figure><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> cart = <i class="f">Cart</i>()
+cart.<i class="f">addItem</i>(<i class="s">"Pen"</i>, price: <i class="n">5</i>)
+<i class="f">print</i>(cart.total)</code></pre></figure></section>
+      <nav class="turn"><a href="csv.html">Previous station<b>CSV</b></a><a href="swift.html">Next station<b>Swift</b></a></nav></div>
+</article>
+</body>
+</html>

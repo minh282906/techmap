@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift | Tech map</title>
+  <meta name="description" content="Apple's language for iPhone, iPad and Mac apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/swift.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/swift.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/swift.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Swift | Tech map">
+  <meta property="og:description" content="Apple's language for iPhone, iPad and Mac apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/swift.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Swift</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Swift</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/swift/swift-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スウィフト</p>
+      <p class="lead">Apple's language for iPhone, iPad and Mac apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-swift">Open this station on the tech map</a> <a href="../ga/swift.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Compiles through LLVM and manages memory with ARC. Favours value types, protocol-oriented design, safe optionals and structured concurrency with actors.</p>
+      <section><h2>History</h2><p>Chris Lattner, author of LLVM, started it at Apple in 2010. Apple announced it at WWDC 2014 to replace Objective-C and open-sourced it in late 2015. The ABI has been stable since Swift 5 (2019). The compiler is written in C++ and Swift on LLVM.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>A first program; let, var and types; Optionals; Strings</p></li><li><a class="" href="#chuong-2">Conditions, loops, collections</a><p>if and switch; Loops; Arrays, dictionaries, sets; Closures, map and filter; guard and defer; Working with arrays and dictionaries</p></li><li><a class="" href="#chuong-3">Custom types</a><p>Functions; Structs and classes; Enums; Protocols, extensions, generics; Computed and observed properties; Structs copy, classes share; weak and reference cycles; Built-in protocols worth knowing</p></li><li><a class="" href="#chuong-4">Errors, concurrency, apps</a><p>Errors; async, await, actor; A SwiftUI screen; Swift Package Manager</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Apple UI</dt><dd>SwiftUI for new projects, UIKit and AppKit for deeper control.</dd></div><div><dt>Data</dt><dd>SwiftData, Core Data, and GRDB for SQLite.</dd></div><div><dt>Server</dt><dd>Vapor and Hummingbird.</dd></div><div><dt>Test</dt><dd>Swift Testing for new code, XCTest for interface tests.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Swift manages memory with ARC: the compiler inserts reference count updates, and an object is freed as soon as the count reaches zero. struct and enum are value types, class is a reference type. Optionals force you to handle a missing value.</p></section>
+      <section><h2>In practice</h2><p>ARC can't break reference cycles, so closures that capture self often need [weak self] to avoid leaks. Avoid force-unwrapping with ! because a nil crashes the app.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Greeting.swift</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">greet</i>(_ name: <i class="t">String</i>?) -> <i class="t">String</i> {
+    guard <i class="k">let</i> name <i class="k">else</i> { <i class="k">return</i> <i class="s">"Xin chào"</i> }
+    <i class="k">return</i> <i class="s">"Xin chào, \(name)"</i>
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Native iOS, macOS, watchOS and visionOS apps.</dd></div><div><dt>Avoid it when</dt><dd>Codebases that must also cover Android and web.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Full access to Apple SDKs</li><li>Optionals and strict concurrency catch bugs early</li><li>Good interop with Objective-C and C</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Small ecosystem outside Apple</li><li>Slow compiles with complex type inference</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiled, statically typed language</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>ARC (automatic reference counting), optional, protocol-oriented, value type, actor, LLVM, Swift Package Manager</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.swift.org" target="_blank" rel="noopener">www.swift.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="swiftpm.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>32</b></span><span>Swift Package Manager</span></a><a href="swiftui.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>05</b></span><span>SwiftUI</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="xcode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>09</b></span><span>Xcode</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Swift when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="objective-c.html"><span class="code" aria-hidden="true">N<b>41</b></span><span>Objective-C</span></a></th>
+        <td data-l="Pick Swift when">Every new Apple app</td><td data-l="Pick Objective-C when">You have an older app or call a lot of C++</td></tr><tr><th scope="row"><a href="kotlin.html"><span class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></th>
+        <td data-l="Pick Swift when">You build for iOS, macOS and other Apple devices</td><td data-l="Pick Kotlin when">You build Android apps, JVM backends or shared logic with Kotlin Multiplatform</td></tr><tr><th scope="row"><a href="dart.html"><span class="code" aria-hidden="true">N<b>44</b></span><span>Dart</span></a></th>
+        <td data-l="Pick Swift when">You need Apple's latest APIs and native UI</td><td data-l="Pick Dart when">You want one Flutter codebase for iOS and Android</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>A first program</h2><p>Swift is the main language for iOS, macOS and other Apple systems, and also runs on Linux and Windows. Code in <code>main.swift</code> runs from top to bottom. Semicolons aren't needed.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> name = <i class="s">"Swift"</i>
+<i class="f">print</i>(<i class="s">"Hello \(name)"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Swift</samp></pre></figure></section><section class="lesson"><h2>let, var and types</h2><p><code>let</code> is constant and <code>var</code> is variable; prefer <code>let</code>. Types are inferred and never converted for you: adding an <code>Int</code> and a <code>Double</code> needs an explicit conversion. Overflow stops the program; use <code>&amp;+</code> to wrap.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> a = <i class="n">7</i>
+<i class="k">var</i> total: <i class="t">Double</i> = <i class="n">0</i>
+total += <i class="f">Double</i>(a) / <i class="n">2</i>
+<i class="k">let</i> byte: UInt8 = <i class="n">255</i>
+<i class="k">let</i> (x, y) = (<i class="n">1</i>, <i class="s">"two"</i>)
+<i class="f">print</i>(a / <i class="n">2</i>, total, a % <i class="n">2</i>, byte &amp;+ <i class="n">1</i>, x, y)
+<i class="f">print</i>(<i class="f">Int</i>(<i class="s">"42"</i>)! + <i class="n">1</i>, <i class="f">Int</i>(<i class="s">"4x"</i>) <i class="k">as</i> <i class="t">Any</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 3.5 1 0 1 two
+43 nil</samp></pre></figure></section><section class="lesson"><h2>Optionals</h2><p><code>String?</code> may be <code>nil</code> and <code>String</code> can't. Unwrap with <code>if let</code> or <code>guard let</code>, give a default with <code>??</code> and chain with <code>?.</code>. <code>!</code> forces it and crashes the app on <code>nil</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">find</i>(_ id: <i class="t">Int</i>) -> <i class="t">String</i>? { id == <i class="n">1</i> ? <i class="s">"An"</i> : <i class="k">nil</i> }
+<i class="k">if</i> <i class="k">let</i> name = <i class="f">find</i>(<i class="n">1</i>) { <i class="f">print</i>(<i class="s">"found \(name)"</i>) }
+<i class="f">print</i>(<i class="f">find</i>(<i class="n">2</i>)?.count ?? <i class="n">0</i>)
+<i class="k">func</i> <i class="f">greet</i>(_ id: <i class="t">Int</i>) -> <i class="t">String</i> {
+    <i class="k">guard</i> <i class="k">let</i> name = <i class="f">find</i>(id) <i class="k">else</i> { <i class="k">return</i> <i class="s">"nobody"</i> }
+    <i class="k">return</i> <i class="s">"Hi \(name)"</i>
+}
+<i class="f">print</i>(<i class="f">greet</i>(<i class="n">1</i>), <i class="f">greet</i>(<i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>found An
+0
+Hi An nobody</samp></pre></figure><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> name: <i class="t">String</i>? = <i class="s">"An"</i>
+<i class="f">print</i>(name.count)</code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>&lt;source>:2:7: error: value of optional type 'String?' must be unwrapped to refer to member 'count' of wrapped base type 'String'
+1 | let name: String? = "An"
+2 | print(name.count)
+  |       |- error: value of optional type 'String?' must be unwrapped to refer to member 'count' of wrapped base type 'String'
+  |       |- note: chain the optional using '?' to access member 'count' only for non-'nil' base values
+  |       `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'</samp></pre></figure></section><section class="lesson"><h2>Strings</h2><p>A string is a sequence of real Unicode characters, so <code>count</code> is right even for accents and emoji. In exchange <code>s[0]</code> isn't allowed; use <code>prefix</code>, <code>suffix</code> or <code>Array(s)</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> city = <i class="s">"Hà Nội"</i>
+<i class="f">print</i>(city.count, city.<i class="f">uppercased</i>(), city.<i class="f">prefix</i>(<i class="n">2</i>), city.<i class="f">contains</i>(<i class="s">"Nội"</i>), <i class="f">Array</i>(city)[<i class="n">1</i>])
+<i class="f">print</i>(<i class="s">"a,b,c"</i>.<i class="f">split</i>(separator: <i class="s">","</i>).<i class="f">joined</i>(separator: <i class="s">"-"</i>), <i class="f">String</i>(repeating: <i class="s">"ab"</i>, count: <i class="n">2</i>))
+<i class="f">print</i>(<i class="s">"""
+    name: \(city)
+    done
+    """</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>6 HÀ NỘI Hà true à
+a-b-c abab
+name: Hà Nội
+done</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions, loops, collections</h2>
+  <section class="lesson"><h2>if and switch</h2><p><code>switch</code> must be exhaustive, doesn't fall through, and matches ranges, tuples and <code>where</code> conditions. Both <code>if</code> and <code>switch</code> can return a value.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> score = <i class="n">72</i>
+<i class="k">let</i> grade = <i class="k">switch</i> score {
+    <i class="k">case</i> <i class="n">80</i>...: <i class="s">"A"</i>
+    <i class="k">case</i> <i class="n">65</i>..&lt;<i class="n">80</i>: <i class="s">"B"</i>
+    <i class="k">default</i>: <i class="s">"C"</i>
+}
+<i class="f">print</i>(grade, score >= <i class="n">50</i> ? <i class="s">"pass"</i> : <i class="s">"fail"</i>)
+<i class="k">switch</i> (<i class="n">0</i>, <i class="n">5</i>) {
+<i class="k">case</i> (<i class="n">0</i>, <i class="n">0</i>): <i class="f">print</i>(<i class="s">"origin"</i>)
+<i class="k">case</i> (<i class="n">0</i>, <i class="k">let</i> y) <i class="k">where</i> y > <i class="n">3</i>: <i class="f">print</i>(<i class="s">"high on axis, \(y)"</i>)
+<i class="k">default</i>: <i class="f">print</i>(<i class="s">"elsewhere"</i>)
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B pass
+high on axis, 5</samp></pre></figure></section><section class="lesson"><h2>Loops</h2><p><code>for ... in</code> walks ranges and collections. <code>0..&lt;3</code> excludes 3 and <code>1...3</code> includes it. <code>where</code> filters inside the loop.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">var</i> out = <i class="s">""</i>
+<i class="k">for</i> i <i class="k">in</i> <i class="n">1...6</i> <i class="k">where</i> i % <i class="n">2</i> == <i class="n">0</i> { out += <i class="s">"\(i) "</i> }
+<i class="k">for</i> (i, s) <i class="k">in</i> [<i class="s">"a"</i>, <i class="s">"b"</i>].<i class="f">enumerated</i>() { out += <i class="s">"\(i)\(s) "</i> }
+<i class="k">for</i> i <i class="k">in</i> <i class="f">stride</i>(from: <i class="n">10</i>, to: <i class="n">0</i>, by: -<i class="n">4</i>) { out += <i class="s">"\(i) "</i> }
+<i class="k">var</i> n = <i class="n">27</i>, steps = <i class="n">0</i>
+<i class="k">while</i> n != <i class="n">1</i> {
+    n = n % <i class="n">2</i> == <i class="n">0</i> ? n / <i class="n">2</i> : <i class="n">3</i> * n + <i class="n">1</i>
+    steps += <i class="n">1</i>
+}
+<i class="f">print</i>(out, steps)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2 4 6 0a 1b 10 6 2  111</samp></pre></figure></section><section class="lesson"><h2>Arrays, dictionaries, sets</h2><p>All are value types: assigning copies them (the actual copy happens only on a change). Reading past the end of an array crashes. A dictionary lookup returns an optional.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">var</i> nums = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]
+<i class="k">let</i> copy = nums
+nums.<i class="f">append</i>(<i class="n">5</i>)
+nums.<i class="f">sort</i>()
+<i class="f">print</i>(nums, copy, nums.first!, nums.<i class="f">contains</i>(<i class="n">5</i>))
+<i class="k">var</i> ages = [<i class="s">"An"</i>: <i class="n">20</i>]
+ages[<i class="s">"Binh"</i>] = <i class="n">25</i>
+<i class="f">print</i>(ages[<i class="s">"Chi"</i>] ?? <i class="n">0</i>, ages.count)
+<i class="k">var</i> count: [<i class="t">String</i>: <i class="t">Int</i>] = [:]
+<i class="k">for</i> w <i class="k">in</i> <i class="s">"to be or not to be"</i>.<i class="f">split</i>(separator: <i class="s">" "</i>) { count[<i class="f">String</i>(w), <i class="k">default</i>: <i class="n">0</i>] += <i class="n">1</i> }
+<i class="f">print</i>(count.sorted { $<i class="n">0.</i>key &lt; $<i class="n">1.</i>key }.map { <i class="s">"\($0.key)=\($0.value)"</i> }, <i class="f">Set</i>([<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>]).count)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[1, 2, 3, 5] [3, 1, 2] 1 true
+0 2
+["be=2", "not=1", "or=1", "to=2"] 2</samp></pre></figure></section><section class="lesson"><h2>Closures, map and filter</h2><p>A trailing closure goes outside the parentheses. <code>$0</code> is the first parameter. A long-lived closure that mentions <code>self</code> should use <code>[weak self]</code>, so the two don't keep each other alive and leak.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> prices = [<i class="s">"pen"</i>: <i class="n">2</i>, <i class="s">"lamp"</i>: <i class="n">30</i>, <i class="s">"desk"</i>: <i class="n">90</i>]
+<i class="f">print</i>(prices.filter { $<i class="n">0.</i>value > <i class="n">10</i> }.keys.<i class="f">sorted</i>())
+<i class="f">print</i>(prices.values.<i class="f">reduce</i>(<i class="n">0</i>, +), [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>].map { $<i class="n">0</i> * $<i class="n">0</i> })
+<i class="f">print</i>([<i class="s">"1"</i>, <i class="s">"x"</i>, <i class="s">"3"</i>].compactMap { <i class="f">Int</i>($<i class="n">0</i>) })
+<i class="k">func</i> <i class="f">makeCounter</i>() -> () -> <i class="t">Int</i> {
+    <i class="k">var</i> n = <i class="n">0</i>
+    <i class="k">return</i> { n += <i class="n">1</i>; <i class="k">return</i> n }
+}
+<i class="k">let</i> next = <i class="f">makeCounter</i>()
+_ = <i class="f">next</i>()
+<i class="f">print</i>(<i class="f">next</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>["desk", "lamp"]
+122 [1, 4, 9]
+[1, 3]
+2</samp></pre></figure></section><section class="lesson"><h2>guard and defer</h2><p><code>guard</code> checks conditions at the top and must exit if they fail, so the main code isn't nested. <code>defer</code> runs on leaving the block, however that happens.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">book</i>(name: <i class="t">String</i>?, seats: <i class="t">Int</i>) -> <i class="t">String</i> {
+    defer { <i class="f">print</i>(<i class="s">"checked"</i>) }
+    <i class="k">guard</i> <i class="k">let</i> name, !name.isEmpty <i class="k">else</i> { <i class="k">return</i> <i class="s">"no name"</i> }
+    <i class="k">guard</i> (<i class="n">1...4</i>).<i class="f">contains</i>(seats) <i class="k">else</i> { <i class="k">return</i> <i class="s">"bad seat count"</i> }
+    <i class="k">return</i> <i class="s">"\(name): \(seats)"</i>
+}
+<i class="f">print</i>(<i class="f">book</i>(name: <i class="s">"An"</i>, seats: <i class="n">2</i>))
+<i class="f">print</i>(<i class="f">book</i>(name: <i class="k">nil</i>, seats: <i class="n">2</i>))
+<i class="f">print</i>(<i class="f">book</i>(name: <i class="s">"Binh"</i>, seats: <i class="n">9</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>checked
+An: 2
+checked
+no name
+checked
+bad seat count</samp></pre></figure></section><section class="lesson"><h2>Working with arrays and dictionaries</h2><p><code>Dictionary(grouping:)</code> groups, <code>reduce(into:)</code> counts without copying on each step, and <code>compactMap</code> converts while dropping <code>nil</code>. <code>default:</code> on a dictionary saves checking for new keys.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">let</i> words = [<i class="s">"to"</i>, <i class="s">"be"</i>, <i class="s">"or"</i>, <i class="s">"not"</i>, <i class="s">"to"</i>, <i class="s">"be"</i>]
+<i class="k">let</i> count = words.<i class="f">reduce</i>(into: [:]) { $<i class="n">0</i>[$<i class="n">1</i>, <i class="k">default</i>: <i class="n">0</i>] += <i class="n">1</i> }
+<i class="f">print</i>(count.sorted { ($<i class="n">1.</i>value, $<i class="n">0.</i>key) &lt; ($<i class="n">0.</i>value, $<i class="n">1.</i>key) }.map { <i class="s">"\($0.key)=\($0.value)"</i> })
+<i class="k">let</i> groups = <i class="f">Dictionary</i>(grouping: [<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>, <i class="s">"Osaka"</i>], by: \.count)
+<i class="f">print</i>(groups[<i class="n">5</i>]!, [<i class="s">"1"</i>, <i class="s">"x"</i>, <i class="s">"3"</i>].<i class="f">compactMap</i>(<i class="t">Int</i>.init))
+<i class="f">print</i>(<i class="f">Array</i>(<i class="f">zip</i>(<i class="n">1</i>..., [<i class="s">"a"</i>, <i class="s">"b"</i>])).map { <i class="s">"\($0)\($1)"</i> }, [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>].<i class="f">sorted</i>(by: >))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>["be=2", "to=2", "not=1", "or=1"]
+["Kyoto", "Osaka"] [1, 3]
+["1a", "2b"] [3, 2, 1]</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Custom types</h2>
+  <section class="lesson"><h2>Functions</h2><p>Parameters have an outer label and an inner name; <code>_</code> drops the label. <code>inout</code> lets a function modify the caller's variable, marked with <code>&amp;</code> at the call.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">move</i>(<i class="k">from</i> start: <i class="t">Int</i>, by step: <i class="t">Int</i> = <i class="n">1</i>) -> <i class="t">Int</i> { start + step }
+<i class="k">func</i> <i class="f">double</i>(_ n: <i class="k">inout</i> <i class="t">Int</i>) { n *= <i class="n">2</i> }
+<i class="k">func</i> <i class="f">stats</i>(_ nums: <i class="t">Int</i>...) -> (min: <i class="t">Int</i>, max: <i class="t">Int</i>) { (nums.<i class="f">min</i>()!, nums.<i class="f">max</i>()!) }
+<i class="k">var</i> x = <i class="f">move</i>(from: <i class="n">5</i>, by: <i class="n">3</i>)
+<i class="f">double</i>(&amp;x)
+<i class="f">print</i>(x, <i class="f">move</i>(from: <i class="n">1</i>), <i class="f">stats</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>).max)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>16 2 9</samp></pre></figure></section><section class="lesson"><h2>Structs and classes</h2><p>A <code>struct</code> is a value type and a <code>class</code> is a reference type. Choose structs by default and classes when an object must be shared or inherited. A struct method that changes fields needs <code>mutating</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Point</i> {
+    <i class="k">var</i> x = <i class="n">0</i>, y = <i class="n">0</i>
+    <i class="k">var</i> sum: <i class="t">Int</i> { x + y }
+    <i class="k">mutating</i> <i class="k">func</i> <i class="f">shift</i>(_ dx: <i class="t">Int</i>) { x += dx }
+}
+<i class="k">class</i> <i class="t">Account</i> {
+    <i class="k">let</i> owner: <i class="t">String</i>
+    <i class="f">private</i>(set) <i class="k">var</i> balance = <i class="n">0</i> { <i class="k">didSet</i> { <i class="f">print</i>(<i class="s">"\(oldValue) -> \(balance)"</i>) } }
+    <i class="f">init</i>(owner: <i class="t">String</i>) { <i class="k">self</i>.owner = owner }
+    <i class="k">func</i> <i class="f">deposit</i>(_ n: <i class="t">Int</i>) { balance += n }
+}
+<i class="k">var</i> a = <i class="f">Point</i>(x: <i class="n">3</i>, y: <i class="n">4</i>), b = a
+b.<i class="f">shift</i>(<i class="n">10</i>)
+<i class="f">print</i>(a.x, b.x, b.sum)
+<i class="k">let</i> acc = <i class="f">Account</i>(owner: <i class="s">"An"</i>), same = acc
+same.<i class="f">deposit</i>(<i class="n">50</i>)
+<i class="f">print</i>(acc.balance, acc === same)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 13 17
+0 -> 50
+50 true</samp></pre></figure></section><section class="lesson"><h2>Enums</h2><p>Each case can carry its own data, which suits describing states. Enums can have methods and raw values.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">LoadState</i> {
+    <i class="k">case</i> loading
+    <i class="k">case</i> <i class="f">ready</i>([<i class="t">String</i>])
+    <i class="k">case</i> <i class="f">failed</i>(code: <i class="t">Int</i>)
+    <i class="k">var</i> text: <i class="t">String</i> {
+        <i class="k">switch</i> <i class="k">self</i> {
+        <i class="k">case</i> .loading: <i class="s">"..."</i>
+        <i class="k">case</i> .<i class="f">ready</i>(<i class="k">let</i> items): items.<i class="f">joined</i>(separator: <i class="s">","</i>)
+        <i class="k">case</i> .<i class="f">failed</i>(<i class="k">let</i> code): <i class="s">"error \(code)"</i>
+        }
+    }
+}
+<i class="k">enum</i> <i class="t">Level</i>: <i class="t">Int</i>, <i class="t">CaseIterable</i> { <i class="k">case</i> low = <i class="n">1</i>, high = <i class="n">5</i> }
+<i class="f">print</i>(<i class="t">LoadState</i>.<i class="f">ready</i>([<i class="s">"a"</i>, <i class="s">"b"</i>]).text, <i class="t">LoadState</i>.<i class="f">failed</i>(code: <i class="n">404</i>).text)
+<i class="f">print</i>(<i class="f">Level</i>(rawValue: <i class="n">5</i>)!, <i class="t">Level</i>.allCases.count)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>a,b error 404
+high 2</samp></pre></figure></section><section class="lesson"><h2>Protocols, extensions, generics</h2><p>A protocol describes an ability, and an extension adds methods to existing types and protocols. <code>some P</code> is one hidden concrete type; <code>any P</code> is a box holding any conforming type.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">protocol</i> <i class="t">Shape</i> {
+    <i class="k">var</i> name: <i class="t">String</i> { get }
+    <i class="k">func</i> <i class="f">area</i>() -> <i class="t">Double</i>
+}
+<i class="k">extension</i> <i class="t">Shape</i> {
+    <i class="k">func</i> <i class="f">info</i>() -> <i class="t">String</i> { <i class="s">"\(name) \(area())"</i> }
+}
+<i class="k">struct</i> <i class="t">Square</i>: <i class="t">Shape</i>, <i class="t">Equatable</i> {
+    <i class="k">let</i> name = <i class="s">"Square"</i>
+    <i class="k">let</i> side: <i class="t">Double</i>
+    <i class="k">func</i> <i class="f">area</i>() -> <i class="t">Double</i> { side * side }
+}
+<i class="k">extension</i> <i class="t">Int</i> { <i class="k">var</i> isEven: <i class="t">Bool</i> { <i class="k">self</i> % <i class="n">2</i> == <i class="n">0</i> } }
+<i class="k">func</i> largest&lt;T: <i class="t">Comparable</i>>(_ list: [T]) -> T? { list.<i class="f">max</i>() }
+<i class="k">let</i> shapes: [<i class="k">any</i> <i class="t">Shape</i>] = [<i class="f">Square</i>(side: <i class="n">2</i>), <i class="f">Square</i>(side: <i class="n">3</i>)]
+<i class="k">for</i> s <i class="k">in</i> shapes { <i class="f">print</i>(s.<i class="f">info</i>()) }
+<i class="f">print</i>(<i class="n">4.</i>isEven, <i class="f">largest</i>([<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>])!, <i class="f">Square</i>(side: <i class="n">2</i>) == <i class="f">Square</i>(side: <i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Square 4.0
+Square 9.0
+true 9 true</samp></pre></figure></section><section class="lesson"><h2>Computed and observed properties</h2><p>A computed property stores nothing and is worked out on every read. <code>didSet</code> runs after a value changes, good for limiting it or refreshing the screen. <code>lazy</code> creates a value only on first use.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Volume</i> {
+    <i class="k">var</i> level: <i class="t">Int</i> {
+        <i class="k">didSet</i> {
+            level = <i class="f">min</i>(<i class="f">max</i>(level, <i class="n">0</i>), <i class="n">100</i>)
+            <i class="f">print</i>(<i class="s">"\(oldValue) -> \(level)"</i>)
+        }
+    }
+    <i class="k">var</i> isMuted: <i class="t">Bool</i> { level == <i class="n">0</i> }
+}
+<i class="k">var</i> v = <i class="f">Volume</i>(level: <i class="n">30</i>)
+v.level = <i class="n">150</i>
+v.level = -<i class="n">5</i>
+<i class="f">print</i>(v.isMuted)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>30 -> 100
+100 -> 0
+true</samp></pre></figure></section><section class="lesson"><h2>Structs copy, classes share</h2><p>Assigning a struct gives a separate copy; assigning a class gives two names for one object. Swift suggests structs first, and classes when you need sharing or inheritance. A method that changes a struct is marked <code>mutating</code>. Arrays and strings are structs too, copied only when changed.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Point</i> {
+    <i class="k">var</i> x = <i class="n">0</i>
+    <i class="k">mutating</i> <i class="k">func</i> <i class="f">move</i>() { x += <i class="n">1</i> }
+}
+final <i class="k">class</i> <i class="t">Counter</i> { <i class="k">var</i> n = <i class="n">0</i> }
+<i class="k">var</i> a = <i class="f">Point</i>()
+<i class="k">var</i> b = a
+b.<i class="f">move</i>()
+<i class="f">print</i>(a.x, b.x)
+<i class="k">let</i> c = <i class="f">Counter</i>()
+<i class="k">let</i> d = c
+d.n += <i class="n">1</i>
+<i class="f">print</i>(c.n, c === d)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1
+1 true</samp></pre></figure></section><section class="lesson"><h2>weak and reference cycles</h2><p>Swift frees an object when nobody holds it. Two objects holding each other are never freed. Make one side <code>weak</code>; in closures kept for a long time, write <code>[weak self]</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code>final <i class="k">class</i> <i class="t">Station</i> {
+    <i class="k">let</i> name: <i class="t">String</i>
+    <i class="k">var</i> train: <i class="t">Train</i>?
+    <i class="f">init</i>(_ name: <i class="t">String</i>) { <i class="k">self</i>.name = name }
+    deinit { <i class="f">print</i>(<i class="s">"\(name) freed"</i>) }
+}
+final <i class="k">class</i> <i class="t">Train</i> {
+    weak <i class="k">var</i> at: <i class="t">Station</i>?                <i class="c">// without weak, nothing is freed</i>
+    deinit { <i class="f">print</i>(<i class="s">"train freed"</i>) }
+}
+<i class="k">do</i> {
+    <i class="k">let</i> s = <i class="f">Station</i>(<i class="s">"Ueno"</i>)
+    <i class="k">let</i> t = <i class="f">Train</i>()
+    s.train = t
+    t.at = s
+    <i class="f">print</i>(t.at?.name ?? <i class="s">"nowhere"</i>)
+}
+<i class="f">print</i>(<i class="s">"end"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Ueno
+Ueno freed
+train freed
+end</samp></pre></figure></section><section class="lesson"><h2>Built-in protocols worth knowing</h2><p>Declare <code>Hashable</code> to be a <code>Dictionary</code> key, <code>Comparable</code> to be sorted, <code>CustomStringConvertible</code> to print nicely. Swift writes most of it for you. <code>Codable</code> reads and writes JSON with no extra code.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Foundation</i>
+<i class="k">struct</i> <i class="t">Trip</i>: <i class="t">Codable</i>, <i class="t">Hashable</i>, <i class="t">Comparable</i>, <i class="t">CustomStringConvertible</i> {
+    <i class="k">var</i> city: <i class="t">String</i>
+    <i class="k">var</i> days: <i class="t">Int</i>
+    <i class="k">static</i> <i class="k">func</i> &lt; (a: <i class="t">Trip</i>, b: <i class="t">Trip</i>) -> <i class="t">Bool</i> { (a.days, a.city) &lt; (b.days, b.city) }
+    <i class="k">var</i> description: <i class="t">String</i> { <i class="s">"\(city)(\(days))"</i> }
+}
+<i class="k">let</i> json = #<i class="s">"[{"</i>city<i class="s">":"</i><i class="t">Osaka</i><i class="s">","</i>days<i class="s">":3},{"</i>city<i class="s">":"</i><i class="t">Nara</i><i class="s">","</i>days<i class="s">":1}]"</i>#
+<i class="k">let</i> trips = <i class="k">try</i> <i class="f">JSONDecoder</i>().<i class="f">decode</i>([<i class="t">Trip</i>].self, from: <i class="f">Data</i>(json.utf8))
+<i class="f">print</i>(trips.<i class="f">sorted</i>(), trips.<i class="f">max</i>()!)
+<i class="f">print</i>(<i class="f">Set</i>(trips + trips).count)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[Nara(1), Osaka(3)] Osaka(3)
+2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Errors, concurrency, apps</h2>
+  <section class="lesson"><h2>Errors</h2><p>A function that can fail is marked <code>throws</code> and called with <code>try</code>. <code>try?</code> turns an error into <code>nil</code>. <code>defer</code> runs on leaving the scope.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">PortError</i>: <i class="t">Error</i> { <i class="k">case</i> <i class="f">notANumber</i>(<i class="t">String</i>), <i class="f">outOfRange</i>(<i class="t">Int</i>) }
+<i class="k">func</i> <i class="f">port</i>(_ text: <i class="t">String</i>) <i class="k">throws</i> -> <i class="t">Int</i> {
+    defer { <i class="f">print</i>(<i class="s">"checked \(text)"</i>) }
+    <i class="k">guard</i> <i class="k">let</i> n = <i class="f">Int</i>(text) <i class="k">else</i> { <i class="k">throw</i> <i class="t">PortError</i>.<i class="f">notANumber</i>(text) }
+    <i class="k">guard</i> (<i class="n">1...65535</i>).<i class="f">contains</i>(n) <i class="k">else</i> { <i class="k">throw</i> <i class="t">PortError</i>.<i class="f">outOfRange</i>(n) }
+    <i class="k">return</i> n
+}
+<i class="k">do</i> {
+    <i class="f">print</i>(<i class="k">try</i> <i class="f">port</i>(<i class="s">"80"</i>))
+    <i class="f">print</i>(<i class="k">try</i> <i class="f">port</i>(<i class="s">"99999"</i>))
+} <i class="k">catch</i> <i class="t">PortError</i>.<i class="f">outOfRange</i>(<i class="k">let</i> n) {
+    <i class="f">print</i>(<i class="s">"\(n) is out of range"</i>)
+} <i class="k">catch</i> {
+    <i class="f">print</i>(<i class="s">"other: \(error)"</i>)
+}
+<i class="f">print</i>((<i class="k">try</i>? <i class="f">port</i>(<i class="s">"x"</i>)) ?? <i class="n">8080</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>checked 80
+80
+checked 99999
+99999 is out of range
+checked x
+8080</samp></pre></figure></section><section class="lesson"><h2>async, await, actor</h2><p><code>async let</code> runs things in parallel. An <code>actor</code> protects its data, so outsiders must <code>await</code> to touch it. Since Swift 6 the compiler rejects possible data races. Interface updates belong on <code>@MainActor</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">func</i> <i class="f">load</i>(_ name: <i class="t">String</i>, _ ms: <i class="t">Int</i>) <i class="k">async</i> <i class="k">throws</i> -> <i class="t">String</i> {
+    <i class="k">try</i> <i class="k">await</i> <i class="t">Task</i>.<i class="f">sleep</i>(for: .<i class="f">milliseconds</i>(ms))
+    <i class="k">return</i> <i class="s">"\(name) done"</i>
+}
+<i class="k">actor</i> <i class="t">Counter</i> {
+    <i class="k">private</i> <i class="k">var</i> value = <i class="n">0</i>
+    <i class="k">func</i> <i class="f">add</i>() { value += <i class="n">1</i> }
+    <i class="k">func</i> <i class="f">current</i>() -> <i class="t">Int</i> { value }
+}
+<i class="k">async</i> <i class="k">let</i> a = <i class="f">load</i>(<i class="s">"a"</i>, <i class="n">50</i>)
+<i class="k">async</i> <i class="k">let</i> b = <i class="f">load</i>(<i class="s">"b"</i>, <i class="n">20</i>)
+<i class="f">print</i>(<i class="k">try</i> <i class="k">await</i> a, <i class="k">try</i> <i class="k">await</i> b)
+<i class="k">let</i> counter = <i class="f">Counter</i>()
+<i class="k">await</i> <i class="f">withTaskGroup</i>(of: <i class="t">Void</i>.self) { group <i class="k">in</i>
+    <i class="k">for</i> _ <i class="k">in</i> <i class="n">0</i>..&lt;<i class="n">100</i> { group.addTask { <i class="k">await</i> counter.<i class="f">add</i>() } }
+}
+<i class="f">print</i>(<i class="k">await</i> counter.<i class="f">current</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>a done b done
+100</samp></pre></figure></section><section class="lesson"><h2>A SwiftUI screen</h2><p>SwiftUI describes the interface from state: when <code>@State</code> changes, <code>body</code> is recomputed. Data shared between screens goes in a class marked <code>@Observable</code>.</p><figure><figcaption>Swift</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">SwiftUI</i>
+<i class="k">struct</i> <i class="t">TodoView</i>: <i class="t">View</i> {
+    @<i class="t">State</i> <i class="k">private</i> <i class="k">var</i> items = [<i class="s">"Buy milk"</i>]
+    @<i class="t">State</i> <i class="k">private</i> <i class="k">var</i> draft = <i class="s">""</i>
+    <i class="k">var</i> body: <i class="k">some</i> <i class="t">View</i> {
+        <i class="t">NavigationStack</i> {
+            <i class="t">List</i> {
+                <i class="f">TextField</i>(<i class="s">"New item"</i>, text: $draft)
+                    .onSubmit {
+                        items.<i class="f">append</i>(draft)
+                        draft = <i class="s">""</i>
+                    }
+                <i class="f">ForEach</i>(items, id: \.self) { <i class="f">Text</i>($<i class="n">0</i>) }
+                    .onDelete { items.<i class="f">remove</i>(atOffsets: $<i class="n">0</i>) }
+            }
+            .<i class="f">navigationTitle</i>(<i class="s">"Todo"</i>)
+        }
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Swift Package Manager</h2><p>The built-in tool for declaring libraries, building and testing. In Xcode you add libraries by Git repository URL.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>swift <i class="k">package</i> init --type executable
+swift run
+swift test
+swift build -c release</code></pre></figure></section>
+      <nav class="turn"><a href="objective-c.html">Previous station<b>Objective-C</b></a><a href="kotlin.html">Next station<b>Kotlin</b></a></nav></div>
+</article>
+</body>
+</html>

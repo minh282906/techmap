@@ -6,9 +6,11 @@
   <title>Redis | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/redis.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/redis.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/redis.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Redis">
+  <meta property="og:title" content="Redis | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/redis.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Redis</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redis/redis-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">レディス</p>
       <p class="lead">Bộ nhớ tạm cực nhanh, giữ những thứ hay phải hỏi lại.</p>
-<p class="open-app"><a href="../#doc-redis">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-redis">Mở ga này trên bản đồ công nghệ</a> <a href="../en/redis.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Key-value in-memory với string, hash, list, set, sorted set, stream. Lệnh thực thi tuần tự nên atomic. Persistence bằng RDB, AOF; scale bằng Sentinel, Cluster.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Redis</a><p>Cache có hạn; Kiểu dữ liệu; Giới hạn tần suất và khóa; Bộ nhớ và lưu xuống đĩa</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Dữ liệu nằm trong RAM và lệnh được thực thi tuần tự trên một thread chính, nên từng lệnh là atomic. Persistence có hai kiểu: RDB chụp snapshot định kỳ, AOF ghi lại từng lệnh. Key có TTL sẽ tự hết hạn.</p></section>
@@ -54,7 +56,7 @@ EXPIRE rate:<i class="n">203.0.113.7</i> <i class="n">60</i> NX</code></pre></fi
         <td data-l="Chọn Redis khi">Dữ liệu tạm trong RAM, cấu trúc như sorted set, stream</td><td data-l="Chọn DynamoDB khi">Cần lưu bền, tự mở rộng trên AWS</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Redis</h2>
-<section class="lesson"><h2>Cache có hạn</h2><p>Luôn đặt thời gian hết hạn cho cache. Quy trình cache-aside: đọc Redis, không có thì đọc database rồi ghi lại vào Redis.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">function</i> <i class="f">getUser</i>(id) {
+  <section class="lesson"><h2>Cache có hạn</h2><p>Luôn đặt thời gian hết hạn cho cache. Quy trình cache-aside: đọc Redis, không có thì đọc database rồi ghi lại vào Redis.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">function</i> <i class="f">getUser</i>(id) {
   <i class="k">const</i> key = <i class="s">`user:${id}`</i>;
   <i class="k">const</i> hit = <i class="k">await</i> redis.<i class="f">get</i>(key);
   <i class="k">if</i> (hit) <i class="k">return</i> JSON.<i class="f">parse</i>(hit);

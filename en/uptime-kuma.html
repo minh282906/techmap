@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uptime Kuma | Tech map</title>
+  <meta name="description" content="Knocks on your site every few minutes and messages you if it is down.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/uptime-kuma.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/uptime-kuma.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/uptime-kuma.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Uptime Kuma | Tech map">
+  <meta property="og:description" content="Knocks on your site every few minutes and messages you if it is down.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/uptime-kuma.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Uptime Kuma</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Uptime Kuma</h1><img class="logo" src="../icons/uptime-kuma.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アップタイムクマ</p>
+      <p class="lead">Knocks on your site every few minutes and messages you if it is down.</p>
+<p class="open-app"><a href="../?lang=en#doc-uptime-kuma">Open this station on the tech map</a> <a href="../ga/uptime-kuma.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Synthetic checks over HTTP(s), TCP, ping, DNS, keyword and push heartbeats. Dozens of notification channels, public status pages and TLS expiry tracking.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Uptime Kuma</a><p>Installing and adding monitors; Kinds of checks; Monitoring cron jobs</p></li></ol></section>
+      <section><h2>How it works</h2><p>Uptime Kuma is a Node.js app that keeps settings and history in a database and runs HTTP, TCP or ping checks at intervals. After enough failures it sends a notification. Push monitors work in reverse: your cron job must call in on time.</p></section>
+      <section><h2>In practice</h2><p>Run it on a different machine from what it watches, or both go down together. Allow a few retries to avoid false alarms. Use a push monitor to confirm that backups really ran.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>docker run -d --restart=always \
+  -p <i class="n">127.0.0.1</i>:<i class="n">3001</i>:<i class="n">3001</i> \
+  -v uptime-kuma:/app/data \
+  --name uptime-kuma louislam/uptime-kuma:<i class="n">2</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Monitoring dozens of self-hosted endpoints and cron heartbeats.</dd></div><div><dt>Avoid it when</dt><dd>Multi-region probes or deep metrics.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One-container deployment with a clear UI</li><li>Many probe types and notification channels</li><li>Status pages and certificate expiry alerts</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Probes from a single location</li><li>No internal app metrics</li><li>No built-in high availability</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Uptime monitoring (self-hosted)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>HTTP/TCP/ping check, heartbeat interval, status page, push monitor, TLS expiry alert</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/louislam/uptime-kuma" target="_blank" rel="noopener">github.com/louislam/uptime-kuma</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Uptime Kuma to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Use Uptime Kuma to">See whether the site is up, and get told when it goes down</td><td data-l="Use Sentry to">See where in the code an error is and which release caused it</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Uptime Kuma when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Pick Uptime Kuma when">You have a few endpoints and want setup in minutes</td><td data-l="Pick Prometheus when">You have many servers and need metric queries and alerts</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Uptime Kuma</h2>
+  <section class="lesson"><h2>Installing and adding monitors</h2><p>Run it on a different machine from what you monitor, or nobody gets told when that server dies. Keep the data folder off NFS, since SQLite can get corrupted.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --restart=always -p <i class="n">127.0.0.1</i>:<i class="n">3001</i>:<i class="n">3001</i> \
+  -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:<i class="n">2</i></code></pre></figure></section><section class="lesson"><h2>Kinds of checks</h2><p>Checking for a keyword is stronger than checking for a 200. Add a few retries to avoid false alarms. Turn on certificate expiry warnings.</p><figure><figcaption>Uptime Kuma</figcaption><pre tabindex="0"><code>HTTP keyword   https://shop.example.com        "Add to cart"
+TCP port       db.internal:5432
+DNS            example.com  A
+Push           cron job calls the URL when it finishes</code></pre></figure></section><section class="lesson"><h2>Monitoring cron jobs</h2><p>Push works the other way round: the job calls in, and silence past the deadline raises an alert. It suits nightly backups.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="n">0</i> <i class="n">3</i> * * * /srv/backup.sh &amp;&amp; curl -fsS <i class="s">"https://status.example.com/api/push/&lt;token>?status=up"</i></code></pre></figure></section>
+      <nav class="turn"><a href="sentry.html">Previous station<b>Sentry</b></a></nav></div>
+</article>
+</body>
+</html>

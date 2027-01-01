@@ -6,9 +6,11 @@
   <title>CMake | Bản đồ công nghệ</title>
   <meta name="description" content="Viết một bản hướng dẫn build cho C++, dùng được trên Windows, Mac và Linux.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cmake.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cmake.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cmake.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="CMake">
+  <meta property="og:title" content="CMake | Bản đồ công nghệ">
   <meta property="og:description" content="Viết một bản hướng dẫn build cho C++, dùng được trên Windows, Mac và Linux.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cmake.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>CMake</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cmake/cmake-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">シーメイク</p>
       <p class="lead">Viết một bản hướng dẫn build cho C++, dùng được trên Windows, Mac và Linux.</p>
-<p class="open-app"><a href="../#doc-cmake">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-cmake">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cmake.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Đọc CMakeLists.txt rồi sinh file build cho Ninja, Make, Visual Studio, Xcode. Chuẩn chung trên thực tế của C++ đa nền tảng.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng CMake</a><p>Target; Cấu hình và build; Thư viện ngoài</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bước configure dò compiler và thư viện, bước generate ghi file build. Target mang theo include, flag, dependency, và truyền sang target khác qua PUBLIC, INTERFACE.</p></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn CMake khi">Điều khiển việc build</td><td data-l="Chọn vcpkg khi">Tải thư viện về</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng CMake</h2>
-<section class="lesson"><h2>Target</h2><p>CMake sinh file build cho Ninja, Make hay Visual Studio. Gắn mọi thiết lập vào target. <code>PUBLIC</code> truyền tiếp cho nơi dùng, <code>PRIVATE</code> thì không.</p><figure><figcaption>CMake</figcaption><pre tabindex="0"><code><i class="f">cmake_minimum_required</i>(VERSION <i class="n">3.25</i>)
+  <section class="lesson"><h2>Target</h2><p>CMake sinh file build cho Ninja, Make hay Visual Studio. Gắn mọi thiết lập vào target. <code>PUBLIC</code> truyền tiếp cho nơi dùng, <code>PRIVATE</code> thì không.</p><figure><figcaption>CMake</figcaption><pre tabindex="0"><code><i class="f">cmake_minimum_required</i>(VERSION <i class="n">3.25</i>)
 <i class="f">project</i>(shop LANGUAGES CXX)
 <i class="f">add_library</i>(core src/core.cpp)
 <i class="f">target_include_directories</i>(core PUBLIC include)

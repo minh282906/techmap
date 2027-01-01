@@ -6,9 +6,11 @@
   <title>Kong | Bản đồ công nghệ</title>
   <meta name="description" content="Bác bảo vệ chung cho mọi API.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kong.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kong.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kong.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kong">
+  <meta property="og:title" content="Kong | Bản đồ công nghệ">
   <meta property="og:description" content="Bác bảo vệ chung cho mọi API.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kong.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kong</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/kong.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">コング</p>
       <p class="lead">Bác bảo vệ chung cho mọi API.</p>
-<p class="open-app"><a href="../#doc-kong">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kong">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kong.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Đứng trước các service: kiểm tra khóa, giới hạn số lần gọi, ghi log, đổi đường dẫn, nhờ đó từng service khỏi phải tự làm. Dựng trên Nginx.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Kong</a><p>Chạy không cần database; Khai báo API; Bắt phải có khóa</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Kong chạy trên OpenResty, tức Nginx cộng Lua. Request tới được so với route, qua lần lượt các plugin rồi mới chuyển tới service phía sau.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Kong khi">Nhiều API, cần khóa, giới hạn lượt gọi</td><td data-l="Chọn Nginx khi">Web server, proxy đơn giản</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Kong</h2>
-<section class="lesson"><h2>Chạy không cần database</h2><p>Cổng 8000 cho khách. Cổng quản lý không mở ra ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name kong \
+  <section class="lesson"><h2>Chạy không cần database</h2><p>Cổng 8000 cho khách. Cổng quản lý không mở ra ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm --name kong \
   -v <i class="s">"$PWD/kong.yml:/kong/kong.yml:ro"</i> \
   -e KONG_DATABASE=off \
   -e KONG_DECLARATIVE_CONFIG=/kong/kong.yml \

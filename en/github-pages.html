@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Pages | Tech map</title>
+  <meta name="description" content="Publish simple websites free from GitHub. This site uses it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/github-pages.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-pages.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-pages.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GitHub Pages | Tech map">
+  <meta property="og:description" content="Publish simple websites free from GitHub. This site uses it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/github-pages.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">GitHub Pages</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitHub Pages</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/github/github-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギットハブページズ</p>
+      <p class="lead">Publish simple websites free from GitHub. This site uses it.</p>
+<p class="open-app"><a href="../?lang=en#doc-github-pages">Open this station on the tech map</a> <a href="../ga/github-pages.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Serves static assets through a CDN with automatic TLS, deployed from a branch or an Actions artifact. Supports custom domains.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GitHub Pages</a><p>Publishing from a branch; Building with Actions; Custom domains</p></li></ol></section>
+      <section><h2>How it works</h2><p>GitHub takes files from a branch or an artifact built by Actions and serves them through a CDN with HTTPS. No code runs on the server, so all logic lives in the browser or in external APIs.</p></section>
+      <section><h2>In practice</h2><p>Project sites live under /repo-name/, so paths starting with / break; use relative paths. SPAs need a 404.html for routing, or hash routing as this site uses. Never put API keys in the source.</p></section>
+      <section><h2>Example</h2><figure><figcaption>DNS</figcaption><pre tabindex="0"><code>; custom domain: www.example.com
+www   CNAME   username.github.io.</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Docs, portfolios, landing pages and SPAs using external APIs.</dd></div><div><dt>Avoid it when</dt><dd>You need SSR, serverless functions or custom headers.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free for public repos</li><li>Deploys on git push or through Actions</li><li>TLS and custom domains included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No server-side runtime</li><li>HTTP headers can't be customised</li><li>Soft size and bandwidth limits</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Static site hosting</dd></div><div><dt>License</dt><dd>Proprietary (SaaS)</dd></div><div><dt>Technical keywords</dt><dd>static hosting, Jekyll, custom domain, CNAME, TLS, Actions deployment</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="github.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GitHub Pages when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vercel.html"><span class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a></th>
+        <td data-l="Pick GitHub Pages when">You want free static hosting straight from a repo</td><td data-l="Pick Vercel when">You run Next.js and need SSR, functions and a preview per pull request</td></tr><tr><th scope="row"><a href="netlify.html"><span class="code" aria-hidden="true">H<b>03</b></span><span>Netlify</span></a></th>
+        <td data-l="Pick GitHub Pages when">You host docs or a portfolio with no server-side work</td><td data-l="Pick Netlify when">A static site needs forms, redirects, functions and deploy previews</td></tr><tr><th scope="row"><a href="cloudflare.html"><span class="code" aria-hidden="true">H<b>04</b></span><span>Cloudflare</span></a></th>
+        <td data-l="Pick GitHub Pages when">You want the simplest setup tied to a GitHub repo</td><td data-l="Pick Cloudflare when">You need lots of bandwidth, custom headers or code at the edge</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GitHub Pages</h2>
+  <section class="lesson"><h2>Publishing from a branch</h2><p>For a static site with no build, choose the <code>main</code> branch. Project sites live at <code>user.github.io/repo/</code>, so links must be relative. Add <code>.nojekyll</code> if folders start with an underscore.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>touch .nojekyll
+gh api -X POST repos/{owner}/{repo}/pages -f <i class="s">"source[branch]=main"</i> -f <i class="s">"source[path]=/"</i>
+gh api repos/{owner}/{repo}/pages --jq <i class="s">'.status, .html_url'</i></code></pre></figure></section><section class="lesson"><h2>Building with Actions</h2><p>If the project needs a build, switch the source to GitHub Actions. Single-page apps should copy <code>index.html</code> to <code>404.html</code> so reloads work.</p><figure><figcaption>GitHub Pages</figcaption><pre tabindex="0"><code>permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci &amp;&amp; npm run build &amp;&amp; cp dist/index.html dist/<i class="n">404.</i>html
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - uses: actions/deploy-pages@v5</code></pre></figure></section><section class="lesson"><h2>Custom domains</h2><p>A subdomain uses a CNAME record pointing at <code>user.github.io</code>. Verify the domain in your account settings so nobody else can claim it, then turn on Enforce HTTPS.</p><figure><figcaption>GitHub Pages</figcaption><pre tabindex="0"><code>docs.example.com.   CNAME   an.github.io.</code></pre></figure></section>
+      <nav class="turn"><a href="vercel.html">Next station<b>Vercel</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Terminal | Tech map</title>
+  <meta name="description" content="The window you type commands into on Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/windows-terminal.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/windows-terminal.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/windows-terminal.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Windows Terminal | Tech map">
+  <meta property="og:description" content="The window you type commands into on Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/windows-terminal.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Windows Terminal</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Windows Terminal</h1></div>
+      <p class="kana" lang="ja">ウィンドウズターミナル</p>
+      <p class="lead">The window you type commands into on Windows.</p>
+<p class="open-app"><a href="../?lang=en#doc-windows-terminal">Open this station on the tech map</a> <a href="../ga/windows-terminal.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Opens PowerShell, Command Prompt, WSL and SSH in tabs of one window. Split panes, colours and keys can all be changed. Made by Microsoft and open source.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Windows Terminal</a><p>Shortcuts; Opening a ready layout; Editing the settings file</p></li></ol></section>
+      <section><h2>How it works</h2><p>The terminal only draws text and takes keys; the shell inside runs the commands. They talk through ConPTY, Windows' terminal layer. Text is drawn by the GPU, so it scrolls smoothly.</p></section>
+      <section><h2>In practice</h2><p>Set your usual shell as the default profile. Install a Nerd Font if your prompt shows squares. Press Ctrl+Shift+P to search every command instead of memorising keys.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>All command-line work on Windows.</dd></div><div><dt>Avoid it when</dt><dd>Sessions that outlive a disconnect: tmux in WSL or on a server.</dd></div><div><dt>Note</dt><dd>PowerShell and CMD are shells. Windows Terminal is the window that holds them.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Included in Windows 11</li><li>Tabs and panes for several shells</li><li>Settings in one JSON file</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Windows only</li><li>Doesn't keep sessions alive after closing, as tmux does</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Terminal emulator</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>profile, tab, pane, color scheme, settings.json, wt.exe, quake mode, command palette, ConPTY</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/windows/terminal/" target="_blank" rel="noopener">learn.microsoft.com/windows/terminal/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Windows Terminal when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ghostty.html"><span class="code" aria-hidden="true">S<b>26</b></span><span>Ghostty</span></a></th>
+        <td data-l="Pick Windows Terminal when">You use Windows</td><td data-l="Pick Ghostty when">You use macOS or Linux</td></tr><tr><th scope="row"><a href="tmux.html"><span class="code" aria-hidden="true">S<b>08</b></span><span>tmux</span></a></th>
+        <td data-l="Pick Windows Terminal when">Tabs and panes on your own machine</td><td data-l="Pick tmux when">Keeping a server session alive when the network drops</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Windows Terminal</h2>
+  <section class="lesson"><h2>Shortcuts</h2><p>Split the window, then move between panes with Alt and the arrow keys.</p><figure><figcaption>Windows Terminal</figcaption><pre tabindex="0"><code>Ctrl + Shift + T       new tab
+Alt + Shift + D        split the pane
+Alt + arrow keys       move between panes
+Ctrl + Shift + W       close the pane
+Ctrl + Shift + P       search all commands</code></pre></figure></section><section class="lesson"><h2>Opening a ready layout</h2><p><code>wt</code> opens several tabs and panes in one command. In PowerShell, put a backtick before each semicolon.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>wt -d C:\code\shop <i class="s">`; split-pane -V -d C:\code\shop\api `</i>; new-tab -p <i class="t">Ubuntu</i></code></pre></figure></section><section class="lesson"><h2>Editing the settings file</h2><p><code>defaults</code> applies to every shell.</p><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"profiles"</i>: {
+    <i class="s">"defaults"</i>: {
+      <i class="s">"font"</i>: { <i class="s">"face"</i>: <i class="s">"Cascadia Code"</i>, <i class="s">"size"</i>: <i class="n">12</i> },
+      <i class="s">"colorScheme"</i>: <i class="s">"One Half Dark"</i>
+    }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="github-cli.html">Previous station<b>GitHub CLI</b></a><a href="ghostty.html">Next station<b>Ghostty</b></a></nav></div>
+</article>
+</body>
+</html>

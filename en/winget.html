@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinGet | Tech map</title>
+  <meta name="description" content="Install Windows software with one command instead of visiting each download page.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/winget.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/winget.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/winget.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="WinGet | Tech map">
+  <meta property="og:description" content="Install Windows software with one command instead of visiting each download page.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/winget.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">WinGet</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>WinGet</h1><img class="logo" src="../icons/winget.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウィンゲット</p>
+      <p class="lead">Install Windows software with one command instead of visiting each download page.</p>
+<p class="open-app"><a href="../?lang=en#doc-winget">Open this station on the tech map</a> <a href="../ga/winget.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A CLI that fetches the vendor's installer from a manifest, checks its SHA-256 and installs silently. Supports export, import and declarative configuration.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using WinGet</a><p>Installing and updating; Moving to a new PC; Configuring a dev machine</p></li></ol></section>
+      <section><h2>APT, Homebrew, WinGet, Chocolatey: same job, which command</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col">APT</th><th scope="col">Homebrew</th><th scope="col" class="mine">WinGet</th><th scope="col">Chocolatey</th></tr></thead>
+      <tbody><tr><th scope="row">Runs on</th><td data-l="APT">Debian, Ubuntu</td><td data-l="Homebrew">macOS, Linux</td><td data-l="WinGet" class="mine">Windows</td><td data-l="Chocolatey">Windows</td></tr><tr><th scope="row">Search</th><td data-l="APT"><code><span>apt</span> <span>search</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>search</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>search</span> <span>git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>search</span> <span>git</span></code></td></tr><tr><th scope="row">Install</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>install</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>install</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>install</span> <span>git</span></code></td></tr><tr><th scope="row">Update one program</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>install</span> <span>--only-upgrade</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>upgrade</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>git</span></code></td></tr><tr><th scope="row">Update everything</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>update</span></code>, then <code><span>sudo</span> <span>apt</span> <span>upgrade</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>upgrade</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>upgrade</span> <span>--all</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>upgrade</span> <span>all</span></code></td></tr><tr><th scope="row">Uninstall</th><td data-l="APT"><code><span>sudo</span> <span>apt</span> <span>remove</span> <span>git</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>uninstall</span> <span>git</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>uninstall</span> <span>Git.Git</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>uninstall</span> <span>git</span></code></td></tr><tr><th scope="row">List what is installed</th><td data-l="APT"><code><span>apt</span> <span>list</span> <span>--installed</span></code></td><td data-l="Homebrew"><code><span>brew</span> <span>list</span></code></td><td data-l="WinGet" class="mine"><code><span>winget</span> <span>list</span></code></td><td data-l="Chocolatey"><code><span>choco</span> <span>list</span></code></td></tr></tbody>
+    </table></section>
+      <section><h2>How it works</h2><p>WinGet looks up a manifest in the community repository, downloads the installer from the vendor, verifies its hash and runs it silently.</p></section>
+      <section><h2>In practice</h2><p>Use --id with -e to select the exact package, since names can clash. If a new command isn't found, open a new terminal to reload PATH.</p></section>
+      <section><h2>Example</h2><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>winget search ripgrep
+winget install --id <i class="t">Git</i>.<i class="t">Git</i> -e
+winget upgrade --all
+winget <i class="k">export</i> -o apps.json</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Provisioning Windows machines and bulk app updates.</dd></div><div><dt>Avoid it when</dt><dd>Managing per-project toolchains.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Included in Windows 11 with a large community manifest repo</li><li>Exports and imports app lists</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Behaviour depends on each vendor's installer</li><li>Fewer CLI tools than Scoop or Homebrew</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Package manager for Windows</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>package manifest, community repository, silent install, upgrade, export/import</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/windows/package-manager/winget/" target="_blank" rel="noopener">learn.microsoft.com/windows/package-manager/winget/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick WinGet when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="apt.html"><span class="code" aria-hidden="true">S<b>16</b></span><span>APT</span></a></th>
+        <td data-l="Pick WinGet when">You need apps and tools that run directly on Windows</td><td data-l="Pick APT when">You work in Linux, WSL or containers</td></tr><tr><th scope="row"><a href="homebrew.html"><span class="code" aria-hidden="true">S<b>17</b></span><span>Homebrew</span></a></th>
+        <td data-l="Pick WinGet when">You use Windows and install both desktop apps and command-line tools</td><td data-l="Pick Homebrew when">You use macOS, or want developer tools on Linux without root</td></tr><tr><th scope="row"><a href="chocolatey.html"><span class="code" aria-hidden="true">S<b>19</b></span><span>Chocolatey</span></a></th>
+        <td data-l="Pick WinGet when">A personal computer, with nothing extra to install</td><td data-l="Pick Chocolatey when">A company needing its own packages and bulk installs</td></tr><tr><th scope="row"><a href="microsoft-store.html"><span style="--c:#e86c4c" class="code" aria-hidden="true">P<b>04</b></span><span>Microsoft Store</span></a></th>
+        <td data-l="Pick WinGet when">Developers install with one command</td><td data-l="Pick Microsoft Store when">Everyday users browse and click to install</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using WinGet</h2>
+  <section class="lesson"><h2>Installing and updating</h2><p>Install by <code>--id</code> with <code>-e</code> for an exact match, so a similar name isn't picked by mistake.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget search vscode
+winget install -e --id <i class="t">Microsoft</i>.<i class="t">VisualStudioCode</i>
+winget list --upgrade-available
+winget upgrade --all
+winget uninstall -e --id <i class="t">Microsoft</i>.<i class="t">VisualStudioCode</i></code></pre></figure></section><section class="lesson"><h2>Moving to a new PC</h2><p>Export your apps to JSON and import them on a new PC. Apps missing from the source are reported during export.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget <i class="k">export</i> -o apps.json
+winget <i class="k">import</i> -i apps.json --accept-package-agreements --accept-source-agreements</code></pre></figure></section><section class="lesson"><h2>Configuring a dev machine</h2><p><code>winget configure</code> reads a YAML file describing software and Windows settings. Read files from other people first, since they can change your system.</p><figure><figcaption>WinGet</figcaption><pre tabindex="0"><code>winget configure show dev.winget
+winget configure -f dev.winget
+winget pin add --id <i class="t">OpenJS</i>.<i class="t">NodeJS</i>.LTS</code></pre></figure></section>
+      <nav class="turn"><a href="homebrew.html">Previous station<b>Homebrew</b></a><a href="chocolatey.html">Next station<b>Chocolatey</b></a></nav></div>
+</article>
+</body>
+</html>

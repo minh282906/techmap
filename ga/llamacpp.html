@@ -6,9 +6,11 @@
   <title>llama.cpp | Bản đồ công nghệ</title>
   <meta name="description" content="Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/llamacpp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/llamacpp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/llamacpp.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="llama.cpp">
+  <meta property="og:title" content="llama.cpp | Bản đồ công nghệ">
   <meta property="og:description" content="Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/llamacpp.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>llama.cpp</h1><img class="logo" src="../icons/llamacpp.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ラマシーピーピー</p>
       <p class="lead">Phần lõi giúp chạy AI trên máy thường, Ollama từng dựa trên nó.</p>
-<p class="open-app"><a href="../#doc-llamacpp">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-llamacpp">Mở ga này trên bản đồ công nghệ</a> <a href="../en/llamacpp.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Engine viết bằng C/C++, chạy được bằng CPU, GPU NVIDIA, AMD, Intel và Apple. Dùng định dạng GGUF với nhiều mức nén. Nhiều app model local dựng trên nó, và bạn nhúng được thẳng vào phần mềm của mình.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng llama.cpp</a><p>Chạy thử; Ước lượng bộ nhớ; Ép câu trả lời đúng JSON</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>File GGUF chứa cả trọng số, tokenizer và thông tin model, được ánh xạ thẳng từ ổ đĩa vào bộ nhớ. Bạn chọn bao nhiêu layer nằm trên GPU, phần còn lại chạy bằng CPU.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn llama.cpp khi">Máy yếu, chỉ có CPU, hoặc đóng gói vào app desktop</td><td data-l="Chọn vLLM khi">Server GPU cần thông lượng cao nhất</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng llama.cpp</h2>
-<section class="lesson"><h2>Chạy thử</h2><p><code>-hf</code> tải thẳng model từ Hugging Face. Bản 0.8B đủ nhỏ để chạy bằng CPU. <code>serve</code> mở API tương thích OpenAI kèm trang chat.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>llama cli -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF
+  <section class="lesson"><h2>Chạy thử</h2><p><code>-hf</code> tải thẳng model từ Hugging Face. Bản 0.8B đủ nhỏ để chạy bằng CPU. <code>serve</code> mở API tương thích OpenAI kèm trang chat.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>llama cli -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF
 llama serve -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF --port <i class="n">8080</i></code></pre></figure></section><section class="lesson"><h2>Ước lượng bộ nhớ</h2><p>Bộ nhớ cần xấp xỉ số tham số nhân số bit chia 8, cộng thêm phần cho context. Vì vậy máy 8 GB VRAM hợp với model cỡ 8B nén 4 bit, còn 284B là việc của server.</p><figure><figcaption>llama.cpp</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">gigabytes</i>(billions, bits, overhead=<i class="n">1.2</i>):
     <i class="k">return</i> billions * bits / <i class="n">8</i> * overhead
 <i class="k">for</i> name, billions <i class="k">in</i> [(<i class="s">"8B"</i>, <i class="n">8</i>), (<i class="s">"27B"</i>, <i class="n">27</i>), (<i class="s">"284B"</i>, <i class="n">284</i>)]:

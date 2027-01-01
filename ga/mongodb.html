@@ -6,9 +6,11 @@
   <title>MongoDB | Bản đồ công nghệ</title>
   <meta name="description" content="Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mongodb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mongodb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mongodb.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MongoDB">
+  <meta property="og:title" content="MongoDB | Bản đồ công nghệ">
   <meta property="og:description" content="Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mongodb.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MongoDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mongodb/mongodb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">モンゴディービー</p>
       <p class="lead">Lưu dữ liệu như các tờ phiếu JSON, mỗi tờ có thể khác nhau.</p>
-<p class="open-app"><a href="../#doc-mongodb">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-mongodb">Mở ga này trên bản đồ công nghệ</a> <a href="../en/mongodb.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Lưu document BSON, schema linh hoạt, secondary index và aggregation pipeline. Replica set giữ hệ thống luôn sẵn sàng, sharding để scale ngang. Transaction nhiều document.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MongoDB</a><p>Đọc và ghi document; Nhúng hay tham chiếu; Aggregation</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Dữ liệu là document BSON nằm trong collection. Replica set có một primary nhận ghi và các secondary sao chép, primary chết thì bầu node mới. Sharding chia collection ra nhiều cụm theo shard key.</p></section>
@@ -58,7 +60,7 @@ db.orders.<i class="f">aggregate</i>([
         <td data-l="Chọn MongoDB khi">Mỗi document gần như độc lập, ít nối với nhau</td><td data-l="Chọn Neo4j khi">Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MongoDB</h2>
-<section class="lesson"><h2>Đọc và ghi document</h2><p>Document là object kiểu JSON. Toán tử như <code>$set</code>, <code>$inc</code>, <code>$push</code> sửa đúng một phần và là atomic trên một document.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.posts.<i class="f">insertOne</i>({ title: <i class="s">"Hello"</i>, tags: [<i class="s">"js"</i>], views: <i class="n">0</i>, comments: [] });
+  <section class="lesson"><h2>Đọc và ghi document</h2><p>Document là object kiểu JSON. Toán tử như <code>$set</code>, <code>$inc</code>, <code>$push</code> sửa đúng một phần và là atomic trên một document.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.posts.<i class="f">insertOne</i>({ title: <i class="s">"Hello"</i>, tags: [<i class="s">"js"</i>], views: <i class="n">0</i>, comments: [] });
 db.posts.<i class="f">find</i>({ tags: <i class="s">"js"</i>, views: { $gte: <i class="n">10</i> } }, { title: <i class="n">1</i> }).<i class="f">sort</i>({ views: -<i class="n">1</i> }).<i class="f">limit</i>(<i class="n">10</i>);
 db.posts.<i class="f">updateOne</i>({ _id: id }, { $inc: { views: <i class="n">1</i> }, $push: { comments: { by: <i class="s">"an"</i>, text: <i class="s">"Nice"</i> } } });</code></pre></figure></section><section class="lesson"><h2>Nhúng hay tham chiếu</h2><p>Dữ liệu luôn đọc cùng nhau thì nhúng. Danh sách tăng không giới hạn thì tách collection, vì một document tối đa 16 MB. Thêm schema validation để dữ liệu không lộn xộn dần.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.<i class="f">createCollection</i>(<i class="s">"users"</i>, {
   validator: { $jsonSchema: {

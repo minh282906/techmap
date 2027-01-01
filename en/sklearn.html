@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scikit-learn | Tech map</title>
+  <meta name="description" content="Predict and sort from tables of data, with no graphics card needed.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sklearn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sklearn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sklearn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="scikit-learn | Tech map">
+  <meta property="og:description" content="Predict and sort from tables of data, with no graphics card needed.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sklearn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">scikit-learn</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>scikit-learn</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/scikitlearn/scikitlearn-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サイキットラーン</p>
+      <p class="lead">Predict and sort from tables of data, with no graphics card needed.</p>
+<p class="open-app"><a href="../?lang=en#doc-sklearn">Open this station on the tech map</a> <a href="../ga/sklearn.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Classification, regression, clustering and preprocessing behind a uniform fit and predict API. Runs on NumPy and SciPy.</p>
+      <section><h2>History</h2><p>It began as David Cournapeau's Google Summer of Code project in 2007. France's INRIA took it over and made the first public release in 2010.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">The workflow</a><p>fit, predict, score; Preprocessing and Pipeline; Cross-validation and tuning</p></li><li><a class="" href="#chuong-2">Choosing a model</a><p>Classification and regression; Measuring results; Without labels</p></li><li><a class="" href="#chuong-3">In production</a><p>Understanding the model; Saving and deploying</p></li></ol></section>
+      <section><h2>How it works</h2><p>Every algorithm is an estimator with fit, and transformers add transform. Pipelines chain steps so cross-validation refits everything per fold.</p></section>
+      <section><h2>In practice</h2><p>Keep preprocessing inside the Pipeline to avoid data leakage. Record the library version with saved models, since pickles aren't portable across versions.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Tabular data, baselines and learning ML.</dd></div><div><dt>Avoid it when</dt><dd>Images, language and audio: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Consistent API with excellent docs</li><li>Built-in pipelines and cross-validation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not for deep learning, with limited GPU support</li><li>Data must fit in RAM</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Classical machine learning library</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>estimator, pipeline, cross-validation, random forest, preprocessing</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://scikit-learn.org" target="_blank" rel="noopener">scikit-learn.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Based on</dt><dd><a href="numpy.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a><a href="scipy.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>07</b></span><span>SciPy</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick scikit-learn when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="xgboost.html"><span class="code" aria-hidden="true">L<b>11</b></span><span>XGBoost</span></a></th>
+        <td data-l="Pick scikit-learn when">You want many algorithms and simple models</td><td data-l="Pick XGBoost when">You need top accuracy on large tables</td></tr><tr><th scope="row"><a href="scipy.html"><span class="code" aria-hidden="true">L<b>07</b></span><span>SciPy</span></a></th>
+        <td data-l="Pick scikit-learn when">You train models that predict from data</td><td data-l="Pick SciPy when">You solve equations, optimise or run statistical tests</td></tr><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick scikit-learn when">You have tabular data, few samples and classic models</td><td data-l="Pick PyTorch when">You work with images, text or audio and need deep learning on GPUs</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Pick scikit-learn when">You need regression, random forests or clustering</td><td data-l="Pick Keras when">You need neural networks without writing a training loop</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: The workflow</h2>
+  <section class="lesson"><h2>fit, predict, score</h2><p>Every model shares one interface: <code>fit</code> learns and <code>predict</code> guesses. Features are a table <code>X</code> (rows are samples, columns are features) and labels are <code>y</code>. Always hold out a test set and use it only once, at the end.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.datasets <i class="k">import</i> load_breast_cancer
+<i class="k">from</i> sklearn.ensemble <i class="k">import</i> <i class="t">RandomForestClassifier</i>
+<i class="k">from</i> sklearn.model_selection <i class="k">import</i> train_test_split
+X, y = <i class="f">load_breast_cancer</i>(return_X_y=<i class="k">True</i>)
+X_train, X_test, y_train, y_test = <i class="f">train_test_split</i>(X, y, test_size=<i class="n">0.2</i>, stratify=y, random_state=<i class="n">42</i>)
+model = <i class="f">RandomForestClassifier</i>(n_estimators=<i class="n">300</i>, random_state=<i class="n">42</i>)
+model.<i class="f">fit</i>(X_train, y_train)
+<i class="f">print</i>(model.<i class="f">score</i>(X_test, y_test))</code></pre></figure></section><section class="lesson"><h2>Preprocessing and Pipeline</h2><p>Linear models, SVMs and kNN need columns on the same scale; tree models don't. Put every step in a <code>Pipeline</code> so nothing from the test set leaks into training.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.compose <i class="k">import</i> <i class="t">ColumnTransformer</i>
+<i class="k">from</i> sklearn.impute <i class="k">import</i> <i class="t">SimpleImputer</i>
+<i class="k">from</i> sklearn.linear_model <i class="k">import</i> <i class="t">LogisticRegression</i>
+<i class="k">from</i> sklearn.pipeline <i class="k">import</i> make_pipeline
+<i class="k">from</i> sklearn.preprocessing <i class="k">import</i> <i class="t">OneHotEncoder</i>, <i class="t">StandardScaler</i>
+prepare = <i class="f">ColumnTransformer</i>([
+    (<i class="s">"numbers"</i>, <i class="f">make_pipeline</i>(<i class="f">SimpleImputer</i>(strategy=<i class="s">"median"</i>), <i class="f">StandardScaler</i>()), [<i class="s">"age"</i>, <i class="s">"income"</i>]),
+    (<i class="s">"text"</i>, <i class="f">OneHotEncoder</i>(handle_unknown=<i class="s">"ignore"</i>), [<i class="s">"city"</i>]),
+])
+model = <i class="f">make_pipeline</i>(prepare, <i class="f">LogisticRegression</i>(max_iter=<i class="n">1000</i>))
+model.<i class="f">fit</i>(train_df, train_df[<i class="s">"bought"</i>])</code></pre></figure></section><section class="lesson"><h2>Cross-validation and tuning</h2><p>Splitting data into k parts and testing on each in turn is more reliable than a single split. <code>RandomizedSearchCV</code> tries random settings and is faster than trying every combination.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy.stats <i class="k">import</i> randint
+<i class="k">from</i> sklearn.model_selection <i class="k">import</i> <i class="t">RandomizedSearchCV</i>, cross_val_score
+<i class="f">print</i>(<i class="f">cross_val_score</i>(model, X_train, y_train, cv=<i class="n">5</i>, scoring=<i class="s">"f1"</i>).<i class="f">mean</i>())
+search = <i class="f">RandomizedSearchCV</i>(
+    <i class="f">RandomForestClassifier</i>(random_state=<i class="n">42</i>),
+    {<i class="s">"max_depth"</i>: <i class="f">randint</i>(<i class="n">3</i>, <i class="n">20</i>), <i class="s">"min_samples_leaf"</i>: <i class="f">randint</i>(<i class="n">1</i>, <i class="n">10</i>)},
+    n_iter=<i class="n">20</i>, cv=<i class="n">5</i>, scoring=<i class="s">"f1"</i>, n_jobs=-<i class="n">1</i>, random_state=<i class="n">42</i>,
+)
+search.<i class="f">fit</i>(X_train, y_train)
+<i class="f">print</i>(search.best_params_, search.best_score_)</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Choosing a model</h2>
+  <section class="lesson"><h2>Classification and regression</h2><p>Begin with a simple model as a baseline. On tabular data gradient boosting is usually best, and it accepts missing values directly.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.dummy <i class="k">import</i> <i class="t">DummyClassifier</i>
+<i class="k">from</i> sklearn.ensemble <i class="k">import</i> <i class="t">HistGradientBoostingClassifier</i>, <i class="t">HistGradientBoostingRegressor</i>
+<i class="k">from</i> sklearn.linear_model <i class="k">import</i> <i class="t">LogisticRegression</i>, <i class="t">Ridge</i>
+candidates = {
+    <i class="s">"always the most common"</i>: <i class="f">DummyClassifier</i>(),
+    <i class="s">"linear"</i>: <i class="f">make_pipeline</i>(<i class="f">StandardScaler</i>(), <i class="f">LogisticRegression</i>(max_iter=<i class="n">1000</i>)),
+    <i class="s">"boosting"</i>: <i class="f">HistGradientBoostingClassifier</i>(),
+}
+<i class="k">for</i> name, m <i class="k">in</i> candidates.<i class="f">items</i>():
+    <i class="f">print</i>(name, <i class="f">cross_val_score</i>(m, X_train, y_train, cv=<i class="n">5</i>).<i class="f">mean</i>())</code></pre></figure></section><section class="lesson"><h2>Measuring results</h2><p>Accuracy misleads on unbalanced data: with 99% negatives, always guessing negative scores 99%. Precision asks how many positive calls are right, and recall how many positives are found. Choose the threshold by the cost of each mistake.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.metrics <i class="k">import</i> classification_report, confusion_matrix, roc_auc_score
+pred = model.<i class="f">predict</i>(X_test)
+<i class="f">print</i>(<i class="f">confusion_matrix</i>(y_test, pred))
+<i class="f">print</i>(<i class="f">classification_report</i>(y_test, pred))
+prob = model.<i class="f">predict_proba</i>(X_test)[:, <i class="n">1</i>]
+<i class="f">print</i>(<i class="f">roc_auc_score</i>(y_test, prob))
+strict = prob > <i class="n">0.8</i>                   <i class="c"># fewer false alarms, more misses</i></code></pre></figure></section><section class="lesson"><h2>Without labels</h2><p><code>KMeans</code> groups data when you know the number of groups, and <code>HDBSCAN</code> finds it. <code>PCA</code> reduces columns while keeping most of the information. Scale the data first.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.cluster <i class="k">import</i> KMeans
+<i class="k">from</i> sklearn.decomposition <i class="k">import</i> PCA
+Z = <i class="f">StandardScaler</i>().<i class="f">fit_transform</i>(X)
+flat = <i class="f">PCA</i>(n_components=<i class="n">2</i>).<i class="f">fit</i>(Z)
+<i class="f">print</i>(flat.explained_variance_ratio_)
+labels = <i class="f">KMeans</i>(n_clusters=<i class="n">3</i>, random_state=<i class="n">42</i>).<i class="f">fit_predict</i>(Z)</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: In production</h2>
+  <section class="lesson"><h2>Understanding the model</h2><p><code>permutation_importance</code> shuffles each column and measures the drop in score. A suspiciously important column often means the answer leaked into the data.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.inspection <i class="k">import</i> permutation_importance
+r = <i class="f">permutation_importance</i>(model, X_test, y_test, n_repeats=<i class="n">10</i>, random_state=<i class="n">42</i>)
+<i class="k">for</i> i <i class="k">in</i> r.importances_mean.<i class="f">argsort</i>()[::-<i class="n">1</i>][:<i class="n">5</i>]:
+    <i class="f">print</i>(i, r.importances_mean[i])</code></pre></figure></section><section class="lesson"><h2>Saving and deploying</h2><p>Save the whole pipeline, not only the model. A joblib file can run code when opened, so load only your own, with the same scikit-learn version that saved it.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">import</i> joblib
+<i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>
+model = joblib.<i class="f">load</i>(<i class="s">"model.joblib"</i>)       <i class="c"># saved with joblib.dump(model, "model.joblib")</i>
+app = <i class="f">FastAPI</i>()
+<i class="k">class</i> <i class="f">Customer</i>(<i class="t">BaseModel</i>):
+    age: int
+    income: float
+    city: str
+@app.<i class="f">post</i>(<i class="s">"/predict"</i>)
+<i class="k">def</i> <i class="f">predict</i>(c: <i class="t">Customer</i>):
+    <i class="k">return</i> {<i class="s">"probability"</i>: <i class="f">float</i>(model.<i class="f">predict_proba</i>(pd.<i class="f">DataFrame</i>([c.<i class="f">model_dump</i>()]))[<i class="n">0</i>, <i class="n">1</i>])}</code></pre></figure></section>
+      <nav class="turn"><a href="plotly.html">Previous station<b>Plotly</b></a><a href="xgboost.html">Next station<b>XGBoost</b></a></nav></div>
+</article>
+</body>
+</html>

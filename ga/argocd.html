@@ -6,9 +6,11 @@
   <title>Argo CD | Bản đồ công nghệ</title>
   <meta name="description" content="Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/argocd.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/argocd.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/argocd.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Argo CD">
+  <meta property="og:title" content="Argo CD | Bản đồ công nghệ">
   <meta property="og:description" content="Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/argocd.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Argo CD</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/argocd/argocd-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アルゴシーディー</p>
       <p class="lead">Người gác, luôn giữ hệ thống đúng như đã ghi trong Git.</p>
-<p class="open-app"><a href="../#doc-argocd">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-argocd">Mở ga này trên bản đồ công nghệ</a> <a href="../en/argocd.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chạy trong cụm Kubernetes, liên tục so cấu hình trong Git với thứ đang chạy. Lệch thì báo hoặc tự sửa. Muốn đổi gì thì commit, muốn lùi thì revert.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Argo CD</a><p>Cài vào cụm; Khai báo một app; Lùi lại khi hỏng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Một controller trong cụm kéo repo về, dựng ra danh sách tài nguyên rồi so với trạng thái thật. Vì cụm tự kéo về, không ai bên ngoài cần quyền ghi vào cụm.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Argo CD khi">Chỉ phần đưa lên Kubernetes</td><td data-l="Chọn Jenkins khi">Mọi loại việc tự động</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Argo CD</h2>
-<section class="lesson"><h2>Cài vào cụm</h2><p>Mở <code>https://localhost:8080</code>, tài khoản <code>admin</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl create <i class="k">namespace</i> argocd
+  <section class="lesson"><h2>Cài vào cụm</h2><p>Mở <code>https://localhost:8080</code>, tài khoản <code>admin</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl create <i class="k">namespace</i> argocd
 kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 argocd admin initial-password -n argocd
 kubectl port-forward svc/argocd-server -n argocd <i class="n">8080</i>:<i class="n">443</i></code></pre></figure></section><section class="lesson"><h2>Khai báo một app</h2><p>Nói cho Argo CD biết lấy cấu hình ở đâu, đặt vào đâu.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>apiVersion: argoproj.io/v1alpha1

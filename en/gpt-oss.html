@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gpt-oss | Tech map</title>
+  <meta name="description" content="OpenAI's free model to download, separate from ChatGPT.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gpt-oss.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gpt-oss.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gpt-oss.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="gpt-oss | Tech map">
+  <meta property="og:description" content="OpenAI's free model to download, separate from ChatGPT.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gpt-oss.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">gpt-oss</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>gpt-oss</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/openai.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジーピーティー・オーエスエス</p>
+      <p class="lead">OpenAI's free model to download, separate from ChatGPT.</p>
+<p class="open-app"><a href="../?lang=en#doc-gpt-oss">Open this station on the tech map</a> <a href="../ga/gpt-oss.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Two models whose weights OpenAI released in August 2025. The 20b runs in 16 GB of memory and the 120b fits one 80 GB GPU. They reason and call tools, but handle text only.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using gpt-oss</a><p>Choosing a size; Running it locally; Setting the effort</p></li></ol></section>
+      <section><h2>How it works</h2><p>Both are MoE: the 20b has 21 billion parameters but uses 3.6 billion per token, so it's fast for its size. The weights ship already compressed to about 4 bits.</p></section>
+      <section><h2>In practice</h2><p>The models were trained on the harmony chat format. Ollama and vLLM handle it, but if you call <code>model.generate</code> directly you must apply the chat template. The full reasoning is visible for debugging; don't show it to users.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reasoning and tool calling on a 16 GB machine, with data kept local.</dd></div><div><dt>Avoid it when</dt><dd>Reading images: Gemma or Qwen. The latest GPT models: OpenAI API.</dd></div><div><dt>Note</dt><dd>OpenAI API calls GPT models on OpenAI's servers. gpt-oss is downloaded and run by you.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The 20b fits a 16 GB machine</li><li>Apache-2.0, free for commercial use</li><li>Adjustable thinking effort</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Can't read images</li><li>From 2025, with stronger newer families around</li><li>Must use the harmony format</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-weight LLM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>gpt-oss-20b, gpt-oss-120b, MoE, harmony format, reasoning effort, tool calling, quantization</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://huggingface.co/openai/gpt-oss-20b" target="_blank" rel="noopener">huggingface.co/openai/gpt-oss-20b</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick gpt-oss when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="qwen.html"><span class="code" aria-hidden="true">L<b>33</b></span><span>Qwen</span></a></th>
+        <td data-l="Pick gpt-oss when">You want an OpenAI model with simple effort levels</td><td data-l="Pick Qwen when">You want newer versions and more sizes</td></tr><tr><th scope="row"><a href="gemma.html"><span class="code" aria-hidden="true">L<b>34</b></span><span>Gemma</span></a></th>
+        <td data-l="Pick gpt-oss when">Multi-step reasoning with text only</td><td data-l="Pick Gemma when">You need image input, or have under 16 GB</td></tr><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Pick gpt-oss when">Data must stay local with no per-token bill</td><td data-l="Pick OpenAI API when">You need the newest and strongest GPT models</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using gpt-oss</h2>
+  <section class="lesson"><h2>Choosing a size</h2><p>Pick the 20b for a personal machine. The 120b is for servers.</p><figure><figcaption>gpt-oss</figcaption><pre tabindex="0"><code>gpt-oss:20b    14 GB   16 GB of memory
+gpt-oss:120b   65 GB   one 80 GB GPU</code></pre></figure></section><section class="lesson"><h2>Running it locally</h2><p>A single 14 GB download, then it works offline.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gpt-oss:20b</code></pre></figure></section><section class="lesson"><h2>Setting the effort</h2><p><code>low</code> answers quickly; <code>high</code> thinks harder but slower.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install ollama</i>
+<i class="k">import</i> ollama
+reply = ollama.<i class="f">chat</i>(
+    model=<i class="s">"gpt-oss:20b"</i>,
+    think=<i class="s">"low"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Which is larger, 9.11 or 9.9?"</i>}],
+)
+<i class="f">print</i>(reply[<i class="s">"message"</i>][<i class="s">"content"</i>])</code></pre></figure></section>
+      <nav class="turn"><a href="muse-glimmer.html">Previous station<b>Muse Glimmer</b></a><a href="deepseek.html">Next station<b>DeepSeek</b></a></nav></div>
+</article>
+</body>
+</html>

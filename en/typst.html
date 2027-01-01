@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typst | Tech map</title>
+  <meta name="description" content="Write as if taking notes and get a well-laid-out PDF. Easier to learn than LaTeX.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/typst.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/typst.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/typst.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Typst | Tech map">
+  <meta property="og:description" content="Write as if taking notes and get a well-laid-out PDF. Easier to learn than LaTeX.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/typst.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Typst</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Typst</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/typst.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">タイプスト</p>
+      <p class="lead">Write as if taking notes and get a well-laid-out PDF. Easier to learn than LaTeX.</p>
+<p class="open-app"><a href="../?lang=en#doc-typst">Open this station on the tech map</a> <a href="../ga/typst.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">You write text with light markup close to Markdown, and a compiler lays out the pages and produces a PDF. Maths, citations, variables, functions and loops are built in. Use the typst command on your machine, or write together online at typst.app.</p>
+      <section><h2>History</h2><p>Laurenz Mädje and Martin Haug started it in 2019 and wrote their master's theses on it at TU Berlin. In March 2023 the compiler became open source, alongside the beta of the web app.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>A first document; Maths; Figures, references, citations; Documents from data</p></li></ol></section>
+      <section><h2>How it works</h2><p>The compiler remembers the result of each part and recomputes only what you changed, so typst watch updates very quickly. Contents, page numbers and references are recalculated until they settle within one run, with no repeated runs as in LaTeX.</p></section>
+      <section><h2>In practice</h2><p>Use the Tinymist extension in VS Code for completion and preview. Pin package versions when importing from Typst Universe. Read the changelog before upgrading, since syntax still changes, and ask whoever receives the document whether a PDF made with Typst is fine.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Reports, theses, CVs, and invoices printed in bulk from data.</dd></div><div><dt>Avoid it when</dt><dd>Places that require LaTeX files: use LaTeX. READMEs and notes: use Markdown.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy syntax and readable error messages</li><li>Edits show up almost instantly</li><li>Logic can live in the document, which reads JSON and CSV</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not at version 1.0 yet, so syntax still changes</li><li>Fewer templates than LaTeX, and many journals don't accept it</li><li>HTML export is still experimental</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Markup-based typesetting system</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>typst compile, typst watch, set rule, show rule, markup mode, math mode, code mode, Typst Universe, Tinymist, PDF</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://typst.app/docs/" target="_blank" rel="noopener">typst.app/docs/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Typst when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="markdown.html"><span class="code" aria-hidden="true">N<b>32</b></span><span>Markdown</span></a></th>
+        <td data-l="Pick Typst when">You need a well-laid-out PDF to print or hand in</td><td data-l="Pick Markdown when">READMEs, notes and content read on the web</td></tr><tr><th scope="row"><a href="latex.html"><span class="code" aria-hidden="true">N<b>33</b></span><span>LaTeX</span></a></th>
+        <td data-l="Pick Typst when">You choose the tool and want simple syntax and fast previews</td><td data-l="Pick LaTeX when">A journal or school requires LaTeX or provides a template</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>A first document</h2><p><code>=</code> starts a heading, <code>*...*</code> is bold and <code>_..._</code> is italic. A line starting with <code>#set</code> sets a style for the whole document. Vietnamese works right away, with no extra package.</p><figure><figcaption>Typst</figcaption><pre tabindex="0"><code>#set page(paper: "a4", margin: 2.5cm)
+#set text(lang: "vi", size: 12pt)
+#set heading(numbering: "1.")
+#align(center, text(17pt)[*Báo cáo thực tập*])
+#outline()
+= Giới thiệu
+Chữ *đậm* và _nghiêng_.
+- Ý thứ nhất
+- Ý thứ hai</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>typst compile report.typ   <i class="c"># creates report.pdf</i>
+typst watch report.typ     <i class="c"># rebuilds on every save</i></code></pre></figure></section><section class="lesson"><h2>Maths</h2><p>Maths goes between <code>$</code> signs. With a space at both ends, the formula gets its own line. Functions and symbols need no <code>\</code> as in LaTeX, and a fraction is just <code>/</code>.</p><figure><figcaption>Typst</figcaption><pre tabindex="0"><code>#set math.equation(numbering: "(1)")
+The mean is $macron(x) = 1/n sum_(i=1)^n x_i$.
+$ sigma = sqrt(1/n sum_(i=1)^n (x_i - macron(x))^2) $ &lt;std>
+@std gives the standard deviation.</code></pre></figure></section><section class="lesson"><h2>Figures, references, citations</h2><p>Put a label in <code>&lt;...></code> right after the figure and refer to it with <code>@</code>; numbers stay right as figures come and go. Citations use <code>@</code> too, and LaTeX <code>.bib</code> files work as they are.</p><figure><figcaption>Typst</figcaption><pre tabindex="0"><code>#figure(
+  image("loss.png", width: 80%),
+  caption: [Training loss],
+) &lt;loss>
+@loss follows the method of @vaswani2017.
+#bibliography("refs.bib")</code></pre></figure></section><section class="lesson"><h2>Documents from data</h2><p>Typst has variables, functions and loops built in, and reads JSON and CSV. One template can print a whole batch of invoices or certificates.</p><figure><figcaption>Typst</figcaption><pre tabindex="0"><code>#let items = json("items.json")
+#let total = items.map(i => i.price).sum()
+#table(
+  columns: 2,
+  [*Item*], [*Price*],
+  ..items.map(i => (i.name, str(i.price))).flatten(),
+)
+Total: #total</code></pre></figure><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>[
+  { <i class="s">"name"</i>: <i class="s">"Keyboard"</i>, <i class="s">"price"</i>: <i class="n">45</i> },
+  { <i class="s">"name"</i>: <i class="s">"Mouse"</i>, <i class="s">"price"</i>: <i class="n">20</i> }
+]</code></pre></figure></section>
+      <nav class="turn"><a href="latex.html">Previous station<b>LaTeX</b></a><a href="xml.html">Next station<b>XML</b></a></nav></div>
+</article>
+</body>
+</html>

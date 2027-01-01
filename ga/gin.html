@@ -6,9 +6,11 @@
   <title>Gin | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung nhỏ, nhanh để viết API bằng Go.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gin.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gin.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gin.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Gin">
+  <meta property="og:title" content="Gin | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung nhỏ, nhanh để viết API bằng Go.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gin.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Gin</h1><img class="logo" src="../icons/gin.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジン</p>
       <p class="lead">Bộ khung nhỏ, nhanh để viết API bằng Go.</p>
-<p class="open-app"><a href="../#doc-gin">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gin">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gin.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Router dạng radix tree trên net/http, có middleware, binding, validation và rendering JSON. gin.Context mang dữ liệu theo request.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gin</a><p>Route và binding; Middleware và nhóm route; Context và goroutine</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Gin dùng router dạng radix tree để tìm handler nhanh, chạy trên net/http của Go. Mỗi request do một goroutine xử lý. gin.Context mang request, response và dữ liệu được middleware truyền theo chuỗi.</p></section>
@@ -49,7 +51,7 @@ r.<i class="f">Run</i>(<i class="s">"127.0.0.1:8080"</i>)</code></pre></figure><
         <td data-l="Chọn Gin khi">Cần thông lượng cao, deploy một binary</td><td data-l="Chọn FastAPI khi">Logic nằm gần model AI, cần tài liệu API tự sinh</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Gin</h2>
-<section class="lesson"><h2>Route và binding</h2><p><code>ShouldBindJSON</code> đọc body và kiểm tra theo tag <code>binding</code>. Trả lời xong phải <code>return</code>, Gin không tự dừng handler.</p><figure><figcaption>Gin</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">NewUser</i> <i class="k">struct</i> {
+  <section class="lesson"><h2>Route và binding</h2><p><code>ShouldBindJSON</code> đọc body và kiểm tra theo tag <code>binding</code>. Trả lời xong phải <code>return</code>, Gin không tự dừng handler.</p><figure><figcaption>Gin</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">NewUser</i> <i class="k">struct</i> {
 	<i class="t">Email</i> string <i class="s">`json:"email" binding:"required,email"`</i>
 	<i class="t">Age</i>   int    <i class="s">`json:"age" binding:"gte=13"`</i>
 }

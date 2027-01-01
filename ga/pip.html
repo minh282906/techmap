@@ -6,9 +6,11 @@
   <title>pip | Bản đồ công nghệ</title>
   <meta name="description" content="Gõ một lệnh để tải thư viện Python về dùng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/pip.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pip.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pip.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="pip">
+  <meta property="og:title" content="pip | Bản đồ công nghệ">
   <meta property="og:description" content="Gõ một lệnh để tải thư viện Python về dùng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/pip.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>pip</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pypi/pypi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ピップ</p>
       <p class="lead">Gõ một lệnh để tải thư viện Python về dùng.</p>
-<p class="open-app"><a href="../#doc-pip">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-pip">Mở ga này trên bản đồ công nghệ</a> <a href="../en/pip.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Resolver và installer cho package từ PyPI, ưu tiên wheel, fallback build từ sdist theo PEP 517. Cài vào environment của interpreter gọi nó.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng pip</a><p>Môi trường ảo; Khóa phiên bản; Cài dự án của mình</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>pip tìm phiên bản thỏa mọi ràng buộc, tải wheel (gói đã build sẵn) hoặc mã nguồn, rồi chép vào site-packages của Python đang chạy nó.</p></section>
@@ -54,7 +56,7 @@ python -m pip list --outdated</code></pre></figure></section>
         <td data-l="Chọn pip khi">Package có sẵn wheel trên PyPI, ứng dụng web, script</td><td data-l="Chọn Anaconda khi">Cần cả thư viện ngoài Python như CUDA, MKL, GDAL trong cùng môi trường</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng pip</h2>
-<section class="lesson"><h2>Môi trường ảo</h2><p>Mỗi dự án một môi trường riêng. Gọi <code>python -m pip</code> để chắc chắn cài vào đúng Python đang dùng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
+  <section class="lesson"><h2>Môi trường ảo</h2><p>Mỗi dự án một môi trường riêng. Gọi <code>python -m pip</code> để chắc chắn cài vào đúng Python đang dùng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
 source .venv/bin/activate        <i class="c"># Windows: .venv\Scripts\Activate.ps1</i>
 python -m pip install requests
 python -m pip list --outdated</code></pre></figure></section><section class="lesson"><h2>Khóa phiên bản</h2><p><code>pip freeze</code> ghi lại tất cả gói đang cài. pip-tools tách gói bạn chọn trong <code>.in</code> khỏi file khóa đầy đủ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip freeze > requirements.txt

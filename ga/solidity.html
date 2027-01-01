@@ -6,9 +6,11 @@
   <title>Solidity | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/solidity.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/solidity.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidity.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Solidity">
+  <meta property="og:title" content="Solidity | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/solidity.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Solidity</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidity/solidity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ソリディティ</p>
       <p class="lead">Ngôn ngữ viết chương trình chạy trên blockchain Ethereum.</p>
-<p class="open-app"><a href="../#doc-solidity">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-solidity">Mở ga này trên bản đồ công nghệ</a> <a href="../en/solidity.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Static typing, biên dịch ra bytecode EVM chạy trên Ethereum và các chain tương thích. Mỗi lệnh tốn gas, contract gần như bất biến sau khi deploy.</p>
       <section><h2>Lịch sử</h2><p>Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Hợp đồng đầu tiên; Kiểu dữ liệu; Struct, mapping, mảng; storage, memory, calldata</p></li><li><a class="" href="#chuong-2">Hàm và quyền</a><p>Hàm và visibility; Kiểm tra và báo lỗi; Event; Kế thừa và interface</p></li><li><a class="" href="#chuong-3">Tiền và bảo mật</a><p>Nhận và gửi ETH; Reentrancy; Lỗi bảo mật hay gặp</p></li><li><a class="" href="#chuong-4">Công cụ</a><p>Test với Foundry; Gọi từ web</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Solidity khi">Viết smart contract cho Ethereum và các chain chạy EVM</td><td data-l="Chọn Rust khi">Viết program cho Solana, hoặc phần mềm ngoài blockchain</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
-<section class="lesson"><h2>Hợp đồng đầu tiên</h2><p>Solidity viết smart contract chạy trên EVM: Ethereum và các chuỗi tương thích như Base, Arbitrum, Polygon. Contract đã triển khai thì không sửa được, và mỗi lệnh ghi đều tốn phí gas. Cách học nhanh nhất là Remix, chạy ngay trên trình duyệt.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// SPDX-License-Identifier: MIT</i>
+  <section class="lesson"><h2>Hợp đồng đầu tiên</h2><p>Solidity viết smart contract chạy trên EVM: Ethereum và các chuỗi tương thích như Base, Arbitrum, Polygon. Contract đã triển khai thì không sửa được, và mỗi lệnh ghi đều tốn phí gas. Cách học nhanh nhất là Remix, chạy ngay trên trình duyệt.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="c">// SPDX-License-Identifier: MIT</i>
 <i class="k">pragma</i> <i class="k">solidity</i> ^<i class="n">0.8.24</i>;
 <i class="k">contract</i> <i class="t">Counter</i> {
     <i class="k">uint256</i> <i class="k">public</i> count;
@@ -92,7 +94,7 @@
     }
 }</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Hàm và quyền</h2>
-<section class="lesson"><h2>Hàm và visibility</h2><p><code>external</code> gọi từ ngoài, <code>public</code> cả hai, <code>internal</code> cho contract con, <code>private</code> chỉ trong contract. <code>view</code> chỉ đọc, <code>pure</code> không đụng tới state. <code>private</code> không giấu được dữ liệu: ai cũng đọc được storage trên chuỗi.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Pricing</i> {
+  <section class="lesson"><h2>Hàm và visibility</h2><p><code>external</code> gọi từ ngoài, <code>public</code> cả hai, <code>internal</code> cho contract con, <code>private</code> chỉ trong contract. <code>view</code> chỉ đọc, <code>pure</code> không đụng tới state. <code>private</code> không giấu được dữ liệu: ai cũng đọc được storage trên chuỗi.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Pricing</i> {
     <i class="k">uint256</i> <i class="k">private</i> base = <i class="n">100</i>;
     <i class="k">function</i> <i class="f">price</i>(<i class="k">uint256</i> qty) <i class="k">public</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>) {
         <i class="k">return</i> <i class="f">_discount</i>(base * qty, qty);
@@ -133,7 +135,7 @@
     <i class="k">function</i> <i class="f">latest</i>() <i class="k">external</i> <i class="k">view</i> <i class="k">returns</i> (<i class="k">uint256</i>);
 }</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Tiền và bảo mật</h2>
-<section class="lesson"><h2>Nhận và gửi ETH</h2><p>Hàm nhận tiền phải có <code>payable</code>, số tiền nằm trong <code>msg.value</code>. Gửi bằng <code>call</code> và luôn kiểm tra kết quả. Nên để người dùng tự rút thay vì tự động gửi cho nhiều người.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Bank</i> {
+  <section class="lesson"><h2>Nhận và gửi ETH</h2><p>Hàm nhận tiền phải có <code>payable</code>, số tiền nằm trong <code>msg.value</code>. Gửi bằng <code>call</code> và luôn kiểm tra kết quả. Nên để người dùng tự rút thay vì tự động gửi cho nhiều người.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">contract</i> <i class="t">Bank</i> {
     <i class="f">mapping</i>(<i class="k">address</i> => <i class="k">uint256</i>) <i class="k">public</i> balances;
     <i class="f">receive</i>() <i class="k">external</i> <i class="k">payable</i> {
         balances[msg.sender] += msg.value;
@@ -165,7 +167,7 @@
 <i class="k">uint256</i> winner = <i class="f">uint256</i>(<i class="f">keccak256</i>(abi.<i class="f">encode</i>(block.timestamp))) % players.length;
 <i class="c">// RIGHT: use a verifiable random function such as Chainlink VRF</i></code></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Công cụ</h2>
-<section class="lesson"><h2>Test với Foundry</h2><p>Foundry viết test bằng chính Solidity và chạy rất nhanh. Hàm test có tham số sẽ được thử với nhiều giá trị ngẫu nhiên. Hardhat là lựa chọn nếu muốn viết test bằng TypeScript.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {<i class="t">Test</i>} <i class="k">from</i> <i class="s">"forge-std/Test.sol"</i>;
+  <section class="lesson"><h2>Test với Foundry</h2><p>Foundry viết test bằng chính Solidity và chạy rất nhanh. Hàm test có tham số sẽ được thử với nhiều giá trị ngẫu nhiên. Hardhat là lựa chọn nếu muốn viết test bằng TypeScript.</p><figure><figcaption>Solidity</figcaption><pre tabindex="0"><code><i class="k">import</i> {<i class="t">Test</i>} <i class="k">from</i> <i class="s">"forge-std/Test.sol"</i>;
 <i class="k">import</i> {<i class="t">Bank</i>} <i class="k">from</i> <i class="s">"../src/Bank.sol"</i>;
 <i class="k">contract</i> <i class="t">BankTest</i> <i class="k">is</i> <i class="t">Test</i> {
     <i class="t">Bank</i> bank = <i class="k">new</i> <i class="f">Bank</i>();

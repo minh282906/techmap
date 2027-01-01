@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickHouse | Tech map</title>
+  <meta name="description" content="Adds up and counts billions of rows in the blink of an eye.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/clickhouse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/clickhouse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/clickhouse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ClickHouse | Tech map">
+  <meta property="og:description" content="Adds up and counts billions of rows in the blink of an eye.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/clickhouse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">ClickHouse</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ClickHouse</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/clickhouse/clickhouse-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クリックハウス</p>
+      <p class="lead">Adds up and counts billions of rows in the blink of an eye.</p>
+<p class="open-app"><a href="../?lang=en#doc-clickhouse">Open this station on the tech map</a> <a href="../ga/clickhouse.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A column-oriented database for analytical queries: it compresses well, reads only the columns it needs and processes them in blocks across many cores. Uses SQL, with the MergeTree family as its main engine.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ClickHouse</a><p>Creating a table; Analytics queries</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each insert writes a part sorted by <code>ORDER BY</code>, and parts are merged in the background. A sparse index keeps one mark per 8192 rows, so filters on the leading sort columns skip most of the data.</p></section>
+      <section><h2>In practice</h2><p>Choose <code>ORDER BY</code> from the columns you filter on most. Insert in batches of thousands of rows or turn on async inserts. Don't partition too finely; by month is usually enough. Keep the source data in PostgreSQL.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Logs, events, analytics and dashboards over large data.</dd></div><div><dt>Avoid it when</dt><dd>Orders, accounts and data that changes constantly: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Aggregates billions of rows very quickly</li><li>Compresses well and saves disk</li><li>Familiar SQL with many analytics functions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Updating or deleting single rows is expensive</li><li>Inserting one row at a time works against it</li><li>Doesn't replace a transactional database</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Column-oriented OLAP database</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>OLAP, MergeTree, columnar storage, materialized view, partition, sorting key</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://clickhouse.com" target="_blank" rel="noopener">clickhouse.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use ClickHouse to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Use ClickHouse to">Run statistics over hundreds of millions of rows</td><td data-l="Use PostgreSQL to">Store the app's main data, transactions and row edits</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ClickHouse when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="duckdb.html"><span class="code" aria-hidden="true">D<b>17</b></span><span>DuckDB</span></a></th>
+        <td data-l="Pick ClickHouse when">Many people querying data that keeps arriving</td><td data-l="Pick DuckDB when">One person on one machine</td></tr><tr><th scope="row"><a href="snowflake.html"><span class="code" aria-hidden="true">D<b>19</b></span><span>Snowflake</span></a></th>
+        <td data-l="Pick ClickHouse when">You need answers in milliseconds and can run it yourself</td><td data-l="Pick Snowflake when">You want a full service shared by many teams</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Pick ClickHouse when">You aggregate numbers or structured logs and want low disk use</td><td data-l="Pick Elasticsearch when">You search text and rank by relevance</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ClickHouse</h2>
+  <section class="lesson"><h2>Creating a table</h2><p><code>ORDER BY</code> decides which queries are fast. <code>LowCardinality</code> compresses columns with few distinct values. <code>TTL</code> deletes old data for you.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (
+    ts      <i class="t">DateTime</i>,
+    site    <i class="f">LowCardinality</i>(<i class="t">String</i>),
+    path    <i class="t">String</i>,
+    user_id UInt64,
+    ms      UInt32
+)
+ENGINE = <i class="t">MergeTree</i>
+PARTITION <i class="k">BY</i> <i class="f">toYYYYMM</i>(ts)
+<i class="k">ORDER</i> <i class="k">BY</i> (site, ts)
+TTL ts + INTERVAL <i class="n">1</i> YEAR;</code></pre></figure></section><section class="lesson"><h2>Analytics queries</h2><p><code>uniq</code> counts approximately, which is fast; use <code>uniqExact</code> when you need the exact number. <code>quantile</code> shows the level most requests stay under.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">SELECT</i>
+    <i class="f">toStartOfHour</i>(ts) AS hour,
+    <i class="f">count</i>()           AS views,
+    <i class="f">uniq</i>(user_id)     AS visitors,
+    <i class="f">quantile</i>(<i class="n">0.95</i>)(ms) AS p95
+<i class="k">FROM</i> events
+<i class="k">WHERE</i> site = <i class="s">'shop'</i> <i class="k">AND</i> ts >= <i class="f">now</i>() - INTERVAL <i class="n">1</i> DAY
+<i class="k">GROUP</i> <i class="k">BY</i> hour
+<i class="k">ORDER</i> <i class="k">BY</i> hour;</code></pre></figure></section>
+      <nav class="turn"><a href="neo4j.html">Previous station<b>Neo4j</b></a><a href="duckdb.html">Next station<b>DuckDB</b></a></nav></div>
+</article>
+</body>
+</html>

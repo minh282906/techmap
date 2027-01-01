@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redux | Tech map</title>
+  <meta name="description" content="Keeps an app's shared data in one place so it is easy to follow.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/redux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/redux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/redux.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Redux | Tech map">
+  <meta property="og:description" content="Keeps an app's shared data in one place so it is easy to follow.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/redux.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Redux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Redux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redux/redux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リダックス</p>
+      <p class="lead">Keeps an app's shared data in one place so it is easy to follow.</p>
+<p class="open-app"><a href="../?lang=en#doc-redux">Open this station on the tech map</a> <a href="../ga/redux.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">State lives in one store and changes only through pure reducers that take actions. Redux Toolkit is the official way to write it, with RTK Query for data fetching.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Redux Toolkit</a><p>Slices and the store; Reading and dispatching; RTK Query</p></li></ol></section>
+      <section><h2>How it works</h2><p>dispatch sends an action through middleware to the reducer, which returns new state. useSelector rerenders a component only when its selected slice changes by reference.</p></section>
+      <section><h2>In practice</h2><p>Use Redux Toolkit; Immer inside lets you write as if mutating. Normalise list data with createEntityAdapter.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large React SPAs with complex shared state.</dd></div><div><dt>Avoid it when</dt><dd>Mostly server state: TanStack Query is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One-way data flow that's easy to debug, with time travel</li><li>Strong middleware and DevTools</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>More concepts and boilerplate than Zustand</li><li>Easily overused for local state</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Predictable state container</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>store, reducer, action, Redux Toolkit, RTK Query, middleware</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://redux.js.org" target="_blank" rel="noopener">redux.js.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Made for</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Redux to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tanstack-query.html"><span class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></th>
+        <td data-l="Use Redux to">Hold interface state that many screens share</td><td data-l="Use TanStack Query to">Load, cache and refresh data from the server</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Redux when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zustand.html"><span class="code" aria-hidden="true">F<b>22</b></span><span>Zustand</span></a></th>
+        <td data-l="Pick Redux when">Large teams with complex state that need strict conventions and a log of every action</td><td data-l="Pick Zustand when">Small and mid-size apps that want little code and no Provider</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Redux Toolkit</h2>
+  <section class="lesson"><h2>Slices and the store</h2><p><code>createSlice</code> bundles state, reducers and actions. Reducers can be written as mutations because Immer makes copies underneath. Keep only widely shared state in Redux.</p><figure><figcaption>Redux</figcaption><pre tabindex="0"><code><i class="k">const</i> cart = <i class="f">createSlice</i>({
+  name: <i class="s">"cart"</i>,
+  initialState: { items: [] },
+  reducers: {
+    added: (state, action) => { state.items.<i class="f">push</i>(action.payload); },
+    removed: (state, action) => { state.items = state.items.<i class="f">filter</i>((i) => i.id !== action.payload); }
+  }
+});
+<i class="k">export</i> <i class="k">const</i> { added, removed } = cart.actions;
+<i class="k">export</i> <i class="k">const</i> store = <i class="f">configureStore</i>({ reducer: { cart: cart.reducer } });</code></pre></figure></section><section class="lesson"><h2>Reading and dispatching</h2><p><code>useSelector</code> re-renders only when its result changes by <code>===</code>. Wrap selectors that build new arrays or objects in <code>createSelector</code>.</p><figure><figcaption>Redux</figcaption><pre tabindex="0"><code><i class="k">const</i> selectTotal = <i class="f">createSelector</i>(
+  (s) => s.cart.items,
+  (items) => items.<i class="f">reduce</i>((sum, i) => sum + i.price, <i class="n">0</i>)
+);
+<i class="k">function</i> <i class="f">Cart</i>() {
+  <i class="k">const</i> total = <i class="f">useSelector</i>(selectTotal);
+  <i class="k">const</i> dispatch = <i class="f">useDispatch</i>();
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">dispatch</i>(<i class="f">added</i>({ id: <i class="n">1</i>, price: <i class="n">50</i> }))}>{total}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>RTK Query</h2><p>Let RTK Query handle caching, loading states and refetching for server data. Tags link queries to writes: after a mutation, related queries run again.</p><figure><figcaption>Redux</figcaption><pre tabindex="0"><code><i class="k">const</i> api = <i class="f">createApi</i>({
+  baseQuery: <i class="f">fetchBaseQuery</i>({ baseUrl: <i class="s">"/api"</i> }),
+  tagTypes: [<i class="s">"Post"</i>],
+  endpoints: (build) => ({
+    posts: build.<i class="f">query</i>({ query: () => <i class="s">"posts"</i>, providesTags: [<i class="s">"Post"</i>] }),
+    addPost: build.<i class="f">mutation</i>({ query: (body) => ({ url: <i class="s">"posts"</i>, method: <i class="s">"POST"</i>, body }), invalidatesTags: [<i class="s">"Post"</i>] })
+  })
+});
+<i class="k">export</i> <i class="k">const</i> { usePostsQuery, useAddPostMutation } = api;</code></pre></figure></section>
+      <nav class="turn"><a href="sveltekit.html">Previous station<b>SvelteKit</b></a><a href="zustand.html">Next station<b>Zustand</b></a></nav></div>
+</article>
+</body>
+</html>

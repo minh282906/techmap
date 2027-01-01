@@ -6,9 +6,11 @@
   <title>TensorFlow | Bản đồ công nghệ</title>
   <meta name="description" content="Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tensorflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tensorflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tensorflow.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="TensorFlow">
+  <meta property="og:title" content="TensorFlow | Bản đồ công nghệ">
   <meta property="og:description" content="Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tensorflow.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>TensorFlow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tensorflow/tensorflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">テンソルフロー</p>
       <p class="lead">Thư viện của Google để dạy và chạy model AI, cả trên điện thoại.</p>
-<p class="open-app"><a href="../#doc-tensorflow">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-tensorflow">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tensorflow.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Framework ML có Keras làm API chính, tf.function dịch sang graph. Mạnh ở triển khai: LiteRT cho mobile, TensorFlow.js cho trình duyệt, TF Serving.</p>
       <section><h2>Lịch sử</h2><p>Google Brain phát triển để thay hệ thống nội bộ DistBelief, mở mã nguồn tháng 11 năm 2015. Bản 1 bắt dựng graph trước rồi mới chạy; bản 2.0 năm 2019 chuyển sang chạy từng lệnh ngay và lấy Keras làm API chính.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cơ bản</a><p>Tensor và Variable; GradientTape; tf.function</p></li><li><a class="" href="#chuong-2">Dữ liệu và triển khai</a><p>tf.data; Huấn luyện bằng Keras; SavedModel và TF Serving; Điện thoại và trình duyệt</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn TensorFlow khi">Cần pipeline deploy trưởng thành, chạy trên mobile</td><td data-l="Chọn JAX khi">Nghiên cứu, tính toán khoa học, thích code kiểu NumPy</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cơ bản</h2>
-<section class="lesson"><h2>Tensor và Variable</h2><p><code>tf.Tensor</code> không sửa được, <code>tf.Variable</code> thì được và dùng để giữ tham số model. TensorFlow 2 chạy từng lệnh ngay như PyTorch. Trên Windows, bản mới chỉ dùng được GPU qua WSL2.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">import</i> tensorflow <i class="k">as</i> tf
+  <section class="lesson"><h2>Tensor và Variable</h2><p><code>tf.Tensor</code> không sửa được, <code>tf.Variable</code> thì được và dùng để giữ tham số model. TensorFlow 2 chạy từng lệnh ngay như PyTorch. Trên Windows, bản mới chỉ dùng được GPU qua WSL2.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">import</i> tensorflow <i class="k">as</i> tf
 x = tf.<i class="f">constant</i>([[<i class="n">1.0</i>, <i class="n">2.0</i>], [<i class="n">3.0</i>, <i class="n">4.0</i>]])
 w = tf.<i class="f">Variable</i>(tf.random.<i class="f">normal</i>((<i class="n">2</i>, <i class="n">1</i>)))
 <i class="f">print</i>(x @ w, x.shape, x.dtype)
@@ -62,7 +64,7 @@ w.<i class="f">assign_sub</i>(<i class="n">0.1</i> * grad)</code></pre></figure>
     optimizer.<i class="f">apply_gradients</i>(<i class="f">zip</i>(grads, model.trainable_variables))
     <i class="k">return</i> loss</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Dữ liệu và triển khai</h2>
-<section class="lesson"><h2>tf.data</h2><p>Đường ống nạp dữ liệu. <code>prefetch</code> chuẩn bị batch sau trong khi GPU đang tính batch trước. Đặt <code>cache</code> trước bước tăng cường ngẫu nhiên, nếu không mọi epoch sẽ giống nhau.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">load</i>(path, label):
+  <section class="lesson"><h2>tf.data</h2><p>Đường ống nạp dữ liệu. <code>prefetch</code> chuẩn bị batch sau trong khi GPU đang tính batch trước. Đặt <code>cache</code> trước bước tăng cường ngẫu nhiên, nếu không mọi epoch sẽ giống nhau.</p><figure><figcaption>TensorFlow</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">load</i>(path, label):
     img = tf.io.<i class="f">decode_jpeg</i>(tf.io.<i class="f">read_file</i>(path), channels=<i class="n">3</i>)
     <i class="k">return</i> tf.image.<i class="f">resize</i>(img, (<i class="n">224</i>, <i class="n">224</i>)) / <i class="n">255.0</i>, label
 data = (

@@ -6,9 +6,11 @@
   <title>LangChain | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/langchain.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/langchain.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/langchain.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="LangChain">
+  <meta property="og:title" content="LangChain | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/langchain.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>LangChain</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/langchain-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ラングチェーン</p>
       <p class="lead">Bộ đồ nghề để ghép AI như ChatGPT, Claude với dữ liệu và công cụ của bạn thành một ứng dụng.</p>
-<p class="open-app"><a href="../#doc-langchain">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-langchain">Mở ga này trên bản đồ công nghệ</a> <a href="../en/langchain.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thư viện Python và TypeScript nối LLM với tool, tài liệu và database qua một giao diện chung cho nhiều hãng model. LangGraph chạy bên dưới, lo vòng lặp agent, lưu trạng thái và bước chờ người duyệt.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng LangChain</a><p>Gọi model; Agent có tool</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Agent là một vòng lặp: gửi hội thoại cho model, model yêu cầu gọi tool, thư viện chạy tool rồi gửi kết quả lại, tới khi model trả lời xong. Schema của tool lấy từ type hint và docstring của hàm.</p></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn LangChain khi">Ghép nhiều hãng model, nhiều bước, nhiều nguồn dữ liệu</td><td data-l="Chọn Claude API khi">Chỉ dùng một hãng, muốn phần code ít lớp và dễ debug</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng LangChain</h2>
-<section class="lesson"><h2>Gọi model</h2><p>Tên model viết dạng <code>hãng:model</code>. API key đọc từ biến môi trường, đừng ghi vào code.</p><figure><figcaption>LangChain</figcaption><pre tabindex="0"><code><i class="c"># pip install langchain langchain-anthropic</i>
+  <section class="lesson"><h2>Gọi model</h2><p>Tên model viết dạng <code>hãng:model</code>. API key đọc từ biến môi trường, đừng ghi vào code.</p><figure><figcaption>LangChain</figcaption><pre tabindex="0"><code><i class="c"># pip install langchain langchain-anthropic</i>
 <i class="k">from</i> langchain.chat_models <i class="k">import</i> init_chat_model
 model = <i class="f">init_chat_model</i>(<i class="s">"anthropic:claude-sonnet-5-6"</i>)
 reply = model.<i class="f">invoke</i>(<i class="s">"Explain a database index in one sentence."</i>)

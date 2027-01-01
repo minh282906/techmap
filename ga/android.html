@@ -6,9 +6,11 @@
   <title>Android | Bản đồ công nghệ</title>
   <meta name="description" content="Hệ điều hành của phần lớn điện thoại không phải iPhone.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/android.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/android.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/android.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Android">
+  <meta property="og:title" content="Android | Bản đồ công nghệ">
   <meta property="og:description" content="Hệ điều hành của phần lớn điện thoại không phải iPhone.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/android.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Android</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/android/android-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アンドロイド</p>
       <p class="lead">Hệ điều hành của phần lớn điện thoại không phải iPhone.</p>
-<p class="open-app"><a href="../#doc-android">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-android">Mở ga này trên bản đồ công nghệ</a> <a href="../en/android.html" lang="en" hreflang="en">English</a></p>
       <p class="what">App chạy trong sandbox theo UID trên ART (AOT kết hợp JIT). Vòng đời do OS kiểm soát, giao tiếp IPC qua Binder. Phân phối bằng AAB qua Google Play hoặc APK trực tiếp.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Nền tảng Android</a><p>Vòng đời và tiến trình; Quyền; Việc nền</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi app chạy trong process và user Linux riêng để cô lập. ART thực thi bytecode DEX, kết hợp AOT và JIT. Hệ điều hành có thể hủy app nền bất cứ lúc nào để lấy RAM, nên app phải lưu và khôi phục trạng thái.</p></section>
@@ -46,7 +48,7 @@ adb logcat --pid=$(adb shell pidof -s com.example.app)</code></pre></figure></se
         <td data-l="Chọn Android khi">Cần nhiều phân khúc máy, phân phối ngoài store, phí đăng ký thấp</td><td data-l="Chọn iOS khi">Người dùng sẵn sàng trả tiền, ít loại thiết bị phải test</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Nền tảng Android</h2>
-<section class="lesson"><h2>Vòng đời và tiến trình</h2><p>Hệ thống có thể hủy màn hình khi xoay máy hoặc thiếu bộ nhớ. State giao diện để trong <code>ViewModel</code>, dữ liệu phải lưu xuống đĩa. Bật Don't keep activities để thử.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adb shell am kill com.example.shop
+  <section class="lesson"><h2>Vòng đời và tiến trình</h2><p>Hệ thống có thể hủy màn hình khi xoay máy hoặc thiếu bộ nhớ. State giao diện để trong <code>ViewModel</code>, dữ liệu phải lưu xuống đĩa. Bật Don't keep activities để thử.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adb shell am kill com.example.shop
 adb shell am start -n com.example.shop/.<i class="t">MainActivity</i>
 adb shell dumpsys activity activities | grep mResumed</code></pre></figure></section><section class="lesson"><h2>Quyền</h2><p>Quyền nhạy cảm phải hỏi lúc chạy, đúng lúc cần dùng. Chọn ảnh thì dùng Photo Picker, không cần xin quyền.</p><figure><figcaption>Android</figcaption><pre tabindex="0"><code>val ask = <i class="f">rememberLauncherForActivityResult</i>(<i class="t">ActivityResultContracts</i>.<i class="f">RequestPermission</i>()) { granted ->
     <i class="k">if</i> (granted) <i class="f">startCamera</i>() <i class="k">else</i> <i class="f">showWhy</i>()

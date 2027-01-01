@@ -6,9 +6,11 @@
   <title>Render | Bản đồ công nghệ</title>
   <meta name="description" content="Đẩy code lên là có web chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/render.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/render.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/render.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Render">
+  <meta property="og:title" content="Render | Bản đồ công nghệ">
   <meta property="og:description" content="Đẩy code lên là có web chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/render.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Render</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/render.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">レンダー</p>
       <p class="lead">Đẩy code lên là có web chạy.</p>
-<p class="open-app"><a href="../#doc-render">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-render">Mở ga này trên bản đồ công nghệ</a> <a href="../en/render.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nối repo, mỗi lần push là tự build và chạy. Có web service, trang tĩnh, việc định kỳ, PostgreSQL. Hay được chọn thay Heroku.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Render</a><p>App sẵn sàng để đưa lên; Khai báo bằng file; Khi app không lên</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Render build code thành container, chạy thử bản mới, khi bản mới trả lời được thì mới chuyển khách sang. Nhờ vậy cập nhật không bị gián đoạn.</p></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn Render khi">Không muốn đụng tới server</td><td data-l="Chọn DigitalOcean khi">Muốn tự quản server</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Render</h2>
-<section class="lesson"><h2>App sẵn sàng để đưa lên</h2><p>Hai điều hay sai nhất: cổng và địa chỉ nghe.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
+  <section class="lesson"><h2>App sẵn sàng để đưa lên</h2><p>Hai điều hay sai nhất: cổng và địa chỉ nghe.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> express <i class="k">from</i> <i class="s">"express"</i>;
 <i class="k">const</i> app = <i class="f">express</i>();
 app.<i class="f">get</i>(<i class="s">"/healthz"</i>, (req, res) => res.<i class="f">send</i>(<i class="s">"ok"</i>));
 app.<i class="f">get</i>(<i class="s">"/"</i>, (req, res) => res.<i class="f">send</i>(<i class="s">"Hello"</i>));

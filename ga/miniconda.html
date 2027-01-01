@@ -6,9 +6,11 @@
   <title>Miniconda | Bản đồ công nghệ</title>
   <meta name="description" content="Bản nhỏ gọn của Anaconda: chỉ có phần lõi, cần gì thì tự cài thêm.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/miniconda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/miniconda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/miniconda.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Miniconda">
+  <meta property="og:title" content="Miniconda | Bản đồ công nghệ">
   <meta property="og:description" content="Bản nhỏ gọn của Anaconda: chỉ có phần lõi, cần gì thì tự cài thêm.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/miniconda.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Miniconda</h1><img class="logo" src="../icons/miniconda.webp" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ミニコンダ</p>
       <p class="lead">Bản nhỏ gọn của Anaconda: chỉ có phần lõi, cần gì thì tự cài thêm.</p>
-<p class="open-app"><a href="../#doc-miniconda">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-miniconda">Mở ga này trên bản đồ công nghệ</a> <a href="../en/miniconda.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chỉ gồm conda, Python và vài gói đi kèm. Không có giao diện đồ họa, không có sẵn thư viện data science. Tốn khoảng 900 MB, còn Anaconda đầy đủ khoảng 9,7 GB. Cần gói nào thì tạo environment rồi cài gói đó.</p>
       <section><h2>Lịch sử</h2><p>Anaconda đầy đủ rất nặng, nên công ty làm thêm bản chỉ có conda và Python để người dùng tự chọn gói. Về sau cộng đồng conda-forge làm Miniforge theo cách tương tự, dùng kho gói của họ.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Miniconda</a><p>Cài và giữ base sạch; Môi trường cho từng dự án; Dọn đĩa</p></li></ol></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Miniconda khi">Cần thư viện ngoài Python hoặc phiên bản Python khác nhau</td><td data-l="Chọn venv khi">Mọi thứ cần dùng đều cài được bằng pip</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Miniconda</h2>
-<section class="lesson"><h2>Cài và giữ base sạch</h2><p>Trên Windows tải file cài từ trang chủ, còn Linux chạy script. Tắt tự bật <code>base</code> để terminal mở ra như bình thường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -O https://repo.anaconda.com/miniconda/<i class="t">Miniconda3</i>-latest-<i class="t">Linux</i>-x86_64.sh
+  <section class="lesson"><h2>Cài và giữ base sạch</h2><p>Trên Windows tải file cài từ trang chủ, còn Linux chạy script. Tắt tự bật <code>base</code> để terminal mở ra như bình thường.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -O https://repo.anaconda.com/miniconda/<i class="t">Miniconda3</i>-latest-<i class="t">Linux</i>-x86_64.sh
 bash <i class="t">Miniconda3</i>-latest-<i class="t">Linux</i>-x86_64.sh
 conda config --set auto_activate_base <i class="k">false</i></code></pre></figure></section><section class="lesson"><h2>Môi trường cho từng dự án</h2><p>Chọn luôn phiên bản Python lúc tạo. Đây là điều venv không làm được.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda create -n shop python=<i class="n">3.12</i>
 conda activate shop

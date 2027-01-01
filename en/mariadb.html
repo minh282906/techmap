@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MariaDB | Tech map</title>
+  <meta name="description" content="MySQL's free sibling, started by the person who created MySQL.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mariadb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mariadb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mariadb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MariaDB | Tech map">
+  <meta property="og:description" content="MySQL's free sibling, started by the person who created MySQL.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mariadb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">MariaDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MariaDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mariadb/mariadb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マリアディービー</p>
+      <p class="lead">MySQL's free sibling, started by the person who created MySQL.</p>
+<p class="open-app"><a href="../?lang=en#doc-mariadb">Open this station on the tech map</a> <a href="../ga/mariadb.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Split off from MySQL and keeps most of its syntax and connection protocol. Uses InnoDB and adds the Aria and ColumnStore engines, system-versioned tables and sequences. Many Linux distros ship it in place of MySQL.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MariaDB</a><p>Database and user; Tables with history; Backups</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data lives in InnoDB B+trees ordered by primary key. Galera Cluster replicates write sets between nodes at commit, so any node can write, though conflicts are possible.</p></section>
+      <section><h2>In practice</h2><p>Use <code>utf8mb4</code> for every table. Back up with <code>mariadb-backup</code> or <code>mariadb-dump</code> and test restores. Use the driver and version your application supports rather than assuming it matches MySQL.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>PHP sites, WordPress and self-managed hosting.</dd></div><div><dt>Avoid it when</dt><dd>Software that needs newer MySQL features, or a new project with free choice: PostgreSQL.</dd></div><div><dt>Note</dt><dd>MySQL: the two were once interchangeable but have since diverged, so test before switching.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open source, looked after by a foundation</li><li>Most MySQL applications run on it</li><li>In the Debian and Fedora repositories</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Growing apart from MySQL 8 and later: JSON, replication</li><li>Fewer managed cloud offerings than MySQL</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Relational database, MySQL fork</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>InnoDB, Aria, Galera Cluster, binlog, system-versioned table, mariadb-dump</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://mariadb.org" target="_blank" rel="noopener">mariadb.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use MariaDB to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wordpress.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Use MariaDB to">Store posts, accounts and settings</td><td data-l="Use WordPress to">Write posts and show the site</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MariaDB when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick MariaDB when">The application was written for MySQL, such as WordPress</td><td data-l="Pick PostgreSQL when">It's a new project that needs rich types and extensions</td></tr><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Pick MariaDB when">You self-host on Linux and want a fully open-source database</td><td data-l="Pick MySQL when">You use a managed cloud service or software that requires MySQL 8</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MariaDB</h2>
+  <section class="lesson"><h2>Database and user</h2><p>Give each application its own user with rights only on its own database. Never let an app sign in as root.</p><figure><figcaption>MariaDB</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> DATABASE shop CHARACTER <i class="k">SET</i> utf8mb4;
+<i class="k">CREATE</i> USER <i class="s">'shop'</i>@<i class="s">'localhost'</i> IDENTIFIED <i class="k">BY</i> <i class="s">'change-me'</i>;
+GRANT <i class="k">SELECT</i>, <i class="k">INSERT</i>, <i class="k">UPDATE</i>, <i class="k">DELETE</i> <i class="k">ON</i> shop.* TO <i class="s">'shop'</i>@<i class="s">'localhost'</i>;</code></pre></figure></section><section class="lesson"><h2>Tables with history</h2><p>With <code>WITH SYSTEM VERSIONING</code>, old versions of each row are kept, so you can see the data as it was at a past moment. MySQL doesn't have this.</p><figure><figcaption>MariaDB</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> prices (
+    product_id INT <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+    price <i class="f">DECIMAL</i>(<i class="n">10</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL
+) WITH SYSTEM VERSIONING;
+<i class="k">SELECT</i> * <i class="k">FROM</i> prices
+FOR SYSTEM_TIME AS OF TIMESTAMP <i class="s">'2026-12-01 00:00:00'</i>;</code></pre></figure></section><section class="lesson"><h2>Backups</h2><p><code>--single-transaction</code> gives a consistent dump without locking InnoDB tables. A backup you have never restored can't be trusted yet.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mariadb-dump --single-transaction shop > shop.sql
+mariadb -e <i class="s">"CREATE DATABASE shop_test"</i>
+mariadb shop_test &lt; shop.sql</code></pre></figure></section>
+      <nav class="turn"><a href="mysql.html">Previous station<b>MySQL</b></a><a href="sql-server.html">Next station<b>Microsoft SQL Server</b></a></nav></div>
+</article>
+</body>
+</html>

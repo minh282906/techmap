@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zed | Tech map</title>
+  <meta name="description" content="A very fast code editor where several people can type in the same file.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/zed.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/zed.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zed.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Zed | Tech map">
+  <meta property="og:description" content="A very fast code editor where several people can type in the same file.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/zed.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Zed</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zed</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/zed/zed-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゼッド</p>
+      <p class="lead">A very fast code editor where several people can type in the same file.</p>
+<p class="open-app"><a href="../?lang=en#doc-zed">Open this station on the tech map</a> <a href="../ga/zed.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A multithreaded editor on the GPUI framework, with CRDT text buffers for real-time collaboration. Integrates LSP, Tree-sitter and AI agents through the Agent Client Protocol.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Zed</a><p>Getting started; Multibuffers and tasks; Remote work and agents</p></li></ol></section>
+      <section><h2>How it works</h2><p>GPUI draws the UI directly on the GPU through Metal, Vulkan or DirectX. Buffers are CRDTs, so several people can edit without locks. Tree-sitter parses incrementally for highlighting and outlines, while semantic analysis goes to language servers.</p></section>
+      <section><h2>In practice</h2><p>Extensions run in a WebAssembly sandbox with a narrower API than VS Code, so check the ones you rely on first. Linux needs a working Vulkan driver. Project settings live in .zed/settings.json.</p></section>
+      <section><h2>Example</h2><figure><figcaption>.zed/settings.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"format_on_save"</i>: <i class="s">"on"</i>,
+  <i class="s">"tab_size"</i>: <i class="n">2</i>,
+  <i class="s">"vim_mode"</i>: <i class="k">false</i>
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Speed-first work on Rust, Go and TypeScript codebases.</dd></div><div><dt>Avoid it when</dt><dd>Reliance on VS Code-specific extensions.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Low typing latency and fast startup</li><li>CRDT-based real-time collaboration</li><li>External agents through ACP</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Much smaller extension ecosystem than VS Code</li><li>Younger debugger and IDE features</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Source code editor (Rust, GPUI)</dd></div><div><dt>License</dt><dd>GPL-3.0 (editor), AGPL / Apache-2.0 (parts)</dd></div><div><dt>Technical keywords</dt><dd>GPUI, CRDT, Tree-sitter, LSP, Agent Client Protocol, multibuffer, WASM extension</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://zed.dev" target="_blank" rel="noopener">zed.dev</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Zed when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick Zed when">You prioritise low typing latency, fast startup and live collaboration</td><td data-l="Pick VS Code when">You depend on extensions, multi-language debugging or notebooks</td></tr><tr><th scope="row"><a href="vscodium.html"><span class="code" aria-hidden="true">E<b>02</b></span><span>VSCodium</span></a></th>
+        <td data-l="Pick Zed when">You want a fast native editor with AI and collaboration built in</td><td data-l="Pick VSCodium when">You need VS Code's extensions and workflow</td></tr><tr><th scope="row"><a href="rscode.html"><span class="code" aria-hidden="true">E<b>03</b></span><span>RSCode</span></a></th>
+        <td data-l="Pick Zed when">You want a more mature native editor with AI and collaboration</td><td data-l="Pick RSCode when">You want to keep VS Code settings, shortcuts and extensions</td></tr><tr><th scope="row"><a href="sublime.html"><span class="code" aria-hidden="true">E<b>05</b></span><span>Sublime Text</span></a></th>
+        <td data-l="Pick Zed when">You want built-in LSP, Git and AI in an open-source editor</td><td data-l="Pick Sublime Text when">You need a long-proven editor for huge files and older packages</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Zed</h2>
+  <section class="lesson"><h2>Getting started</h2><p>Zed supports TypeScript, Python, Rust and Go through language servers it downloads itself. It ships VS Code and JetBrains keymaps and a Vim mode.</p><figure><figcaption>Zed</figcaption><pre tabindex="0"><code>{
+  <i class="s">"base_keymap"</i>: <i class="s">"VSCode"</i>,
+  <i class="s">"vim_mode"</i>: <i class="k">false</i>,
+  <i class="s">"format_on_save"</i>: <i class="s">"on"</i>,
+  <i class="s">"buffer_font_family"</i>: <i class="s">"JetBrains Mono"</i>,
+  <i class="s">"languages"</i>: { <i class="s">"Python"</i>: { <i class="s">"tab_size"</i>: <i class="n">4</i> } }
+}</code></pre></figure></section><section class="lesson"><h2>Multibuffers and tasks</h2><p>Search results open in one buffer spanning many files; edit there and save them all. Project tasks live in <code>.zed/tasks.json</code>.</p><figure><figcaption>Zed</figcaption><pre tabindex="0"><code>[
+  { <i class="s">"label"</i>: <i class="s">"test file"</i>, <i class="s">"command"</i>: <i class="s">"npx vitest run $ZED_FILE"</i> },
+  { <i class="s">"label"</i>: <i class="s">"dev"</i>, <i class="s">"command"</i>: <i class="s">"npm run dev"</i>, <i class="s">"reveal"</i>: <i class="s">"always"</i> }
+]</code></pre></figure></section><section class="lesson"><h2>Remote work and agents</h2><p>Open a server folder over SSH while the UI renders locally. External agents connect to Zed through the Agent Client Protocol.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>zed .
+zed ssh://deploy@<i class="n">203.0.113.10</i>/srv/app</code></pre></figure></section>
+      <nav class="turn"><a href="rscode.html">Previous station<b>RSCode</b></a><a href="sublime.html">Next station<b>Sublime Text</b></a></nav></div>
+</article>
+</body>
+</html>

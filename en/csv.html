@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV | Tech map</title>
+  <meta name="description" content="A table saved as text that opens in Excel or even Notepad.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/csv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/csv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/csv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="CSV | Tech map">
+  <meta property="og:description" content="A table saved as text that opens in Excel or even Notepad.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/csv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">CSV</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CSV</h1></div>
+      <p class="kana" lang="ja">シーエスブイ</p>
+      <p class="lead">A table saved as text that opens in Excel or even Notepad.</p>
+<p class="open-app"><a href="../?lang=en#doc-csv">Open this station on the tech map</a> <a href="../ga/csv.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Each line is a row, with columns separated by commas. Excel, Google Sheets, databases and pandas all open it. It holds values only, with no types, formulas or formatting.</p>
+      <section><h2>History</h2><p>Writing tables with commas dates back to the 1970s, before personal computers, so it has no single author or original standard. RFC 4180 only wrote down the most common form in October 2005, which is why programs still differ in small ways.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using CSV</a><p>Don't split on commas yourself; Reading by column name; Writing a file for Excel; Keeping leading zeros in pandas</p></li></ol></section>
+      <section><h2>How it works</h2><p>Software reads each line and splits it at the commas. A field containing a comma, line break or quote must be wrapped in quotes, with inner quotes doubled. RFC 4180 describes the common form, but many programs differ.</p></section>
+      <section><h2>In practice</h2><p>Don't use split(","); use a library. Save as UTF-8, and add a BOM (utf-8-sig) if Excel must show accented text correctly. Read codes with leading zeros as text. User-entered fields starting with =, +, - or @ can become formulas in Excel.</p></section>
+      <section><h2>Example</h2><figure><figcaption>products.csv</figcaption><pre tabindex="0"><code>code,name,price
+<i class="n">007</i>,<i class="s">"Mouse, wireless"</i>,<i class="n">250000</i>
+<i class="n">008</i>,<i class="s">"27"</i><i class="s">" monitor"</i>,<i class="n">3900000</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Moving tables between programs and sample data for analysis.</dd></div><div><dt>Avoid it when</dt><dd>Nested data: JSON. Data you edit and query repeatedly: SQLite, PostgreSQL.</dd></div><div><dt>Note</dt><dd>Excel files (.xlsx): several sheets, formulas and colours. CSV: a single table of values.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Nearly every spreadsheet and data tool reads it</li><li>Compact, and read line by line, so it suits large files</li><li>Readable even in Notepad</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No types: 007 is easily read as 7</li><li>Separators and encodings vary</li><li>Can't hold nested data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Tabular text data format</dd></div><div><dt>License</dt><dd>Common format (RFC 4180)</dd></div><div><dt>Technical keywords</dt><dd>delimiter, header, quoting, TSV, BOM, encoding, text/csv, CSV injection</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener">www.rfc-editor.org/rfc/rfc4180</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use CSV to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Use CSV to">store and pass on the table</td><td data-l="Use pandas to">read, filter and calculate with it</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick CSV when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Pick CSV when">It is one flat table to open in Excel or pandas</td><td data-l="Pick JSON when">Data is nested and must keep numbers and text apart</td></tr><tr><th scope="row"><a href="sqlite.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Pick CSV when">You send one table to another person or program</td><td data-l="Pick SQLite when">You edit, filter and join tables repeatedly</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using CSV</h2>
+  <section class="lesson"><h2>Don't split on commas yourself</h2><p>A field containing a comma is wrapped in quotes, so <code>split</code> cuts it in the wrong place. The <code>csv</code> library gets it right.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
+line = <i class="s">'007,"Mouse, wireless",250000'</i>
+<i class="f">print</i>(line.<i class="f">split</i>(<i class="s">","</i>))
+<i class="f">print</i>(<i class="f">next</i>(csv.<i class="f">reader</i>([line])))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>['007', '"Mouse', ' wireless"', '250000']
+['007', 'Mouse, wireless', '250000']</samp></pre></figure></section><section class="lesson"><h2>Reading by column name</h2><p><code>DictReader</code> takes column names from the first line, so reordering columns doesn't break your code. Every field is text, so convert before adding.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv, io
+file = io.<i class="f">StringIO</i>(<i class="s">"code,price\n007,250000\n008,90000\n"</i>)
+total = <i class="n">0</i>
+<i class="k">for</i> row <i class="k">in</i> csv.<i class="f">DictReader</i>(file):
+    <i class="f">print</i>(row[<i class="s">"code"</i>], row[<i class="s">"price"</i>])
+    total += <i class="f">int</i>(row[<i class="s">"price"</i>])
+<i class="f">print</i>(total)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>007 250000
+008 90000
+340000</samp></pre></figure></section><section class="lesson"><h2>Writing a file for Excel</h2><p><code>utf-8-sig</code> adds a marker at the start so Excel shows accented text correctly. Without <code>newline=""</code>, Windows adds blank lines.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> csv
+rows = [[<i class="s">"code"</i>, <i class="s">"name"</i>], [<i class="s">"007"</i>, <i class="s">"Chuột không dây"</i>]]
+<i class="k">with</i> <i class="f">open</i>(<i class="s">"products.csv"</i>, <i class="s">"w"</i>, newline=<i class="s">""</i>, encoding=<i class="s">"utf-8-sig"</i>) <i class="k">as</i> file:
+    csv.<i class="f">writer</i>(file).<i class="f">writerows</i>(rows)</code></pre></figure></section><section class="lesson"><h2>Keeping leading zeros in pandas</h2><p>pandas guesses types, so the code <code>007</code> becomes the number 7. Declare that column as text with <code>dtype</code>. Phone numbers and postcodes have the same problem.</p><figure><figcaption>CSV</figcaption><pre tabindex="0"><code><i class="k">import</i> io
+<i class="k">import</i> pandas <i class="k">as</i> pd
+text = <i class="s">"code,price\n007,250000\n"</i>
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text))[<i class="s">"code"</i>][<i class="n">0</i>])
+<i class="f">print</i>(pd.<i class="f">read_csv</i>(io.<i class="f">StringIO</i>(text), dtype={<i class="s">"code"</i>: str})[<i class="s">"code"</i>][<i class="n">0</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>7
+007</samp></pre></figure></section>
+      <nav class="turn"><a href="toml.html">Previous station<b>TOML</b></a><a href="objective-c.html">Next station<b>Objective-C</b></a></nav></div>
+</article>
+</body>
+</html>

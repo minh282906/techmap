@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniMax | Tech map</title>
+  <meta name="description" content="MiniMax's AI models for coding, making video and music.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/minimax.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/minimax.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/minimax.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MiniMax | Tech map">
+  <meta property="og:description" content="MiniMax's AI models for coding, making video and music.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/minimax.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">MiniMax</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MiniMax</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/minimax-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ミニマックス</p>
+      <p class="lead">MiniMax's AI models for coding, making video and music.</p>
+<p class="open-app"><a href="../?lang=en#doc-minimax">Open this station on the tech map</a> <a href="../ga/minimax.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">MiniMax makes text models as well as video, image and music ones. Its text model M3.1 Flash has about 428 billion parameters with 23 billion active per token, and reads images and video. M4, from December 2026, is the strongest.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MiniMax</a><p>The model lines; Calling the API; Trying it through Ollama</p></li></ol></section>
+      <section><h2>How it works</h2><p>Normal attention gets costly as text grows. MiniMax uses sparse attention, where each token looks at only part of the text, so 1 million tokens cost far less than with M2.</p></section>
+      <section><h2>In practice</h2><p>Read the licence before hosting: M3 asks you to show Built with MiniMax M3, notify the company of commercial use, and get permission above 20 million USD in yearly revenue.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Coding agents, video understanding and long documents through the API.</dd></div><div><dt>Avoid it when</dt><dd>A simple licence: DeepSeek or GLM-5.3-Flash.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Handles 1 million token inputs at lower cost</li><li>Reads both images and video</li><li>The API accepts OpenAI-style calls</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hosting it takes a multi-GPU server</li><li>Commercial use must be reported to the company</li><li>The API is hosted abroad, so mind sensitive data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Model family, mostly open-weight</dd></div><div><dt>License</dt><dd>MiniMax community licence</dd></div><div><dt>Technical keywords</dt><dd>MiniMax M4, M3.1 Flash, MoE, 1M context, sparse attention, Hailuo, video, music</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://huggingface.co/MiniMaxAI" target="_blank" rel="noopener">huggingface.co/MiniMaxAI</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MiniMax when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="deepseek.html"><span class="code" aria-hidden="true">L<b>39</b></span><span>DeepSeek</span></a></th>
+        <td data-l="Pick MiniMax when">You need long image and video input</td><td data-l="Pick DeepSeek when">You want an MIT licence and low prices</td></tr><tr><th scope="row"><a href="kimi.html"><span class="code" aria-hidden="true">L<b>40</b></span><span>Kimi</span></a></th>
+        <td data-l="Pick MiniMax when">You need video input, or a lighter model to host</td><td data-l="Pick Kimi when">You want the strongest model for long-running agents</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MiniMax</h2>
+  <section class="lesson"><h2>The model lines</h2><p>This list is from December 2026. MiniMax presents M4 as open-weight, but its weights were not on Hugging Face when this was written.</p><figure><figcaption>MiniMax</figcaption><pre tabindex="0"><code>M4            Dec 2026   text, strongest
+M3.1 Flash    Oct 2026   text, images and video in
+M3            Jun 2026   older
+H3            Jul 2026   makes video with sound
+H3 Image      Nov 2026   makes images
+Music3        Aug 2026   makes music</code></pre></figure></section><section class="lesson"><h2>Calling the API</h2><p>Reuse the OpenAI library with a different address and key.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"MINIMAX_API_KEY"</i>],
+    base_url=<i class="s">"https://api.minimax.io/v1"</i>,
+)
+reply = client.chat.completions.<i class="f">create</i>(
+    model=<i class="s">"MiniMax-M4"</i>,
+    reasoning_effort=<i class="s">"low"</i>,
+    messages=[{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Explain a database index in one sentence."</i>}],
+)
+<i class="f">print</i>(reply.choices[<i class="n">0</i>].message.content)</code></pre></figure></section><section class="lesson"><h2>Trying it through Ollama</h2><p>The <code>:cloud</code> suffix means it runs on Ollama's servers, so data still leaves your machine.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run minimax-m3:cloud</code></pre></figure></section>
+      <nav class="turn"><a href="glm.html">Previous station<b>GLM</b></a><a href="hy.html">Next station<b>Tencent Hy</b></a></nav></div>
+</article>
+</body>
+</html>

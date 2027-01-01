@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jq | Tech map</title>
+  <meta name="description" content="Pick out just the part you need from a pile of JSON data.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jq.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jq.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jq.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="jq | Tech map">
+  <meta property="og:description" content="Pick out just the part you need from a pile of JSON data.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jq.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">jq</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>jq</h1><img class="logo" src="../icons/jq.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェイキュー</p>
+      <p class="lead">Pick out just the part you need from a pile of JSON data.</p>
+<p class="open-app"><a href="../?lang=en#doc-jq">Open this station on the tech map</a> <a href="../ga/jq.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A functional filter language for JSON: select, map, reduce and path expressions. Reads stdin and writes stdout, so it pipes easily.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using jq</a><p>Picking and filtering; Transforming; Passing values and editing</p></li></ol></section>
+      <section><h2>How it works</h2><p>jq is a small language: each filter takes a JSON value and produces zero, one or many values. Filters are chained with | inside the expression.</p></section>
+      <section><h2>In practice</h2><p>Use -r when you need strings without quotes. Pass shell variables with --arg instead of joining strings. Use -e so the exit code reflects null or false.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>curl -s https://api.example.com/users |
+  jq -r <i class="s">'.[] | select(.active) | .email'</i>
+jq --arg v <i class="s">"1.4.0"</i> <i class="s">'.version = $v'</i> <i class="k">package</i>.json</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Extracting fields from API responses or editing JSON config in CI.</dd></div><div><dt>Avoid it when</dt><dd>Multi-step transforms or large joins: use Python or DuckDB.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Filter and transform JSON in one expression</li><li>Small single binary, good for CI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex reduce and path expressions are hard to read</li><li>Loads whole documents into memory by default</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Command-line JSON processor</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>JSON filter, select, map, raw output, stream processing, pipe</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://jqlang.org" target="_blank" rel="noopener">jqlang.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use jq to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="curl.html"><span class="code" aria-hidden="true">S<b>04</b></span><span>curl</span></a></th>
+        <td data-l="Use jq to">Filter the JSON it returns</td><td data-l="Use curl to">Call an API from the terminal</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using jq</h2>
+  <section class="lesson"><h2>Picking and filtering</h2><p><code>.</code> is the input, <code>[]</code> iterates arrays and <code>|</code> chains steps. <code>-r</code> prints strings without quotes for the shell.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>jq <i class="s">'.name'</i> <i class="k">package</i>.json
+jq -r <i class="s">'.dependencies | keys[]'</i> <i class="k">package</i>.json
+jq <i class="s">'.[] | select(.age >= 18) | {name, age}'</i> users.json</code></pre></figure></section><section class="lesson"><h2>Transforming</h2><p><code>map</code> changes each item, <code>group_by</code> groups and <code>add</code> sums. Wrap an expression in <code>[]</code> to collect results into an array.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>jq <i class="s">'group_by(.city) | map({city: .[0].city, total: map(.amount) | add})'</i> orders.json
+jq -r <i class="s">'.[] | [.id, .name, .email] | @csv'</i> users.json > users.csv</code></pre></figure></section><section class="lesson"><h2>Passing values and editing</h2><p>Use <code>--arg</code> rather than splicing strings into the filter. jq doesn't edit in place, so write a temporary file. <code>-e</code> sets the exit code from the result.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>jq --arg v <i class="s">"2.0.0"</i> <i class="s">'.version = $v'</i> <i class="k">package</i>.json > tmp.json &amp;&amp; mv tmp.json <i class="k">package</i>.json
+curl -s https://api.example.com/health | jq -e <i class="s">'.status == "ok"'</i> > /dev/<i class="k">null</i> &amp;&amp; echo up</code></pre></figure></section>
+      <nav class="turn"><a href="curl.html">Previous station<b>curl</b></a><a href="ssh.html">Next station<b>SSH (OpenSSH)</b></a></nav></div>
+</article>
+</body>
+</html>

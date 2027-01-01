@@ -6,9 +6,11 @@
   <title>LlamaIndex | Bản đồ công nghệ</title>
   <meta name="description" content="Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/llamaindex.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/llamaindex.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/llamaindex.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="LlamaIndex">
+  <meta property="og:title" content="LlamaIndex | Bản đồ công nghệ">
   <meta property="og:description" content="Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/llamaindex.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>LlamaIndex</h1><img class="logo" src="../icons/llamaindex.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ラマインデックス</p>
       <p class="lead">Giúp AI đọc kho tài liệu của bạn rồi trả lời dựa trên đó.</p>
-<p class="open-app"><a href="../#doc-llamaindex">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-llamaindex">Mở ga này trên bản đồ công nghệ</a> <a href="../en/llamaindex.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thư viện Python nạp tài liệu, cắt đoạn, tạo index rồi tìm đoạn liên quan đưa cho LLM trả lời (RAG). Có hơn 300 gói tích hợp cho model, vector store, nguồn dữ liệu. Làm được cả agent.</p>
       <section><h2>Lịch sử</h2><p>Jerry Liu bắt đầu dự án cuối năm 2022 với tên GPT Index, để LLM trả lời được từ dữ liệu riêng, rồi đổi tên thành LlamaIndex. Công ty thành lập năm 2023. Nay hãng tập trung vào LlamaParse, dịch vụ đọc và trích dữ liệu từ tài liệu, còn framework vẫn mở cho mọi người dùng.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng LlamaIndex</a><p>Hỏi đáp trên thư mục tài liệu; Lưu index lại; Chạy hoàn toàn trên máy</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn LlamaIndex khi">Việc chính là hỏi đáp trên kho tài liệu, viết bằng Python</td><td data-l="Chọn AI SDK khi">Cần chat và gọi tool trong app TypeScript</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng LlamaIndex</h2>
-<section class="lesson"><h2>Hỏi đáp trên thư mục tài liệu</h2><p>Đọc cả thư mục, tạo index rồi hỏi. Mặc định dùng model của OpenAI nên cần đặt <code>OPENAI_API_KEY</code>. In <code>source_nodes</code> để biết câu trả lời lấy từ file nào.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index</i>
+  <section class="lesson"><h2>Hỏi đáp trên thư mục tài liệu</h2><p>Đọc cả thư mục, tạo index rồi hỏi. Mặc định dùng model của OpenAI nên cần đặt <code>OPENAI_API_KEY</code>. In <code>source_nodes</code> để biết câu trả lời lấy từ file nào.</p><figure><figcaption>LlamaIndex</figcaption><pre tabindex="0"><code><i class="c"># pip install llama-index</i>
 <i class="k">from</i> llama_index.core <i class="k">import</i> <i class="t">SimpleDirectoryReader</i>, <i class="t">VectorStoreIndex</i>
 documents = <i class="f">SimpleDirectoryReader</i>(<i class="s">"docs"</i>).<i class="f">load_data</i>()
 index = <i class="t">VectorStoreIndex</i>.<i class="f">from_documents</i>(documents)

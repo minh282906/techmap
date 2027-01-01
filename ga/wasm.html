@@ -6,9 +6,11 @@
   <title>WebAssembly | Bản đồ công nghệ</title>
   <meta name="description" content="Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/wasm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/wasm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/wasm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="WebAssembly">
+  <meta property="og:title" content="WebAssembly | Bản đồ công nghệ">
   <meta property="og:description" content="Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/wasm.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>WebAssembly</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/wasm/wasm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ウェブアセンブリ</p>
       <p class="lead">Cách đưa phần mềm viết bằng C++, Rust vào chạy ngay trong trình duyệt.</p>
-<p class="open-app"><a href="../#doc-wasm">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-wasm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/wasm.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Đích biên dịch chung cho C, C++, Rust, Zig, Go, ít ai viết tay. Chạy trên máy ảo dạng stack trong sandbox, gọi qua lại với JavaScript bằng import và export. Ngoài trình duyệt có WASI để dùng file, mạng.</p>
       <section><h2>Lịch sử</h2><p>Mozilla, Google, Microsoft và Apple cùng công bố năm 2015, thay cho asm.js, một tập con của JavaScript dùng làm đích biên dịch cho C++. Cuối năm 2017 cả bốn trình duyệt lớn đều chạy được, và W3C nhận làm chuẩn web năm 2019.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Đưa WebAssembly vào trang web</a><p>Bên trong một module; Nạp và gọi từ JavaScript; Truyền mảng và chuỗi</p></li><li><a class="" href="#chuong-2">Biên dịch sang WebAssembly</a><p>Từ Rust; Từ C và C++; Chạy ngoài trình duyệt</p></li></ol></section>
@@ -57,7 +59,7 @@
         <td data-l="Chọn WebAssembly khi">Cần chạy trong trình duyệt hoặc trên nhiều loại máy</td><td data-l="Chọn Assembly khi">Cần đúng từng lệnh của một loại CPU</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Đưa WebAssembly vào trang web</h2>
-<section class="lesson"><h2>Bên trong một module</h2><p>File <code>.wasm</code> là dạng nhị phân, còn <code>.wat</code> là dạng chữ của cùng nội dung để người đọc được. Máy ảo dùng stack: đẩy hai số vào, lệnh <code>i32.add</code> lấy ra cộng rồi đẩy kết quả lại.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code>(module
+  <section class="lesson"><h2>Bên trong một module</h2><p>File <code>.wasm</code> là dạng nhị phân, còn <code>.wat</code> là dạng chữ của cùng nội dung để người đọc được. Máy ảo dùng stack: đẩy hai số vào, lệnh <code>i32.add</code> lấy ra cộng rồi đẩy kết quả lại.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code>(module
   (func (export "add") (param i32 i32) (result i32)
     local.get 0
     local.get 1
@@ -68,7 +70,7 @@ console.<i class="f">log</i>(instance.exports.<i class="f">add</i>(<i class="n">
 <i class="k">new</i> <i class="f">Float32Array</i>(memory.buffer, at, data.length).<i class="f">set</i>(data);
 console.<i class="f">log</i>(<i class="f">sum</i>(at, data.length));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>8</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Biên dịch sang WebAssembly</h2>
-<section class="lesson"><h2>Từ Rust</h2><p><code>#[wasm_bindgen]</code> đánh dấu hàm cho JavaScript gọi, và tự lo việc chép chuỗi, mảng. <code>wasm-pack</code> build ra một thư mục <code>pkg</code> import được như module thường.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">use</i> wasm_bindgen::prelude::*;
+  <section class="lesson"><h2>Từ Rust</h2><p><code>#[wasm_bindgen]</code> đánh dấu hàm cho JavaScript gọi, và tự lo việc chép chuỗi, mảng. <code>wasm-pack</code> build ra một thư mục <code>pkg</code> import được như module thường.</p><figure><figcaption>WebAssembly</figcaption><pre tabindex="0"><code><i class="k">use</i> wasm_bindgen::prelude::*;
 #[wasm_bindgen]
 <i class="k">pub</i> <i class="k">fn</i> <i class="f">greet</i>(name: &amp;str) -> <i class="t">String</i> {
     format!(<i class="s">"Hello {name}"</i>)

@@ -6,9 +6,11 @@
   <title>gpt-oss | Bản đồ công nghệ</title>
   <meta name="description" content="Model của OpenAI cho tải miễn phí về máy, khác với ChatGPT.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gpt-oss.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gpt-oss.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gpt-oss.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="gpt-oss">
+  <meta property="og:title" content="gpt-oss | Bản đồ công nghệ">
   <meta property="og:description" content="Model của OpenAI cho tải miễn phí về máy, khác với ChatGPT.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gpt-oss.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>gpt-oss</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/openai.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジーピーティー・オーエスエス</p>
       <p class="lead">Model của OpenAI cho tải miễn phí về máy, khác với ChatGPT.</p>
-<p class="open-app"><a href="../#doc-gpt-oss">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gpt-oss">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gpt-oss.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hai model OpenAI công khai trọng số tháng 8/2025. Bản 20b chạy được với 16 GB bộ nhớ, bản 120b vừa một GPU 80 GB. Có suy luận và gọi tool, nhưng chỉ đọc và viết chữ.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng gpt-oss</a><p>Chọn cỡ; Chạy trên máy; Chỉnh mức suy nghĩ</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Cả hai là MoE: bản 20b có 21 tỉ tham số nhưng mỗi token chỉ dùng 3,6 tỉ, nên chạy nhanh so với cỡ của nó. Trọng số được nén sẵn ở 4 bit ngay từ hãng.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn gpt-oss khi">Dữ liệu phải ở lại máy, không trả theo token</td><td data-l="Chọn OpenAI API khi">Cần model GPT mới và mạnh nhất</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng gpt-oss</h2>
-<section class="lesson"><h2>Chọn cỡ</h2><p>Máy cá nhân thì chọn 20b. Bản 120b dành cho server.</p><figure><figcaption>gpt-oss</figcaption><pre tabindex="0"><code>gpt-oss:20b    14 GB   16 GB of memory
+  <section class="lesson"><h2>Chọn cỡ</h2><p>Máy cá nhân thì chọn 20b. Bản 120b dành cho server.</p><figure><figcaption>gpt-oss</figcaption><pre tabindex="0"><code>gpt-oss:20b    14 GB   16 GB of memory
 gpt-oss:120b   65 GB   one 80 GB GPU</code></pre></figure></section><section class="lesson"><h2>Chạy trên máy</h2><p>Tải một lần khoảng 14 GB, sau đó dùng không cần mạng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gpt-oss:20b</code></pre></figure></section><section class="lesson"><h2>Chỉnh mức suy nghĩ</h2><p>Mức <code>low</code> trả lời nhanh, <code>high</code> nghĩ kỹ hơn nhưng chậm.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install ollama</i>
 <i class="k">import</i> ollama
 reply = ollama.<i class="f">chat</i>(

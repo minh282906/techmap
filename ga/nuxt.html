@@ -6,9 +6,11 @@
   <title>Nuxt | Bản đồ công nghệ</title>
   <meta name="description" content="Vue có thêm mọi thứ để làm một trang web hoàn chỉnh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/nuxt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nuxt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nuxt.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Nuxt">
+  <meta property="og:title" content="Nuxt | Bản đồ công nghệ">
   <meta property="og:description" content="Vue có thêm mọi thứ để làm một trang web hoàn chỉnh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/nuxt.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Nuxt</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nuxt/nuxt-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ナクスト</p>
       <p class="lead">Vue có thêm mọi thứ để làm một trang web hoàn chỉnh.</p>
-<p class="open-app"><a href="../#doc-nuxt">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-nuxt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/nuxt.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Routing theo file, SSR, SSG và hybrid rendering cho Vue. Nitro là server engine deploy được lên Node.js, serverless, edge.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Nuxt</a><p>Trang và auto-import; Lấy dữ liệu; Server route</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Server render trang Vue ra HTML và đính kèm payload, client hydrate mà không gọi lại API. routeRules chọn SSR, SSG hay cache cho từng nhóm route.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Nuxt khi">Ứng dụng Vue cần SSR và API route</td><td data-l="Chọn Astro khi">Site nội dung, muốn trộn component từ nhiều framework</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Nuxt</h2>
-<section class="lesson"><h2>Trang và auto-import</h2><p>File trong <code>pages/</code> thành route, component và composable tự được import. Trong Nuxt 4 các thư mục này nằm trong <code>app/</code>.</p><figure><figcaption>Nuxt</figcaption><pre tabindex="0"><code><i class="c">&lt;!-- app/pages/posts/[id].vue --></i>
+  <section class="lesson"><h2>Trang và auto-import</h2><p>File trong <code>pages/</code> thành route, component và composable tự được import. Trong Nuxt 4 các thư mục này nằm trong <code>app/</code>.</p><figure><figcaption>Nuxt</figcaption><pre tabindex="0"><code><i class="c">&lt;!-- app/pages/posts/[id].vue --></i>
 &lt;script setup>
 <i class="k">const</i> route = <i class="f">useRoute</i>();
 <i class="k">const</i> { data: post, error } = <i class="k">await</i> <i class="f">useFetch</i>(<i class="s">`/api/posts/${route.params.id}`</i>);

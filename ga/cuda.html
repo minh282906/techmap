@@ -6,9 +6,11 @@
   <title>CUDA | Bản đồ công nghệ</title>
   <meta name="description" content="Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cuda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cuda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cuda.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="CUDA">
+  <meta property="og:title" content="CUDA | Bản đồ công nghệ">
   <meta property="og:description" content="Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cuda.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>CUDA</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/nvidia-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クーダ</p>
       <p class="lead">Cho phép dùng card NVIDIA để tính toán, không chỉ để chơi game.</p>
-<p class="open-app"><a href="../#doc-cuda">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-cuda">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cuda.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Cho phép viết code C, C++, Fortran chạy song song trên GPU NVIDIA. Gồm compiler nvcc, runtime và các thư viện như cuBLAS, cuDNN. Ra mắt năm 2007.</p>
       <section><h2>Lịch sử</h2><p>NVIDIA giới thiệu tháng 11 năm 2006 và phát hành bộ công cụ năm 2007, cho phép dùng GPU để tính toán thay vì chỉ vẽ hình. Năm 2012, AlexNet huấn luyện trên hai GPU GeForce thắng cuộc thi ImageNet và mở đầu làn sóng deep learning.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Khái niệm</a><p>GPU khác CPU ở đâu; Driver, Toolkit, phiên bản; Thread, block, grid</p></li><li><a class="" href="#chuong-2">Viết kernel</a><p>Kernel đầu tiên; Kiểm tra lỗi; Bộ nhớ dùng chung và atomic; Dùng thư viện trước</p></li><li><a class="" href="#chuong-3">CUDA từ Python</a><p>CuPy và Numba; Đo tốc độ đúng cách; Lỗi hay gặp</p></li></ol></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn CUDA khi">Có GPU NVIDIA, cần thư viện nào cũng chạy được</td><td data-l="Chọn ROCm khi">Có GPU AMD, muốn nền tảng mã nguồn mở</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Khái niệm</h2>
-<section class="lesson"><h2>GPU khác CPU ở đâu</h2><p>CPU có ít nhân mạnh, GPU có hàng nghìn nhân yếu chạy cùng một lệnh trên nhiều dữ liệu. GPU thắng khi việc lặp lại đều đặn trên lượng dữ liệu lớn, thua khi rẽ nhánh nhiều hoặc dữ liệu nhỏ, vì chép qua lại giữa RAM và VRAM tốn thời gian.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nvidia-smi                    <i class="c"># driver, VRAM in use, running processes</i>
+  <section class="lesson"><h2>GPU khác CPU ở đâu</h2><p>CPU có ít nhân mạnh, GPU có hàng nghìn nhân yếu chạy cùng một lệnh trên nhiều dữ liệu. GPU thắng khi việc lặp lại đều đặn trên lượng dữ liệu lớn, thua khi rẽ nhánh nhiều hoặc dữ liệu nhỏ, vì chép qua lại giữa RAM và VRAM tốn thời gian.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>nvidia-smi                    <i class="c"># driver, VRAM in use, running processes</i>
 nvidia-smi dmon               <i class="c"># live utilisation</i>
 nvcc --version                <i class="c"># CUDA Toolkit version, if installed</i></code></pre></figure></section><section class="lesson"><h2>Driver, Toolkit, phiên bản</h2><p>Số "CUDA Version" trong <code>nvidia-smi</code> là bản cao nhất driver hỗ trợ, không phải bản đã cài. Driver mới chạy được chương trình build bằng CUDA cũ hơn. Dùng PyTorch thì chỉ cần driver, vì gói pip đã kèm thư viện CUDA.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 <i class="f">print</i>(torch.cuda.<i class="f">is_available</i>(), torch.version.cuda)
@@ -58,7 +60,7 @@ nvcc --version                <i class="c"># CUDA Toolkit version, if installed<
 <i class="f">print</i>(torch.cuda.<i class="f">get_device_properties</i>(<i class="n">0</i>).total_memory / <i class="n">1e9</i>, <i class="s">"GB"</i>)</code></pre></figure></section><section class="lesson"><h2>Thread, block, grid</h2><p>Kernel là hàm chạy trên GPU. Mỗi thread xử lý một phần dữ liệu, gom thành block, các block hợp thành grid. Thread trong cùng block chia sẻ bộ nhớ nhanh và chờ nhau được; giữa các block thì không.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="c">// index of this thread across the whole grid</i>
 <i class="k">int</i> i = blockIdx.x * blockDim.x + threadIdx.x;</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Viết kernel</h2>
-<section class="lesson"><h2>Kernel đầu tiên</h2><p>Bốn bước: cấp phát VRAM, chép dữ liệu xuống, gọi kernel bằng <code>&lt;&lt;&lt;số block, thread mỗi block>>></code>, chép kết quả về. Phải chặn chỉ số vượt quá mảng, vì số thread thường được làm tròn lên.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#include &lt;cstdio>
+  <section class="lesson"><h2>Kernel đầu tiên</h2><p>Bốn bước: cấp phát VRAM, chép dữ liệu xuống, gọi kernel bằng <code>&lt;&lt;&lt;số block, thread mỗi block>>></code>, chép kết quả về. Phải chặn chỉ số vượt quá mảng, vì số thread thường được làm tròn lên.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code>#include &lt;cstdio>
 #include &lt;vector>
 __global__ <i class="k">void</i> <i class="f">add</i>(<i class="k">const</i> <i class="k">float</i>* a, <i class="k">const</i> <i class="k">float</i>* b, <i class="k">float</i>* out, <i class="k">int</i> n) {
     <i class="k">int</i> i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -108,7 +110,7 @@ __global__ <i class="k">void</i> <i class="f">histogram</i>(<i class="k">const</
     std::<i class="f">printf</i>(<i class="s">"%d %d\n"</i>, static_cast&lt;<i class="k">int</i>>(v[<i class="n">0</i>]), sum);
 }</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: CUDA từ Python</h2>
-<section class="lesson"><h2>CuPy và Numba</h2><p>CuPy có API như NumPy nhưng chạy trên GPU. Numba biên dịch hàm Python thành kernel. Cả hai không cần viết C++.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> cupy <i class="k">as</i> cp
+  <section class="lesson"><h2>CuPy và Numba</h2><p>CuPy có API như NumPy nhưng chạy trên GPU. Numba biên dịch hàm Python thành kernel. Cả hai không cần viết C++.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> cupy <i class="k">as</i> cp
 x = cp.random.<i class="f">rand</i>(<i class="n">10_000</i>, <i class="n">1_000</i>)
 y = cp.linalg.<i class="f">norm</i>(x, axis=<i class="n">1</i>)
 <i class="f">print</i>(cp.<i class="f">asnumpy</i>(y[:<i class="n">3</i>]))          <i class="c"># copy back to the CPU</i></code></pre></figure></section><section class="lesson"><h2>Đo tốc độ đúng cách</h2><p>Lệnh GPU trả về trước khi tính xong, nên phải <code>synchronize</code> trước khi bấm giờ. Bỏ qua lần chạy đầu vì còn khởi tạo. Nsight Systems cho biết GPU đang bận hay đang chờ dữ liệu.</p><figure><figcaption>CUDA</figcaption><pre tabindex="0"><code><i class="k">import</i> time

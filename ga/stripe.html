@@ -6,9 +6,11 @@
   <title>Stripe | Bản đồ công nghệ</title>
   <meta name="description" content="Quầy thu ngân cho web bán hàng quốc tế.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/stripe.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/stripe.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/stripe.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Stripe">
+  <meta property="og:title" content="Stripe | Bản đồ công nghệ">
   <meta property="og:description" content="Quầy thu ngân cho web bán hàng quốc tế.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/stripe.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Stripe</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/stripe.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ストライプ</p>
       <p class="lead">Quầy thu ngân cho web bán hàng quốc tế.</p>
-<p class="open-app"><a href="../#doc-stripe">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-stripe">Mở ga này trên bản đồ công nghệ</a> <a href="../en/stripe.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nhận thẻ, Apple Pay, Google Pay, thu tiền định kỳ, xuất hóa đơn ở nhiều nước. Có trang thanh toán làm sẵn, tài liệu và môi trường thử rất tốt. Doanh nghiệp đăng ký ở Việt Nam chưa mở tài khoản được.</p>
       <section><h2>Lịch sử</h2><p>Anh em Patrick và John Collison lập công ty năm 2010, ra mắt công khai tháng 9/2011, nổi tiếng nhờ gắn thanh toán chỉ bằng vài dòng code.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Stripe ở chế độ thử</a><p>Tạo trang thanh toán; Xác nhận đã trả tiền; Thử trên máy mình</p></li></ol></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Stripe khi">Gắn thanh toán vào app của mình</td><td data-l="Chọn Shopify khi">Muốn cả cửa hàng dựng sẵn</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Stripe ở chế độ thử</h2>
-<section class="lesson"><h2>Tạo trang thanh toán</h2><p>Khóa <code>sk_test_</code> để ở biến môi trường. Giá lấy từ server.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Stripe</i> <i class="k">from</i> <i class="s">"stripe"</i>;
+  <section class="lesson"><h2>Tạo trang thanh toán</h2><p>Khóa <code>sk_test_</code> để ở biến môi trường. Giá lấy từ server.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Stripe</i> <i class="k">from</i> <i class="s">"stripe"</i>;
 <i class="k">const</i> stripe = <i class="k">new</i> <i class="f">Stripe</i>(process.env.STRIPE_SECRET_KEY);
 <i class="k">const</i> PRICES = { pen: <i class="s">"price_123"</i>, bag: <i class="s">"price_456"</i> };
 app.<i class="f">post</i>(<i class="s">"/checkout"</i>, <i class="k">async</i> (req, res) => {

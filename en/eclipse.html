@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eclipse | Tech map</title>
+  <meta name="description" content="A long-running free editor for Java, still common in schools and companies.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/eclipse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/eclipse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/eclipse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Eclipse | Tech map">
+  <meta property="og:description" content="A long-running free editor for Java, still common in schools and companies.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/eclipse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Eclipse</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Eclipse</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/eclipse/eclipse-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イクリプス</p>
+      <p class="lead">A long-running free editor for Java, still common in schools and companies.</p>
+<p class="open-app"><a href="../?lang=en#doc-eclipse">Open this station on the tech map</a> <a href="../ga/eclipse.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A plugin-based IDE on OSGi with its own incremental Java compiler (ECJ). The base of many specialised IDEs, especially for embedded work.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Eclipse</a><p>Workspaces and perspectives; When Eclipse shows odd errors</p></li></ol></section>
+      <section><h2>How it works</h2><p>JDT keeps a Java model of the whole workspace and recompiles changes on every save. Each feature is an OSGi bundle installed from an update site.</p></section>
+      <section><h2>In practice</h2><p>Odd errors often come from workspace metadata: start with -clean or create a new workspace. Never commit the .metadata folder.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Long-lived Java projects and Eclipse-based embedded IDEs.</dd></div><div><dt>Avoid it when</dt><dd>New Java projects: IntelliJ IDEA or VS Code.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Entirely free and open source</li><li>Fast incremental compilation</li><li>Base of many chip-vendor IDEs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Dated UI and confusing workspace setup</li><li>Refactoring and completion trail IntelliJ</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-source IDE, mainly for Java</dd></div><div><dt>License</dt><dd>EPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>JDT, workspace, OSGi, perspective, incremental compiler, m2e</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://eclipseide.org" target="_blank" rel="noopener">eclipseide.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Eclipse when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jetbrains.html"><span class="code" aria-hidden="true">E<b>07</b></span><span>JetBrains IDEs</span></a></th>
+        <td data-l="Pick Eclipse when">You need a fully free IDE, or use vendor tools built on Eclipse</td><td data-l="Pick JetBrains IDEs when">You want strong refactoring and inspections and may pay for advanced features</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Eclipse</h2>
+  <section class="lesson"><h2>Workspaces and perspectives</h2><p>A workspace holds settings and the project list. A perspective is a layout for a job, such as Java or Debug. Bring in Maven or Gradle projects with Import so Eclipse sets the classpath itself.</p><figure><figcaption>Eclipse</figcaption><pre tabindex="0"><code>Ctrl+Shift+T   open a type       Ctrl+Shift+R   open a file
+F3             declaration       Ctrl+Shift+G   references
+Ctrl+1         quick fix         Alt+Shift+R    rename
+Ctrl+Shift+O   organize imports  Ctrl+Shift+F   format</code></pre></figure></section><section class="lesson"><h2>When Eclipse shows odd errors</h2><p>Eclipse has its own compiler, so IDE errors can differ from Maven's. Try Maven, Update Project; then Project, Clean; and finally start with <code>-clean</code>. Raise memory in <code>eclipse.ini</code> for large workspaces.</p><figure><figcaption>Eclipse</figcaption><pre tabindex="0"><code>-vmargs
+-<i class="t">Xms1g</i>
+-<i class="t">Xmx4g</i></code></pre></figure></section>
+      <nav class="turn"><a href="android-studio.html">Previous station<b>Android Studio</b></a><a href="devcpp.html">Next station<b>Dev-C++</b></a></nav></div>
+</article>
+</body>
+</html>

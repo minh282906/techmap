@@ -6,9 +6,11 @@
   <title>htmx | Bản đồ công nghệ</title>
   <meta name="description" content="Cập nhật từng phần trang web mà gần như không phải viết JavaScript.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/htmx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/htmx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/htmx.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="htmx">
+  <meta property="og:title" content="htmx | Bản đồ công nghệ">
   <meta property="og:description" content="Cập nhật từng phần trang web mà gần như không phải viết JavaScript.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/htmx.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>htmx</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/htmx/htmx-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エイチティーエムエックス</p>
       <p class="lead">Cập nhật từng phần trang web mà gần như không phải viết JavaScript.</p>
-<p class="open-app"><a href="../#doc-htmx">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-htmx">Mở ga này trên bản đồ công nghệ</a> <a href="../en/htmx.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Cho phép mọi phần tử HTML gửi request và thay một phần trang bằng HTML server trả về, qua các thuộc tính như hx-get, hx-target.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng htmx</a><p>Gửi request bằng thuộc tính; Trigger và chỉ báo tải; Phía server</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Sự kiện trên phần tử kích hoạt request AJAX, server trả về một mảnh HTML, htmx chèn vào target theo kiểu swap. Header HX-Request cho server biết để chỉ render mảnh cần thiết.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn htmx khi">Backend render HTML, app dạng form và danh sách</td><td data-l="Chọn React khi">Giao diện nhiều tương tác phía client, offline, kéo thả</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng htmx</h2>
-<section class="lesson"><h2>Gửi request bằng thuộc tính</h2><p><code>hx-post</code> gửi request, <code>hx-target</code> chọn nơi nhận, <code>hx-swap</code> chọn cách chèn. Server trả về một mảnh HTML, không phải JSON.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;form hx-post=<i class="s">"/todos"</i> hx-target=<i class="s">"#todos"</i> hx-swap=<i class="s">"beforeend"</i> hx-on::after-request=<i class="s">"this.reset()"</i>>
+  <section class="lesson"><h2>Gửi request bằng thuộc tính</h2><p><code>hx-post</code> gửi request, <code>hx-target</code> chọn nơi nhận, <code>hx-swap</code> chọn cách chèn. Server trả về một mảnh HTML, không phải JSON.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;form hx-post=<i class="s">"/todos"</i> hx-target=<i class="s">"#todos"</i> hx-swap=<i class="s">"beforeend"</i> hx-on::after-request=<i class="s">"this.reset()"</i>>
   &lt;input name=<i class="s">"title"</i> required>
   &lt;button><i class="t">Add</i>&lt;/button>
 &lt;/form>

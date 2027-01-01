@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VirtualBox | Tech map</title>
+  <meta name="description" content="A pretend computer inside your real one.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/virtualbox.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/virtualbox.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/virtualbox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VirtualBox | Tech map">
+  <meta property="og:description" content="A pretend computer inside your real one.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/virtualbox.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">VirtualBox</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VirtualBox</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/virtualbox.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">バーチャルボックス</p>
+      <p class="lead">A pretend computer inside your real one.</p>
+<p class="open-app"><a href="../?lang=en#doc-virtualbox">Open this station on the tech map</a> <a href="../ga/virtualbox.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Free, by Oracle. Install Linux inside Windows, try unfamiliar software or learn networking without touching your real system. Take a snapshot and return to it if things break.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using VirtualBox</a><p>Creating a Linux machine; Controlling it from the command line; SSH into the machine</p></li></ol></section>
+      <section><h2>Which virtual machine software</h2><dl><div><dt>Learning, on any computer</dt><dd>VirtualBox. Free, open source and well covered by tutorials.</dd></div><div><dt>Windows, smooth Linux desktop</dt><dd>VMware Workstation.</dd></div><div><dt>Windows Pro, background or scripted</dt><dd>Hyper-V, already included.</dd></div><div><dt>Windows, Linux commands only</dt><dd>WSL, lighter than a full virtual machine.</dd></div><div><dt>Linux</dt><dd>QEMU/KVM, opened with virt-manager.</dd></div><div><dt>Mac, needs Windows</dt><dd>Parallels Desktop, paid. VMware Fusion and UTM are free.</dd></div><div><dt>A spare machine as a server</dt><dd>Proxmox VE.</dd></div><div><dt>A team needing identical machines</dt><dd>Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A virtual machine gets its own pretend CPU, memory and disk, while instructions run directly through the chip's virtualisation support. Unlike a container, it has its own operating system kernel.</p></section>
+      <section><h2>In practice</h2><p>Turn on virtualisation in the BIOS. Install Guest Additions for screen resizing and copy-paste. Leave at least half the memory for the host. Take a snapshot before each experiment.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning Linux, networking and security, or trying software.</dd></div><div><dt>Avoid it when</dt><dd>Only Linux commands on Windows: WSL. Packaged apps: Docker.</dd></div><div><dt>Note</dt><dd>The Extension Pack has its own licence, free only for personal and educational use.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free on Windows, Linux and macOS</li><li>Snapshots restore in seconds</li><li>Easy for beginners</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow graphics, not for gaming</li><li>Uses a lot of memory and disk</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Desktop hypervisor</dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>virtual machine, host, guest, snapshot, ISO, NAT, bridged network, Guest Additions, VBoxManage, VT-x</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.virtualbox.org/wiki/Documentation" target="_blank" rel="noopener">www.virtualbox.org/wiki/Documentation</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VirtualBox when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="proxmox.html"><span class="code" aria-hidden="true">C<b>21</b></span><span>Proxmox VE</span></a></th>
+        <td data-l="Pick VirtualBox when">Trying things on a personal computer</td><td data-l="Pick Proxmox VE when">A server running all day</td></tr><tr><th scope="row"><a href="vmware.html"><span class="code" aria-hidden="true">C<b>22</b></span><span>VMware Workstation</span></a></th>
+        <td data-l="Pick VirtualBox when">You want open source and a download with no account</td><td data-l="Pick VMware Workstation when">You need smooth graphics or a large network lab</td></tr><tr><th scope="row"><a href="hyper-v.html"><span class="code" aria-hidden="true">C<b>23</b></span><span>Hyper-V</span></a></th>
+        <td data-l="Pick VirtualBox when">You have Windows Home or are just learning</td><td data-l="Pick Hyper-V when">You have Windows Pro and want background or scripted machines</td></tr><tr><th scope="row"><a href="qemu.html"><span class="code" aria-hidden="true">C<b>24</b></span><span>QEMU/KVM</span></a></th>
+        <td data-l="Pick VirtualBox when">You want an easy interface on Windows</td><td data-l="Pick QEMU/KVM when">You use Linux and want speed or scripting</td></tr><tr><th scope="row"><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a></th>
+        <td data-l="Pick VirtualBox when">A full desktop and snapshots</td><td data-l="Pick WSL when">Linux commands on Windows</td></tr><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Pick VirtualBox when">You need a whole operating system</td><td data-l="Pick Docker when">You just run apps and want fast starts</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using VirtualBox</h2>
+  <section class="lesson"><h2>Creating a Linux machine</h2><p>Download the ISO from the Linux distribution's own site.</p><figure><figcaption>VirtualBox</figcaption><pre tabindex="0"><code>1. New > choose the ISO file
+2. Memory: 4096 MB, CPUs: 2, disk: 25 GB
+3. Start, then follow the installer
+4. Remove the ISO and restart
+5. Devices > Insert Guest Additions CD image
+6. Take a snapshot named "clean"</code></pre></figure></section><section class="lesson"><h2>Controlling it from the command line</h2><p>Runs without a window, handy for a test server.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>VBoxManage list vms
+VBoxManage startvm <i class="s">"ubuntu"</i> --type headless
+VBoxManage snapshot <i class="s">"ubuntu"</i> take <i class="s">"before-test"</i>
+VBoxManage controlvm <i class="s">"ubuntu"</i> acpipowerbutton
+VBoxManage snapshot <i class="s">"ubuntu"</i> restore <i class="s">"before-test"</i></code></pre></figure></section><section class="lesson"><h2>SSH into the machine</h2><p>Sends port 2222 on your machine to port 22 inside. <code>127.0.0.1</code> keeps others on the network out.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>VBoxManage modifyvm <i class="s">"ubuntu"</i> --natpf1 <i class="s">"ssh,tcp,127.0.0.1,2222,,22"</i>
+ssh -p <i class="n">2222</i> user@<i class="n">127.0.0.1</i></code></pre></figure></section>
+      <nav class="turn"><a href="vault.html">Previous station<b>HashiCorp Vault</b></a><a href="proxmox.html">Next station<b>Proxmox VE</b></a></nav></div>
+</article>
+</body>
+</html>

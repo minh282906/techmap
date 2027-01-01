@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neo4j | Tech map</title>
+  <meta name="description" content="Stores data as a web of connected people and things, ideal for asking who knows whom.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/neo4j.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/neo4j.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/neo4j.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Neo4j | Tech map">
+  <meta property="og:description" content="Stores data as a web of connected people and things, ideal for asking who knows whom.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/neo4j.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Neo4j</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Neo4j</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/neo4j/neo4j-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネオフォージェイ</p>
+      <p class="lead">Stores data as a web of connected people and things, ideal for asking who knows whom.</p>
+<p class="open-app"><a href="../?lang=en#doc-neo4j">Open this station on the tech map</a> <a href="../ga/neo4j.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stores data as nodes and relationships, both of which can carry properties. Relationships are stored directly, so moving from node to node needs no join. Queried with Cypher, with indexes, constraints and ACID transactions.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Neo4j</a><p>Nodes and relationships; Querying relationships; Paths</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each node points straight at its relationships, so one step costs as much as that node has relationships, not the size of the graph. Indexes are only used to find the starting nodes.</p></section>
+      <section><h2>In practice</h2><p>Create unique constraints before loading data; without them <code>MERGE</code> is slow and can create duplicates. Limit the number of steps on long paths. Avoid nodes with millions of relationships. Always pass parameters rather than joining Cypher strings.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Social networks, recommendations, fraud detection, permissions, knowledge graphs.</dd></div><div><dt>Avoid it when</dt><dd>Tabular data with shallow relationships: PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast, short queries across many levels of relationships</li><li>Cypher patterns look like diagrams and read easily</li><li>Has a vector index, often used for GraphRAG</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Poor fit for reports that scan all the data</li><li>Clustering and many operations features are paid</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Graph database</dd></div><div><dt>License</dt><dd>GPL-3.0 (Community)</dd></div><div><dt>Technical keywords</dt><dd>node, relationship, property, label, Cypher, traversal, GraphRAG</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://neo4j.com" target="_blank" rel="noopener">neo4j.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Neo4j when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick Neo4j when">Your main questions follow many levels of relationships, such as friends of friends or fraud rings</td><td data-l="Pick PostgreSQL when">Data is tabular, relationships are one or two levels deep, and you need reports</td></tr><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Pick Neo4j when">The links between things matter more than the things</td><td data-l="Pick MongoDB when">Each document mostly stands alone</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Neo4j</h2>
+  <section class="lesson"><h2>Nodes and relationships</h2><p>Round brackets are nodes and arrows are relationships. <code>MERGE</code> looks first and creates only if missing, so running it again makes no duplicates.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> CONSTRAINT person_id IF <i class="k">NOT</i> EXISTS
+FOR (p:<i class="t">Person</i>) REQUIRE p.id IS UNIQUE;
+MERGE (an:<i class="t">Person</i> {id: <i class="n">1</i>}) <i class="k">SET</i> an.name = <i class="s">'An'</i>
+MERGE (binh:<i class="t">Person</i> {id: <i class="n">2</i>}) <i class="k">SET</i> binh.name = <i class="s">'Binh'</i>
+MERGE (an)-[:FOLLOWS {since: <i class="n">2026</i>}]->(binh);</code></pre></figure></section><section class="lesson"><h2>Querying relationships</h2><p>Draw the shape you want, then return the parts you need. This one suggests people followed by those An follows, but not yet by An.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code>MATCH (me:<i class="t">Person</i> {id: $id})-[:FOLLOWS]->()-[:FOLLOWS]->(other)
+<i class="k">WHERE</i> other &lt;> me <i class="k">AND</i> <i class="k">NOT</i> (me)-[:FOLLOWS]->(other)
+RETURN other.name AS name, <i class="f">count</i>(*) AS mutual
+<i class="k">ORDER</i> <i class="k">BY</i> mutual DESC
+<i class="k">LIMIT</i> <i class="n">10</i>;</code></pre></figure></section><section class="lesson"><h2>Paths</h2><p><code>{1,4}</code> means one to four steps. Always set an upper limit, since the number of paths grows quickly with each step.</p><figure><figcaption>Neo4j</figcaption><pre tabindex="0"><code>MATCH p = SHORTEST <i class="n">1</i> (a:<i class="t">Person</i> {id: <i class="n">1</i>})-[:FOLLOWS]->{<i class="n">1</i>,<i class="n">4</i>}(b:<i class="t">Person</i> {id: <i class="n">9</i>})
+RETURN [n IN <i class="f">nodes</i>(p) | n.name] AS route;</code></pre></figure></section>
+      <nav class="turn"><a href="qdrant.html">Previous station<b>Qdrant</b></a><a href="clickhouse.html">Next station<b>ClickHouse</b></a></nav></div>
+</article>
+</body>
+</html>

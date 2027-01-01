@@ -6,9 +6,11 @@
   <title>RStudio | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rstudio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rstudio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rstudio.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="RStudio">
+  <meta property="og:title" content="RStudio | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rstudio.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>RStudio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rstudio/rstudio-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アールスタジオ</p>
       <p class="lead">Nơi viết code R để tính thống kê và vẽ biểu đồ, thấy ngay kết quả bên cạnh.</p>
-<p class="open-app"><a href="../#doc-rstudio">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rstudio">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rstudio.html" lang="en" hreflang="en">English</a></p>
       <p class="what">IDE của Posit cho ngôn ngữ R: khung code, console, danh sách biến và biểu đồ nằm chung một màn hình. Chạy được cả Python, viết báo cáo bằng Quarto hoặc R Markdown. Có bản cài trên máy và bản Server mở qua trình duyệt.</p>
       <section><h2>Lịch sử</h2><p>Ra mắt tháng 2/2011, do công ty RStudio của J.J. Allaire làm, khi người dùng R phần lớn còn gõ lệnh trong cửa sổ console đơn giản. Năm 2022 công ty đổi tên thành Posit để nói rõ họ làm cả Python, còn IDE vẫn giữ tên RStudio. Cùng năm đó bản desktop chuyển từ Qt sang Electron.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Làm việc trong RStudio</a><p>Bốn khung màn hình; Phím tắt đáng nhớ; Project và đường dẫn</p></li><li><a class="" href="#chuong-2">Từ code tới báo cáo</a><p>Báo cáo bằng Quarto; Dừng lại để tìm lỗi; Khóa phiên bản package</p></li></ol></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn RStudio khi">R là việc chính, cài xong là dùng được ngay</td><td data-l="Chọn VS Code khi">Dùng nhiều ngôn ngữ, R chỉ là một phần</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Làm việc trong RStudio</h2>
-<section class="lesson"><h2>Bốn khung màn hình</h2><p>Trên trái là file code, dưới trái là Console chạy lệnh ngay. Trên phải liệt kê biến đang có, dưới phải hiện biểu đồ, file và trợ giúp. Chạy đoạn này rồi xem <code>scores</code> xuất hiện ở khung Environment.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>scores &lt;- <i class="f">c</i>(<i class="t">An</i> = <i class="n">7</i>, <i class="t">Binh</i> = <i class="n">9</i>, <i class="t">Chi</i> = <i class="n">5</i>)
+  <section class="lesson"><h2>Bốn khung màn hình</h2><p>Trên trái là file code, dưới trái là Console chạy lệnh ngay. Trên phải liệt kê biến đang có, dưới phải hiện biểu đồ, file và trợ giúp. Chạy đoạn này rồi xem <code>scores</code> xuất hiện ở khung Environment.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>scores &lt;- <i class="f">c</i>(<i class="t">An</i> = <i class="n">7</i>, <i class="t">Binh</i> = <i class="n">9</i>, <i class="t">Chi</i> = <i class="n">5</i>)
 <i class="f">mean</i>(scores)
 <i class="f">names</i>(scores)[scores > <i class="n">6</i>]
 <i class="f">barplot</i>(scores)   <i class="c"># drawn in the Plots pane</i></code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1] 7
@@ -66,7 +68,7 @@ students &lt;- read.<i class="f">csv</i>(<i class="s">"data/scores.csv"</i>)
 students[students$score > <i class="n">8</i>, ]</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>  name score
 2 Binh     9</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Từ code tới báo cáo</h2>
-<section class="lesson"><h2>Báo cáo bằng Quarto</h2><p>File <code>.qmd</code> gồm phần đầu YAML, chữ Markdown và các ô code. Bấm Render là RStudio chạy code rồi ghép kết quả vào báo cáo. Đổi <code>format</code> thành <code>pdf</code> hoặc <code>docx</code> để ra loại file khác.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>---
+  <section class="lesson"><h2>Báo cáo bằng Quarto</h2><p>File <code>.qmd</code> gồm phần đầu YAML, chữ Markdown và các ô code. Bấm Render là RStudio chạy code rồi ghép kết quả vào báo cáo. Đổi <code>format</code> thành <code>pdf</code> hoặc <code>docx</code> để ra loại file khác.</p><figure><figcaption>RStudio</figcaption><pre tabindex="0"><code>---
 title: "Scores"
 format: html
 ---

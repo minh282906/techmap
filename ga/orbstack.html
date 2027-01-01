@@ -6,9 +6,11 @@
   <title>OrbStack | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/orbstack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/orbstack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/orbstack.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OrbStack">
+  <meta property="og:title" content="OrbStack | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/orbstack.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OrbStack</h1><img class="logo" src="../icons/orbstack.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オーブスタック</p>
       <p class="lead">Chạy Docker trên máy Mac nhanh và ít tốn pin hơn.</p>
-<p class="open-app"><a href="../#doc-orbstack">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-orbstack">Mở ga này trên bản đồ công nghệ</a> <a href="../en/orbstack.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thay thế Docker Desktop trên macOS: một Linux VM nhẹ chạy Docker engine, Kubernetes một node và Linux machine. File sharing và networking tối ưu, tự cấp domain local.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OrbStack</a><p>Thay Docker Desktop; Máy Linux</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mọi container và Linux machine dùng chung một VM nhẹ, bộ nhớ được cấp và trả lại động cho macOS. Docker engine bên trong là bản chuẩn, nên CLI và Compose dùng như cũ. Image x86 chạy qua Rosetta trên Apple silicon.</p></section>
@@ -48,7 +50,7 @@ orb create ubuntu dev</code></pre></figure></section>
         <td data-l="Chọn OrbStack khi">Cần sản phẩm ổn định, trau chuốt cho macOS</td><td data-l="Chọn Kiri khi">Cần mã nguồn mở, chạy trên nhiều hệ điều hành</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OrbStack</h2>
-<section class="lesson"><h2>Thay Docker Desktop</h2><p>Cài xong là lệnh <code>docker</code> chạy với OrbStack. Mỗi container có tên miền dạng <code>tên.orb.local</code>, không cần mở cổng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install orbstack
+  <section class="lesson"><h2>Thay Docker Desktop</h2><p>Cài xong là lệnh <code>docker</code> chạy với OrbStack. Mỗi container có tên miền dạng <code>tên.orb.local</code>, không cần mở cổng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install orbstack
 docker run -d --name web nginx
 curl http://web.orb.local
 docker context <i class="k">use</i> orbstack</code></pre></figure></section><section class="lesson"><h2>Máy Linux</h2><p>Tạo máy Linux trong vài giây để thử lệnh hoặc service. Thư mục home của Mac được mount sẵn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>orb create ubuntu dev

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>webpack | Tech map</title>
+  <meta name="description" content="Joins many web files into a few. Very adjustable, but hard to set up.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/webpack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/webpack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/webpack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="webpack | Tech map">
+  <meta property="og:description" content="Joins many web files into a few. Very adjustable, but hard to set up.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/webpack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">webpack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>webpack</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/webpack/webpack-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ウェブパック</p>
+      <p class="lead">Joins many web files into a few. Very adjustable, but hard to set up.</p>
+<p class="open-app"><a href="../?lang=en#doc-webpack">Open this station on the tech map</a> <a href="../ga/webpack.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Builds a dependency graph from entries, handles any file type through loaders and extends with plugins. Module Federation shares code between apps at runtime.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using webpack</a><p>Entry, loaders, plugins; Code splitting; Slow or heavy builds</p></li></ol></section>
+      <section><h2>How it works</h2><p>Loaders turn files into JavaScript modules, and plugins hook into the compile lifecycle. Output splits into chunks that webpack's runtime loads on demand.</p></section>
+      <section><h2>In practice</h2><p>Put contenthash in file names for long caching. Find heavy dependencies with webpack-bundle-analyzer and enable the filesystem cache.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Existing codebases and micro-frontends.</dd></div><div><dt>Avoid it when</dt><dd>New projects: Vite. Faster with the same config: Rspack.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Nearly every step is customisable</li><li>Module Federation for micro-frontends</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex configuration</li><li>Slower builds and HMR than Vite or Rspack</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript module bundler</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>loader, plugin, code splitting, tree shaking, Module Federation</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://webpack.js.org" target="_blank" rel="noopener">webpack.js.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick webpack when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>Rollup</span></a></th>
+        <td data-l="Pick webpack when">The app has many asset types and complex code splitting</td><td data-l="Pick Rollup when">An npm library needs compact output and good tree shaking</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></th>
+        <td data-l="Pick webpack when">A large project already has webpack config, custom loaders or Module Federation</td><td data-l="Pick Vite when">You start a new project and want a fast dev server and HMR</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using webpack</h2>
+  <section class="lesson"><h2>Entry, loaders, plugins</h2><p>webpack understands only JavaScript and JSON. Loaders turn other files into modules and plugins act on the whole build. Loaders run right to left.</p><figure><figcaption>webpack</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">HtmlWebpackPlugin</i> = <i class="f">require</i>(<i class="s">"html-webpack-plugin"</i>);
+module.exports = {
+  entry: <i class="s">"./src/index.js"</i>,
+  output: { filename: <i class="s">"[name].[contenthash].js"</i>, clean: <i class="k">true</i> },
+  module: { rules: [
+    { test: /\.css$/, use: [<i class="s">"style-loader"</i>, <i class="s">"css-loader"</i>] },
+    { test: /\.(png|svg)$/, type: <i class="s">"asset"</i> }
+  ] },
+  plugins: [<i class="k">new</i> <i class="f">HtmlWebpackPlugin</i>({ template: <i class="s">"./src/index.html"</i> })]
+};</code></pre></figure></section><section class="lesson"><h2>Code splitting</h2><p><code>import()</code> creates a chunk loaded on demand. Put libraries in their own chunk so browsers cache them longer.</p><figure><figcaption>webpack</figcaption><pre tabindex="0"><code>button.onclick = <i class="k">async</i> () => {
+  <i class="k">const</i> { openEditor } = <i class="k">await</i> <i class="f">import</i>(<i class="s">"./editor.js"</i>);
+  <i class="f">openEditor</i>();
+};
+<i class="c">// webpack.config.js</i>
+optimization: { splitChunks: { chunks: <i class="s">"all"</i> }, runtimeChunk: <i class="s">"single"</i> }</code></pre></figure></section><section class="lesson"><h2>Slow or heavy builds</h2><p>Enable the disk cache for quick rebuilds. Look at what's in the bundle before optimising.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx webpack --mode production --json > stats.json
+npx webpack-bundle-analyzer stats.json
+npx webpack serve --mode development</code></pre></figure><figure><figcaption>webpack</figcaption><pre tabindex="0"><code>module.exports = { cache: { type: <i class="s">"filesystem"</i> }, devtool: <i class="s">"source-map"</i> };</code></pre></figure></section>
+      <nav class="turn"><a href="turborepo.html">Previous station<b>Turborepo</b></a><a href="rollup.html">Next station<b>Rollup</b></a></nav></div>
+</article>
+</body>
+</html>

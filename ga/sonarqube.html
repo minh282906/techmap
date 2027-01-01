@@ -6,9 +6,11 @@
   <title>SonarQube | Bản đồ công nghệ</title>
   <meta name="description" content="Người soát bài tự động cho code của cả công ty.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sonarqube.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sonarqube.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sonarqube.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SonarQube">
+  <meta property="og:title" content="SonarQube | Bản đồ công nghệ">
   <meta property="og:description" content="Người soát bài tự động cho code của cả công ty.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sonarqube.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SonarQube</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sonarqube/sonarqube-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ソナーキューブ</p>
       <p class="lead">Người soát bài tự động cho code của cả công ty.</p>
-<p class="open-app"><a href="../#doc-sonarqube">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sonarqube">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sonarqube.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Quét code tìm lỗi, lỗ hổng, đoạn lặp, phần chưa có test, rồi chặn merge nếu không đạt. Hơn 20 ngôn ngữ. Có bản tự cài và bản cloud.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SonarQube</a><p>Chạy server thử; Khai báo dự án; Chạy trong GitHub Actions</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Scanner chạy trong máy hoặc CI, phân tích code rồi gửi báo cáo lên server. Server so với lần trước và chấm theo quality gate, tập trung vào phần code mới.</p></section>
@@ -42,7 +44,7 @@
         <td data-l="Chọn SonarQube khi">Cả công ty, nhiều ngôn ngữ</td><td data-l="Chọn ESLint khi">Một dự án JavaScript</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SonarQube</h2>
-<section class="lesson"><h2>Chạy server thử</h2><p>Mở <code>http://localhost:9000</code>, đăng nhập <code>admin</code> rồi đổi mật khẩu ngay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name sonarqube \
+  <section class="lesson"><h2>Chạy server thử</h2><p>Mở <code>http://localhost:9000</code>, đăng nhập <code>admin</code> rồi đổi mật khẩu ngay.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name sonarqube \
   -p <i class="n">127.0.0.1</i>:<i class="n">9000</i>:<i class="n">9000</i> sonarqube:community</code></pre></figure></section><section class="lesson"><h2>Khai báo dự án</h2><p>File <code>sonar-project.properties</code> ở thư mục gốc.</p><figure><figcaption>SonarQube</figcaption><pre tabindex="0"><code>sonar.projectKey=shop
 sonar.sources=src
 sonar.tests=tests

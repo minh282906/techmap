@@ -6,9 +6,11 @@
   <title>Datadog | Bản đồ công nghệ</title>
   <meta name="description" content="Phòng điều khiển thuê ngoài cho cả hệ thống.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/datadog.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/datadog.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/datadog.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Datadog">
+  <meta property="og:title" content="Datadog | Bản đồ công nghệ">
   <meta property="og:description" content="Phòng điều khiển thuê ngoài cho cả hệ thống.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/datadog.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Datadog</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/datadog/datadog-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">データドッグ</p>
       <p class="lead">Phòng điều khiển thuê ngoài cho cả hệ thống.</p>
-<p class="open-app"><a href="../#doc-datadog">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-datadog">Mở ga này trên bản đồ công nghệ</a> <a href="../en/datadog.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Gom số liệu, log, trace, lỗi trình duyệt, bảo mật vào một trang. Cài agent lên máy là có dữ liệu. Nối sẵn hàng trăm dịch vụ.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Datadog</a><p>Chạy agent bằng Docker; Gửi số liệu riêng; Theo dõi app Node.js</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Agent trên mỗi máy thu số liệu, log, trace rồi gửi về Datadog. Mọi dữ liệu mang chung các tag như service, env, version nên từ một biểu đồ bấm sang đúng log lúc đó.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Datadog khi">Cả hệ thống</td><td data-l="Chọn Sentry khi">Lỗi trong app</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Datadog</h2>
-<section class="lesson"><h2>Chạy agent bằng Docker</h2><p>Khóa lấy từ biến môi trường. <code>DD_SITE</code> tùy vùng bạn đăng ký.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name dd-agent \
+  <section class="lesson"><h2>Chạy agent bằng Docker</h2><p>Khóa lấy từ biến môi trường. <code>DD_SITE</code> tùy vùng bạn đăng ký.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name dd-agent \
   -e DD_API_KEY -e DD_SITE=datadoghq.com \
   -v /<i class="k">var</i>/run/docker.sock:/<i class="k">var</i>/run/docker.sock:ro \
   -v /proc/:/host/proc/:ro \

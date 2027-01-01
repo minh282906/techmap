@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenVINO | Tech map</title>
+  <meta name="description" content="Makes a finished model run faster on Intel machines, even ordinary laptops.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/openvino.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openvino.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openvino.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenVINO | Tech map">
+  <meta property="og:description" content="Makes a finished model run faster on Intel machines, even ordinary laptops.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/openvino.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenVINO</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenVINO</h1><img class="logo" src="../icons/openvino.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンヴィーノ</p>
+      <p class="lead">Makes a finished model run faster on Intel machines, even ordinary laptops.</p>
+<p class="open-app"><a href="../?lang=en#doc-openvino">Open this station on the tech map</a> <a href="../ga/openvino.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Intel's open-source toolkit for running trained models faster on Intel CPUs, GPUs and NPUs, with support for Arm CPUs. Takes models from PyTorch, TensorFlow and ONNX. Not for training from scratch.</p>
+      <section><h2>History</h2><p>Intel released it in May 2018, first for computer vision and cameras. The name comes from Open Visual Inference and Neural network Optimization. It later expanded to LLMs and the NPUs in newer laptops.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenVINO</a><p>Listing devices; Converting and running a model; Running an LLM on a laptop</p></li></ol></section>
+      <section><h2>Which software for which chip</h2><dl><div><dt>NVIDIA GPU</dt><dd>CUDA for writing and training, cuDNN underneath, TensorRT for the fastest inference.</dd></div><div><dt>AMD GPU</dt><dd>ROCm, with code written in HIP.</dd></div><div><dt>Intel chips</dt><dd>OpenVINO to run models on CPU, GPU and NPU. oneAPI to write compute code.</dd></div><div><dt>Macs with Apple chips</dt><dd>Metal for GPU code, MLX and Core ML for AI.</dd></div><div><dt>Several makers at once</dt><dd>ONNX Runtime runs one file on many chips. Vulkan and WebGPU cover graphics and general compute.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A model becomes IR: an .xml file describing the graph and a .bin file with the weights. In compile_model, each device's plugin merges operations and picks kernels suited to that chip. The AUTO device chooses a suitable chip on the machine.</p></section>
+      <section><h2>In practice</h2><p>Save the converted model so you don't convert again, and turn on caching for faster start-up. Try INT8 with NNCF, then recheck accuracy. Use the LATENCY hint for single-user apps and THROUGHPUT for servers.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>AI apps on Intel computers, cameras, edge devices, CPU-only servers.</dd></div><div><dt>Avoid it when</dt><dd>NVIDIA GPU: TensorRT. One file for every chip maker: ONNX Runtime.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs AI well on laptops without a graphics card</li><li>The same code switches between CPU, GPU and NPU</li><li>Shrinks models to INT8 or INT4 with NNCF</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>GPU and NPU support covers Intel only</li><li>Training needs another framework</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Inference toolkit for Intel hardware</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>IR (.xml, .bin), compile_model, NNCF, INT8, NPU, AUTO, OpenVINO GenAI, Optimum Intel</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.openvino.ai" target="_blank" rel="noopener">docs.openvino.ai</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenVINO when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tensorrt.html"><span class="code" aria-hidden="true">L<b>24</b></span><span>TensorRT</span></a></th>
+        <td data-l="Pick OpenVINO when">You run models on Intel CPUs, GPUs or NPUs</td><td data-l="Pick TensorRT when">You run models on NVIDIA GPUs</td></tr><tr><th scope="row"><a href="onnx.html"><span class="code" aria-hidden="true">L<b>27</b></span><span>ONNX</span></a></th>
+        <td data-l="Pick OpenVINO when">Your target surely has an Intel chip and you want the most from it</td><td data-l="Pick ONNX when">One file for many chip makers and programming languages</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenVINO</h2>
+  <section class="lesson"><h2>Listing devices</h2><p>A pip install runs on the CPU right away. GPU and NPU need Intel's drivers. The list printed depends on the machine.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install openvino</code></pre></figure><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino <i class="k">as</i> ov
+core = ov.<i class="f">Core</i>()
+<i class="k">for</i> name <i class="k">in</i> core.available_devices:
+    <i class="f">print</i>(name, core.<i class="f">get_property</i>(name, <i class="s">"FULL_DEVICE_NAME"</i>))</code></pre></figure></section><section class="lesson"><h2>Converting and running a model</h2><p><code>convert_model</code> takes a PyTorch model plus a sample input. Store it with <code>save_model</code> and read the file next time. Change <code>"CPU"</code> to <code>"GPU"</code>, <code>"NPU"</code> or <code>"AUTO"</code> to switch chips.</p><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino <i class="k">as</i> ov
+<i class="k">import</i> torch
+net = torch.nn.<i class="f">Sequential</i>(torch.nn.<i class="f">Linear</i>(<i class="n">4</i>, <i class="n">8</i>), torch.nn.<i class="f">ReLU</i>(), torch.nn.<i class="f">Linear</i>(<i class="n">8</i>, <i class="n">2</i>)).<i class="f">eval</i>()
+sample = torch.<i class="f">randn</i>(<i class="n">1</i>, <i class="n">4</i>)
+model = ov.<i class="f">convert_model</i>(net, example_input=sample)
+ov.<i class="f">save_model</i>(model, <i class="s">"net.xml"</i>)
+compiled = ov.<i class="f">Core</i>().<i class="f">compile_model</i>(<i class="s">"net.xml"</i>, <i class="s">"CPU"</i>)
+<i class="f">print</i>(<i class="f">compiled</i>(sample.<i class="f">numpy</i>())[<i class="n">0</i>].shape)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>(1, 2)</samp></pre></figure></section><section class="lesson"><h2>Running an LLM on a laptop</h2><p>Optimum downloads a model from Hugging Face and shrinks its weights to INT4, then OpenVINO GenAI runs it. The last argument picks the chip.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install openvino-genai <i class="s">"optimum-intel[openvino]"</i>
+optimum-cli <i class="k">export</i> openvino --model <i class="t">TinyLlama</i>/<i class="t">TinyLlama</i>-<i class="n">1.</i>1B-<i class="t">Chat</i>-v1.<i class="n">0</i> --weight-format int4 tinyllama</code></pre></figure><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino_genai <i class="k">as</i> ov_genai
+pipe = ov_genai.<i class="f">LLMPipeline</i>(<i class="s">"tinyllama"</i>, <i class="s">"CPU"</i>)
+<i class="f">print</i>(pipe.<i class="f">generate</i>(<i class="s">"What is OpenVINO?"</i>, max_new_tokens=<i class="n">100</i>))</code></pre></figure></section>
+      <nav class="turn"><a href="rocm.html">Previous station<b>ROCm</b></a><a href="onnx.html">Next station<b>ONNX</b></a></nav></div>
+</article>
+</body>
+</html>

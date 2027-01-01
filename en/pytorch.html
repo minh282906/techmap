@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyTorch | Tech map</title>
+  <meta name="description" content="The library for building and training AI models, the favourite in research.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pytorch.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pytorch.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pytorch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PyTorch | Tech map">
+  <meta property="og:description" content="The library for building and training AI models, the favourite in research.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pytorch.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">PyTorch</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PyTorch</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pytorch/pytorch-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パイトーチ</p>
+      <p class="lead">The library for building and training AI models, the favourite in research.</p>
+<p class="open-app"><a href="../?lang=en#doc-pytorch">Open this station on the tech map</a> <a href="../ga/pytorch.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">GPU tensors with autograd, where models read like ordinary Python. torch.compile optimises the graph. The main framework for research and LLMs.</p>
+      <section><h2>History</h2><p>The successor to Torch, a Lua library. Facebook's AI group released the Python version in early 2017, and researchers adopted it quickly because it reads like ordinary Python. Since 2022 it has belonged to the PyTorch Foundation, part of the Linux Foundation.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Tensors and gradients</a><p>Tensors; Shapes; Autograd</p></li><li><a class="" href="#chuong-2">Building a model</a><p>nn.Module; Loss and optimiser; Dataset and DataLoader</p></li><li><a class="" href="#chuong-3">Training</a><p>The training loop; Evaluation; Saving and loading</p></li><li><a class="" href="#chuong-4">Common architectures</a><p>CNNs for images; Attention and Transformers</p></li><li><a class="" href="#chuong-5">Speed and deployment</a><p>Mixed precision and compile; Running out of VRAM; Multiple GPUs; Exporting to ONNX</p></li><li><a class="" href="#chuong-6">Reading AI-written code</a><p>Forgetting model.eval(); Forgetting zero_grad; Wrong shapes with no error</p></li></ol></section>
+      <section><h2>How it works</h2><p>Operations record into a dynamic graph, backward() walks it for gradients and the optimiser updates parameters. Since the graph is rebuilt each time, Python loops and branches just work.</p></section>
+      <section><h2>In practice</h2><p>Remember zero_grad, plus model.eval() and torch.no_grad() for inference. Load models only from trusted sources and prefer safetensors, since pickle can run code.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Deep learning, LLM fine-tuning and research.</dd></div><div><dt>Avoid it when</dt><dd>Small tabular data: scikit-learn or XGBoost.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Debugs like ordinary Python</li><li>Most papers and open models use it</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Mobile and edge deployment needs extra tools</li><li>Heavy install tied to CUDA versions</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Deep learning framework</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>tensor, autograd, torch.compile, CUDA, DataLoader, DDP</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://pytorch.org" target="_blank" rel="noopener">pytorch.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Stations based on PyTorch</dt><dd><a href="keras.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a><a href="vllm.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>31</b></span><span>vLLM</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use PyTorch to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="huggingface.html"><span class="code" aria-hidden="true">L<b>18</b></span><span>Hugging Face</span></a></th>
+        <td data-l="Use PyTorch to">Write, train and fine-tune models</td><td data-l="Use Hugging Face to">Download ready-made models and datasets</td></tr><tr><th scope="row"><a href="cuda.html"><span class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a></th>
+        <td data-l="Use PyTorch to">Write and train the model</td><td data-l="Use CUDA to">Run the maths on an NVIDIA GPU</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick PyTorch when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tensorflow.html"><span class="code" aria-hidden="true">L<b>15</b></span><span>TensorFlow</span></a></th>
+        <td data-l="Pick PyTorch when">You do research, LLMs or most new models</td><td data-l="Pick TensorFlow when">An existing system uses TFX, TensorFlow Serving or LiteRT</td></tr><tr><th scope="row"><a href="keras.html"><span class="code" aria-hidden="true">L<b>16</b></span><span>Keras</span></a></th>
+        <td data-l="Pick PyTorch when">You need control over every training step</td><td data-l="Pick Keras when">You want to train familiar models in a few lines with fit</td></tr><tr><th scope="row"><a href="jax.html"><span class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></th>
+        <td data-l="Pick PyTorch when">You need many ready models and easy debugging</td><td data-l="Pick JAX when">You train on TPUs, like pure functions and need transforms such as vmap</td></tr><tr><th scope="row"><a href="numpy.html"><span class="code" aria-hidden="true">L<b>03</b></span><span>NumPy</span></a></th>
+        <td data-l="Pick PyTorch when">You need a GPU and autograd</td><td data-l="Pick NumPy when">You compute on the CPU and need no gradients</td></tr><tr><th scope="row"><a href="sklearn.html"><span class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></th>
+        <td data-l="Pick PyTorch when">You work with images, text or audio and need deep learning on GPUs</td><td data-l="Pick scikit-learn when">You have tabular data, few samples and classic models</td></tr><tr><th scope="row"><a href="xgboost.html"><span class="code" aria-hidden="true">L<b>11</b></span><span>XGBoost</span></a></th>
+        <td data-l="Pick PyTorch when">Images, audio and text</td><td data-l="Pick XGBoost when">Tabular data</td></tr><tr><th scope="row"><a href="opencv.html"><span class="code" aria-hidden="true">L<b>12</b></span><span>OpenCV</span></a></th>
+        <td data-l="Pick PyTorch when">You do recognition or segmentation with learned models</td><td data-l="Pick OpenCV when">You process images with algorithms: filtering, calibration, camera input</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Tensors and gradients</h2>
+  <section class="lesson"><h2>Tensors</h2><p>A tensor is like a NumPy array that can run on a GPU and compute gradients. Floats default to <code>float32</code>. Two tensors must share a device and a type to be combined, which is the most common beginner error.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+x = torch.<i class="f">tensor</i>([[<i class="n">1.0</i>, <i class="n">2.0</i>], [<i class="n">3.0</i>, <i class="n">4.0</i>]])
+<i class="f">print</i>(x.shape, x.dtype, x.device)
+device = <i class="s">"cuda"</i> <i class="k">if</i> torch.cuda.<i class="f">is_available</i>() <i class="k">else</i> <i class="s">"cpu"</i>
+x = x.<i class="f">to</i>(device)
+y = torch.<i class="f">randn</i>(<i class="n">2</i>, <i class="n">2</i>, device=device)     <i class="c"># create on the device directly</i>
+<i class="f">print</i>((x @ y).<i class="f">cpu</i>().<i class="f">numpy</i>())</code></pre></figure></section><section class="lesson"><h2>Shapes</h2><p>Most bugs are shape mismatches, so print <code>shape</code> often. By convention the first dimension is the batch: images are <code>(N, C, H, W)</code> and text is <code>(N, length, features)</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>x = torch.<i class="f">arange</i>(<i class="n">24</i>)
+a = x.<i class="f">view</i>(<i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>)          <i class="c"># no copy, needs contiguous memory</i>
+b = a.<i class="f">permute</i>(<i class="n">0</i>, <i class="n">2</i>, <i class="n">1</i>)       <i class="c"># (2, 4, 3)</i>
+c = b.<i class="f">reshape</i>(<i class="n">2</i>, -<i class="n">1</i>)         <i class="c"># (2, 12)</i>
+d = c.<i class="f">unsqueeze</i>(<i class="n">1</i>)           <i class="c"># (2, 1, 12)</i>
+e = torch.<i class="f">cat</i>([d, d], dim=<i class="n">1</i>) <i class="c"># (2, 2, 12)</i></code></pre></figure></section><section class="lesson"><h2>Autograd</h2><p>With <code>requires_grad=True</code>, PyTorch records operations. <code>backward()</code> computes the derivative of the result for each parameter and adds it to <code>.grad</code>. Because it adds, clear gradients before every step.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>w = torch.<i class="f">tensor</i>(<i class="n">3.0</i>, requires_grad=<i class="k">True</i>)
+loss = (w * <i class="n">2</i> - <i class="n">10</i>) ** <i class="n">2</i>     <i class="c"># d(loss)/dw = 2 * (2w - 10) * 2 = -16</i>
+loss.<i class="f">backward</i>()
+<i class="f">print</i>(w.grad)
+<i class="k">with</i> torch.<i class="f">no_grad</i>():        <i class="c"># update without recording</i>
+    w -= <i class="n">0.1</i> * w.grad
+w.grad = <i class="k">None</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Building a model</h2>
+  <section class="lesson"><h2>nn.Module</h2><p>Declare layers in <code>__init__</code> and connect them in <code>forward</code>. Call <code>model(x)</code>, not <code>forward</code> directly. Layers in a plain list aren't registered; use <code>nn.ModuleList</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torch <i class="k">import</i> nn
+<i class="k">class</i> <i class="f">Classifier</i>(nn.<i class="t">Module</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, inputs: int, classes: int):
+        <i class="f">super</i>().<i class="f">__init__</i>()
+        <i class="k">self</i>.net = nn.<i class="f">Sequential</i>(
+            nn.<i class="f">Linear</i>(inputs, <i class="n">128</i>),
+            nn.<i class="f">ReLU</i>(),
+            nn.<i class="f">Dropout</i>(<i class="n">0.2</i>),
+            nn.<i class="f">Linear</i>(<i class="n">128</i>, classes),
+        )
+    <i class="k">def</i> <i class="f">forward</i>(<i class="k">self</i>, x):
+        <i class="k">return</i> <i class="k">self</i>.<i class="f">net</i>(x)       <i class="c"># raw scores, no softmax</i>
+model = <i class="f">Classifier</i>(<i class="n">784</i>, <i class="n">10</i>).<i class="f">to</i>(device)
+<i class="f">print</i>(<i class="f">sum</i>(p.<i class="f">numel</i>() <i class="k">for</i> p <i class="k">in</i> model.<i class="f">parameters</i>()))</code></pre></figure></section><section class="lesson"><h2>Loss and optimiser</h2><p>Use <code>CrossEntropyLoss</code> for multi-class problems; it takes raw scores, so don't add softmax. Use <code>MSELoss</code> for regression. Start with <code>AdamW</code>; the learning rate is the most important setting to tune.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>loss_fn = nn.<i class="f">CrossEntropyLoss</i>()
+optimizer = torch.optim.<i class="f">AdamW</i>(model.<i class="f">parameters</i>(), lr=<i class="n">3e-4</i>, weight_decay=<i class="n">0.01</i>)
+scheduler = torch.optim.lr_scheduler.<i class="f">CosineAnnealingLR</i>(optimizer, T_max=<i class="n">10</i>)</code></pre></figure></section><section class="lesson"><h2>Dataset and DataLoader</h2><p>A <code>Dataset</code> returns one sample; a <code>DataLoader</code> batches, shuffles and loads with several processes. On Windows, <code>num_workers</code> above 0 requires the running code inside <code>if __name__ == "__main__":</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torch.utils.data <i class="k">import</i> <i class="t">Dataset</i>, <i class="t">DataLoader</i>
+<i class="k">class</i> <i class="f">TableData</i>(<i class="t">Dataset</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, features, labels):
+        <i class="k">self</i>.x = torch.<i class="f">as_tensor</i>(features, dtype=torch.float32)
+        <i class="k">self</i>.y = torch.<i class="f">as_tensor</i>(labels, dtype=torch.long)
+    <i class="k">def</i> <i class="f">__len__</i>(<i class="k">self</i>):
+        <i class="k">return</i> <i class="f">len</i>(<i class="k">self</i>.x)
+    <i class="k">def</i> <i class="f">__getitem__</i>(<i class="k">self</i>, i):
+        <i class="k">return</i> <i class="k">self</i>.x[i], <i class="k">self</i>.y[i]
+train = <i class="f">DataLoader</i>(<i class="f">TableData</i>(x_train, y_train), batch_size=<i class="n">64</i>, shuffle=<i class="k">True</i>,
+                   num_workers=<i class="n">4</i>, pin_memory=<i class="k">True</i>)</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Training</h2>
+  <section class="lesson"><h2>The training loop</h2><p>It is always five steps: predict, compute the loss, clear gradients, <code>backward</code>, <code>step</code>. PyTorch leaves the loop to you, which makes it easy to change and debug.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">train_epoch</i>(model, loader):
+    model.<i class="f">train</i>()                       <i class="c"># dropout on</i>
+    total = <i class="n">0.0</i>
+    <i class="k">for</i> x, y <i class="k">in</i> loader:
+        x, y = x.<i class="f">to</i>(device), y.<i class="f">to</i>(device)
+        loss = <i class="f">loss_fn</i>(<i class="f">model</i>(x), y)
+        optimizer.<i class="f">zero_grad</i>()
+        loss.<i class="f">backward</i>()
+        torch.nn.utils.<i class="f">clip_grad_norm_</i>(model.<i class="f">parameters</i>(), <i class="n">1.0</i>)
+        optimizer.<i class="f">step</i>()
+        total += loss.<i class="f">item</i>() * <i class="f">len</i>(x)   <i class="c"># item() drops the graph</i>
+    <i class="k">return</i> total / <i class="f">len</i>(loader.dataset)</code></pre></figure></section><section class="lesson"><h2>Evaluation</h2><p><code>model.eval()</code> turns off dropout and freezes batch norm; <code>inference_mode</code> skips gradient recording to save time and memory. Training loss falling while validation loss rises means overfitting.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>@torch.<i class="f">inference_mode</i>()
+<i class="k">def</i> <i class="f">accuracy</i>(model, loader):
+    model.<i class="f">eval</i>()
+    right = <i class="n">0</i>
+    <i class="k">for</i> x, y <i class="k">in</i> loader:
+        pred = <i class="f">model</i>(x.<i class="f">to</i>(device)).<i class="f">argmax</i>(dim=<i class="n">1</i>)
+        right += (pred == y.<i class="f">to</i>(device)).<i class="f">sum</i>().<i class="f">item</i>()
+    <i class="k">return</i> right / <i class="f">len</i>(loader.dataset)
+<i class="k">for</i> epoch <i class="k">in</i> <i class="f">range</i>(<i class="n">10</i>):
+    loss = <i class="f">train_epoch</i>(model, train)
+    scheduler.<i class="f">step</i>()
+    <i class="f">print</i>(epoch, <i class="f">round</i>(loss, <i class="n">4</i>), <i class="f">round</i>(<i class="f">accuracy</i>(model, val), <i class="n">3</i>))</code></pre></figure></section><section class="lesson"><h2>Saving and loading</h2><p>Save the <code>state_dict</code> rather than the whole object. To resume training, save the optimiser too. <code>torch.load</code> defaults to <code>weights_only=True</code> so an unknown file can't run code.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>torch.<i class="f">save</i>({<i class="s">"model"</i>: model.<i class="f">state_dict</i>(), <i class="s">"optimizer"</i>: optimizer.<i class="f">state_dict</i>(), <i class="s">"epoch"</i>: epoch}, <i class="s">"last.pt"</i>)
+state = torch.<i class="f">load</i>(<i class="s">"last.pt"</i>, map_location=device)
+model.<i class="f">load_state_dict</i>(state[<i class="s">"model"</i>])
+optimizer.<i class="f">load_state_dict</i>(state[<i class="s">"optimizer"</i>])</code></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Common architectures</h2>
+  <section class="lesson"><h2>CNNs for images</h2><p>Convolutions slide small filters over an image to find edges, textures and then shapes. With little data, take a pretrained model and replace only the last layer (transfer learning), which beats training from scratch.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">from</i> torchvision <i class="k">import</i> models
+weights = models.<i class="t">ResNet18_Weights</i>.DEFAULT
+model = models.<i class="f">resnet18</i>(weights=weights)
+<i class="k">for</i> p <i class="k">in</i> model.<i class="f">parameters</i>():
+    p.requires_grad = <i class="k">False</i>                      <i class="c"># keep what it learned</i>
+model.fc = nn.<i class="f">Linear</i>(model.fc.in_features, <i class="n">5</i>)    <i class="c"># 5 new classes</i>
+prepare = weights.<i class="f">transforms</i>()                   <i class="c"># same preprocessing as training</i></code></pre></figure></section><section class="lesson"><h2>Attention and Transformers</h2><p>Each token compares its query with every token's key to decide where to take information from, then sums the values with those weights. LLMs stack many such blocks. <code>is_causal=True</code> hides later tokens.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch.nn.functional <i class="k">as</i> F
+<i class="k">class</i> <i class="f">SelfAttention</i>(nn.<i class="t">Module</i>):
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, dim: int, heads: int):
+        <i class="f">super</i>().<i class="f">__init__</i>()
+        <i class="k">self</i>.heads = heads
+        <i class="k">self</i>.qkv = nn.<i class="f">Linear</i>(dim, dim * <i class="n">3</i>)
+        <i class="k">self</i>.out = nn.<i class="f">Linear</i>(dim, dim)
+    <i class="k">def</i> <i class="f">forward</i>(<i class="k">self</i>, x):                                  <i class="c"># (batch, length, dim)</i>
+        n, t, d = x.shape
+        q, k, v = <i class="k">self</i>.<i class="f">qkv</i>(x).<i class="f">view</i>(n, t, <i class="n">3</i>, <i class="k">self</i>.heads, d // <i class="k">self</i>.heads).<i class="f">permute</i>(<i class="n">2</i>, <i class="n">0</i>, <i class="n">3</i>, <i class="n">1</i>, <i class="n">4</i>)
+        y = F.<i class="f">scaled_dot_product_attention</i>(q, k, v, is_causal=<i class="k">True</i>)
+        <i class="k">return</i> <i class="k">self</i>.<i class="f">out</i>(y.<i class="f">transpose</i>(<i class="n">1</i>, <i class="n">2</i>).<i class="f">reshape</i>(n, t, d))</code></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Speed and deployment</h2>
+  <section class="lesson"><h2>Mixed precision and compile</h2><p><code>autocast</code> does most work in 16-bit numbers, which is faster and uses less VRAM. GPUs with <code>bfloat16</code> don't need a <code>GradScaler</code>. <code>torch.compile</code> compiles the model; the first run is slow.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>model = torch.<i class="f">compile</i>(model)
+<i class="k">for</i> x, y <i class="k">in</i> train:
+    x, y = x.<i class="f">to</i>(device), y.<i class="f">to</i>(device)
+    <i class="k">with</i> torch.<i class="f">autocast</i>(device_type=<i class="s">"cuda"</i>, dtype=torch.bfloat16):
+        loss = <i class="f">loss_fn</i>(<i class="f">model</i>(x), y)
+    optimizer.<i class="f">zero_grad</i>()
+    loss.<i class="f">backward</i>()
+    optimizer.<i class="f">step</i>()</code></pre></figure></section><section class="lesson"><h2>Running out of VRAM</h2><p>Try in this order: smaller batches, mixed precision, gradient accumulation over small batches, then gradient checkpointing. Summing <code>loss</code> without <code>.item()</code> keeps the whole graph and VRAM slowly fills.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>steps = <i class="n">4</i>                                 <i class="c"># acts like a batch 4 times larger</i>
+<i class="k">for</i> i, (x, y) <i class="k">in</i> <i class="f">enumerate</i>(train):
+    loss = <i class="f">loss_fn</i>(<i class="f">model</i>(x.<i class="f">to</i>(device)), y.<i class="f">to</i>(device)) / steps
+    loss.<i class="f">backward</i>()
+    <i class="k">if</i> (i + <i class="n">1</i>) % steps == <i class="n">0</i>:
+        optimizer.<i class="f">step</i>()
+        optimizer.<i class="f">zero_grad</i>()
+<i class="f">print</i>(torch.cuda.<i class="f">max_memory_allocated</i>() / <i class="n">1e9</i>, <i class="s">"GB"</i>)</code></pre></figure></section><section class="lesson"><h2>Multiple GPUs</h2><p><code>DistributedDataParallel</code> runs one process per GPU and synchronises gradients. If the model doesn't fit on one GPU use FSDP. Avoid the old <code>DataParallel</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>torchrun --nproc_per_node=<i class="n">4</i> train.py</code></pre></figure></section><section class="lesson"><h2>Exporting to ONNX</h2><p>ONNX is an exchange format for running models outside Python: ONNX Runtime, TensorRT, OpenVINO or a browser. Always compare results with the original after exporting.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code>model.<i class="f">eval</i>()
+example = torch.<i class="f">randn</i>(<i class="n">1</i>, <i class="n">3</i>, <i class="n">224</i>, <i class="n">224</i>)
+torch.onnx.<i class="f">export</i>(model.<i class="f">cpu</i>(), (example,), <i class="s">"model.onnx"</i>, dynamo=<i class="k">True</i>)
+<i class="k">import</i> onnxruntime <i class="k">as</i> ort
+session = ort.<i class="f">InferenceSession</i>(<i class="s">"model.onnx"</i>)
+name = session.<i class="f">get_inputs</i>()[<i class="n">0</i>].name
+<i class="f">print</i>(session.<i class="f">run</i>(<i class="k">None</i>, {name: example.<i class="f">numpy</i>()})[<i class="n">0</i>].shape)</code></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chapter 6: Reading AI-written code</h2>
+  <section class="lesson"><h2>Forgetting model.eval()</h2><p>Dropout keeps zeroing values at random in training mode, so one image gives two different results. Prediction needs both <code>eval()</code> and <code>inference_mode()</code>.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+<i class="k">from</i> torch <i class="k">import</i> nn
+torch.<i class="f">manual_seed</i>(<i class="n">0</i>)
+model = nn.<i class="f">Sequential</i>(nn.<i class="f">Linear</i>(<i class="n">8</i>, <i class="n">64</i>), nn.<i class="f">Dropout</i>(<i class="n">0.5</i>), nn.<i class="f">Linear</i>(<i class="n">64</i>, <i class="n">1</i>))
+x = torch.<i class="f">ones</i>(<i class="n">1</i>, <i class="n">8</i>)
+<i class="k">with</i> torch.<i class="f">inference_mode</i>():
+    <i class="f">print</i>(<i class="s">"train mode, same answer:"</i>, torch.<i class="f">equal</i>(<i class="f">model</i>(x), <i class="f">model</i>(x)))
+    model.<i class="f">eval</i>()
+    <i class="f">print</i>(<i class="s">"eval mode, same answer:"</i>, torch.<i class="f">equal</i>(<i class="f">model</i>(x), <i class="f">model</i>(x)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>train mode, same answer: False
+eval mode, same answer: True</samp></pre></figure></section><section class="lesson"><h2>Forgetting zero_grad</h2><p>Gradients add up on every <code>backward</code>. Without <code>zero_grad</code> the model still learns, but with increasingly wrong steps and an erratic loss.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+w = torch.<i class="f">tensor</i>(<i class="n">1.0</i>, requires_grad=<i class="k">True</i>)
+<i class="k">for</i> step <i class="k">in</i> <i class="f">range</i>(<i class="n">3</i>):
+    (w * <i class="n">2</i>).<i class="f">backward</i>()
+    <i class="f">print</i>(step, w.grad.<i class="f">item</i>())
+w.grad = <i class="k">None</i>
+(w * <i class="n">2</i>).<i class="f">backward</i>()
+<i class="f">print</i>(<i class="s">"after reset"</i>, w.grad.<i class="f">item</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 2.0
+1 4.0
+2 6.0
+after reset 2.0</samp></pre></figure></section><section class="lesson"><h2>Wrong shapes with no error</h2><p>Subtracting <code>[4]</code> from <code>[4, 1]</code> broadcasts to a <code>[4, 4]</code> matrix, so the loss is wrong while the code runs. Print shapes at each step when reading training code.</p><figure><figcaption>PyTorch</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+predicted = torch.<i class="f">tensor</i>([[<i class="n">1.0</i>], [<i class="n">2.0</i>], [<i class="n">3.0</i>], [<i class="n">4.0</i>]])
+target = torch.<i class="f">tensor</i>([<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">3.0</i>, <i class="n">4.0</i>])
+<i class="f">print</i>((predicted - target).shape, ((predicted - target) ** <i class="n">2</i>).<i class="f">mean</i>().<i class="f">item</i>())
+<i class="f">print</i>(((predicted.<i class="f">squeeze</i>(<i class="n">1</i>) - target) ** <i class="n">2</i>).<i class="f">mean</i>().<i class="f">item</i>())</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>torch.Size([4, 4]) 2.5
+0.0</samp></pre></figure></section>
+      <nav class="turn"><a href="yolo.html">Previous station<b>YOLO (Ultralytics)</b></a><a href="tensorflow.html">Next station<b>TensorFlow</b></a></nav></div>
+</article>
+</body>
+</html>

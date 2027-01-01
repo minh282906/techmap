@@ -6,9 +6,11 @@
   <title>YAML | Bản đồ công nghệ</title>
   <meta name="description" content="Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/yaml.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/yaml.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/yaml.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="YAML">
+  <meta property="og:title" content="YAML | Bản đồ công nghệ">
   <meta property="og:description" content="Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/yaml.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>YAML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/yaml/yaml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ヤムル</p>
       <p class="lead">Cách ghi cấu hình thành các dòng thụt vào, người đọc cũng hiểu.</p>
-<p class="open-app"><a href="../#doc-yaml">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-yaml">Mở ga này trên bản đồ công nghệ</a> <a href="../en/yaml.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Không phải ngôn ngữ lập trình: là cách ghi dữ liệu cho người dễ đọc, phân cấp bằng thụt lề. Có comment, chuỗi nhiều dòng, và dùng lại một đoạn bằng anchor. Từ bản 1.2, file JSON gần như luôn là YAML hợp lệ.</p>
       <section><h2>Lịch sử</h2><p>Clark Evans, Ingy döt Net và Oren Ben-Kiki làm ra từ năm 2001. Tên đọc là YAML Ain't Markup Language, ý nói nó chứa dữ liệu chứ không đánh dấu văn bản. Bản 1.2 (2009) bỏ kiểu đoán yes, no thành true, false, nhưng nhiều thư viện như PyYAML vẫn theo bản 1.1. Bản sửa mới nhất là 1.2.2, tháng 10/2021.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết YAML đúng</a><p>Thụt lề và danh sách; Bẫy tự đoán kiểu; Chuỗi nhiều dòng</p></li><li><a class="" href="#chuong-2">Dùng YAML</a><p>Dùng lại một đoạn; Nhiều tài liệu trong một file; Đọc file lạ cho an toàn</p></li></ol></section>
@@ -58,7 +60,7 @@
         <td data-l="Chọn YAML khi">Công cụ bắt dùng YAML, hoặc dữ liệu lồng nhiều tầng</td><td data-l="Chọn TOML khi">Cấu hình ít tầng, muốn khỏi lo thụt lề và đoán kiểu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Viết YAML đúng</h2>
-<section class="lesson"><h2>Thụt lề và danh sách</h2><p>Mục con thụt vào bằng dấu cách, thường là 2, và cấm dùng tab. Danh sách bắt đầu bằng dấu gạch ngang. Sau dấu hai chấm phải có khoảng trắng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: web          <i class="c"># comment</i>
+  <section class="lesson"><h2>Thụt lề và danh sách</h2><p>Mục con thụt vào bằng dấu cách, thường là 2, và cấm dùng tab. Danh sách bắt đầu bằng dấu gạch ngang. Sau dấu hai chấm phải có khoảng trắng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: web          <i class="c"># comment</i>
 ports:
   - <i class="n">80</i>
   - <i class="n">443</i>
@@ -83,7 +85,7 @@ note: >
   one long
   sentence</code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"run"</i>: <i class="s">"npm ci\nnpm test\n"</i>, <i class="s">"note"</i>: <i class="s">"one long sentence\n"</i>}</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Dùng YAML</h2>
-<section class="lesson"><h2>Dùng lại một đoạn</h2><p><code>&amp;base</code> đặt tên cho một đoạn, <code>*base</code> lấy lại, <code>&lt;&lt;</code> trộn vào rồi ghi đè vài trường. <code>&lt;&lt;</code> là phần mở rộng, không phải công cụ nào cũng hiểu, nên thử trước khi dùng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>base: &amp;base
+  <section class="lesson"><h2>Dùng lại một đoạn</h2><p><code>&amp;base</code> đặt tên cho một đoạn, <code>*base</code> lấy lại, <code>&lt;&lt;</code> trộn vào rồi ghi đè vài trường. <code>&lt;&lt;</code> là phần mở rộng, không phải công cụ nào cũng hiểu, nên thử trước khi dùng.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>base: &amp;base
   image: node:<i class="n">24</i>
   retries: <i class="n">2</i>
 test:

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svelte | Tech map</title>
+  <meta name="description" content="Does React's job with less code and lighter pages.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/svelte.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/svelte.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/svelte.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Svelte | Tech map">
+  <meta property="og:description" content="Does React's job with less code and lighter pages.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/svelte.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Svelte</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Svelte</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/svelte/svelte-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スベルト</p>
+      <p class="lead">Does React's job with less code and lighter pages.</p>
+<p class="open-app"><a href="../?lang=en#doc-svelte">Open this station on the tech map</a> <a href="../ga/svelte.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Compiles components into direct DOM updates. Reactivity is declared with runes ($state, $derived, $effect). SvelteKit handles routing and SSR.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Svelte</a><p>Runes; Props and snippets; SvelteKit</p></li></ol></section>
+      <section><h2>How it works</h2><p>Svelte is a compiler: components become JavaScript that updates the DOM directly, with no virtual DOM. Since Svelte 5, reactivity is declared with runes such as $state and $derived.</p></section>
+      <section><h2>In practice</h2><p>Examples online mix Svelte 4 syntax (let, $:) with Svelte 5 runes, so check the version before copying. For routing and SSR, use SvelteKit.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Counter.svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> n = $<i class="f">state</i>(<i class="n">0</i>);
+  <i class="k">let</i> double = $<i class="f">derived</i>(n * <i class="n">2</i>);
+&lt;/script>
+&lt;button onclick={() => n++}>{n} x <i class="n">2</i> = {double}&lt;/button></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Bundle-size-sensitive apps and embedded widgets.</dd></div><div><dt>Avoid it when</dt><dd>You need a rich enterprise UI library.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Small bundles with no virtual DOM</li><li>Fine-grained runes with little boilerplate</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Smaller component ecosystem than React</li><li>Svelte 4 and 5 differ in syntax, and docs are mixed</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiler-based UI framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>compile-time, no virtual DOM, runes, reactivity, scoped CSS, SvelteKit</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://svelte.dev" target="_blank" rel="noopener">svelte.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Stations based on Svelte</dt><dd><a href="sveltekit.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Svelte when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Pick Svelte when">You want small bundles, little boilerplate and a compact app</td><td data-l="Pick React when">You need many component libraries and easy hiring</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Pick Svelte when">You prioritise small bundles and concise syntax</td><td data-l="Pick Vue when">You need a more mature ecosystem and more UI kits</td></tr><tr><th scope="row"><a href="angular.html"><span class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a></th>
+        <td data-l="Pick Svelte when">A small team wants less code and small bundles</td><td data-l="Pick Angular when">A large team needs a complete framework with fixed conventions</td></tr><tr><th scope="row"><a href="solidjs.html"><span class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a></th>
+        <td data-l="Pick Svelte when">You like writing close to HTML and use SvelteKit</td><td data-l="Pick SolidJS when">You know React and want to keep JSX</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Svelte</h2>
+  <section class="lesson"><h2>Runes</h2><p>Svelte 5 marks state with runes. <code>$state</code> tracks object and array mutations too, <code>$derived</code> recomputes, and <code>$effect</code> handles side effects.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> items = $<i class="f">state</i>([]);
+  <i class="k">let</i> left = $<i class="f">derived</i>(items.<i class="f">filter</i>((t) => !t.done).length);
+  <i class="k">const</i> add = (title) => items.<i class="f">push</i>({ id: crypto.<i class="f">randomUUID</i>(), title, done: <i class="k">false</i> });
+&lt;/script>
+{#each items <i class="k">as</i> t (t.id)}
+  &lt;label>&lt;input type=<i class="s">"checkbox"</i> bind:checked={t.done}> {t.title}&lt;/label>
+{:<i class="k">else</i>}
+  &lt;p><i class="t">Nothing</i> to <i class="k">do</i>.&lt;/p>
+{/each}
+&lt;p>{left} left&lt;/p></code></pre></figure></section><section class="lesson"><h2>Props and snippets</h2><p><code>$props</code> receives values from the parent, and events are just function props. Snippets replace slots and can take arguments.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> { title, onclose, children } = $<i class="f">props</i>();
+&lt;/script>
+&lt;section>
+  &lt;h2>{title}&lt;/h2>
+  {@render <i class="f">children</i>()}
+  &lt;button onclick={onclose}><i class="t">Close</i>&lt;/button>
+&lt;/section></code></pre></figure></section><section class="lesson"><h2>SvelteKit</h2><p>Folders in <code>src/routes</code> are URLs. <code>load</code> in <code>+page.server.js</code> runs on the server, and <code>actions</code> handle forms even without JavaScript.</p><figure><figcaption>Svelte</figcaption><pre tabindex="0"><code><i class="c">// src/routes/todos/+page.server.js</i>
+<i class="k">export</i> <i class="k">const</i> load = <i class="k">async</i> ({ locals }) => ({ todos: <i class="k">await</i> locals.db.<i class="f">todos</i>() });
+<i class="k">export</i> <i class="k">const</i> actions = {
+  <i class="k">default</i>: <i class="k">async</i> ({ request, locals }) => {
+    <i class="k">const</i> form = <i class="k">await</i> request.<i class="f">formData</i>();
+    <i class="k">await</i> locals.db.<i class="f">add</i>(form.<i class="f">get</i>(<i class="s">"title"</i>));
+  }
+};</code></pre></figure></section>
+      <nav class="turn"><a href="angular.html">Previous station<b>Angular</b></a><a href="solidjs.html">Next station<b>SolidJS</b></a></nav></div>
+</article>
+</body>
+</html>

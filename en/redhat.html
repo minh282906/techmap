@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Hat (RHEL) | Tech map</title>
+  <meta name="description" content="A paid Linux for companies, with people to call when things break.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/redhat.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/redhat.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/redhat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Red Hat (RHEL) | Tech map">
+  <meta property="og:description" content="A paid Linux for companies, with people to call when things break.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/redhat.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">Red Hat (RHEL)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Red Hat (RHEL)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redhat/redhat-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レッドハット</p>
+      <p class="lead">A paid Linux for companies, with people to call when things break.</p>
+<p class="open-app"><a href="../?lang=en#doc-redhat">Open this station on the tech map</a> <a href="../ga/redhat.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A paid distribution with a ten-year lifecycle, hardware and software certification, and SELinux on by default. Rocky Linux and AlmaLinux are free compatible builds.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Fedora, RHEL and relatives</a><p>dnf; SELinux; firewalld</p></li></ol></section>
+      <section><h2>How it works</h2><p>Features are tried in Fedora, pass through CentOS Stream and land in RHEL. dnf manages RPM packages, and Application Streams offer runtime versions.</p></section>
+      <section><h2>In practice</h2><p>For puzzling permission denied errors, check SELinux with ausearch and fix the context instead of disabling it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Banks, government and software certified for RHEL.</dd></div><div><dt>Avoid it when</dt><dd>Small projects: Debian or Ubuntu are free.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Long support and compliance certification</li><li>SELinux enforcing by default</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Requires a subscription</li><li>Older packages and fewer than Debian</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Commercial enterprise Linux</dd></div><div><dt>License</dt><dd>Subscription (GPL components)</dd></div><div><dt>Technical keywords</dt><dd>RHEL, dnf, RPM, SELinux, Rocky Linux, AlmaLinux, Podman</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux" target="_blank" rel="noopener">www.redhat.com/en/technologies/linux-platforms/enterprise-linux</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Red Hat (RHEL) when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="debian.html"><span class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a></th>
+        <td data-l="Pick Red Hat (RHEL) when">You need a support contract and certified enterprise software</td><td data-l="Pick Debian when">You want a free, stable server with a huge package archive</td></tr><tr><th scope="row"><a href="fedora.html"><span class="code" aria-hidden="true">O<b>05</b></span><span>Fedora</span></a></th>
+        <td data-l="Pick Red Hat (RHEL) when">Company servers that need stability and support</td><td data-l="Pick Fedora when">A personal machine for trying new things</td></tr><tr><th scope="row"><a href="arch.html"><span class="code" aria-hidden="true">O<b>06</b></span><span>Arch Linux</span></a></th>
+        <td data-l="Pick Red Hat (RHEL) when">Production needs a long support lifecycle</td><td data-l="Pick Arch Linux when">A desktop should always have the newest versions</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Fedora, RHEL and relatives</h2>
+  <section class="lesson"><h2>dnf</h2><p><code>dnf history undo</code> reverses a whole transaction. Rocky Linux and AlmaLinux are free and compatible with RHEL.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo dnf install nginx
+dnf provides /usr/bin/dig
+dnf history
+sudo dnf history undo <i class="n">42</i></code></pre></figure></section><section class="lesson"><h2>SELinux</h2><p>If file permissions look right but access is denied, it's usually SELinux. Fix the label or enable the right boolean instead of turning SELinux off.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>getenforce
+sudo ausearch -m avc -ts recent
+sudo semanage fcontext -a -t httpd_sys_content_t <i class="s">"/srv/shop(/.*)?"</i>
+sudo restorecon -<i class="t">Rv</i> /srv/shop
+sudo setsebool -P httpd_can_network_connect on</code></pre></figure></section><section class="lesson"><h2>firewalld</h2><p>Without <code>--permanent</code>, changes last only until the next reload.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all</code></pre></figure></section>
+      <nav class="turn"><a href="debian.html">Previous station<b>Debian</b></a><a href="fedora.html">Next station<b>Fedora</b></a></nav></div>
+</article>
+</body>
+</html>

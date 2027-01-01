@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oracle Database | Tech map</title>
+  <meta name="description" content="The expensive data store that banks often use.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/oracle-db.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/oracle-db.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/oracle-db.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Oracle Database | Tech map">
+  <meta property="og:description" content="The expensive data store that banks often use.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/oracle-db.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Oracle Database</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Oracle Database</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オラクルデータベース</p>
+      <p class="lead">The expensive data store that banks often use.</p>
+<p class="open-app"><a href="../?lang=en#doc-oracle-db">Open this station on the tech map</a> <a href="../ga/oracle-db.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Oracle's relational database, running core systems at many banks, telecoms and governments. It has its own language, PL/SQL. RAC lets several servers work on one database.</p>
+      <section><h2>History</h2><p>Larry Ellison, Bob Miner and Ed Oates founded the company in 1977 and sold Oracle V2 in 1979, one of the first commercial SQL databases.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>Trying it locally; Creating a table and querying; Writing a PL/SQL procedure</p></li></ol></section>
+      <section><h2>How it works</h2><p>Every change goes to the redo log first, so data survives a power cut. Readers see the data as it was when their statement began and never wait for writers.</p></section>
+      <section><h2>In practice</h2><p>Check the licence before turning on a feature, since many are installed but billed separately. An empty string counts as NULL, unlike other databases. Learn with the Free edition in a container.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies already on Oracle and large transaction systems.</dd></div><div><dt>Avoid it when</dt><dd>New projects on a small budget: PostgreSQL.</dd></div><div><dt>Note</dt><dd>Oracle Cloud: the same company's cloud service. MySQL: also owned by Oracle, but a different product.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Handles very heavy transaction loads</li><li>Complete tools for backup, standby and permissions</li><li>Free edition for learning and small apps</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Expensive licences with complicated rules</li><li>PL/SQL makes it hard to move away</li><li>Needs a dedicated administrator</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Commercial relational database (RDBMS)</dd></div><div><dt>License</dt><dd>Commercial</dd></div><div><dt>Technical keywords</dt><dd>PL/SQL, RAC, Data Guard, tablespace, redo log, SGA, SQL*Plus, SQLcl, APEX, FREE edition</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.oracle.com/en/database/oracle/oracle-database/" target="_blank" rel="noopener">docs.oracle.com/en/database/oracle/oracle-database/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Oracle Database when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick Oracle Database when">Your company has Oracle licences and staff</td><td data-l="Pick PostgreSQL when">You want something free and open source</td></tr><tr><th scope="row"><a href="sql-server.html"><span class="code" aria-hidden="true">D<b>04</b></span><span>Microsoft SQL Server</span></a></th>
+        <td data-l="Pick Oracle Database when">Large systems on Linux or Unix</td><td data-l="Pick Microsoft SQL Server when">Your company runs on Microsoft products</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>Trying it locally</h2><p>The Free edition comes as a container. The first start takes a few minutes. <code>FREEPDB1</code> is the built-in database for your tables.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --name oracle -p <i class="n">1521</i>:<i class="n">1521</i> -e ORACLE_PWD=change-me \
+  container-registry.oracle.com/database/free:latest
+docker logs -f oracle
+docker exec -it oracle sqlplus system@FREEPDB1</code></pre></figure></section><section class="lesson"><h2>Creating a table and querying</h2><p><code>VARCHAR2</code> and <code>NUMBER</code> are Oracle types. <code>FETCH FIRST</code> replaces <code>LIMIT</code>.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> products (
+  id    NUMBER GENERATED ALWAYS AS IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  name  <i class="f">VARCHAR2</i>(<i class="n">100</i>) <i class="k">NOT</i> NULL,
+  price <i class="f">NUMBER</i>(<i class="n">10</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL
+);
+<i class="k">INSERT</i> <i class="k">INTO</i> products (name, price) <i class="k">VALUES</i> (<i class="s">'Pen'</i>, <i class="n">5</i>);
+COMMIT;
+<i class="k">SELECT</i> name, price <i class="k">FROM</i> products
+<i class="k">ORDER</i> <i class="k">BY</i> price DESC
+FETCH FIRST <i class="n">10</i> ROWS ONLY;</code></pre></figure></section><section class="lesson"><h2>Writing a PL/SQL procedure</h2><p>Logic runs inside the database. <code>%TYPE</code> copies the type of a column.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">OR</i> REPLACE PROCEDURE <i class="f">raise_price</i>(
+  p_id      products.id%TYPE,
+  p_percent NUMBER
+) AS
+BEGIN
+  <i class="k">UPDATE</i> products <i class="k">SET</i> price = price * (<i class="n">1</i> + p_percent / <i class="n">100</i>)
+  <i class="k">WHERE</i> id = p_id;
+  IF SQL%ROWCOUNT = <i class="n">0</i> THEN
+    <i class="f">RAISE_APPLICATION_ERROR</i>(-<i class="n">20001</i>, <i class="s">'Product not found'</i>);
+  END IF;
+END;
+/</code></pre></figure></section>
+      <nav class="turn"><a href="sql-server.html">Previous station<b>Microsoft SQL Server</b></a><a href="sqlite.html">Next station<b>SQLite</b></a></nav></div>
+</article>
+</body>
+</html>

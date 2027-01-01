@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Godot | Tech map</title>
+  <meta name="description" content="A completely free, light game maker that suits 2D games well.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/godot.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/godot.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/godot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Godot | Tech map">
+  <meta property="og:description" content="A completely free, light game maker that suits 2D games well.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/godot.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">Godot</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Godot</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/godot/godot-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゴドー</p>
+      <p class="lead">A completely free, light game maker that suits 2D games well.</p>
+<p class="open-app"><a href="../?lang=en#doc-godot">Open this station on the tech map</a> <a href="../ga/godot.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A scene tree of nodes that communicate through signals. Scripted in GDScript or C#, extended natively with GDExtension. MIT-licensed with no royalties.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Godot</a><p>Nodes and scenes; Signals; Spawning scenes and exporting</p></li></ol></section>
+      <section><h2>How it works</h2><p>A game is a tree of nodes. Each node does one job, and a scene is a saved node tree that can be nested in others. Nodes announce events through signals, keeping parts loosely coupled. Logic uses GDScript or C#, with GDExtension for speed-critical parts.</p></section>
+      <section><h2>In practice</h2><p>Follow "call down, signal up": parents call methods on children, children emit signals to parents. Static types in GDScript catch errors early and run faster. Godot 3 examples often don't run unchanged on Godot 4.</p></section>
+      <section><h2>Example</h2><figure><figcaption>player.gd</figcaption><pre tabindex="0"><code><i class="k">extends</i> <i class="t">CharacterBody2D</i>
+@<i class="k">export</i> <i class="k">var</i> speed: float = <i class="n">200.0</i>
+<i class="k">func</i> <i class="f">_physics_process</i>(_delta: float) -> void:
+    velocity = <i class="t">Input</i>.<i class="f">get_vector</i>(<i class="s">"left"</i>, <i class="s">"right"</i>, <i class="s">"up"</i>, <i class="s">"down"</i>) * speed
+    <i class="f">move_and_slide</i>()</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>2D, indie games, prototypes and projects wanting an open engine.</dd></div><div><dt>Avoid it when</dt><dd>AAA 3D, or when console release is the top priority.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>MIT licence with no royalties</li><li>Light editor and fast iteration</li><li>Dedicated pixel-based 2D engine</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>High-end 3D trails Unreal</li><li>Consoles need a porting partner</li><li>Fewer commercial assets</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Game engine (2D/3D)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>node, scene tree, signal, GDScript, GDExtension, Forward+/Mobile/Compatibility renderer</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://godotengine.org" target="_blank" rel="noopener">godotengine.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Godot to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="blender.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>13</b></span><span>Blender</span></a></th>
+        <td data-l="Use Godot to">Turn them into a playable game</td><td data-l="Use Blender to">Make 3D models and animations</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Godot when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Pick Godot when">You want a light MIT engine with no licence fees</td><td data-l="Pick Unity when">You need the Asset Store, console export and more jobs</td></tr><tr><th scope="row"><a href="unreal.html"><span class="code" aria-hidden="true">G<b>02</b></span><span>Unreal Engine</span></a></th>
+        <td data-l="Pick Godot when">A small team makes 2D or modest 3D games on ordinary machines</td><td data-l="Pick Unreal Engine when">A large team makes heavy 3D games and needs cinematic tools</td></tr><tr><th scope="row"><a href="gamemaker.html"><span class="code" aria-hidden="true">G<b>04</b></span><span>GameMaker</span></a></th>
+        <td data-l="Pick Godot when">You want open source and a path to 3D</td><td data-l="Pick GameMaker when">You want a complete 2D workflow with a built-in sprite editor</td></tr><tr><th scope="row"><a href="roblox.html"><span class="code" aria-hidden="true">G<b>05</b></span><span>Roblox Studio</span></a></th>
+        <td data-l="Pick Godot when">You want full ownership of the game and where it ships</td><td data-l="Pick Roblox Studio when">You make social games for an existing player base</td></tr><tr><th scope="row"><a href="phaser.html"><span class="code" aria-hidden="true">G<b>06</b></span><span>Phaser</span></a></th>
+        <td data-l="Pick Godot when">You target desktop or mobile and want an editor</td><td data-l="Pick Phaser when">You make light games embedded in web pages</td></tr><tr><th scope="row"><a href="bevy.html"><span class="code" aria-hidden="true">G<b>07</b></span><span>Bevy</span></a></th>
+        <td data-l="Pick Godot when">You need a visual editor and a stable engine</td><td data-l="Pick Bevy when">You like Rust and ECS and want everything in code</td></tr><tr><th scope="row"><a href="pygame.html"><span class="code" aria-hidden="true">G<b>08</b></span><span>pygame</span></a></th>
+        <td data-l="Pick Godot when">Finishing a whole game with an editor</td><td data-l="Pick pygame when">Learning Python and writing the loop yourself</td></tr><tr><th scope="row"><a href="raylib.html"><span class="code" aria-hidden="true">G<b>09</b></span><span>raylib</span></a></th>
+        <td data-l="Pick Godot when">An editor and faster results</td><td data-l="Pick raylib when">Writing everything in code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Godot</h2>
+  <section class="lesson"><h2>Nodes and scenes</h2><p>A game is a tree of nodes, and each scene is a reusable subtree. Use <code>_physics_process</code> for movement; <code>move_and_slide</code> handles collisions.</p><figure><figcaption>Godot</figcaption><pre tabindex="0"><code><i class="k">extends</i> <i class="t">CharacterBody2D</i>
+@<i class="k">export</i> <i class="k">var</i> speed := <i class="n">200.0</i>
+@<i class="k">export</i> <i class="k">var</i> jump := -<i class="n">400.0</i>
+<i class="k">func</i> <i class="f">_physics_process</i>(delta: float) -> void:
+	<i class="k">if</i> <i class="k">not</i> <i class="f">is_on_floor</i>():
+		velocity += <i class="f">get_gravity</i>() * delta
+	<i class="k">if</i> <i class="t">Input</i>.<i class="f">is_action_just_pressed</i>(<i class="s">"ui_accept"</i>) <i class="k">and</i> <i class="f">is_on_floor</i>():
+		velocity.y = jump
+	velocity.x = <i class="t">Input</i>.<i class="f">get_axis</i>(<i class="s">"ui_left"</i>, <i class="s">"ui_right"</i>) * speed
+	<i class="f">move_and_slide</i>()</code></pre></figure></section><section class="lesson"><h2>Signals</h2><p>Children report up with signals, and parents call down with functions. That way a scene doesn't need to know who uses it.</p><figure><figcaption>Godot</figcaption><pre tabindex="0"><code><i class="c"># coin.gd</i>
+<i class="k">extends</i> <i class="t">Area2D</i>
+signal <i class="f">collected</i>(value: int)
+<i class="k">func</i> <i class="f">_on_body_entered</i>(body: <i class="t">Node2D</i>) -> void:
+	collected.<i class="f">emit</i>(<i class="n">10</i>)
+	<i class="f">queue_free</i>()
+<i class="c"># level.gd</i>
+<i class="k">func</i> <i class="f">_ready</i>() -> void:
+	<i class="k">for</i> coin <i class="k">in</i> $<i class="t">Coins</i>.<i class="f">get_children</i>():
+		coin.collected.<i class="f">connect</i>(<i class="f">func</i>(v): score += v)</code></pre></figure></section><section class="lesson"><h2>Spawning scenes and exporting</h2><p><code>preload</code> loads a scene at compile time and <code>instantiate</code> makes a copy. Exporting needs export templates and a preset created in the editor first.</p><figure><figcaption>Godot</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">Bullet</i> := <i class="f">preload</i>(<i class="s">"res://bullet.tscn"</i>)
+<i class="k">func</i> <i class="f">shoot</i>() -> void:
+	<i class="k">var</i> b := <i class="t">Bullet</i>.<i class="f">instantiate</i>()
+	b.global_position = $<i class="t">Muzzle</i>.global_position
+	<i class="f">get_tree</i>().current_scene.<i class="f">add_child</i>(b)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>godot --headless --export-release <i class="s">"Web"</i> build/index.html</code></pre></figure></section>
+      <nav class="turn"><a href="unreal.html">Previous station<b>Unreal Engine</b></a><a href="gamemaker.html">Next station<b>GameMaker</b></a></nav></div>
+</article>
+</body>
+</html>

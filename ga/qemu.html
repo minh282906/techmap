@@ -6,9 +6,11 @@
   <title>QEMU/KVM | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy máy ảo trên Linux, cũng là nền của nhiều dịch vụ thuê server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/qemu.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/qemu.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/qemu.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="QEMU/KVM">
+  <meta property="og:title" content="QEMU/KVM | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy máy ảo trên Linux, cũng là nền của nhiều dịch vụ thuê server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/qemu.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>QEMU/KVM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/qemu.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">キューエミュ・ケーブイエム</p>
       <p class="lead">Chạy máy ảo trên Linux, cũng là nền của nhiều dịch vụ thuê server.</p>
-<p class="open-app"><a href="../#doc-qemu">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-qemu">Mở ga này trên bản đồ công nghệ</a> <a href="../en/qemu.html" lang="en" hreflang="en">English</a></p>
       <p class="what">KVM là phần trong nhân Linux giúp máy ảo chạy nhanh, QEMU giả lập phần cứng còn lại. Hai thứ đi với nhau thành nền của Proxmox VE và rất nhiều VPS. QEMU còn giả lập được chip khác loại.</p>
       <section><h2>Lịch sử</h2><p>Fabrice Bellard, cũng là người tạo FFmpeg, viết QEMU năm 2003. KVM do công ty Qumranet làm, vào nhân Linux đầu năm 2007.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng QEMU/KVM</a><p>Kiểm tra và cài trên Ubuntu; Chạy thẳng bằng QEMU; Quản lý bằng virsh</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn QEMU/KVM khi">Vài máy ảo trên một máy Linux</td><td data-l="Chọn Proxmox VE khi">Nhiều máy ảo, quản lý qua trang web</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng QEMU/KVM</h2>
-<section class="lesson"><h2>Kiểm tra và cài trên Ubuntu</h2><p>Lệnh đầu in ra số lớn hơn 0 là chip có hỗ trợ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grep -<i class="t">Ec</i> <i class="s">'(vmx|svm)'</i> /proc/cpuinfo
+  <section class="lesson"><h2>Kiểm tra và cài trên Ubuntu</h2><p>Lệnh đầu in ra số lớn hơn 0 là chip có hỗ trợ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grep -<i class="t">Ec</i> <i class="s">'(vmx|svm)'</i> /proc/cpuinfo
 sudo apt install qemu-system-x86 libvirt-daemon-system virtinst virt-manager
 sudo usermod -aG libvirt $USER</code></pre></figure></section><section class="lesson"><h2>Chạy thẳng bằng QEMU</h2><p><code>-accel kvm</code> là phần giúp chạy nhanh.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>qemu-img create -f qcow2 dev.qcow2 40G
 qemu-system-x86_64 -accel kvm -cpu host -smp <i class="n">2</i> -m 4G \

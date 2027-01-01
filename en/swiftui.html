@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwiftUI | Tech map</title>
+  <meta name="description" content="Apple's modern way to build screens for iPhone and Mac apps.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/swiftui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/swiftui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/swiftui.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SwiftUI | Tech map">
+  <meta property="og:description" content="Apple's modern way to build screens for iPhone and Mac apps.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/swiftui.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">SwiftUI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SwiftUI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/swift/swift-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スウィフトユーアイ</p>
+      <p class="lead">Apple's modern way to build screens for iPhone and Mac apps.</p>
+<p class="open-app"><a href="../?lang=en#doc-swiftui">Open this station on the tech map</a> <a href="../ga/swiftui.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Views are value types describing UI from state. The framework tracks dependencies through Observation and diffs the view tree. Two-way interop with UIKit and AppKit.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SwiftUI</a><p>Views and state; Models with @Observable; Navigation</p></li></ol></section>
+      <section><h2>How it works</h2><p>You describe the UI as a function of state, and SwiftUI tracks dependencies and updates the relevant parts. Views are light structs recreated constantly, while real state is stored by the framework outside them. @State owns data; @Binding lets a child view edit it.</p></section>
+      <section><h2>In practice</h2><p>Never do heavy work in body, because it's called very often. New APIs usually need a recent iOS version, so fix your deployment target early. Fill gaps by embedding UIKit with UIViewRepresentable.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Counter.swift</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Counter</i>: <i class="t">View</i> {
+    @<i class="t">State</i> <i class="k">private</i> <i class="k">var</i> n = <i class="n">0</i>
+    <i class="k">var</i> body: some <i class="t">View</i> {
+        <i class="f">Button</i>(<i class="s">"\(n)"</i>) { n += <i class="n">1</i> }
+    }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>New Apple apps, widgets, watchOS and visionOS.</dd></div><div><dt>Avoid it when</dt><dd>Old iOS versions or low-level layout control: use UIKit.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Declarative and shared across Apple platforms</li><li>First to get new OS features</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>New APIs need a high deployment target</li><li>Invalidation and large-list performance are hard to debug</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Declarative native UI framework</dd></div><div><dt>License</dt><dd>Proprietary (Apple SDK)</dd></div><div><dt>Technical keywords</dt><dd>declarative UI, @State, @Binding, Observation, view modifier, UIKit interop, Xcode Previews</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.apple.com/swiftui/" target="_blank" rel="noopener">developer.apple.com/swiftui/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="swift.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>42</b></span><span>Swift</span></a></dd></div><div><dt>Made for</dt><dd><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SwiftUI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jetpack-compose.html"><span class="code" aria-hidden="true">A<b>04</b></span><span>Jetpack Compose</span></a></th>
+        <td data-l="Pick SwiftUI when">You target iPhone, iPad, Mac and Apple Watch</td><td data-l="Pick Jetpack Compose when">You target Android phones and tablets</td></tr><tr><th scope="row"><a href="react-native.html"><span class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></th>
+        <td data-l="Pick SwiftUI when">An Apple app needs full native performance and feel</td><td data-l="Pick React Native when">A web team needs an app on both platforms</td></tr><tr><th scope="row"><a href="flutter.html"><span class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a></th>
+        <td data-l="Pick SwiftUI when">You only target Apple and need widgets, Live Activities and new APIs at once</td><td data-l="Pick Flutter when">One team covers iOS and Android</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SwiftUI</h2>
+  <section class="lesson"><h2>Views and state</h2><p>A view is a struct describing UI. <code>@State</code> holds a view's own data, and <code>@Binding</code> lets a child edit the parent's data through <code>$</code>.</p><figure><figcaption>SwiftUI</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">TodoRow</i>: <i class="t">View</i> {
+    @<i class="t">Binding</i> <i class="k">var</i> todo: <i class="t">Todo</i>
+    <i class="k">var</i> body: some <i class="t">View</i> {
+        <i class="f">Toggle</i>(todo.title, isOn: $todo.done)
+    }
+}
+<i class="k">struct</i> <i class="t">TodoList</i>: <i class="t">View</i> {
+    @<i class="t">State</i> <i class="k">private</i> <i class="k">var</i> todos = [<i class="f">Todo</i>(title: <i class="s">"Buy milk"</i>)]
+    <i class="k">var</i> body: some <i class="t">View</i> {
+        <i class="f">List</i>($todos) { $todo <i class="k">in</i> <i class="f">TodoRow</i>(todo: $todo) }
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Models with @Observable</h2><p>From iOS 17 the <code>@Observable</code> macro replaces <code>ObservableObject</code>. A view redraws only when a property it reads changes.</p><figure><figcaption>SwiftUI</figcaption><pre tabindex="0"><code>@<i class="t">Observable</i> @<i class="t">MainActor</i>
+final <i class="k">class</i> <i class="t">Store</i> {
+    <i class="k">var</i> users: [<i class="t">User</i>] = []
+    <i class="k">var</i> error: <i class="t">String</i>?
+    <i class="k">func</i> <i class="f">load</i>() <i class="k">async</i> {
+        <i class="k">do</i> { users = <i class="k">try</i> <i class="k">await</i> api.<i class="f">users</i>() } <i class="k">catch</i> { <i class="k">self</i>.error = error.localizedDescription }
+    }
+}
+<i class="k">struct</i> <i class="t">UsersView</i>: <i class="t">View</i> {
+    @<i class="t">State</i> <i class="k">private</i> <i class="k">var</i> store = <i class="f">Store</i>()
+    <i class="k">var</i> body: some <i class="t">View</i> {
+        <i class="f">List</i>(store.users) { <i class="f">Text</i>($<i class="n">0.</i>name) }
+            .task { <i class="k">await</i> store.<i class="f">load</i>() }     <i class="c">// cancelled when the view goes away</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Navigation</h2><p><code>NavigationStack</code> navigates by data: push a value and declare the screen for its type. Modifier order matters: <code>padding</code> before <code>background</code> differs from after.</p><figure><figcaption>SwiftUI</figcaption><pre tabindex="0"><code><i class="t">NavigationStack</i> {
+    <i class="f">List</i>(users) { user <i class="k">in</i> <i class="f">NavigationLink</i>(user.name, value: user) }
+        .<i class="f">navigationDestination</i>(for: <i class="t">User</i>.self) { <i class="f">UserDetail</i>(user: $<i class="n">0</i>) }
+        .<i class="f">navigationTitle</i>(<i class="s">"Users"</i>)
+}</code></pre></figure></section>
+      <nav class="turn"><a href="jetpack-compose.html">Previous station<b>Jetpack Compose</b></a><a href="electron.html">Next station<b>Electron</b></a></nav></div>
+</article>
+</body>
+</html>

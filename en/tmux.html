@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmux | Tech map</title>
+  <meta name="description" content="Split one terminal into several, and keep work running even if you disconnect.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tmux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tmux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tmux.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="tmux | Tech map">
+  <meta property="og:description" content="Split one terminal into several, and keep work running even if you disconnect.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tmux.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">tmux</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>tmux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tmux/tmux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ティーマックス</p>
+      <p class="lead">Split one terminal into several, and keep work running even if you disconnect.</p>
+<p class="open-app"><a href="../?lang=en#doc-tmux">Open this station on the tech map</a> <a href="../ga/tmux.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Client-server architecture: the server holds sessions, windows and panes, and clients attach or detach at will. Processes survive a dropped SSH connection.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using tmux</a><p>Sessions; Windows and panes; Configuration and scripting</p></li></ol></section>
+      <section><h2>How it works</h2><p>A background tmux server holds sessions, and your terminal is only a client attached to it. When the client leaves, the shells keep running. Sessions contain windows, and windows contain panes.</p></section>
+      <section><h2>In practice</h2><p>The default prefix is Ctrl+b followed by a command key: d detaches, % and " split panes. Sessions disappear on reboot, so tmux doesn't replace a service.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s deploy
+<i class="c"># Ctrl+b, then d  -> detach</i>
+tmux ls
+tmux attach -t deploy</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Long jobs over SSH, pair programming and fixed terminal layouts.</dd></div><div><dt>Avoid it when</dt><dd>Production daemons: use systemd or containers.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Sessions outlive the SSH connection</li><li>Scriptable layouts, panes and key bindings</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't survive a reboot</li><li>Clipboard and true color need extra configuration</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Terminal multiplexer</dd></div><div><dt>License</dt><dd>ISC</dd></div><div><dt>Technical keywords</dt><dd>session, window, pane, detach/attach, prefix key, remote session</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/tmux/tmux" target="_blank" rel="noopener">github.com/tmux/tmux</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick tmux when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="windows-terminal.html"><span class="code" aria-hidden="true">S<b>25</b></span><span>Windows Terminal</span></a></th>
+        <td data-l="Pick tmux when">Keeping a server session alive when the network drops</td><td data-l="Pick Windows Terminal when">Tabs and panes on your own machine</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using tmux</h2>
+  <section class="lesson"><h2>Sessions</h2><p>Sessions keep running when you leave or lose the connection, which suits long jobs over SSH. Press <code>Ctrl+b</code> then <code>d</code> to detach.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s work
+tmux ls
+tmux attach -t work
+tmux kill-session -t work</code></pre></figure></section><section class="lesson"><h2>Windows and panes</h2><p>Every shortcut starts with the <code>Ctrl+b</code> prefix.</p><figure><figcaption>tmux</figcaption><pre tabindex="0"><code>c        new window          n / p    next / previous window
+%        split left-right    "        split top-bottom
+arrows   move between panes  z        zoom the pane
+[        scroll mode         q        leave scroll mode</code></pre></figure></section><section class="lesson"><h2>Configuration and scripting</h2><p>Turn on the mouse, count from 1 and keep more history. The script below sets up a workspace.</p><figure><figcaption>tmux</figcaption><pre tabindex="0"><code><i class="c"># ~/.tmux.conf</i>
+set -g mouse on
+set -g base-index <i class="n">1</i>
+set -g history-limit <i class="n">50000</i>
+bind r source-file ~/.tmux.conf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -d -s dev <i class="s">'npm run dev'</i>
+tmux split-window -h -t dev <i class="s">'npm test -- --watch'</i>
+tmux attach -t dev</code></pre></figure></section>
+      <nav class="turn"><a href="ripgrep.html">Previous station<b>ripgrep (rg)</b></a><a href="pip.html">Next station<b>pip</b></a></nav></div>
+</article>
+</body>
+</html>

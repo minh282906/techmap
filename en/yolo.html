@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOLO (Ultralytics) | Tech map</title>
+  <meta name="description" content="A computer's eye that boxes and names things in a picture.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/yolo.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/yolo.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/yolo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="YOLO (Ultralytics) | Tech map">
+  <meta property="og:description" content="A computer's eye that boxes and names things in a picture.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/yolo.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">YOLO (Ultralytics)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>YOLO (Ultralytics)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/ultralytics.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヨーロー</p>
+      <p class="lead">A computer's eye that boxes and names things in a picture.</p>
+<p class="open-app"><a href="../?lang=en#doc-yolo">Open this station on the tech map</a> <a href="../ga/yolo.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">YOLO is a family of models that looks at an image once and returns where things are and what they are. Ultralytics is the most popular Python package for using and training them, from small devices to GPUs.</p>
+      <section><h2>History</h2><p>Joseph Redmon and colleagues introduced YOLO in 2015. Redmon stopped computer vision research in 2020 over how it was being used, and other groups carried on. Ultralytics released YOLOv5 in 2020.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ultralytics</a><p>Detecting in an image; Tracking objects in video; Training on your own images</p></li></ol></section>
+      <section><h2>How it works</h2><p>The image passes through the network once, which predicts boxes and class probabilities together. Older methods examined each region separately and were far slower.</p></section>
+      <section><h2>In practice</h2><p>Start from a pretrained model and fine-tune it on your images. Varied, well-labelled pictures matter more than a bigger model. Read the licence before selling a product.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Counting cars, spotting faulty goods, security cameras, robots.</dd></div><div><dt>Avoid it when</dt><dd>Basic image processing: OpenCV.</dd></div><div><dt>Note</dt><dd>YOLO: a name several groups use. The Ultralytics versions are only one branch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast enough for live cameras</li><li>A few lines to use or train</li><li>Exports to ONNX, TensorRT and phones</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>AGPL licence; closed products must buy a commercial one</li><li>Misses small, crowded objects</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Object detection models and library</dd></div><div><dt>License</dt><dd>AGPL-3.0 or commercial</dd></div><div><dt>Technical keywords</dt><dd>bounding box, confidence, mAP, NMS, segmentation, pose, tracking, epochs, dataset yaml, export</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.ultralytics.com" target="_blank" rel="noopener">docs.ultralytics.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick YOLO (Ultralytics) when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opencv.html"><span class="code" aria-hidden="true">L<b>12</b></span><span>OpenCV</span></a></th>
+        <td data-l="Pick YOLO (Ultralytics) when">Recognising what and where things are</td><td data-l="Pick OpenCV when">Cropping, filtering, transforming, reading cameras</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ultralytics</h2>
+  <section class="lesson"><h2>Detecting in an image</h2><p>The first run downloads the model file. The <code>n</code> means the smallest size.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> ultralytics <i class="k">import</i> YOLO
+model = <i class="f">YOLO</i>(<i class="s">"yolo26n.pt"</i>)
+result = <i class="f">model</i>(<i class="s">"street.jpg"</i>)[<i class="n">0</i>]
+<i class="k">for</i> box <i class="k">in</i> result.boxes:
+    name = model.names[<i class="f">int</i>(box.cls)]
+    <i class="f">print</i>(name, <i class="f">round</i>(<i class="f">float</i>(box.conf), <i class="n">2</i>), box.xyxy[<i class="n">0</i>].<i class="f">tolist</i>())
+result.<i class="f">save</i>(<i class="s">"street-boxes.jpg"</i>)</code></pre></figure></section><section class="lesson"><h2>Tracking objects in video</h2><p>Each object keeps one <code>id</code> across frames. <code>stream=True</code> keeps memory use low.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> ultralytics <i class="k">import</i> YOLO
+model = <i class="f">YOLO</i>(<i class="s">"yolo26n.pt"</i>)
+seen = <i class="f">set</i>()
+<i class="k">for</i> result <i class="k">in</i> model.<i class="f">track</i>(<i class="s">"road.mp4"</i>, stream=<i class="k">True</i>, classes=[<i class="n">2</i>]):
+    <i class="k">if</i> result.boxes.id <i class="k">is</i> <i class="k">not</i> <i class="k">None</i>:
+        seen.<i class="f">update</i>(result.boxes.id.<i class="f">int</i>().<i class="f">tolist</i>())
+<i class="f">print</i>(<i class="s">"Cars:"</i>, <i class="f">len</i>(seen))</code></pre></figure></section><section class="lesson"><h2>Training on your own images</h2><p>Each image has a text file with its boxes and classes. The yaml file says where the images are.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>path: datasets/bottles
+train: images/train
+val: images/val
+names:
+  <i class="n">0</i>: bottle
+  <i class="n">1</i>: broken</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>yolo detect train model=yolo26n.pt data=bottles.yaml epochs=<i class="n">50</i> imgsz=<i class="n">640</i>
+yolo <i class="k">export</i> model=runs/detect/train/weights/best.pt format=onnx</code></pre></figure></section>
+      <nav class="turn"><a href="opencv.html">Previous station<b>OpenCV</b></a><a href="pytorch.html">Next station<b>PyTorch</b></a></nav></div>
+</article>
+</body>
+</html>

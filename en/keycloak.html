@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keycloak | Tech map</title>
+  <meta name="description" content="A front desk that checks badges for every app in the company.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/keycloak.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/keycloak.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/keycloak.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Keycloak | Tech map">
+  <meta property="og:description" content="A front desk that checks badges for every app in the company.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/keycloak.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Keycloak</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Keycloak</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/keycloak.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キークローク</p>
+      <p class="lead">A front desk that checks badges for every app in the company.</p>
+<p class="open-app"><a href="../?lang=en#doc-keycloak">Open this station on the tech map</a> <a href="../ga/keycloak.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Handles sign-up, login, forgotten passwords, two-factor and Google sign-in for all your apps. One login works across them (SSO). Follows OpenID Connect and SAML.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Keycloak</a><p>Trying it; What happens at login; An API checking a token</p></li></ol></section>
+      <section><h2>How it works</h2><p>The app sends people to Keycloak's login page and gets a code back, which it swaps for a signed token. It only checks the signature and never sees the password.</p></section>
+      <section><h2>In practice</h2><p>start-dev is for trials only. Use Authorization Code with PKCE for web and mobile. List exact redirect URIs, never a wildcard. Patch promptly, since it guards every app.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies with many internal apps that want accounts in house.</dd></div><div><dt>Avoid it when</dt><dd>Small apps: your framework's own login, or Supabase.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Free, with user data on your own machines</li><li>Complete enough for companies</li><li>Connects to LDAP and Active Directory</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You run and update it yourself</li><li>Many concepts and crowded settings screens</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Identity and access management server</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>realm, client, role, SSO, OpenID Connect, OAuth 2.0, SAML, access token, JWT, LDAP, passkey</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.keycloak.org/documentation" target="_blank" rel="noopener">www.keycloak.org/documentation</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Keycloak when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="auth0.html"><span class="code" aria-hidden="true">B<b>37</b></span><span>Auth0</span></a></th>
+        <td data-l="Pick Keycloak when">You run it yourself, with no per-user fee</td><td data-l="Pick Auth0 when">You want it running now and managed for you</td></tr><tr><th scope="row"><a href="vault.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>19</b></span><span>HashiCorp Vault</span></a></th>
+        <td data-l="Pick Keycloak when">Accounts for people</td><td data-l="Pick HashiCorp Vault when">Secrets for machines and apps</td></tr><tr><th scope="row"><a href="supabase.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>09</b></span><span>Supabase</span></a></th>
+        <td data-l="Pick Keycloak when">Many apps and enterprise standards</td><td data-l="Pick Supabase when">One app that also needs a database</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Keycloak</h2>
+  <section class="lesson"><h2>Trying it</h2><p>Open <code>http://localhost:8080</code> and create your own realm; don't use <code>master</code> for apps.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">8080</i>:<i class="n">8080</i> \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=change-me \
+  quay.io/keycloak/keycloak:latest start-dev</code></pre></figure></section><section class="lesson"><h2>What happens at login</h2><p>The app never touches the password.</p><figure><figcaption>Keycloak</figcaption><pre tabindex="0"><code>1. App sends the browser to Keycloak, with a random state and a PKCE challenge
+2. The user signs in on Keycloak's page
+3. Keycloak sends the browser back with a short-lived code
+4. The app swaps the code for an ID token and an access token
+5. The app calls the API with the access token
+6. The API checks signature, issuer, audience and expiry</code></pre></figure></section><section class="lesson"><h2>An API checking a token</h2><p>The public key comes from Keycloak. Check <code>issuer</code> and <code>audience</code> too, not only the signature.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> jwt
+ISSUER = <i class="s">"http://localhost:8080/realms/shop"</i>
+keys = jwt.<i class="f">PyJWKClient</i>(f<i class="s">"{ISSUER}/protocol/openid-connect/certs"</i>)
+<i class="k">def</i> <i class="f">read_token</i>(token):
+    key = keys.<i class="f">get_signing_key_from_jwt</i>(token).key
+    <i class="k">return</i> jwt.<i class="f">decode</i>(
+        token, key, algorithms=[<i class="s">"RS256"</i>], audience=<i class="s">"shop-api"</i>, issuer=ISSUER
+    )</code></pre></figure></section>
+      <nav class="turn"><a href="zapier.html">Previous station<b>Zapier</b></a><a href="auth0.html">Next station<b>Auth0</b></a></nav></div>
+</article>
+</body>
+</html>

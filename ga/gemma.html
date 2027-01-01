@@ -6,9 +6,11 @@
   <title>Gemma | Bản đồ công nghệ</title>
   <meta name="description" content="Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gemma.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gemma.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gemma.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Gemma">
+  <meta property="og:title" content="Gemma | Bản đồ công nghệ">
   <meta property="og:description" content="Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gemma.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Gemma</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemma-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェマ</p>
       <p class="lead">Các model AI nhỏ của Google, làm ra để chạy trên máy cá nhân.</p>
-<p class="open-app"><a href="../#doc-gemma">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gemma">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gemma.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dòng model open-weight của Google, nhắm vào laptop và điện thoại. Gemma 4 có các bản E2B, E4B, 12B, 26B và 31B, đọc được ảnh, giấy phép Apache-2.0.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Gemma</a><p>Chọn bản; Hỏi về ảnh; Bắt model dựa vào tài liệu</p></li></ol></section>
       <section><h2>Các đời model</h2><dl><div><dt>Gemma</dt><dd>02/2024, đời đầu.</dd></div><div><dt>Gemma 2</dt><dd>06/2024.</dd></div><div><dt>Gemma 3</dt><dd>03/2025. Bắt đầu đọc được ảnh. Dùng giấy phép riêng của Google.</dd></div><div><dt>Gemma 4</dt><dd>2026. Đổi sang giấy phép Apache-2.0.</dd></div></dl></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Gemma khi">Phải chạy offline trên máy cấu hình vừa</td><td data-l="Chọn DeepSeek khi">Việc khó, gọi qua API là được</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Gemma</h2>
-<section class="lesson"><h2>Chọn bản</h2><p>Kích thước dưới đây là của file trên Ollama. Chừa thêm 1 đến 3 GB cho context.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b     <i class="c"># from about 4.3 GB</i>
+  <section class="lesson"><h2>Chọn bản</h2><p>Kích thước dưới đây là của file trên Ollama. Chừa thêm 1 đến 3 GB cho context.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b     <i class="c"># from about 4.3 GB</i>
 ollama run gemma4:12b     <i class="c"># about 8 GB, needs a 12 GB card to be comfortable</i>
 ollama run gemma4:26b     <i class="c"># 16 GB and up</i></code></pre></figure></section><section class="lesson"><h2>Hỏi về ảnh</h2><p>Kèm đường dẫn ảnh trong câu hỏi. Hợp để mô tả, phân loại. Đọc chữ nhỏ hoặc cần chính xác thì dùng OCR riêng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run gemma4:e2b <i class="s">"What is in this photo? ./receipt.jpg"</i></code></pre></figure></section><section class="lesson"><h2>Bắt model dựa vào tài liệu</h2><p>Đưa đoạn văn bản vào và cho phép nó trả lời không biết. Cách này giảm bịa nhiều hơn là đổi sang model lớn hơn một chút.</p><figure><figcaption>Gemma</figcaption><pre tabindex="0"><code>Answer using only the text between the lines.
 If the answer is not there, reply: not in the text.

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAML | Tech map</title>
+  <meta name="description" content="A way to write settings as indented lines that people can read too.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/yaml.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/yaml.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/yaml.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="YAML | Tech map">
+  <meta property="og:description" content="A way to write settings as indented lines that people can read too.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/yaml.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">YAML</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>YAML</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/yaml/yaml-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヤムル</p>
+      <p class="lead">A way to write settings as indented lines that people can read too.</p>
+<p class="open-app"><a href="../?lang=en#doc-yaml">Open this station on the tech map</a> <a href="../ga/yaml.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Not a programming language: a human-friendly way to write data, using indentation for structure. It has comments, multi-line strings, and anchors for reusing a section. Since version 1.2, JSON files are almost always valid YAML.</p>
+      <section><h2>History</h2><p>Created from 2001 by Clark Evans, Ingy döt Net and Oren Ben-Kiki. The name stands for YAML Ain't Markup Language: it holds data rather than marking up text. Version 1.2 (2009) stopped reading yes and no as true and false, but many libraries, such as PyYAML, still follow 1.1. The latest revision is 1.2.2, from October 2021.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Writing valid YAML</a><p>Indentation and lists; The type-guessing trap; Multi-line strings</p></li><li><a class="" href="#chuong-2">Using YAML</a><p>Reusing a section; Several documents in one file; Reading untrusted files safely</p></li></ol></section>
+      <section><h2>JSON versus YAML</h2><dl><div><dt>Syntax</dt><dd>JSON uses brackets and commas. YAML uses indentation and line breaks.</dd></div><div><dt>Comments</dt><dd>JSON has none. YAML writes them after #.</dd></div><div><dt>Types</dt><dd>JSON is explicit: quotes mean a string. YAML guesses when there are no quotes.</dd></div><div><dt>Found in</dt><dd>JSON: web APIs, package.json, data sent between machines. YAML: Docker Compose, Kubernetes, GitHub Actions.</dd></div><div><dt>Common trap</dt><dd>JSON: a trailing comma. YAML: no becomes false, 3.10 becomes 3.1.</dd></div><div><dt>Relationship</dt><dd>YAML 1.2 was designed to read JSON as well; JSON parsers can't read YAML.</dd></div></dl></section><section><h2>Other data formats</h2><dl><div><dt>XML</dt><dd>Uses tags like HTML. Still common in Android, Maven, Office files and banking systems.</dd></div><div><dt>TOML</dt><dd>Settings as name = value, with date types. Cargo.toml, pyproject.toml.</dd></div><div><dt>CSV</dt><dd>Tables as text, one row per line. Opens in Excel, but records no types.</dd></div><div><dt>Protocol Buffers</dt><dd>A binary format with types declared up front, smaller and faster than JSON. Used by gRPC.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The parser uses leading spaces to decide what belongs inside what, and a dash marks a list item. Unquoted values have their type guessed: numbers, true, false, null, and otherwise strings.</p></section>
+      <section><h2>In practice</h2><p>Indent with spaces; YAML forbids tabs. Quote version numbers, codes with leading zeros, and the words yes, no, on and off. Run yamllint in CI. Read files from unknown sources with a safe function such as yaml.safe_load.</p></section>
+      <section><h2>Example</h2><figure><figcaption>compose.yaml</figcaption><pre tabindex="0"><code>services:
+  web:
+    image: nginx:<i class="n">1.29</i>   <i class="c"># comment</i>
+    ports:
+      - <i class="s">"8080:80"</i>
+    environment:
+      DEBUG: <i class="s">"false"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>CI/CD, container and infrastructure settings written by hand.</dd></div><div><dt>Avoid it when</dt><dd>Exchanging data between programs: JSON is faster and stricter.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy to read, with comments</li><li>Neat multi-line strings, handy for embedding scripts</li><li>Used by Docker Compose, Kubernetes and GitHub Actions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Wrong indentation breaks the file or changes its meaning</li><li>Guesses types: no may become false</li><li>A long spec that libraries interpret slightly differently</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Data format for configuration files</dd></div><div><dt>License</dt><dd>Open standard (YAML 1.2.2)</dd></div><div><dt>Technical keywords</dt><dd>mapping, sequence, scalar, indentation, anchor, alias, block scalar, safe_load, yamllint</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://yaml.org" target="_blank" rel="noopener">yaml.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="openapi.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>14</b></span><span>OpenAPI (Swagger)</span></a><a href="gitlab.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a><a href="helm.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>10</b></span><span>Helm</span></a><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a><a href="github-actions.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a><a href="ansible.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>18</b></span><span>Ansible</span></a><a href="prometheus.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use YAML to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="markdown.html"><span class="code" aria-hidden="true">N<b>32</b></span><span>Markdown</span></a></th>
+        <td data-l="Use YAML to">Record details at the top of the file: title, date, tags</td><td data-l="Use Markdown to">Write the content people read</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick YAML when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="json.html"><span class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></th>
+        <td data-l="Pick YAML when">Written and read by people: settings that need comments and multi-line strings</td><td data-l="Pick JSON when">Machine to machine: APIs and stored data that must be strict and fast</td></tr><tr><th scope="row"><a href="toml.html"><span class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></th>
+        <td data-l="Pick YAML when">The tool requires YAML, or the data is deeply nested</td><td data-l="Pick TOML when">Settings are fairly flat and you want no indentation or type-guessing traps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Writing valid YAML</h2>
+  <section class="lesson"><h2>Indentation and lists</h2><p>Children are indented with spaces, usually 2; tabs are not allowed. List items start with a dash. A colon must be followed by a space.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>name: web          <i class="c"># comment</i>
+ports:
+  - <i class="n">80</i>
+  - <i class="n">443</i>
+env:
+  DEBUG: <i class="k">false</i></code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"name"</i>: <i class="s">"web"</i>, <i class="s">"ports"</i>: [<i class="n">80</i>, <i class="n">443</i>], <i class="s">"env"</i>: {<i class="s">"DEBUG"</i>: <i class="k">false</i>}}</code></pre></figure></section><section class="lesson"><h2>The type-guessing trap</h2><p>Unquoted values have their type guessed. PyYAML follows version 1.1, so <code>no</code> becomes <code>False</code>, <code>012</code> is read as octal and <code>22:30</code> becomes a number. Quote versions, codes and times.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+text = <i class="s">"""
+country: no
+version: 3.10
+code: 012
+time: 22:30
+safe: "no"
+"""</i>
+<i class="k">for</i> key, value <i class="k">in</i> yaml.<i class="f">safe_load</i>(text).<i class="f">items</i>():
+    <i class="f">print</i>(key, <i class="f">repr</i>(value))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>country False
+version 3.1
+code 10
+time 1350
+safe 'no'</samp></pre></figure></section><section class="lesson"><h2>Multi-line strings</h2><p><code>|</code> keeps line breaks, good for scripts. <code>></code> joins the lines into one long sentence.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>run: |
+  npm ci
+  npm test
+note: >
+  one long
+  sentence</code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"run"</i>: <i class="s">"npm ci\nnpm test\n"</i>, <i class="s">"note"</i>: <i class="s">"one long sentence\n"</i>}</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Using YAML</h2>
+  <section class="lesson"><h2>Reusing a section</h2><p><code>&amp;base</code> names a section, <code>*base</code> reuses it, and <code>&lt;&lt;</code> merges it so you can override fields. <code>&lt;&lt;</code> is an extension that not every tool understands, so test it first.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>base: &amp;base
+  image: node:<i class="n">24</i>
+  retries: <i class="n">2</i>
+test:
+  &lt;&lt;: *base
+  retries: <i class="n">5</i></code></pre></figure><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>{<i class="s">"base"</i>: {<i class="s">"image"</i>: <i class="s">"node:24"</i>, <i class="s">"retries"</i>: <i class="n">2</i>},
+ <i class="s">"test"</i>: {<i class="s">"image"</i>: <i class="s">"node:24"</i>, <i class="s">"retries"</i>: <i class="n">5</i>}}</code></pre></figure></section><section class="lesson"><h2>Several documents in one file</h2><p>A <code>---</code> line separates two documents. Kubernetes uses this to declare several resources in one file, and <code>safe_load_all</code> reads them one by one.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+text = <i class="s">"""
+kind: Service
+---
+kind: Deployment
+"""</i>
+<i class="k">for</i> doc <i class="k">in</i> yaml.<i class="f">safe_load_all</i>(text):
+    <i class="f">print</i>(doc[<i class="s">"kind"</i>])</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Service
+Deployment</samp></pre></figure></section><section class="lesson"><h2>Reading untrusted files safely</h2><p>YAML tags can create language objects, so an unsafe loader may run foreign code. <code>safe_load</code> accepts plain data types only and raises an error on such tags.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code><i class="k">import</i> yaml
+<i class="k">try</i>:
+    yaml.<i class="f">safe_load</i>(<i class="s">"!!python/object/apply:os.getcwd []"</i>)
+<i class="k">except</i> yaml.YAMLError <i class="k">as</i> error:
+    <i class="f">print</i>(<i class="s">"blocked:"</i>, <i class="f">type</i>(error).__name__)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>blocked: ConstructorError</samp></pre></figure></section>
+      <nav class="turn"><a href="json.html">Previous station<b>JSON</b></a><a href="toml.html">Next station<b>TOML</b></a></nav></div>
+</article>
+</body>
+</html>

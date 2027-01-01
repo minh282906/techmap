@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Studio | Tech map</title>
+  <meta name="description" content="Make games that people play inside Roblox.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/roblox.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/roblox.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/roblox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Roblox Studio | Tech map">
+  <meta property="og:description" content="Make games that people play inside Roblox.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/roblox.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">Roblox Studio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Roblox Studio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/robloxstudio.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロブロックススタジオ</p>
+      <p class="lead">Make games that people play inside Roblox.</p>
+<p class="open-app"><a href="../?lang=en#doc-roblox">Open this station on the tech map</a> <a href="../ga/roblox.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A free 3D editor scripted in Luau. Roblox handles server hosting, multiplayer, payments and distribution.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Roblox Studio</a><p>Server and client; RemoteEvents; Saving data</p></li></ol></section>
+      <section><h2>How it works</h2><p>Scripts run on the server and LocalScripts on the client, communicating through RemoteEvents. Objects in Workspace replicate to clients.</p></section>
+      <section><h2>In practice</h2><p>Never trust RemoteEvent data; validate it on the server. Wrap DataStore calls in pcall, since they can fail or be rate-limited.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Social games for younger players and learning game development.</dd></div><div><dt>Avoid it when</dt><dd>Standalone games for Steam or consoles.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Multiplayer and hosting included</li><li>Very large young audience</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Locked into the Roblox platform</li><li>Low revenue share</li><li>Limited graphics</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Game creation tool for Roblox</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Technical keywords</dt><dd>Luau, DataStore, RemoteEvent, server authority, experience</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://create.roblox.com" target="_blank" rel="noopener">create.roblox.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="lua.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>08</b></span><span>Lua</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Roblox Studio when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Pick Roblox Studio when">You want players, servers and multiplayer provided</td><td data-l="Pick Unity when">You want to publish independently on Steam, consoles or mobile</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick Roblox Studio when">You make social games for an existing player base</td><td data-l="Pick Godot when">You want full ownership of the game and where it ships</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Roblox Studio</h2>
+  <section class="lesson"><h2>Server and client</h2><p>A <code>Script</code> runs on the server and a <code>LocalScript</code> on the player's device. Compute anything important, such as money and damage, on the server, since clients can be modified.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code><i class="c">-- ServerScriptService/Coins.server.lua</i>
+local <i class="t">Players</i> = game:<i class="f">GetService</i>(<i class="s">"Players"</i>)
+<i class="t">Players</i>.<i class="t">PlayerAdded</i>:<i class="f">Connect</i>(<i class="f">function</i>(player)
+	local stats = <i class="t">Instance</i>.<i class="f">new</i>(<i class="s">"Folder"</i>)
+	stats.<i class="t">Name</i> = <i class="s">"leaderstats"</i>
+	local coins = <i class="t">Instance</i>.<i class="f">new</i>(<i class="s">"IntValue"</i>)
+	coins.<i class="t">Name</i> = <i class="s">"Coins"</i>
+	coins.<i class="t">Parent</i> = stats
+	stats.<i class="t">Parent</i> = player
+end)</code></pre></figure></section><section class="lesson"><h2>RemoteEvents</h2><p>Clients send requests through a <code>RemoteEvent</code>, and the server validates before acting. The first server argument is always the player, filled in by Roblox and safe to trust.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code>local buy = game.<i class="t">ReplicatedStorage</i>.<i class="t">BuyItem</i>
+local PRICE = { sword = <i class="n">100</i> }
+buy.<i class="t">OnServerEvent</i>:<i class="f">Connect</i>(<i class="f">function</i>(player, item)
+	local price = PRICE[item]
+	local coins = player.leaderstats.<i class="t">Coins</i>
+	<i class="k">if</i> price <i class="k">and</i> coins.<i class="t">Value</i> >= price then
+		coins.<i class="t">Value</i> -= price
+	end
+end)</code></pre></figure></section><section class="lesson"><h2>Saving data</h2><p><code>DataStoreService</code> calls can fail, so wrap them in <code>pcall</code>. Prefer <code>UpdateAsync</code> to <code>SetAsync</code> so you don't overwrite another server's data.</p><figure><figcaption>Roblox Studio</figcaption><pre tabindex="0"><code>local store = game:<i class="f">GetService</i>(<i class="s">"DataStoreService"</i>):<i class="f">GetDataStore</i>(<i class="s">"Coins"</i>)
+local <i class="k">function</i> <i class="f">save</i>(player)
+	local ok, err = <i class="f">pcall</i>(<i class="f">function</i>()
+		store:<i class="f">UpdateAsync</i>(<i class="s">"p_"</i> .. player.<i class="t">UserId</i>, <i class="f">function</i>() <i class="k">return</i> player.leaderstats.<i class="t">Coins</i>.<i class="t">Value</i> end)
+	end)
+	<i class="k">if</i> <i class="k">not</i> ok then <i class="f">warn</i>(err) end
+end
+game.<i class="t">Players</i>.<i class="t">PlayerRemoving</i>:<i class="f">Connect</i>(save)</code></pre></figure></section>
+      <nav class="turn"><a href="gamemaker.html">Previous station<b>GameMaker</b></a><a href="phaser.html">Next station<b>Phaser</b></a></nav></div>
+</article>
+</body>
+</html>

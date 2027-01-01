@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dbt | Tech map</title>
+  <meta name="description" content="A recipe book that turns raw data into clean tables for reports.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/dbt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/dbt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/dbt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="dbt | Tech map">
+  <meta property="og:description" content="A recipe book that turns raw data into clean tables for reports.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/dbt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">dbt</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>dbt</h1></div>
+      <p class="kana" lang="ja">ディービーティー</p>
+      <p class="lead">A recipe book that turns raw data into clean tables for reports.</p>
+<p class="open-app"><a href="../?lang=en#doc-dbt">Open this station on the tech map</a> <a href="../ga/dbt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write each table as a SELECT, and dbt handles the order, tests and documentation. The data stays in a warehouse such as Snowflake, BigQuery or PostgreSQL.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using dbt</a><p>One table, one SELECT; Declaring sources and tests; Running</p></li></ol></section>
+      <section><h2>How it works</h2><p>The ref function tells dbt which table depends on which, and it works out the order. Each SELECT is wrapped in a create-table or view command and sent to the warehouse.</p></section>
+      <section><h2>In practice</h2><p>Keep clear layers: staging tidies column names, marts serve reports. Put unique and not_null tests on every key. Use incremental only when a table is really large.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Analytics teams with a warehouse and many report tables.</dd></div><div><dt>Avoid it when</dt><dd>One or two reports: a database view is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>All you need is SQL</li><li>Tests and docs travel with each table</li><li>Shows which table comes from which</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Only transforms; something else must bring the data in</li><li>Jinja mixed into SQL gets messy</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>SQL transformation tool (ELT)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>model, ref, source, materialization, incremental, snapshot, macro, Jinja, data test, seed, lineage</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.getdbt.com" target="_blank" rel="noopener">docs.getdbt.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="sql.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>19</b></span><span>SQL</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick dbt when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spark.html"><span class="code" aria-hidden="true">D<b>20</b></span><span>Apache Spark</span></a></th>
+        <td data-l="Pick dbt when">Data is already in a warehouse and you know SQL</td><td data-l="Pick Apache Spark when">Raw data is huge and needs code</td></tr><tr><th scope="row"><a href="airflow.html"><span class="code" aria-hidden="true">D<b>21</b></span><span>Apache Airflow</span></a></th>
+        <td data-l="Pick dbt when">You write transformations in SQL</td><td data-l="Pick Apache Airflow when">You schedule and connect all kinds of jobs</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using dbt</h2>
+  <section class="lesson"><h2>One table, one SELECT</h2><p><code>source</code> points at raw tables and <code>ref</code> at other dbt tables. Avoid writing table names directly.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="c">-- models/staging/stg_orders.sql</i>
+<i class="k">SELECT</i>
+  id AS order_id,
+  customer_id,
+  total,
+  <i class="f">CAST</i>(created_at AS DATE) AS order_date
+<i class="k">FROM</i> {{ <i class="f">source</i>(<i class="s">'shop'</i>, <i class="s">'orders'</i>) }}
+<i class="k">WHERE</i> total > <i class="n">0</i></code></pre></figure><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="c">-- models/marts/daily_sales.sql</i>
+{{ <i class="f">config</i>(materialized=<i class="s">'table'</i>) }}
+<i class="k">SELECT</i> order_date, <i class="f">SUM</i>(total) AS revenue
+<i class="k">FROM</i> {{ <i class="f">ref</i>(<i class="s">'stg_orders'</i>) }}
+<i class="k">GROUP</i> <i class="k">BY</i> order_date</code></pre></figure></section><section class="lesson"><h2>Declaring sources and tests</h2><p>dbt builds checks from this file and reports failures during the build.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>sources:
+  - name: shop
+    tables:
+      - name: orders
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null</code></pre></figure></section><section class="lesson"><h2>Running</h2><p><code>build</code> creates tables and tests them. The <code>+</code> also takes every table upstream.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dbt debug
+dbt build
+dbt build --select +daily_sales
+dbt docs generate</code></pre></figure></section>
+      <nav class="turn"><a href="airflow.html">Previous station<b>Apache Airflow</b></a></nav></div>
+</article>
+</body>
+</html>

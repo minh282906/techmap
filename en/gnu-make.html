@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNU Make | Tech map</title>
+  <meta name="description" content="Write your build commands in one file, then type make to run them.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gnu-make.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gnu-make.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gnu-make.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GNU Make | Tech map">
+  <meta property="og:description" content="Write your build commands in one file, then type make to run them.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gnu-make.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">GNU Make</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GNU Make</h1></div>
+      <p class="kana" lang="ja">グニュー・メイク</p>
+      <p class="lead">Write your build commands in one file, then type make to run them.</p>
+<p class="open-app"><a href="../?lang=en#doc-gnu-make">Open this station on the tech map</a> <a href="../ga/gnu-make.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">You declare which files are made from which, and with what command; make reruns only what changed. A long-standing tool on Linux and Unix, best suited to C and also handy for collecting a project's commands.</p>
+      <section><h2>History</h2><p>Stuart Feldman wrote the first Make in 1976 at Bell Labs, after a colleague spent a morning debugging a program that simply hadn't been rebuilt. GNU Make is the GNU project's version, written by Richard Stallman and Roland McGrath, and the most widely used today.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GNU Make</a><p>Target, source, command; Collecting project commands; Building a C program; Running and previewing</p></li></ol></section>
+      <section><h2>How it works</h2><p>make compares the modification time of a target with the files it depends on: if a source is newer, the command runs again. Each command line runs in its own shell, so cd on one line doesn't affect the next.</p></section>
+      <section><h2>In practice</h2><p>Declare .PHONY for targets that aren't files, such as test and clean. Run make -j to build in parallel. For C, use the -MMD -MP flags so the compiler records header dependencies for you.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Makefile</figcaption><pre tabindex="0"><code>CFLAGS = -<i class="t">Wall</i> -O2
+shop: main.o cart.o
+	$(CC) -o $@ $^
+.PHONY: clean
+clean:
+	rm -f shop *.o</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Small C projects on Linux, and collecting a project's common commands.</dd></div><div><dt>Avoid it when</dt><dd>C++ on several operating systems: CMake. JavaScript: scripts in package.json.</dd></div><div><dt>Note</dt><dd>Make (make.com): a workflow automation service; only the name is the same. CMake: generates Makefiles or other build files.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Easy to install on almost any Linux machine</li><li>Rebuilds only what changed</li><li>Turns long commands into make test or make run</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Recipes must be indented with tabs or it fails</li><li>Commands often only work on Linux and macOS</li><li>You declare dependencies yourself; a missing one gives wrong builds</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Build automation tool</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Technical keywords</dt><dd>Makefile, target, prerequisite, recipe, phony target, pattern rule, automatic variable, make -j</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.gnu.org/software/make/manual/" target="_blank" rel="noopener">www.gnu.org/software/make/manual/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GNU Make when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cmake.html"><span class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Pick GNU Make when">A small Linux project, or a place to collect common commands</td><td data-l="Pick CMake when">C++ on several operating systems and IDEs</td></tr><tr><th scope="row"><a href="turborepo.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a></th>
+        <td data-l="Pick GNU Make when">Small jobs in any language</td><td data-l="Pick Turborepo when">JavaScript monorepos with caching</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GNU Make</h2>
+  <section class="lesson"><h2>Target, source, command</h2><p>The first line says <code>greeting.txt</code> is made from <code>name.txt</code>. Command lines must start with a Tab. On the second run nothing has changed, so make does nothing.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>greeting.txt: name.txt
+	echo <i class="t">Hello</i> > greeting.txt
+	cat name.txt >> greeting.txt</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>$ make
+echo Hello > greeting.txt
+cat name.txt >> greeting.txt
+$ make
+make: 'greeting.txt' is up to date.</samp></pre></figure></section><section class="lesson"><h2>Collecting project commands</h2><p><code>.PHONY</code> says these are task names, not files, so the command still runs if a folder called <code>test</code> exists. Newcomers only need to remember <code>make test</code>.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>.PHONY: run test clean
+run:
+	python app.py
+test:
+	python -m pytest -q
+clean:
+	rm -rf build</code></pre></figure></section><section class="lesson"><h2>Building a C program</h2><p><code>%.o: %.c</code> is one rule for every <code>.c</code> file. <code>$@</code> is the target, <code>$&lt;</code> the first source and <code>$^</code> all sources. <code>-MMD -MP</code> records headers, so editing one rebuilds the right files.</p><figure><figcaption>GNU Make</figcaption><pre tabindex="0"><code>CC = gcc
+CFLAGS = -<i class="t">Wall</i> -<i class="t">Wextra</i> -O2 -MMD -MP
+OBJ = main.o cart.o
+shop: $(OBJ)
+	$(CC) -o $@ $^
+%.o: %.c
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+-include $(OBJ:.o=.d)</code></pre></figure></section><section class="lesson"><h2>Running and previewing</h2><p><code>-n</code> prints commands without running them, useful for an unfamiliar Makefile. <code>-j</code> runs in parallel and <code>-B</code> rebuilds everything.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>make -n shop
+make -j4 shop
+make -B shop</code></pre></figure></section>
+      <nav class="turn"><a href="cmake.html">Previous station<b>CMake</b></a><a href="eslint.html">Next station<b>ESLint</b></a></nav></div>
+</article>
+</body>
+</html>

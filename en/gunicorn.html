@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gunicorn | Tech map</title>
+  <meta name="description" content="The doorman for a Python app.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gunicorn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gunicorn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gunicorn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gunicorn | Tech map">
+  <meta property="og:description" content="The doorman for a Python app.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gunicorn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Gunicorn</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gunicorn</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/gunicorn.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ガニコーン</p>
+      <p class="lead">The doorman for a Python app.</p>
+<p class="open-app"><a href="../?lang=en#doc-gunicorn">Open this station on the tech map</a> <a href="../ga/gunicorn.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Flask and Django are only code. Gunicorn takes the requests and calls that code, sharing work among several processes. It usually sits behind Nginx.</p>
+      <section><h2>History</h2><p>Benoît Chesneau wrote it in 2010, inspired by Ruby's Unicorn. The name is short for Green Unicorn.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Gunicorn</a><p>Running an app; Starting with the server; Behind Nginx</p></li></ol></section>
+      <section><h2>How it works</h2><p>The master process loads settings and starts several workers, each taking requests. A worker stuck past the timeout is stopped and replaced.</p></section>
+      <section><h2>In practice</h2><p>Start with twice your CPU cores plus one workers, then measure. Listen only on 127.0.0.1 or a socket and let Nginx face visitors. Never use Flask's built-in server in production.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Putting Django or Flask into production.</dd></div><div><dt>Avoid it when</dt><dd>Async apps such as FastAPI: Uvicorn.</dd></div><div><dt>Note</dt><dd>WSGI is the standard linking servers and Python apps. ASGI is its async version, which Uvicorn uses.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Little configuration, very stable</li><li>Runs any WSGI app</li><li>Restarts processes that die</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't run on Windows</li><li>Needs Nginx for files and HTTPS</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python WSGI HTTP server</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>WSGI, worker, pre-fork, sync, gthread, timeout, bind, graceful reload, systemd, Uvicorn</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://gunicorn.org" target="_blank" rel="noopener">gunicorn.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Gunicorn when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Pick Gunicorn when">Python apps</td><td data-l="Pick Apache Tomcat when">Java apps</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick Gunicorn when">Running Python code</td><td data-l="Pick Nginx when">Facing visitors, serving files, HTTPS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Gunicorn</h2>
+  <section class="lesson"><h2>Running an app</h2><p><code>app:app</code> means the file <code>app.py</code> and the variable <code>app</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install gunicorn
+gunicorn app:app --workers <i class="n">3</i> --bind <i class="n">127.0.0.1</i>:<i class="n">8000</i>
+<i class="c"># Django</i>
+gunicorn mysite.wsgi:application --workers <i class="n">3</i></code></pre></figure></section><section class="lesson"><h2>Starting with the server</h2><p>With systemd, the app returns after a reboot.</p><figure><figcaption>Gunicorn</figcaption><pre tabindex="0"><code># /etc/systemd/system/shop.service
+[Unit]
+Description=Shop
+After=network.target
+[Service]
+User=deploy
+WorkingDirectory=/srv/shop
+EnvironmentFile=/srv/shop/.env
+ExecStart=/srv/shop/.venv/bin/gunicorn app:app --workers 3 --bind 127.0.0.1:8000
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo systemctl daemon-reload
+sudo systemctl enable --now shop
+journalctl -u shop -f</code></pre></figure></section><section class="lesson"><h2>Behind Nginx</h2><p>Nginx handles static files and HTTPS and passes the rest on.</p><figure><figcaption>Gunicorn</figcaption><pre tabindex="0"><code>server {
+    listen 80;
+    server_name shop.example.com;
+    location /static/ { alias /srv/shop/static/; }
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="tomcat.html">Previous station<b>Apache Tomcat</b></a><a href="traefik.html">Next station<b>Traefik</b></a></nav></div>
+</article>
+</body>
+</html>

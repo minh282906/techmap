@@ -6,9 +6,11 @@
   <title>Hugging Face | Bản đồ công nghệ</title>
   <meta name="description" content="Kho tải model AI và dữ liệu có sẵn, giống GitHub của AI.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/huggingface.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/huggingface.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/huggingface.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Hugging Face">
+  <meta property="og:title" content="Hugging Face | Bản đồ công nghệ">
   <meta property="og:description" content="Kho tải model AI và dữ liệu có sẵn, giống GitHub của AI.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/huggingface.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Hugging Face</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/huggingface/huggingface-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ハギングフェイス</p>
       <p class="lead">Kho tải model AI và dữ liệu có sẵn, giống GitHub của AI.</p>
-<p class="open-app"><a href="../#doc-huggingface">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-huggingface">Mở ga này trên bản đồ công nghệ</a> <a href="../en/huggingface.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hub chứa model, dataset và demo (Spaces), dùng như Git. Các thư viện Transformers, Datasets, Diffusers, PEFT tải và chạy model trong vài dòng.</p>
       <section><h2>Lịch sử</h2><p>Thành lập năm 2016 để làm chatbot cho thiếu niên, tên lấy từ emoji ôm. Năm 2018 nhóm phát hành bản PyTorch của BERT, thứ sau này thành thư viện Transformers, rồi chuyển hẳn sang làm nền tảng chia sẻ model.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Hub</a><p>Tìm và tải model; Đọc tên model</p></li><li><a class="" href="#chuong-2">Transformers</a><p>pipeline; Tokenizer; AutoModel; Chạy LLM; Embedding và tìm kiếm</p></li><li><a class="" href="#chuong-3">Huấn luyện</a><p>Datasets; Fine-tune với Trainer; LoRA và QLoRA</p></li><li><a class="" href="#chuong-4">Ảnh và triển khai</a><p>Tạo ảnh với Diffusers; Phục vụ nhiều người dùng; Demo với Gradio và Spaces</p></li></ol></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn Hugging Face khi">Tải, chạy hoặc fine-tune chính model đó</td><td data-l="Chọn LangChain khi">Ghép model có sẵn với tool, tài liệu thành ứng dụng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Hub</h2>
-<section class="lesson"><h2>Tìm và tải model</h2><p>Hub là kho Git chứa model, dataset và demo (Spaces). Đọc model card trước: giấy phép, dữ liệu huấn luyện, giới hạn. File tải về nằm trong cache <code>~/.cache/huggingface</code>. Model bị khóa (gated) phải chấp nhận điều khoản trên web trước.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install -U transformers datasets accelerate
+  <section class="lesson"><h2>Tìm và tải model</h2><p>Hub là kho Git chứa model, dataset và demo (Spaces). Đọc model card trước: giấy phép, dữ liệu huấn luyện, giới hạn. File tải về nằm trong cache <code>~/.cache/huggingface</code>. Model bị khóa (gated) phải chấp nhận điều khoản trên web trước.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install -U transformers datasets accelerate
 hf auth login
 hf download openai/whisper-tiny
 hf cache ls</code></pre></figure></section><section class="lesson"><h2>Đọc tên model</h2><p>Dạng <code>tổ-chức/tên</code>. <code>7B</code> là 7 tỉ tham số. <code>Instruct</code> hoặc <code>it</code> đã được dạy làm theo yêu cầu, <code>base</code> thì chỉ viết tiếp chữ. <code>GGUF</code> dành cho llama.cpp và Ollama, <code>AWQ</code>, <code>GPTQ</code> là bản đã lượng tử hóa. VRAM cần khoảng 2 GB cho mỗi tỉ tham số ở 16 bit, khoảng 0,6 GB ở 4 bit.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> huggingface_hub <i class="k">import</i> <i class="t">HfApi</i>, hf_hub_download
@@ -57,7 +59,7 @@ hf cache ls</code></pre></figure></section><section class="lesson"><h2>Đọc t�
     <i class="f">print</i>(m.id, m.downloads)
 path = <i class="f">hf_hub_download</i>(<i class="s">"openai/whisper-tiny"</i>, <i class="s">"config.json"</i>, revision=<i class="s">"main"</i>)</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Transformers</h2>
-<section class="lesson"><h2>pipeline</h2><p>Cách nhanh nhất để dùng model: chọn việc, chọn model, đưa dữ liệu vào. Luôn ghi rõ tên model, vì bản mặc định có thể thay đổi.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> transformers <i class="k">import</i> pipeline
+  <section class="lesson"><h2>pipeline</h2><p>Cách nhanh nhất để dùng model: chọn việc, chọn model, đưa dữ liệu vào. Luôn ghi rõ tên model, vì bản mặc định có thể thay đổi.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> transformers <i class="k">import</i> pipeline
 mood = <i class="f">pipeline</i>(<i class="s">"sentiment-analysis"</i>, model=<i class="s">"distilbert/distilbert-base-uncased-finetuned-sst-2-english"</i>)
 <i class="f">print</i>(<i class="f">mood</i>([<i class="s">"I love this"</i>, <i class="s">"This is broken"</i>]))
 listen = <i class="f">pipeline</i>(<i class="s">"automatic-speech-recognition"</i>, model=<i class="s">"openai/whisper-tiny"</i>)
@@ -91,7 +93,7 @@ docs = [<i class="s">"Cách đổi mật khẩu"</i>, <i class="s">"Giờ mở c
 scores = model.<i class="f">similarity</i>(model.<i class="f">encode</i>(<i class="s">"quên password"</i>), model.<i class="f">encode</i>(docs))[<i class="n">0</i>]
 <i class="f">print</i>(docs[scores.<i class="f">argmax</i>().<i class="f">item</i>()])</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Huấn luyện</h2>
-<section class="lesson"><h2>Datasets</h2><p>Đọc dữ liệu từ Hub, CSV, JSON hoặc Parquet mà không nạp hết vào RAM. <code>map</code> xử lý theo batch và lưu cache. <code>streaming=True</code> đọc dần bộ dữ liệu khổng lồ.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> datasets <i class="k">import</i> load_dataset
+  <section class="lesson"><h2>Datasets</h2><p>Đọc dữ liệu từ Hub, CSV, JSON hoặc Parquet mà không nạp hết vào RAM. <code>map</code> xử lý theo batch và lưu cache. <code>streaming=True</code> đọc dần bộ dữ liệu khổng lồ.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> datasets <i class="k">import</i> load_dataset
 data = <i class="f">load_dataset</i>(<i class="s">"csv"</i>, data_files=<i class="s">"reviews.csv"</i>)[<i class="s">"train"</i>].<i class="f">train_test_split</i>(test_size=<i class="n">0.1</i>, seed=<i class="n">42</i>)
 data = data.<i class="f">map</i>(<i class="k">lambda</i> rows: <i class="f">tok</i>(rows[<i class="s">"text"</i>], truncation=<i class="k">True</i>, max_length=<i class="n">256</i>), batched=<i class="k">True</i>)
 <i class="f">print</i>(data[<i class="s">"train"</i>][<i class="n">0</i>].<i class="f">keys</i>())</code></pre></figure></section><section class="lesson"><h2>Fine-tune với Trainer</h2><p>Bắt đầu từ model đã huấn luyện, dạy thêm trên dữ liệu của bạn với learning rate nhỏ. Vài nghìn mẫu sạch thường đủ cho bài phân loại.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">from</i> transformers <i class="k">import</i> <i class="t">AutoModelForSequenceClassification</i>, <i class="t">DataCollatorWithPadding</i>, <i class="t">Trainer</i>, <i class="t">TrainingArguments</i>
@@ -117,7 +119,7 @@ model = <i class="f">get_peft_model</i>(model, <i class="f">LoraConfig</i>(r=<i 
                                          target_modules=[<i class="s">"q_proj"</i>, <i class="s">"v_proj"</i>], task_type=<i class="s">"CAUSAL_LM"</i>))
 model.<i class="f">print_trainable_parameters</i>()</code></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Ảnh và triển khai</h2>
-<section class="lesson"><h2>Tạo ảnh với Diffusers</h2><p>Model diffusion bắt đầu từ nhiễu rồi khử dần theo mô tả. Nhiều bước hơn thì chi tiết hơn nhưng chậm hơn. Cố định seed để ra lại cùng một ảnh.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+  <section class="lesson"><h2>Tạo ảnh với Diffusers</h2><p>Model diffusion bắt đầu từ nhiễu rồi khử dần theo mô tả. Nhiều bước hơn thì chi tiết hơn nhưng chậm hơn. Cố định seed để ra lại cùng một ảnh.</p><figure><figcaption>Hugging Face</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 <i class="k">from</i> diffusers <i class="k">import</i> <i class="t">AutoPipelineForText2Image</i>
 pipe = <i class="t">AutoPipelineForText2Image</i>.<i class="f">from_pretrained</i>(<i class="s">"stabilityai/sdxl-turbo"</i>, torch_dtype=torch.float16, variant=<i class="s">"fp16"</i>)
 pipe.<i class="f">enable_model_cpu_offload</i>()           <i class="c"># for GPUs with little VRAM</i>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROCm | Tech map</title>
+  <meta name="description" content="Lets AMD cards do calculations and run AI, as CUDA does for NVIDIA cards.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rocm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rocm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rocm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ROCm | Tech map">
+  <meta property="og:description" content="Lets AMD cards do calculations and run AI, as CUDA does for NVIDIA cards.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rocm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">ROCm</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ROCm</h1><img class="logo" src="../icons/rocm.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロックエム</p>
+      <p class="lead">Lets AMD cards do calculations and run AI, as CUDA does for NVIDIA cards.</p>
+<p class="open-app"><a href="../?lang=en#doc-rocm">Open this station on the tech map</a> <a href="../ga/rocm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Plays CUDA's role for AMD GPUs, and is open source. Includes compilers, a runtime and the HIP language, which looks much like CUDA C++. PyTorch has a separate ROCm build, so Python code stays almost the same.</p>
+      <section><h2>History</h2><p>AMD released it in 2016 as an open computing platform to answer CUDA. The name first stood for Radeon Open Compute; AMD now uses ROCm simply as a name. As demand for AI GPUs grew, PyTorch gained official ROCm builds.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ROCm</a><p>Checking the GPU; PyTorch on an AMD GPU; A first HIP kernel; Porting from CUDA</p></li></ol></section>
+      <section><h2>Which software for which chip</h2><dl><div><dt>NVIDIA GPU</dt><dd>CUDA for writing and training, cuDNN underneath, TensorRT for the fastest inference.</dd></div><div><dt>AMD GPU</dt><dd>ROCm, with code written in HIP.</dd></div><div><dt>Intel chips</dt><dd>OpenVINO to run models on CPU, GPU and NPU. oneAPI to write compute code.</dd></div><div><dt>Macs with Apple chips</dt><dd>Metal for GPU code, MLX and Core ML for AI.</dd></div><div><dt>Several makers at once</dt><dd>ONNX Runtime runs one file on many chips. Vulkan and WebGPU cover graphics and general compute.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>A HIP program copies data from RAM to VRAM and sends a kernel to run in parallel on the GPU, just as CUDA does, with the cuda prefix changed to hip. PyTorch's ROCm build keeps the name torch.cuda so existing code needs no edits.</p></section>
+      <section><h2>In practice</h2><p>Check the supported GPU and operating system tables before buying a card. Use a Docker image with ROCm included to avoid version mismatches. To port CUDA code, run HIPIFY first, fix the rest by hand, then measure speed again.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Training and running models on AMD Instinct and Radeon GPUs.</dd></div><div><dt>Avoid it when</dt><dd>NVIDIA GPU: CUDA. Just running an LLM on your own computer: Ollama, LM Studio.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open source, with no NVIDIA lock-in</li><li>PyTorch code runs again with almost no changes</li><li>HIPIFY translates most CUDA code to HIP</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not every AMD GPU is supported</li><li>Linux support is more complete than Windows</li><li>Some libraries are written for CUDA only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>GPU computing platform by AMD</dd></div><div><dt>License</dt><dd>Open source (mostly MIT)</dd></div><div><dt>Technical keywords</dt><dd>HIP, HIPIFY, hipcc, rocm-smi, amd-smi, Instinct, Radeon, VRAM, CUDA</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rocm.docs.amd.com" target="_blank" rel="noopener">rocm.docs.amd.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ROCm when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cuda.html"><span class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a></th>
+        <td data-l="Pick ROCm when">You have an AMD GPU and want an open-source platform</td><td data-l="Pick CUDA when">You have an NVIDIA GPU and need every library to work</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ROCm</h2>
+  <section class="lesson"><h2>Checking the GPU</h2><p>First check your GPU against AMD's support table, since unlisted cards may not work. <code>amd-smi</code> shows the GPU, driver and VRAM in use, much like <code>nvidia-smi</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>amd-smi list          <i class="c"># detected GPUs</i>
+amd-smi monitor       <i class="c"># live load, VRAM, temperature</i>
+rocminfo              <i class="c"># architecture name, such as gfx1201</i></code></pre></figure></section><section class="lesson"><h2>PyTorch on an AMD GPU</h2><p>Pick ROCm on PyTorch's install page to get the right pip command. Code still says <code>cuda</code>. If <code>torch.version.hip</code> has a value, you are on the ROCm build.</p><figure><figcaption>ROCm</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+<i class="f">print</i>(torch.cuda.<i class="f">is_available</i>(), torch.version.hip)
+device = <i class="s">"cuda"</i> <i class="k">if</i> torch.cuda.<i class="f">is_available</i>() <i class="k">else</i> <i class="s">"cpu"</i>
+x = torch.<i class="f">rand</i>(<i class="n">1000</i>, <i class="n">1000</i>, device=device)
+<i class="f">print</i>((x @ x).shape)</code></pre></figure></section><section class="lesson"><h2>A first HIP kernel</h2><p>It looks familiar if you know CUDA: only the header and the <code>hip</code> prefix differ. <code>&lt;&lt;&lt;1, n>>></code> means 1 block of <code>n</code> threads, each adding one element.</p><figure><figcaption>ROCm</figcaption><pre tabindex="0"><code>#include &lt;hip/hip_runtime.h>
+#include &lt;cstdio>
+__global__ <i class="k">void</i> <i class="f">add</i>(<i class="k">const</i> <i class="k">float</i>* a, <i class="k">const</i> <i class="k">float</i>* b, <i class="k">float</i>* out) {
+    <i class="k">int</i> i = threadIdx.x;
+    out[i] = a[i] + b[i];
+}
+<i class="k">int</i> <i class="f">main</i>() {
+    <i class="k">const</i> <i class="k">int</i> n = <i class="n">4</i>;
+    <i class="k">float</i> a[n] = {<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>}, b[n] = {<i class="n">10</i>, <i class="n">20</i>, <i class="n">30</i>, <i class="n">40</i>}, out[n];
+    <i class="k">float</i> *da, *db, *dout;
+    <i class="f">hipMalloc</i>((<i class="k">void</i>**)&amp;da, <i class="f">sizeof</i>(a));
+    <i class="f">hipMalloc</i>((<i class="k">void</i>**)&amp;db, <i class="f">sizeof</i>(b));
+    <i class="f">hipMalloc</i>((<i class="k">void</i>**)&amp;dout, <i class="f">sizeof</i>(out));
+    <i class="f">hipMemcpy</i>(da, a, <i class="f">sizeof</i>(a), hipMemcpyHostToDevice);
+    <i class="f">hipMemcpy</i>(db, b, <i class="f">sizeof</i>(b), hipMemcpyHostToDevice);
+    add&lt;&lt;&lt;<i class="n">1</i>, n>>>(da, db, dout);
+    <i class="f">hipMemcpy</i>(out, dout, <i class="f">sizeof</i>(out), hipMemcpyDeviceToHost);
+    <i class="k">for</i> (<i class="k">float</i> v : out) <i class="f">printf</i>(<i class="s">"%g "</i>, v);
+    <i class="f">hipFree</i>(da); <i class="f">hipFree</i>(db); <i class="f">hipFree</i>(dout);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>11 22 33 44</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>hipcc add.cpp -o add &amp;&amp; ./add</code></pre></figure></section><section class="lesson"><h2>Porting from CUDA</h2><p><code>hipify-perl</code> swaps names by text replacement, fine for simple files. <code>hipify-clang</code> parses the code, so it is more accurate. Parts that rely on NVIDIA-only libraries need manual work.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>hipify-perl add.cu > add.cpp
+hipcc add.cpp -o add</code></pre></figure></section>
+      <nav class="turn"><a href="tensorrt.html">Previous station<b>TensorRT</b></a><a href="openvino.html">Next station<b>OpenVINO</b></a></nav></div>
+</article>
+</body>
+</html>

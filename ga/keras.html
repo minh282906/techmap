@@ -6,9 +6,11 @@
   <title>Keras | Bản đồ công nghệ</title>
   <meta name="description" content="Viết model AI ngắn gọn, hợp với người mới.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/keras.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/keras.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/keras.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Keras">
+  <meta property="og:title" content="Keras | Bản đồ công nghệ">
   <meta property="og:description" content="Viết model AI ngắn gọn, hợp với người mới.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/keras.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Keras</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/keras/keras-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ケラス</p>
       <p class="lead">Viết model AI ngắn gọn, hợp với người mới.</p>
-<p class="open-app"><a href="../#doc-keras">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-keras">Mở ga này trên bản đồ công nghệ</a> <a href="../en/keras.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ghép model từ các layer rồi gọi compile và fit. Keras 3 chạy trên TensorFlow, JAX hoặc PyTorch với cùng một code.</p>
       <section><h2>Lịch sử</h2><p>François Chollet phát hành năm 2015, ban đầu chạy trên Theano. Sau đó Keras được đưa vào TensorFlow. Keras 3 cuối năm 2023 quay lại hướng nhiều backend: TensorFlow, JAX, PyTorch.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dựng model</a><p>Chọn backend; Sequential; Functional API</p></li><li><a class="" href="#chuong-2">Huấn luyện và dùng</a><p>compile và fit; Callback; Transfer learning; Lưu model</p></li></ol></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn Keras khi">Neural network mà không muốn tự viết training loop</td><td data-l="Chọn scikit-learn khi">Regression, random forest, clustering</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dựng model</h2>
-<section class="lesson"><h2>Chọn backend</h2><p>Keras 3 chạy trên TensorFlow, JAX hoặc PyTorch với cùng một code. Phải đặt <code>KERAS_BACKEND</code> trước khi <code>import keras</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+  <section class="lesson"><h2>Chọn backend</h2><p>Keras 3 chạy trên TensorFlow, JAX hoặc PyTorch với cùng một code. Phải đặt <code>KERAS_BACKEND</code> trước khi <code>import keras</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code><i class="k">import</i> os
 os.environ[<i class="s">"KERAS_BACKEND"</i>] = <i class="s">"torch"</i>     <i class="c"># or "tensorflow", "jax"</i>
 <i class="k">import</i> keras
 <i class="f">print</i>(keras.backend.<i class="f">backend</i>())</code></pre></figure></section><section class="lesson"><h2>Sequential</h2><p>Các layer xếp thẳng hàng, đủ cho nhiều bài đơn giản. <code>summary</code> cho xem hình dạng đầu ra và số tham số từng layer.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code><i class="k">from</i> keras <i class="k">import</i> layers
@@ -67,7 +69,7 @@ x = layers.<i class="f">concatenate</i>([x, info])
 price = layers.<i class="f">Dense</i>(<i class="n">1</i>, name=<i class="s">"price"</i>)(x)
 model = keras.<i class="f">Model</i>([photo, info], price)</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Huấn luyện và dùng</h2>
-<section class="lesson"><h2>compile và fit</h2><p><code>compile</code> chọn optimizer, loss, thước đo. Nhãn là số nguyên thì dùng <code>sparse_categorical_crossentropy</code>, nhãn one-hot thì bỏ chữ <code>sparse</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.<i class="f">load_data</i>()
+  <section class="lesson"><h2>compile và fit</h2><p><code>compile</code> chọn optimizer, loss, thước đo. Nhãn là số nguyên thì dùng <code>sparse_categorical_crossentropy</code>, nhãn one-hot thì bỏ chữ <code>sparse</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.<i class="f">load_data</i>()
 model.<i class="f">compile</i>(optimizer=<i class="s">"adam"</i>, loss=<i class="s">"sparse_categorical_crossentropy"</i>, metrics=[<i class="s">"accuracy"</i>])
 history = model.<i class="f">fit</i>(x_train, y_train, epochs=<i class="n">5</i>, batch_size=<i class="n">128</i>, validation_split=<i class="n">0.1</i>)
 <i class="f">print</i>(model.<i class="f">evaluate</i>(x_test, y_test))

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfluxDB | Tech map</title>
+  <meta name="description" content="A logbook of readings: what the temperature was at what time.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/influxdb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/influxdb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/influxdb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="InfluxDB | Tech map">
+  <meta property="og:description" content="A logbook of readings: what the temperature was at what time.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/influxdb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">InfluxDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>InfluxDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/influxdb/influxdb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">インフラックスデービー</p>
+      <p class="lead">A logbook of readings: what the temperature was at what time.</p>
+<p class="open-app"><a href="../?lang=en#doc-influxdb">Open this station on the tech map</a> <a href="../ga/influxdb.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stores measurements with a time attached: sensors, machines, servers. Version 3 was rewritten in Rust, keeps Parquet files and is queried with SQL or InfluxQL.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using InfluxDB 3</a><p>The shape of one line; Writing and reading by command; Hourly averages</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each line holds a table name, tags to filter by, fields with the measured values, and a time. Data is grouped by time and written as column files, so reading a short range is very fast.</p></section>
+      <section><h2>In practice</h2><p>Pick a version first, then read the docs for that version. Send data in batches rather than line by line. Set how long to keep data from the start, before the disk fills up.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>IoT, machine monitoring, sensor readings.</dd></div><div><dt>Avoid it when</dt><dd>If you already have PostgreSQL and little data: one more table will do.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Takes in many measurements per second</li><li>Compresses well and drops expired data by itself</li><li>Works with Telegraf and Grafana out of the box</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Versions 1, 2 and 3 differ a lot, so it's easy to read the wrong docs</li><li>Poor fit for related data that changes often</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Time series database</dd></div><div><dt>License</dt><dd>MIT, Apache-2.0 (InfluxDB 3 Core)</dd></div><div><dt>Technical keywords</dt><dd>line protocol, measurement, tag, field, timestamp, retention, Telegraf, InfluxQL, Flux, Parquet</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.influxdata.com" target="_blank" rel="noopener">docs.influxdata.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick InfluxDB when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick InfluxDB when">Thousands of readings per second</td><td data-l="Pick PostgreSQL when">Related data and few readings</td></tr><tr><th scope="row"><a href="prometheus.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Pick InfluxDB when">You store sensor and machine readings long term</td><td data-l="Pick Prometheus when">You monitor servers and raise alerts</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using InfluxDB 3</h2>
+  <section class="lesson"><h2>The shape of one line</h2><p>Table name and tags separated by commas, a space, then fields, and finally the time.</p><figure><figcaption>InfluxDB</figcaption><pre tabindex="0"><code>climate,room=kitchen,floor=1 temp=27.4,humidity=61 1767225600
+climate,room=office,floor=2 temp=24.9,humidity=48 1767225600</code></pre></figure></section><section class="lesson"><h2>Writing and reading by command</h2><p>Create a database, write a few lines and query with SQL. The token is made once at the start; keep it out of your code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">export</i> INFLUXDB3_AUTH_TOKEN=<i class="s">"$(cat token.txt)"</i>
+influxdb3 create database home
+influxdb3 write --database home --file readings.lp
+influxdb3 query --database home <i class="s">"SELECT * FROM climate LIMIT 5"</i></code></pre></figure></section><section class="lesson"><h2>Hourly averages</h2><p><code>date_bin</code> groups times into equal slots, ready for a chart.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="f">date_bin</i>(INTERVAL <i class="s">'1 hour'</i>, time) AS hour,
+       room, <i class="f">AVG</i>(temp) AS avg_temp
+<i class="k">FROM</i> climate
+<i class="k">WHERE</i> time >= <i class="f">now</i>() - INTERVAL <i class="s">'1 day'</i>
+<i class="k">GROUP</i> <i class="k">BY</i> hour, room
+<i class="k">ORDER</i> <i class="k">BY</i> hour;</code></pre></figure></section>
+      <nav class="turn"><a href="dynamodb.html">Previous station<b>DynamoDB</b></a><a href="elasticsearch.html">Next station<b>Elasticsearch</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity | Tech map</title>
+  <meta name="description" content="Make 2D and 3D games for almost any device, with plenty of tutorials.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/unity.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/unity.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/unity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Unity | Tech map">
+  <meta property="og:description" content="Make 2D and 3D games for almost any device, with plenty of tutorials.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/unity.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">Unity</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Unity</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/unity/unity-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ユニティ</p>
+      <p class="lead">Make 2D and 3D games for almost any device, with plenty of tutorials.</p>
+<p class="open-app"><a href="../?lang=en#doc-unity">Open this station on the tech map</a> <a href="../ga/unity.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">GameObject-Component architecture with C# scripting through Mono or IL2CPP. URP and HDRP render pipelines, plus DOTS/ECS for large simulations.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Unity</a><p>MonoBehaviour; Prefabs and ScriptableObjects; Performance</p></li></ol></section>
+      <section><h2>How it works</h2><p>A scene holds GameObjects, each carrying components such as Transform, Rigidbody or MonoBehaviour scripts. Unity calls Update every frame and FixedUpdate at a fixed physics rate. At build time IL2CPP converts C# to C++ and compiles it to machine code.</p></section>
+      <section><h2>In practice</h2><p>Multiply speeds by Time.deltaTime so they don't depend on FPS. Avoid constant Instantiate and Destroy; use object pooling to keep the GC quiet during play. Commit the .meta files to Git.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Mover.cs</figcaption><pre tabindex="0"><code><i class="k">public</i> <i class="k">class</i> <i class="t">Mover</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] <i class="k">private</i> float speed = 5f;
+    <i class="k">private</i> <i class="k">void</i> <i class="f">Update</i>()
+    {
+        transform.<i class="f">Translate</i>(<i class="t">Vector3</i>.forward * speed * <i class="t">Time</i>.deltaTime);
+    }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Mobile, 2D, mid-size 3D and XR games.</dd></div><div><dt>Avoid it when</dt><dd>AAA graphics, or when you must modify engine source.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Builds for mobile, console, PC and XR</li><li>Large Asset Store and community</li><li>Strong in mobile and 2D</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>GC spikes from per-frame allocations</li><li>Proprietary licence whose terms have changed before</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Game engine (2D/3D)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>GameObject, component, prefab, MonoBehaviour, scene, URP/HDRP, ECS/DOTS, IL2CPP, asset pipeline</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://unity.com" target="_blank" rel="noopener">unity.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Unity to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="blender.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>13</b></span><span>Blender</span></a></th>
+        <td data-l="Use Unity to">Turn them into a playable game</td><td data-l="Use Blender to">Make 3D models and animations</td></tr><tr><th scope="row"><a href="maya.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>14</b></span><span>Maya</span></a></th>
+        <td data-l="Use Unity to">Put those characters into a playable game</td><td data-l="Use Maya to">Rig and animate characters</td></tr><tr><th scope="row"><a href="3dsmax.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>15</b></span><span>3ds Max</span></a></th>
+        <td data-l="Use Unity to">Turn them into a game or 3D app</td><td data-l="Use 3ds Max to">Model buildings, props and environments</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Unity when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unreal.html"><span class="code" aria-hidden="true">G<b>02</b></span><span>Unreal Engine</span></a></th>
+        <td data-l="Pick Unity when">You make mobile, 2D or indie games and like C#</td><td data-l="Pick Unreal Engine when">You make high-end 3D games with Nanite, Lumen and Blueprint</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick Unity when">You need the Asset Store, console export and more jobs</td><td data-l="Pick Godot when">You want a light MIT engine with no licence fees</td></tr><tr><th scope="row"><a href="gamemaker.html"><span class="code" aria-hidden="true">G<b>04</b></span><span>GameMaker</span></a></th>
+        <td data-l="Pick Unity when">You need 3D or many mobile SDKs</td><td data-l="Pick GameMaker when">You only make 2D games and want quick prototypes</td></tr><tr><th scope="row"><a href="roblox.html"><span class="code" aria-hidden="true">G<b>05</b></span><span>Roblox Studio</span></a></th>
+        <td data-l="Pick Unity when">You want to publish independently on Steam, consoles or mobile</td><td data-l="Pick Roblox Studio when">You want players, servers and multiplayer provided</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Unity</h2>
+  <section class="lesson"><h2>MonoBehaviour</h2><p>Scripts attach to GameObjects. <code>Update</code> runs each frame and <code>FixedUpdate</code> on the physics step. Multiply by <code>Time.deltaTime</code> so speed doesn't depend on FPS.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">UnityEngine</i>;
+<i class="k">using</i> <i class="t">UnityEngine</i>.<i class="t">InputSystem</i>;
+[<i class="f">RequireComponent</i>(<i class="f">typeof</i>(<i class="t">Rigidbody</i>))]
+<i class="k">public</i> <i class="k">class</i> <i class="t">Player</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] float speed = 5f;
+    [<i class="t">SerializeField</i>] <i class="t">InputActionReference</i> move;
+    <i class="t">Rigidbody</i> body;
+    <i class="k">void</i> <i class="f">Awake</i>() => body = <i class="t">GetComponent</i>&lt;<i class="t">Rigidbody</i>>();
+    <i class="k">void</i> <i class="f">OnEnable</i>() => move.action.<i class="f">Enable</i>();
+    <i class="k">void</i> <i class="f">FixedUpdate</i>()
+    {
+        <i class="t">Vector2</i> input = move.action.<i class="t">ReadValue</i>&lt;<i class="t">Vector2</i>>();
+        body.<i class="f">MovePosition</i>(body.position + <i class="k">new</i> <i class="f">Vector3</i>(input.x, <i class="n">0</i>, input.y) * speed * <i class="t">Time</i>.fixedDeltaTime);
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Prefabs and ScriptableObjects</h2><p>Prefabs are templates for making copies. ScriptableObjects hold configuration such as weapon stats outside the scene, so designers can edit without touching code.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code>[<i class="f">CreateAssetMenu</i>(menuName = <i class="s">"Game/Weapon"</i>)]
+<i class="k">public</i> <i class="k">class</i> <i class="t">Weapon</i> : <i class="t">ScriptableObject</i> { <i class="k">public</i> int damage; <i class="k">public</i> <i class="t">GameObject</i> bullet; }
+<i class="k">public</i> <i class="k">class</i> <i class="t">Gun</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] <i class="t">Weapon</i> weapon;
+    <i class="k">void</i> <i class="f">Fire</i>() => <i class="f">Instantiate</i>(weapon.bullet, transform.position, transform.rotation);
+}</code></pre></figure></section><section class="lesson"><h2>Performance</h2><p>Constantly creating and destroying objects stutters because of garbage collection, so pool them. Avoid <code>Find</code> and <code>GetComponent</code> in <code>Update</code>. Always profile on the target device.</p><figure><figcaption>Unity</figcaption><pre tabindex="0"><code><i class="t">ObjectPool</i>&lt;<i class="t">GameObject</i>> pool;
+<i class="k">void</i> <i class="f">Awake</i>() => pool = <i class="k">new</i> <i class="t">ObjectPool</i>&lt;<i class="t">GameObject</i>>(
+    createFunc: () => <i class="f">Instantiate</i>(bullet),
+    actionOnGet: b => b.<i class="f">SetActive</i>(<i class="k">true</i>),
+    actionOnRelease: b => b.<i class="f">SetActive</i>(<i class="k">false</i>));</code></pre></figure></section>
+      <nav class="turn"><a href="unreal.html">Next station<b>Unreal Engine</b></a></nav></div>
+</article>
+</body>
+</html>

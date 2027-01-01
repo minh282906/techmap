@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>conda | Tech map</title>
+  <meta name="description" content="A command that gives each project its own toolbox, including the Python version and non-Python libraries.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/conda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/conda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/conda.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="conda | Tech map">
+  <meta property="og:description" content="A command that gives each project its own toolbox, including the Python version and non-Python libraries.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/conda.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">conda</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>conda</h1><img class="logo" src="../icons/conda.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">コンダ</p>
+      <p class="lead">A command that gives each project its own toolbox, including the Python version and non-Python libraries.</p>
+<p class="open-app"><a href="../?lang=en#doc-conda">Open this station on the tech map</a> <a href="../ga/conda.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Creates environments, downloads the Python version you choose and installs prebuilt packages. It isn't only for Python: it also installs R, CUDA and GDAL. This is the command inside Anaconda and Miniconda.</p>
+      <section><h2>History</h2><p>Continuum Analytics, now Anaconda, wrote it in 2012 because pip then struggled with scientific packages containing C and Fortran. conda later became a separate open source project. Since version 23.10 in 2023 it uses the libmamba solver, which resolves versions much faster.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using conda</a><p>Creating an environment, finding and installing packages; Choosing a channel; Rolling back a bad install; Running in scripts and CI</p></li></ol></section>
+      <section><h2>How conda, Miniconda and Anaconda differ</h2><dl><div><dt>conda</dt><dd>The command-line tool (CLI), the command you type: it creates environments and installs packages. Open source. It isn't an installer, so you usually get it through Miniconda, Miniforge or Anaconda.</dd></div><div><dt>Miniconda</dt><dd>A small installer: conda and Python, plus the packages they need.</dd></div><div><dt>Anaconda</dt><dd>A large installer: conda, Python, over 600 packages and the Navigator app. Also the name of the company behind all three.</dd></div><div><dt>In common</dt><dd>Whichever you install, you type the same conda commands afterwards.</dd></div></dl></section><section><h2>Which setup for a Python project</h2><dl><div><dt>venv + pip</dt><dd>Comes with Python and is the lightest. Enough for most projects.</dd></div><div><dt>uv</dt><dd>One small extra tool gives you a lockfile, fast installs and Python versions.</dd></div><div><dt>Miniconda</dt><dd>About 900 MB. Also installs non-Python libraries such as CUDA and GDAL.</dd></div><div><dt>Miniforge</dt><dd>Like Miniconda, with the conda-forge repository, free for every organisation.</dd></div><div><dt>Anaconda</dt><dd>About 9.7 GB, with over 600 packages and the Navigator app. Suits data science beginners.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Packages are prebuilt archives from repositories called channels. A solver named libmamba finds versions that fit together for every package, including C libraries and Python itself. conda then links the files from its cache into the environment's folder.</p></section>
+      <section><h2>In practice</h2><p>Give each project its own environment and don't install into base. Stick to one channel, usually conda-forge. Install with conda first and pip last. Commit environment.yml so others can rebuild it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Data science, scientific work, projects needing native libraries.</dd></div><div><dt>Avoid it when</dt><dd>Ordinary Python packages only: venv or uv.</dd></div><div><dt>Note</dt><dd>conda is the command; Miniconda, Miniforge and Anaconda are installers that bring it to your machine.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Also installs non-Python libraries</li><li>A different Python version per environment</li><li>Can roll back after a bad install</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Heavier than venv and uv</li><li>Careless mixing with pip can break environments</li><li>The default repository charges large organisations</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cross-platform package and environment manager</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>channel, conda-forge, environment, environment.yml, libmamba, solver, base, mamba, Miniforge</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://conda.org" target="_blank" rel="noopener">conda.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="r.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>02</b></span><span>R</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use conda to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="anaconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>01</b></span><span>Anaconda</span></a></th>
+        <td data-l="Use conda to">The command that creates environments and installs packages</td><td data-l="Use Anaconda to">The large installer, with conda, over 600 packages and Navigator</td></tr><tr><th scope="row"><a href="miniconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>02</b></span><span>Miniconda</span></a></th>
+        <td data-l="Use conda to">The command that creates environments and installs packages</td><td data-l="Use Miniconda to">The small installer that puts conda on your machine</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick conda when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pip.html"><span class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a></th>
+        <td data-l="Pick conda when">You want one command for environments, Python and native libraries</td><td data-l="Pick pip when">Your packages are on PyPI and you already have an environment</td></tr><tr><th scope="row"><a href="venv.html"><span class="code" aria-hidden="true">S<b>10</b></span><span>venv</span></a></th>
+        <td data-l="Pick conda when">You need non-Python libraries or different Python versions</td><td data-l="Pick venv when">Everything you need installs with pip</td></tr><tr><th scope="row"><a href="uv.html"><span class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Pick conda when">You need CUDA, GDAL or R from conda repositories</td><td data-l="Pick uv when">You only use Python packages and want speed and a lockfile</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using conda</h2>
+  <section class="lesson"><h2>Creating an environment, finding and installing packages</h2><p>If you don't have the <code>conda</code> command yet, install Miniconda or Miniforge first. Create an environment for the project and activate it before installing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda create -n shop python=<i class="n">3.12</i>
+conda activate shop
+conda search <i class="s">'numpy>=2'</i>
+conda install numpy pandas
+conda list</code></pre></figure></section><section class="lesson"><h2>Choosing a channel</h2><p>A channel is a package repository. <code>-c conda-forge</code> uses the community one, free for every organisation. Stick to one channel per environment so packages fit together.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda search conda-forge::gdal
+conda create -n maps -c conda-forge --override-channels python=<i class="n">3.12</i> gdal</code></pre></figure></section><section class="lesson"><h2>Rolling back a bad install</h2><p>conda records every change to an environment. Look up the revision number, then go back to it. Packages installed with pip aren't rolled back.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda list --revisions
+conda install --revision <i class="n">1</i></code></pre></figure></section><section class="lesson"><h2>Running in scripts and CI</h2><p><code>conda run</code> runs one command inside an environment without activating it, which suits cron, Docker and CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda env create -f environment.yml
+conda run -n shop python app.py</code></pre></figure></section>
+      <nav class="turn"><a href="venv.html">Previous station<b>venv</b></a><a href="uv.html">Next station<b>uv</b></a></nav></div>
+</article>
+</body>
+</html>

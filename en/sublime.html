@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sublime Text | Tech map</title>
+  <meta name="description" content="A light code editor that stays smooth even with huge files.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sublime.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sublime.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sublime.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Sublime Text | Tech map">
+  <meta property="og:description" content="A light code editor that stays smooth even with huge files.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sublime.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Sublime Text</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Sublime Text</h1><img class="logo" src="../icons/sublime.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サブライムテキスト</p>
+      <p class="lead">A light code editor that stays smooth even with huge files.</p>
+<p class="open-app"><a href="../?lang=en#doc-sublime">Open this station on the tech map</a> <a href="../ga/sublime.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A commercial C++ editor with a GPU-rendered UI. Multiple cursors, Goto Anything, its own syntax definitions and a Python plugin API. LSP comes from a community package.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Sublime Text</a><p>Navigation and multiple cursors; Packages and settings; Build systems</p></li></ol></section>
+      <section><h2>How it works</h2><p>The C++ core uses its own UI toolkit and can render on the GPU. Files are loaded and tokenised with .sublime-syntax grammars, with no language server needed. Python plugins run in a separate plugin host.</p></section>
+      <section><h2>In practice</h2><p>Install Package Control, then the LSP package if you want go to definition and diagnostics. The evaluation has no time limit, but continued use needs a licence. It pairs well with Sublime Merge for diffs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Editing large files and logs, and quick edits.</dd></div><div><dt>Avoid it when</dt><dd>You need an integrated debugger, refactoring and test runner.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Smooth with files of hundreds of MB</li><li>Instant startup and low RAM use</li><li>Very fast multi-cursor and Goto Anything</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Paid and closed source</li><li>LSP and debugger need add-ons</li><li>Slowing package ecosystem</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Native text editor</dd></div><div><dt>License</dt><dd>Proprietary (paid, free evaluation)</dd></div><div><dt>Technical keywords</dt><dd>Goto Anything, multiple selections, .sublime-syntax, Package Control, Python API, LSP package</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.sublimetext.com" target="_blank" rel="noopener">www.sublimetext.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Sublime Text when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick Sublime Text when">You open huge files, have a weak machine, or just edit text fast</td><td data-l="Pick VS Code when">You need a debugger, terminal and extensions in one window</td></tr><tr><th scope="row"><a href="zed.html"><span class="code" aria-hidden="true">E<b>04</b></span><span>Zed</span></a></th>
+        <td data-l="Pick Sublime Text when">You need a long-proven editor for huge files and older packages</td><td data-l="Pick Zed when">You want built-in LSP, Git and AI in an open-source editor</td></tr><tr><th scope="row"><a href="notepadpp.html"><span class="code" aria-hidden="true">E<b>06</b></span><span>Notepad++</span></a></th>
+        <td data-l="Pick Sublime Text when">You use macOS or Linux, or often edit huge files</td><td data-l="Pick Notepad++ when">You use Windows and want something fully free</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Sublime Text</h2>
+  <section class="lesson"><h2>Navigation and multiple cursors</h2><p>Goto Anything jumps to files, lines and symbols from one box. On macOS use <code>Cmd</code> instead of <code>Ctrl</code>.</p><figure><figcaption>Sublime Text</figcaption><pre tabindex="0"><code>Ctrl+P             file      name:42  line      name@main  symbol
+Ctrl+D             select the next match
+Alt+F3             select every match (Windows, Linux)
+Ctrl+Shift+L       one cursor per selected line</code></pre></figure></section><section class="lesson"><h2>Packages and settings</h2><p>Install Package Control first, then add LSP for code intelligence. Settings are JSON: defaults on the left, yours on the right.</p><figure><figcaption>Sublime Text</figcaption><pre tabindex="0"><code>{
+  <i class="s">"font_size"</i>: <i class="n">12</i>,
+  <i class="s">"tab_size"</i>: <i class="n">2</i>,
+  <i class="s">"translate_tabs_to_spaces"</i>: <i class="k">true</i>,
+  <i class="s">"trim_trailing_white_space_on_save"</i>: <i class="s">"all"</i>,
+  <i class="s">"ensure_newline_at_eof_on_save"</i>: <i class="k">true</i>
+}</code></pre></figure></section><section class="lesson"><h2>Build systems</h2><p><code>Ctrl+B</code> runs the current file through a build system, and <code>file_regex</code> makes error lines clickable.</p><figure><figcaption>Sublime Text</figcaption><pre tabindex="0"><code>{
+  <i class="s">"cmd"</i>: [<i class="s">"python"</i>, <i class="s">"-u"</i>, <i class="s">"$file"</i>],
+  <i class="s">"file_regex"</i>: <i class="s">"^[ ]*File \"(...*?)\", line ([0-9]*)"</i>,
+  <i class="s">"selector"</i>: <i class="s">"source.python"</i>
+}</code></pre></figure></section>
+      <nav class="turn"><a href="zed.html">Previous station<b>Zed</b></a><a href="notepadpp.html">Next station<b>Notepad++</b></a></nav></div>
+</article>
+</body>
+</html>

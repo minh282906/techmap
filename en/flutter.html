@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter | Tech map</title>
+  <meta name="description" content="Write once and get an app for Android, iPhone and computers.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/flutter.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/flutter.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/flutter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Flutter | Tech map">
+  <meta property="og:description" content="Write once and get an app for Android, iPhone and computers.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/flutter.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">Flutter</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Flutter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/flutter/flutter-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フラッター</p>
+      <p class="lead">Write once and get an app for Android, iPhone and computers.</p>
+<p class="open-app"><a href="../?lang=en#doc-flutter">Open this station on the tech map</a> <a href="../ga/flutter.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An immutable widget tree rendered by its own engine (Impeller, Skia) instead of OS widgets. Reaches native APIs through platform channels or FFI.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Flutter</a><p>Widgets and setState; Layout; Async data</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Using context after await; Created but never disposed; API keys in the app</p></li></ol></section>
+      <section><h2>How it works</h2><p>Flutter doesn't use the OS's widgets; it paints every pixel with its Impeller or Skia engine. The UI is a tree of immutable widgets. When state changes, Flutter rebuilds widgets, compares them with the element tree and repaints only what changed. Native features are called through platform channels.</p></section>
+      <section><h2>In practice</h2><p>Use const for widgets that never change, and split widgets to limit rebuilds. Long lists need ListView.builder. Measure smoothness in profile mode on a real device.</p></section>
+      <section><h2>Example</h2><figure><figcaption>counter.dart</figcaption><pre tabindex="0"><code><i class="k">class</i> _CounterState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Counter</i>> {
+  int n = <i class="n">0</i>;
+  @override
+  <i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">TextButton</i>(
+        onPressed: () => <i class="f">setState</i>(() => n++),
+        child: <i class="f">Text</i>(<i class="s">'$n'</i>),
+      );
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Cross-platform mobile apps with highly custom UI.</dd></div><div><dt>Avoid it when</dt><dd>Apps relying on brand-new native APIs, or SEO-driven web.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Pixel-consistent UI across platforms</li><li>Stateful hot reload</li><li>One codebase for mobile, desktop and web</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Larger app size than native</li><li>New OS features wait for plugins</li><li>Heavy web output with weak SEO</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cross-platform UI toolkit</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>widget tree, Skia/Impeller rendering, hot reload, AOT, platform channel, state management (Riverpod, BLoC)</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://flutter.dev" target="_blank" rel="noopener">flutter.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="dart.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>44</b></span><span>Dart</span></a></dd></div><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Flutter when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react-native.html"><span class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></th>
+        <td data-l="Pick Flutter when">You want identical, animation-heavy UI and will learn Dart</td><td data-l="Pick React Native when">Your team knows React and wants native components and npm libraries</td></tr><tr><th scope="row"><a href="expo.html"><span class="code" aria-hidden="true">A<b>02</b></span><span>Expo</span></a></th>
+        <td data-l="Pick Flutter when">You're happy to learn Dart and want identical drawing on every device</td><td data-l="Pick Expo when">You already know React and TypeScript</td></tr><tr><th scope="row"><a href="jetpack-compose.html"><span class="code" aria-hidden="true">A<b>04</b></span><span>Jetpack Compose</span></a></th>
+        <td data-l="Pick Flutter when">You also need iOS from one codebase</td><td data-l="Pick Jetpack Compose when">You only target Android and want deep system integration</td></tr><tr><th scope="row"><a href="swiftui.html"><span class="code" aria-hidden="true">A<b>05</b></span><span>SwiftUI</span></a></th>
+        <td data-l="Pick Flutter when">One team covers iOS and Android</td><td data-l="Pick SwiftUI when">You only target Apple and need widgets, Live Activities and new APIs at once</td></tr><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Pick Flutter when">Mobile comes first, with desktop as an extra</td><td data-l="Pick Electron when">You only target desktop and already have a web app</td></tr><tr><th scope="row"><a href="kmp.html"><span class="code" aria-hidden="true">A<b>10</b></span><span>Kotlin Multiplatform</span></a></th>
+        <td data-l="Pick Flutter when">One interface for everything</td><td data-l="Pick Kotlin Multiplatform when">Native apps that share their logic</td></tr><tr><th scope="row"><a href="maui.html"><span class="code" aria-hidden="true">A<b>11</b></span><span>.NET MAUI</span></a></th>
+        <td data-l="Pick Flutter when">Public apps with a custom look</td><td data-l="Pick .NET MAUI when">C# teams and internal apps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Flutter</h2>
+  <section class="lesson"><h2>Widgets and setState</h2><p>The UI is a tree of immutable widgets. State lives in a <code>State</code> class, and <code>setState</code> rebuilds that part of the tree. Mark unchanging widgets <code>const</code> to skip rebuilding them.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Counter</i> <i class="k">extends</i> <i class="t">StatefulWidget</i> {
+  <i class="k">const</i> <i class="f">Counter</i>({<i class="k">super</i>.key});
+  @override
+  <i class="t">State</i>&lt;<i class="t">Counter</i>> <i class="f">createState</i>() => <i class="f">_CounterState</i>();
+}
+<i class="k">class</i> _CounterState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Counter</i>> {
+  int count = <i class="n">0</i>;
+  @override
+  <i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">Column</i>(children: [
+        <i class="f">Text</i>(<i class="s">'$count'</i>),
+        <i class="f">FilledButton</i>(onPressed: () => <i class="f">setState</i>(() => count++), child: <i class="k">const</i> <i class="f">Text</i>(<i class="s">'Add'</i>)),
+      ]);
+}</code></pre></figure></section><section class="lesson"><h2>Layout</h2><p>The rule: constraints go down, sizes go up, the parent sets the position. The yellow and black overflow stripes are usually fixed with <code>Expanded</code> in a <code>Row</code> or <code>Column</code>. Use <code>ListView.builder</code> for long lists so only visible rows are built.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="f">Row</i>(children: [
+  <i class="k">const</i> <i class="f">Icon</i>(<i class="t">Icons</i>.person),
+  <i class="f">Expanded</i>(child: <i class="f">Text</i>(user.name, overflow: <i class="t">TextOverflow</i>.ellipsis)),
+]);
+<i class="t">ListView</i>.<i class="f">builder</i>(itemCount: users.length, itemBuilder: (context, i) => <i class="f">UserTile</i>(users[i]));</code></pre></figure></section><section class="lesson"><h2>Async data</h2><p>Create the <code>Future</code> in <code>initState</code>, not in <code>build</code>, or every rebuild calls the API again. Check <code>mounted</code> before using <code>context</code> after an <code>await</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code>late final <i class="t">Future</i>&lt;<i class="t">List</i>&lt;<i class="t">User</i>>> users = api.<i class="f">fetchUsers</i>();
+@override
+<i class="t">Widget</i> <i class="f">build</i>(<i class="t">BuildContext</i> context) => <i class="f">FutureBuilder</i>(
+      future: users,
+      builder: (context, snap) => <i class="k">switch</i> (snap) {
+        <i class="f">AsyncSnapshot</i>(hasError: <i class="k">true</i>) => <i class="f">Text</i>(<i class="s">'${snap.error}'</i>),
+        <i class="f">AsyncSnapshot</i>(hasData: <i class="k">true</i>) => <i class="f">UserList</i>(snap.data!),
+        _ => <i class="k">const</i> <i class="f">CircularProgressIndicator</i>(),
+      },
+    );</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Using context after await</h2><p>While the network call runs, the user may have left the screen. Using <code>context</code> or <code>setState</code> then throws. After every <code>await</code> in a State, add <code>if (!mounted) return</code>.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="t">Future</i>&lt;<i class="k">void</i>> <i class="f">submit</i>() <i class="k">async</i> {
+  <i class="f">setState</i>(() => busy = <i class="k">true</i>);
+  final ok = <i class="k">await</i> api.<i class="f">save</i>(form);
+  <i class="k">if</i> (!mounted) <i class="k">return</i>;
+  <i class="f">setState</i>(() => busy = <i class="k">false</i>);
+  <i class="k">if</i> (ok) <i class="t">Navigator</i>.<i class="f">of</i>(context).<i class="f">pop</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Created but never disposed</h2><p>Controllers, animations and subscriptions made in a State must be released in <code>dispose</code>. When reading, count them: each thing created needs a matching cleanup. Creating a controller inside <code>build</code> is worse, since typed text vanishes on every rebuild.</p><figure><figcaption>Flutter</figcaption><pre tabindex="0"><code><i class="k">class</i> _SearchState <i class="k">extends</i> <i class="t">State</i>&lt;<i class="t">Search</i>> {
+  final query = <i class="f">TextEditingController</i>();
+  late final <i class="t">StreamSubscription</i> sub = events.<i class="f">listen</i>(onEvent);
+  @override
+  <i class="k">void</i> <i class="f">dispose</i>() {
+    query.<i class="f">dispose</i>();
+    sub.<i class="f">cancel</i>();
+    <i class="k">super</i>.<i class="f">dispose</i>();
+  }
+}</code></pre></figure></section><section class="lesson"><h2>API keys in the app</h2><p>Anyone can unpack an app, so every key in Dart code or a bundled <code>.env</code> can be read. <code>--dart-define</code> doesn't hide it either. Keep secret keys on a server and let the app call that.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>grep -rnE <i class="s">"(api|secret)_?key"</i> lib/ assets/ --include=*.dart --include=*.env -i
+flutter analyze
+flutter test</code></pre></figure></section>
+      <nav class="turn"><a href="expo.html">Previous station<b>Expo</b></a><a href="jetpack-compose.html">Next station<b>Jetpack Compose</b></a></nav></div>
+</article>
+</body>
+</html>

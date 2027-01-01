@@ -6,9 +6,11 @@
   <title>tmux | Bản đồ công nghệ</title>
   <meta name="description" content="Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tmux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tmux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tmux.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="tmux">
+  <meta property="og:title" content="tmux | Bản đồ công nghệ">
   <meta property="og:description" content="Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tmux.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>tmux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tmux/tmux-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ティーマックス</p>
       <p class="lead">Chia một cửa sổ terminal thành nhiều ô, mất kết nối thì việc đang chạy vẫn chạy tiếp.</p>
-<p class="open-app"><a href="../#doc-tmux">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-tmux">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tmux.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kiến trúc client-server: server giữ session, window, pane, client attach và detach tùy ý. Process bên trong sống tiếp khi SSH đứt.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng tmux</a><p>Session; Cửa sổ và pane; Cấu hình và tự động</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Một tmux server chạy nền giữ các session, terminal của bạn chỉ là client gắn vào. Khi client rời đi, shell bên trong vẫn chạy. Session chứa window, window chứa pane.</p></section>
@@ -46,7 +48,7 @@ tmux attach -t deploy</code></pre></figure></section>
         <td data-l="Chọn tmux khi">Giữ phiên chạy trên server khi mất mạng</td><td data-l="Chọn Windows Terminal khi">Chia tab, chia ô trên máy mình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng tmux</h2>
-<section class="lesson"><h2>Session</h2><p>Session chạy tiếp khi bạn thoát hoặc rớt mạng, rất hợp với việc dài qua SSH. Bấm <code>Ctrl+b</code> rồi <code>d</code> để rời ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s work
+  <section class="lesson"><h2>Session</h2><p>Session chạy tiếp khi bạn thoát hoặc rớt mạng, rất hợp với việc dài qua SSH. Bấm <code>Ctrl+b</code> rồi <code>d</code> để rời ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>tmux <i class="k">new</i> -s work
 tmux ls
 tmux attach -t work
 tmux kill-session -t work</code></pre></figure></section><section class="lesson"><h2>Cửa sổ và pane</h2><p>Mọi phím tắt bắt đầu bằng prefix <code>Ctrl+b</code>.</p><figure><figcaption>tmux</figcaption><pre tabindex="0"><code>c        new window          n / p    next / previous window

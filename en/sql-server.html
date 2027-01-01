@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft SQL Server | Tech map</title>
+  <meta name="description" content="Microsoft's table database. The full version is paid.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sql-server.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sql-server.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sql-server.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Microsoft SQL Server | Tech map">
+  <meta property="og:description" content="Microsoft's table database. The full version is paid.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sql-server.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Microsoft SQL Server</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Microsoft SQL Server</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エスキューエルサーバー</p>
+      <p class="lead">Microsoft's table database. The full version is paid.</p>
+<p class="open-app"><a href="../?lang=en#doc-sql-server">Open this station on the tech map</a> <a href="../ga/sql-server.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An RDBMS with T-SQL, columnstore indexes, In-Memory OLTP and Query Store. High availability through Always On availability groups. Runs on Windows, Linux and Azure SQL.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SQL Server</a><p>T-SQL basics; Procedures and errors; Indexes and execution plans</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data lives in 8 KB pages, and tables are usually ordered by a clustered index. The optimiser picks an execution plan from statistics and caches it. The default isolation level uses locks, so readers and writers can block each other.</p></section>
+      <section><h2>In practice</h2><p>Consider READ_COMMITTED_SNAPSHOT to reduce blocking between readers and writers. Parameter sniffing can make a plan that suits one parameter slow for another. Query Store helps you find queries that got slower.</p></section>
+      <section><h2>Example</h2><figure><figcaption>setup.sql</figcaption><pre tabindex="0"><code>ALTER DATABASE <i class="t">Shop</i> <i class="k">SET</i> READ_COMMITTED_SNAPSHOT <i class="k">ON</i>;
+<i class="k">SELECT</i> TOP (<i class="n">20</i>) <i class="t">Id</i>, <i class="t">Total</i>
+<i class="k">FROM</i> dbo.<i class="t">Orders</i>
+<i class="k">WHERE</i> <i class="t">CustomerId</i> = @<i class="t">CustomerId</i>
+<i class="k">ORDER</i> <i class="k">BY</i> <i class="t">CreatedAt</i> DESC;</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Enterprises on .NET, Azure and Microsoft BI.</dd></div><div><dt>Avoid it when</dt><dd>Startups or projects avoiding licence costs.</dd></div><div><dt>Note</dt><dd>SQL: that's the query language, while SQL Server is an RDBMS using the T-SQL dialect.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Query Store, execution plans and strong tooling</li><li>Columnstore for HTAP</li><li>Active Directory and Power BI integration</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Expensive per-core licensing</li><li>Express edition has size and resource limits</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Relational database (RDBMS)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>T-SQL, stored procedure, clustered/columnstore index, Always On availability groups, SSMS, SSIS/SSRS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.microsoft.com/sql-server" target="_blank" rel="noopener">www.microsoft.com/sql-server</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Microsoft SQL Server when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick Microsoft SQL Server when">You run .NET systems and need SSMS, SSIS and Power BI</td><td data-l="Pick PostgreSQL when">You want open source with no licence fees</td></tr><tr><th scope="row"><a href="mysql.html"><span class="code" aria-hidden="true">D<b>02</b></span><span>MySQL</span></a></th>
+        <td data-l="Pick Microsoft SQL Server when">The company already uses Microsoft and needs commercial support</td><td data-l="Pick MySQL when">You run an open-source Linux stack</td></tr><tr><th scope="row"><a href="oracle-db.html"><span class="code" aria-hidden="true">D<b>05</b></span><span>Oracle Database</span></a></th>
+        <td data-l="Pick Microsoft SQL Server when">Your company runs on Microsoft products</td><td data-l="Pick Oracle Database when">Large systems on Linux or Unix</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SQL Server</h2>
+  <section class="lesson"><h2>T-SQL basics</h2><p>Use <code>NVARCHAR</code> and the <code>N</code> prefix for Unicode text. <code>OUTPUT</code> returns written rows. Page with <code>OFFSET ... FETCH</code>.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> dbo.<i class="t">Products</i> (
+  <i class="t">Id</i>    INT IDENTITY <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  <i class="t">Name</i>  <i class="f">NVARCHAR</i>(<i class="n">200</i>) <i class="k">NOT</i> NULL,
+  <i class="t">Price</i> <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL
+);
+<i class="k">INSERT</i> dbo.<i class="t">Products</i> (<i class="t">Name</i>, <i class="t">Price</i>) OUTPUT inserted.<i class="t">Id</i> <i class="k">VALUES</i> (N'<i class="t">Caf</i>é table', <i class="n">120</i>);
+<i class="k">SELECT</i> <i class="t">Id</i>, <i class="t">Name</i> <i class="k">FROM</i> dbo.<i class="t">Products</i> <i class="k">ORDER</i> <i class="k">BY</i> <i class="t">Id</i> OFFSET <i class="n">20</i> ROWS FETCH NEXT <i class="n">10</i> ROWS ONLY;</code></pre></figure></section><section class="lesson"><h2>Procedures and errors</h2><p><code>SET XACT_ABORT ON</code> rolls back on errors. <code>THROW</code> re-raises the original error to the app.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">OR</i> ALTER PROCEDURE dbo.<i class="t">Transfer</i> @<i class="t">From</i> INT, @<i class="t">To</i> INT, @<i class="t">Amount</i> <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) AS
+BEGIN
+  <i class="k">SET</i> NOCOUNT, XACT_ABORT <i class="k">ON</i>;
+  BEGIN TRY
+    BEGIN TRAN;
+    <i class="k">UPDATE</i> dbo.<i class="t">Accounts</i> <i class="k">SET</i> <i class="t">Balance</i> -= @<i class="t">Amount</i> <i class="k">WHERE</i> <i class="t">Id</i> = @<i class="t">From</i> <i class="k">AND</i> <i class="t">Balance</i> >= @<i class="t">Amount</i>;
+    IF @@ROWCOUNT = <i class="n">0</i> THROW <i class="n">50001</i>, <i class="s">'Insufficient funds'</i>, <i class="n">1</i>;
+    <i class="k">UPDATE</i> dbo.<i class="t">Accounts</i> <i class="k">SET</i> <i class="t">Balance</i> += @<i class="t">Amount</i> <i class="k">WHERE</i> <i class="t">Id</i> = @<i class="t">To</i>;
+    COMMIT;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT > <i class="n">0</i> ROLLBACK;
+    THROW;
+  END CATCH
+END</code></pre></figure></section><section class="lesson"><h2>Indexes and execution plans</h2><p><code>INCLUDE</code> columns let a query finish on the index alone. Query Store keeps plan history to compare when a query suddenly slows down.</p><figure><figcaption>Microsoft SQL Server</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> INDEX IX_Orders_Customer <i class="k">ON</i> dbo.<i class="t">Orders</i> (<i class="t">CustomerId</i>, <i class="t">CreatedAt</i> DESC) INCLUDE (<i class="t">Total</i>);
+<i class="k">SET</i> STATISTICS IO, TIME <i class="k">ON</i>;
+ALTER DATABASE <i class="t">Shop</i> <i class="k">SET</i> QUERY_STORE = <i class="k">ON</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="mariadb.html">Previous station<b>MariaDB</b></a><a href="oracle-db.html">Next station<b>Oracle Database</b></a></nav></div>
+</article>
+</body>
+</html>

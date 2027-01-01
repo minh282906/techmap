@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuxt | Tech map</title>
+  <meta name="description" content="Vue plus everything needed for a complete website.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nuxt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nuxt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nuxt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Nuxt | Tech map">
+  <meta property="og:description" content="Vue plus everything needed for a complete website.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nuxt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Nuxt</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Nuxt</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nuxt/nuxt-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ナクスト</p>
+      <p class="lead">Vue plus everything needed for a complete website.</p>
+<p class="open-app"><a href="../?lang=en#doc-nuxt">Open this station on the tech map</a> <a href="../ga/nuxt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">File-based routing, SSR, SSG and hybrid rendering for Vue. The Nitro server engine deploys to Node.js, serverless and edge.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Nuxt</a><p>Pages and auto-imports; Fetching data; Server routes</p></li></ol></section>
+      <section><h2>How it works</h2><p>The server renders the Vue page to HTML with a payload, and the client hydrates without calling the API again. routeRules choose SSR, SSG or caching per route group.</p></section>
+      <section><h2>In practice</h2><p>Use useFetch or useAsyncData to avoid fetching twice. Values that differ between server and client, such as dates, cause hydration mismatches.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Vue web apps needing SEO and SSR.</dd></div><div><dt>Avoid it when</dt><dd>React teams: Next.js.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Auto-imports and compact conventions</li><li>Nitro deploys to many platforms</li><li>Good official modules</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Smaller ecosystem than Next.js</li><li>Auto-imports hide where functions come from</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Full-stack meta-framework on Vue</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Nitro, SSR, auto-import, useFetch, file-based routing, module</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nuxt.com" target="_blank" rel="noopener">nuxt.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="vue.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Nuxt when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nextjs.html"><span class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></th>
+        <td data-l="Pick Nuxt when">Your team uses Vue</td><td data-l="Pick Next.js when">Your team uses React</td></tr><tr><th scope="row"><a href="astro.html"><span class="code" aria-hidden="true">F<b>19</b></span><span>Astro</span></a></th>
+        <td data-l="Pick Nuxt when">You need SSR and API routes for a Vue app</td><td data-l="Pick Astro when">You run a content site and may mix components from several frameworks</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Nuxt</h2>
+  <section class="lesson"><h2>Pages and auto-imports</h2><p>Files in <code>pages/</code> become routes, and components and composables are imported automatically. In Nuxt 4 these folders live inside <code>app/</code>.</p><figure><figcaption>Nuxt</figcaption><pre tabindex="0"><code><i class="c">&lt;!-- app/pages/posts/[id].vue --></i>
+&lt;script setup>
+<i class="k">const</i> route = <i class="f">useRoute</i>();
+<i class="k">const</i> { data: post, error } = <i class="k">await</i> <i class="f">useFetch</i>(<i class="s">`/api/posts/${route.params.id}`</i>);
+<i class="k">if</i> (error.value) <i class="k">throw</i> <i class="f">createError</i>({ statusCode: <i class="n">404</i> });
+&lt;/script>
+&lt;template>&lt;h1>{{ post.title }}&lt;/h1>&lt;/template></code></pre></figure></section><section class="lesson"><h2>Fetching data</h2><p><code>useFetch</code> runs on the server and passes the result to the client, avoiding a double request. Use bare <code>$fetch</code> only in event handlers.</p><figure><figcaption>Nuxt</figcaption><pre tabindex="0"><code><i class="k">const</i> page = <i class="f">ref</i>(<i class="n">1</i>);
+<i class="k">const</i> { data, status, refresh } = <i class="k">await</i> <i class="f">useFetch</i>(<i class="s">"/api/posts"</i>, { query: { page } });
+<i class="k">async</i> <i class="k">function</i> <i class="f">remove</i>(id) {
+  <i class="k">await</i> $<i class="f">fetch</i>(<i class="s">`/api/posts/${id}`</i>, { method: <i class="s">"DELETE"</i> });
+  <i class="f">refresh</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Server routes</h2><p>Files in <code>server/api</code> are endpoints on Nitro. Put secrets in <code>runtimeConfig</code>; only the <code>public</code> part reaches the client.</p><figure><figcaption>Nuxt</figcaption><pre tabindex="0"><code><i class="c">// server/api/posts/index.post.ts</i>
+<i class="k">export</i> <i class="k">default</i> <i class="f">defineEventHandler</i>(<i class="k">async</i> (event) => {
+  <i class="k">const</i> { title } = <i class="k">await</i> <i class="f">readBody</i>(event);
+  <i class="k">if</i> (!title) <i class="k">throw</i> <i class="f">createError</i>({ statusCode: <i class="n">400</i>, statusMessage: <i class="s">"Title is required"</i> });
+  <i class="k">const</i> { dbUrl } = <i class="f">useRuntimeConfig</i>(event);
+  <i class="k">return</i> <i class="f">savePost</i>(dbUrl, title);
+});</code></pre></figure></section>
+      <nav class="turn"><a href="nextjs.html">Previous station<b>Next.js</b></a><a href="remix.html">Next station<b>React Router</b></a></nav></div>
+</article>
+</body>
+</html>

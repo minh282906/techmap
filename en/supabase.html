@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supabase | Tech map</title>
+  <meta name="description" content="Database, sign-in and file storage ready to go, so you just build the app.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/supabase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/supabase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/supabase.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Supabase | Tech map">
+  <meta property="og:description" content="Database, sign-in and file storage ready to go, so you just build the app.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/supabase.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Supabase</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Supabase</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/supabase/supabase-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スーパベース</p>
+      <p class="lead">Database, sign-in and file storage ready to go, so you just build the app.</p>
+<p class="open-app"><a href="../?lang=en#doc-supabase">Open this station on the tech map</a> <a href="../ga/supabase.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">PostgreSQL plus PostgREST, Auth (JWT), Realtime, Storage and Edge Functions. Authorisation through Row Level Security in the database.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Supabase</a><p>Querying from the client; Row Level Security; Auth, realtime, local setup</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each project is a real PostgreSQL database. PostgREST generates a REST API from the schema. Signed-in users receive a JWT, and Row Level Security in the database uses it to decide which rows they may read or write.</p></section>
+      <section><h2>In practice</h2><p>Clients talk to the database directly, so forgetting RLS exposes the whole table. The service_role key bypasses RLS and must never reach the frontend. Manage the schema with migrations, not only by clicking in the dashboard.</p></section>
+      <section><h2>Example</h2><figure><figcaption>policy.sql</figcaption><pre tabindex="0"><code>ALTER <i class="k">TABLE</i> notes ENABLE ROW LEVEL SECURITY;
+<i class="k">CREATE</i> POLICY <i class="s">"own notes"</i> <i class="k">ON</i> notes
+  FOR ALL TO authenticated
+  USING ((<i class="k">SELECT</i> auth.<i class="f">uid</i>()) = user_id)
+  WITH CHECK ((<i class="k">SELECT</i> auth.<i class="f">uid</i>()) = user_id);</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>MVPs and SaaS needing auth and a database quickly.</dd></div><div><dt>Avoid it when</dt><dd>Heavy domain logic or strict infrastructure requirements.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Real PostgreSQL with extensions and SQL</li><li>REST and realtime APIs generated from the schema</li><li>Self-hostable</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A wrong RLS policy leaks data</li><li>Free projects pause when inactive</li><li>Complex logic still needs a separate backend</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Backend-as-a-Service (BaaS)</dd></div><div><dt>License</dt><dd>Apache-2.0 (core), SaaS</dd></div><div><dt>Technical keywords</dt><dd>PostgreSQL, PostgREST, Row Level Security (RLS), JWT auth, Realtime, Edge Functions, object storage</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="postgresql.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Supabase when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="firebase.html"><span class="code" aria-hidden="true">H<b>10</b></span><span>Firebase</span></a></th>
+        <td data-l="Pick Supabase when">You need PostgreSQL, SQL, Row Level Security and a self-hosting option</td><td data-l="Pick Firebase when">A mobile app needs realtime sync, offline support and push notifications</td></tr><tr><th scope="row"><a href="appwrite.html"><span class="code" aria-hidden="true">H<b>11</b></span><span>Appwrite</span></a></th>
+        <td data-l="Pick Supabase when">Data is relational and you want direct SQL access</td><td data-l="Pick Appwrite when">You want SDK-based APIs self-hosted with Docker and no SQL</td></tr><tr><th scope="row"><a href="strapi.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>31</b></span><span>Strapi</span></a></th>
+        <td data-l="Pick Supabase when">Apps with accounts and user data</td><td data-l="Pick Strapi when">Editors writing content</td></tr><tr><th scope="row"><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a></th>
+        <td data-l="Pick Supabase when">One app that also needs a database</td><td data-l="Pick Keycloak when">Many apps and enterprise standards</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Supabase</h2>
+  <section class="lesson"><h2>Querying from the client</h2><p>Supabase is PostgreSQL with a generated API. The publishable key may appear in a web page; the secret key belongs only on a server.</p><figure><figcaption>Supabase</figcaption><pre tabindex="0"><code><i class="k">import</i> { createClient } <i class="k">from</i> <i class="s">"@supabase/supabase-js"</i>;
+<i class="k">const</i> supabase = <i class="f">createClient</i>(<i class="k">import</i>.meta.env.VITE_SUPABASE_URL, <i class="k">import</i>.meta.env.VITE_SUPABASE_KEY);
+<i class="k">const</i> { data, error } = <i class="k">await</i> supabase.<i class="f">from</i>(<i class="s">"posts"</i>)
+  .<i class="f">select</i>(<i class="s">"id, title, author:profiles(name)"</i>)
+  .<i class="f">eq</i>(<i class="s">"published"</i>, <i class="k">true</i>)
+  .<i class="f">order</i>(<i class="s">"created_at"</i>, { ascending: <i class="k">false</i> })
+  .<i class="f">limit</i>(<i class="n">20</i>);
+<i class="k">if</i> (error) <i class="k">throw</i> error;</code></pre></figure></section><section class="lesson"><h2>Row Level Security</h2><p>Because clients query the database directly, RLS is the main protection. Without it, anyone with the public key can read a table. Write a policy for each operation.</p><figure><figcaption>Supabase</figcaption><pre tabindex="0"><code>alter table posts enable row level security;
+create policy <i class="s">"read published"</i> on posts <i class="k">for</i> select
+  <i class="k">using</i> (published <i class="k">or</i> (select auth.<i class="f">uid</i>()) = author_id);
+create policy <i class="s">"insert own"</i> on posts <i class="k">for</i> insert to authenticated
+  <i class="k">with</i> check ((select auth.<i class="f">uid</i>()) = author_id);</code></pre></figure></section><section class="lesson"><h2>Auth, realtime, local setup</h2><p>The CLI runs the whole stack locally with Docker. Save schema changes as migrations and commit them.</p><figure><figcaption>Supabase</figcaption><pre tabindex="0"><code><i class="k">await</i> supabase.auth.<i class="f">signInWithOtp</i>({ email });
+supabase.<i class="f">channel</i>(<i class="s">"posts"</i>)
+  .<i class="f">on</i>(<i class="s">"postgres_changes"</i>, { event: <i class="s">"INSERT"</i>, schema: <i class="s">"public"</i>, table: <i class="s">"posts"</i> }, (p) => <i class="f">add</i>(p.new))
+  .<i class="f">subscribe</i>();</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx supabase start
+npx supabase migration <i class="k">new</i> add_posts
+npx supabase db push
+npx supabase gen types typescript --local > database.types.ts</code></pre></figure></section>
+      <nav class="turn"><a href="heroku.html">Previous station<b>Heroku</b></a><a href="firebase.html">Next station<b>Firebase</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next.js | Tech map</title>
+  <meta name="description" content="React plus everything needed for a complete website, including the server side.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nextjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nextjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nextjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Next.js | Tech map">
+  <meta property="og:description" content="React plus everything needed for a complete website, including the server side.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nextjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Next.js</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Next.js</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nextjs/nextjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ネクストジェイエス</p>
+      <p class="lead">React plus everything needed for a complete website, including the server side.</p>
+<p class="open-app"><a href="../?lang=en#doc-nextjs">Open this station on the tech map</a> <a href="../ga/nextjs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">File-based routing, React Server Components, streaming SSR, SSG and ISR in one framework. Server Actions and Route Handlers run server-side logic.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">The App Router</a><p>Files and routes; Server and Client Components; Server Actions and caching</p></li></ol></section>
+      <section><h2>How it works</h2><p>With the App Router, components are Server Components by default: they run on the server and send none of their JavaScript to the browser. Only components marked "use client" are hydrated. Each route can be static at build time, rendered per request or refreshed periodically (ISR).</p></section>
+      <section><h2>In practice</h2><p>Put "use client" on leaf components, not on layouts. Environment variables prefixed NEXT_PUBLIC_ are exposed to the browser. Caching rules differ between major versions, so read the docs for the one you use.</p></section>
+      <section><h2>Example</h2><figure><figcaption>app/users/page.tsx</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> <i class="f">Page</i>() {
+  <i class="k">const</i> users = <i class="k">await</i> db.user.<i class="f">findMany</i>(); <i class="c">// runs on the server</i>
+  <i class="k">return</i> &lt;ul>{users.<i class="f">map</i>((u) => &lt;li key={u.id}>{u.name}&lt;/li>)}&lt;/ul>;
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>React web apps needing SEO, dynamic data and a light backend.</dd></div><div><dt>Avoid it when</dt><dd>Internal SPAs without SSR: Vite is simpler.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>SSR, SSG or ISR per route</li><li>Server Components cut client JavaScript</li><li>Built-in image, font and code-splitting optimisation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Complex caching model that changes between majors</li><li>Self-hosting lacks some conveniences of Vercel</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>React meta-framework (full-stack)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>SSR, SSG, ISR, App Router, Server Components, Server Actions, file-based routing, edge runtime</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nextjs.org" target="_blank" rel="noopener">nextjs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Next.js to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ai-sdk.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Use Next.js to">build the pages and the server route that calls the model</td><td data-l="Use AI SDK to">add chat and AI to the pages</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Next.js when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nuxt.html"><span class="code" aria-hidden="true">F<b>17</b></span><span>Nuxt</span></a></th>
+        <td data-l="Pick Next.js when">Your team uses React</td><td data-l="Pick Nuxt when">Your team uses Vue</td></tr><tr><th scope="row"><a href="remix.html"><span class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a></th>
+        <td data-l="Pick Next.js when">You need Server Components, ISR and built-in image optimisation</td><td data-l="Pick React Router when">You want standard web Request and Response and simple self-hosting</td></tr><tr><th scope="row"><a href="astro.html"><span class="code" aria-hidden="true">F<b>19</b></span><span>Astro</span></a></th>
+        <td data-l="Pick Next.js when">You build apps with logins and dynamic data</td><td data-l="Pick Astro when">You build blogs, docs and landing pages that ship little JavaScript</td></tr><tr><th scope="row"><a href="sveltekit.html"><span class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a></th>
+        <td data-l="Pick Next.js when">You use React and need many libraries</td><td data-l="Pick SvelteKit when">You like Svelte and want light pages</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: The App Router</h2>
+  <section class="lesson"><h2>Files and routes</h2><p>Folders in <code>app/</code> are URLs, <code>page.tsx</code> is the page and <code>layout.tsx</code> wraps children and persists across navigation. <code>[id]</code> is a parameter, and <code>params</code> is a Promise you must <code>await</code>.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="c">// app/posts/[id]/page.tsx</i>
+<i class="k">import</i> { notFound } <i class="k">from</i> <i class="s">"next/navigation"</i>;
+<i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> <i class="f">Page</i>({ params }: { params: <i class="t">Promise</i>&lt;{ id: string }> }) {
+  <i class="k">const</i> { id } = <i class="k">await</i> params;
+  <i class="k">const</i> post = <i class="k">await</i> db.post.<i class="f">findUnique</i>({ where: { id } });
+  <i class="k">if</i> (!post) <i class="f">notFound</i>();
+  <i class="k">return</i> &lt;article>&lt;h1>{post.title}&lt;/h1>{post.body}&lt;/article>;
+}</code></pre></figure></section><section class="lesson"><h2>Server and Client Components</h2><p>Components run on the server by default: they can read the database and ship no JavaScript. Add <code>"use client"</code> for state, events or browser APIs. Push that boundary as close to the leaves as possible.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="s">"use client"</i>;
+<i class="k">import</i> { useState } <i class="k">from</i> <i class="s">"react"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">LikeButton</i>({ initial }: { initial: number }) {
+  <i class="k">const</i> [likes, setLikes] = <i class="f">useState</i>(initial);
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">setLikes</i>(likes + <i class="n">1</i>)}>{likes}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Server Actions and caching</h2><p>A Server Action is a server function called from a form. It's a public endpoint, so check the session and the input inside it. Call <code>revalidatePath</code> afterwards so the page fetches fresh data.</p><figure><figcaption>Next.js</figcaption><pre tabindex="0"><code><i class="s">"use server"</i>;
+<i class="k">import</i> { revalidatePath } <i class="k">from</i> <i class="s">"next/cache"</i>;
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">addPost</i>(form: <i class="t">FormData</i>) {
+  <i class="k">const</i> user = <i class="k">await</i> <i class="f">requireUser</i>();
+  <i class="k">const</i> title = <i class="f">String</i>(form.<i class="f">get</i>(<i class="s">"title"</i>) ?? <i class="s">""</i>).<i class="f">trim</i>();
+  <i class="k">if</i> (!title) <i class="k">return</i> { error: <i class="s">"Title is required"</i> };
+  <i class="k">await</i> db.post.<i class="f">create</i>({ data: { title, authorId: user.id } });
+  <i class="f">revalidatePath</i>(<i class="s">"/posts"</i>);
+}</code></pre></figure></section>
+      <nav class="turn"><a href="jquery.html">Previous station<b>jQuery</b></a><a href="nuxt.html">Next station<b>Nuxt</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Muse Glimmer | Bản đồ công nghệ</title>
   <meta name="description" content="Model AI mới của Meta, chạy được trên máy tính có card đồ họa mạnh.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/muse-glimmer.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/muse-glimmer.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/muse-glimmer.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Muse Glimmer">
+  <meta property="og:title" content="Muse Glimmer | Bản đồ công nghệ">
   <meta property="og:description" content="Model AI mới của Meta, chạy được trên máy tính có card đồ họa mạnh.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/muse-glimmer.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Muse Glimmer</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ミューズ・グリマー</p>
       <p class="lead">Model AI mới của Meta, chạy được trên máy tính có card đồ họa mạnh.</p>
-<p class="open-app"><a href="../#doc-muse-glimmer">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-muse-glimmer">Mở ga này trên bản đồ công nghệ</a> <a href="../en/muse-glimmer.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dòng open-weight mới của Meta, ra sau Llama. Muse Glimmer 1.5 có 30 tỉ tham số, làm cho code và agent, đọc được ảnh và video, nhớ tới hơn 1 triệu token. Bản nén nặng khoảng 19 GB.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Muse Glimmer</a><p>Máy tôi chạy được không?; Chạy trên máy; Engine riêng của Meta</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bản nén được train bằng cách học theo bản gốc ngay trong lúc nén, nên mất ít chất lượng: Meta đo được khoảng 1 đến 2%. Một model nháp nhỏ đi kèm đoán trước vài token để chạy nhanh hơn.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Muse Glimmer khi">Tải model về tự chạy</td><td data-l="Chọn Muse Code khi">Cần agent có sẵn trong terminal</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Muse Glimmer</h2>
-<section class="lesson"><h2>Máy tôi chạy được không?</h2><p>Bản nén cần card khoảng 24 GB VRAM. Bản đầy đủ là việc của server.</p><figure><figcaption>Muse Glimmer</figcaption><pre tabindex="0"><code>quantized, 4-bit      19 GB   one 24 GB card
+  <section class="lesson"><h2>Máy tôi chạy được không?</h2><p>Bản nén cần card khoảng 24 GB VRAM. Bản đầy đủ là việc của server.</p><figure><figcaption>Muse Glimmer</figcaption><pre tabindex="0"><code>quantized, 4-bit      19 GB   one 24 GB card
 full precision        65 GB   server GPU</code></pre></figure></section><section class="lesson"><h2>Chạy trên máy</h2><p>Ollama tải bản nén sẵn. Lần đầu phải chờ tải khoảng 19 GB.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ollama run muse-glimmer-<i class="n">1.5</i>:30b</code></pre></figure></section><section class="lesson"><h2>Engine riêng của Meta</h2><p><code>muse-inference</code> mở một server trên máy để các app AI khác gọi tới.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv pip install muse-inference
 muse-inference pull glimmer_1_5
 muse-inference serve</code></pre></figure></section>

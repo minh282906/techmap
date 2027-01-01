@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam | Tech map</title>
+  <meta name="description" content="The biggest shop for PC games.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/steam.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/steam.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/steam.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Steam | Tech map">
+  <meta property="og:description" content="The biggest shop for PC games.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/steam.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">Steam</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Steam</h1><img class="logo" src="../icons/steam.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スチーム</p>
+      <p class="lead">The biggest shop for PC games.</p>
+<p class="open-app"><a href="../?lang=en#doc-steam">Open this station on the tech map</a> <a href="../ga/steam.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">SteamPipe transfers deltas between builds using depots and branches. The Steamworks SDK provides achievements, cloud saves, matchmaking, Workshop and optional DRM.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on Steam</a><p>From sign-up to launch; Uploading builds; The Steamworks SDK</p></li></ol></section>
+      <section><h2>How it works</h2><p>A game is divided into depots and uploaded with SteamPipe, which transfers only what changed. Branches let you keep a beta beside the main version. The Steamworks SDK provides achievements, cloud saves and matchmaking.</p></section>
+      <section><h2>In practice</h2><p>Open your store page early to collect wishlists before launch. Both the page and the build are reviewed beforehand. A good demo in Next Fest is an effective way to reach players.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Commercial PC games.</dd></div><div><dt>Avoid it when</dt><dd>Demos and game jams: itch.io is faster.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Largest PC player base</li><li>Delta updates through SteamPipe and beta branches</li><li>Steamworks: matchmaking, cloud saves, Workshop</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Per-game submission fee and a default 30% revenue share</li><li>Fierce competition for discoverability</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>PC game distribution platform</dd></div><div><dt>License</dt><dd>Service (100 USD/app)</dd></div><div><dt>Technical keywords</dt><dd>Steamworks SDK, depot, SteamPipe, branch, Steam Cloud, revenue share, wishlist</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://partner.steamgames.com" target="_blank" rel="noopener">partner.steamgames.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Steam when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="itch.html"><span class="code" aria-hidden="true">P<b>06</b></span><span>itch.io</span></a></th>
+        <td data-l="Pick Steam when">You sell commercial PC games</td><td data-l="Pick itch.io when">You publish demos and jam games and want to set the platform's share yourself</td></tr><tr><th scope="row"><a href="epic.html"><span class="code" aria-hidden="true">P<b>07</b></span><span>Epic Games Store</span></a></th>
+        <td data-l="Pick Steam when">You need the largest PC audience, Workshop and wishlists</td><td data-l="Pick Epic Games Store when">You want to keep a larger revenue share and use Unreal</td></tr><tr><th scope="row"><a href="microsoft-store.html"><span class="code" aria-hidden="true">P<b>04</b></span><span>Microsoft Store</span></a></th>
+        <td data-l="Pick Steam when">You ship a PC game and need a player community</td><td data-l="Pick Microsoft Store when">You ship Windows software or tools</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on Steam</h2>
+  <section class="lesson"><h2>From sign-up to launch</h2><p>Steam Direct costs 100 USD per game, returned after 1,000 USD in revenue. The Coming Soon page must be up at least two weeks before release. Open it as early as you can to gather wishlists.</p></section><section class="lesson"><h2>Uploading builds</h2><p>SteamPipe uploads only what changed. Push to a beta branch for testing, then move it to <code>default</code> in Steamworks.</p><figure><figcaption>Steam</figcaption><pre tabindex="0"><code><i class="s">"AppBuild"</i>
+{
+  <i class="s">"AppID"</i> <i class="s">"480"</i>
+  <i class="s">"Desc"</i> <i class="s">"1.2.0"</i>
+  <i class="s">"ContentRoot"</i> "..\build\"
+  <i class="s">"BuildOutput"</i> "..\output\"
+  <i class="s">"SetLive"</i> <i class="s">"beta"</i>
+  <i class="s">"Depots"</i> { <i class="s">"481"</i> { <i class="s">"FileMapping"</i> { <i class="s">"LocalPath"</i> <i class="s">"*"</i> <i class="s">"DepotPath"</i> <i class="s">"."</i> <i class="s">"recursive"</i> <i class="s">"1"</i> } } }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>steamcmd +login builder +run_app_build ../scripts/app_build.vdf +quit</code></pre></figure></section><section class="lesson"><h2>The Steamworks SDK</h2><p>The SDK provides achievements, cloud saves, workshop and multiplayer. Call <code>SteamAPI_RunCallbacks</code> regularly, or no responses arrive.</p><figure><figcaption>Steam</figcaption><pre tabindex="0"><code><i class="k">if</i> (<i class="f">SteamAPI_RestartAppIfNecessary</i>(<i class="n">480</i>)) <i class="k">return</i> <i class="n">1</i>;
+<i class="k">if</i> (!<i class="f">SteamAPI_Init</i>()) <i class="k">return</i> <i class="n">1</i>;
+<i class="f">SteamUserStats</i>()-><i class="f">SetAchievement</i>(<i class="s">"FIRST_WIN"</i>);
+<i class="f">SteamUserStats</i>()-><i class="f">StoreStats</i>();
+<i class="k">while</i> (running) { <i class="f">SteamAPI_RunCallbacks</i>(); <i class="f">update</i>(); }
+<i class="f">SteamAPI_Shutdown</i>();</code></pre></figure></section>
+      <nav class="turn"><a href="epic.html">Previous station<b>Epic Games Store</b></a></nav></div>
+</article>
+</body>
+</html>

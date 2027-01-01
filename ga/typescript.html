@@ -6,9 +6,11 @@
   <title>TypeScript | Bản đồ công nghệ</title>
   <meta name="description" content="JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/typescript.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/typescript.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/typescript.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="TypeScript">
+  <meta property="og:title" content="TypeScript | Bản đồ công nghệ">
   <meta property="og:description" content="JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/typescript.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>TypeScript</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/typescript/typescript-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">タイプスクリプト</p>
       <p class="lead">JavaScript có thêm bước báo lỗi ngay lúc gõ, trước khi chạy.</p>
-<p class="open-app"><a href="../#doc-typescript">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-typescript">Mở ga này trên bản đồ công nghệ</a> <a href="../en/typescript.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thêm structural type system vào JavaScript. Kiểu chỉ tồn tại ở compile time, bị xóa khi phát sinh JavaScript nên không có chi phí runtime.</p>
       <section><h2>Lịch sử</h2><p>Microsoft công bố năm 2012, do Anders Hejlsberg (cha đẻ C#) dẫn dắt, để viết ứng dụng JavaScript lớn dễ hơn. Compiler ban đầu viết bằng chính TypeScript. Tháng 7/2026, bản 7.0 ra mắt với compiler viết lại bằng Go, Microsoft cho biết build đầy đủ thường nhanh hơn 8 đến 12 lần.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Bắt đầu với TypeScript</a><p>TypeScript là gì; Chạy file .ts; tsconfig.json; Suy luận kiểu</p></li><li><a class="" href="#chuong-2">Các kiểu cơ bản</a><p>Nguyên thủy, mảng, tuple; Kiểu object: type và interface; Union và literal; enum hay as const; any, unknown, never; null và undefined</p></li><li><a class="" href="#chuong-3">Thu hẹp kiểu</a><p>typeof, in, instanceof; Discriminated union; Bắt buộc xử lý đủ mọi trường hợp; Type predicate</p></li><li><a class="" href="#chuong-4">Hàm và generic</a><p>Kiểu của hàm; Generic; Ràng buộc và keyof; Hàm async; Hàm nhiều chữ ký</p></li><li><a class="" href="#chuong-5">Biến đổi kiểu</a><p>Structural typing; Utility type có sẵn; Mapped và conditional type; satisfies và as; Kiểu ghép từ chuỗi; infer: lấy kiểu ra từ kiểu khác; Kiểu gắn nhãn</p></li><li><a class="" href="#chuong-6">Class và module</a><p>Class trong TypeScript; import type và file .d.ts</p></li><li><a class="" href="#chuong-7">Dùng trong dự án thật</a><p>Kiểm tra dữ liệu lúc chạy; React với TypeScript; Chuyển dự án JavaScript sang; Đọc thông báo lỗi</p></li><li><a class="" href="#chuong-8">Đọc code AI viết</a><p>as any che lỗi; Phần tử có thể không tồn tại</p></li></ol></section>
@@ -54,7 +56,7 @@
         <td data-l="Chọn TypeScript khi">Làm web, hoặc app di động bằng React Native</td><td data-l="Chọn Dart khi">Làm app bằng Flutter</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Bắt đầu với TypeScript</h2>
-<section class="lesson"><h2>TypeScript là gì</h2><p>TypeScript là JavaScript cộng thêm kiểu. Compiler <code>tsc</code> kiểm tra kiểu trước khi chạy rồi xóa hết phần kiểu, còn lại JavaScript thường. Vì vậy kiểu không tồn tại lúc chạy và không làm chương trình nhanh hơn. Mọi kiến thức JavaScript đều dùng lại được, nên học JavaScript trước.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(name: string): string {
+  <section class="lesson"><h2>TypeScript là gì</h2><p>TypeScript là JavaScript cộng thêm kiểu. Compiler <code>tsc</code> kiểm tra kiểu trước khi chạy rồi xóa hết phần kiểu, còn lại JavaScript thường. Vì vậy kiểu không tồn tại lúc chạy và không làm chương trình nhanh hơn. Mọi kiến thức JavaScript đều dùng lại được, nên học JavaScript trước.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(name: string): string {
   <i class="k">return</i> <i class="s">`hello ${name}`</i>;
 }
 console.<i class="f">log</i>(<i class="f">greet</i>(<i class="s">"An"</i>));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello An</samp></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">greet</i>(name: string): string {
@@ -83,7 +85,7 @@ names.<i class="f">push</i>(<i class="s">"Chi"</i>);
 count = <i class="s">"two"</i>;</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 7: error TS2322
 Type 'string' is not assignable to type 'number'.</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Các kiểu cơ bản</h2>
-<section class="lesson"><h2>Nguyên thủy, mảng, tuple</h2><p>Viết thường: <code>string</code>, <code>number</code>, <code>boolean</code>; đừng dùng <code>String</code>, <code>Number</code>. Mảng là <code>T[]</code>. Tuple là mảng có số phần tử và kiểu từng vị trí cố định. <code>readonly</code> chặn việc sửa mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> tags: string[] = [<i class="s">"a"</i>, <i class="s">"b"</i>];
+  <section class="lesson"><h2>Nguyên thủy, mảng, tuple</h2><p>Viết thường: <code>string</code>, <code>number</code>, <code>boolean</code>; đừng dùng <code>String</code>, <code>Number</code>. Mảng là <code>T[]</code>. Tuple là mảng có số phần tử và kiểu từng vị trí cố định. <code>readonly</code> chặn việc sửa mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> tags: string[] = [<i class="s">"a"</i>, <i class="s">"b"</i>];
 <i class="k">const</i> point: [x: number, y: number] = [<i class="n">3</i>, <i class="n">4</i>];
 <i class="k">const</i> [x, y] = point;
 <i class="k">const</i> days: <i class="k">readonly</i> string[] = [<i class="s">"Mon"</i>, <i class="s">"Tue"</i>];
@@ -126,7 +128,7 @@ console.<i class="f">log</i>(found.name);
 console.<i class="f">log</i>(found?.name);</code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>line 3: error TS18048
 'found' is possibly 'undefined'.</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Thu hẹp kiểu</h2>
-<section class="lesson"><h2>typeof, in, instanceof</h2><p>Sau một phép kiểm tra, compiler hiểu kiểu đã hẹp lại trong nhánh đó. Dùng <code>typeof</code> cho kiểu nguyên thủy, <code>instanceof</code> cho class, <code>in</code> để xem object có thuộc tính nào, <code>Array.isArray</code> cho mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">describe</i>(value: string | number[] | <i class="t">Date</i> | <i class="k">null</i>) {
+  <section class="lesson"><h2>typeof, in, instanceof</h2><p>Sau một phép kiểm tra, compiler hiểu kiểu đã hẹp lại trong nhánh đó. Dùng <code>typeof</code> cho kiểu nguyên thủy, <code>instanceof</code> cho class, <code>in</code> để xem object có thuộc tính nào, <code>Array.isArray</code> cho mảng.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">describe</i>(value: string | number[] | <i class="t">Date</i> | <i class="k">null</i>) {
   <i class="k">if</i> (value === <i class="k">null</i>) <i class="k">return</i> <i class="s">"empty"</i>;
   <i class="k">if</i> (<i class="k">typeof</i> value === <i class="s">"string"</i>) <i class="k">return</i> value.<i class="f">toUpperCase</i>();
   <i class="k">if</i> (<i class="t">Array</i>.<i class="f">isArray</i>(value)) <i class="k">return</i> <i class="s">`${value.length} items`</i>;
@@ -169,7 +171,7 @@ Type '{ kind: "line"; length: number; }' is not assignable to type 'never'.</sam
 console.<i class="f">log</i>(<i class="f">isUser</i>({ name: <i class="n">1</i> }));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An
 false</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Hàm và generic</h2>
-<section class="lesson"><h2>Kiểu của hàm</h2><p>Kiểu hàm viết giống arrow function. Tham số tùy chọn có <code>?</code>, tham số có mặc định thì tự suy ra. <code>void</code> là không quan tâm giá trị trả về. Callback thường không cần ghi kiểu vì compiler suy ra từ ngữ cảnh.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Compare</i> = (a: number, b: number) => number;
+  <section class="lesson"><h2>Kiểu của hàm</h2><p>Kiểu hàm viết giống arrow function. Tham số tùy chọn có <code>?</code>, tham số có mặc định thì tự suy ra. <code>void</code> là không quan tâm giá trị trả về. Callback thường không cần ghi kiểu vì compiler suy ra từ ngữ cảnh.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">type</i> <i class="t">Compare</i> = (a: number, b: number) => number;
 <i class="k">const</i> desc: <i class="t">Compare</i> = (a, b) => b - a;
 <i class="k">function</i> <i class="f">each</i>(list: string[], fn: (item: string, i: number) => <i class="k">void</i>, prefix = <i class="s">""</i>) {
   list.<i class="f">forEach</i>((item, i) => <i class="f">fn</i>(prefix + item, i));
@@ -221,7 +223,7 @@ bad id</samp></pre></figure></section><section class="lesson"><h2>Hàm nhiều c
 <i class="k">const</i> many = <i class="f">parse</i>([<i class="s">"1"</i>, <i class="s">"2"</i>]);       <i class="c">// number[]</i>
 console.<i class="f">log</i>(one.<i class="f">toFixed</i>(<i class="n">1</i>), many.length);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>42.0 2</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Biến đổi kiểu</h2>
-<section class="lesson"><h2>Structural typing</h2><p>TypeScript so kiểu theo hình dạng, không theo tên. Object có đủ thuộc tính là dùng được. Riêng object viết trực tiếp tại chỗ thì bị kiểm tra thêm thuộc tính thừa để bắt lỗi gõ sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Named</i> { name: string }
+  <section class="lesson"><h2>Structural typing</h2><p>TypeScript so kiểu theo hình dạng, không theo tên. Object có đủ thuộc tính là dùng được. Riêng object viết trực tiếp tại chỗ thì bị kiểm tra thêm thuộc tính thừa để bắt lỗi gõ sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Named</i> { name: string }
 <i class="k">const</i> hello = (x: <i class="t">Named</i>) => <i class="s">`hi ${x.name}`</i>;
 <i class="k">class</i> <i class="t">Dog</i> { name = <i class="s">"Rex"</i>; <i class="f">bark</i>() {} }
 <i class="k">const</i> station = { name: <i class="s">"Ueno"</i>, line: <i class="s">"G"</i> };
@@ -287,7 +289,7 @@ console.<i class="f">log</i>(<i class="f">greet</i>(<i class="f">userId</i>(<i c
 <i class="c">// @ts-expect-error an OrderId is not a UserId</i>
 <i class="f">greet</i>(order);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello u_42</samp></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Class và module</h2>
-<section class="lesson"><h2>Class trong TypeScript</h2><p>Phải khai báo kiểu của trường. <code>private</code> chỉ được kiểm tra lúc biên dịch, còn <code>#name</code> của JavaScript là private thật lúc chạy. <code>implements</code> kiểm tra class có đủ phương thức của interface. <code>abstract</code> là class chỉ để kế thừa.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Store</i> {
+  <section class="lesson"><h2>Class trong TypeScript</h2><p>Phải khai báo kiểu của trường. <code>private</code> chỉ được kiểm tra lúc biên dịch, còn <code>#name</code> của JavaScript là private thật lúc chạy. <code>implements</code> kiểm tra class có đủ phương thức của interface. <code>abstract</code> là class chỉ để kế thừa.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">Store</i> {
   <i class="f">get</i>(key: string): string | <i class="k">undefined</i>;
   <i class="f">set</i>(key: string, value: string): <i class="k">void</i>;
 }
@@ -311,7 +313,7 @@ declare global {
 }
 <i class="k">export</i> {};</code></pre></figure></section>
       <h2 class="name" id="chuong-7">Chương 7: Dùng trong dự án thật</h2>
-<section class="lesson"><h2>Kiểm tra dữ liệu lúc chạy</h2><p>Kiểu biến mất khi chạy, nên dữ liệu từ API, form, file không được đảm bảo dù bạn khai báo kiểu. Dùng thư viện schema như Zod hoặc Valibot ở biên hệ thống: khai báo một lần, có cả kiểm tra lẫn kiểu.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { z } <i class="k">from</i> <i class="s">"zod"</i>;
+  <section class="lesson"><h2>Kiểm tra dữ liệu lúc chạy</h2><p>Kiểu biến mất khi chạy, nên dữ liệu từ API, form, file không được đảm bảo dù bạn khai báo kiểu. Dùng thư viện schema như Zod hoặc Valibot ở biên hệ thống: khai báo một lần, có cả kiểm tra lẫn kiểu.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { z } <i class="k">from</i> <i class="s">"zod"</i>;
 <i class="k">const</i> <i class="t">User</i> = z.<i class="f">object</i>({
   id: z.<i class="f">number</i>(),
   name: z.<i class="f">string</i>().<i class="f">min</i>(<i class="n">1</i>),
@@ -348,7 +350,7 @@ Argument of type '{ server: { port: string; host: string; }; }' is not assignabl
   The types of 'server.port' are incompatible between these types.
     Type 'string' is not assignable to type 'number'.</samp></pre></figure></section>
       <h2 class="name" id="chuong-8">Chương 8: Đọc code AI viết</h2>
-<section class="lesson"><h2>as any che lỗi</h2><p>Gặp lỗi kiểu, cách lười nhất là thêm <code>as any</code>: hết báo đỏ nhưng lỗi chuyển sang lúc chạy. Dữ liệu từ ngoài vào nên để <code>unknown</code> rồi kiểm tra, khi đó compiler bắt bạn xử lý trường hợp sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> text = <i class="s">'{"nmae": "An"}'</i>;        <i class="c">// a typo in the data</i>
+  <section class="lesson"><h2>as any che lỗi</h2><p>Gặp lỗi kiểu, cách lười nhất là thêm <code>as any</code>: hết báo đỏ nhưng lỗi chuyển sang lúc chạy. Dữ liệu từ ngoài vào nên để <code>unknown</code> rồi kiểm tra, khi đó compiler bắt bạn xử lý trường hợp sai.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">const</i> text = <i class="s">'{"nmae": "An"}'</i>;        <i class="c">// a typo in the data</i>
 <i class="k">const</i> bad = JSON.<i class="f">parse</i>(text) <i class="k">as</i> any;
 <i class="k">try</i> {
   console.<i class="f">log</i>(bad.name.<i class="f">toUpperCase</i>());

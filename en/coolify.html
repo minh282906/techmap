@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coolify | Tech map</title>
+  <meta name="description" content="A control panel that makes a VPS easy to publish on.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/coolify.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/coolify.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/coolify.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Coolify | Tech map">
+  <meta property="og:description" content="A control panel that makes a VPS easy to publish on.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/coolify.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Coolify</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Coolify</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/coolify.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クーリファイ</p>
+      <p class="lead">A control panel that makes a VPS easy to publish on.</p>
+<p class="open-app"><a href="../?lang=en#doc-coolify">Open this station on the tech map</a> <a href="../ga/coolify.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Install it on a VPS, connect a Git repo and get sites, databases and HTTPS certificates in a few clicks. Open source, with no limit on apps.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Coolify</a><p>Installing on a VPS; Publishing a site; With Docker Compose</p></li></ol></section>
+      <section><h2>How it works</h2><p>Coolify steers Docker on your server over SSH: it builds code into images, runs containers, tells Traefik which domain goes where and requests certificates.</p></section>
+      <section><h2>In practice</h2><p>Use a fresh VPS, not one already running Nginx. Give the dashboard a domain with HTTPS at once. Back databases up elsewhere. Read the install script before running it as root.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Many small projects on one VPS.</dd></div><div><dt>Avoid it when</dt><dd>No server work at all: Render or Railway.</dd></div><div><dt>Note</dt><dd>Similar: Dokploy, CapRover, Dokku.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>You pay only for the server</li><li>Hundreds of ready-made services</li><li>Data stays on your machine</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>If the server breaks, you fix it</li><li>Needs at least 2 GB of memory itself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Self-hosted PaaS</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>resource, Nixpacks, Traefik, Docker Compose, webhook, preview deployment, one-click service, S3 backup</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://coolify.io/docs" target="_blank" rel="noopener">coolify.io/docs</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Coolify when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></th>
+        <td data-l="Pick Coolify when">A few servers and a small team</td><td data-l="Pick Kubernetes (K8s) when">Large systems on many machines</td></tr><tr><th scope="row"><a href="heroku.html"><span class="code" aria-hidden="true">H<b>08</b></span><span>Heroku</span></a></th>
+        <td data-l="Pick Coolify when">Your own server at low cost</td><td data-l="Pick Heroku when">Nothing to operate</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Coolify</h2>
+  <section class="lesson"><h2>Installing on a VPS</h2><p>Download and read the script before running it. Then open <code>http://IP:8000</code> and register at once, because the first visitor becomes the admin.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o install.sh
+less install.sh
+sudo bash install.sh</code></pre></figure></section><section class="lesson"><h2>Publishing a site</h2><p>From then on, every push updates it.</p><figure><figcaption>Coolify</figcaption><pre tabindex="0"><code>1. Point shop.example.com (A record) to the server
+2. Projects > New > choose the Git repository
+3. Build pack: Nixpacks, Dockerfile or Docker Compose
+4. Domain: https://shop.example.com
+5. Add environment variables, then Deploy</code></pre></figure></section><section class="lesson"><h2>With Docker Compose</h2><p>No ports to open, as Coolify connects the domain to the service.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://shop:${DB_PASSWORD}@db:<i class="n">5432</i>/shop
+    depends_on: [db]
+  db:
+    image: postgres:<i class="n">17</i>-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [db-data:/<i class="k">var</i>/lib/postgresql/data]
+volumes:
+  db-data:</code></pre></figure></section>
+      <nav class="turn"><a href="digitalocean.html">Previous station<b>DigitalOcean</b></a><a href="vps.html">Next station<b>VPS</b></a></nav></div>
+</article>
+</body>
+</html>

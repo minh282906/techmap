@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prettier | Tech map</title>
+  <meta name="description" content="Tidies your code every time you save, so everyone's looks the same.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/prettier.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/prettier.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/prettier.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Prettier | Tech map">
+  <meta property="og:description" content="Tidies your code every time you save, so everyone's looks the same.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/prettier.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Prettier</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Prettier</h1><img class="logo" src="../icons/prettier.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">プリティア</p>
+      <p class="lead">Tidies your code every time you save, so everyone's looks the same.</p>
+<p class="open-app"><a href="../?lang=en#doc-prettier">Open this station on the tech map</a> <a href="../ga/prettier.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads code and prints it back in one consistent style: indentation, line breaks, quotes. Supports JavaScript, TypeScript, CSS, HTML, JSON, Markdown and YAML. It has few options on purpose.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Prettier</a><p>Install and run; Configuration</p></li></ol></section>
+      <section><h2>How it works</h2><p>Prettier parses code into an AST, drops almost all the original layout and prints it again so lines fit <code>printWidth</code>. It changes how code looks, not what it means.</p></section>
+      <section><h2>In practice</h2><p>Pin the exact version, since new ones may format differently. Format the whole repo in a commit of its own and list that commit in <code>.git-blame-ignore-revs</code>. Run <code>--check</code> in CI.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Web projects written by several people.</dd></div><div><dt>Avoid it when</dt><dd>Python has Ruff, Go has gofmt and Rust has rustfmt.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Ends arguments about code layout</li><li>Diffs show only real changes</li><li>Runs when you save a file</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Few options, and some line breaks look odd</li><li>The first run on an old repo makes a huge diff</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Opinionated code formatter</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>formatter, print width, .prettierrc, .prettierignore, format on save, pre-commit hook</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://prettier.io" target="_blank" rel="noopener">prettier.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Prettier to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="eslint.html"><span class="code" aria-hidden="true">Q<b>07</b></span><span>ESLint</span></a></th>
+        <td data-l="Use Prettier to">Tidy line breaks, indents and quotes</td><td data-l="Use ESLint to">Find mistakes and enforce coding rules</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Prettier when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="biome.html"><span class="code" aria-hidden="true">Q<b>09</b></span><span>Biome</span></a></th>
+        <td data-l="Pick Prettier when">More file types and plugins</td><td data-l="Pick Biome when">Linting included, and speed</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Prettier</h2>
+  <section class="lesson"><h2>Install and run</h2><p><code>--write</code> changes files; <code>--check</code> only reports which ones are off, which suits CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install --save-dev --save-exact prettier
+npx prettier . --write
+npx prettier . --check</code></pre></figure></section><section class="lesson"><h2>Configuration</h2><p>Put <code>.prettierrc</code> in the project root so the editor and CI share it. List only what differs from the defaults.</p><figure><figcaption>Prettier</figcaption><pre tabindex="0"><code>{
+  <i class="s">"printWidth"</i>: <i class="n">100</i>,
+  <i class="s">"singleQuote"</i>: <i class="k">true</i>,
+  <i class="s">"overrides"</i>: [
+    { <i class="s">"files"</i>: <i class="s">"*.md"</i>, <i class="s">"options"</i>: { <i class="s">"proseWrap"</i>: <i class="s">"preserve"</i> } }
+  ]
+}</code></pre></figure></section>
+      <nav class="turn"><a href="eslint.html">Previous station<b>ESLint</b></a><a href="biome.html">Next station<b>Biome</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>OpenVINO | Bản đồ công nghệ</title>
   <meta name="description" content="Làm cho model đã dạy xong chạy nhanh hơn trên máy dùng chip Intel, kể cả laptop thường.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/openvino.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openvino.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openvino.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenVINO">
+  <meta property="og:title" content="OpenVINO | Bản đồ công nghệ">
   <meta property="og:description" content="Làm cho model đã dạy xong chạy nhanh hơn trên máy dùng chip Intel, kể cả laptop thường.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/openvino.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenVINO</h1><img class="logo" src="../icons/openvino.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンヴィーノ</p>
       <p class="lead">Làm cho model đã dạy xong chạy nhanh hơn trên máy dùng chip Intel, kể cả laptop thường.</p>
-<p class="open-app"><a href="../#doc-openvino">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-openvino">Mở ga này trên bản đồ công nghệ</a> <a href="../en/openvino.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ công cụ mã nguồn mở của Intel để chạy model đã train nhanh hơn trên CPU, GPU và NPU của Intel, có hỗ trợ CPU Arm. Nhận model từ PyTorch, TensorFlow, ONNX. Không dùng để train từ đầu.</p>
       <section><h2>Lịch sử</h2><p>Intel phát hành tháng 5/2018, ban đầu nhắm vào xử lý ảnh và camera. Tên ghép từ Open Visual Inference and Neural network Optimization. Về sau nó mở rộng sang LLM và NPU trên laptop đời mới.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenVINO</a><p>Xem máy có chip nào; Chuyển và chạy model; Chạy LLM trên laptop</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn OpenVINO khi">Máy đích chắc chắn dùng chip Intel, muốn khai thác hết</td><td data-l="Chọn ONNX khi">Một file cho nhiều hãng chip và nhiều ngôn ngữ lập trình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OpenVINO</h2>
-<section class="lesson"><h2>Xem máy có chip nào</h2><p>Cài bằng pip là chạy được ngay trên CPU. GPU và NPU cần thêm driver của Intel. Danh sách in ra tùy từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install openvino</code></pre></figure><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino <i class="k">as</i> ov
+  <section class="lesson"><h2>Xem máy có chip nào</h2><p>Cài bằng pip là chạy được ngay trên CPU. GPU và NPU cần thêm driver của Intel. Danh sách in ra tùy từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install openvino</code></pre></figure><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino <i class="k">as</i> ov
 core = ov.<i class="f">Core</i>()
 <i class="k">for</i> name <i class="k">in</i> core.available_devices:
     <i class="f">print</i>(name, core.<i class="f">get_property</i>(name, <i class="s">"FULL_DEVICE_NAME"</i>))</code></pre></figure></section><section class="lesson"><h2>Chuyển và chạy model</h2><p><code>convert_model</code> nhận thẳng model PyTorch kèm một đầu vào mẫu. Lưu lại bằng <code>save_model</code>, lần sau chỉ cần đọc file. Đổi <code>"CPU"</code> thành <code>"GPU"</code>, <code>"NPU"</code> hoặc <code>"AUTO"</code> là đổi chip.</p><figure><figcaption>OpenVINO</figcaption><pre tabindex="0"><code><i class="k">import</i> openvino <i class="k">as</i> ov

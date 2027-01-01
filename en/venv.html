@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>venv | Tech map</title>
+  <meta name="description" content="Gives each Python project its own toolbox, so libraries don't clash between projects.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/venv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/venv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/venv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="venv | Tech map">
+  <meta property="og:description" content="Gives each Python project its own toolbox, so libraries don't clash between projects.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/venv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">venv</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>venv</h1></div>
+      <p class="kana" lang="ja">ブイエンブ</p>
+      <p class="lead">Gives each Python project its own toolbox, so libraries don't clash between projects.</p>
+<p class="open-app"><a href="../?lang=en#doc-venv">Open this station on the tech map</a> <a href="../ga/venv.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A standard Python module since version 3.3. It makes a folder, usually called .venv, with its own Python and its own place for packages, one per project. You still install packages into it with pip.</p>
+      <section><h2>History</h2><p>People used to rely on virtualenv, a separate tool by Ian Bicking. PEP 405, proposed in 2011, brought the idea into Python 3.3 as the venv module. Since Python 3.4, new environments include pip.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using venv</a><p>Creating and activating; Which environment am I in; Rebuilding on another machine</p></li></ol></section>
+      <section><h2>Which setup for a Python project</h2><dl><div><dt>venv + pip</dt><dd>Comes with Python and is the lightest. Enough for most projects.</dd></div><div><dt>uv</dt><dd>One small extra tool gives you a lockfile, fast installs and Python versions.</dd></div><div><dt>Miniconda</dt><dd>About 900 MB. Also installs non-Python libraries such as CUDA and GDAL.</dd></div><div><dt>Miniforge</dt><dd>Like Miniconda, with the conda-forge repository, free for every organisation.</dd></div><div><dt>Anaconda</dt><dd>About 9.7 GB, with over 600 packages and the Navigator app. Suits data science beginners.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The environment folder holds a pyvenv.cfg file pointing to the original Python, a Python (a symlink or a small launcher) and its own site-packages. When Python finds pyvenv.cfg nearby, it looks for packages there. Activating only puts this folder first on PATH.</p></section>
+      <section><h2>In practice</h2><p>Name it .venv inside the project folder and add it to .gitignore. Don't copy or move an environment: delete it and rebuild from requirements.txt. In scripts and CI, call .venv/bin/python directly with no activation.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Ordinary Python projects, learning Python, small scripts.</dd></div><div><dt>Avoid it when</dt><dd>CUDA or GDAL from conda: Miniconda. A lockfile and fast installs: uv.</dd></div><div><dt>Note</dt><dd>venv creates the environment; pip installs packages into it. Debian and Ubuntu need the extra python3-venv package.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Comes with Python, nothing extra to install</li><li>Light: delete the folder and it's gone</li><li>Every editor and Python tool understands it</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Can't download other Python versions</li><li>Can't install non-Python libraries</li><li>You record the package list yourself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Virtual environment tool (Python standard library)</dd></div><div><dt>License</dt><dd>PSF License (part of Python)</dd></div><div><dt>Technical keywords</dt><dd>.venv, pyvenv.cfg, site-packages, activate, requirements.txt, ensurepip, virtualenv, PEP 405</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">docs.python.org/3/library/venv.html</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use venv to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pip.html"><span class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a></th>
+        <td data-l="Use venv to">It creates a separate place per project to install into</td><td data-l="Use pip to">It downloads and installs packages</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick venv when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Pick venv when">Everything you need installs with pip</td><td data-l="Pick conda when">You need non-Python libraries or different Python versions</td></tr><tr><th scope="row"><a href="uv.html"><span class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Pick venv when">You want what already comes with Python, for a small project</td><td data-l="Pick uv when">You need a lockfile, fast installs and a choice of Python versions</td></tr><tr><th scope="row"><a href="miniconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>02</b></span><span>Miniconda</span></a></th>
+        <td data-l="Pick venv when">Everything you need installs with pip</td><td data-l="Pick Miniconda when">You need non-Python libraries or different Python versions</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using venv</h2>
+  <section class="lesson"><h2>Creating and activating</h2><p>Create it once per project and activate it in each new terminal. If PowerShell refuses to run scripts, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate      <i class="c"># Linux, macOS</i>
+.venv\<i class="t">Scripts</i>\<i class="t">Activate</i>.ps1     <i class="c"># Windows PowerShell</i>
+python -m pip install requests
+deactivate</code></pre></figure></section><section class="lesson"><h2>Which environment am I in</h2><p>Inside a virtual environment, <code>sys.prefix</code> points to <code>.venv</code> while <code>sys.base_prefix</code> still points to the original Python. If they differ, you are inside one.</p><figure><figcaption>venv</figcaption><pre tabindex="0"><code><i class="k">import</i> sys
+<i class="f">print</i>(sys.prefix != sys.base_prefix)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>True</samp></pre></figure></section><section class="lesson"><h2>Rebuilding on another machine</h2><p>Don't share the <code>.venv</code> folder, only <code>requirements.txt</code>. The other person creates a new environment and installs from the list.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>python -m pip freeze > requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre></figure></section>
+      <nav class="turn"><a href="pip.html">Previous station<b>pip</b></a><a href="conda.html">Next station<b>conda</b></a></nav></div>
+</article>
+</body>
+</html>

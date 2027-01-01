@@ -6,9 +6,11 @@
   <title>Microsoft Store | Bản đồ công nghệ</title>
   <meta name="description" content="Kho ứng dụng có sẵn trong Windows, app tải từ đây không bị cảnh báo lạ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/microsoft-store.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/microsoft-store.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/microsoft-store.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Microsoft Store">
+  <meta property="og:title" content="Microsoft Store | Bản đồ công nghệ">
   <meta property="og:description" content="Kho ứng dụng có sẵn trong Windows, app tải từ đây không bị cảnh báo lạ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/microsoft-store.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Microsoft Store</h1><img class="logo" src="../icons/microsoft-store.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">マイクロソフトストア</p>
       <p class="lead">Kho ứng dụng có sẵn trong Windows, app tải từ đây không bị cảnh báo lạ.</p>
-<p class="open-app"><a href="../#doc-microsoft-store">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-microsoft-store">Mở ga này trên bản đồ công nghệ</a> <a href="../en/microsoft-store.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nhận MSIX, MSI, EXE và PWA. Gói MSIX được Store ký lại bằng certificate của Microsoft, còn MSI và EXE phải tự ký. Có package flight, gradual rollout và CLI msstore cho CI.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Phát hành trên Microsoft Store</a><p>Chọn loại gói; Đăng bằng dòng lệnh; Thử và phát hành dần</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Bạn giữ tên app trong Partner Center rồi nộp gói MSIX, hoặc link HTTPS tới file MSI, EXE. Gói qua bước certification rồi mới lên kho. Với MSIX, Store thay chữ ký của bạn bằng chữ ký của Microsoft nên máy người dùng không hiện cảnh báo.</p></section>
@@ -49,7 +51,7 @@ msstore publish . --packageRolloutPercentage <i class="n">10</i></code></pre></f
         <td data-l="Chọn Microsoft Store khi">Phần mềm, công cụ cho Windows</td><td data-l="Chọn Steam khi">Game PC, cần cộng đồng người chơi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Phát hành trên Microsoft Store</h2>
-<section class="lesson"><h2>Chọn loại gói</h2><p>MSIX là lựa chọn gọn nhất: Store ký lại, lưu file và lo cập nhật. MSI, EXE thì bạn tự ký, tự đặt file ở một link HTTPS và phải cài được không cần hỏi gì.</p><figure><figcaption>Microsoft Store</figcaption><pre tabindex="0"><code>MSIX       signed, hosted and updated by the Store
+  <section class="lesson"><h2>Chọn loại gói</h2><p>MSIX là lựa chọn gọn nhất: Store ký lại, lưu file và lo cập nhật. MSI, EXE thì bạn tự ký, tự đặt file ở một link HTTPS và phải cài được không cần hỏi gì.</p><figure><figcaption>Microsoft Store</figcaption><pre tabindex="0"><code>MSIX       signed, hosted and updated by the Store
 PWA        packaged from your website
 MSI, EXE   you sign, you host, silent install required</code></pre></figure></section><section class="lesson"><h2>Đăng bằng dòng lệnh</h2><p><code>msstore</code> nhận ra project WinUI, MAUI, Flutter, Electron và đóng gói giúp. <code>--noCommit</code> để bản nộp ở dạng nháp cho bạn xem lại trước.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>msstore init .
 msstore <i class="k">package</i> .

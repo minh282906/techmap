@@ -6,9 +6,11 @@
   <title>Polars | Bản đồ công nghệ</title>
   <meta name="description" content="Bản nhanh hơn của pandas cho bảng dữ liệu lớn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/polars.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/polars.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/polars.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Polars">
+  <meta property="og:title" content="Polars | Bản đồ công nghệ">
   <meta property="og:description" content="Bản nhanh hơn của pandas cho bảng dữ liệu lớn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/polars.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Polars</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/polars.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ポーラーズ</p>
       <p class="lead">Bản nhanh hơn của pandas cho bảng dữ liệu lớn.</p>
-<p class="open-app"><a href="../#doc-polars">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-polars">Mở ga này trên bản đồ công nghệ</a> <a href="../en/polars.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Làm việc giống pandas nhưng viết bằng Rust, chạy trên mọi nhân CPU. Chế độ lazy xem cả chuỗi lệnh rồi tự tối ưu trước khi chạy.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Polars</a><p>Lọc và gộp nhóm; Chế độ lazy; Thêm cột</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Dữ liệu lưu theo cột bằng định dạng Apache Arrow. Ở chế độ lazy, Polars chỉ đọc cột và dòng cần dùng, rồi chia việc cho các nhân CPU.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Polars khi">Thích viết bằng Python</td><td data-l="Chọn DuckDB khi">Thích viết bằng SQL</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Polars</h2>
-<section class="lesson"><h2>Lọc và gộp nhóm</h2><p><code>pl.col</code> nói tới một cột. Nhiều phép tính trong một lệnh chạy song song.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> polars <i class="k">as</i> pl
+  <section class="lesson"><h2>Lọc và gộp nhóm</h2><p><code>pl.col</code> nói tới một cột. Nhiều phép tính trong một lệnh chạy song song.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> polars <i class="k">as</i> pl
 df = pl.<i class="f">DataFrame</i>({<i class="s">"city"</i>: [<i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>], <i class="s">"total"</i>: [<i class="n">50</i>, <i class="n">20</i>, <i class="n">30</i>]})
 <i class="f">print</i>(
     df.<i class="f">filter</i>(pl.<i class="f">col</i>(<i class="s">"total"</i>) > <i class="n">10</i>)

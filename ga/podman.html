@@ -6,9 +6,11 @@
   <title>Podman | Bản đồ công nghệ</title>
   <meta name="description" content="Cùng việc với Docker nhưng không cần chương trình chạy ngầm hay quyền cao.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/podman.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/podman.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/podman.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Podman">
+  <meta property="og:title" content="Podman | Bản đồ công nghệ">
   <meta property="og:description" content="Cùng việc với Docker nhưng không cần chương trình chạy ngầm hay quyền cao.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/podman.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Podman</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/podman/podman-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ポッドマン</p>
       <p class="lead">Cùng việc với Docker nhưng không cần chương trình chạy ngầm hay quyền cao.</p>
-<p class="open-app"><a href="../#doc-podman">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-podman">Mở ga này trên bản đồ công nghệ</a> <a href="../en/podman.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Engine tương thích OCI, không cần daemon trung tâm, mỗi container là process con. Rootless qua user namespace, có pod giống Kubernetes, tích hợp systemd qua Quadlet.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Podman</a><p>Thay cho Docker; Rootless; Quadlet</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Lệnh podman tự fork ra conmon rồi OCI runtime (crun), không đi qua daemon. Rootless ánh xạ UID 0 trong container thành UID thường ngoài host nhờ user namespace. Quadlet biến file .container thành unit systemd.</p></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn Podman khi">Chạy container trên một máy, quản lý bằng systemd</td><td data-l="Chọn Kubernetes (K8s) khi">Điều phối container trên nhiều node</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Podman</h2>
-<section class="lesson"><h2>Thay cho Docker</h2><p>Lệnh gần như giống hệt Docker nhưng không có daemon và chạy bằng user thường. Nên ghi đủ tên registry của image.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>podman run -d --name web -p <i class="n">8080</i>:<i class="n">80</i> docker.io/library/nginx
+  <section class="lesson"><h2>Thay cho Docker</h2><p>Lệnh gần như giống hệt Docker nhưng không có daemon và chạy bằng user thường. Nên ghi đủ tên registry của image.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>podman run -d --name web -p <i class="n">8080</i>:<i class="n">80</i> docker.io/library/nginx
 podman ps
 podman build -t shop .
 podman machine init &amp;&amp; podman machine start    <i class="c"># macOS, Windows</i></code></pre></figure></section><section class="lesson"><h2>Rootless</h2><p>Root trong container được ánh xạ thành user thường ở máy chủ. Cổng dưới 1024 cần quyền. Trên máy có SELinux, thêm <code>:Z</code> khi mount để container đọc được.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>podman run --rm -v ./data:/data:Z alpine ls -l /data

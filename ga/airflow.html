@@ -6,9 +6,11 @@
   <title>Apache Airflow | Bản đồ công nghệ</title>
   <meta name="description" content="Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/airflow.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/airflow.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/airflow.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Apache Airflow">
+  <meta property="og:title" content="Apache Airflow | Bản đồ công nghệ">
   <meta property="og:description" content="Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/airflow.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Apache Airflow</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/apacheairflow/apacheairflow-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アパッチエアフロー</p>
       <p class="lead">Người đốc công: nhắc việc nào chạy trước, việc nào sau, hỏng thì làm lại.</p>
-<p class="open-app"><a href="../#doc-airflow">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-airflow">Mở ga này trên bản đồ công nghệ</a> <a href="../en/airflow.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Viết quy trình bằng Python: bước nào trước, bước nào sau, chạy lúc nào. Hỏng thì tự thử lại, có trang web để xem từng lần chạy. Chuẩn phổ biến trong data engineering.</p>
       <section><h2>Lịch sử</h2><p>Maxime Beauchemin làm ở Airbnb từ tháng 10/2014. Dự án vào Apache năm 2016, bản 3.0 ra tháng 4/2025.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Airflow 3</a><p>Quy trình đầu tiên; Chạy thử trên máy; Chạy lại những ngày đã lỡ</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn Apache Airflow khi">Chuỗi việc dữ liệu theo lịch</td><td data-l="Chọn GitHub Actions khi">Test và phát hành code khi push</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Airflow 3</h2>
-<section class="lesson"><h2>Quy trình đầu tiên</h2><p>Mỗi hàm <code>@task</code> là một bước. Gọi hàm này với kết quả hàm kia là khai báo thứ tự.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> datetime <i class="k">import</i> datetime
+  <section class="lesson"><h2>Quy trình đầu tiên</h2><p>Mỗi hàm <code>@task</code> là một bước. Gọi hàm này với kết quả hàm kia là khai báo thứ tự.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> datetime <i class="k">import</i> datetime
 <i class="k">from</i> airflow.sdk <i class="k">import</i> dag, task
 @<i class="f">dag</i>(schedule=<i class="s">"@daily"</i>, start_date=<i class="f">datetime</i>(<i class="n">2026</i>, <i class="n">1</i>, <i class="n">1</i>), catchup=<i class="k">False</i>)
 <i class="k">def</i> <i class="f">daily_sales</i>():

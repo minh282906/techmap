@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vLLM | Tech map</title>
+  <meta name="description" content="Runs AI on a server for many people asking at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vllm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vllm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vllm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="vLLM | Tech map">
+  <meta property="og:description" content="Runs AI on a server for many people asking at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vllm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">vLLM</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>vLLM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/vllm-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイエルエルエム</p>
+      <p class="lead">Runs AI on a server for many people asking at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-vllm">Open this station on the tech map</a> <a href="../ga/vllm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A Python server tuned for many simultaneous users. It batches running requests continuously and splits context memory into small pages to use all of the VRAM. The API is OpenAI-compatible.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using vLLM</a><p>Starting a server; Running out of VRAM; Self-host or call an API?</p></li></ol></section>
+      <section><h2>How it works</h2><p>The usual way waits for a full batch. vLLM adds new requests after every token, so the GPU never waits. PagedAttention hands out context memory in pages, as an operating system does, which wastes little.</p></section>
+      <section><h2>In practice</h2><p>It takes most of the VRAM for its cache by default; that isn't a leak. Set --api-key and keep it behind a reverse proxy. Measure with realistic user counts, since a single request shows no advantage.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>vllm serve <i class="t">Qwen</i>/<i class="t">Qwen2</i>.<i class="n">5</i>-<i class="n">1.</i>5B-<i class="t">Instruct</i> --api-key <i class="s">"$KEY"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Self-hosting an LLM for a team or product on a GPU server.</dd></div><div><dt>Avoid it when</dt><dd>Running alone on a laptop or Windows: Ollama, LM Studio.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>High throughput with many parallel requests</li><li>OpenAI-compatible API</li><li>Splits a model across several GPUs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs Linux and a capable GPU</li><li>Heavy install and slow startup</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>LLM serving engine</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>continuous batching, PagedAttention, KV cache, tensor parallel, prefix caching, throughput</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.vllm.ai" target="_blank" rel="noopener">docs.vllm.ai</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="pytorch.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick vLLM when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Pick vLLM when">Many simultaneous users on a Linux GPU server</td><td data-l="Pick Ollama when">One user on a personal Windows or Mac machine</td></tr><tr><th scope="row"><a href="lmstudio.html"><span class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></th>
+        <td data-l="Pick vLLM when">You serve a product with many requests per second</td><td data-l="Pick LM Studio when">You try models on a laptop</td></tr><tr><th scope="row"><a href="llamacpp.html"><span class="code" aria-hidden="true">L<b>30</b></span><span>llama.cpp</span></a></th>
+        <td data-l="Pick vLLM when">GPU servers that need the highest throughput</td><td data-l="Pick llama.cpp when">Weak or CPU-only machines, or bundling in a desktop app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using vLLM</h2>
+  <section class="lesson"><h2>Starting a server</h2><p>Linux only; on Windows use WSL2. Start with a small model to confirm the driver and CUDA work.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv venv --python <i class="n">3.12</i>
+source .venv/bin/activate
+uv pip install vllm --torch-backend=auto
+vllm serve <i class="t">Qwen</i>/<i class="t">Qwen2</i>.<i class="n">5</i>-<i class="n">1.</i>5B-<i class="t">Instruct</i> --api-key <i class="s">"$KEY"</i></code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">8000</i>/v1/models -H <i class="s">"Authorization: Bearer $KEY"</i></code></pre></figure></section><section class="lesson"><h2>Running out of VRAM</h2><p>Cut the context first, since it costs the most, then the number of parallel requests. With several GPUs, split the model.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vllm serve MODEL --max-model-len <i class="n">8192</i> --max-num-seqs <i class="n">32</i>
+vllm serve MODEL --gpu-memory-utilization <i class="n">0.85</i>
+vllm serve MODEL --tensor-parallel-size <i class="n">2</i></code></pre></figure></section><section class="lesson"><h2>Self-host or call an API?</h2><p>A rented GPU costs money even when idle. Self-hosting fits when data can't leave or when usage is high and steady.</p><figure><figcaption>vLLM</figcaption><pre tabindex="0"><code>self-host cost = GPU price per hour x 730 hours
+API cost       = tokens per month x price per token
+self-host  private data, steady heavy load, your own fine-tuned model
+API        light or uneven load, the strongest models, no one to run servers</code></pre></figure></section>
+      <nav class="turn"><a href="llamacpp.html">Previous station<b>llama.cpp</b></a><a href="comfyui.html">Next station<b>ComfyUI</b></a></nav></div>
+</article>
+</body>
+</html>

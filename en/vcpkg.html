@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vcpkg | Tech map</title>
+  <meta name="description" content="Fetches and builds libraries for C and C++.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vcpkg.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vcpkg.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vcpkg.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="vcpkg | Tech map">
+  <meta property="og:description" content="Fetches and builds libraries for C and C++.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vcpkg.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">vcpkg</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>vcpkg</h1></div>
+      <p class="kana" lang="ja">ブイシーパッケージ</p>
+      <p class="lead">Fetches and builds libraries for C and C++.</p>
+<p class="open-app"><a href="../?lang=en#doc-vcpkg">Open this station on the tech map</a> <a href="../ga/vcpkg.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Microsoft's open-source tool for Windows, Linux and macOS. It downloads library source, builds it for your machine, and CMake or Visual Studio finds it at once.</p>
+      <section><h2>History</h2><p>Microsoft launched it for Windows in 2016 and added Linux and macOS in 2018.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using vcpkg</a><p>Installing vcpkg; Listing libraries in the project; Connecting to CMake</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>Each library has a recipe called a port. vcpkg builds for a triplet: the system, chip and linking style, such as x64-windows. Results are kept so they need no second build.</p></section>
+      <section><h2>In practice</h2><p>List libraries in vcpkg.json in the repo instead of installing them machine-wide. Point CMake at vcpkg.cmake. Turn on binary caching in CI, or every run builds from scratch.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>C and C++ projects needing a few outside libraries.</dd></div><div><dt>Avoid it when</dt><dd>A company store of prebuilt libraries: Conan. Windows with GCC only: MSYS2.</dd></div><div><dt>Note</dt><dd>Conan does the same job and is stronger at sharing prebuilt libraries. C and C++ have no official tool like Cargo.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Thousands of C and C++ libraries</li><li>Fits CMake and Visual Studio</li><li>The same steps on three systems</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Builds from source, so the first time is very slow</li><li>Takes disk space</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>C/C++ package manager</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>vcpkg.json, manifest mode, triplet, port, baseline, toolchain file, binary caching, overlay port, Conan</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/vcpkg/" target="_blank" rel="noopener">learn.microsoft.com/vcpkg/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick vcpkg when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nuget.html"><span class="code" aria-hidden="true">S<b>30</b></span><span>NuGet</span></a></th>
+        <td data-l="Pick vcpkg when">C and C++ projects</td><td data-l="Pick NuGet when">C# and F# projects</td></tr><tr><th scope="row"><a href="msys2.html"><span class="code" aria-hidden="true">S<b>21</b></span><span>MSYS2</span></a></th>
+        <td data-l="Pick vcpkg when">Libraries listed per project, MSVC included</td><td data-l="Pick MSYS2 when">GCC plus prebuilt libraries on Windows</td></tr><tr><th scope="row"><a href="cmake.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>05</b></span><span>CMake</span></a></th>
+        <td data-l="Pick vcpkg when">Fetching libraries</td><td data-l="Pick CMake when">Steering the build</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using vcpkg</h2>
+  <section class="lesson"><h2>Installing vcpkg</h2><p>On Windows run <code>bootstrap-vcpkg.bat</code> instead of the <code>.sh</code> file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+<i class="k">export</i> VCPKG_ROOT=~/vcpkg
+<i class="k">export</i> PATH=<i class="s">"$VCPKG_ROOT:$PATH"</i></code></pre></figure></section><section class="lesson"><h2>Listing libraries in the project</h2><p>The two commands create <code>vcpkg.json</code>; commit it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vcpkg <i class="k">new</i> --application
+vcpkg add port fmt</code></pre></figure><figure><figcaption>JSON</figcaption><pre tabindex="0"><code>{
+  <i class="s">"dependencies"</i>: [
+    <i class="s">"fmt"</i>
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Connecting to CMake</h2><p>CMake calls vcpkg to install the libraries while configuring.</p><figure><figcaption>vcpkg</figcaption><pre tabindex="0"><code><i class="f">cmake_minimum_required</i>(VERSION <i class="n">3.20</i>)
+<i class="f">project</i>(hello CXX)
+<i class="f">find_package</i>(fmt CONFIG REQUIRED)
+<i class="f">add_executable</i>(hello main.cpp)
+<i class="f">target_link_libraries</i>(hello PRIVATE fmt::fmt)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cmake -B build -DCMAKE_TOOLCHAIN_FILE=<i class="s">"$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"</i>
+cmake --build build</code></pre></figure></section>
+      <nav class="turn"><a href="swiftpm.html">Previous station<b>Swift Package Manager</b></a></nav></div>
+</article>
+</body>
+</html>

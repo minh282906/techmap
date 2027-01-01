@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini API | Tech map</title>
+  <meta name="description" content="Lets your code call Google's Gemini AI, with a free tier to try it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gemini-api.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gemini-api.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gemini-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Gemini API | Tech map">
+  <meta property="og:description" content="Lets your code call Google's Gemini AI, with a free tier to try it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gemini-api.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Gemini API</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Gemini API</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェミニ・エーピーアイ</p>
+      <p class="lead">Lets your code call Google's Gemini AI, with a free tier to try it.</p>
+<p class="open-app"><a href="../?lang=en#doc-gemini-api">Open this station on the tech map</a> <a href="../ga/gemini-api.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Your code calls the Interactions API over HTTP or the google-genai SDK. Models read text, images, audio, video and documents. Google offers strong models for hard work and light, fast ones for volume, with names that change at each launch.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Calling the Gemini API</a><p>Choosing a model; Your first call; Follow-ups and streaming</p></li></ol></section>
+      <section><h2>Model generations</h2><dl><div><dt>Gemini 1.5</dt><dd>Pro and Flash closed in Sep 2025.</dd></div><div><dt>Gemini 2.0 Flash</dt><dd>Out Feb 2025, closed on 1 Jun 2026.</dd></div><div><dt>Gemini 2.5 Pro, Flash</dt><dd>Out Jun 2025. Since 1 Dec 2026, calls to 2.5 Pro go to 3.8 Flash and 2.5 Flash to 3.5 Flash-Lite.</dd></div><div><dt>Gemini 3.5, 3.7 Flash</dt><dd>Out May and Aug 2026. Calls now go to 3.6 Flash and 3.8 Flash.</dd></div><div><dt>Gemini 4 Argon</dt><dd>Out 13 Oct 2026, retired 15 Dec 2026. Calls from existing projects go to Carbon, new projects can't use it.</dd></div><div><dt>Older, still available</dt><dd>3.6 Flash, 3.8 Flash and 4 Hydrogen, besides those in the lesson.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The Interactions API keeps earlier turns on Google's side, and you continue with <code>previous_interaction_id</code>. A key belongs to a Google Cloud project, where limits and costs are counted. The model's thinking tokens are billed too.</p></section>
+      <section><h2>In practice</h2><p>Keep the key in a <code>GEMINI_API_KEY</code> environment variable on the server, never in browser code or Git. Many older posts use <code>generate_content</code> or the <code>google-generativeai</code> package; use <code>google-genai</code> for new code. Check that a model name is still active before copying it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Low-cost prototypes, and apps that need video, audio or long documents.</dd></div><div><dt>Avoid it when</dt><dd>Confidential data on the free tier. Just asking questions yourself: the Gemini app.</dd></div><div><dt>Note</dt><dd>Gemini is the chat app. AI Studio is where you test and get a key. Gemini API is what your code calls.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A free tier for some models</li><li>Accepts video and audio</li><li>Try prompts in AI Studio, then copy the code</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Model names and APIs change fast, so tutorials age quickly</li><li>On the free tier, Google may use your content to improve its products</li><li>The strongest models are paid only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>API for Google's Gemini models</dd></div><div><dt>License</dt><dd>Proprietary (free tier, paid API), Apache-2.0 (SDK)</dd></div><div><dt>Technical keywords</dt><dd>Interactions API, google-genai, API key, token, system_instruction, multimodal, streaming, function calling, free tier</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/models</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Gemini API to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="aistudio.html"><span class="code" aria-hidden="true">L<b>50</b></span><span>Google AI Studio</span></a></th>
+        <td data-l="Use Gemini API to">Call the model from your app's code</td><td data-l="Use Google AI Studio to">Try prompts, get an API key and sample code</td></tr><tr><th scope="row"><a href="gemini.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>18</b></span><span>Gemini</span></a></th>
+        <td data-l="Use Gemini API to">Put Gemini in an app for other people</td><td data-l="Use Gemini to">Chat with it yourself every day</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Gemini API when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Pick Gemini API when">You want a free tier, or already use Google Cloud</td><td data-l="Pick OpenAI API when">You want a large community with many examples and libraries</td></tr><tr><th scope="row"><a href="grok-api.html"><span class="code" aria-hidden="true">L<b>51</b></span><span>Grok API</span></a></th>
+        <td data-l="Pick Gemini API when">You want a free tier, or need video and audio input</td><td data-l="Pick Grok API when">You want to reuse code written for OpenAI</td></tr><tr><th scope="row"><a href="openrouter.html"><span class="code" aria-hidden="true">L<b>53</b></span><span>OpenRouter</span></a></th>
+        <td data-l="Pick Gemini API when">You only need Gemini, with nobody in between</td><td data-l="Pick OpenRouter when">Your app needs models from several companies</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Pick Gemini API when">You want a free tier, or need video and audio input</td><td data-l="Pick Claude API when">Your app leans on code or multi-step agents</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Calling the Gemini API</h2>
+  <section class="lesson"><h2>Choosing a model</h2><p>This list is from December 2026 and will age; the station's official link always has the latest. Google suggests starting with Helium. Argon is retired and kept here so you recognise it in older posts.</p><figure><figcaption>Gemini API</figcaption><pre tabindex="0"><code>gemini-4-carbon         strongest reasoning, paid only
+gemini-4-neon           hard work, finishes faster, paid only
+gemini-helium           everyday work, high volume
+gemini-4-hydrogen       still works, Google suggests moving to Helium
+gemini-3.5-flash-lite   lightest and cheapest
+gemini-4-argon          retired, calls go to Carbon since 15 Dec 2026</code></pre></figure></section><section class="lesson"><h2>Your first call</h2><p>Get a key in Google AI Studio; the SDK reads <code>GEMINI_API_KEY</code> itself. <code>output_text</code> is the text of the reply.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install google-genai</i>
+<i class="k">from</i> google <i class="k">import</i> genai
+client = genai.<i class="f">Client</i>()
+interaction = client.interactions.<i class="f">create</i>(
+    model=<i class="s">"gemini-helium"</i>,
+    system_instruction=<i class="s">"You answer customers of a small shoe shop. Be brief."</i>,
+    input=<i class="s">"Do you ship on Sundays?"</i>,
+)
+<i class="f">print</i>(interaction.output_text)</code></pre></figure></section><section class="lesson"><h2>Follow-ups and streaming</h2><p><code>previous_interaction_id</code> continues from the last turn. <code>stream=True</code> returns events; print only the text ones.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>stream = client.interactions.<i class="f">create</i>(
+    model=<i class="s">"gemini-helium"</i>,
+    previous_interaction_id=interaction.id,
+    input=<i class="s">"And on public holidays?"</i>,
+    stream=<i class="k">True</i>,
+)
+<i class="k">for</i> event <i class="k">in</i> stream:
+    <i class="k">if</i> event.event_type == <i class="s">"step.delta"</i> <i class="k">and</i> event.delta.type == <i class="s">"text"</i>:
+        <i class="f">print</i>(event.delta.text, end=<i class="s">""</i>, flush=<i class="k">True</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="openai-api.html">Previous station<b>OpenAI API</b></a><a href="aistudio.html">Next station<b>Google AI Studio</b></a></nav></div>
+</article>
+</body>
+</html>

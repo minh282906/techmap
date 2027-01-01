@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erlang | Tech map</title>
+  <meta name="description" content="The language that keeps phone exchanges and chat apps running nonstop.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/erlang.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/erlang.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/erlang.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Erlang | Tech map">
+  <meta property="og:description" content="The language that keeps phone exchanges and chat apps running nonstop.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/erlang.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Erlang</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Erlang</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/erlang/erlang-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アーラン</p>
+      <p class="lead">The language that keeps phone exchanges and chat apps running nonstop.</p>
+<p class="open-app"><a href="../?lang=en#doc-erlang">Open this station on the tech map</a> <a href="../ga/erlang.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Ericsson made it for telephone exchanges. A program is a large number of small, separate processes, and a failed one is restarted. WhatsApp and RabbitMQ are written in it. Elixir runs on the same virtual machine, BEAM.</p>
+      <section><h2>History</h2><p>Joe Armstrong, Robert Virding and Mike Williams created it at Ericsson in 1986. Ericsson made it open source in 1998.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>Modules and functions; Processes sending messages; Restarting after a crash</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each process has its own memory and talks only by messages. The BEAM virtual machine shares running time evenly, so a busy process can't freeze the others. Supervisors watch processes and restart failed ones.</p></section>
+      <section><h2>In practice</h2><p>Don't try to catch every error; let the process fail and the supervisor handle it. Use the OTP building blocks instead of writing your own receive loops. Watch message queue lengths to find bottlenecks.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Messaging, telecoms, systems that must run for years.</dd></div><div><dt>Avoid it when</dt><dd>Ordinary websites on BEAM: Elixir with Phoenix is easier to start with.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Hundreds of thousands of processes on one machine</li><li>One failure doesn't bring down the system</li><li>Code can be replaced while running</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Unusual syntax, unlike popular languages</li><li>Slow at heavy number crunching</li><li>Few guides for beginners</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Concurrent functional language</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>BEAM, OTP, process, message passing, supervisor, gen_server, hot code loading, rebar3, pattern matching</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.erlang.org" target="_blank" rel="noopener">www.erlang.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Erlang when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Pick Erlang when">You need self-healing and nonstop running</td><td data-l="Pick Go when">You want small binaries and easy hiring</td></tr><tr><th scope="row"><a href="elixir.html"><span class="code" aria-hidden="true">N<b>26</b></span><span>Elixir</span></a></th>
+        <td data-l="Pick Erlang when">You work on an existing Erlang system</td><td data-l="Pick Elixir when">You start a new project on BEAM</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>Modules and functions</h2><p>Variable names start with a capital. Each clause ends with <code>;</code> and the last one with <code>.</code>.</p><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>-module(shop).
+-export([total/1]).
+total([]) -> 0;
+total([{_Item, Price} | Rest]) -> Price + total(Rest).</code></pre></figure><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>1> c(shop).
+2> shop:total([{pen, 5}, {book, 20}]).
+25</code></pre></figure></section><section class="lesson"><h2>Processes sending messages</h2><p><code>spawn</code> starts a process, <code>!</code> sends a message and <code>receive</code> waits for one.</p><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>-module(echo).
+-export([start/0, loop/0]).
+start() -> spawn(fun loop/0).
+loop() ->
+    receive
+        {From, Text} ->
+            From ! {reply, Text},
+            loop();
+        stop -> ok
+    end.</code></pre></figure></section><section class="lesson"><h2>Restarting after a crash</h2><p>A supervisor lists its child processes. <code>one_for_one</code> restarts only the one that failed; more than 5 times in 10 seconds is passed upwards.</p><figure><figcaption>Erlang</figcaption><pre tabindex="0"><code>-module(shop_sup).
+-behaviour(supervisor).
+-export([start_link/0, init/1]).
+start_link() -> supervisor:start_link({local, ?MODULE}, ?MODULE, []).
+init([]) ->
+    Flags = #{strategy => one_for_one, intensity => 5, period => 10},
+    Worker = #{id => cart, start => {cart, start_link, []}},
+    {ok, {Flags, [Worker]}}.</code></pre></figure></section>
+      <nav class="turn"><a href="elixir.html">Previous station<b>Elixir</b></a><a href="haskell.html">Next station<b>Haskell</b></a></nav></div>
+</article>
+</body>
+</html>

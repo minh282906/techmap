@@ -6,9 +6,11 @@
   <title>Bash | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/bash.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/bash.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bash.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Bash">
+  <meta property="og:title" content="Bash | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/bash.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Bash</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bash/bash-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">バッシュ</p>
       <p class="lead">Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.</p>
-<p class="open-app"><a href="../#doc-bash">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-bash">Mở ga này trên bản đồ công nghệ</a> <a href="../en/bash.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Shell tương thích POSIX kèm phần mở rộng: array, [[ ]], process substitution. Ghép process bằng pipe và redirection, điều khiển luồng theo exit code.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Viết script Bash</a><p>Biến và dấu nháy; Cắt và thay chuỗi; Điều kiện và vòng lặp; Pipe và chuyển hướng; Hàm, mảng, dọn dẹp; Mảng kết hợp và đếm; Đọc tham số dòng lệnh; Đọc file từng dòng</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Biến rỗng và lệnh xóa; Lỗi bị pipe che mất; Trước khi chạy script lạ</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Shell tách dòng lệnh thành từng từ, thay biến và wildcard, rồi tạo process con để chạy chương trình. Dấu | nối stdout của lệnh trước vào stdin của lệnh sau. Mỗi lệnh trả về exit code, 0 là thành công.</p></section>
@@ -51,7 +53,7 @@ echo <i class="s">"Saved $dest"</i></code></pre></figure></section>
         <td data-l="Chọn Bash khi">Viết script để máy nào cũng chạy</td><td data-l="Chọn fish khi">Gõ lệnh hằng ngày</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Viết script Bash</h2>
-<section class="lesson"><h2>Biến và dấu nháy</h2><p>Luôn đặt biến trong nháy kép, nếu không tên file có dấu cách sẽ bị tách thành nhiều từ. <code>set -euo pipefail</code> cho script dừng khi có lệnh lỗi hoặc biến chưa khai báo.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
+  <section class="lesson"><h2>Biến và dấu nháy</h2><p>Luôn đặt biến trong nháy kép, nếu không tên file có dấu cách sẽ bị tách thành nhiều từ. <code>set -euo pipefail</code> cho script dừng khi có lệnh lỗi hoặc biến chưa khai báo.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
 set -euo pipefail
 dir=${<i class="n">1</i>:?usage: backup.sh DIR}
 name=<i class="s">"$(basename "</i>$dir<i class="s">")-$(date +%F).tar.gz"</i>
@@ -128,7 +130,7 @@ ramen costs 900
 total 1100
 through a pipe: 0</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Biến rỗng và lệnh xóa</h2><p>Biến viết sai tên hoặc rỗng thì <code>rm -rf "$DIR/"*</code> thành <code>rm -rf /*</code>. Dấu <code>:?</code> dừng script ngay. Khi đọc script lạ, thêm <code>echo</code> trước lệnh xóa để xem nó định xóa gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>BUILD_DIR=<i class="s">""</i>
+  <section class="lesson"><h2>Biến rỗng và lệnh xóa</h2><p>Biến viết sai tên hoặc rỗng thì <code>rm -rf "$DIR/"*</code> thành <code>rm -rf /*</code>. Dấu <code>:?</code> dừng script ngay. Khi đọc script lạ, thêm <code>echo</code> trước lệnh xóa để xem nó định xóa gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>BUILD_DIR=<i class="s">""</i>
 echo rm -rf <i class="s">"$BUILD_DIR/"</i><i class="s">'*'</i>
 ( echo rm -rf <i class="s">"${BUILD_DIR:?is empty}/"</i><i class="s">'*'</i> ) <i class="n">2</i>>&amp;<i class="n">1</i> | sed <i class="s">'s/.*BUILD_DIR/BUILD_DIR/'</i></code></pre><p class="out bad">Compiler báo lỗi</p><pre class="result" tabindex="0"><samp>rm -rf /*
 BUILD_DIR: is empty</samp></pre></figure></section><section class="lesson"><h2>Lỗi bị pipe che mất</h2><p>Exit code của pipe là của lệnh cuối, nên sao lưu hỏng vẫn báo thành công. <code>pipefail</code> sửa điều đó.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">false</i> | gzip > /dev/<i class="k">null</i>

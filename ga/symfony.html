@@ -6,9 +6,11 @@
   <title>Symfony | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung PHP chặt chẽ cho dự án lớn, nhiều phần được Laravel dùng lại.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/symfony.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/symfony.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/symfony.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Symfony">
+  <meta property="og:title" content="Symfony | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung PHP chặt chẽ cho dự án lớn, nhiều phần được Laravel dùng lại.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/symfony.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Symfony</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/symfony/symfony-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">シンフォニー</p>
       <p class="lead">Bộ khung PHP chặt chẽ cho dự án lớn, nhiều phần được Laravel dùng lại.</p>
-<p class="open-app"><a href="../#doc-symfony">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-symfony">Mở ga này trên bản đồ công nghệ</a> <a href="../en/symfony.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ component PHP tách rời được, ghép thành framework với service container, Doctrine ORM, Twig. Laravel và Drupal dùng lại nhiều component của nó.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Symfony</a><p>Controller và autowiring; Doctrine; Messenger và lệnh console</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>HttpKernel biến Request thành Response qua chuỗi event. Container được compile ra PHP thuần nên autowiring không tốn chi phí lúc chạy. Doctrine dùng Unit of Work để gom thay đổi.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Symfony khi">Đội PHP, dự án dài hạn cần component tách rời</td><td data-l="Chọn Rails khi">Đội Ruby, muốn có bản chạy được thật nhanh</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Symfony</h2>
-<section class="lesson"><h2>Controller và autowiring</h2><p>Route khai bằng attribute. Container nhìn kiểu tham số để truyền service vào, hầu như không cần cấu hình.</p><figure><figcaption>Symfony</figcaption><pre tabindex="0"><code>final <i class="k">class</i> <i class="t">PostController</i> <i class="k">extends</i> <i class="t">AbstractController</i>
+  <section class="lesson"><h2>Controller và autowiring</h2><p>Route khai bằng attribute. Container nhìn kiểu tham số để truyền service vào, hầu như không cần cấu hình.</p><figure><figcaption>Symfony</figcaption><pre tabindex="0"><code>final <i class="k">class</i> <i class="t">PostController</i> <i class="k">extends</i> <i class="t">AbstractController</i>
 {
     #[<i class="f">Route</i>(<i class="s">'/posts/{id}'</i>, methods: [<i class="s">'GET'</i>])]
     <i class="k">public</i> <i class="k">function</i> <i class="f">show</i>(<i class="t">Post</i> $post): <i class="t">Response</i>

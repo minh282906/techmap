@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium | Tech map</title>
+  <meta name="description" content="The long-standing tool for controlling browsers with code, in many languages.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/selenium.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/selenium.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/selenium.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Selenium | Tech map">
+  <meta property="og:description" content="The long-standing tool for controlling browsers with code, in many languages.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/selenium.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Selenium</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Selenium</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/selenium/selenium-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">セレニウム</p>
+      <p class="lead">The long-standing tool for controlling browsers with code, in many languages.</p>
+<p class="open-app"><a href="../?lang=en#doc-selenium">Open this station on the tech map</a> <a href="../ga/selenium.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Drives real browsers over the W3C WebDriver protocol, with bindings for Java, Python, C#, Ruby and JavaScript. Grid distributes runs.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Selenium</a><p>Driving a browser; Waiting properly; Page Objects and Grid</p></li></ol></section>
+      <section><h2>How it works</h2><p>Bindings send HTTP commands to each browser's driver, such as chromedriver, which controls the browser. Selenium Manager fetches the right driver.</p></section>
+      <section><h2>In practice</h2><p>Use explicit waits instead of sleep and don't mix them with implicit waits. Group selectors in Page Objects.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Existing test suites and wide browser matrices.</dd></div><div><dt>Avoid it when</dt><dd>New projects: Playwright.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>W3C standard supporting every browser</li><li>Many languages and a distributed Grid</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You write waits yourself, so it gets flaky</li><li>Slower and more verbose than Playwright</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Browser automation (WebDriver)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>WebDriver, Selenium Grid, W3C standard, cross-browser, BiDi</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.selenium.dev" target="_blank" rel="noopener">www.selenium.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="ruby.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>07</b></span><span>Ruby</span></a><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Selenium when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="playwright.html"><span class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a></th>
+        <td data-l="Pick Selenium when">You need many languages, older browsers or an existing Grid</td><td data-l="Pick Playwright when">You start fresh and want auto-waiting and a trace viewer</td></tr><tr><th scope="row"><a href="cypress.html"><span class="code" aria-hidden="true">Q<b>20</b></span><span>Cypress</span></a></th>
+        <td data-l="Pick Selenium when">A QA team uses Java, Python or C# across many browsers</td><td data-l="Pick Cypress when">A frontend team writes tests in JavaScript</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Selenium</h2>
+  <section class="lesson"><h2>Driving a browser</h2><p>Selenium Manager downloads the right driver. Close with <code>quit</code> so no browser process is left behind.</p><figure><figcaption>Selenium</figcaption><pre tabindex="0"><code><i class="k">from</i> selenium <i class="k">import</i> webdriver
+<i class="k">from</i> selenium.webdriver.common.by <i class="k">import</i> <i class="t">By</i>
+options = webdriver.<i class="f">ChromeOptions</i>()
+options.<i class="f">add_argument</i>(<i class="s">"--headless=new"</i>)
+driver = webdriver.<i class="f">Chrome</i>(options=options)
+<i class="k">try</i>:
+    driver.<i class="f">get</i>(<i class="s">"https://example.com"</i>)
+    <i class="f">print</i>(driver.<i class="f">find_element</i>(<i class="t">By</i>.TAG_NAME, <i class="s">"h1"</i>).text)
+<i class="k">finally</i>:
+    driver.<i class="f">quit</i>()</code></pre></figure></section><section class="lesson"><h2>Waiting properly</h2><p>Wait for a condition with <code>WebDriverWait</code>, not <code>time.sleep</code>. Don't mix implicit and explicit waits.</p><figure><figcaption>Selenium</figcaption><pre tabindex="0"><code><i class="k">from</i> selenium.webdriver.support <i class="k">import</i> expected_conditions <i class="k">as</i> EC
+<i class="k">from</i> selenium.webdriver.support.ui <i class="k">import</i> <i class="t">WebDriverWait</i>
+wait = <i class="f">WebDriverWait</i>(driver, <i class="n">10</i>)
+wait.<i class="f">until</i>(EC.<i class="f">element_to_be_clickable</i>((<i class="t">By</i>.ID, <i class="s">"submit"</i>))).<i class="f">click</i>()
+wait.<i class="f">until</i>(EC.<i class="f">url_contains</i>(<i class="s">"/dashboard"</i>))</code></pre></figure></section><section class="lesson"><h2>Page Objects and Grid</h2><p>Keep each page's selectors in one class, so a UI change is fixed in one place. Grid runs tests on many browsers at once.</p><figure><figcaption>Selenium</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">LoginPage</i>:
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, driver):
+        <i class="k">self</i>.driver = driver
+    <i class="k">def</i> <i class="f">sign_in</i>(<i class="k">self</i>, email, password):
+        <i class="k">self</i>.driver.<i class="f">find_element</i>(<i class="t">By</i>.ID, <i class="s">"email"</i>).<i class="f">send_keys</i>(email)
+        <i class="k">self</i>.driver.<i class="f">find_element</i>(<i class="t">By</i>.ID, <i class="s">"password"</i>).<i class="f">send_keys</i>(password)
+        <i class="k">self</i>.driver.<i class="f">find_element</i>(<i class="t">By</i>.CSS_SELECTOR, <i class="s">"button[type=submit]"</i>).<i class="f">click</i>()</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d -p <i class="n">4444</i>:<i class="n">4444</i> --shm-size=2g selenium/standalone-chrome</code></pre></figure></section>
+      <nav class="turn"><a href="cypress.html">Previous station<b>Cypress</b></a><a href="postman.html">Next station<b>Postman</b></a></nav></div>
+</article>
+</body>
+</html>

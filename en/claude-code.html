@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code | Tech map</title>
+  <meta name="description" content="Ask Claude to read, change and test your project's code, just by chatting.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/claude-code.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/claude-code.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/claude-code.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Claude Code | Tech map">
+  <meta property="og:description" content="Ask Claude to read, change and test your project's code, just by chatting.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/claude-code.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Claude Code</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Claude Code</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/claudecode/claudecode-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クロードコード</p>
+      <p class="lead">Ask Claude to read, change and test your project's code, just by chatting.</p>
+<p class="open-app"><a href="../?lang=en#doc-claude-code">Open this station on the tech map</a> <a href="../ga/claude-code.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An agent harness running a tool-calling loop: reading and editing files, running commands and searching. Extended with CLAUDE.md, skills, hooks, subagents and MCP servers. Available as a CLI, desktop, web, IDE extension and Agent SDK.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Claude Code</a><p>The first session; CLAUDE.md; Permissions and hooks; Running in scripts</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Asking to understand; Asking for work you can check; A quick review list</p></li><li><a class="" href="#chuong-3">What a harness is</a><p>Agent = model + harness; A harness in 27 lines; Measuring harnesses with care; Prompt, context, harness</p></li></ol></section>
+      <section><h2>Where Claude Code runs</h2><dl><div><dt>Terminal, VS Code, JetBrains</dt><dd>On your machine. It sees the open folder, uncommitted work included, and uses the tools you have installed.</dd></div><div><dt>Claude Desktop</dt><dd>Choose Local to run on your machine, Cloud for a virtual machine, or connect to another machine over SSH.</dd></div><div><dt>Web, claude.ai/code</dt><dd>On a cloud virtual machine, with code from GitHub. It can't see files that exist only on your machine. Work continues after you shut down.</dd></div><div><dt>Phone app</dt><dd>Starts and follows cloud sessions, or steers a session on your machine through Remote Control.</dd></div><div><dt>Remote Control</dt><dd>Opened from the web or a phone, yet the code still runs on your machine, which must stay on.</dd></div><div><dt>Moving work across</dt><dd>Type claude --cloud with a task to start a new session in the cloud. To bring a cloud session into your terminal, type claude --teleport.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The harness sends context and tool definitions to the model, the model returns tool calls, and the harness checks permissions, runs them and feeds results back into the loop. CLAUDE.md is loaded into context every session. Subagents use their own context so the main one doesn't fill up.</p></section>
+      <section><h2>In practice</h2><p>Keep CLAUDE.md short and specific: build and test commands, conventions. Use hooks for anything that must always run, since hooks are code and don't depend on the model. Work on a separate branch and review the diff before merging.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>claude <i class="s">"fix the failing tests in src/auth"</i>
+<i class="c"># headless, for CI</i>
+claude -p <i class="s">"summarize the changes in this branch"</i> --output-format json</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Multi-file refactoring, debugging and automation in the terminal and CI.</dd></div><div><dt>Avoid it when</dt><dd>You only need inline completion, or must use local models.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Handles multi-file, multi-step tasks</li><li>Extensible through hooks, skills, subagents and MCP</li><li>Headless mode for CI, plus an Agent SDK</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Closed source and Claude models only</li><li>High token cost on long tasks</li><li>Output still needs review</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI, IDE, web)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>agent loop, tool use, CLAUDE.md, skill, hook, subagent, MCP, permission mode, headless mode</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://code.claude.com/docs" target="_blank" rel="noopener">code.claude.com/docs</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Tools and services</dt><dd><a href="mcp.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>47</b></span><span>MCP</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Claude Code to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-api.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Use Claude Code to">Have AI write and edit code in your project</td><td data-l="Use Claude API to">Put Claude inside the app you are building</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Claude Code when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Pick Claude Code when">You want deep customisation through hooks, skills, subagents and MCP</td><td data-l="Pick Codex when">You have a ChatGPT plan and want an open-source CLI whose sandbox blocks the network by default</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Pick Claude Code when">You use Claude models and want deep customisation with hooks, skills and the Agent SDK</td><td data-l="Pick Antigravity CLI when">You have a Google plan and want to move between the terminal and the Antigravity App</td></tr><tr><th scope="row"><a href="gemini-cli.html"><span class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></th>
+        <td data-l="Pick Claude Code when">You use Claude models, with a personal or company account</td><td data-l="Pick Gemini CLI when">Your company already has a Gemini Code Assist license</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick Claude Code when">You use Claude models and want deep customisation with hooks, skills and subagents</td><td data-l="Pick Grok Build when">You have a Grok plan and want to read the tool's source</td></tr><tr><th scope="row"><a href="muse.html"><span class="code" aria-hidden="true">V<b>06</b></span><span>Muse Code</span></a></th>
+        <td data-l="Pick Claude Code when">You use Claude models and want its plugins and extensive docs</td><td data-l="Pick Muse Code when">You use Muse models and want the sandbox on from the start</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Claude Code when">You use Claude models and want the vendor's own tool</td><td data-l="Pick OpenCode when">You need to switch model providers or run local models</td></tr><tr><th scope="row"><a href="copilot-cli.html"><span class="code" aria-hidden="true">V<b>09</b></span><span>GitHub Copilot CLI</span></a></th>
+        <td data-l="Pick Claude Code when">You have a Claude plan and only need Claude models</td><td data-l="Pick GitHub Copilot CLI when">You want to switch between companies' models in one plan</td></tr><tr><th scope="row"><a href="pi.html"><span class="code" aria-hidden="true">V<b>10</b></span><span>Pi</span></a></th>
+        <td data-l="Pick Claude Code when">You want full features, approval prompts and thorough docs</td><td data-l="Pick Pi when">You want to shape the harness and switch model vendors</td></tr><tr><th scope="row"><a href="goose.html"><span class="code" aria-hidden="true">V<b>11</b></span><span>goose</span></a></th>
+        <td data-l="Pick Claude Code when">Claude models with no setup</td><td data-l="Pick goose when">Your own choice of model, open source</td></tr><tr><th scope="row"><a href="claude-desktop.html"><span class="code" aria-hidden="true">V<b>12</b></span><span>Claude Desktop</span></a></th>
+        <td data-l="Pick Claude Code when">You work in the terminal, scripts or CI</td><td data-l="Pick Claude Desktop when">You want to see diffs and manage sessions in a graphical app</td></tr><tr><th scope="row"><a href="cursor.html"><span class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></th>
+        <td data-l="Pick Claude Code when">You run long multi-file tasks in the terminal or CI</td><td data-l="Pick Cursor when">You want completion as you type and diffs inside the editor</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Claude Code</h2>
+  <section class="lesson"><h2>The first session</h2><p>Run <code>claude</code> in the project folder. State the result you want and how to check it. For large jobs use plan mode to approve the approach before files change.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd shop &amp;&amp; claude
+claude --continue
+claude --resume</code></pre></figure><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>> /init
+> The cart total ignores discounts. Write a failing test first, then fix it and run npm test.
+> /clear</code></pre></figure></section><section class="lesson"><h2>CLAUDE.md</h2><p>This file loads at the start of every session. Record build and test commands and conventions the code doesn't show. Keep it short, since every line uses context.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code># Shop
+- Run `npm test -- &lt;file>` for one test file. Run `npm run typecheck` before finishing.
+- Money is stored in cents as integers.
+- Never edit files in `src/generated/`.</code></pre></figure></section><section class="lesson"><h2>Permissions and hooks</h2><p>Permission rules allow safe commands and block dangerous ones. Hooks are commands that always run at a given moment, for things that must not be forgotten, such as formatting.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>{
+  <i class="s">"permissions"</i>: {
+    <i class="s">"allow"</i>: [<i class="s">"Bash(npm test:*)"</i>, <i class="s">"Bash(git diff:*)"</i>],
+    <i class="s">"deny"</i>: [<i class="s">"Read(./.env)"</i>]
+  },
+  <i class="s">"hooks"</i>: {
+    <i class="s">"PostToolUse"</i>: [{
+      <i class="s">"matcher"</i>: <i class="s">"Edit|Write"</i>,
+      <i class="s">"hooks"</i>: [{ <i class="s">"type"</i>: <i class="s">"command"</i>, <i class="s">"command"</i>: <i class="s">"jq -r '.tool_input.file_path' | xargs npx prettier --write --ignore-unknown"</i> }]
+    }]
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Running in scripts</h2><p><code>claude -p</code> answers once and exits, which suits CI. Allow only the tools it needs with <code>--allowedTools</code>. For unfamiliar repos add <code>--bare</code> so their hooks and MCP servers aren't loaded.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>claude -p <i class="s">"What does the auth module do?"</i>
+git diff main | claude -p <i class="s">"Review this diff for bugs"</i> --output-format json
+claude -p <i class="s">"Fix the failing test"</i> --allowedTools <i class="s">"Read,Edit,Bash(npm test:*)"</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Asking to understand</h2><p>You don't have to read every line, but you should be able to answer where data comes from and goes, who may do it, and what happens on failure. Ask for files and line numbers so you can verify instead of trusting a summary.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Trace what happens when a user uploads a file, from the form to the disk.
+Give file and line for each step. Then list what can fail at each step
+and what the user sees. Do not change anything.</code></pre></figure></section><section class="lesson"><h2>Asking for work you can check</h2><p>Ask for a failing test before the fix. Limit which files may change. "Done" is only worth believing when it comes with the output of the check.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Bug: a 100% discount shows a negative total.
+1. Write a test that fails because of this. Show me the failure.
+2. Fix it in src/cart.py only.
+3. Run the whole test suite and paste the summary line.</code></pre></figure></section><section class="lesson"><h2>A quick review list</h2><p>Go through this list for every large change. If you can't answer an item, keep asking rather than merging.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Files      any file changed that I did not ask for?
+Tests      any test deleted, skipped or loosened?
+Errors     any catch that hides a failure?
+Data       any delete, migration or overwrite? is there a backup?
+Access     does every endpoint check who is asking?
+Secrets    any key or password in the code?
+Packages   any new dependency? is it real and needed?</code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: What a harness is</h2>
+  <section class="lesson"><h2>Agent = model + harness</h2><p>A model only takes text in and gives text out. The harness is everything else: what the model reads, which tools it may call, which commands are blocked, and when to stop. Claude Code, Codex and OpenCode are all harnesses.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>context      what the model sees: rules, files, shortened history
+tools        read, edit, run, search
+permissions  allow, ask or deny each action
+sandbox      what a command can reach even when allowed
+loop         call the model, run the tool, send the result back
+checks       tests and linters that say whether it worked</code></pre></figure></section><section class="lesson"><h2>A harness in 27 lines</h2><p>The model here is a stand-in so the loop is easy to see. It asks to delete a file, but permissions live in the harness code, so the call is denied whether or not the model behaves.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+files = {<i class="s">"cart.py"</i>: <i class="s">"total = price - discount"</i>}
+allowed = {<i class="s">"read_file"</i>}                      <i class="c"># permissions live outside the model</i>
+<i class="k">def</i> <i class="f">read_file</i>(name):
+    <i class="k">return</i> files.<i class="f">get</i>(name, <i class="s">"no such file"</i>)
+<i class="k">def</i> <i class="f">fake_model</i>(messages):                    <i class="c"># stands in for a real API call</i>
+    done = [m <i class="k">for</i> m <i class="k">in</i> messages <i class="k">if</i> m[<i class="s">"role"</i>] == <i class="s">"tool"</i>]
+    steps = [
+        {<i class="s">"tool"</i>: <i class="s">"read_file"</i>, <i class="s">"args"</i>: {<i class="s">"name"</i>: <i class="s">"cart.py"</i>}},
+        {<i class="s">"tool"</i>: <i class="s">"delete_file"</i>, <i class="s">"args"</i>: {<i class="s">"name"</i>: <i class="s">"cart.py"</i>}},
+        {<i class="s">"answer"</i>: <i class="s">"The discount is never checked."</i>},
+    ]
+    <i class="k">return</i> steps[<i class="f">len</i>(done)]
+messages = [{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Find the bug in cart.py"</i>}]
+<i class="k">for</i> turn <i class="k">in</i> <i class="f">range</i>(<i class="n">5</i>):                        <i class="c"># a limit, so it cannot run forever</i>
+    reply = <i class="f">fake_model</i>(messages)
+    <i class="k">if</i> <i class="s">"answer"</i> <i class="k">in</i> reply:
+        <i class="f">print</i>(<i class="s">"answer:"</i>, reply[<i class="s">"answer"</i>])
+        <i class="k">break</i>
+    name = reply[<i class="s">"tool"</i>]
+    result = <i class="f">read_file</i>(**reply[<i class="s">"args"</i>]) <i class="k">if</i> name <i class="k">in</i> allowed <i class="k">else</i> <i class="s">"denied"</i>
+    <i class="f">print</i>(name, <i class="s">"->"</i>, result)
+    messages.<i class="f">append</i>({<i class="s">"role"</i>: <i class="s">"tool"</i>, <i class="s">"content"</i>: json.<i class="f">dumps</i>(result)})</code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>read_file -> total = price - discount
+delete_file -> denied
+answer: The discount is never checked.</samp></pre></figure></section><section class="lesson"><h2>Measuring harnesses with care</h2><p>With the same model, a different harness can give a different result. So can simply rerunning the same harness. An October 2026 study ran 7 models through 3 harnesses: none led consistently, and most differences were about the size of a rerun.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Same model, same tasks, same limits on time and money.
+Run every setup several times, not once.
+Write down: tasks passed, cost, time, how often you had to step in.
+Use tasks from your own project. Ignore gaps smaller than a rerun.
+Source: arxiv.org/abs/2610.04433</code></pre></figure></section><section class="lesson"><h2>Prompt, context, harness</h2><p>These nest inside each other rather than replace each other. For a short task a clear prompt is enough. For long agent runs, what surrounds it matters more. As models improve, detailed step-by-step guidance may become unnecessary; permissions, a sandbox and tests stay useful.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>prompt    how you word one request
+context   everything the model sees for this step
+harness   the system that runs the steps and checks them
+Agent keeps repeating a mistake?
+  1. can a test or linter catch it?      add the check
+  2. can a permission rule stop it?      add the rule
+  3. otherwise, one line in CLAUDE.md</code></pre></figure></section>
+      <nav class="turn"><a href="codex.html">Next station<b>Codex</b></a></nav></div>
+</article>
+</body>
+</html>

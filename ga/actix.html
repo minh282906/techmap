@@ -6,9 +6,11 @@
   <title>Actix Web | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung rất nhanh để viết server bằng Rust.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/actix.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/actix.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/actix.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Actix Web">
+  <meta property="og:title" content="Actix Web | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung rất nhanh để viết server bằng Rust.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/actix.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Actix Web</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/actix.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アクティックス</p>
       <p class="lead">Bộ khung rất nhanh để viết server bằng Rust.</p>
-<p class="open-app"><a href="../#doc-actix">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-actix">Mở ga này trên bản đồ công nghệ</a> <a href="../en/actix.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Framework async trên Tokio, request được phân tích bằng extractor có kiểu. Thường đứng đầu các benchmark HTTP.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Actix Web</a><p>Handler và extractor; Lỗi; State dùng chung</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi worker thread chạy một runtime đơn luồng, nên handler không cần Send. Extractor như Json, Path, Query deserialize bằng serde trước khi vào handler.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Actix Web khi">Cần độ trễ ổn định không có GC, đội biết Rust</td><td data-l="Chọn Gin khi">Muốn viết nhanh, dễ tuyển, compile nhanh</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Actix Web</h2>
-<section class="lesson"><h2>Handler và extractor</h2><p>Tham số của handler tự trích từ request theo kiểu: <code>Path</code>, <code>Query</code>, <code>Json</code>, <code>Data</code>. Sai kiểu thì trả 400 trước khi vào handler.</p><figure><figcaption>Actix Web</figcaption><pre tabindex="0"><code><i class="k">use</i> actix_web::{get, web, <i class="t">App</i>, <i class="t">HttpResponse</i>, <i class="t">HttpServer</i>, <i class="t">Responder</i>};
+  <section class="lesson"><h2>Handler và extractor</h2><p>Tham số của handler tự trích từ request theo kiểu: <code>Path</code>, <code>Query</code>, <code>Json</code>, <code>Data</code>. Sai kiểu thì trả 400 trước khi vào handler.</p><figure><figcaption>Actix Web</figcaption><pre tabindex="0"><code><i class="k">use</i> actix_web::{get, web, <i class="t">App</i>, <i class="t">HttpResponse</i>, <i class="t">HttpServer</i>, <i class="t">Responder</i>};
 #[<i class="f">get</i>(<i class="s">"/users/{id}"</i>)]
 <i class="k">async</i> <i class="k">fn</i> <i class="f">find</i>(id: web::<i class="t">Path</i>&lt;i64>, db: web::<i class="t">Data</i>&lt;sqlx::<i class="t">PgPool</i>>) -> <i class="k">impl</i> <i class="t">Responder</i> {
     <i class="k">match</i> <i class="f">find_user</i>(&amp;db, *id).await {

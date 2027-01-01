@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB | Tech map</title>
+  <meta name="description" content="Stores data like JSON cards, where each card can be different.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mongodb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mongodb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mongodb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MongoDB | Tech map">
+  <meta property="og:description" content="Stores data like JSON cards, where each card can be different.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mongodb.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">MongoDB</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MongoDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mongodb/mongodb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">モンゴディービー</p>
+      <p class="lead">Stores data like JSON cards, where each card can be different.</p>
+<p class="open-app"><a href="../?lang=en#doc-mongodb">Open this station on the tech map</a> <a href="../ga/mongodb.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stores BSON documents with a flexible schema, secondary indexes and an aggregation pipeline. Replica sets give high availability, sharding scales out. Supports multi-document transactions.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MongoDB</a><p>Reading and writing documents; Embed or reference; Aggregation</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data is stored as BSON documents in collections. A replica set has one primary taking writes and secondaries that copy it; if the primary dies, a new one is elected. Sharding splits a collection across clusters by shard key.</p></section>
+      <section><h2>In practice</h2><p>Design around your queries: embed data that's read together, and reference data that grows without limit. A document is at most 16 MB. Always enable authentication and never expose port 27017 to the Internet.</p></section>
+      <section><h2>Example</h2><figure><figcaption>orders.js</figcaption><pre tabindex="0"><code>db.orders.<i class="f">createIndex</i>({ customerId: <i class="n">1</i>, createdAt: -<i class="n">1</i> });
+db.orders.<i class="f">aggregate</i>([
+  { $match: { status: <i class="s">"paid"</i> } },
+  { $group: { _id: <i class="s">"$customerId"</i>, total: { $sum: <i class="s">"$amount"</i> } } },
+  { $sort: { total: -<i class="n">1</i> } },
+]);</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Document-shaped data, fast-changing schemas, catalogs and events.</dd></div><div><dt>Avoid it when</dt><dd>Tightly relational data with many joins and constraints: use an RDBMS.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Document model matches in-code objects</li><li>Built-in replica sets and sharding</li><li>Aggregation pipeline and change streams</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>$lookup joins are inefficient</li><li>SSPL licence</li><li>Undisciplined schemas lead to inconsistent data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Document database (NoSQL)</dd></div><div><dt>License</dt><dd>SSPL</dd></div><div><dt>Technical keywords</dt><dd>BSON, collection, schema-less, aggregation pipeline, replica set, sharding, embedding vs referencing</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.mongodb.com" target="_blank" rel="noopener">www.mongodb.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use MongoDB to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
+        <td data-l="Use MongoDB to">Store long-lived data larger than RAM</td><td data-l="Use Redis to">Keep cache, sessions and queues in RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Use MongoDB to">Store the app's main data</td><td data-l="Use Elasticsearch to">Search text, rank results and analyse logs</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MongoDB when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>10</b></span><span>Cassandra</span></a></th>
+        <td data-l="Pick MongoDB when">You need varied queries and aggregation with a small team</td><td data-l="Pick Cassandra when">You write constantly at large scale across datacenters with no single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Pick MongoDB when">You need flexible queries and freedom to run anywhere</td><td data-l="Pick DynamoDB when">You're on AWS, know your access patterns and don't want to manage servers</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick MongoDB when">Documents are nested, schemas change often and you want built-in sharding</td><td data-l="Pick PostgreSQL when">Data is relational and needs joins and strict constraints</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Pick MongoDB when">Each document mostly stands alone</td><td data-l="Pick Neo4j when">The links between things matter more than the things</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MongoDB</h2>
+  <section class="lesson"><h2>Reading and writing documents</h2><p>A document is a JSON-like object. Operators such as <code>$set</code>, <code>$inc</code> and <code>$push</code> change one part and are atomic per document.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.posts.<i class="f">insertOne</i>({ title: <i class="s">"Hello"</i>, tags: [<i class="s">"js"</i>], views: <i class="n">0</i>, comments: [] });
+db.posts.<i class="f">find</i>({ tags: <i class="s">"js"</i>, views: { $gte: <i class="n">10</i> } }, { title: <i class="n">1</i> }).<i class="f">sort</i>({ views: -<i class="n">1</i> }).<i class="f">limit</i>(<i class="n">10</i>);
+db.posts.<i class="f">updateOne</i>({ _id: id }, { $inc: { views: <i class="n">1</i> }, $push: { comments: { by: <i class="s">"an"</i>, text: <i class="s">"Nice"</i> } } });</code></pre></figure></section><section class="lesson"><h2>Embed or reference</h2><p>Embed data that's always read together. Put unbounded lists in their own collection, since a document is capped at 16 MB. Add schema validation so data doesn't drift.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.<i class="f">createCollection</i>(<i class="s">"users"</i>, {
+  validator: { $jsonSchema: {
+    bsonType: <i class="s">"object"</i>,
+    required: [<i class="s">"email"</i>],
+    properties: { email: { bsonType: <i class="s">"string"</i> }, age: { bsonType: <i class="s">"int"</i>, minimum: <i class="n">0</i> } }
+  } }
+});
+db.users.<i class="f">createIndex</i>({ email: <i class="n">1</i> }, { unique: <i class="k">true</i> });</code></pre></figure></section><section class="lesson"><h2>Aggregation</h2><p>A pipeline processes data in stages. Put <code>$match</code> first so it can use an index. <code>$lookup</code> joins collections but costs more than embedded data.</p><figure><figcaption>MongoDB</figcaption><pre tabindex="0"><code>db.orders.<i class="f">aggregate</i>([
+  { $match: { status: <i class="s">"paid"</i> } },
+  { $group: { _id: <i class="s">"$customerId"</i>, total: { $sum: <i class="s">"$total"</i> }, orders: { $sum: <i class="n">1</i> } } },
+  { $sort: { total: -<i class="n">1</i> } },
+  { $limit: <i class="n">5</i> }
+]);
+db.orders.<i class="f">find</i>({ status: <i class="s">"paid"</i> }).<i class="f">explain</i>(<i class="s">"executionStats"</i>);</code></pre></figure></section>
+      <nav class="turn"><a href="sqlite.html">Previous station<b>SQLite</b></a><a href="redis.html">Next station<b>Redis</b></a></nav></div>
+</article>
+</body>
+</html>

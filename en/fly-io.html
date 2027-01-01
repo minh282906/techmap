@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fly.io | Tech map</title>
+  <meta name="description" content="Puts your app in many cities at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/fly-io.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fly-io.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fly-io.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Fly.io | Tech map">
+  <meta property="og:description" content="Puts your app in many cities at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/fly-io.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">Fly.io</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Fly.io</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/flydotio.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フライアイオー</p>
+      <p class="lead">Puts your app in many cities at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-fly-io">Open this station on the tech map</a> <a href="../ga/fly-io.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Turns Docker images into tiny virtual machines in many regions. Visitors reach the nearest one. Machines stop when idle and start again on demand.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Fly.io</a><p>Deploying; Configuration; Secrets and regions</p></li></ol></section>
+      <section><h2>How it works</h2><p>One IP address is announced from every region, so the network brings visitors to the nearest, where a proxy passes them to a Firecracker machine. A volume belongs to one machine in one region.</p></section>
+      <section><h2>In practice</h2><p>If the database lives in one region, distant apps still write slowly, so plan for that. Run at least two machines to avoid downtime. Keep secrets in fly secrets.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Real-time apps with users in many countries.</dd></div><div><dt>Avoid it when</dt><dd>Beginners who want it simple: Render or Railway.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Many regions and low latency</li><li>Machines start very quickly</li><li>Good for WebSockets and long connections</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You need to understand machines, volumes and regions</li><li>No free plan for new users</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Global app platform</dd></div><div><dt>License</dt><dd>Paid service, charged by usage</dd></div><div><dt>Technical keywords</dt><dd>Machine, region, flyctl, fly.toml, volume, Anycast, Firecracker, auto stop, private network, secret</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://fly.io/docs/" target="_blank" rel="noopener">fly.io/docs/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Fly.io when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cloudflare.html"><span class="code" aria-hidden="true">H<b>04</b></span><span>Cloudflare</span></a></th>
+        <td data-l="Pick Fly.io when">Containers and any program</td><td data-l="Pick Cloudflare when">Small JavaScript functions at the edge</td></tr><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Pick Fly.io when">Many regions and real-time apps</td><td data-l="Pick Render when">One region, kept simple</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Fly.io</h2>
+  <section class="lesson"><h2>Deploying</h2><p><code>fly launch</code> reads the project, writes <code>fly.toml</code> and asks for a region.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fly auth login
+fly launch
+fly deploy
+fly status
+fly logs</code></pre></figure></section><section class="lesson"><h2>Configuration</h2><p>Machines stop when idle to save money.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>app = <i class="s">"my-shop"</i>
+primary_region = <i class="s">"sin"</i>
+[http_service]
+  internal_port = <i class="n">8080</i>
+  force_https = <i class="k">true</i>
+  auto_stop_machines = <i class="s">"stop"</i>
+  auto_start_machines = <i class="k">true</i>
+  min_machines_running = <i class="n">0</i>
+[[vm]]
+  size = <i class="s">"shared-cpu-1x"</i>
+  memory = <i class="s">"512mb"</i></code></pre></figure></section><section class="lesson"><h2>Secrets and regions</h2><p><code>secrets import</code> reads standard input, so keys stay out of your shell history.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>fly secrets <i class="k">import</i> &lt; .env.production
+fly secrets list
+fly scale count <i class="n">2</i> --region sin,fra
+fly ssh console</code></pre></figure></section>
+      <nav class="turn"><a href="railway.html">Previous station<b>Railway</b></a><a href="heroku.html">Next station<b>Heroku</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigitalOcean | Tech map</title>
+  <meta name="description" content="An easy-to-understand place to rent servers.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/digitalocean.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/digitalocean.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/digitalocean.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="DigitalOcean | Tech map">
+  <meta property="og:description" content="An easy-to-understand place to rent servers.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/digitalocean.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#b5b5ac">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ha-tang">Hosting & Cloud</a><span aria-current="page">DigitalOcean</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>DigitalOcean</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/digitalocean/digitalocean-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">デジタルオーシャン</p>
+      <p class="lead">An easy-to-understand place to rent servers.</p>
+<p class="open-app"><a href="../?lang=en#doc-digitalocean">Open this station on the tech map</a> <a href="../ga/digitalocean.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Known for Droplets, virtual servers rented by the hour. Also offers databases, file storage, Kubernetes and App Platform. Clear prices and a huge set of tutorials.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using DigitalOcean</a><p>Creating a server by command; First steps on a new server; Deleting what you don't need</p></li></ol></section>
+      <section><h2>How it works</h2><p>A Droplet is a virtual machine on one of their large servers, ready in under a minute. Other services are parts they run for you, such as databases with automatic backups.</p></section>
+      <section><h2>In practice</h2><p>Allow SSH keys only, turn on the cloud firewall and open just 80, 443 and SSH. A powered-off Droplet is still billed until you delete it. Enable automatic backups.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Small and medium projects that need their own server.</dd></div><div><dt>Avoid it when</dt><dd>Large systems with specialised services: AWS or Google Cloud.</dd></div><div><dt>Note</dt><dd>Similar: Hetzner, Vultr, Linode (Akamai).</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Much easier to understand than AWS</li><li>Fixed, predictable prices</li><li>Famous Linux tutorials</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer services than AWS or Google Cloud</li><li>With a VPS, security is still your job</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cloud infrastructure provider</dd></div><div><dt>License</dt><dd>Paid service</dd></div><div><dt>Technical keywords</dt><dd>Droplet, App Platform, Spaces, managed database, VPC, cloud firewall, doctl, snapshot, DOKS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.digitalocean.com" target="_blank" rel="noopener">docs.digitalocean.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick DigitalOcean when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="render.html"><span class="code" aria-hidden="true">H<b>05</b></span><span>Render</span></a></th>
+        <td data-l="Pick DigitalOcean when">You want to manage the server</td><td data-l="Pick Render when">You never want to touch a server</td></tr><tr><th scope="row"><a href="aws.html"><span class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a></th>
+        <td data-l="Pick DigitalOcean when">Small projects and clear prices</td><td data-l="Pick AWS when">Large systems with many services</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using DigitalOcean</h2>
+  <section class="lesson"><h2>Creating a server by command</h2><p>Billing starts as soon as it is created.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>doctl auth init
+doctl compute ssh-key list
+doctl compute droplet create web-<i class="n">1</i> \
+  --region sgp1 --size s-1vcpu-1gb --image ubuntu-<i class="n">24</i>-<i class="n">04</i>-x64 \
+  --ssh-keys YOUR_KEY_ID --enable-backups --wait
+doctl compute droplet list</code></pre></figure></section><section class="lesson"><h2>First steps on a new server</h2><p>Create your own user and set the firewall. Test the new login before locking root.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adduser deploy
+usermod -aG sudo deploy
+rsync --archive --chown=deploy:deploy ~/.ssh /home/deploy
+ufw allow <i class="t">OpenSSH</i>
+ufw allow <i class="n">80</i>,<i class="n">443</i>/tcp
+ufw enable
+apt update &amp;&amp; apt upgrade -y</code></pre></figure></section><section class="lesson"><h2>Deleting what you don't need</h2><p>Take a snapshot if you may need it, then delete. Deletion is final.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>doctl compute droplet-action snapshot DROPLET_ID --snapshot-name web-<i class="n">1</i>-final --wait
+doctl compute droplet delete DROPLET_ID</code></pre></figure></section>
+      <nav class="turn"><a href="appwrite.html">Previous station<b>Appwrite</b></a><a href="coolify.html">Next station<b>Coolify</b></a></nav></div>
+</article>
+</body>
+</html>

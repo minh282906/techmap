@@ -6,9 +6,11 @@
   <title>SQLite | Bản đồ công nghệ</title>
   <meta name="description" content="Cả database nằm gọn trong một file, hợp với app điện thoại và phần mềm nhỏ.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sqlite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sqlite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sqlite.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SQLite">
+  <meta property="og:title" content="SQLite | Bản đồ công nghệ">
   <meta property="og:description" content="Cả database nằm gọn trong một file, hợp với app điện thoại và phần mềm nhỏ.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sqlite.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SQLite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sqlite/sqlite-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エスキューライト</p>
       <p class="lead">Cả database nằm gọn trong một file, hợp với app điện thoại và phần mềm nhỏ.</p>
-<p class="open-app"><a href="../#doc-sqlite">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sqlite">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sqlite.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thư viện C nhúng trong process, lưu toàn bộ database trong một file B-tree. ACID, chế độ WAL cho nhiều reader song song với một writer.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SQLite</a><p>Mở file và thiết lập; Dùng trong code; Dòng lệnh và sao lưu</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Cột số nhận cả chữ; Thêm mà không commit; So sánh ngày dạng chữ</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>SQLite là thư viện chạy ngay trong process của app, không qua mạng. Toàn bộ dữ liệu nằm trong một file gồm các page B-tree. Ở chế độ WAL, nhiều kết nối đọc được trong khi một kết nối đang ghi, nhưng mỗi lúc chỉ có một người ghi.</p></section>
@@ -49,7 +51,7 @@ PRAGMA foreign_keys = <i class="k">ON</i>;
         <td data-l="Chọn SQLite khi">Lưu dữ liệu của app, ghi từng dòng nhỏ</td><td data-l="Chọn DuckDB khi">Tính tổng, gộp trên hàng triệu dòng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SQLite</h2>
-<section class="lesson"><h2>Mở file và thiết lập</h2><p>Cả database là một file, thư viện chạy ngay trong app. WAL cho phép đọc trong lúc ghi, nhưng mỗi lúc vẫn chỉ có một nơi ghi. Khóa ngoại mặc định tắt và phải bật ở mỗi kết nối.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code>PRAGMA journal_mode = WAL;
+  <section class="lesson"><h2>Mở file và thiết lập</h2><p>Cả database là một file, thư viện chạy ngay trong app. WAL cho phép đọc trong lúc ghi, nhưng mỗi lúc vẫn chỉ có một nơi ghi. Khóa ngoại mặc định tắt và phải bật ở mỗi kết nối.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code>PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = <i class="k">ON</i>;
 PRAGMA busy_timeout = <i class="n">5000</i>;
 <i class="k">CREATE</i> <i class="k">TABLE</i> notes (
@@ -66,7 +68,7 @@ sqlite3 -box notes.db <i class="s">"SELECT * FROM notes LIMIT 5"</i>
 sqlite3 notes.db <i class="s">".backup notes-backup.db"</i></code></pre></figure><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> VIRTUAL <i class="k">TABLE</i> docs USING <i class="f">fts5</i>(title, body);
 <i class="k">SELECT</i> title <i class="k">FROM</i> docs <i class="k">WHERE</i> docs MATCH <i class="s">'sqlite AND wal'</i> <i class="k">ORDER</i> <i class="k">BY</i> rank;</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Cột số nhận cả chữ</h2><p>Kiểu cột trong SQLite chỉ là gợi ý. Chữ vẫn lưu được vào cột INTEGER rồi gây lỗi ở nơi khác. Thêm <code>STRICT</code> khi tạo bảng.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">loose</i>(age INTEGER);
+  <section class="lesson"><h2>Cột số nhận cả chữ</h2><p>Kiểu cột trong SQLite chỉ là gợi ý. Chữ vẫn lưu được vào cột INTEGER rồi gây lỗi ở nơi khác. Thêm <code>STRICT</code> khi tạo bảng.</p><figure><figcaption>SQLite</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">loose</i>(age INTEGER);
 <i class="k">INSERT</i> <i class="k">INTO</i> loose <i class="k">VALUES</i> (<i class="s">'abc'</i>), (<i class="s">'42'</i>);
 <i class="k">SELECT</i> age, <i class="f">typeof</i>(age) <i class="k">FROM</i> loose;
 <i class="k">CREATE</i> <i class="k">TABLE</i> <i class="f">tight</i>(age INTEGER) STRICT;

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material UI | Tech map</title>
+  <meta name="description" content="Ready-made buttons and tables in Google's style, for sites built with React.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mui.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Material UI | Tech map">
+  <meta property="og:description" content="Ready-made buttons and tables in Google's style, for sites built with React.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mui.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Material UI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Material UI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/materialui/materialui-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムユーアイ</p>
+      <p class="lead">Ready-made buttons and tables in Google's style, for sites built with React.</p>
+<p class="open-app"><a href="../?lang=en#doc-mui">Open this station on the tech map</a> <a href="../ga/mui.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">React components following Material Design, with central theming, the sx prop and accessibility support. MUI X adds a DataGrid and date pickers.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Material UI</a><p>Components and the sx prop; A central theme</p></li></ol></section>
+      <section><h2>How it works</h2><p>ThemeProvider passes tokens through React context, and components read them to generate CSS with Emotion. The sx prop takes values from the theme's spacing and breakpoints.</p></section>
+      <section><h2>In practice</h2><p>Import so tree-shaking works. SSR needs an Emotion cache setup. Some MUI X features need a paid licence.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Dashboards and internal tools in React.</dd></div><div><dt>Avoid it when</dt><dd>Marketing pages needing a light, custom design.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Complete, accessible component set</li><li>Central theming and good TypeScript</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Heavy bundle and runtime CSS-in-JS cost</li><li>Hard to escape the Material look</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>React component library</dd></div><div><dt>License</dt><dd>MIT (core)</dd></div><div><dt>Technical keywords</dt><dd>Material Design, theme, sx prop, Emotion, DataGrid, accessibility</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://mui.com" target="_blank" rel="noopener">mui.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Material UI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tailwind.html"><span class="code" aria-hidden="true">F<b>03</b></span><span>Tailwind CSS</span></a></th>
+        <td data-l="Pick Material UI when">A React app needs a data grid and date pickers with accessibility built in</td><td data-l="Pick Tailwind CSS when">You build your own components on any framework</td></tr><tr><th scope="row"><a href="bootstrap.html"><span class="code" aria-hidden="true">F<b>05</b></span><span>Bootstrap</span></a></th>
+        <td data-l="Pick Material UI when">You build a React dashboard with a central TypeScript theme</td><td data-l="Pick Bootstrap when">Pages are server-rendered without React</td></tr><tr><th scope="row"><a href="shadcn.html"><span class="code" aria-hidden="true">F<b>07</b></span><span>shadcn/ui</span></a></th>
+        <td data-l="Pick Material UI when">You want install-and-go, with a full data grid and date pickers</td><td data-l="Pick shadcn/ui when">You use Tailwind and want to edit the component source</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Material UI</h2>
+  <section class="lesson"><h2>Components and the sx prop</h2><p><code>sx</code> takes CSS plus theme tokens: <code>p: 2</code> is 16px and <code>color: "primary.main"</code> reads the theme. It suits one-off tweaks; use <code>styled</code> for reusable styles.</p><figure><figcaption>Material UI</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Button</i>, <i class="t">Stack</i>, <i class="t">TextField</i> } <i class="k">from</i> <i class="s">"@mui/material"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">Login</i>() {
+  <i class="k">return</i> (
+    &lt;<i class="t">Stack</i> spacing={<i class="n">2</i>} sx={{ maxWidth: <i class="n">360</i>, p: <i class="n">2</i> }}>
+      &lt;<i class="t">TextField</i> label=<i class="s">"Email"</i> type=<i class="s">"email"</i> />
+      &lt;<i class="t">Button</i> variant=<i class="s">"contained"</i>><i class="t">Sign</i> <i class="k">in</i>&lt;/<i class="t">Button</i>>
+    &lt;/<i class="t">Stack</i>>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>A central theme</h2><p>Declare colours, type and component defaults in one place and wrap the app in <code>ThemeProvider</code>. Edit <code>components</code> instead of repeating <code>sx</code> everywhere.</p><figure><figcaption>Material UI</figcaption><pre tabindex="0"><code><i class="k">const</i> theme = <i class="f">createTheme</i>({
+  palette: { mode: <i class="s">"dark"</i>, primary: { main: <i class="s">"#8bc34a"</i> } },
+  shape: { borderRadius: <i class="n">0</i> },
+  components: { <i class="t">MuiButton</i>: { defaultProps: { disableElevation: <i class="k">true</i> } } }
+});</code></pre></figure></section>
+      <nav class="turn"><a href="bootstrap.html">Previous station<b>Bootstrap</b></a><a href="shadcn.html">Next station<b>shadcn/ui</b></a></nav></div>
+</article>
+</body>
+</html>

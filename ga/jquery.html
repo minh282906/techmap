@@ -6,9 +6,11 @@
   <title>jQuery | Bản đồ công nghệ</title>
   <meta name="description" content="Thư viện đời cũ giúp viết JavaScript ngắn hơn, còn gặp ở rất nhiều web.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/jquery.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jquery.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jquery.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="jQuery">
+  <meta property="og:title" content="jQuery | Bản đồ công nghệ">
   <meta property="og:description" content="Thư viện đời cũ giúp viết JavaScript ngắn hơn, còn gặp ở rất nhiều web.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/jquery.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>jQuery</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jquery/jquery-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジェイクエリー</p>
       <p class="lead">Thư viện đời cũ giúp viết JavaScript ngắn hơn, còn gặp ở rất nhiều web.</p>
-<p class="open-app"><a href="../#doc-jquery">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-jquery">Mở ga này trên bản đồ công nghệ</a> <a href="../en/jquery.html" lang="en" hreflang="en">English</a></p>
       <p class="what">API gọn cho selector, event, hiệu ứng và AJAX, che khác biệt giữa các trình duyệt cũ. Vẫn có mặt trên rất nhiều website, nhất là WordPress.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Đọc và thay code jQuery</a><p>Chọn và sửa phần tử; Sự kiện và AJAX; Chuyển sang DOM API</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hàm $() nhận selector và trả về một tập phần tử, các phương thức áp dụng cho cả tập và trả về chính nó để nối chuỗi. Event delegation gắn một listener ở phần tử cha.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn jQuery khi">Cần thao tác DOM tùy ý trên codebase cũ</td><td data-l="Chọn htmx khi">Muốn gọi AJAX bằng attribute, gần như không viết JavaScript</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Đọc và thay code jQuery</h2>
-<section class="lesson"><h2>Chọn và sửa phần tử</h2><p><code>$()</code> trả về một tập phần tử và mọi lệnh áp dụng cho cả tập. Lệnh nối chuỗi được vì trả lại chính tập đó.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code>$(<i class="s">"#todos li.done"</i>).<i class="f">addClass</i>(<i class="s">"faded"</i>).<i class="f">find</i>(<i class="s">"button"</i>).<i class="f">prop</i>(<i class="s">"disabled"</i>, <i class="k">true</i>);
+  <section class="lesson"><h2>Chọn và sửa phần tử</h2><p><code>$()</code> trả về một tập phần tử và mọi lệnh áp dụng cho cả tập. Lệnh nối chuỗi được vì trả lại chính tập đó.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code>$(<i class="s">"#todos li.done"</i>).<i class="f">addClass</i>(<i class="s">"faded"</i>).<i class="f">find</i>(<i class="s">"button"</i>).<i class="f">prop</i>(<i class="s">"disabled"</i>, <i class="k">true</i>);
 $(<i class="s">"#title"</i>).<i class="f">text</i>(userInput);          <i class="c">// safe</i>
 $(<i class="s">"#todos"</i>).<i class="f">append</i>($(<i class="s">"&lt;li>"</i>).<i class="f">text</i>(userInput));</code></pre></figure></section><section class="lesson"><h2>Sự kiện và AJAX</h2><p>Truyền selector vào <code>on</code> để bắt sự kiện của phần tử thêm sau. <code>$.ajax</code> trả về Promise nên dùng được với <code>await</code>.</p><figure><figcaption>jQuery</figcaption><pre tabindex="0"><code>$(<i class="s">"#todos"</i>).<i class="f">on</i>(<i class="s">"click"</i>, <i class="s">".remove"</i>, <i class="k">function</i> () {
   $(<i class="k">this</i>).<i class="f">closest</i>(<i class="s">"li"</i>).<i class="f">remove</i>();

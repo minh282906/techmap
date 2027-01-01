@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSCodium | Tech map</title>
+  <meta name="description" content="VS Code without the part that sends usage data to Microsoft.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vscodium.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vscodium.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vscodium.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VSCodium | Tech map">
+  <meta property="og:description" content="VS Code without the part that sends usage data to Microsoft.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vscodium.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">VSCodium</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VSCodium</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vscodium/vscodium-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイエスコーディウム</p>
+      <p class="lead">VS Code without the part that sends usage data to Microsoft.</p>
+<p class="open-app"><a href="../?lang=en#doc-vscodium">Open this station on the tech map</a> <a href="../ga/vscodium.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Built from VS Code's MIT source without Microsoft's telemetry, branding and licence. Extensions come from Open VSX.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using VSCodium</a><p>Installing and moving from VS Code; Extensions from Open VSX</p></li></ol></section>
+      <section><h2>How it works</h2><p>CI scripts fetch each VS Code release, patch product.json and build for every platform. The editor itself is unchanged, so settings and shortcuts are compatible.</p></section>
+      <section><h2>In practice</h2><p>Its config folder is separate from VS Code's, so copy settings over yourself. Third-party extensions may still send their own telemetry.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>A purely open-source VS Code.</dd></div><div><dt>Avoid it when</dt><dd>Reliance on Remote Development or C# Dev Kit.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Same as VS Code under a full MIT licence</li><li>Telemetry disabled out of the box</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No proprietary extensions such as Pylance or Remote SSH</li><li>Releases slightly behind upstream</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Telemetry-free VS Code build</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Open VSX, telemetry-free, Electron, OSS build</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://vscodium.com" target="_blank" rel="noopener">vscodium.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VSCodium when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscode.html"><span class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick VSCodium when">You want an MIT build with telemetry off and are fine with Open VSX</td><td data-l="Pick VS Code when">You need Remote SSH, Dev Containers, Pylance or C# Dev Kit</td></tr><tr><th scope="row"><a href="rscode.html"><span class="code" aria-hidden="true">E<b>03</b></span><span>RSCode</span></a></th>
+        <td data-l="Pick VSCodium when">You need near-complete VS Code compatibility</td><td data-l="Pick RSCode when">You want native UI without Electron's memory cost and can tolerate bugs</td></tr><tr><th scope="row"><a href="zed.html"><span class="code" aria-hidden="true">E<b>04</b></span><span>Zed</span></a></th>
+        <td data-l="Pick VSCodium when">You need VS Code's extensions and workflow</td><td data-l="Pick Zed when">You want a fast native editor with AI and collaboration built in</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using VSCodium</h2>
+  <section class="lesson"><h2>Installing and moving from VS Code</h2><p>It's the same source as VS Code, built without Microsoft telemetry and branding. Copy your settings and keybindings across and they work.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>winget install -e --id VSCodium.VSCodium
+brew install --cask vscodium
+code --list-extensions > extensions.txt
+xargs -n1 codium --install-extension &lt; extensions.txt</code></pre></figure></section><section class="lesson"><h2>Extensions from Open VSX</h2><p>VSCodium uses Open VSX. Some Microsoft extensions, such as Pylance, Remote SSH and C# Dev Kit, are licensed only for VS Code. Alternatives often exist, such as basedpyright. You can also install a <code>.vsix</code> by hand.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>codium --install-extension detachhead.basedpyright
+codium --install-extension ./my-extension.vsix</code></pre></figure></section>
+      <nav class="turn"><a href="vscode.html">Previous station<b>VS Code</b></a><a href="rscode.html">Next station<b>RSCode</b></a></nav></div>
+</article>
+</body>
+</html>

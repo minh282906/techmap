@@ -6,9 +6,11 @@
   <title>Uptime Kuma | Bản đồ công nghệ</title>
   <meta name="description" content="Cứ vài phút gõ cửa web một lần, thấy sập là nhắn cho bạn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/uptime-kuma.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/uptime-kuma.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/uptime-kuma.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Uptime Kuma">
+  <meta property="og:title" content="Uptime Kuma | Bản đồ công nghệ">
   <meta property="og:description" content="Cứ vài phút gõ cửa web một lần, thấy sập là nhắn cho bạn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/uptime-kuma.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Uptime Kuma</h1><img class="logo" src="../icons/uptime-kuma.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アップタイムクマ</p>
       <p class="lead">Cứ vài phút gõ cửa web một lần, thấy sập là nhắn cho bạn.</p>
-<p class="open-app"><a href="../#doc-uptime-kuma">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-uptime-kuma">Mở ga này trên bản đồ công nghệ</a> <a href="../en/uptime-kuma.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Synthetic check qua HTTP(s), TCP, ping, DNS, keyword, push heartbeat. Hàng chục kênh thông báo, status page công khai, theo dõi hạn chứng chỉ TLS.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Uptime Kuma</a><p>Cài và đặt monitor; Loại kiểm tra; Theo dõi cron</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Uptime Kuma là app Node.js lưu cấu hình và lịch sử trong database, gửi kiểm tra HTTP, TCP hoặc ping theo chu kỳ. Khi thất bại quá số lần cho phép, nó gửi thông báo. Push monitor làm ngược lại: cron job của bạn phải gọi vào đúng hạn.</p></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Uptime Kuma khi">Vài endpoint, dựng xong trong vài phút</td><td data-l="Chọn Prometheus khi">Nhiều server, cần truy vấn và cảnh báo theo metrics</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Uptime Kuma</h2>
-<section class="lesson"><h2>Cài và đặt monitor</h2><p>Chạy trên máy khác với server cần theo dõi, nếu không server chết thì không ai báo. Không đặt thư mục dữ liệu trên ổ mạng NFS vì SQLite dễ hỏng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --restart=always -p <i class="n">127.0.0.1</i>:<i class="n">3001</i>:<i class="n">3001</i> \
+  <section class="lesson"><h2>Cài và đặt monitor</h2><p>Chạy trên máy khác với server cần theo dõi, nếu không server chết thì không ai báo. Không đặt thư mục dữ liệu trên ổ mạng NFS vì SQLite dễ hỏng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d --restart=always -p <i class="n">127.0.0.1</i>:<i class="n">3001</i>:<i class="n">3001</i> \
   -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:<i class="n">2</i></code></pre></figure></section><section class="lesson"><h2>Loại kiểm tra</h2><p>Kiểm tra từ khóa trong trang chắc hơn chỉ xem mã 200. Đặt vài lần thử lại để tránh báo nhầm. Bật cảnh báo chứng chỉ sắp hết hạn.</p><figure><figcaption>Uptime Kuma</figcaption><pre tabindex="0"><code>HTTP keyword   https://shop.example.com        "Add to cart"
 TCP port       db.internal:5432
 DNS            example.com  A

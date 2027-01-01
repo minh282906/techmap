@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollup | Tech map</title>
+  <meta name="description" content="Packs JavaScript neatly for publishing as a library.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rollup.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rollup.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rollup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Rollup | Tech map">
+  <meta property="og:description" content="Packs JavaScript neatly for publishing as a library.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rollup.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Rollup</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rollup</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rollup/rollup-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロールアップ</p>
+      <p class="lead">Packs JavaScript neatly for publishing as a library.</p>
+<p class="open-app"><a href="../?lang=en#doc-rollup">Open this station on the tech map</a> <a href="../ga/rollup.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A bundler focused on ES modules, with flat output through scope hoisting and good tree shaking. Emits ESM, CJS and UMD.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Rollup</a><p>Bundling a library; package.json for a library; Writing a plugin</p></li></ol></section>
+      <section><h2>How it works</h2><p>Rollup statically analyses imports and exports, drops unused code and joins modules in one scope. CommonJS packages need a plugin.</p></section>
+      <section><h2>In practice</h2><p>Mark peer dependencies external so React isn't bundled into your library. Set sideEffects: false only if that's true.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Packaging npm libraries.</dd></div><div><dt>Avoid it when</dt><dd>Web apps: Vite.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Clean output and good tree shaking</li><li>Simple plugin API that became a shared standard</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No dev server or HMR</li><li>Slower than Rust or Go bundlers</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>ES module bundler for libraries</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>tree shaking, ESM, scope hoisting, library build, plugin</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rollupjs.org" target="_blank" rel="noopener">rollupjs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Rollup when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>webpack</span></a></th>
+        <td data-l="Pick Rollup when">An npm library needs compact output and good tree shaking</td><td data-l="Pick webpack when">The app has many asset types and complex code splitting</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></th>
+        <td data-l="Pick Rollup when">You build a library and want fine control over output formats</td><td data-l="Pick Vite when">You build a web app and need a dev server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Rollup</h2>
+  <section class="lesson"><h2>Bundling a library</h2><p>Rollup suits libraries: clean output and good tree shaking. Mark dependencies <code>external</code> so they aren't bundled in.</p><figure><figcaption>Rollup</figcaption><pre tabindex="0"><code><i class="k">import</i> typescript <i class="k">from</i> <i class="s">"@rollup/plugin-typescript"</i>;
+<i class="k">export</i> <i class="k">default</i> {
+  input: <i class="s">"src/index.ts"</i>,
+  external: [<i class="s">"react"</i>, /^react\<i class="c">//],</i>
+  output: [
+    { file: <i class="s">"dist/index.js"</i>, format: <i class="s">"es"</i>, sourcemap: <i class="k">true</i> },
+    { file: <i class="s">"dist/index.cjs"</i>, format: <i class="s">"cjs"</i>, exports: <i class="s">"named"</i> }
+  ],
+  plugins: [<i class="f">typescript</i>()]
+};</code></pre></figure></section><section class="lesson"><h2>package.json for a library</h2><p><code>exports</code> maps each import style to a file, with <code>types</code> first. <code>sideEffects: false</code> lets users' bundlers drop unused parts.</p><figure><figcaption>Rollup</figcaption><pre tabindex="0"><code>{
+  <i class="s">"name"</i>: <i class="s">"my-lib"</i>,
+  <i class="s">"type"</i>: <i class="s">"module"</i>,
+  <i class="s">"exports"</i>: {
+    <i class="s">"."</i>: { <i class="s">"types"</i>: <i class="s">"./dist/index.d.ts"</i>, <i class="s">"import"</i>: <i class="s">"./dist/index.js"</i>, <i class="s">"require"</i>: <i class="s">"./dist/index.cjs"</i> }
+  },
+  <i class="s">"files"</i>: [<i class="s">"dist"</i>],
+  <i class="s">"sideEffects"</i>: <i class="k">false</i>,
+  <i class="s">"peerDependencies"</i>: { <i class="s">"react"</i>: <i class="s">">=18"</i> }
+}</code></pre></figure></section><section class="lesson"><h2>Writing a plugin</h2><p>A plugin is an object of hooks. Vite shares this interface, so many plugins work in both.</p><figure><figcaption>Rollup</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> <i class="f">textFiles</i>() {
+  <i class="k">return</i> {
+    name: <i class="s">"text-files"</i>,
+    <i class="f">transform</i>(code, id) {
+      <i class="k">if</i> (!id.<i class="f">endsWith</i>(<i class="s">".txt"</i>)) <i class="k">return</i> <i class="k">null</i>;
+      <i class="k">return</i> { code: <i class="s">`export default ${JSON.stringify(code)}`</i>, map: <i class="k">null</i> };
+    }
+  };
+}</code></pre></figure></section>
+      <nav class="turn"><a href="webpack.html">Previous station<b>webpack</b></a><a href="vite.html">Next station<b>Vite</b></a></nav></div>
+</article>
+</body>
+</html>

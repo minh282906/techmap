@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drizzle ORM | Tech map</title>
+  <meta name="description" content="Write database queries in TypeScript that still look like SQL.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/drizzle.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/drizzle.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/drizzle.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Drizzle ORM | Tech map">
+  <meta property="og:description" content="Write database queries in TypeScript that still look like SQL.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/drizzle.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Drizzle ORM</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Drizzle ORM</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/drizzle.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ドリズル</p>
+      <p class="lead">Write database queries in TypeScript that still look like SQL.</p>
+<p class="open-app"><a href="../?lang=en#doc-drizzle">Open this station on the tech map</a> <a href="../ga/drizzle.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Declare tables in TypeScript and write fully typed queries that look like SQL. It is light and runs at the edge. drizzle-kit creates migration files.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Drizzle</a><p>Declaring tables; Querying; Migrations</p></li></ol></section>
+      <section><h2>How it works</h2><p>Result types come straight from the table definitions, with no generated code. Each call becomes exactly one SQL statement, so speed is predictable.</p></section>
+      <section><h2>In practice</h2><p>Use generate then migrate on real databases and keep push for experiments. Read the generated SQL before running it. Pass values through eq and and, never by joining strings into sql.raw.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>TypeScript at the edge, people who like SQL with type checks.</dd></div><div><dt>Avoid it when</dt><dd>If you want to avoid SQL: Prisma.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Ready to use if you know SQL</li><li>Light, with no client generation step</li><li>PostgreSQL, MySQL and SQLite</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You need to understand SQL</li><li>Still at 0.x, so syntax may change</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>TypeScript ORM</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>schema, pgTable, select, where, eq, relations, migration, drizzle-kit, Drizzle Studio, prepared statement</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://orm.drizzle.team/docs/overview" target="_blank" rel="noopener">orm.drizzle.team/docs/overview</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Drizzle ORM when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prisma.html"><span class="code" aria-hidden="true">B<b>18</b></span><span>Prisma</span></a></th>
+        <td data-l="Pick Drizzle ORM when">You like SQL and need it light or at the edge</td><td data-l="Pick Prisma when">You prefer simpler syntax and fuller tooling</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Drizzle</h2>
+  <section class="lesson"><h2>Declaring tables</h2><p>The type of each row is worked out from this.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { integer, pgTable, text, timestamp } <i class="k">from</i> <i class="s">"drizzle-orm/pg-core"</i>;
+<i class="k">export</i> <i class="k">const</i> products = <i class="f">pgTable</i>(<i class="s">"products"</i>, {
+  id: <i class="f">integer</i>().<i class="f">primaryKey</i>().<i class="f">generatedAlwaysAsIdentity</i>(),
+  name: <i class="f">text</i>().<i class="f">notNull</i>(),
+  price: <i class="f">integer</i>().<i class="f">notNull</i>(),
+  createdAt: <i class="f">timestamp</i>().<i class="f">defaultNow</i>().<i class="f">notNull</i>(),
+});
+<i class="k">export</i> <i class="k">type</i> <i class="t">Product</i> = <i class="k">typeof</i> products.$inferSelect;</code></pre></figure></section><section class="lesson"><h2>Querying</h2><p>The order matches SQL.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { desc, lt } <i class="k">from</i> <i class="s">"drizzle-orm"</i>;
+<i class="k">import</i> { drizzle } <i class="k">from</i> <i class="s">"drizzle-orm/node-postgres"</i>;
+<i class="k">import</i> { products } <i class="k">from</i> <i class="s">"./schema"</i>;
+<i class="k">const</i> db = <i class="f">drizzle</i>(process.env.DATABASE_URL!);
+<i class="k">await</i> db.<i class="f">insert</i>(products).<i class="f">values</i>({ name: <i class="s">"Pen"</i>, price: <i class="n">5</i> });
+<i class="k">const</i> cheap = <i class="k">await</i> db
+  .<i class="f">select</i>()
+  .<i class="f">from</i>(products)
+  .<i class="f">where</i>(<i class="f">lt</i>(products.price, <i class="n">100</i>))
+  .<i class="f">orderBy</i>(<i class="f">desc</i>(products.createdAt))
+  .<i class="f">limit</i>(<i class="n">10</i>);</code></pre></figure></section><section class="lesson"><h2>Migrations</h2><p><code>generate</code> compares with last time and writes a SQL file; <code>migrate</code> runs it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx drizzle-kit generate
+npx drizzle-kit migrate
+npx drizzle-kit studio</code></pre></figure></section>
+      <nav class="turn"><a href="hibernate.html">Previous station<b>Hibernate</b></a><a href="sqlalchemy.html">Next station<b>SQLAlchemy</b></a></nav></div>
+</article>
+</body>
+</html>

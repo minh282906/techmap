@@ -6,9 +6,11 @@
   <title>scikit-learn | Bản đồ công nghệ</title>
   <meta name="description" content="Dự đoán và phân loại từ bảng số liệu, không cần card màn hình.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sklearn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sklearn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sklearn.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="scikit-learn">
+  <meta property="og:title" content="scikit-learn | Bản đồ công nghệ">
   <meta property="og:description" content="Dự đoán và phân loại từ bảng số liệu, không cần card màn hình.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sklearn.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>scikit-learn</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/scikitlearn/scikitlearn-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">サイキットラーン</p>
       <p class="lead">Dự đoán và phân loại từ bảng số liệu, không cần card màn hình.</p>
-<p class="open-app"><a href="../#doc-sklearn">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sklearn">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sklearn.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thuật toán classification, regression, clustering, preprocessing với API fit, predict thống nhất. Chạy trên NumPy, SciPy.</p>
       <section><h2>Lịch sử</h2><p>Khởi đầu là dự án Google Summer of Code của David Cournapeau năm 2007. Viện INRIA của Pháp tiếp quản và ra bản công khai đầu tiên năm 2010.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Quy trình</a><p>fit, predict, score; Tiền xử lý và Pipeline; Cross-validation và chọn tham số</p></li><li><a class="" href="#chuong-2">Chọn model</a><p>Phân loại và hồi quy; Đo kết quả; Không có nhãn</p></li><li><a class="" href="#chuong-3">Dùng thật</a><p>Hiểu model; Lưu và triển khai</p></li></ol></section>
@@ -47,7 +49,7 @@
         <td data-l="Chọn scikit-learn khi">Regression, random forest, clustering</td><td data-l="Chọn Keras khi">Neural network mà không muốn tự viết training loop</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Quy trình</h2>
-<section class="lesson"><h2>fit, predict, score</h2><p>Mọi model có chung cách gọi: <code>fit</code> để học, <code>predict</code> để đoán. Đặc trưng là bảng <code>X</code> (hàng là mẫu, cột là đặc trưng), nhãn là <code>y</code>. Luôn để riêng tập test và chỉ dùng nó một lần ở cuối.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.datasets <i class="k">import</i> load_breast_cancer
+  <section class="lesson"><h2>fit, predict, score</h2><p>Mọi model có chung cách gọi: <code>fit</code> để học, <code>predict</code> để đoán. Đặc trưng là bảng <code>X</code> (hàng là mẫu, cột là đặc trưng), nhãn là <code>y</code>. Luôn để riêng tập test và chỉ dùng nó một lần ở cuối.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.datasets <i class="k">import</i> load_breast_cancer
 <i class="k">from</i> sklearn.ensemble <i class="k">import</i> <i class="t">RandomForestClassifier</i>
 <i class="k">from</i> sklearn.model_selection <i class="k">import</i> train_test_split
 X, y = <i class="f">load_breast_cancer</i>(return_X_y=<i class="k">True</i>)
@@ -75,7 +77,7 @@ search = <i class="f">RandomizedSearchCV</i>(
 search.<i class="f">fit</i>(X_train, y_train)
 <i class="f">print</i>(search.best_params_, search.best_score_)</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Chọn model</h2>
-<section class="lesson"><h2>Phân loại và hồi quy</h2><p>Bắt đầu bằng model đơn giản làm mốc so sánh. Với dữ liệu bảng, gradient boosting thường tốt nhất và nhận luôn giá trị thiếu.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.dummy <i class="k">import</i> <i class="t">DummyClassifier</i>
+  <section class="lesson"><h2>Phân loại và hồi quy</h2><p>Bắt đầu bằng model đơn giản làm mốc so sánh. Với dữ liệu bảng, gradient boosting thường tốt nhất và nhận luôn giá trị thiếu.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.dummy <i class="k">import</i> <i class="t">DummyClassifier</i>
 <i class="k">from</i> sklearn.ensemble <i class="k">import</i> <i class="t">HistGradientBoostingClassifier</i>, <i class="t">HistGradientBoostingRegressor</i>
 <i class="k">from</i> sklearn.linear_model <i class="k">import</i> <i class="t">LogisticRegression</i>, <i class="t">Ridge</i>
 candidates = {
@@ -97,7 +99,7 @@ flat = <i class="f">PCA</i>(n_components=<i class="n">2</i>).<i class="f">fit</i
 <i class="f">print</i>(flat.explained_variance_ratio_)
 labels = <i class="f">KMeans</i>(n_clusters=<i class="n">3</i>, random_state=<i class="n">42</i>).<i class="f">fit_predict</i>(Z)</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Dùng thật</h2>
-<section class="lesson"><h2>Hiểu model</h2><p><code>permutation_importance</code> xáo trộn từng cột rồi xem điểm giảm bao nhiêu. Cột quan trọng bất thường thường là dấu hiệu rò rỉ đáp án vào dữ liệu.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.inspection <i class="k">import</i> permutation_importance
+  <section class="lesson"><h2>Hiểu model</h2><p><code>permutation_importance</code> xáo trộn từng cột rồi xem điểm giảm bao nhiêu. Cột quan trọng bất thường thường là dấu hiệu rò rỉ đáp án vào dữ liệu.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">from</i> sklearn.inspection <i class="k">import</i> permutation_importance
 r = <i class="f">permutation_importance</i>(model, X_test, y_test, n_repeats=<i class="n">10</i>, random_state=<i class="n">42</i>)
 <i class="k">for</i> i <i class="k">in</i> r.importances_mean.<i class="f">argsort</i>()[::-<i class="n">1</i>][:<i class="n">5</i>]:
     <i class="f">print</i>(i, r.importances_mean[i])</code></pre></figure></section><section class="lesson"><h2>Lưu và triển khai</h2><p>Lưu cả pipeline chứ không chỉ model. File joblib chạy được code khi mở, nên chỉ mở file của mình, và phải dùng đúng phiên bản scikit-learn lúc lưu.</p><figure><figcaption>scikit-learn</figcaption><pre tabindex="0"><code><i class="k">import</i> joblib

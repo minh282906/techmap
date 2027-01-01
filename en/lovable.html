@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lovable | Tech map</title>
+  <meta name="description" content="Tell it your idea and get a working web app.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/lovable.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lovable.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lovable.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Lovable | Tech map">
+  <meta property="og:description" content="Tell it your idea and get a working web app.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/lovable.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Lovable</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Lovable</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/lovable-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラバブル</p>
+      <p class="lead">Tell it your idea and get a working web app.</p>
+<p class="open-app"><a href="../?lang=en#doc-lovable">Open this station on the tech map</a> <a href="../ga/lovable.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Made for non-programmers too: chat to build a web app with an interface, accounts and a database, then publish it. The code is React and syncs to GitHub.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Lovable</a><p>Starting with the smallest version; Locking data to its owner; Running the code yourself</p></li></ol></section>
+      <section><h2>How it works</h2><p>The AI writes both the interface and the data tables. The interface runs in the browser and queries the database directly, so the database rules are the main protection.</p></section>
+      <section><h2>In practice</h2><p>Turn on Row Level Security for every table and test with two accounts. Connect GitHub from the start for history. If three fixes fail, go back a version and describe it differently.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Trying ideas, internal tools, a first version of a product.</dd></div><div><dt>Avoid it when</dt><dd>Large or high-security systems without a developer.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Login, database and hosting included</li><li>No programming needed to start</li><li>Code available through GitHub</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>On hard bugs the AI goes in circles and burns credits</li><li>Data permissions are easy to overlook</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI web app builder</dd></div><div><dt>License</dt><dd>Paid service with a free plan</dd></div><div><dt>Technical keywords</dt><dd>prompt, credit, Lovable Cloud, Supabase, Row Level Security, GitHub sync, publish, React, Vite</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.lovable.dev" target="_blank" rel="noopener">docs.lovable.dev</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Lovable when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="v0.html"><span class="code" aria-hidden="true">V<b>21</b></span><span>v0</span></a></th>
+        <td data-l="Pick Lovable when">You need a whole app with accounts and data</td><td data-l="Pick v0 when">You need React UI for your own project</td></tr><tr><th scope="row"><a href="bolt.html"><span class="code" aria-hidden="true">V<b>23</b></span><span>Bolt</span></a></th>
+        <td data-l="Pick Lovable when">Non-programmers who want everything included</td><td data-l="Pick Bolt when">You want to see and edit code in the browser</td></tr><tr><th scope="row"><a href="wordpress.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Pick Lovable when">An app with its own features</td><td data-l="Pick WordPress when">Blogs, news and company pages</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Lovable</h2>
+  <section class="lesson"><h2>Starting with the smallest version</h2><p>Say who uses it, what it does and what to leave out.</p><figure><figcaption>Lovable</figcaption><pre tabindex="0"><code>Build a booking page for a small barber shop.
+Customers: pick a service, a day and a free time, leave name and phone.
+Owner: log in, see bookings by day, cancel one.
+Not yet: payments, reviews, several branches.</code></pre></figure></section><section class="lesson"><h2>Locking data to its owner</h2><p>This rule lives in the database: only a row's owner can read it. Have the AI create it, then test with a second account.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code>ALTER <i class="k">TABLE</i> bookings ENABLE ROW LEVEL SECURITY;
+<i class="k">CREATE</i> POLICY <i class="s">"Owners read their bookings"</i>
+<i class="k">ON</i> bookings FOR <i class="k">SELECT</i>
+USING (auth.<i class="f">uid</i>() = user_id);</code></pre></figure></section><section class="lesson"><h2>Running the code yourself</h2><p>Once GitHub is connected, it is an ordinary React project.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/you/barber-booking.git
+cd barber-booking
+npm install
+npm run dev</code></pre></figure></section>
+      <nav class="turn"><a href="v0.html">Previous station<b>v0</b></a><a href="bolt.html">Next station<b>Bolt</b></a></nav></div>
+</article>
+</body>
+</html>

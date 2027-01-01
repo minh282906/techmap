@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MySQL | Tech map</title>
+  <meta name="description" content="Stores data in tables, found on most web hosts and behind WordPress.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mysql.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mysql.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mysql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MySQL | Tech map">
+  <meta property="og:description" content="Stores data in tables, found on most web hosts and behind WordPress.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mysql.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">MySQL</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MySQL</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マイエスキューエル</p>
+      <p class="lead">Stores data in tables, found on most web hosts and behind WordPress.</p>
+<p class="open-app"><a href="../?lang=en#doc-mysql">Open this station on the tech map</a> <a href="../ga/mysql.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An RDBMS on the InnoDB storage engine: clustered primary-key index, MVCC and redo/undo logs. Binlog replication, read scaling with replicas and sharding with Vitess.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MySQL</a><p>Tables and charset; EXPLAIN and slow queries; Users and backups</p></li></ol></section>
+      <section><h2>How it works</h2><p>The default InnoDB engine stores rows inside the primary key's B+ tree (a clustered index). Secondary indexes hold the primary key value, so using one usually needs another lookup. The binlog records changes for replication.</p></section>
+      <section><h2>In practice</h2><p>Use utf8mb4: MySQL's utf8 is only 3 bytes and can't store emoji. Keep primary keys short and increasing. Read replicas lag, so reading right after a write may return old data.</p></section>
+      <section><h2>Example</h2><figure><figcaption>schema.sql</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> users (
+  id BIGINT UNSIGNED AUTO_INCREMENT <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  email <i class="f">VARCHAR</i>(<i class="n">255</i>) <i class="k">NOT</i> NULL UNIQUE
+) ENGINE=<i class="t">InnoDB</i> DEFAULT CHARSET=utf8mb4;</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Read-heavy web apps, the PHP ecosystem and WordPress.</dd></div><div><dt>Avoid it when</dt><dd>Complex analytics, JSONB-style documents or advanced geospatial.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>High read throughput on primary-key queries</li><li>Mature binlog replication</li><li>Managed on every cloud</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer SQL features and types than PostgreSQL</li><li>Heavy DDL can lock tables</li><li>Controlled by Oracle</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Relational database (RDBMS)</dd></div><div><dt>License</dt><dd>GPLv2 / Commercial</dd></div><div><dt>Technical keywords</dt><dd>InnoDB, ACID, MVCC, clustered index, binlog, replication, read replica</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.mysql.com" target="_blank" rel="noopener">www.mysql.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use MySQL to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wordpress.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Use MySQL to">Store posts, accounts and settings</td><td data-l="Use WordPress to">Write posts and show the site</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MySQL when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Pick MySQL when">You run read-heavy web apps on common hosting with a team that knows it</td><td data-l="Pick PostgreSQL when">You need JSONB, extensions such as PostGIS and pgvector, or complex queries</td></tr><tr><th scope="row"><a href="mariadb.html"><span class="code" aria-hidden="true">D<b>03</b></span><span>MariaDB</span></a></th>
+        <td data-l="Pick MySQL when">You use a managed cloud service or software that requires MySQL 8</td><td data-l="Pick MariaDB when">You self-host on Linux and want a fully open-source database</td></tr><tr><th scope="row"><a href="sql-server.html"><span class="code" aria-hidden="true">D<b>04</b></span><span>Microsoft SQL Server</span></a></th>
+        <td data-l="Pick MySQL when">You run an open-source Linux stack</td><td data-l="Pick Microsoft SQL Server when">The company already uses Microsoft and needs commercial support</td></tr><tr><th scope="row"><a href="sqlite.html"><span class="code" aria-hidden="true">D<b>06</b></span><span>SQLite</span></a></th>
+        <td data-l="Pick MySQL when">The database lives on its own server with many clients</td><td data-l="Pick SQLite when">You don't want to run a server and data fits in one file</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MySQL</h2>
+  <section class="lesson"><h2>Tables and charset</h2><p>Use <code>utf8mb4</code>: MySQL's old <code>utf8</code> holds only three bytes and can't store emoji. InnoDB orders rows by primary key, so short, increasing keys write faster.</p><figure><figcaption>MySQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> products (
+  id    BIGINT UNSIGNED AUTO_INCREMENT <i class="k">PRIMARY</i> <i class="k">KEY</i>,
+  sku   <i class="f">VARCHAR</i>(<i class="n">32</i>) <i class="k">NOT</i> NULL UNIQUE,
+  name  <i class="f">VARCHAR</i>(<i class="n">200</i>) <i class="k">NOT</i> NULL,
+  price <i class="f">DECIMAL</i>(<i class="n">12</i>, <i class="n">2</i>) <i class="k">NOT</i> NULL,
+  INDEX (name)
+) ENGINE=<i class="t">InnoDB</i> DEFAULT CHARSET=utf8mb4;
+<i class="k">INSERT</i> <i class="k">INTO</i> products (sku, name, price) <i class="k">VALUES</i> (<i class="s">'A1'</i>, <i class="s">'Desk'</i>, <i class="n">120</i>) AS <i class="k">new</i>
+<i class="k">ON</i> DUPLICATE <i class="k">KEY</i> <i class="k">UPDATE</i> price = <i class="k">new</i>.price;</code></pre></figure></section><section class="lesson"><h2>EXPLAIN and slow queries</h2><p>A <code>type</code> of <code>ALL</code> means a full table scan. Wrapping a column in a function defeats the index, so write range conditions.</p><figure><figcaption>MySQL</figcaption><pre tabindex="0"><code>EXPLAIN ANALYZE <i class="k">SELECT</i> * <i class="k">FROM</i> orders <i class="k">WHERE</i> created_at >= <i class="s">'2026-01-01'</i> <i class="k">AND</i> created_at &lt; <i class="s">'2027-01-01'</i>;
+<i class="c">-- instead of WHERE YEAR(created_at) = 2026</i>
+<i class="k">SET</i> GLOBAL slow_query_log = <i class="k">ON</i>;
+<i class="k">SET</i> GLOBAL long_query_time = <i class="n">0.5</i>;</code></pre></figure></section><section class="lesson"><h2>Users and backups</h2><p>Give the app its own account limited to its database. <code>--single-transaction</code> backs up InnoDB without locking tables.</p><figure><figcaption>MySQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> USER <i class="s">'shop'</i>@<i class="s">'10.0.0.%'</i> IDENTIFIED <i class="k">BY</i> <i class="s">'change-me'</i>;
+GRANT <i class="k">SELECT</i>, <i class="k">INSERT</i>, <i class="k">UPDATE</i>, <i class="k">DELETE</i> <i class="k">ON</i> shop.* TO <i class="s">'shop'</i>@<i class="s">'10.0.0.%'</i>;</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mysqldump --single-transaction --routines shop > shop.sql
+mysql shop_test &lt; shop.sql</code></pre></figure></section>
+      <nav class="turn"><a href="postgresql.html">Previous station<b>PostgreSQL</b></a><a href="mariadb.html">Next station<b>MariaDB</b></a></nav></div>
+</article>
+</body>
+</html>

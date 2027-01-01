@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse Code | Tech map</title>
+  <meta name="description" content="Meta's coding helper, which asks you before running commands.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/muse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/muse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/muse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Muse Code | Tech map">
+  <meta property="og:description" content="Meta's coding helper, which asks you before running commands.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/muse.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Muse Code</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Muse Code</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ミューズコード</p>
+      <p class="lead">Meta's coding helper, which asks you before running commands.</p>
+<p class="open-app"><a href="../?lang=en#doc-muse">Open this station on the tech map</a> <a href="../ga/muse.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Meta's agent for the terminal and CI, built for the Muse Spark models. Command approval and an OS-level sandbox are both on from the first run. A TypeScript SDK drives it from other programs.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Muse Code</a><p>Installing and starting; Choosing how much control; In CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>Shell commands are split into stages and checked one by one, so a dangerous command chained after a safe one is still stopped. The sandbox allows writes only in the workspace and keeps .git, .muse and .agents read-only. If the sandbox can't start, the command doesn't run.</p></section>
+      <section><h2>In practice</h2><p>Trust a workspace only when you know the repo, since that loads its hooks and skills. Don't use --yolo outside a container. In CI, decide by the test results, not only by the exit code.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>cd shop
+muse --approval-mode untrusted</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You use Muse models and want guardrails without setting them up.</dd></div><div><dt>Avoid it when</dt><dd>You want to switch between model vendors: OpenCode.</dd></div><div><dt>Note</dt><dd>Muse: Meta's personal agent for schedules, shopping and email, not for coding. Muse Spark: the model name.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Approval and sandbox on by default</li><li>Runs on macOS, Linux and Windows</li><li>TypeScript SDK and headless mode</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tied to Meta's Muse models</li><li>Some features are missing on Windows</li><li>New and changing fast</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (CLI)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>muse, muse exec, approval mode, auto-review, OS sandbox, workspace trust, Muse Spark, SDK</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://dev.meta.ai/docs/muse-code" target="_blank" rel="noopener">dev.meta.ai/docs/muse-code</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Muse Code when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="claude-code.html"><span class="code" aria-hidden="true">V<b>01</b></span><span>Claude Code</span></a></th>
+        <td data-l="Pick Muse Code when">You use Muse models and want the sandbox on from the start</td><td data-l="Pick Claude Code when">You use Claude models and want its plugins and extensive docs</td></tr><tr><th scope="row"><a href="codex.html"><span class="code" aria-hidden="true">V<b>02</b></span><span>Codex</span></a></th>
+        <td data-l="Pick Muse Code when">You use Meta's Muse models</td><td data-l="Pick Codex when">You use OpenAI models and want an open-source CLI</td></tr><tr><th scope="row"><a href="agy.html"><span class="code" aria-hidden="true">V<b>03</b></span><span>Antigravity CLI</span></a></th>
+        <td data-l="Pick Muse Code when">You use Muse models and drive the agent with a TypeScript SDK</td><td data-l="Pick Antigravity CLI when">You have a Google plan and move to and from the Antigravity App</td></tr><tr><th scope="row"><a href="grok.html"><span class="code" aria-hidden="true">V<b>05</b></span><span>Grok Build</span></a></th>
+        <td data-l="Pick Muse Code when">You want approval and a sandbox on from the first run</td><td data-l="Pick Grok Build when">You want ACP editor integration and readable source</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Muse Code when">You want guardrails without configuring them</td><td data-l="Pick OpenCode when">You want open source and your own choice of model</td></tr><tr><th scope="row"><a href="muse-glimmer.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>37</b></span><span>Muse Glimmer</span></a></th>
+        <td data-l="Pick Muse Code when">You want a ready-made agent in the terminal</td><td data-l="Pick Muse Glimmer when">You want a model to download and run</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Muse Code</h2>
+  <section class="lesson"><h2>Installing and starting</h2><p>The first time in a folder, <code>muse</code> asks whether to trust the workspace. For a repo from the internet, look through <code>.muse</code> and <code>.agents</code> before agreeing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://dev.meta.ai/install.sh -o install.sh
+less install.sh &amp;&amp; bash install.sh
+muse --version
+cd shop &amp;&amp; muse</code></pre></figure></section><section class="lesson"><h2>Choosing how much control</h2><p>By default an automatic reviewer decides on commands that need approval. Turn it off to decide yourself.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>muse --approval-judge off           <i class="c"># you answer every request</i>
+muse --approval-mode untrusted      <i class="c"># ask about any command without a rule</i></code></pre></figure></section><section class="lesson"><h2>In CI</h2><p>Exit code 0 only means the agent finished its turn; tests may still fail. Run the tests again as the next step.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">export</i> META_API_KEY=<i class="s">"..."</i>
+muse exec --disable-approval --max-model-steps <i class="n">40</i> <i class="s">"Fix the lint errors"</i>
+npm run lint &amp;&amp; npm test</code></pre></figure></section>
+      <nav class="turn"><a href="grok.html">Previous station<b>Grok Build</b></a><a href="qwen-code.html">Next station<b>Qwen Code</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>SciPy | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/scipy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/scipy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/scipy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="SciPy">
+  <meta property="og:title" content="SciPy | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/scipy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>SciPy</h1><img class="logo" src="../icons/scipy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">サイパイ</p>
       <p class="lead">Bộ công thức toán, khoa học viết sẵn: tìm điểm nhỏ nhất, tính diện tích, kiểm định thống kê.</p>
-<p class="open-app"><a href="../#doc-scipy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-scipy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/scipy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bổ sung cho NumPy các thuật toán có sẵn: tối ưu hóa, tích phân, phương trình vi phân, thống kê, xử lý tín hiệu, nội suy, ma trận thưa. Phần lõi dùng thư viện Fortran, C, C++ đã kiểm chứng lâu năm.</p>
       <section><h2>Lịch sử</h2><p>Travis Oliphant, Eric Jones và Pearu Peterson gộp các module khoa học rời rạc của Python lại thành SciPy năm 2001. Mãi tới năm 2017 mới có bản 1.0. Về sau Oliphant còn tạo ra NumPy.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SciPy</a><p>Tìm điểm nhỏ nhất và nghiệm; Hai nhóm số liệu có khác nhau thật không; Tích phân và phương trình vi phân</p></li></ol></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn SciPy khi">Giải phương trình, tối ưu, kiểm định thống kê</td><td data-l="Chọn scikit-learn khi">Train model dự đoán từ dữ liệu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SciPy</h2>
-<section class="lesson"><h2>Tìm điểm nhỏ nhất và nghiệm</h2><p><code>minimize_scalar</code> tìm x làm hàm nhỏ nhất. <code>brentq</code> tìm nghiệm trong một khoảng, với điều kiện hàm đổi dấu ở hai đầu.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy.optimize <i class="k">import</i> brentq, minimize_scalar
+  <section class="lesson"><h2>Tìm điểm nhỏ nhất và nghiệm</h2><p><code>minimize_scalar</code> tìm x làm hàm nhỏ nhất. <code>brentq</code> tìm nghiệm trong một khoảng, với điều kiện hàm đổi dấu ở hai đầu.</p><figure><figcaption>SciPy</figcaption><pre tabindex="0"><code><i class="k">from</i> scipy.optimize <i class="k">import</i> brentq, minimize_scalar
 <i class="k">def</i> <i class="f">cost</i>(x):
     <i class="k">return</i> (x - <i class="n">3</i>) ** <i class="n">2</i> + <i class="n">5</i>
 result = <i class="f">minimize_scalar</i>(cost)

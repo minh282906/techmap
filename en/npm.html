@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>npm | Tech map</title>
+  <meta name="description" content="Download JavaScript libraries with one command. It comes with Node.js.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/npm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/npm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/npm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="npm | Tech map">
+  <meta property="og:description" content="Download JavaScript libraries with one command. It comes with Node.js.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/npm.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">npm</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>npm</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/npm/npm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エヌピーエム</p>
+      <p class="lead">Download JavaScript libraries with one command. It comes with Node.js.</p>
+<p class="open-app"><a href="../?lang=en#doc-npm">Open this station on the tech map</a> <a href="../ga/npm.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The JavaScript ecosystem's CLI and registry. Resolves by semver, locks versions in package-lock.json and hoists dependencies into a flat node_modules. Supports workspaces.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using npm</a><p>Dependencies and the lock file; Scripts; Safety and publishing</p></li></ol></section>
+      <section><h2>npm, pnpm, Yarn, Bun: same job, which command</h2><table class="jobs">
+      <thead><tr><td></td><th scope="col" class="mine">npm</th><th scope="col">pnpm</th><th scope="col">Yarn</th><th scope="col">Bun</th></tr></thead>
+      <tbody><tr><th scope="row">Install everything</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>install</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span></code></td><td data-l="Bun"><code><span>bun</span> <span>install</span></code></td></tr><tr><th scope="row">Add a library</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span> <span>zod</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>add</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>zod</span></code></td></tr><tr><th scope="row">Add for development only</th><td data-l="npm" class="mine"><code><span>npm</span> <span>install</span> <span>-D</span> <span>vite</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>add</span> <span>-D</span> <span>vite</span></code></td><td data-l="Bun"><code><span>bun</span> <span>add</span> <span>--dev</span> <span>vite</span></code></td></tr><tr><th scope="row">Remove a library</th><td data-l="npm" class="mine"><code><span>npm</span> <span>uninstall</span> <span>zod</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>remove</span> <span>zod</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>remove</span> <span>zod</span></code></td><td data-l="Bun"><code><span>bun</span> <span>remove</span> <span>zod</span></code></td></tr><tr><th scope="row">Run a project script</th><td data-l="npm" class="mine"><code><span>npm</span> <span>run</span> <span>dev</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>run</span> <span>dev</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>run</span> <span>dev</span></code></td><td data-l="Bun"><code><span>bun</span> <span>run</span> <span>dev</span></code></td></tr><tr><th scope="row">Run a tool without adding it</th><td data-l="npm" class="mine"><code><span>npx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>dlx</span> <span>cowsay</span> <span>hi</span></code>, since Yarn 2</td><td data-l="Bun"><code><span>bunx</span> <span>cowsay</span> <span>hi</span></code></td></tr><tr><th scope="row">Install exactly the lock file, for CI</th><td data-l="npm" class="mine"><code><span>npm</span> <span>ci</span></code></td><td data-l="pnpm"><code><span>pnpm</span> <span>install</span> <span>--frozen-lockfile</span></code></td><td data-l="Yarn"><code><span>yarn</span> <span>install</span> <span>--immutable</span></code>, since Yarn 2</td><td data-l="Bun"><code><span>bun</span> <span>ci</span></code></td></tr><tr><th scope="row">Lock file</th><td data-l="npm" class="mine">package-lock.json</td><td data-l="pnpm">pnpm-lock.yaml</td><td data-l="Yarn">yarn.lock</td><td data-l="Bun">bun.lock</td></tr></tbody>
+    </table></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>npm reads package.json, picks versions by semver and records exact ones in package-lock.json. Packages are flattened into node_modules. The scripts section holds dev, build and test commands.</p></section>
+      <section><h2>In practice</h2><p>In CI use npm ci rather than npm install to follow the lockfile exactly. Commit the lockfile, not node_modules. Packages can run scripts on install, so think before adding unknown ones.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>npm init -y
+npm install express
+npm install -D typescript
+npm run dev
+npm ci        <i class="c"># clean install in CI</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Single projects, libraries and setups that want simple defaults.</dd></div><div><dt>Avoid it when</dt><dd>Large monorepos: pnpm saves disk and is stricter.</dd></div><div><dt>Note</dt><dd>npm installs packages; npx runs a package's command.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Ships with Node.js, nothing extra to install</li><li>Compatible with every package</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Flat node_modules allows phantom dependencies</li><li>Duplicate packages use disk space</li><li>Supply-chain risk from install scripts</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript package manager and registry</dd></div><div><dt>License</dt><dd>Artistic-2.0</dd></div><div><dt>Technical keywords</dt><dd>package.json, package-lock.json, node_modules, semver, npx, scripts, registry</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.npmjs.com" target="_blank" rel="noopener">docs.npmjs.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></dd></div><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick npm when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pnpm.html"><span class="code" aria-hidden="true">S<b>14</b></span><span>pnpm</span></a></th>
+        <td data-l="Pick npm when">You want what ships with Node.js for a small project</td><td data-l="Pick pnpm when">You have a monorepo or many projects and want to save disk and block phantom dependencies</td></tr><tr><th scope="row"><a href="yarn.html"><span class="code" aria-hidden="true">S<b>15</b></span><span>Yarn</span></a></th>
+        <td data-l="Pick npm when">You start a new project and want little setup and universal documentation</td><td data-l="Pick Yarn when">The repo already uses Yarn, or you need Plug'n'Play and workspace constraints</td></tr><tr><th scope="row"><a href="cargo.html"><span class="code" aria-hidden="true">S<b>28</b></span><span>Cargo</span></a></th>
+        <td data-l="Pick npm when">JavaScript and TypeScript projects</td><td data-l="Pick Cargo when">Rust projects, with build and test built in</td></tr><tr><th scope="row"><a href="composer.html"><span class="code" aria-hidden="true">S<b>29</b></span><span>Composer</span></a></th>
+        <td data-l="Pick npm when">JavaScript libraries, including a PHP site's front end</td><td data-l="Pick Composer when">PHP libraries on the server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using npm</h2>
+  <section class="lesson"><h2>Dependencies and the lock file</h2><p><code>^1.2.0</code> accepts any newer 1.x. <code>package-lock.json</code> records exact versions and must be committed. CI uses <code>npm ci</code> to install exactly the lock.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install express
+npm install --save-dev vitest
+npm ci
+npm outdated
+npm ls react</code></pre></figure></section><section class="lesson"><h2>Scripts</h2><p>Commands in <code>scripts</code> can see binaries in <code>node_modules/.bin</code>. Pass arguments after <code>--</code>.</p><figure><figcaption>npm</figcaption><pre tabindex="0"><code>{
+  <i class="s">"type"</i>: <i class="s">"module"</i>,
+  <i class="s">"scripts"</i>: {
+    <i class="s">"dev"</i>: <i class="s">"vite"</i>,
+    <i class="s">"build"</i>: <i class="s">"tsc &amp;&amp; vite build"</i>,
+    <i class="s">"test"</i>: <i class="s">"vitest run"</i>
+  },
+  <i class="s">"engines"</i>: { <i class="s">"node"</i>: <i class="s">">=22"</i> }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm run dev <i class="c">-- --port 4000</i>
+npx create-vite@latest</code></pre></figure></section><section class="lesson"><h2>Safety and publishing</h2><p>Package install scripts run with your permissions, so look closely at unfamiliar packages. <code>npm pack --dry-run</code> lists exactly which files would be published.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm audit
+npm ci --ignore-scripts
+npm version minor
+npm pack --dry-run
+npm publish --access <i class="k">public</i></code></pre></figure></section>
+      <nav class="turn"><a href="uv.html">Previous station<b>uv</b></a><a href="pnpm.html">Next station<b>pnpm</b></a></nav></div>
+</article>
+</body>
+</html>

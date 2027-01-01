@@ -6,9 +6,11 @@
   <title>Prometheus | Bản đồ công nghệ</title>
   <meta name="description" content="Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/prometheus.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/prometheus.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/prometheus.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Prometheus">
+  <meta property="og:title" content="Prometheus | Bản đồ công nghệ">
   <meta property="og:description" content="Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/prometheus.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Prometheus</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/prometheus/prometheus-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">プロメテウス</p>
       <p class="lead">Ghi lại đều đặn các con số của server như CPU, số lỗi, rồi báo khi vượt ngưỡng.</p>
-<p class="open-app"><a href="../#doc-prometheus">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-prometheus">Mở ga này trên bản đồ công nghệ</a> <a href="../en/prometheus.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Scrape endpoint /metrics theo mô hình pull, lưu vào TSDB, truy vấn bằng PromQL, cảnh báo qua Alertmanager. Chuẩn chung trên thực tế trong Kubernetes.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Prometheus</a><p>Thu thập số liệu; PromQL; Cảnh báo</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Server gọi từng target theo chu kỳ và ghi mẫu vào TSDB dưới dạng chuỗi theo tên metric và label. Rule được đánh giá định kỳ, cảnh báo gửi sang Alertmanager để gom nhóm và định tuyến.</p></section>
@@ -58,7 +60,7 @@
         <td data-l="Chọn Prometheus khi">Nhiều server, cần truy vấn và cảnh báo theo metrics</td><td data-l="Chọn Uptime Kuma khi">Vài endpoint, dựng xong trong vài phút</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Prometheus</h2>
-<section class="lesson"><h2>Thu thập số liệu</h2><p>Prometheus tự kéo số liệu từ <code>/metrics</code>. Counter chỉ tăng, gauge lên xuống, histogram đo phân bố. Không dùng id người dùng làm label vì mỗi giá trị tạo một chuỗi dữ liệu mới.</p><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code><i class="k">import</i> client <i class="k">from</i> <i class="s">"prom-client"</i>;
+  <section class="lesson"><h2>Thu thập số liệu</h2><p>Prometheus tự kéo số liệu từ <code>/metrics</code>. Counter chỉ tăng, gauge lên xuống, histogram đo phân bố. Không dùng id người dùng làm label vì mỗi giá trị tạo một chuỗi dữ liệu mới.</p><figure><figcaption>Prometheus</figcaption><pre tabindex="0"><code><i class="k">import</i> client <i class="k">from</i> <i class="s">"prom-client"</i>;
 client.<i class="f">collectDefaultMetrics</i>();
 <i class="k">const</i> seconds = <i class="k">new</i> client.<i class="f">Histogram</i>({
   name: <i class="s">"http_request_duration_seconds"</i>, help: <i class="s">"Request time"</i>,

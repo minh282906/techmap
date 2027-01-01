@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seaborn | Tech map</title>
+  <meta name="description" content="Give it a table and one line of code returns a polished statistical chart.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/seaborn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/seaborn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/seaborn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Seaborn | Tech map">
+  <meta property="og:description" content="Give it a table and one line of code returns a polished statistical chart.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/seaborn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Seaborn</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Seaborn</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/seaborn/seaborn-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">シーボーン</p>
+      <p class="lead">Give it a table and one line of code returns a polished statistical chart.</p>
+<p class="open-app"><a href="../?lang=en#doc-seaborn">Open this station on the tech map</a> <a href="../ga/seaborn.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Built on Matplotlib and works directly on pandas tables. Say which column is x, which is y and which sets the colour, and it handles the calculations and styling.</p>
+      <section><h2>History</h2><p>Michael Waskom started it in 2012 and released version 0.1 in October 2013, to make statistical charts with Matplotlib less work. The name comes from Sam Seaborn, a character in The West Wing, hence the short name sns.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Seaborn</a><p>A first chart; Splitting colours and panels by column; A heatmap of correlations</p></li></ol></section>
+      <section><h2>How it works</h2><p>Seaborn reads long tables: one row per measurement, one column per quantity. It groups by the columns you name, computes statistics, then asks Matplotlib to draw. Some functions draw on one ax, such as scatterplot; others build a whole multi-panel figure, such as relplot and lmplot.</p></section>
+      <section><h2>In practice</h2><p>If your table is wide, use pandas melt to make it long first. Check what the error bars mean before drawing conclusions, since each function has its own default. With too many points, use histplot or take a sample.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Exploring data, statistical charts for reports.</dd></div><div><dt>Avoid it when</dt><dd>Interactive charts: Plotly. Control over every line drawn: Matplotlib.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A good-looking chart in one line</li><li>Works out means, confidence intervals and trend lines</li><li>Splits colours and panels by data column</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fine adjustments still need Matplotlib</li><li>Slow with very many points</li><li>Static images, no interaction</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Statistical data visualization library</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>hue, FacetGrid, relplot, boxplot, heatmap, pairplot, confidence interval, long-form data, sns</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://seaborn.pydata.org" target="_blank" rel="noopener">seaborn.pydata.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Based on</dt><dd><a href="matplotlib.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>05</b></span><span>Matplotlib</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Seaborn to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pandas.html"><span class="code" aria-hidden="true">L<b>04</b></span><span>pandas</span></a></th>
+        <td data-l="Use Seaborn to">Drawing straight from that table</td><td data-l="Use pandas to">Loading, filtering and shaping the table</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Seaborn when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="matplotlib.html"><span class="code" aria-hidden="true">L<b>05</b></span><span>Matplotlib</span></a></th>
+        <td data-l="Pick Seaborn when">You want good statistical charts quickly from a pandas table</td><td data-l="Pick Matplotlib when">You need control over every detail of the figure</td></tr><tr><th scope="row"><a href="plotly.html"><span class="code" aria-hidden="true">L<b>09</b></span><span>Plotly</span></a></th>
+        <td data-l="Pick Seaborn when">A quick look at distributions and statistics</td><td data-l="Pick Plotly when">Readers will zoom and hover</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Seaborn</h2>
+  <section class="lesson"><h2>A first chart</h2><p>Seaborn takes a pandas table directly: just say which column is x and which is y. It returns a Matplotlib <code>ax</code>, so you can keep adjusting it with Matplotlib. A box plot shows the median and spread for each day.</p><figure><figcaption>Seaborn</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> seaborn <i class="k">as</i> sns
+orders = pd.<i class="f">DataFrame</i>({
+    <i class="s">"day"</i>: [<i class="s">"Sat"</i>, <i class="s">"Sat"</i>, <i class="s">"Sun"</i>, <i class="s">"Sun"</i>, <i class="s">"Sun"</i>],
+    <i class="s">"total"</i>: [<i class="n">20</i>, <i class="n">35</i>, <i class="n">18</i>, <i class="n">40</i>, <i class="n">27</i>],
+})
+sns.<i class="f">set_theme</i>()
+ax = sns.<i class="f">boxplot</i>(data=orders, x=<i class="s">"day"</i>, y=<i class="s">"total"</i>)
+ax.<i class="f">set_title</i>(<i class="s">"Order total by day"</i>)
+ax.figure.<i class="f">savefig</i>(<i class="s">"orders.png"</i>)</code></pre></figure></section><section class="lesson"><h2>Splitting colours and panels by column</h2><p><code>hue</code> colours by a column and <code>col</code> gives each value its own panel. <code>lmplot</code> adds a trend line; the shaded area is its confidence interval, wider when there are few points.</p><figure><figcaption>Seaborn</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> seaborn <i class="k">as</i> sns
+orders = pd.<i class="f">DataFrame</i>({
+    <i class="s">"hour"</i>: [<i class="n">8</i>, <i class="n">9</i>, <i class="n">12</i>, <i class="n">13</i>, <i class="n">18</i>, <i class="n">19</i>, <i class="n">8</i>, <i class="n">12</i>, <i class="n">18</i>, <i class="n">19</i>],
+    <i class="s">"total"</i>: [<i class="n">20</i>, <i class="n">24</i>, <i class="n">45</i>, <i class="n">50</i>, <i class="n">62</i>, <i class="n">70</i>, <i class="n">30</i>, <i class="n">38</i>, <i class="n">55</i>, <i class="n">52</i>],
+    <i class="s">"day"</i>: [<i class="s">"Sat"</i>] * <i class="n">6</i> + [<i class="s">"Sun"</i>] * <i class="n">4</i>,
+})
+ax = sns.<i class="f">scatterplot</i>(data=orders, x=<i class="s">"hour"</i>, y=<i class="s">"total"</i>, hue=<i class="s">"day"</i>)
+ax.figure.<i class="f">savefig</i>(<i class="s">"scatter.png"</i>)
+grid = sns.<i class="f">lmplot</i>(data=orders, x=<i class="s">"hour"</i>, y=<i class="s">"total"</i>, col=<i class="s">"day"</i>, height=<i class="n">3</i>)
+grid.<i class="f">savefig</i>(<i class="s">"lines.png"</i>)</code></pre></figure></section><section class="lesson"><h2>A heatmap of correlations</h2><p><code>corr</code> measures how two columns move together: near 1 means the same direction, near -1 the opposite. Correlation doesn't mean one causes the other.</p><figure><figcaption>Seaborn</figcaption><pre tabindex="0"><code><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> seaborn <i class="k">as</i> sns
+shops = pd.<i class="f">DataFrame</i>({
+    <i class="s">"ads"</i>: [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>],
+    <i class="s">"visits"</i>: [<i class="n">10</i>, <i class="n">19</i>, <i class="n">32</i>, <i class="n">41</i>, <i class="n">48</i>],
+    <i class="s">"returns"</i>: [<i class="n">9</i>, <i class="n">7</i>, <i class="n">6</i>, <i class="n">3</i>, <i class="n">2</i>],
+})
+table = shops.<i class="f">corr</i>().<i class="f">round</i>(<i class="n">2</i>)
+<i class="f">print</i>(table)
+ax = sns.<i class="f">heatmap</i>(table, annot=<i class="k">True</i>, cmap=<i class="s">"vlag"</i>, vmin=-<i class="n">1</i>, vmax=<i class="n">1</i>)
+ax.figure.<i class="f">savefig</i>(<i class="s">"corr.png"</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>          ads  visits  returns
+ads      1.00    1.00    -0.99
+visits   1.00    1.00    -0.98
+returns -0.99   -0.98     1.00</samp></pre></figure></section>
+      <nav class="turn"><a href="matplotlib.html">Previous station<b>Matplotlib</b></a><a href="scipy.html">Next station<b>SciPy</b></a></nav></div>
+</article>
+</body>
+</html>

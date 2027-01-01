@@ -6,9 +6,11 @@
   <title>Kotlin | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ chính để làm app Android, gọn hơn Java.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/kotlin.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kotlin.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kotlin.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Kotlin">
+  <meta property="og:title" content="Kotlin | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ chính để làm app Android, gọn hơn Java.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/kotlin.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Kotlin</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/kotlin/kotlin-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">コトリン</p>
       <p class="lead">Ngôn ngữ chính để làm app Android, gọn hơn Java.</p>
-<p class="open-app"><a href="../#doc-kotlin">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-kotlin">Mở ga này trên bản đồ công nghệ</a> <a href="../en/kotlin.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chạy trên JVM, Native và JS/WASM. Có null safety trong type system, coroutine cho async và interop hai chiều với Java. Kotlin Multiplatform chia sẻ business logic.</p>
       <section><h2>Lịch sử</h2><p>JetBrains công bố năm 2011 vì muốn một ngôn ngữ gọn hơn Java cho chính sản phẩm của họ. Tên theo đảo Kotlin gần Saint Petersburg. Bản 1.0 ra năm 2016, Google hỗ trợ chính thức trên Android từ 2017 và ưu tiên Kotlin từ 2019.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chương trình đầu tiên; val, var và kiểu; Null safety; Chuỗi</p></li><li><a class="" href="#chuong-2">Điều kiện, vòng lặp, collection</a><p>if và when; Vòng lặp; Collection; Gom nhóm, cửa sổ, sequence</p></li><li><a class="" href="#chuong-3">Hàm và class</a><p>Hàm và lambda; Class và data class; Interface và sealed class; Scope function; Lỗi; Extension function; Delegate với by; Hàm tạo DSL; Value class và operator</p></li><li><a class="" href="#chuong-4">Coroutine và dự án</a><p>Coroutine; Flow; Màn hình Compose; Gradle</p></li></ol></section>
@@ -51,7 +53,7 @@ val name = <i class="f">load</i>(<i class="n">1</i>)?.name ?: <i class="s">"Khá
         <td data-l="Chọn Kotlin khi">App Android, hoặc muốn null safety và coroutine mà vẫn dùng thư viện Java</td><td data-l="Chọn Java khi">Dự án Java sẵn có, đội chưa muốn thêm compiler thứ hai</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chương trình đầu tiên</h2><p>Kotlin chạy trên JVM và dùng chung thư viện với Java, là ngôn ngữ chính để viết app Android. Kotlin Multiplatform chia sẻ code với iOS, web, desktop. Hàm không cần nằm trong class, không cần dấu chấm phẩy.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">main</i>() {
+  <section class="lesson"><h2>Chương trình đầu tiên</h2><p>Kotlin chạy trên JVM và dùng chung thư viện với Java, là ngôn ngữ chính để viết app Android. Kotlin Multiplatform chia sẻ code với iOS, web, desktop. Hàm không cần nằm trong class, không cần dấu chấm phẩy.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">main</i>() {
     <i class="k">val</i> name = <i class="s">"Kotlin"</i>
     <i class="f">println</i>(<i class="s">"Hello $name"</i>)
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Kotlin</samp></pre></figure></section><section class="lesson"><h2>val, var và kiểu</h2><p><code>val</code> không gán lại được, <code>var</code> thì được; ưu tiên <code>val</code>. Kiểu tự suy ra. Không có ép kiểu ngầm, phải gọi <code>toLong</code>, <code>toDouble</code>.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">main</i>() {
@@ -89,7 +91,7 @@ A-B-C
 name: tokyo
 size: 5</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện, vòng lặp, collection</h2>
-<section class="lesson"><h2>if và when</h2><p>Cả hai đều trả về giá trị nên không cần toán tử ba ngôi. <code>when</code> khớp theo giá trị, khoảng, kiểu hoặc điều kiện.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">describe</i>(x: <i class="t">Any</i>) = <i class="k">when</i> (x) {
+  <section class="lesson"><h2>if và when</h2><p>Cả hai đều trả về giá trị nên không cần toán tử ba ngôi. <code>when</code> khớp theo giá trị, khoảng, kiểu hoặc điều kiện.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">describe</i>(x: <i class="t">Any</i>) = <i class="k">when</i> (x) {
     <i class="k">in</i> <i class="n">1..9</i> -> <i class="s">"digit"</i>
     <i class="k">is</i> <i class="t">String</i> -> <i class="s">"text ${x.length}"</i>
     <i class="n">42</i>, <i class="n">43</i> -> <i class="s">"special"</i>
@@ -144,7 +146,7 @@ size: 5</samp></pre></figure></section>
 [120, 125]
 [0, 2, 8, 34, 144]</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Hàm và class</h2>
-<section class="lesson"><h2>Hàm và lambda</h2><p>Hàm một biểu thức viết bằng <code>=</code>. Tham số có mặc định và gọi theo tên. Lambda cuối cùng đặt được ngoài ngoặc, <code>it</code> là tham số duy nhất. Extension function thêm phương thức cho kiểu có sẵn.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">greet</i>(name: <i class="t">String</i>, prefix: <i class="t">String</i> = <i class="s">"Hi"</i>) = <i class="s">"$prefix $name"</i>
+  <section class="lesson"><h2>Hàm và lambda</h2><p>Hàm một biểu thức viết bằng <code>=</code>. Tham số có mặc định và gọi theo tên. Lambda cuối cùng đặt được ngoài ngoặc, <code>it</code> là tham số duy nhất. Extension function thêm phương thức cho kiểu có sẵn.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">fun</i> <i class="f">greet</i>(name: <i class="t">String</i>, prefix: <i class="t">String</i> = <i class="s">"Hi"</i>) = <i class="s">"$prefix $name"</i>
 <i class="k">fun</i> <i class="t">String</i>.<i class="f">shout</i>() = <i class="f">uppercase</i>() + <i class="s">"!"</i>
 <i class="k">fun</i> &lt;T> <i class="f">repeatTo</i>(n: <i class="t">Int</i>, make: (<i class="t">Int</i>) -> T): <i class="t">List</i>&lt;T> {
     <i class="k">val</i> out = mutableListOf&lt;T>()
@@ -278,7 +280,7 @@ value <i class="k">class</i> <i class="f">Yen</i>(<i class="k">val</i> amount: <
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>660 yen
 Tokyo false</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Coroutine và dự án</h2>
-<section class="lesson"><h2>Coroutine</h2><p>Hàm <code>suspend</code> tạm dừng được mà không chặn thread. <code>launch</code> chạy không lấy kết quả, <code>async</code> trả về <code>Deferred</code> để <code>await</code>. Coroutine luôn thuộc một scope, scope bị hủy thì mọi việc bên trong dừng theo.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">import</i> kotlinx.coroutines.*
+  <section class="lesson"><h2>Coroutine</h2><p>Hàm <code>suspend</code> tạm dừng được mà không chặn thread. <code>launch</code> chạy không lấy kết quả, <code>async</code> trả về <code>Deferred</code> để <code>await</code>. Coroutine luôn thuộc một scope, scope bị hủy thì mọi việc bên trong dừng theo.</p><figure><figcaption>Kotlin</figcaption><pre tabindex="0"><code><i class="k">import</i> kotlinx.coroutines.*
 <i class="k">suspend</i> <i class="k">fun</i> <i class="f">load</i>(name: <i class="t">String</i>, ms: <i class="t">Long</i>): <i class="t">String</i> {
     <i class="f">delay</i>(ms)
     <i class="k">return</i> <i class="s">"$name done"</i>

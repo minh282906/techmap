@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSYS2 | Tech map</title>
+  <meta name="description" content="A C toolshop for Windows.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/msys2.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/msys2.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/msys2.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MSYS2 | Tech map">
+  <meta property="og:description" content="A C toolshop for Windows.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/msys2.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">MSYS2</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MSYS2</h1></div>
+      <p class="kana" lang="ja">エムシスツー</p>
+      <p class="lead">A C toolshop for Windows.</p>
+<p class="open-app"><a href="../?lang=en#doc-msys2">Open this station on the tech map</a> <a href="../ga/msys2.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Gives you a Linux-style terminal and the pacman command for installing GCC, GDB, Make and C libraries. What you compile is an .exe that runs directly on Windows.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MSYS2</a><p>Installing GCC; Letting VS Code find GCC; Running C code</p></li></ol></section>
+      <section><h2>How it works</h2><p>MSYS2 holds several separate environments. UCRT64 makes true Windows programs using the C library built into Windows 10 and later. MSYS is only for running Unix-style tools.</p></section>
+      <section><h2>In practice</h2><p>Always open the UCRT64 shortcut and install packages with ucrt in their name. Add C:\msys64\ucrt64\bin to PATH and reopen VS Code. Update with pacman -Syu.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning C and C++ with VS Code on Windows.</dd></div><div><dt>Avoid it when</dt><dd>Real Linux: WSL. Everything in one install: Visual Studio or Code::Blocks.</dd></div><div><dt>Note</dt><dd>MinGW-w64 is the Windows build of GCC. MSYS2 is where you download and update it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>GCC is always recent</li><li>C libraries in one command</li><li>The .exe runs on other machines</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Several environments, easy to mix up</li><li>You add it to PATH yourself</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Unix-like toolchain and packages for Windows</dd></div><div><dt>License</dt><dd>Various open-source licences</dd></div><div><dt>Technical keywords</dt><dd>pacman, UCRT64, MINGW64, CLANG64, MinGW-w64, GCC, GDB, PATH, MSYS shell</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.msys2.org" target="_blank" rel="noopener">www.msys2.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MSYS2 when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="chocolatey.html"><span class="code" aria-hidden="true">S<b>19</b></span><span>Chocolatey</span></a></th>
+        <td data-l="Pick MSYS2 when">Compilers and C libraries</td><td data-l="Pick Chocolatey when">Windows apps in general</td></tr><tr><th scope="row"><a href="wsl.html"><span class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a></th>
+        <td data-l="Pick MSYS2 when">Building .exe files for Windows</td><td data-l="Pick WSL when">A real Linux environment</td></tr><tr><th scope="row"><a href="vcpkg.html"><span class="code" aria-hidden="true">S<b>33</b></span><span>vcpkg</span></a></th>
+        <td data-l="Pick MSYS2 when">GCC plus prebuilt libraries on Windows</td><td data-l="Pick vcpkg when">Libraries listed per project, MSVC included</td></tr><tr><th scope="row"><a href="gcc.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>03</b></span><span>GCC</span></a></th>
+        <td data-l="Pick MSYS2 when">Where Windows users get it</td><td data-l="Pick GCC when">The compiler itself</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MSYS2</h2>
+  <section class="lesson"><h2>Installing GCC</h2><p>After installing MSYS2, open the MSYS2 UCRT64 shortcut and type.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pacman -<i class="t">Syu</i>
+pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
+gcc --version</code></pre></figure></section><section class="lesson"><h2>Letting VS Code find GCC</h2><p>VS Code is only where you type; it calls <code>gcc</code> through PATH. Close VS Code fully and reopen it afterwards. If <code>gcc --version</code> shows an old version, <code>where.exe gcc</code> tells you which one comes first in PATH, such as the copy bundled with Strawberry Perl.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>$bin = <i class="s">"C:\msys64\ucrt64\bin"</i>
+$old = [<i class="t">Environment</i>]::<i class="f">GetEnvironmentVariable</i>(<i class="s">"Path"</i>, <i class="s">"User"</i>)
+[<i class="t">Environment</i>]::<i class="f">SetEnvironmentVariable</i>(<i class="s">"Path"</i>, <i class="s">"$old;$bin"</i>, <i class="s">"User"</i>)
+<i class="c"># in a new terminal</i>
+gcc --version
+where.exe gcc</code></pre></figure></section><section class="lesson"><h2>Running C code</h2><p>These two commands are enough. The Code Runner extension only types them for you and still needs GCC. Microsoft's C/C++ extension adds suggestions and debugging.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>gcc -<i class="t">Wall</i> -<i class="t">Wextra</i> -g main.c -o main.exe
+.\main.exe</code></pre></figure></section>
+      <nav class="turn"><a href="flatpak.html">Previous station<b>Flatpak</b></a><a href="fish.html">Next station<b>fish</b></a></nav></div>
+</article>
+</body>
+</html>

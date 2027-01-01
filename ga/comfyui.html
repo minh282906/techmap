@@ -6,9 +6,11 @@
   <title>ComfyUI | Bản đồ công nghệ</title>
   <meta name="description" content="Xưởng vẽ AI, nối các khối lại thành dây chuyền.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/comfyui.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/comfyui.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/comfyui.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ComfyUI">
+  <meta property="og:title" content="ComfyUI | Bản đồ công nghệ">
   <meta property="og:description" content="Xưởng vẽ AI, nối các khối lại thành dây chuyền.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/comfyui.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ComfyUI</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/comfyui-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">コンフィユーアイ</p>
       <p class="lead">Xưởng vẽ AI, nối các khối lại thành dây chuyền.</p>
-<p class="open-app"><a href="../#doc-comfyui">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-comfyui">Mở ga này trên bản đồ công nghệ</a> <a href="../en/comfyui.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chạy model mở như Stable Diffusion, FLUX, Wan trên máy bạn. Mỗi bước là một khối, nối dây với nhau thành quy trình, lưu lại rồi chia sẻ được.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ComfyUI</a><p>Cài và mở; Quy trình cơ bản; Gọi từ code</p></li></ol></section>
       <section><h2>Model tạo ảnh, video tải về chạy trên máy được</h2><dl><div><dt>FLUX</dt><dd>Ảnh. Của Black Forest Labs. FLUX.2 klein 4B giấy phép Apache-2.0; bản dev và klein 9B không cho dùng thương mại nếu chưa mua phép. Cũng có API.</dd></div><div><dt>Qwen-Image, Z-Image</dt><dd>Ảnh. Của Alibaba. Qwen-Image-2512 và Z-Image Turbo dùng Apache-2.0, bán sản phẩm được.</dd></div><div><dt>Stable Diffusion</dt><dd>Ảnh. Của Stability AI, đời cũ nhưng nhiều LoRA, hướng dẫn nhất. SDXL vẫn được dùng rộng rãi.</dd></div><div><dt>Wan</dt><dd>Video. Của Alibaba. Wan 2.2 dùng Apache-2.0, bản 5B nhẹ hơn nên hợp máy cá nhân.</dd></div><div><dt>LTX</dt><dd>Video kèm tiếng. Của Lightricks. Có giấy phép riêng, công ty doanh thu lớn phải trả phí. Cũng có API.</dd></div><div><dt>MiniMax H3</dt><dd>Video kèm tiếng. Của MiniMax, hãng làm Hailuo. Giấy phép riêng, đọc trước khi dùng để bán. Cũng có API.</dd></div></dl></section><section><h2>Model tạo ảnh, video chỉ dùng online</h2><dl><div><dt>Kling</dt><dd>Video kèm tiếng, mạnh về người và chuyển động. Của Kuaishou. Bản 4.0 mở cho mọi người từ 15/10/2026, làm đoạn 3 đến 30 giây. Có API.</dd></div><div><dt>Seedance</dt><dd>Video. Của ByteDance, công ty làm TikTok. Có API trên BytePlus ModelArk.</dd></div><div><dt>Runway</dt><dd>Video, có cả công cụ sửa phim. Có API.</dd></div><div><dt>Nano Banana, Omni Flash</dt><dd>Của Google: Nano Banana làm ảnh, Omni Flash làm video kèm tiếng. Gọi qua Gemini API. Google Flow là web làm phim dùng các model này.</dd></div><div><dt>GPT Image</dt><dd>Ảnh. Của OpenAI. Có trong ChatGPT và OpenAI API.</dd></div><div><dt>Midjourney</dt><dd>Ảnh, nổi tiếng về phong cách nghệ thuật, có thêm video ngắn. Chưa thấy API chính thức mở rộng rãi.</dd></div><div><dt>Sora</dt><dd>Video. Của OpenAI. API của Sora 2 đóng 24/09/2026.</dd></div></dl></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn ComfyUI khi">Tạo ảnh, video</td><td data-l="Chọn Ollama khi">Chạy model chữ, chat</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ComfyUI</h2>
-<section class="lesson"><h2>Cài và mở</h2><p>Có bản cài sẵn cho Windows, macOS. Cách dưới là chạy từ mã nguồn, mở <code>http://127.0.0.1:8188</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/<i class="t">Comfy</i>-<i class="t">Org</i>/<i class="t">ComfyUI</i>
+  <section class="lesson"><h2>Cài và mở</h2><p>Có bản cài sẵn cho Windows, macOS. Cách dưới là chạy từ mã nguồn, mở <code>http://127.0.0.1:8188</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git clone https://github.com/<i class="t">Comfy</i>-<i class="t">Org</i>/<i class="t">ComfyUI</i>
 cd <i class="t">ComfyUI</i>
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt

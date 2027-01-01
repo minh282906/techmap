@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uv | Tech map</title>
+  <meta name="description" content="Does pip's job much faster, and also handles which Python each project uses.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/uv.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/uv.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/uv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="uv | Tech map">
+  <meta property="og:description" content="Does pip's job much faster, and also handles which Python each project uses.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/uv.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">uv</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>uv</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/uv/uv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ユーブイ</p>
+      <p class="lead">Does pip's job much faster, and also handles which Python each project uses.</p>
+<p class="open-app"><a href="../?lang=en#doc-uv">Open this station on the tech map</a> <a href="../ga/uv.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Written in Rust, it combines a resolver, virtual environments, a lockfile, Python version management and a tool runner (uvx). A global cache uses hard links or copy-on-write.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using uv</a><p>Projects; Single-file scripts; Tools and Python</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Reading pyproject.toml; It works on my machine</p></li></ol></section>
+      <section><h2>How it works</h2><p>uv reads pyproject.toml, resolves versions and writes uv.lock. Packages live in a shared cache and are linked into .venv, so later installs are almost instant. uv run syncs the environment before running.</p></section>
+      <section><h2>In practice</h2><p>Commit uv.lock to Git. In CI use uv sync --locked to fail when the lockfile is stale. Existing projects can use uv pip install without restructuring.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>uv init my-api &amp;&amp; cd my-api
+uv add fastapi uvicorn
+uv run uvicorn main:app --reload
+uvx ruff check .     <i class="c"># run a tool without installing it</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>New Python projects, CI with fast caching and monorepo workspaces.</dd></div><div><dt>Avoid it when</dt><dd>Non-PyPI binary dependencies such as the CUDA toolkit: consider conda or pixi.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Resolves and installs many times faster than pip</li><li>Cross-platform uv.lock</li><li>Manages Python versions too</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long 0.x history, so behaviour can change</li><li>Developed by a single vendor</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python package and project manager</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>uv.lock, pyproject.toml, uvx, Python version management, global cache, resolver</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">docs.astral.sh/uv/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div><div><dt>Made for</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick uv when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pip.html"><span class="code" aria-hidden="true">S<b>09</b></span><span>pip</span></a></th>
+        <td data-l="Pick uv when">You start a new project and want a lockfile, fast installs and Python version management</td><td data-l="Pick pip when">The environment is minimal and you want nothing beyond Python itself</td></tr><tr><th scope="row"><a href="venv.html"><span class="code" aria-hidden="true">S<b>10</b></span><span>venv</span></a></th>
+        <td data-l="Pick uv when">You need a lockfile, fast installs and a choice of Python versions</td><td data-l="Pick venv when">You want what already comes with Python, for a small project</td></tr><tr><th scope="row"><a href="conda.html"><span class="code" aria-hidden="true">S<b>11</b></span><span>conda</span></a></th>
+        <td data-l="Pick uv when">You only use Python packages and want speed and a lockfile</td><td data-l="Pick conda when">You need CUDA, GDAL or R from conda repositories</td></tr><tr><th scope="row"><a href="anaconda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>01</b></span><span>Anaconda</span></a></th>
+        <td data-l="Pick uv when">You have an ordinary Python project and want speed and a lockfile</td><td data-l="Pick Anaconda when">Your scientific stack relies on native libraries without wheels</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using uv</h2>
+  <section class="lesson"><h2>Projects</h2><p>uv handles the Python version, virtual environment and lock file. <code>uv run</code> syncs the environment first, so there's nothing to activate.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv init shop &amp;&amp; cd shop
+uv add httpx
+uv add --dev pytest ruff
+uv run pytest
+uv sync --locked              <i class="c"># CI: fail if the lock file is stale</i></code></pre></figure></section><section class="lesson"><h2>Single-file scripts</h2><p>Declare dependencies inside the script and uv builds a temporary environment to run it.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code><i class="c"># /// script</i>
+<i class="c"># requires-python = ">=3.12"</i>
+<i class="c"># dependencies = ["httpx"]</i>
+<i class="c"># ///</i>
+<i class="k">import</i> httpx
+<i class="f">print</i>(httpx.<i class="f">get</i>(<i class="s">"https://example.com"</i>).status_code)</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv run check.py</code></pre></figure></section><section class="lesson"><h2>Tools and Python</h2><p><code>uvx</code> runs a tool without adding it to the project. <code>uv pip</code> serves projects still on <code>requirements.txt</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uvx ruff check .
+uv tool install httpie
+uv python install <i class="n">3.13</i>
+uv pip install -r requirements.txt</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Reading pyproject.toml</h2><p>Look at three parts: <code>dependencies</code> is what the app needs to run, <code>dependency-groups</code> is for development only and <code>requires-python</code> limits the Python version. The part after a semicolon is a condition, such as Windows only.</p><figure><figcaption>uv</figcaption><pre tabindex="0"><code>[project]
+requires-python = <i class="s">">=3.11,&lt;3.14"</i>
+dependencies = [
+    <i class="s">"django>=5.2,&lt;5.3"</i>,
+    <i class="s">"gunicorn>=23; sys_platform != 'win32'"</i>,
+    <i class="s">"waitress>=3; sys_platform == 'win32'"</i>,
+]
+[dependency-groups]
+dev = [<i class="s">"ruff"</i>, <i class="s">"playwright"</i>]</code></pre></figure></section><section class="lesson"><h2>It works on my machine</h2><p>When AI-written code runs here but not there, compare in order: the Python version, the lock file, the environment variables. Don't let AI "fix" it by deleting <code>uv.lock</code>, since every package then jumps to a new version.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv python find
+uv lock --check
+uv tree --depth <i class="n">1</i>
+uv sync --locked
+uv lock --upgrade-package django      <i class="c"># upgrade one package only</i></code></pre></figure></section>
+      <nav class="turn"><a href="conda.html">Previous station<b>conda</b></a><a href="npm.html">Next station<b>npm</b></a></nav></div>
+</article>
+</body>
+</html>

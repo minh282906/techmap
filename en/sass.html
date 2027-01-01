@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sass | Tech map</title>
+  <meta name="description" content="Write shorter CSS with variables and nesting, then turn it into normal CSS.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sass.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sass.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sass.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Sass | Tech map">
+  <meta property="og:description" content="Write shorter CSS with variables and nesting, then turn it into normal CSS.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sass.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Sass</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Sass</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sass/sass-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">サス</p>
+      <p class="lead">Write shorter CSS with variables and nesting, then turn it into normal CSS.</p>
+<p class="open-app"><a href="../?lang=en#doc-sass">Open this station on the tech map</a> <a href="../ga/sass.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Extends CSS with variables, mixins, functions, loops and modules (@use), compiled to plain CSS. SCSS is the usual syntax.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Sass</a><p>Variables, nesting, mixins; Modules with @use; Generating classes</p></li></ol></section>
+      <section><h2>How it works</h2><p>Dart Sass parses SCSS, evaluates expressions at build time and emits CSS. Sass variables vanish after compilation, while CSS custom properties exist at runtime and can be changed from JavaScript.</p></section>
+      <section><h2>In practice</h2><p>Use @use instead of the deprecated @import. Avoid nesting selectors more than three levels to keep specificity low.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large design systems, Bootstrap codebases and custom themes.</dd></div><div><dt>Avoid it when</dt><dd>Small projects: plain CSS is enough.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Build-time mixins, functions and loops</li><li>@use modules organise large stylesheets</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Modern CSS already has variables and nesting</li><li>Needs a build step</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>CSS preprocessor</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>SCSS, mixin, nesting, @use, partial, Dart Sass</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://sass-lang.com" target="_blank" rel="noopener">sass-lang.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Sass when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="css.html"><span class="code" aria-hidden="true">F<b>02</b></span><span>Plain CSS</span></a></th>
+        <td data-l="Pick Sass when">You need mixins, loops and many files merged into one</td><td data-l="Pick Plain CSS when">The browser reads it directly, with variables and nesting built in</td></tr><tr><th scope="row"><a href="tailwind.html"><span class="code" aria-hidden="true">F<b>03</b></span><span>Tailwind CSS</span></a></th>
+        <td data-l="Pick Sass when">You keep separate stylesheets and need mixins, functions and loops</td><td data-l="Pick Tailwind CSS when">You style directly in markup with ready-made design tokens</td></tr><tr><th scope="row"><a href="bootstrap.html"><span class="code" aria-hidden="true">F<b>05</b></span><span>Bootstrap</span></a></th>
+        <td data-l="Pick Sass when">You write your own CSS system</td><td data-l="Pick Bootstrap when">You want a ready grid and components, adjusted through Sass variables</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Sass</h2>
+  <section class="lesson"><h2>Variables, nesting, mixins</h2><p>Sass variables are resolved at compile time, while CSS variables can change at runtime. Nest two or three levels at most; deeper nesting raises specificity and is hard to override.</p><figure><figcaption>Sass</figcaption><pre tabindex="0"><code>$gap: 16px;
+@mixin <i class="f">card</i>($padding: $gap) {
+  padding: $padding;
+  border: 1px solid #ddd;
+}
+.post {
+  @include card;
+  &amp;:hover { border-color: #<i class="n">333</i>; }
+  .title { font-weight: <i class="n">700</i>; }
+}</code></pre></figure></section><section class="lesson"><h2>Modules with @use</h2><p><code>@use</code> loads a file once under a namespace. The old <code>@import</code> puts everything in the global scope and is deprecated by Sass.</p><figure><figcaption>Sass</figcaption><pre tabindex="0"><code><i class="c">// _tokens.scss</i>
+$brand: #5a8f3c;
+<i class="c">// main.scss</i>
+@<i class="k">use</i> <i class="s">"tokens"</i>;
+@<i class="k">use</i> <i class="s">"sass:color"</i>;
+.button { background: tokens.$brand; }
+.button:hover { background: color.<i class="f">adjust</i>(tokens.$brand, $lightness: -<i class="n">10</i>%); }</code></pre></figure></section><section class="lesson"><h2>Generating classes</h2><p><code>@each</code> walks a map to produce similar classes. Check the size of the compiled CSS, since nested loops grow quickly.</p><figure><figcaption>Sass</figcaption><pre tabindex="0"><code>$tones: (ok: #2e7d32, error: #c62828);
+@each $name, $value <i class="k">in</i> $tones {
+  .badge-#{$name} { background: $value; }
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sass --watch src/main.scss dist/main.css --style=compressed</code></pre></figure></section>
+      <nav class="turn"><a href="tailwind.html">Previous station<b>Tailwind CSS</b></a><a href="bootstrap.html">Next station<b>Bootstrap</b></a></nav></div>
+</article>
+</body>
+</html>

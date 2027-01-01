@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify | Tech map</title>
+  <meta name="description" content="Renting an online shop with the shelves already in.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/shopify.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/shopify.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/shopify.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Shopify | Tech map">
+  <meta property="og:description" content="Renting an online shop with the shelves already in.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/shopify.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">Shopify</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Shopify</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/shopify.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ショッピファイ</p>
+      <p class="lead">Renting an online shop with the shelves already in.</p>
+<p class="open-app"><a href="../?lang=en#doc-shopify">Open this station on the tech map</a> <a href="../ga/shopify.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A monthly service with cart, checkout, stock and shipping included. Developers build themes in Liquid, write apps through the API, or make their own front end with Hydrogen.</p>
+      <section><h2>History</h2><p>Tobias Lütke, Daniel Weinand and Scott Lake opened a snowboard shop, Snowdevil, in 2004 and, unhappy with existing software, wrote their own. In 2006 they turned it into Shopify.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Shopify</a><p>Working on a theme locally; Liquid; Products for your own front end</p></li></ol></section>
+      <section><h2>How it works</h2><p>Themes run on Shopify's servers: Liquid files mix HTML with product data. Your apps run on your own server and talk to the shop through GraphQL and webhooks.</p></section>
+      <section><h2>In practice</h2><p>Work on a free development store first. Edit themes through the CLI and keep them in Git rather than in the web editor. Each added app can slow pages with scripts, so remove unused ones.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Real shops that don't want technical work.</dd></div><div><dt>Avoid it when</dt><dd>Shops with very unusual processes: custom code, or WooCommerce on WordPress.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open a shop in a day</li><li>Security, payments and traffic are handled</li><li>A large store of apps and themes</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Monthly fees and app fees add up</li><li>Checkout is hard to change deeply</li><li>Shopify Payments isn't available in Vietnam</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Hosted e-commerce platform</dd></div><div><dt>License</dt><dd>Paid service</dd></div><div><dt>Technical keywords</dt><dd>Liquid, theme, section, metafield, Storefront API, Admin API, Hydrogen, Shopify Functions, Shopify CLI, webhook</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://shopify.dev/docs" target="_blank" rel="noopener">shopify.dev/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Shopify when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="wordpress.html"><span class="code" aria-hidden="true">F<b>29</b></span><span>WordPress</span></a></th>
+        <td data-l="Pick Shopify when">Mainly selling, with no server to run</td><td data-l="Pick WordPress when">Mainly content, selling through WooCommerce</td></tr><tr><th scope="row"><a href="django.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>01</b></span><span>Django</span></a></th>
+        <td data-l="Pick Shopify when">An ordinary shop</td><td data-l="Pick Django when">A very unusual sales process</td></tr><tr><th scope="row"><a href="stripe.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>38</b></span><span>Stripe</span></a></th>
+        <td data-l="Pick Shopify when">You want a ready-made shop</td><td data-l="Pick Stripe when">Adding payments to your own app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Shopify</h2>
+  <section class="lesson"><h2>Working on a theme locally</h2><p>The CLI opens a preview connected to your development store.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @shopify/cli@latest
+shopify theme init my-theme
+cd my-theme
+shopify theme dev --store my-dev-store</code></pre></figure></section><section class="lesson"><h2>Liquid</h2><p><code>{{ }}</code> prints and <code>{% %}</code> runs a command. <code>|</code> passes a value through a filter.</p><figure><figcaption>HTML</figcaption><pre tabindex="0"><code>{% <i class="k">for</i> product <i class="k">in</i> collection.products limit: <i class="n">4</i> %}
+  &lt;a href=<i class="s">"{{ product.url }}"</i>>
+    {{ product.featured_image | image_url: width: <i class="n">400</i> | image_tag: loading: <i class="s">"lazy"</i> }}
+    &lt;h3>{{ product.title | escape }}&lt;/h3>
+    {% <i class="k">if</i> product.available %}
+      &lt;p>{{ product.price | money }}&lt;/p>
+    {% <i class="k">else</i> %}
+      &lt;p><i class="t">Sold</i> out&lt;/p>
+    {% endif %}
+  &lt;/a>
+{% endfor %}</code></pre></figure></section><section class="lesson"><h2>Products for your own front end</h2><p>The Storefront API uses GraphQL. This public token may sit in the browser.</p><figure><figcaption>GraphQL</figcaption><pre tabindex="0"><code>query <i class="t">FirstProducts</i> {
+  <i class="f">products</i>(first: <i class="n">4</i>) {
+    nodes {
+      title
+      handle
+      priceRange {
+        minVariantPrice { amount currencyCode }
+      }
+    }
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="strapi.html">Previous station<b>Strapi</b></a></nav></div>
+</article>
+</body>
+</html>

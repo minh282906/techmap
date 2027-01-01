@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>shadcn/ui | Tech map</title>
+  <meta name="description" content="Ready-made buttons, dialogs and forms for React that you copy in and change freely.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/shadcn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/shadcn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/shadcn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="shadcn/ui | Tech map">
+  <meta property="og:description" content="Ready-made buttons, dialogs and forms for React that you copy in and change freely.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/shadcn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">shadcn/ui</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>shadcn/ui</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/shadcnui.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">シャドシーエヌ・ユーアイ</p>
+      <p class="lead">Ready-made buttons, dialogs and forms for React that you copy in and change freely.</p>
+<p class="open-app"><a href="../?lang=en#doc-shadcn">Open this station on the tech map</a> <a href="../ga/shadcn.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Not a library you install from npm: a CLI copies component source code into your repo so you can change anything. Components are built on unstyled primitives, styled with Tailwind and coloured through CSS variables.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using shadcn/ui</a><p>Adding components; Using them in a page</p></li></ol></section>
+      <section><h2>How it works</h2><p>The <code>add</code> command reads <code>components.json</code>, downloads the component from a registry, installs the packages it needs and writes files into your folders. From then on the files are yours, with no link to the original.</p></section>
+      <section><h2>In practice</h2><p>Commit before running <code>add</code> so you can see the diff. Change colours and corners through CSS variables rather than in each component. Add only the components you use.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>React dashboards and SaaS that want their own look.</dd></div><div><dt>Avoid it when</dt><dd>Projects without Tailwind, or needing a heavy ready-made data grid: MUI.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>You own the code and can change every detail</li><li>Keyboard and screen reader support from the primitives</li><li>Many AI interface generators use it</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You pull in upstream fixes yourself</li><li>Needs React and Tailwind</li><li>Left at the defaults, every site looks alike</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Copy-in React component collection</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Radix UI, Base UI, Tailwind CSS, CSS variables, registry, components.json</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ui.shadcn.com" target="_blank" rel="noopener">ui.shadcn.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Based on</dt><dd><a href="tailwind.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>03</b></span><span>Tailwind CSS</span></a><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick shadcn/ui when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bootstrap.html"><span class="code" aria-hidden="true">F<b>05</b></span><span>Bootstrap</span></a></th>
+        <td data-l="Pick shadcn/ui when">It's a React project with its own look</td><td data-l="Pick Bootstrap when">It's a plain HTML page with no build step</td></tr><tr><th scope="row"><a href="mui.html"><span class="code" aria-hidden="true">F<b>06</b></span><span>Material UI</span></a></th>
+        <td data-l="Pick shadcn/ui when">You use Tailwind and want to edit the component source</td><td data-l="Pick Material UI when">You want install-and-go, with a full data grid and date pickers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using shadcn/ui</h2>
+  <section class="lesson"><h2>Adding components</h2><p>Run <code>init</code> once per project. Files go into <code>components/ui</code>; open and edit them like your own code.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx shadcn@latest init
+npx shadcn@latest add button dialog</code></pre></figure></section><section class="lesson"><h2>Using them in a page</h2><p><code>variant</code> switches style and <code>className</code> adds Tailwind classes. For a new button style, add a variant in <code>button.tsx</code>.</p><figure><figcaption>shadcn/ui</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Button</i> } <i class="k">from</i> <i class="s">"@/components/ui/button"</i>;
+<i class="k">export</i> <i class="k">function</i> <i class="f">CartActions</i>({ onClear }: { onClear: () => <i class="k">void</i> }) {
+  <i class="k">return</i> (
+    &lt;div className=<i class="s">"flex gap-2"</i>>
+      &lt;<i class="t">Button</i> type=<i class="s">"submit"</i>><i class="t">Checkout</i>&lt;/<i class="t">Button</i>>
+      &lt;<i class="t">Button</i> variant=<i class="s">"outline"</i> onClick={onClear}><i class="t">Clear</i> cart&lt;/<i class="t">Button</i>>
+    &lt;/div>
+  );
+}</code></pre></figure></section>
+      <nav class="turn"><a href="mui.html">Previous station<b>Material UI</b></a><a href="react.html">Next station<b>React</b></a></nav></div>
+</article>
+</body>
+</html>

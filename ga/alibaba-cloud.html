@@ -6,9 +6,11 @@
   <title>Alibaba Cloud | Bản đồ công nghệ</title>
   <meta name="description" content="Cloud của Alibaba, lớn nhất Trung Quốc, có nhiều trung tâm dữ liệu ở châu Á.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/alibaba-cloud.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/alibaba-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/alibaba-cloud.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Alibaba Cloud">
+  <meta property="og:title" content="Alibaba Cloud | Bản đồ công nghệ">
   <meta property="og:description" content="Cloud của Alibaba, lớn nhất Trung Quốc, có nhiều trung tâm dữ liệu ở châu Á.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/alibaba-cloud.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Alibaba Cloud</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/alibabacloud-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アリババクラウド</p>
       <p class="lead">Cloud của Alibaba, lớn nhất Trung Quốc, có nhiều trung tâm dữ liệu ở châu Á.</p>
-<p class="open-app"><a href="../#doc-alibaba-cloud">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-alibaba-cloud">Mở ga này trên bản đồ công nghệ</a> <a href="../en/alibaba-cloud.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Còn gọi là Aliyun. ECS cho máy ảo, OSS lưu file, ACK là Kubernetes, ApsaraDB cho database, Model Studio chạy model Qwen. Có nhiều region ở Trung Quốc và Đông Nam Á.</p>
       <section><h2>Lịch sử</h2><p>Alibaba lập ra tháng 9/2009, một phần để tự gánh lượng truy cập rất lớn của các trang mua sắm của mình. Từ giữa thập niên 2010 họ mở region ở nước ngoài. Nay đây là cloud lớn nhất Trung Quốc, và cũng là nơi phát triển họ model Qwen.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Alibaba Cloud</a><p>Đăng nhập bằng CLI; Lưu file trên OSS</p></li></ol></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn Alibaba Cloud khi">Khách ở Trung Quốc đại lục hoặc Đông Nam Á</td><td data-l="Chọn AWS khi">Khách ở khắp thế giới, cần nhiều dịch vụ và người biết dùng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Alibaba Cloud</h2>
-<section class="lesson"><h2>Đăng nhập bằng CLI</h2><p>Đăng nhập bằng OAuth thì không phải lưu AccessKey lâu dài trên máy. Tên lệnh theo đúng tên API, ví dụ <code>DescribeInstances</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aliyun configure --mode OAuth --profile <i class="k">default</i>
+  <section class="lesson"><h2>Đăng nhập bằng CLI</h2><p>Đăng nhập bằng OAuth thì không phải lưu AccessKey lâu dài trên máy. Tên lệnh theo đúng tên API, ví dụ <code>DescribeInstances</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aliyun configure --mode OAuth --profile <i class="k">default</i>
 aliyun ecs <i class="t">DescribeRegions</i>
 aliyun ecs <i class="t">DescribeInstances</i> --<i class="t">RegionId</i> ap-southeast-<i class="n">1</i></code></pre></figure></section><section class="lesson"><h2>Lưu file trên OSS</h2><p>OSS tương đương S3: file nằm trong bucket, tên bucket không trùng ai. Để bucket ở chế độ riêng tư và phát file qua CDN.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>aliyun oss mb oss://shop-assets
 aliyun oss cp ./dist oss://shop-assets/ -r

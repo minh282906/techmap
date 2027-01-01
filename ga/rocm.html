@@ -6,9 +6,11 @@
   <title>ROCm | Bản đồ công nghệ</title>
   <meta name="description" content="Cho phép dùng card AMD để tính toán và chạy AI, giống việc CUDA làm cho card NVIDIA.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rocm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rocm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rocm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ROCm">
+  <meta property="og:title" content="ROCm | Bản đồ công nghệ">
   <meta property="og:description" content="Cho phép dùng card AMD để tính toán và chạy AI, giống việc CUDA làm cho card NVIDIA.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rocm.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ROCm</h1><img class="logo" src="../icons/rocm.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ロックエム</p>
       <p class="lead">Cho phép dùng card AMD để tính toán và chạy AI, giống việc CUDA làm cho card NVIDIA.</p>
-<p class="open-app"><a href="../#doc-rocm">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rocm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rocm.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Vai trò giống CUDA nhưng dành cho GPU AMD và là mã nguồn mở. Gồm compiler, runtime và ngôn ngữ HIP, viết gần giống CUDA C++. Có bản PyTorch build riêng cho ROCm, code Python gần như giữ nguyên.</p>
       <section><h2>Lịch sử</h2><p>AMD phát hành năm 2016 để có nền tảng tính toán mở đối lại CUDA. Tên ban đầu là viết tắt của Radeon Open Compute, sau này AMD chỉ dùng ROCm như một cái tên riêng. Từ khi nhu cầu GPU cho AI tăng mạnh, PyTorch có bản build chính thức cho ROCm.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ROCm</a><p>Kiểm tra GPU; PyTorch trên GPU AMD; Kernel HIP đầu tiên; Chuyển code từ CUDA</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn ROCm khi">Có GPU AMD, muốn nền tảng mã nguồn mở</td><td data-l="Chọn CUDA khi">Có GPU NVIDIA, cần thư viện nào cũng chạy được</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ROCm</h2>
-<section class="lesson"><h2>Kiểm tra GPU</h2><p>Đối chiếu tên GPU với bảng hỗ trợ của AMD trước, vì card không có trong bảng có thể không chạy. <code>amd-smi</code> cho xem GPU, driver và VRAM đang dùng, giống <code>nvidia-smi</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>amd-smi list          <i class="c"># detected GPUs</i>
+  <section class="lesson"><h2>Kiểm tra GPU</h2><p>Đối chiếu tên GPU với bảng hỗ trợ của AMD trước, vì card không có trong bảng có thể không chạy. <code>amd-smi</code> cho xem GPU, driver và VRAM đang dùng, giống <code>nvidia-smi</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>amd-smi list          <i class="c"># detected GPUs</i>
 amd-smi monitor       <i class="c"># live load, VRAM, temperature</i>
 rocminfo              <i class="c"># architecture name, such as gfx1201</i></code></pre></figure></section><section class="lesson"><h2>PyTorch trên GPU AMD</h2><p>Chọn ROCm trên trang cài đặt của PyTorch để lấy đúng lệnh pip. Code vẫn viết <code>cuda</code> như cũ. <code>torch.version.hip</code> có giá trị nghĩa là đang dùng bản ROCm.</p><figure><figcaption>ROCm</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
 <i class="f">print</i>(torch.cuda.<i class="f">is_available</i>(), torch.version.hip)

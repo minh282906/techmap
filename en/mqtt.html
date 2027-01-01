@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MQTT | Tech map</title>
+  <meta name="description" content="How small devices send each other messages.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mqtt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mqtt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mqtt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MQTT | Tech map">
+  <meta property="og:description" content="How small devices send each other messages.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mqtt.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">MQTT</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MQTT</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mqtt.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムキューティーティー</p>
+      <p class="lead">How small devices send each other messages.</p>
+<p class="open-app"><a href="../?lang=en#doc-mqtt">Open this station on the tech map</a> <a href="../ga/mqtt.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A device sends a message to a topic and everyone subscribed to it receives it. Packets are tiny and cope with weak networks. In the middle sits a broker such as Mosquitto or EMQX.</p>
+      <section><h2>History</h2><p>Andy Stanford-Clark of IBM and Arlen Nipper wrote the first version in 1999 to monitor oil pipelines over satellite. It became an OASIS standard in 2014.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MQTT</a><p>Trying it in two windows; Receiving in Python; Knowing a device is alive</p></li></ol></section>
+      <section><h2>How it works</h2><p>A device keeps one TCP connection open, and each message adds only a few bytes. QoS sets the guarantee: send once, send until received, or exactly once.</p></section>
+      <section><h2>In practice</h2><p>Turn on TLS and passwords, and never expose a broker openly. Set a last will so you know when a device drops. Give each device its own client ID, as duplicates kick each other off.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Sensors, smart homes, vehicles, machines.</dd></div><div><dt>Avoid it when</dt><dd>Connecting services inside a data centre: RabbitMQ or Kafka.</dd></div><div><dt>Note</dt><dd>MQTT is the protocol. Mosquitto, EMQX and HiveMQ are brokers.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Uses very little battery and bandwidth</li><li>Copes with unreliable networks</li><li>Libraries for every microcontroller</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs a broker in the middle</li><li>Keeps no message history, unlike Kafka</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Lightweight messaging protocol</dd></div><div><dt>License</dt><dd>Open standard from OASIS, ISO/IEC 20922</dd></div><div><dt>Technical keywords</dt><dd>broker, topic, publish, subscribe, QoS, retained message, last will, wildcard, Mosquitto, keep alive</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://mqtt.org" target="_blank" rel="noopener">mqtt.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MQTT when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rabbitmq.html"><span class="code" aria-hidden="true">B<b>31</b></span><span>RabbitMQ</span></a></th>
+        <td data-l="Pick MQTT when">Small devices on weak networks</td><td data-l="Pick RabbitMQ when">Handing work between services</td></tr><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Pick MQTT when">Many devices, organised by topic</td><td data-l="Pick WebSocket when">A browser talking to a server</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MQTT</h2>
+  <section class="lesson"><h2>Trying it in two windows</h2><p><code>+</code> stands for one level and <code>#</code> for everything after it.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">1883</i>:<i class="n">1883</i> eclipse-mosquitto:<i class="n">2</i> \
+  mosquitto -c /mosquitto-no-auth.conf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mosquitto_sub -h localhost -t <i class="s">"home/+/temp"</i> -v
+mosquitto_pub -h localhost -t <i class="s">"home/kitchen/temp"</i> -m <i class="s">"27.4"</i></code></pre></figure></section><section class="lesson"><h2>Receiving in Python</h2><p>Subscribe in <code>on_connect</code>, so a reconnect subscribes again.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> paho.mqtt.client <i class="k">as</i> mqtt
+<i class="k">def</i> <i class="f">on_connect</i>(client, userdata, flags, reason_code, properties):
+    client.<i class="f">subscribe</i>(<i class="s">"home/#"</i>, qos=<i class="n">1</i>)
+<i class="k">def</i> <i class="f">on_message</i>(client, userdata, msg):
+    <i class="f">print</i>(msg.topic, msg.payload.<i class="f">decode</i>())
+client = mqtt.<i class="f">Client</i>(mqtt.<i class="t">CallbackAPIVersion</i>.VERSION2)
+client.on_connect = on_connect
+client.on_message = on_message
+client.<i class="f">connect</i>(<i class="s">"localhost"</i>, <i class="n">1883</i>)
+client.<i class="f">loop_forever</i>()</code></pre></figure></section><section class="lesson"><h2>Knowing a device is alive</h2><p>A last will is sent by the broker when a device drops suddenly. <code>retain</code> keeps the last message for late arrivals.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> paho.mqtt.client <i class="k">as</i> mqtt
+client = mqtt.<i class="f">Client</i>(mqtt.<i class="t">CallbackAPIVersion</i>.VERSION2, client_id=<i class="s">"sensor-01"</i>)
+client.<i class="f">will_set</i>(<i class="s">"home/sensor-01/status"</i>, <i class="s">"offline"</i>, qos=<i class="n">1</i>, retain=<i class="k">True</i>)
+client.<i class="f">connect</i>(<i class="s">"localhost"</i>, <i class="n">1883</i>)
+client.<i class="f">loop_start</i>()
+client.<i class="f">publish</i>(<i class="s">"home/sensor-01/status"</i>, <i class="s">"online"</i>, qos=<i class="n">1</i>, retain=<i class="k">True</i>).<i class="f">wait_for_publish</i>()</code></pre></figure></section>
+      <nav class="turn"><a href="rabbitmq.html">Previous station<b>RabbitMQ</b></a><a href="n8n.html">Next station<b>n8n</b></a></nav></div>
+</article>
+</body>
+</html>

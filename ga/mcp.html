@@ -6,9 +6,11 @@
   <title>MCP | Bản đồ công nghệ</title>
   <meta name="description" content="Ổ cắm chung để AI nào cũng cắm vào được công cụ của bạn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mcp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mcp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mcp.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MCP">
+  <meta property="og:title" content="MCP | Bản đồ công nghệ">
   <meta property="og:description" content="Ổ cắm chung để AI nào cũng cắm vào được công cụ của bạn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mcp.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MCP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/modelcontextprotocol.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エムシーピー</p>
       <p class="lead">Ổ cắm chung để AI nào cũng cắm vào được công cụ của bạn.</p>
-<p class="open-app"><a href="../#doc-mcp">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-mcp">Mở ga này trên bản đồ công nghệ</a> <a href="../en/mcp.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Model Context Protocol. Viết một MCP server cho hệ thống của bạn, rồi Claude, ChatGPT, Cursor, VS Code và nhiều app khác đều dùng được. Anthropic công bố năm 2024, nay do một quỹ thuộc Linux Foundation quản lý.</p>
       <section><h2>Lịch sử</h2><p>Anthropic công bố tháng 11/2024. OpenAI và Google nhận dùng trong năm 2025. Tháng 12/2025, Anthropic trao MCP cho Agentic AI Foundation, thuộc Linux Foundation.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MCP</a><p>Viết một server; Thử server; Nối vào app AI</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn MCP khi">Người dùng là app AI</td><td data-l="Chọn REST khi">Người dùng là code thông thường</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MCP</h2>
-<section class="lesson"><h2>Viết một server</h2><p>Tên hàm, kiểu tham số và docstring được gửi cho model. Ví dụ dùng SDK Python bản 2, hướng dẫn cũ viết là <code>FastMCP</code>.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> mcp.server <i class="k">import</i> MCPServer
+  <section class="lesson"><h2>Viết một server</h2><p>Tên hàm, kiểu tham số và docstring được gửi cho model. Ví dụ dùng SDK Python bản 2, hướng dẫn cũ viết là <code>FastMCP</code>.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> mcp.server <i class="k">import</i> MCPServer
 mcp = <i class="f">MCPServer</i>(<i class="s">"shop"</i>)
 STOCK = {<i class="s">"pen"</i>: <i class="n">12</i>, <i class="s">"book"</i>: <i class="n">0</i>}
 @mcp.<i class="f">tool</i>()

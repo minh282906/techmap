@@ -6,9 +6,11 @@
   <title>Expo | Bản đồ công nghệ</title>
   <meta name="description" content="Giúp làm app bằng React Native dễ hơn nhiều: quét QR là thấy app trên điện thoại, không cần máy Mac.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/expo.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/expo.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/expo.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Expo">
+  <meta property="og:title" content="Expo | Bản đồ công nghệ">
   <meta property="og:description" content="Giúp làm app bằng React Native dễ hơn nhiều: quét QR là thấy app trên điện thoại, không cần máy Mac.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/expo.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Expo</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/expo.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エクスポ</p>
       <p class="lead">Giúp làm app bằng React Native dễ hơn nhiều: quét QR là thấy app trên điện thoại, không cần máy Mac.</p>
-<p class="open-app"><a href="../#doc-expo">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-expo">Mở ga này trên bản đồ công nghệ</a> <a href="../en/expo.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ thư viện native, router theo file và CLI cho React Native, được chính tài liệu React Native khuyên dùng. EAS build app trên cloud, nên làm app iOS được cả khi không có máy Mac.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Expo</a><p>Tạo và chạy; Màn hình theo file; Build và cập nhật</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Metro đóng gói JavaScript, còn phần native nằm trong Expo Go hoặc development build. <code>prebuild</code> sinh thư mục <code>android</code> và <code>ios</code> từ <code>app.json</code>, nên không cần giữ hai thư mục đó trong repo.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Expo khi">Đã biết React, TypeScript</td><td data-l="Chọn Flutter khi">Chấp nhận học Dart, muốn giao diện vẽ y hệt trên mọi máy</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Expo</h2>
-<section class="lesson"><h2>Tạo và chạy</h2><p>Quét mã QR bằng app Expo Go để xem trên điện thoại cùng mạng Wi-Fi. Khác mạng thì thêm <code>--tunnel</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx create-expo-app@latest shop
+  <section class="lesson"><h2>Tạo và chạy</h2><p>Quét mã QR bằng app Expo Go để xem trên điện thoại cùng mạng Wi-Fi. Khác mạng thì thêm <code>--tunnel</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx create-expo-app@latest shop
 cd shop
 npx expo start
 npx expo install expo-camera   <i class="c"># picks the version that fits your SDK</i></code></pre></figure></section><section class="lesson"><h2>Màn hình theo file</h2><p>Với Expo Router, mỗi file trong <code>app</code> là một màn hình. File này là <code>app/product/[id].tsx</code>, mở bằng đường dẫn <code>/product/42</code>.</p><figure><figcaption>Expo</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Link</i>, useLocalSearchParams } <i class="k">from</i> <i class="s">"expo-router"</i>;

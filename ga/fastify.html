@@ -6,9 +6,11 @@
   <title>Fastify | Bản đồ công nghệ</title>
   <meta name="description" content="Bản nhanh và kỹ tính hơn của Express.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/fastify.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fastify.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fastify.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Fastify">
+  <meta property="og:title" content="Fastify | Bản đồ công nghệ">
   <meta property="og:description" content="Bản nhanh và kỹ tính hơn của Express.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/fastify.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Fastify</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastify/fastify-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ファスティファイ</p>
       <p class="lead">Bản nhanh và kỹ tính hơn của Express.</p>
-<p class="open-app"><a href="../#doc-fastify">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-fastify">Mở ga này trên bản đồ công nghệ</a> <a href="../en/fastify.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Giống Express ở cách viết route nhưng nhanh hơn, và mô tả dữ liệu bằng JSON Schema để tự kiểm tra đầu vào. Mở rộng bằng plugin.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Fastify</a><p>API đầu tiên; Kiểm tra dữ liệu bằng schema; Test không cần mở cổng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Fastify dùng schema để tạo sẵn hàm kiểm tra đầu vào và hàm viết JSON, nên lúc chạy không phải dò kiểu. Mỗi plugin có phạm vi riêng, thứ đăng ký bên trong không lọt ra ngoài.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Fastify khi">Thích gọn, tự sắp xếp code</td><td data-l="Chọn NestJS khi">Nhóm lớn cần cấu trúc chung</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Fastify</h2>
-<section class="lesson"><h2>API đầu tiên</h2><p>Trả về object là tự thành JSON. <code>logger: true</code> ghi log từng request.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Fastify</i> <i class="k">from</i> <i class="s">"fastify"</i>;
+  <section class="lesson"><h2>API đầu tiên</h2><p>Trả về object là tự thành JSON. <code>logger: true</code> ghi log từng request.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="t">Fastify</i> <i class="k">from</i> <i class="s">"fastify"</i>;
 <i class="k">const</i> app = <i class="f">Fastify</i>({ logger: <i class="k">true</i> });
 app.<i class="f">get</i>(<i class="s">"/hello/:name"</i>, <i class="k">async</i> (request) => {
   <i class="k">return</i> { message: <i class="s">`Hello ${request.params.name}`</i> };

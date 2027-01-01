@@ -6,9 +6,11 @@
   <title>OpenCode | Bản đồ công nghệ</title>
   <meta name="description" content="Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opencode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opencode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opencode.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenCode">
+  <meta property="og:title" content="OpenCode | Bản đồ công nghệ">
   <meta property="og:description" content="Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opencode.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenCode</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/opencode.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンコード</p>
       <p class="lead">Trợ lý AI viết code miễn phí, bạn tự chọn dùng AI của hãng nào.</p>
-<p class="open-app"><a href="../#doc-opencode">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-opencode">Mở ga này trên bản đồ công nghệ</a> <a href="../en/opencode.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenCode</a><p>Chọn model; Quyền; Subagent riêng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Server giữ session và gọi model, TUI chỉ là một client nên có thể gắn giao diện khác. Lớp provider trừu tượng hóa API của nhiều hãng và endpoint tương thích OpenAI. Diagnostics từ LSP được đưa lại cho model sau khi sửa file.</p></section>
@@ -56,7 +58,7 @@
         <td data-l="Chọn OpenCode khi">Làm việc chủ yếu trong terminal</td><td data-l="Chọn Cline khi">Duyệt từng thay đổi bằng diff trong editor</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OpenCode</h2>
-<section class="lesson"><h2>Chọn model</h2><p>Chạy <code>opencode</code> trong dự án, kết nối nhà cung cấp rồi chọn model theo dạng <code>provider/model</code>. Chi phí tính theo khóa API của bạn, nên đặt hạn mức ở phía nhà cung cấp.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @opencode/cli
+  <section class="lesson"><h2>Chọn model</h2><p>Chạy <code>opencode</code> trong dự án, kết nối nhà cung cấp rồi chọn model theo dạng <code>provider/model</code>. Chi phí tính theo khóa API của bạn, nên đặt hạn mức ở phía nhà cung cấp.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @opencode/cli
 cd shop &amp;&amp; opencode</code></pre></figure><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>/connect
 /models</code></pre></figure></section><section class="lesson"><h2>Quyền</h2><p>Luật xét theo thứ tự, luật khớp cuối cùng thắng, nên đặt luật chung trước rồi tới ngoại lệ. Bản 1 dùng tên trường khác, xem hướng dẫn chuyển đổi nếu có cấu hình cũ.</p><figure><figcaption>OpenCode</figcaption><pre tabindex="0"><code>{
   <i class="s">"$schema"</i>: <i class="s">"https://opencode.ai/config.json"</i>,

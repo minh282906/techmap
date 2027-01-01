@@ -6,9 +6,11 @@
   <title>Sentry | Bản đồ công nghệ</title>
   <meta name="description" content="Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/sentry.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sentry.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sentry.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Sentry">
+  <meta property="og:title" content="Sentry | Bản đồ công nghệ">
   <meta property="og:description" content="Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/sentry.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Sentry</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/sentry/sentry-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">セントリー</p>
       <p class="lead">Báo ngay khi người dùng gặp lỗi, chỉ đúng dòng code gây ra.</p>
-<p class="open-app"><a href="../#doc-sentry">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-sentry">Mở ga này trên bản đồ công nghệ</a> <a href="../en/sentry.html" lang="en" hreflang="en">English</a></p>
       <p class="what">SDK bắt exception, stack trace, breadcrumb, release và trace phân tán. Fingerprinting gom event thành issue, source map khôi phục stack trace đã minify.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Sentry</a><p>Gửi lỗi; Thêm ngữ cảnh; Source map</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>SDK bắt exception chưa được xử lý, kèm stack trace, breadcrumb và phiên bản release, rồi gửi về server. Sentry gom các lỗi giống nhau thành một issue. Với frontend, source map giúp đổi stack trace đã nén về mã nguồn gốc.</p></section>
@@ -58,7 +60,7 @@ sentry_sdk.<i class="f">init</i>(
         <td data-l="Chọn Sentry khi">Muốn cài nhanh, có sẵn trang xem lỗi</td><td data-l="Chọn OpenTelemetry khi">Nhiều service, muốn tự chọn nơi lưu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Sentry</h2>
-<section class="lesson"><h2>Gửi lỗi</h2><p>Khởi tạo sớm nhất có thể. DSN được phép công khai. Ghi <code>release</code> để biết lỗi bắt đầu từ bản nào.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> <i class="t">Sentry</i> <i class="k">from</i> <i class="s">"@sentry/browser"</i>;
+  <section class="lesson"><h2>Gửi lỗi</h2><p>Khởi tạo sớm nhất có thể. DSN được phép công khai. Ghi <code>release</code> để biết lỗi bắt đầu từ bản nào.</p><figure><figcaption>Sentry</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> <i class="t">Sentry</i> <i class="k">from</i> <i class="s">"@sentry/browser"</i>;
 <i class="t">Sentry</i>.<i class="f">init</i>({
   dsn: <i class="k">import</i>.meta.env.VITE_SENTRY_DSN,
   release: <i class="k">import</i>.meta.env.VITE_COMMIT,

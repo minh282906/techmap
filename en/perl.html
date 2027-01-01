@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perl | Tech map</title>
+  <meta name="description" content="An older language that is very good at finding and editing text.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/perl.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/perl.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/perl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Perl | Tech map">
+  <meta property="og:description" content="An older language that is very good at finding and editing text.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/perl.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Perl</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Perl</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/perl/perl-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パール</p>
+      <p class="lead">An older language that is very good at finding and editing text.</p>
+<p class="open-app"><a href="../?lang=en#doc-perl">Open this station on the tech map</a> <a href="../ga/perl.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">First released in 1987 and known for regular expressions built right into the syntax. It powered much of the early web and now lives mostly in server scripts and older software.</p>
+      <section><h2>History</h2><p>Larry Wall wrote Perl in 1987 to process reports on Unix. In the 1990s most CGI scripts on the web were in Perl. Perl 6 became its own language and was renamed Raku in 2019.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Basics</a><p>One-line text processing; Variables, arrays, hashes; Counting words in a file</p></li></ol></section>
+      <section><h2>How it works</h2><p>Perl compiles a file into an operation tree and runs it at once, with no build step. The sign before a name tells its kind: $ is one value, @ an array, % a table of keys and values.</p></section>
+      <section><h2>In practice</h2><p>Always start with use strict and use warnings to catch mistyped names. Many other languages copied Perl's regex syntax.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Maintaining old scripts, one-off text processing on a server.</dd></div><div><dt>Avoid it when</dt><dd>New projects: use Python.</dd></div><div><dt>Note</dt><dd>Raku: once called Perl 6, now a separate language. Strawberry Perl: Perl packaged for Windows, with GCC included.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very compact for text and log processing</li><li>Already present on most Linux machines</li><li>CPAN is a large library archive</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many ways to write one thing, so others' code is hard to read</li><li>Few new projects and few jobs</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>General-purpose scripting language</dd></div><div><dt>License</dt><dd>Artistic-1.0-Perl, GPL-1.0+</dd></div><div><dt>Technical keywords</dt><dd>regex, scalar, array, hash, CPAN, cpanm, one-liner, strict, warnings, PCRE</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.perl.org" target="_blank" rel="noopener">www.perl.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Perl when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick Perl when">You maintain old scripts or need one-line text processing</td><td data-l="Pick Python when">Nearly every new project</td></tr><tr><th scope="row"><a href="bash.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Pick Perl when">You need complex regex or data structures</td><td data-l="Pick Bash when">You only chain a few commands</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Basics</h2>
+  <section class="lesson"><h2>One-line text processing</h2><p><code>-n</code> runs the code on every line, <code>-p</code> also prints the line, and <code>-i.bak</code> edits the file in place while keeping a copy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>perl -ne <i class="s">'print if /error/i'</i> app.log
+perl -pe <i class="s">'s/http:/https:/g'</i> links.txt
+perl -i.bak -pe <i class="s">'s/8080/3000/'</i> config.txt</code></pre></figure></section><section class="lesson"><h2>Variables, arrays, hashes</h2><p>A single element uses <code>$</code>, even inside an array or hash, because the result is one value.</p><figure><figcaption>Perl</figcaption><pre tabindex="0"><code>use strict;
+use warnings;
+my @names = ("An", "Binh");
+my %age = (An => 20, Binh => 22);
+for my $name (@names) {
+    print "$name: $age{$name}\n";
+}</code></pre></figure></section><section class="lesson"><h2>Counting words in a file</h2><p>A hash creates a missing key on first use, so counting is just <code>++</code>.</p><figure><figcaption>Perl</figcaption><pre tabindex="0"><code>use strict;
+use warnings;
+my %count;
+while (my $line = &lt;>) {
+    $count{lc $1}++ while $line =~ /(\w+)/g;
+}
+for my $word (sort { $count{$b} &lt;=> $count{$a} } keys %count) {
+    print "$word $count{$word}\n";
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>perl count.pl article.txt | head</code></pre></figure></section>
+      <nav class="turn"><a href="lua.html">Previous station<b>Lua</b></a><a href="go.html">Next station<b>Go</b></a></nav></div>
+</article>
+</body>
+</html>

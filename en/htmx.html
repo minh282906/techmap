@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>htmx | Tech map</title>
+  <meta name="description" content="Update parts of a page with almost no JavaScript.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/htmx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/htmx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/htmx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="htmx | Tech map">
+  <meta property="og:description" content="Update parts of a page with almost no JavaScript.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/htmx.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">htmx</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>htmx</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/htmx/htmx-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エイチティーエムエックス</p>
+      <p class="lead">Update parts of a page with almost no JavaScript.</p>
+<p class="open-app"><a href="../?lang=en#doc-htmx">Open this station on the tech map</a> <a href="../ga/htmx.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Lets any HTML element send requests and swap part of the page with HTML from the server, through attributes such as hx-get and hx-target.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using htmx</a><p>Requests from attributes; Triggers and loading state; The server side</p></li></ol></section>
+      <section><h2>How it works</h2><p>An event triggers an AJAX request, the server returns an HTML fragment, and htmx inserts it into the target using the swap style. The HX-Request header tells the server to render only the fragment.</p></section>
+      <section><h2>In practice</h2><p>Still escape user data on the server, because the HTML is inserted directly. Send the CSRF token through hx-headers.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>CRUD, admin and server-rendered Django, Rails or Go apps.</dd></div><div><dt>Avoid it when</dt><dd>Offline apps or heavy client state.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Dynamic interaction with almost no JavaScript</li><li>Logic stays in one place on the server</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Every interaction costs a round trip</li><li>Poor fit for complex client state</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Hypermedia-driven HTML library</dd></div><div><dt>License</dt><dd>0BSD</dd></div><div><dt>Technical keywords</dt><dd>hx-get, hx-swap, hypermedia, HATEOAS, partial HTML, SSE</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://htmx.org" target="_blank" rel="noopener">htmx.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick htmx when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="alpinejs.html"><span class="code" aria-hidden="true">F<b>13</b></span><span>Alpine.js</span></a></th>
+        <td data-l="Pick htmx when">The server returns HTML fragments and pages update in parts</td><td data-l="Pick Alpine.js when">You need small client-side interactions such as dropdowns, tabs and modals</td></tr><tr><th scope="row"><a href="jquery.html"><span class="code" aria-hidden="true">F<b>15</b></span><span>jQuery</span></a></th>
+        <td data-l="Pick htmx when">You want AJAX through attributes with almost no JavaScript</td><td data-l="Pick jQuery when">You need arbitrary DOM work in an older codebase</td></tr><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Pick htmx when">The backend renders HTML and the app is mostly forms and lists</td><td data-l="Pick React when">The UI is highly interactive on the client, offline or drag-and-drop</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using htmx</h2>
+  <section class="lesson"><h2>Requests from attributes</h2><p><code>hx-post</code> sends a request, <code>hx-target</code> picks where the result goes and <code>hx-swap</code> how it's inserted. The server returns an HTML fragment, not JSON.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;form hx-post=<i class="s">"/todos"</i> hx-target=<i class="s">"#todos"</i> hx-swap=<i class="s">"beforeend"</i> hx-on::after-request=<i class="s">"this.reset()"</i>>
+  &lt;input name=<i class="s">"title"</i> required>
+  &lt;button><i class="t">Add</i>&lt;/button>
+&lt;/form>
+&lt;ul id=<i class="s">"todos"</i>>&lt;/ul></code></pre></figure></section><section class="lesson"><h2>Triggers and loading state</h2><p><code>hx-trigger</code> changes what fires the request, with <code>delay</code> waiting for typing to pause. <code>hx-indicator</code> shows an element meanwhile.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>&lt;input type=<i class="s">"search"</i> name=<i class="s">"q"</i> hx-get=<i class="s">"/search"</i> hx-target=<i class="s">"#results"</i>
+       hx-trigger=<i class="s">"input changed delay:300ms, keyup[key=='Enter']"</i> hx-indicator=<i class="s">"#spin"</i>>
+&lt;span id=<i class="s">"spin"</i> class=<i class="s">"htmx-indicator"</i>><i class="t">Loading</i>&lt;/span>
+&lt;div id=<i class="s">"results"</i>>&lt;/div></code></pre></figure></section><section class="lesson"><h2>The server side</h2><p>The <code>HX-Request</code> header tells you htmx sent the request, so return a fragment or a full page accordingly. Escape user data and keep CSRF checks as with normal forms.</p><figure><figcaption>htmx</figcaption><pre tabindex="0"><code>@app.<i class="f">get</i>(<i class="s">"/search"</i>)
+<i class="k">def</i> <i class="f">search</i>():
+    rows = <i class="f">find</i>(request.args.<i class="f">get</i>(<i class="s">"q"</i>, <i class="s">""</i>))
+    template = <i class="s">"_rows.html"</i> <i class="k">if</i> request.headers.<i class="f">get</i>(<i class="s">"HX-Request"</i>) <i class="k">else</i> <i class="s">"search.html"</i>
+    <i class="k">return</i> <i class="f">render_template</i>(template, rows=rows)</code></pre></figure></section>
+      <nav class="turn"><a href="alpinejs.html">Previous station<b>Alpine.js</b></a><a href="jquery.html">Next station<b>jQuery</b></a></nav></div>
+</article>
+</body>
+</html>

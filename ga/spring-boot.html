@@ -6,9 +6,11 @@
   <title>Spring Boot | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/spring-boot.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/spring-boot.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/spring-boot.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Spring Boot">
+  <meta property="og:title" content="Spring Boot | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/spring-boot.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Spring Boot</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/spring/spring-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">スプリングブート</p>
       <p class="lead">Bộ khung Java để làm hệ thống lớn cho công ty, ngân hàng.</p>
-<p class="open-app"><a href="../#doc-spring-boot">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-spring-boot">Mở ga này trên bản đồ công nghệ</a> <a href="../en/spring-boot.html" lang="en" hreflang="en">English</a></p>
       <p class="what">IoC container kèm auto-configuration, embedded server và starter dependency. Spring Data, Security, Cloud và Actuator phủ hầu hết nhu cầu enterprise.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Spring Boot</a><p>REST và constructor injection; Data và transaction; Cấu hình và Actuator</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Spring tạo và nối các bean trong IoC container. Spring Boot thêm auto-configuration: thấy thư viện nào trên classpath thì cấu hình sẵn thứ tương ứng. Các tính năng như @Transactional hoạt động nhờ proxy bọc quanh bean.</p></section>
@@ -61,7 +63,7 @@
         <td data-l="Chọn Spring Boot khi">Cần hệ sinh thái JVM, transaction phức tạp, xử lý đa luồng</td><td data-l="Chọn NestJS khi">Đội TypeScript, muốn kiến trúc giống Spring</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Spring Boot</h2>
-<section class="lesson"><h2>REST và constructor injection</h2><p>Khai dependency qua constructor để dễ test và để trường là <code>final</code>. <code>@Valid</code> kiểm tra body theo annotation.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>record <i class="f">NewUser</i>(@<i class="t">Email</i> <i class="t">String</i> email, @<i class="f">Min</i>(<i class="n">13</i>) int age) {}
+  <section class="lesson"><h2>REST và constructor injection</h2><p>Khai dependency qua constructor để dễ test và để trường là <code>final</code>. <code>@Valid</code> kiểm tra body theo annotation.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>record <i class="f">NewUser</i>(@<i class="t">Email</i> <i class="t">String</i> email, @<i class="f">Min</i>(<i class="n">13</i>) int age) {}
 @<i class="t">RestController</i>
 @<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
 <i class="k">class</i> <i class="t">UserController</i> {

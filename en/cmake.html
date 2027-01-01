@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMake | Tech map</title>
+  <meta name="description" content="One set of build instructions for C++ that works on Windows, Mac and Linux.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cmake.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cmake.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cmake.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="CMake | Tech map">
+  <meta property="og:description" content="One set of build instructions for C++ that works on Windows, Mac and Linux.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cmake.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">CMake</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>CMake</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cmake/cmake-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">シーメイク</p>
+      <p class="lead">One set of build instructions for C++ that works on Windows, Mac and Linux.</p>
+<p class="open-app"><a href="../?lang=en#doc-cmake">Open this station on the tech map</a> <a href="../ga/cmake.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads CMakeLists.txt and generates build files for Ninja, Make, Visual Studio or Xcode. The de facto standard for cross-platform C++.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using CMake</a><p>Targets; Configuring and building; External libraries</p></li></ol></section>
+      <section><h2>How it works</h2><p>Configure probes compilers and libraries, and generate writes build files. Targets carry includes, flags and dependencies, passing them on through PUBLIC and INTERFACE.</p></section>
+      <section><h2>In practice</h2><p>Write per target (target_link_libraries) and avoid global commands such as include_directories. Share configuration with CMakePresets.json.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Cross-platform C and C++ projects.</dd></div><div><dt>Avoid it when</dt><dd>Small single-platform projects, or languages with their own build tool.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Supports every compiler, IDE and platform</li><li>Used by most C++ libraries</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Quirky scripting language</li><li>Many outdated tutorials</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>C and C++ build system generator</dd></div><div><dt>License</dt><dd>BSD-3-Clause</dd></div><div><dt>Technical keywords</dt><dd>target, CMakeLists.txt, Ninja, preset, toolchain file, vcpkg</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://cmake.org" target="_blank" rel="noopener">cmake.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>12</b></span><span>C</span></a><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick CMake when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gcc.html"><span class="code" aria-hidden="true">Q<b>03</b></span><span>GCC</span></a></th>
+        <td data-l="Pick CMake when">Steers the compiler for larger projects</td><td data-l="Pick GCC when">Compiles the code</td></tr><tr><th scope="row"><a href="gnu-make.html"><span class="code" aria-hidden="true">Q<b>06</b></span><span>GNU Make</span></a></th>
+        <td data-l="Pick CMake when">C++ on several operating systems and IDEs</td><td data-l="Pick GNU Make when">A small Linux project, or a place to collect common commands</td></tr><tr><th scope="row"><a href="cargo.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>28</b></span><span>Cargo</span></a></th>
+        <td data-l="Pick CMake when">C and C++ code</td><td data-l="Pick Cargo when">Rust code, with libraries fetched for you</td></tr><tr><th scope="row"><a href="vcpkg.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>33</b></span><span>vcpkg</span></a></th>
+        <td data-l="Pick CMake when">Steering the build</td><td data-l="Pick vcpkg when">Fetching libraries</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using CMake</h2>
+  <section class="lesson"><h2>Targets</h2><p>CMake generates build files for Ninja, Make or Visual Studio. Attach settings to targets. <code>PUBLIC</code> passes them to consumers and <code>PRIVATE</code> doesn't.</p><figure><figcaption>CMake</figcaption><pre tabindex="0"><code><i class="f">cmake_minimum_required</i>(VERSION <i class="n">3.25</i>)
+<i class="f">project</i>(shop LANGUAGES CXX)
+<i class="f">add_library</i>(core src/core.cpp)
+<i class="f">target_include_directories</i>(core PUBLIC include)
+<i class="f">target_compile_features</i>(core PUBLIC cxx_std_20)
+<i class="f">add_executable</i>(shop src/main.cpp)
+<i class="f">target_link_libraries</i>(shop PRIVATE core)</code></pre></figure></section><section class="lesson"><h2>Configuring and building</h2><p>Build in a separate folder, away from the source. Presets store settings shared by developers and CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cmake -S . -B build -G <i class="t">Ninja</i> -DCMAKE_BUILD_TYPE=<i class="t">Release</i>
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix ./out</code></pre></figure></section><section class="lesson"><h2>External libraries</h2><p><code>find_package</code> locates installed libraries. <code>FetchContent</code> downloads source while configuring, so pin a tag or commit.</p><figure><figcaption>CMake</figcaption><pre tabindex="0"><code><i class="f">include</i>(<i class="t">FetchContent</i>)
+<i class="f">FetchContent_Declare</i>(googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.<i class="n">15.2</i>)
+<i class="f">FetchContent_MakeAvailable</i>(googletest)
+<i class="f">enable_testing</i>()
+<i class="f">add_executable</i>(tests tests/core_test.cpp)
+<i class="f">target_link_libraries</i>(tests PRIVATE core GTest::gtest_main)
+<i class="f">include</i>(<i class="t">GoogleTest</i>)
+<i class="f">gtest_discover_tests</i>(tests)</code></pre></figure></section>
+      <nav class="turn"><a href="llvm.html">Previous station<b>LLVM, Clang</b></a><a href="gnu-make.html">Next station<b>GNU Make</b></a></nav></div>
+</article>
+</body>
+</html>

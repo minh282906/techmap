@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NuGet | Tech map</title>
+  <meta name="description" content="Fetches libraries for C# and .NET projects.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nuget.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nuget.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nuget.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="NuGet | Tech map">
+  <meta property="og:description" content="Fetches libraries for C# and .NET projects.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nuget.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">NuGet</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>NuGet</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nuget/nuget-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ニューゲット</p>
+      <p class="lead">Fetches libraries for C# and .NET projects.</p>
+<p class="open-app"><a href="../?lang=en#doc-nuget">Open this station on the tech map</a> <a href="../ga/nuget.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The library registry and package format for .NET, used from C#, F# and VB. Built into the dotnet command and Visual Studio. Libraries are listed right in the .csproj file.</p>
+      <section><h2>History</h2><p>Launched in 2010 as NuPack, then renamed NuGet because the name was taken. It has shipped with the IDE since Visual Studio 2012.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using NuGet</a><p>Adding a library; In the project file; Regular checks</p></li></ol></section>
+      <section><h2>Which language uses which tool</h2><dl><div><dt>Python</dt><dd>pip, uv and conda. Poetry is popular too, managing the project and its virtual environment.</dd></div><div><dt>JavaScript, TypeScript</dt><dd>npm, pnpm, Yarn and Bun.</dd></div><div><dt>Java, Kotlin, Scala</dt><dd>Maven and Gradle. Scala also has sbt.</dd></div><div><dt>Rust</dt><dd>Cargo, included with Rust.</dd></div><div><dt>Go</dt><dd>go get and go mod, built into Go.</dd></div><div><dt>PHP</dt><dd>Composer.</dd></div><div><dt>C#, F#</dt><dd>NuGet, through the dotnet command.</dd></div><div><dt>Ruby</dt><dd>Bundler and RubyGems.</dd></div><div><dt>Swift</dt><dd>Swift Package Manager. Older projects use CocoaPods.</dd></div><div><dt>Dart, Flutter</dt><dd>dart pub and flutter pub, built in.</dd></div><div><dt>C, C++</dt><dd>vcpkg, Conan or the operating system's packages. There is no official tool.</dd></div><div><dt>Elixir, Erlang</dt><dd>Mix and Rebar3, with packages from Hex.</dd></div><div><dt>Perl, Lua, R</dt><dd>Perl uses CPAN, Lua uses LuaRocks, R uses CRAN.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>restore reads the PackageReference lines in .csproj and downloads .nupkg files to one shared folder that every project reuses. dotnet build and dotnet run restore first by themselves.</p></section>
+      <section><h2>In practice</h2><p>For many projects in a solution, keep versions in one Directory.Packages.props. Turn on RestorePackagesWithLockFile for identical installs everywhere. Check the author and download count to avoid lookalike packages.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any .NET project that uses libraries.</dd></div><div><dt>Avoid it when</dt><dd>C++ libraries: vcpkg fits better.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Built into the .NET SDK</li><li>Works with clicks in Visual Studio too</li><li>Warns about vulnerable packages on restore</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No lock file by default</li><li>Old .NET Framework projects list packages differently</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>.NET package manager</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>.nupkg, PackageReference, nuget.org, restore, packages.lock.json, Directory.Packages.props, nuget.config, dotnet pack</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/nuget/" target="_blank" rel="noopener">learn.microsoft.com/nuget/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick NuGet when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vcpkg.html"><span class="code" aria-hidden="true">S<b>33</b></span><span>vcpkg</span></a></th>
+        <td data-l="Pick NuGet when">C# and F# projects</td><td data-l="Pick vcpkg when">C and C++ projects</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using NuGet</h2>
+  <section class="lesson"><h2>Adding a library</h2><p>Without a version you get the newest stable one.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet <i class="k">new</i> console -o <i class="t">Hello</i>
+cd <i class="t">Hello</i>
+dotnet add <i class="k">package</i> <i class="t">Spectre</i>.<i class="t">Console</i>
+dotnet run</code></pre></figure></section><section class="lesson"><h2>In the project file</h2><p>The command above adds this line. Delete it to drop the library.</p><figure><figcaption>XML</figcaption><pre tabindex="0"><code>&lt;<i class="t">ItemGroup</i>>
+  &lt;<i class="t">PackageReference</i> <i class="t">Include</i>=<i class="s">"Spectre.Console"</i> <i class="t">Version</i>=<i class="s">"0.49.1"</i> />
+&lt;/<i class="t">ItemGroup</i>></code></pre></figure></section><section class="lesson"><h2>Regular checks</h2><p>See outdated and vulnerable packages, including libraries of libraries.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet list <i class="k">package</i> --outdated
+dotnet list <i class="k">package</i> --vulnerable --include-transitive</code></pre></figure></section>
+      <nav class="turn"><a href="composer.html">Previous station<b>Composer</b></a><a href="bundler.html">Next station<b>Bundler</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bash | Tech map</title>
+  <meta name="description" content="Where you type commands on Linux, and a way to join them into a file that runs by itself.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/bash.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/bash.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/bash.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Bash | Tech map">
+  <meta property="og:description" content="Where you type commands on Linux, and a way to join them into a file that runs by itself.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/bash.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Bash</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Bash</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bash/bash-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">バッシュ</p>
+      <p class="lead">Where you type commands on Linux, and a way to join them into a file that runs by itself.</p>
+<p class="open-app"><a href="../?lang=en#doc-bash">Open this station on the tech map</a> <a href="../ga/bash.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A POSIX-compatible shell with extensions: arrays, [[ ]] and process substitution. Composes processes through pipes and redirection, with control flow driven by exit codes.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Writing Bash scripts</a><p>Variables and quoting; Cutting and replacing text; Conditions and loops; Pipes and redirection; Functions, arrays, cleanup; Associative arrays and counting; Reading command-line options; Reading a file line by line</p></li><li><a class="" href="#chuong-2">Reading AI-written code</a><p>Empty variables and rm; Errors hidden by a pipe; Before running a strange script</p></li></ol></section>
+      <section><h2>How it works</h2><p>The shell splits a command line into words, expands variables and wildcards, then creates child processes to run programs. A | connects one command's stdout to the next one's stdin. Every command returns an exit code, where 0 means success.</p></section>
+      <section><h2>In practice</h2><p>Always put variables in double quotes, or file names with spaces will split. Start scripts with set -euo pipefail so they stop on errors, and check them with ShellCheck.</p></section>
+      <section><h2>Example</h2><figure><figcaption>backup.sh</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
+set -euo pipefail
+src=<i class="s">"/srv/app1/data"</i>
+dest=<i class="s">"/backup/app1-$(date +%F).tar.gz"</i>
+tar -czf <i class="s">"$dest"</i> <i class="s">"$src"</i>
+echo <i class="s">"Saved $dest"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Glue scripts, container entrypoints, CI steps and server administration.</dd></div><div><dt>Avoid it when</dt><dd>Complex logic, JSON handling or strict error handling: use Python or Go.</dd></div><div><dt>Note</dt><dd>Terminal emulators: the terminal displays I/O, while the shell is the process interpreting commands inside it.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Default on most Linux distributions and CI images</li><li>Very concise process composition through pipes</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Word splitting and quoting pitfalls</li><li>No data types and hard to test</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Unix shell, command language</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Technical keywords</dt><dd>POSIX shell, pipe, redirection, exit code, environment variable, job control, shebang, .bashrc</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener">www.gnu.org/software/bash/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Bash when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Pick Bash when">You write scripts for servers and CI and need a shell found on nearly every Linux</td><td data-l="Pick Zsh when">You want a daily interactive shell with strong completion and plugins</td></tr><tr><th scope="row"><a href="pwsh.html"><span class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a></th>
+        <td data-l="Pick Bash when">You work on Linux and chain Unix commands through text</td><td data-l="Pick PowerShell when">You manage Windows or Azure and want pipelines that pass objects instead of text</td></tr><tr><th scope="row"><a href="perl.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>09</b></span><span>Perl</span></a></th>
+        <td data-l="Pick Bash when">You only chain a few commands</td><td data-l="Pick Perl when">You need complex regex or data structures</td></tr><tr><th scope="row"><a href="fish.html"><span class="code" aria-hidden="true">S<b>22</b></span><span>fish</span></a></th>
+        <td data-l="Pick Bash when">Scripts that run on any machine</td><td data-l="Pick fish when">Everyday typing</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Writing Bash scripts</h2>
+  <section class="lesson"><h2>Variables and quoting</h2><p>Always double-quote variables, or file names with spaces split into several words. <code>set -euo pipefail</code> stops the script on failed commands and unset variables.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>#!/usr/bin/env bash
+set -euo pipefail
+dir=${<i class="n">1</i>:?usage: backup.sh DIR}
+name=<i class="s">"$(basename "</i>$dir<i class="s">")-$(date +%F).tar.gz"</i>
+tar -czf <i class="s">"$name"</i> <i class="s">"$dir"</i>
+echo <i class="s">"saved $name"</i></code></pre></figure></section><section class="lesson"><h2>Cutting and replacing text</h2><p>Bash cuts and replaces text inside <code>${...}</code> without calling <code>sed</code>. <code>%</code> cuts from the end and <code>#</code> from the start; doubled, they cut the longest match. <code>read</code> with <code>IFS</code> splits on a comma. <code>^^</code> needs Bash 4 or later, while macOS ships 3.2.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>file=<i class="s">"report-2026.tar.gz"</i>
+echo <i class="s">"${#file}"</i>            <i class="c"># length</i>
+echo <i class="s">"${file:0:6}"</i>         <i class="c"># 6 characters from position 0</i>
+echo <i class="s">"${file%.tar.gz}"</i>     <i class="c"># cut from the end</i>
+echo <i class="s">"${file##*.}"</i>         <i class="c"># keep what follows the last dot</i>
+echo <i class="s">"${file/2026/2027}"</i>   <i class="c"># replace</i>
+echo <i class="s">"${file^^}"</i>           <i class="c"># upper case</i>
+IFS=, read -r name age &lt;&lt;&lt; <i class="s">"An,20"</i>
+echo <i class="s">"$name is $age"</i></code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>18
+report
+report-2026
+gz
+report-2027.tar.gz
+REPORT-2026.TAR.GZ
+An is 20</samp></pre></figure></section><section class="lesson"><h2>Conditions and loops</h2><p>Use <code>[[ ]]</code> rather than <code>[ ]</code>. Loop over files with a glob, never over the output of <code>ls</code>.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code><i class="k">for</i> file <i class="k">in</i> logs/*.log; <i class="k">do</i>
+  [[ -s <i class="s">"$file"</i> ]] || <i class="k">continue</i>
+  lines=$(wc -l &lt; <i class="s">"$file"</i>)
+  <i class="k">if</i> (( lines > <i class="n">1000</i> )); then gzip <i class="s">"$file"</i>; fi
+done
+<i class="k">while</i> IFS=, read -r name email; <i class="k">do</i>
+  echo <i class="s">"$name &lt;$email>"</i>
+done &lt; users.csv</code></pre></figure></section><section class="lesson"><h2>Pipes and redirection</h2><p><code>></code> overwrites, <code>>></code> appends and <code>2>&amp;1</code> merges errors into output. A pipe feeds one command's output to the next.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head
+make > build.log <i class="n">2</i>>&amp;<i class="n">1</i>
+diff &lt;(sort a.txt) &lt;(sort b.txt)</code></pre></figure></section><section class="lesson"><h2>Functions, arrays, cleanup</h2><p><code>trap</code> runs when the script ends, even on failure. Build arguments in an array, not a string. Check scripts with ShellCheck.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>tmp=$(mktemp -d)
+trap <i class="s">'rm -rf "$tmp"'</i> EXIT
+<i class="f">fetch</i>() {
+  local url=$<i class="n">1</i> out=$<i class="n">2</i>
+  local args=(--fail --silent --location)
+  [[ -n <i class="s">"${TOKEN:-}"</i> ]] &amp;&amp; args+=(--header <i class="s">"Authorization: Bearer $TOKEN"</i>)
+  curl <i class="s">"${args[@]}"</i> --output <i class="s">"$out"</i> <i class="s">"$url"</i>
+}
+fetch https://example.com <i class="s">"$tmp/page.html"</i></code></pre></figure></section><section class="lesson"><h2>Associative arrays and counting</h2><p><code>declare -A</code> makes a table of keys and values. Key order isn't fixed, so pass it through <code>sort</code>. The Bash 3.2 that comes with macOS lacks this. For large data, <code>sort | uniq -c</code> or <code>awk</code> is much faster.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>declare -A count
+<i class="k">for</i> word <i class="k">in</i> to be <i class="k">or</i> <i class="k">not</i> to be; <i class="k">do</i>
+  count[$word]=$(( ${count[$word]:-<i class="n">0</i>} + <i class="n">1</i> ))
+done
+<i class="k">for</i> word <i class="k">in</i> <i class="s">"${!count[@]}"</i>; <i class="k">do</i>
+  echo <i class="s">"$word ${count[$word]}"</i>
+done | sort
+printf <i class="s">'%s\n'</i> to be <i class="k">or</i> <i class="k">not</i> to be | sort | uniq -c | sort -k1,1nr -k2 |
+  awk <i class="s">'{print $2"="$1}'</i> | paste -sd' '</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>be 2
+not 1
+or 1
+to 2
+be=2 to=2 not=1 or=1</samp></pre></figure></section><section class="lesson"><h2>Reading command-line options</h2><p>A <code>while</code> loop with <code>case</code> handles short and long options with no extra tools. <code>set --</code> is here only to fake arguments for the demo. <code>${1:?...}</code> prints an error and stops when a value is missing.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>set <i class="c">-- --width 640 -v photo.png "my cat.png"</i>
+width=<i class="n">800</i> verbose=no files=()
+<i class="k">while</i> (( $# )); <i class="k">do</i>
+  <i class="k">case</i> $<i class="n">1</i> <i class="k">in</i>
+    -w|--width) width=${<i class="n">2</i>:?--width needs a number}; shift ;;
+    -v|--verbose) verbose=yes ;;
+    -*) echo <i class="s">"unknown option: $1"</i> >&amp;<i class="n">2</i>; exit <i class="n">2</i> ;;
+    *) files+=(<i class="s">"$1"</i>) ;;
+  esac
+  shift
+done
+echo <i class="s">"$width $verbose ${#files[@]}"</i>
+printf <i class="s">'[%s]'</i> <i class="s">"${files[@]}"</i>; echo</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>640 yes 2
+[photo.png][my cat.png]</samp></pre></figure></section><section class="lesson"><h2>Reading a file line by line</h2><p>Use <code>while IFS= read -r</code>, which keeps spaces and <code>\</code> intact. Avoid <code>for line in $(cat file)</code>, which splits on spaces. Feed the data with <code>&lt;</code> rather than a pipe, or variables changed in the loop are lost.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code>total=<i class="n">0</i>
+<i class="k">while</i> IFS=, read -r name price; <i class="k">do</i>
+  echo <i class="s">"$name costs $price"</i>
+  (( total += price ))
+done &lt;&lt;'EOF'
+green tea,<i class="n">200</i>
+ramen,<i class="n">900</i>
+EOF
+echo <i class="s">"total $total"</i>
+lost=<i class="n">0</i>
+printf <i class="s">'1\n2\n'</i> | <i class="k">while</i> read -r n; <i class="k">do</i> (( lost += n )); done
+echo <i class="s">"through a pipe: $lost"</i></code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>green tea costs 200
+ramen costs 900
+total 1100
+through a pipe: 0</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Reading AI-written code</h2>
+  <section class="lesson"><h2>Empty variables and rm</h2><p>A misspelled or empty variable turns <code>rm -rf "$DIR/"*</code> into <code>rm -rf /*</code>. <code>:?</code> stops the script instead. When reading an unfamiliar script, put <code>echo</code> before the delete to see what it would remove.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>BUILD_DIR=<i class="s">""</i>
+echo rm -rf <i class="s">"$BUILD_DIR/"</i><i class="s">'*'</i>
+( echo rm -rf <i class="s">"${BUILD_DIR:?is empty}/"</i><i class="s">'*'</i> ) <i class="n">2</i>>&amp;<i class="n">1</i> | sed <i class="s">'s/.*BUILD_DIR/BUILD_DIR/'</i></code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>rm -rf /*
+BUILD_DIR: is empty</samp></pre></figure></section><section class="lesson"><h2>Errors hidden by a pipe</h2><p>A pipe returns the last command's exit code, so a failed backup reports success. <code>pipefail</code> fixes that.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code><i class="k">false</i> | gzip > /dev/<i class="k">null</i>
+echo <i class="s">"without pipefail: $?"</i>
+set -o pipefail
+<i class="k">false</i> | gzip > /dev/<i class="k">null</i>
+echo <i class="s">"with pipefail: $?"</i></code></pre><p class="out bad">Compiler error</p><pre class="result" tabindex="0"><samp>without pipefail: 0
+with pipefail: 1</samp></pre></figure></section><section class="lesson"><h2>Before running a strange script</h2><p>Don't paste <code>curl ... | bash</code> directly. Download it, read it, search for the keywords below and only then run it. <code>bash -n</code> checks syntax without running anything.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -fsSL https://example.com/install.sh -o install.sh
+grep -nE <i class="s">"sudo|rm -|curl|eval|base64|chmod|>> ~/"</i> install.sh
+bash -n install.sh
+bash -x install.sh</code></pre></figure></section>
+      <nav class="turn"><a href="zsh.html">Next station<b>Zsh</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cuDNN | Tech map</title>
+  <meta name="description" content="The hidden part that makes PyTorch and TensorFlow fast on NVIDIA cards.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cudnn.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cudnn.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cudnn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="cuDNN | Tech map">
+  <meta property="og:description" content="The hidden part that makes PyTorch and TensorFlow fast on NVIDIA cards.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cudnn.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">cuDNN</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>cuDNN</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/nvidia-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クーディーエヌエヌ</p>
+      <p class="lead">The hidden part that makes PyTorch and TensorFlow fast on NVIDIA cards.</p>
+<p class="open-app"><a href="../?lang=en#doc-cudnn">Open this station on the tech map</a> <a href="../ga/cudnn.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Tuned implementations of convolution, attention, normalisation and pooling for NVIDIA GPUs. PyTorch, TensorFlow and JAX call it underneath; you rarely call it yourself.</p>
+      <section><h2>History</h2><p>NVIDIA released it in 2014 so that frameworks of the time, such as Caffe, needn't write kernels for each GPU generation.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using cuDNN</a><p>Where cuDNN fits; benchmark; Reproducible results; cuDNN errors</p></li></ol></section>
+      <section><h2>How it works</h2><p>For each operation cuDNN has several algorithms and picks by tensor size and GPU. Frameworks call it whenever the matching layer runs.</p></section>
+      <section><h2>In practice</h2><p>Set torch.backends.cudnn.benchmark = True for fixed input sizes so it finds the fastest algorithm. For reproducible results enable deterministic mode, at some cost in speed.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Any training or inference on NVIDIA GPUs through a framework.</dd></div><div><dt>Avoid it when</dt><dd>General GPU computing beyond neural networks: CUDA or CuPy.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Speeds things up without code changes</li><li>Tuned for each GPU generation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>NVIDIA GPUs only</li><li>Versions must match the framework</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>GPU primitives for deep learning</dd></div><div><dt>License</dt><dd>Proprietary (free)</dd></div><div><dt>Technical keywords</dt><dd>convolution, attention, normalization, RNN, benchmark mode</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.nvidia.com/cudnn" target="_blank" rel="noopener">developer.nvidia.com/cudnn</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="cuda.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>22</b></span><span>CUDA</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using cuDNN</h2>
+  <section class="lesson"><h2>Where cuDNN fits</h2><p>PyTorch calls cuDNN for convolutions and some other operations, and cuBLAS for matrix multiplication. You almost never call it directly. PyTorch's pip package includes it, so nothing extra to install.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">import</i> torch
+<i class="f">print</i>(torch.backends.cudnn.<i class="f">is_available</i>())
+<i class="f">print</i>(torch.backends.cudnn.<i class="f">version</i>())</code></pre></figure></section><section class="lesson"><h2>benchmark</h2><p>With <code>benchmark = True</code>, the first time cuDNN sees an input size it tries several algorithms and remembers the fastest. It helps with fixed image sizes and hurts when sizes keep changing.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code>torch.backends.cudnn.benchmark = <i class="k">True</i>      <i class="c"># fixed input size</i>
+model = model.<i class="f">to</i>(memory_format=torch.channels_last)
+x = x.<i class="f">to</i>(memory_format=torch.channels_last)   <i class="c"># often faster for convolutions</i></code></pre></figure></section><section class="lesson"><h2>Reproducible results</h2><p>Two runs may differ slightly because floats are added in different orders. Turn on deterministic mode to compare experiments, at some cost in speed. Results may still differ between GPU generations or versions.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+os.environ[<i class="s">"CUBLAS_WORKSPACE_CONFIG"</i>] = <i class="s">":4096:8"</i>
+<i class="k">import</i> torch
+torch.<i class="f">manual_seed</i>(<i class="n">42</i>)
+torch.backends.cudnn.benchmark = <i class="k">False</i>
+torch.<i class="f">use_deterministic_algorithms</i>(<i class="k">True</i>)</code></pre></figure></section><section class="lesson"><h2>cuDNN errors</h2><p><code>CUDNN_STATUS_NOT_INITIALIZED</code> or <code>Unable to find a valid cuDNN algorithm</code> usually means no VRAM left or mixed cuDNN versions on the system. Disable cuDNN to see whether it is the cause, then check <code>LD_LIBRARY_PATH</code>.</p><figure><figcaption>cuDNN</figcaption><pre tabindex="0"><code><i class="k">with</i> torch.backends.cudnn.<i class="f">flags</i>(enabled=<i class="k">False</i>):
+    out = <i class="f">model</i>(x)</code></pre></figure></section>
+      <nav class="turn"><a href="cuda.html">Previous station<b>CUDA</b></a><a href="tensorrt.html">Next station<b>TensorRT</b></a></nav></div>
+</article>
+</body>
+</html>

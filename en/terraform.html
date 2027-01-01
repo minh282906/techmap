@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terraform | Tech map</title>
+  <meta name="description" content="Write down the servers you want and it creates them in the cloud.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/terraform.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/terraform.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/terraform.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Terraform | Tech map">
+  <meta property="og:description" content="Write down the servers you want and it creates them in the cloud.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/terraform.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Terraform</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Terraform</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/terraform/terraform-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">テラフォーム</p>
+      <p class="lead">Write down the servers you want and it creates them in the cloud.</p>
+<p class="open-app"><a href="../?lang=en#doc-terraform">Open this station on the tech map</a> <a href="../ga/terraform.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Declares infrastructure in HCL, compares it with state and produces a plan before applying. Providers for most clouds and SaaS. OpenTofu is the open-source fork.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Terraform</a><p>Resources and plans; State; Modules, for_each, import</p></li></ol></section>
+      <section><h2>How it works</h2><p>Terraform builds a dependency graph from resource references, refreshes state from real APIs, then computes creates, updates and destroys and runs them in parallel along the graph.</p></section>
+      <section><h2>In practice</h2><p>Keep state in a locked, encrypted remote backend, because it contains secrets. Read plans carefully when you see destroy or replace. Commit .terraform.lock.hcl.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Multi-environment cloud infrastructure needing review and repeatability.</dd></div><div><dt>Avoid it when</dt><dd>Configuration inside servers: Ansible.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Previews changes with plan</li><li>One workflow for many clouds</li><li>Large provider and module registry</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>State is sensitive and needs locking and protection</li><li>BUSL licence since 2023</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Infrastructure as code tool</dd></div><div><dt>License</dt><dd>BUSL-1.1</dd></div><div><dt>Technical keywords</dt><dd>HCL, provider, state, plan, module, OpenTofu, drift</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.hashicorp.com/terraform" target="_blank" rel="noopener">developer.hashicorp.com/terraform</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Terraform</dt><dd><a href="opentofu.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>17</b></span><span>OpenTofu</span></a></dd></div><div><dt>Made for</dt><dd><a href="aws.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>15</b></span><span>AWS</span></a><a href="gcp.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>16</b></span><span>Google Cloud</span></a><a href="azure.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>17</b></span><span>Microsoft Azure</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Terraform to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ansible.html"><span class="code" aria-hidden="true">C<b>18</b></span><span>Ansible</span></a></th>
+        <td data-l="Use Terraform to">Create cloud infrastructure: networks, VMs, databases</td><td data-l="Use Ansible to">Set up machines that exist: packages, files, services</td></tr><tr><th scope="row"><a href="helm.html"><span class="code" aria-hidden="true">C<b>10</b></span><span>Helm</span></a></th>
+        <td data-l="Use Terraform to">Create the cluster itself, networks and cloud databases</td><td data-l="Use Helm to">Install software into an existing Kubernetes cluster</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Terraform when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opentofu.html"><span class="code" aria-hidden="true">C<b>17</b></span><span>OpenTofu</span></a></th>
+        <td data-l="Pick Terraform when">HCP Terraform and HashiCorp support</td><td data-l="Pick OpenTofu when">Open licence and encrypted state</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Terraform</h2>
+  <section class="lesson"><h2>Resources and plans</h2><p>Declare the infrastructure you want and <code>plan</code> shows what will be added, changed or destroyed. Watch for <code>must be replaced</code>: it means delete and recreate.</p><figure><figcaption>Terraform</figcaption><pre tabindex="0"><code>terraform {
+  required_providers {
+    aws = { source = <i class="s">"hashicorp/aws"</i>, version = <i class="s">"~> 6.0"</i> }
+  }
+}
+provider <i class="s">"aws"</i> { region = <i class="s">"ap-southeast-1"</i> }
+variable <i class="s">"env"</i> { <i class="k">type</i> = string }
+resource <i class="s">"aws_s3_bucket"</i> <i class="s">"assets"</i> {
+  bucket = <i class="s">"shop-assets-${var.env}"</i>
+  lifecycle { prevent_destroy = <i class="k">true</i> }
+}
+output <i class="s">"bucket"</i> { value = aws_s3_bucket.assets.id }</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>terraform init
+terraform fmt &amp;&amp; terraform validate
+terraform plan -var env=dev -out=tf.plan
+terraform apply tf.plan</code></pre></figure></section><section class="lesson"><h2>State</h2><p>State records the real resources being managed and may contain passwords, so never commit it. Keep it in a shared backend with locking so two people can't apply at once.</p><figure><figcaption>Terraform</figcaption><pre tabindex="0"><code>terraform {
+  backend <i class="s">"s3"</i> {
+    bucket       = <i class="s">"shop-tfstate"</i>
+    key          = <i class="s">"prod/terraform.tfstate"</i>
+    region       = <i class="s">"ap-southeast-1"</i>
+    encrypt      = <i class="k">true</i>
+    use_lockfile = <i class="k">true</i>
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Modules, for_each, import</h2><p><code>for_each</code> creates resources by key, so adding or removing one doesn't shift the rest as <code>count</code> does. An <code>import</code> block brings hand-made resources under management.</p><figure><figcaption>Terraform</figcaption><pre tabindex="0"><code>module <i class="s">"bucket"</i> {
+  source   = <i class="s">"./modules/bucket"</i>
+  for_each = <i class="f">toset</i>([<i class="s">"images"</i>, <i class="s">"backups"</i>])
+  name     = <i class="s">"shop-${each.key}"</i>
+}
+<i class="k">import</i> {
+  to = aws_s3_bucket.legacy
+  id = <i class="s">"shop-legacy"</i>
+}</code></pre></figure></section>
+      <nav class="turn"><a href="argocd.html">Previous station<b>Argo CD</b></a><a href="opentofu.html">Next station<b>OpenTofu</b></a></nav></div>
+</article>
+</body>
+</html>

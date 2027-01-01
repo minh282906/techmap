@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android Studio | Tech map</title>
+  <meta name="description" content="Google's program for making Android apps, with a virtual phone to test on.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/android-studio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/android-studio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/android-studio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Android Studio | Tech map">
+  <meta property="og:description" content="Google's program for making Android apps, with a virtual phone to test on.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/android-studio.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">Android Studio</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Android Studio</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/androidstudio/androidstudio-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アンドロイドスタジオ</p>
+      <p class="lead">Google's program for making Android apps, with a virtual phone to test on.</p>
+<p class="open-app"><a href="../?lang=en#doc-android-studio">Open this station on the tech map</a> <a href="../ga/android-studio.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Built on the IntelliJ Platform with Gradle and the Android Gradle Plugin. Includes an emulator, Layout Inspector, Compose previews, profiler and Logcat.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Android Studio</a><p>Projects and emulators; Logcat and tools; adb and release builds</p></li></ol></section>
+      <section><h2>How it works</h2><p>Gradle sync reads the build scripts to model the project, and the Android Gradle Plugin compiles Kotlin to DEX and packages an APK or AAB. adb links the IDE to a device or emulator for installing, debugging and Logcat.</p></section>
+      <section><h2>In practice</h2><p>Enable Gradle's configuration cache and build cache to cut build times. The emulator needs hardware acceleration. Measure Compose performance on a release build with R8, because debug builds are much slower.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb logcat --pid=$(adb shell pidof com.example.app)</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Native Android, and debugging Flutter or React Native.</dd></div><div><dt>Avoid it when</dt><dd>You don't build for Android.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Integrated emulator, profiler and Compose previews</li><li>Inherits IntelliJ refactoring</li><li>Free on every desktop OS</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow Gradle sync and builds</li><li>High RAM use alongside the emulator</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>IDE for Android (IntelliJ Platform)</dd></div><div><dt>License</dt><dd>Freeware (Apache-2.0 source)</dd></div><div><dt>Technical keywords</dt><dd>Gradle, Android Gradle Plugin, AVD, Logcat, Layout Inspector, Compose preview, R8</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.android.com/studio" target="_blank" rel="noopener">developer.android.com/studio</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="xml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>35</b></span><span>XML</span></a></dd></div><div><dt>Based on</dt><dd><a href="jetbrains.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>07</b></span><span>JetBrains IDEs</span></a></dd></div><div><dt>Made for</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Android Studio when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jetbrains.html"><span class="code" aria-hidden="true">E<b>07</b></span><span>JetBrains IDEs</span></a></th>
+        <td data-l="Pick Android Studio when">You build Android apps and need the emulator, layout inspector and profiler</td><td data-l="Pick JetBrains IDEs when">You work on Java or Kotlin backends, web or databases</td></tr><tr><th scope="row"><a href="xcode.html"><span class="code" aria-hidden="true">E<b>09</b></span><span>Xcode</span></a></th>
+        <td data-l="Pick Android Studio when">You build, emulate and publish Android apps</td><td data-l="Pick Xcode when">You build, sign and submit iOS or macOS apps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Android Studio</h2>
+  <section class="lesson"><h2>Projects and emulators</h2><p>App settings live in <code>app/build.gradle.kts</code>. <code>minSdk</code> is the oldest Android supported and <code>targetSdk</code> the version you tested. The emulator is fast when the image matches your CPU architecture.</p><figure><figcaption>Android Studio</figcaption><pre tabindex="0"><code>android {
+    <i class="k">namespace</i> = <i class="s">"com.example.shop"</i>
+    compileSdk = <i class="n">36</i>
+    defaultConfig {
+        applicationId = <i class="s">"com.example.shop"</i>
+        minSdk = <i class="n">26</i>
+        targetSdk = <i class="n">36</i>
+        versionCode = <i class="n">12</i>
+        versionName = <i class="s">"1.4.0"</i>
+    }
+}</code></pre></figure></section><section class="lesson"><h2>Logcat and tools</h2><p>Filter Logcat by app to hide system noise. Layout Inspector shows the live UI tree and the Profiler measures CPU and memory.</p><figure><figcaption>Android Studio</figcaption><pre tabindex="0"><code>package:mine level:error
+package:mine tag:<i class="t">Checkout</i></code></pre></figure></section><section class="lesson"><h2>adb and release builds</h2><p>Google Play takes a signed <code>.aab</code>. Keep the keystore out of the repo and back it up.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb logcat --pid=$(adb shell pidof -s com.example.shop)
+./gradlew bundleRelease</code></pre></figure></section>
+      <nav class="turn"><a href="xcode.html">Previous station<b>Xcode</b></a><a href="eclipse.html">Next station<b>Eclipse</b></a></nav></div>
+</article>
+</body>
+</html>

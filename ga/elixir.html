@@ -6,9 +6,11 @@
   <title>Elixir | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/elixir.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/elixir.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/elixir.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Elixir">
+  <meta property="og:title" content="Elixir | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/elixir.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Elixir</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/elixir/elixir-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エリクサー</p>
       <p class="lead">Ngôn ngữ cho ứng dụng có hàng triệu kết nối cùng lúc như chat, một phần hỏng thì phần còn lại vẫn chạy.</p>
-<p class="open-app"><a href="../#doc-elixir">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-elixir">Mở ga này trên bản đồ công nghệ</a> <a href="../en/elixir.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Functional, dynamic typing, chạy trên BEAM. Concurrency theo actor model với process siêu nhẹ, OTP supervisor tự khởi động lại process lỗi.</p>
       <section><h2>Lịch sử</h2><p>José Valim, từng ở nhóm phát triển Rails, bắt đầu năm 2011 và ra bản 1.0 năm 2014. Elixir chạy trên máy ảo của Erlang, thứ Ericsson làm từ thập niên 1980 cho tổng đài điện thoại, nên thừa hưởng khả năng chịu lỗi.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy Elixir; Kiểu dữ liệu; Pattern matching</p></li><li><a class="" href="#chuong-2">Hàm và dữ liệu</a><p>Module và hàm; Pipe và Enum; Đệ quy; if, cond, with; Struct và protocol; Enum, Stream, for; Đọc dữ liệu nhị phân</p></li><li><a class="" href="#chuong-3">Process và dự án</a><p>Process; GenServer; Supervisor; Mix và Phoenix; Chạy song song với Task; Agent giữ trạng thái</p></li></ol></section>
@@ -49,7 +51,7 @@
         <td data-l="Chọn Elixir khi">Hệ thống phân tán chạy liên tục, web realtime với Phoenix</td><td data-l="Chọn Haskell khi">Compiler, DSL, logic phức tạp cần type system kiểm chứng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy Elixir</h2><p>Elixir chạy trên BEAM, máy ảo của Erlang vốn làm cho tổng đài điện thoại: chịu được hàng triệu process nhẹ và tự phục hồi khi lỗi. <code>iex</code> mở chế độ gõ thử. File <code>.exs</code> chạy thẳng, <code>.ex</code> thì biên dịch.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>name = <i class="s">"Elixir"</i>
+  <section class="lesson"><h2>Chạy Elixir</h2><p>Elixir chạy trên BEAM, máy ảo của Erlang vốn làm cho tổng đài điện thoại: chịu được hàng triệu process nhẹ và tự phục hồi khi lỗi. <code>iex</code> mở chế độ gõ thử. File <code>.exs</code> chạy thẳng, <code>.ex</code> thì biên dịch.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>name = <i class="s">"Elixir"</i>
 IO.<i class="f">puts</i>(<i class="s">"Hello #{name}"</i>)
 IO.<i class="f">inspect</i>([<i class="n">7</i> / <i class="n">2</i>, <i class="f">div</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="f">rem</i>(<i class="n">7</i>, <i class="n">2</i>), <i class="n">1_000_000</i>])</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello Elixir
 [3.5, 3, 1, 1000000]</samp></pre></figure></section><section class="lesson"><h2>Kiểu dữ liệu</h2><p>Mọi dữ liệu đều bất biến. Atom <code>:ok</code> là hằng số mang tên chính nó. Tuple <code>{}</code> có kích thước cố định, list <code>[]</code> là danh sách liên kết, map <code>%{}</code> tra theo khóa. Chỉ <code>nil</code> và <code>false</code> là sai.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>user = %{name: <i class="s">"An"</i>, age: <i class="n">20</i>}
@@ -83,7 +85,7 @@ matched 5
 no match of right hand side value:
     {:error, :timeout}</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Hàm và dữ liệu</h2>
-<section class="lesson"><h2>Module và hàm</h2><p>Hàm nằm trong module, có thể có nhiều mệnh đề chọn theo mẫu. <code>def</code> công khai, <code>defp</code> riêng tư. Tên hàm luôn đi kèm số tham số, như <code>area/1</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Geometry</i> <i class="k">do</i>
+  <section class="lesson"><h2>Module và hàm</h2><p>Hàm nằm trong module, có thể có nhiều mệnh đề chọn theo mẫu. <code>def</code> công khai, <code>defp</code> riêng tư. Tên hàm luôn đi kèm số tham số, như <code>area/1</code>.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code><i class="k">defmodule</i> <i class="t">Geometry</i> <i class="k">do</i>
   @pi <i class="n">3.14</i>
   <i class="k">def</i> <i class="f">area</i>({:circle, r}), do: @pi * r * r
   <i class="k">def</i> <i class="f">area</i>({:rect, w, h}) <i class="k">when</i> w > <i class="n">0</i> <i class="k">and</i> h > <i class="n">0</i>, do: w * h
@@ -185,7 +187,7 @@ IO.<i class="f">inspect</i>({<i class="t">String</i>.<i class="f">length</i>(<i 
 [255, 128, 0]
 {6, 9}</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Process và dự án</h2>
-<section class="lesson"><h2>Process</h2><p>Process của BEAM nhẹ hơn thread rất nhiều, không chia sẻ bộ nhớ, chỉ gửi tin nhắn cho nhau. <code>Task</code> chạy việc song song và lấy kết quả.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>parent = <i class="f">self</i>()
+  <section class="lesson"><h2>Process</h2><p>Process của BEAM nhẹ hơn thread rất nhiều, không chia sẻ bộ nhớ, chỉ gửi tin nhắn cho nhau. <code>Task</code> chạy việc song song và lấy kết quả.</p><figure><figcaption>Elixir</figcaption><pre tabindex="0"><code>parent = <i class="f">self</i>()
 <i class="f">spawn</i>(<i class="k">fn</i> -> <i class="f">send</i>(parent, {:result, <i class="t">Enum</i>.<i class="f">sum</i>(<i class="n">1..100</i>)}) <i class="k">end</i>)
 <i class="k">receive</i> <i class="k">do</i>
   {:result, n} -> IO.<i class="f">puts</i>(<i class="s">"got #{n}"</i>)

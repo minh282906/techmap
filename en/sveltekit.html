@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SvelteKit | Tech map</title>
+  <meta name="description" content="Svelte plus everything needed for a whole website.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sveltekit.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/sveltekit.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sveltekit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SvelteKit | Tech map">
+  <meta property="og:description" content="Svelte plus everything needed for a whole website.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sveltekit.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">SvelteKit</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SvelteKit</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/svelte/svelte-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スベルトキット</p>
+      <p class="lead">Svelte plus everything needed for a whole website.</p>
+<p class="open-app"><a href="../?lang=en#doc-sveltekit">Open this station on the tech map</a> <a href="../ga/sveltekit.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Adds folder-based routes, server rendering, forms and APIs to Svelte. It runs on Vite and deploys to Vercel, Cloudflare, Node.js or as static pages.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SvelteKit</a><p>Creating a project; Loading data on the server; Handling a form</p></li></ol></section>
+      <section><h2>How it works</h2><p>On first load the server sends complete HTML. After that, links fetch only data from load functions and swap the parts that change.</p></section>
+      <section><h2>In practice</h2><p>Keep anything with secrets or the database in files named server. Use form actions instead of hand-written fetch calls. Turn on prerender for pages that rarely change.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>New sites that must be fast, small teams that like Svelte.</dd></div><div><dt>Avoid it when</dt><dd>Many libraries and easy hiring: Next.js.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Little code and light pages</li><li>Forms work even without JavaScript</li><li>Change hosts by swapping an adapter</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer libraries than React</li><li>Fewer people know it than Next.js</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Svelte meta-framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>+page.svelte, +page.server.js, load, form action, adapter, prerender, hooks, SSR, Vite</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener">svelte.dev/docs/kit</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="svelte.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a><a href="vite.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SvelteKit when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="nextjs.html"><span class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></th>
+        <td data-l="Pick SvelteKit when">You like Svelte and want light pages</td><td data-l="Pick Next.js when">You use React and need many libraries</td></tr><tr><th scope="row"><a href="astro.html"><span class="code" aria-hidden="true">F<b>19</b></span><span>Astro</span></a></th>
+        <td data-l="Pick SvelteKit when">Apps with a lot of interaction</td><td data-l="Pick Astro when">Blogs, docs and content sites</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SvelteKit</h2>
+  <section class="lesson"><h2>Creating a project</h2><p>Each folder in <code>src/routes</code> is a path.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx sv create my-site
+cd my-site
+npm install
+npm run dev</code></pre></figure><figure><figcaption>SvelteKit</figcaption><pre tabindex="0"><code>src/routes/+page.svelte             /
+src/routes/about/+page.svelte       /about
+src/routes/products/[id]/+page.svelte   /products/42
+src/routes/api/health/+server.js    an API</code></pre></figure></section><section class="lesson"><h2>Loading data on the server</h2><p><code>load</code> runs before the page appears, and its result is in <code>data</code>.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// src/routes/products/[id]/+page.server.js</i>
+<i class="k">import</i> { error } <i class="k">from</i> <i class="s">"@sveltejs/kit"</i>;
+<i class="k">import</i> { getProduct } <i class="k">from</i> <i class="s">"$lib/server/db"</i>;
+<i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">load</i>({ params }) {
+  <i class="k">const</i> product = <i class="k">await</i> <i class="f">getProduct</i>(params.id);
+  <i class="k">if</i> (!product) <i class="f">error</i>(<i class="n">404</i>, <i class="s">"Not found"</i>);
+  <i class="k">return</i> { product };
+}</code></pre></figure><figure><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">let</i> { data } = $<i class="f">props</i>();
+&lt;/script>
+&lt;h1>{data.product.name}&lt;/h1>
+&lt;p>{data.product.price}&lt;/p></code></pre></figure></section><section class="lesson"><h2>Handling a form</h2><p>The form works before JavaScript loads. <code>use:enhance</code> only makes it smoother.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// +page.server.js</i>
+<i class="k">import</i> { fail } <i class="k">from</i> <i class="s">"@sveltejs/kit"</i>;
+<i class="k">export</i> <i class="k">const</i> actions = {
+  <i class="k">default</i>: <i class="k">async</i> ({ request }) => {
+    <i class="k">const</i> email = (<i class="k">await</i> request.<i class="f">formData</i>()).<i class="f">get</i>(<i class="s">"email"</i>);
+    <i class="k">if</i> (!email?.<i class="f">includes</i>(<i class="s">"@"</i>)) <i class="k">return</i> <i class="f">fail</i>(<i class="n">400</i>, { message: <i class="s">"Check your email"</i> });
+    <i class="k">return</i> { success: <i class="k">true</i> };
+  },
+};</code></pre></figure><figure><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;script>
+  <i class="k">import</i> { enhance } <i class="k">from</i> <i class="s">"$app/forms"</i>;
+  <i class="k">let</i> { form } = $<i class="f">props</i>();
+&lt;/script>
+&lt;form method=<i class="s">"POST"</i> use:enhance>
+  &lt;input name=<i class="s">"email"</i> type=<i class="s">"email"</i> required />
+  &lt;button><i class="t">Join</i>&lt;/button>
+&lt;/form>
+{#<i class="k">if</i> form?.message}&lt;p role=<i class="s">"alert"</i>>{form.message}&lt;/p>{/<i class="k">if</i>}</code></pre></figure></section>
+      <nav class="turn"><a href="astro.html">Previous station<b>Astro</b></a><a href="redux.html">Next station<b>Redux</b></a></nav></div>
+</article>
+</body>
+</html>

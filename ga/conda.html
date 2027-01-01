@@ -6,9 +6,11 @@
   <title>conda | Bản đồ công nghệ</title>
   <meta name="description" content="Lệnh tạo hộp đồ riêng cho từng dự án, chọn được cả phiên bản Python và thư viện ngoài Python.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/conda.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/conda.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/conda.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="conda">
+  <meta property="og:title" content="conda | Bản đồ công nghệ">
   <meta property="og:description" content="Lệnh tạo hộp đồ riêng cho từng dự án, chọn được cả phiên bản Python và thư viện ngoài Python.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/conda.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>conda</h1><img class="logo" src="../icons/conda.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">コンダ</p>
       <p class="lead">Lệnh tạo hộp đồ riêng cho từng dự án, chọn được cả phiên bản Python và thư viện ngoài Python.</p>
-<p class="open-app"><a href="../#doc-conda">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-conda">Mở ga này trên bản đồ công nghệ</a> <a href="../en/conda.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Tạo môi trường, tải phiên bản Python tùy chọn và cài package đã biên dịch sẵn. Không chỉ cho Python: cài được cả R, CUDA, GDAL. Đây là lệnh bên trong Anaconda và Miniconda.</p>
       <section><h2>Lịch sử</h2><p>Công ty Continuum Analytics, nay là Anaconda, viết năm 2012 vì pip khi đó khó cài các gói khoa học có code C và Fortran. Sau này conda được tách thành dự án riêng, mã nguồn mở. Từ bản 23.10 năm 2023, nó dùng solver libmamba nên tìm phiên bản nhanh hơn nhiều.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng conda</a><p>Tạo môi trường, tìm và cài package; Chọn channel; Quay lại khi cài hỏng; Chạy trong script và CI</p></li></ol></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn conda khi">Cần CUDA, GDAL, R từ kho conda</td><td data-l="Chọn uv khi">Chỉ dùng package Python, cần nhanh và có lockfile</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng conda</h2>
-<section class="lesson"><h2>Tạo môi trường, tìm và cài package</h2><p>Chưa có lệnh <code>conda</code> thì cài Miniconda hoặc Miniforge trước. Tạo môi trường cho dự án, bật nó lên rồi mới cài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda create -n shop python=<i class="n">3.12</i>
+  <section class="lesson"><h2>Tạo môi trường, tìm và cài package</h2><p>Chưa có lệnh <code>conda</code> thì cài Miniconda hoặc Miniforge trước. Tạo môi trường cho dự án, bật nó lên rồi mới cài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>conda create -n shop python=<i class="n">3.12</i>
 conda activate shop
 conda search <i class="s">'numpy>=2'</i>
 conda install numpy pandas

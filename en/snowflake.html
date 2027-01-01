@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowflake | Tech map</title>
+  <meta name="description" content="A data store for the whole company, billed by compute time.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/snowflake.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/snowflake.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/snowflake.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Snowflake | Tech map">
+  <meta property="og:description" content="A data store for the whole company, billed by compute time.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/snowflake.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Snowflake</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Snowflake</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/snowflake-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スノーフレーク</p>
+      <p class="lead">A data store for the whole company, billed by compute time.</p>
+<p class="open-app"><a href="../?lang=en#doc-snowflake">Open this station on the tech map</a> <a href="../ga/snowflake.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A service for storing and analysing data in SQL, running on AWS, Azure or Google Cloud. Storage and computing are separate and can be switched on and off as needed.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Snowflake</a><p>Creating compute and a table; Loading files; Going back in time</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data is cut into small pieces that record each column's minimum and maximum, so queries skip the irrelevant ones. A warehouse here is a cluster of compute, not storage.</p></section>
+      <section><h2>In practice</h2><p>Set auto_suspend to 60 seconds on every warehouse and attach a resource monitor to stop overspending. Give each team its own role, and don't work as ACCOUNTADMIN.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies bringing data from many sources together for reports.</dd></div><div><dt>Avoid it when</dt><dd>Small projects with little data: DuckDB or PostgreSQL.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Each team gets its own compute, with no competition</li><li>Share data with other companies without copying</li><li>Restore a table to an earlier moment</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Forgetting to stop compute costs money</li><li>Closed source and tied to one vendor</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cloud data warehouse</dd></div><div><dt>License</dt><dd>Paid service</dd></div><div><dt>Technical keywords</dt><dd>virtual warehouse, credit, stage, COPY INTO, Snowpipe, Time Travel, micro-partition, role, Snowpark</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.snowflake.com" target="_blank" rel="noopener">docs.snowflake.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Snowflake when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="clickhouse.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>ClickHouse</span></a></th>
+        <td data-l="Pick Snowflake when">You want a full service shared by many teams</td><td data-l="Pick ClickHouse when">You need answers in milliseconds and can run it yourself</td></tr><tr><th scope="row"><a href="bigquery.html"><span class="code" aria-hidden="true">D<b>18</b></span><span>BigQuery</span></a></th>
+        <td data-l="Pick Snowflake when">You want it on more than one cloud</td><td data-l="Pick BigQuery when">You use Google Cloud or Google Analytics</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Snowflake</h2>
+  <section class="lesson"><h2>Creating compute and a table</h2><p>The compute sleeps after 60 idle seconds and wakes when a query arrives.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> WAREHOUSE report_wh
+  WAREHOUSE_SIZE = <i class="s">'XSMALL'</i>
+  AUTO_SUSPEND = <i class="n">60</i>
+  AUTO_RESUME = TRUE;
+<i class="k">CREATE</i> DATABASE shop;
+<i class="k">CREATE</i> <i class="k">TABLE</i> shop.public.orders (
+  id NUMBER, city STRING, total <i class="f">NUMBER</i>(<i class="n">10</i>, <i class="n">2</i>), created_at TIMESTAMP_NTZ
+);</code></pre></figure></section><section class="lesson"><h2>Loading files</h2><p>Put files on a stage, a holding area, then <code>COPY INTO</code> the table.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> STAGE shop.public.incoming;
+PUT file:/<i class="c">//tmp/orders.csv @shop.public.incoming;</i>
+<i class="k">COPY</i> <i class="k">INTO</i> shop.public.orders
+<i class="k">FROM</i> @shop.public.incoming
+FILE_FORMAT = (TYPE = CSV SKIP_HEADER = <i class="n">1</i>);</code></pre></figure></section><section class="lesson"><h2>Going back in time</h2><p>After a mistake, read the table as it was an hour ago, or bring back a dropped one.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="f">COUNT</i>(*) <i class="k">FROM</i> shop.public.orders AT (OFFSET => -<i class="n">3600</i>);
+DROP <i class="k">TABLE</i> shop.public.orders;
+UNDROP <i class="k">TABLE</i> shop.public.orders;</code></pre></figure></section>
+      <nav class="turn"><a href="bigquery.html">Previous station<b>BigQuery</b></a><a href="spark.html">Next station<b>Apache Spark</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redis | Tech map</title>
+  <meta name="description" content="A very fast short-term memory for things that are asked for often.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/redis.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/redis.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/redis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Redis | Tech map">
+  <meta property="og:description" content="A very fast short-term memory for things that are asked for often.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/redis.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Redis</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Redis</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/redis/redis-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">レディス</p>
+      <p class="lead">A very fast short-term memory for things that are asked for often.</p>
+<p class="open-app"><a href="../?lang=en#doc-redis">Open this station on the tech map</a> <a href="../ga/redis.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An in-memory key-value store with strings, hashes, lists, sets, sorted sets and streams. Commands run sequentially, so each is atomic. RDB and AOF persistence; Sentinel and Cluster for scaling.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Redis</a><p>Caching with expiry; Data types; Rate limits and locks; Memory and persistence</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data lives in RAM and commands execute one after another on a main thread, so each command is atomic. There are two kinds of persistence: RDB takes periodic snapshots, AOF logs each command. Keys with a TTL expire by themselves.</p></section>
+      <section><h2>In practice</h2><p>Full scans such as KEYS block every client; use SCAN. Set maxmemory and an eviction policy when caching. Many keys expiring together can cause a cache stampede, so add a random offset to TTLs.</p></section>
+      <section><h2>Example</h2><figure><figcaption>redis-cli</figcaption><pre tabindex="0"><code><i class="k">SET</i> user:<i class="n">42</i> <i class="s">"{...}"</i> EX <i class="n">300</i>
+GET user:<i class="n">42</i>
+INCR rate:<i class="n">203.0.113.7</i>
+EXPIRE rate:<i class="n">203.0.113.7</i> <i class="n">60</i> NX</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Caching, sessions, rate limiting, queues and leaderboards.</dd></div><div><dt>Avoid it when</dt><dd>A primary database needing durability and relational queries.</dd></div><div><dt>Note</dt><dd>Valkey: the open-source fork created after Redis changed its licence in 2024.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Sub-millisecond latency</li><li>Rich data structures with atomic commands</li><li>Built-in TTL, pub/sub and streams</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Capacity is bounded by RAM</li><li>O(N) commands block all clients</li><li>Recent writes can be lost on a crash</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>In-memory key-value store</dd></div><div><dt>License</dt><dd>RSALv2 / SSPLv1 / AGPLv3 (Redis 8+)</dd></div><div><dt>Technical keywords</dt><dd>cache-aside, TTL, eviction policy (LRU/LFU), RDB/AOF persistence, pub/sub, streams, sorted set, Redis Cluster</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://redis.io" target="_blank" rel="noopener">redis.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Redis</dt><dd><a href="valkey.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Redis to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+        <td data-l="Use Redis to">Keep cache, sessions and queues in RAM</td><td data-l="Use MongoDB to">Store long-lived data larger than RAM</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
+        <td data-l="Use Redis to">Cache data that is read often</td><td data-l="Use PostgreSQL to">Keep the main data safely</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Redis when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="valkey.html"><span class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></th>
+        <td data-l="Pick Redis when">You need the newest features and support from Redis</td><td data-l="Pick Valkey when">You need a BSD licence or use AWS or Google Cloud services</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+        <td data-l="Pick Redis when">You keep temporary in-memory data and use sorted sets or streams</td><td data-l="Pick DynamoDB when">You need durable storage that scales itself on AWS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Redis</h2>
+  <section class="lesson"><h2>Caching with expiry</h2><p>Always give cache entries an expiry. Cache-aside means reading Redis first, then the database on a miss, then writing back.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">function</i> <i class="f">getUser</i>(id) {
+  <i class="k">const</i> key = <i class="s">`user:${id}`</i>;
+  <i class="k">const</i> hit = <i class="k">await</i> redis.<i class="f">get</i>(key);
+  <i class="k">if</i> (hit) <i class="k">return</i> JSON.<i class="f">parse</i>(hit);
+  <i class="k">const</i> user = <i class="k">await</i> db.users.<i class="f">find</i>(id);
+  <i class="k">await</i> redis.<i class="f">set</i>(key, JSON.<i class="f">stringify</i>(user), { EX: <i class="n">300</i> });
+  <i class="k">return</i> user;
+}</code></pre></figure></section><section class="lesson"><h2>Data types</h2><p>Hashes suit objects, lists queues, sets unique items and sorted sets leaderboards. Each command is atomic, so counters stay right under concurrent writes.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>redis-cli HSET user:<i class="n">1</i> name <i class="t">An</i> city <i class="t">Hue</i>
+redis-cli INCR page:home:views
+redis-cli ZADD scores <i class="n">120</i> an <i class="n">95</i> binh
+redis-cli ZRANGE scores <i class="n">0</i> <i class="n">9</i> REV WITHSCORES</code></pre></figure></section><section class="lesson"><h2>Rate limits and locks</h2><p>Count per time window to limit requests. A <code>SET NX</code> lock needs an expiry and a random value, so only the holder can release it.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code><i class="k">const</i> key = <i class="s">`rate:${ip}:${Math.floor(Date.now() / 60000)}`</i>;
+<i class="k">const</i> [count] = <i class="k">await</i> redis.<i class="f">multi</i>().<i class="f">incr</i>(key).<i class="f">expire</i>(key, <i class="n">60</i>).<i class="f">exec</i>();
+<i class="k">if</i> (count > <i class="n">100</i>) <i class="k">return</i> res.<i class="f">status</i>(<i class="n">429</i>).<i class="f">end</i>();
+<i class="k">const</i> token = crypto.<i class="f">randomUUID</i>();
+<i class="k">const</i> locked = <i class="k">await</i> redis.<i class="f">set</i>(<i class="s">"lock:report"</i>, token, { NX: <i class="k">true</i>, PX: <i class="n">30000</i> });</code></pre></figure></section><section class="lesson"><h2>Memory and persistence</h2><p>Set <code>maxmemory</code> with an eviction policy, or Redis fails writes or gets killed when RAM runs out. AOF loses less data than RDB snapshots. Use <code>SCAN</code>, never <code>KEYS *</code>, in production.</p><figure><figcaption>Redis</figcaption><pre tabindex="0"><code>maxmemory 512mb
+maxmemory-policy allkeys-lru
+appendonly yes
+appendfsync everysec</code></pre></figure></section>
+      <nav class="turn"><a href="mongodb.html">Previous station<b>MongoDB</b></a><a href="valkey.html">Next station<b>Valkey</b></a></nav></div>
+</article>
+</body>
+</html>

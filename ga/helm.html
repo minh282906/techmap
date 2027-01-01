@@ -6,9 +6,11 @@
   <title>Helm | Bản đồ công nghệ</title>
   <meta name="description" content="Cài phần mềm lên Kubernetes bằng một lệnh thay vì viết cả chục file.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/helm.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/helm.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/helm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Helm">
+  <meta property="og:title" content="Helm | Bản đồ công nghệ">
   <meta property="og:description" content="Cài phần mềm lên Kubernetes bằng một lệnh thay vì viết cả chục file.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/helm.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Helm</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/helm/helm-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ヘルム</p>
       <p class="lead">Cài phần mềm lên Kubernetes bằng một lệnh thay vì viết cả chục file.</p>
-<p class="open-app"><a href="../#doc-helm">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-helm">Mở ga này trên bản đồ công nghệ</a> <a href="../en/helm.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Gói các file YAML của Kubernetes thành chart có tham số, cài bằng một lệnh. Mỗi lần cài hoặc nâng cấp là một revision, quay lại bản trước được. Chart chia sẻ qua OCI registry hoặc repository.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Helm</a><p>Cài một chart; Viết chart</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Helm trộn template với values để ra YAML rồi gửi cho API server. Trạng thái mỗi release lưu trong Secret của namespace. Khi upgrade, nó so bản cũ, bản mới và trạng thái thật trong cluster.</p></section>
@@ -42,7 +44,7 @@
         <td data-l="Dùng Helm để">Cài phần mềm vào cluster Kubernetes đã có</td><td data-l="Dùng Terraform để">Tạo chính cluster, mạng, database trên cloud</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Helm</h2>
-<section class="lesson"><h2>Cài một chart</h2><p><code>upgrade --install</code> chạy được cả lần đầu lẫn các lần sau, nên hợp với script và CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+  <section class="lesson"><h2>Cài một chart</h2><p><code>upgrade --install</code> chạy được cả lần đầu lẫn các lần sau, nên hợp với script và CI.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
 helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
   --namespace monitoring --create-namespace -f values.yaml

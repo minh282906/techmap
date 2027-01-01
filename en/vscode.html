@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS Code | Tech map</title>
+  <meta name="description" content="The most popular program for writing code: free, with an add-on for almost anything.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vscode.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vscode.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vscode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VS Code | Tech map">
+  <meta property="og:description" content="The most popular program for writing code: free, with an add-on for almost anything.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vscode.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">VS Code</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VS Code</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vscode/vscode-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブイエスコード</p>
+      <p class="lead">The most popular program for writing code: free, with an add-on for almost anything.</p>
+<p class="open-app"><a href="../?lang=en#doc-vscode">Open this station on the tech map</a> <a href="../ga/vscode.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A Monaco-based editor running on Electron. Extensions run in a separate process (the extension host), with language support over LSP and debugging over DAP. Remote Development over SSH, containers and WSL.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using VS Code</a><p>Shortcuts to know; Project settings; Debugging; Working remotely</p></li></ol></section>
+      <section><h2>How it works</h2><p>The main process manages windows, the renderer runs Monaco, and the extension host is a separate process so a hung extension can't take down the UI. Language features go through language servers over LSP. With Remote SSH, VS Code Server runs on the target while the UI stays local.</p></section>
+      <section><h2>In practice</h2><p>Commit .vscode/extensions.json and settings.json so the team shares its configuration. When the editor slows down, run Developer: Show Running Extensions or Extension Bisect. Keep Workspace Trust on; it stops tasks from running automatically in unknown repos.</p></section>
+      <section><h2>Example</h2><figure><figcaption>.vscode/settings.json</figcaption><pre tabindex="0"><code>{
+  <i class="s">"editor.formatOnSave"</i>: <i class="k">true</i>,
+  <i class="s">"files.eol"</i>: <i class="s">"\n"</i>,
+  <i class="s">"[python]"</i>: { <i class="s">"editor.defaultFormatter"</i>: <i class="s">"charliermarsh.ruff"</i> }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>The default editor for web, Python, Go, Rust and remote work.</dd></div><div><dt>Avoid it when</dt><dd>Deep refactoring of large Java or C# codebases: dedicated IDEs are stronger.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Largest extension marketplace</li><li>LSP and DAP for every language</li><li>Remote SSH, Dev Containers and WSL</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>High RAM use from Electron</li><li>Microsoft's build has telemetry and its own licence</li><li>Many extensions slow startup</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Source code editor (Electron)</dd></div><div><dt>License</dt><dd>MIT (source), Microsoft licence (official build)</dd></div><div><dt>Technical keywords</dt><dd>Monaco, extension host, LSP, DAP, Dev Containers, Remote SSH, tasks.json, launch.json</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a></dd></div><div><dt>Stations based on VS Code</dt><dd><a href="vscodium.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>02</b></span><span>VSCodium</span></a><a href="cursor.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a><a href="antigravity.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>26</b></span><span>Antigravity IDE</span></a><a href="devin.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>28</b></span><span>Devin Desktop</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VS Code when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vscodium.html"><span class="code" aria-hidden="true">E<b>02</b></span><span>VSCodium</span></a></th>
+        <td data-l="Pick VS Code when">You need Remote SSH, Dev Containers, Pylance or C# Dev Kit</td><td data-l="Pick VSCodium when">You want an MIT build with telemetry off and are fine with Open VSX</td></tr><tr><th scope="row"><a href="rscode.html"><span class="code" aria-hidden="true">E<b>03</b></span><span>RSCode</span></a></th>
+        <td data-l="Pick VS Code when">You need stability, AI, Remote and the full Marketplace</td><td data-l="Pick RSCode when">You want VS Code habits without Electron and accept a young project</td></tr><tr><th scope="row"><a href="zed.html"><span class="code" aria-hidden="true">E<b>04</b></span><span>Zed</span></a></th>
+        <td data-l="Pick VS Code when">You depend on extensions, multi-language debugging or notebooks</td><td data-l="Pick Zed when">You prioritise low typing latency, fast startup and live collaboration</td></tr><tr><th scope="row"><a href="sublime.html"><span class="code" aria-hidden="true">E<b>05</b></span><span>Sublime Text</span></a></th>
+        <td data-l="Pick VS Code when">You need a debugger, terminal and extensions in one window</td><td data-l="Pick Sublime Text when">You open huge files, have a weak machine, or just edit text fast</td></tr><tr><th scope="row"><a href="notepadpp.html"><span class="code" aria-hidden="true">E<b>06</b></span><span>Notepad++</span></a></th>
+        <td data-l="Pick VS Code when">You code whole projects and want completion and debugging</td><td data-l="Pick Notepad++ when">You just read logs or fix a few files on Windows</td></tr><tr><th scope="row"><a href="jetbrains.html"><span class="code" aria-hidden="true">E<b>07</b></span><span>JetBrains IDEs</span></a></th>
+        <td data-l="Pick VS Code when">You use many languages and want something free and lighter</td><td data-l="Pick JetBrains IDEs when">A large Java, Kotlin or C# codebase needs semantic refactoring</td></tr><tr><th scope="row"><a href="visual-studio.html"><span class="code" aria-hidden="true">E<b>08</b></span><span>Visual Studio</span></a></th>
+        <td data-l="Pick VS Code when">You write web, Python or Go code, or don't use Windows</td><td data-l="Pick Visual Studio when">You work on .NET Framework, WPF or Windows C++ and need its profiler and designers</td></tr><tr><th scope="row"><a href="xcode.html"><span class="code" aria-hidden="true">E<b>09</b></span><span>Xcode</span></a></th>
+        <td data-l="Pick VS Code when">You write server-side Swift or anything that isn't an Apple app</td><td data-l="Pick Xcode when">You need simulators, Instruments or Apple code signing</td></tr><tr><th scope="row"><a href="devcpp.html"><span class="code" aria-hidden="true">E<b>12</b></span><span>Dev-C++</span></a></th>
+        <td data-l="Pick VS Code when">You want a long-term tool and don't mind installing a compiler</td><td data-l="Pick Dev-C++ when">You are starting C/C++ and want it to run right after install</td></tr><tr><th scope="row"><a href="jupyter.html"><span class="code" aria-hidden="true">E<b>15</b></span><span>Jupyter</span></a></th>
+        <td data-l="Pick VS Code when">You have a multi-file project; it also opens notebooks through an extension</td><td data-l="Pick Jupyter when">You only need notebooks in a browser, or run on a server</td></tr><tr><th scope="row"><a href="rstudio.html"><span class="code" aria-hidden="true">E<b>16</b></span><span>RStudio</span></a></th>
+        <td data-l="Pick VS Code when">You use many languages and R is only one of them</td><td data-l="Pick RStudio when">R is your main work and you want it ready right after install</td></tr><tr><th scope="row"><a href="spyder.html"><span class="code" aria-hidden="true">E<b>17</b></span><span>Spyder</span></a></th>
+        <td data-l="Pick VS Code when">Projects with many files or languages, web work</td><td data-l="Pick Spyder when">Python calculations only, with variables and plots ready from the start</td></tr><tr><th scope="row"><a href="thonny.html"><span class="code" aria-hidden="true">E<b>18</b></span><span>Thonny</span></a></th>
+        <td data-l="Pick VS Code when">You build projects with many files and need Git and extensions</td><td data-l="Pick Thonny when">You are new to Python and want to type right after installing</td></tr><tr><th scope="row"><a href="neovim.html"><span class="code" aria-hidden="true">E<b>20</b></span><span>Neovim</span></a></th>
+        <td data-l="Pick VS Code when">You want something that works immediately with a graphical interface</td><td data-l="Pick Neovim when">You work over SSH, like modal editing and build your own setup</td></tr><tr><th scope="row"><a href="replit.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>24</b></span><span>Replit</span></a></th>
+        <td data-l="Pick VS Code when">Working locally on long projects</td><td data-l="Pick Replit when">Working on the web, weak machines, learning together</td></tr><tr><th scope="row"><a href="cursor.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></th>
+        <td data-l="Pick VS Code when">You want to choose your AI extension and keep Microsoft's own extensions</td><td data-l="Pick Cursor when">You want multi-line completion and an agent built deep into the editor</td></tr><tr><th scope="row"><a href="github-desktop.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>12</b></span><span>GitHub Desktop</span></a></th>
+        <td data-l="Pick VS Code when">You already code in VS Code and use its Git panel</td><td data-l="Pick GitHub Desktop when">Only version control</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using VS Code</h2>
+  <section class="lesson"><h2>Shortcuts to know</h2><p>The Command Palette reaches every command. On macOS use <code>Cmd</code> instead of <code>Ctrl</code>.</p><figure><figcaption>VS Code</figcaption><pre tabindex="0"><code>Ctrl+Shift+P   Command Palette      Ctrl+P         open a file
+F12            go to definition     Shift+F12      find references
+F2             rename symbol        Ctrl+.         quick fix
+Ctrl+D         select next match    Alt+Click      add a cursor
+Ctrl+`         terminal             Ctrl+Shift+F   search the project</code></pre></figure></section><section class="lesson"><h2>Project settings</h2><p>Commit <code>.vscode/settings.json</code> and <code>extensions.json</code> so the team shares formatting and gets the right extension suggestions.</p><figure><figcaption>VS Code</figcaption><pre tabindex="0"><code>{
+  <i class="s">"editor.formatOnSave"</i>: <i class="k">true</i>,
+  <i class="s">"editor.defaultFormatter"</i>: <i class="s">"esbenp.prettier-vscode"</i>,
+  <i class="s">"editor.codeActionsOnSave"</i>: { <i class="s">"source.fixAll.eslint"</i>: <i class="s">"explicit"</i> },
+  <i class="s">"[python]"</i>: { <i class="s">"editor.defaultFormatter"</i>: <i class="s">"charliermarsh.ruff"</i> },
+  <i class="s">"files.exclude"</i>: { <i class="s">"**/dist"</i>: <i class="k">true</i> }
+}</code></pre></figure></section><section class="lesson"><h2>Debugging</h2><p>Describe the launch in <code>launch.json</code> and press F5. Right-click a breakpoint to add a condition, or make it a logpoint that prints without editing code.</p><figure><figcaption>VS Code</figcaption><pre tabindex="0"><code>{
+  <i class="s">"version"</i>: <i class="s">"0.2.0"</i>,
+  <i class="s">"configurations"</i>: [
+    { <i class="s">"name"</i>: <i class="s">"Server"</i>, <i class="s">"type"</i>: <i class="s">"node"</i>, <i class="s">"request"</i>: <i class="s">"launch"</i>, <i class="s">"program"</i>: <i class="s">"${workspaceFolder}/server.js"</i>,
+      <i class="s">"envFile"</i>: <i class="s">"${workspaceFolder}/.env"</i>, <i class="s">"skipFiles"</i>: [<i class="s">"&lt;node_internals>/**"</i>] },
+    { <i class="s">"name"</i>: <i class="s">"Browser"</i>, <i class="s">"type"</i>: <i class="s">"chrome"</i>, <i class="s">"request"</i>: <i class="s">"launch"</i>, <i class="s">"url"</i>: <i class="s">"http://localhost:5173"</i> }
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Working remotely</h2><p>Remote SSH, WSL and Dev Containers run the backend on the target while the UI stays local. A Dev Container describes the environment in the repo, so newcomers can open it and run.</p><figure><figcaption>VS Code</figcaption><pre tabindex="0"><code>{
+  <i class="s">"name"</i>: <i class="s">"shop"</i>,
+  <i class="s">"image"</i>: <i class="s">"mcr.microsoft.com/devcontainers/typescript-node:22"</i>,
+  <i class="s">"forwardPorts"</i>: [<i class="n">3000</i>],
+  <i class="s">"postCreateCommand"</i>: <i class="s">"npm ci"</i>,
+  <i class="s">"customizations"</i>: { <i class="s">"vscode"</i>: { <i class="s">"extensions"</i>: [<i class="s">"dbaeumer.vscode-eslint"</i>] } }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="vscodium.html">Next station<b>VSCodium</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Alpine Linux | Bản đồ công nghệ</title>
   <meta name="description" content="Linux bé xíu, chỉ vài MB, để đóng gói app.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/alpine.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/alpine.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/alpine.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Alpine Linux">
+  <meta property="og:title" content="Alpine Linux | Bản đồ công nghệ">
   <meta property="og:description" content="Linux bé xíu, chỉ vài MB, để đóng gói app.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/alpine.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Alpine Linux</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/alpinelinux.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アルパインリナックス</p>
       <p class="lead">Linux bé xíu, chỉ vài MB, để đóng gói app.</p>
-<p class="open-app"><a href="../#doc-alpine">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-alpine">Mở ga này trên bản đồ công nghệ</a> <a href="../en/alpine.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Image container chỉ vài MB vì dùng musl và BusyBox thay cho bộ thư viện, công cụ quen thuộc. Mặc định ít thứ nên ít lỗ hổng phải vá.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Alpine</a><p>Vào thử; Image nhỏ cho app Go; Lỗi "not found" dù file có đó</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>BusyBox gộp hàng trăm lệnh Unix vào một file. musl là thư viện C nhỏ gọn, khác glibc ở vài chi tiết, nên chương trình biên dịch cho glibc không chạy thẳng được.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Alpine Linux khi">Chương trình một file, cần image thật nhỏ</td><td data-l="Chọn Debian khi">Cần tương thích rộng, nhiều thư viện C</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Alpine</h2>
-<section class="lesson"><h2>Vào thử</h2><p><code>--rm</code> xóa container khi thoát. <code>apk</code> là lệnh cài gói.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -it alpine:<i class="n">3.23</i> sh</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/alpine-release
+  <section class="lesson"><h2>Vào thử</h2><p><code>--rm</code> xóa container khi thoát. <code>apk</code> là lệnh cài gói.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -it alpine:<i class="n">3.23</i> sh</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cat /etc/alpine-release
 apk add --no-cache curl git
 apk info</code></pre></figure></section><section class="lesson"><h2>Image nhỏ cho app Go</h2><p>Dựng ở bước đầu, bước sau chỉ chép đúng một file. <code>CGO_ENABLED=0</code> để không cần thư viện C.</p><figure><figcaption>Alpine Linux</figcaption><pre tabindex="0"><code>FROM golang:1.26-alpine AS build
 WORKDIR /src

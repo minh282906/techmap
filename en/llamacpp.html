@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llama.cpp | Tech map</title>
+  <meta name="description" content="The engine that lets ordinary computers run AI. Ollama was built on it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/llamacpp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/llamacpp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/llamacpp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="llama.cpp | Tech map">
+  <meta property="og:description" content="The engine that lets ordinary computers run AI. Ollama was built on it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/llamacpp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">llama.cpp</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>llama.cpp</h1><img class="logo" src="../icons/llamacpp.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラマシーピーピー</p>
+      <p class="lead">The engine that lets ordinary computers run AI. Ollama was built on it.</p>
+<p class="open-app"><a href="../?lang=en#doc-llamacpp">Open this station on the tech map</a> <a href="../ga/llamacpp.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A C/C++ engine that runs on CPUs and on NVIDIA, AMD, Intel and Apple GPUs. It uses the GGUF format with many quantisation levels. Many local-model apps are built on it, and you can embed it directly in your own software.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using llama.cpp</a><p>A quick run; Estimating memory; Forcing valid JSON</p></li></ol></section>
+      <section><h2>How it works</h2><p>A GGUF file holds the weights, tokenizer and model details, and is mapped straight from disk into memory. You choose how many layers sit on the GPU; the rest runs on the CPU.</p></section>
+      <section><h2>In practice</h2><p>Pin one release when bundling it in an app, since options get renamed. Check the model's licence separately from the engine's. Download GGUF files only from sources you trust.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>llama serve -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Shipping a model inside a desktop app, or weak machines with no GPU.</dd></div><div><dt>Avoid it when</dt><dd>You only want a quick try: Ollama, LM Studio.</dd></div><div><dt>Note</dt><dd>Llama: Meta's model family. llama.cpp runs many other models.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs on a very wide range of hardware</li><li>Embeddable in apps, MIT licence</li><li>Fine control over memory and quantisation</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many options to learn</li><li>Changes very quickly</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>LLM inference engine (C/C++)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>GGUF, ggml, quantization, llama-server, GPU layers, KV cache, GBNF grammar, mmap</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">github.com/ggml-org/llama.cpp</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on llama.cpp</dt><dd><a href="ollama.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a><a href="lmstudio.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use llama.cpp to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="llama.html"><span class="code" aria-hidden="true">L<b>36</b></span><span>Llama</span></a></th>
+        <td data-l="Use llama.cpp to">Choosing the program that runs it</td><td data-l="Use Llama to">Choosing the model to run</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick llama.cpp when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ollama.html"><span class="code" aria-hidden="true">L<b>28</b></span><span>Ollama</span></a></th>
+        <td data-l="Pick llama.cpp when">You need to embed it in an app or tune memory and quantisation</td><td data-l="Pick Ollama when">You want to start at once with a ready model library</td></tr><tr><th scope="row"><a href="lmstudio.html"><span class="code" aria-hidden="true">L<b>29</b></span><span>LM Studio</span></a></th>
+        <td data-l="Pick llama.cpp when">You need open source, in scripts or inside your own app</td><td data-l="Pick LM Studio when">You like a graphical app and don't want to learn options</td></tr><tr><th scope="row"><a href="vllm.html"><span class="code" aria-hidden="true">L<b>31</b></span><span>vLLM</span></a></th>
+        <td data-l="Pick llama.cpp when">Weak or CPU-only machines, or bundling in a desktop app</td><td data-l="Pick vLLM when">GPU servers that need the highest throughput</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using llama.cpp</h2>
+  <section class="lesson"><h2>A quick run</h2><p><code>-hf</code> downloads a model straight from Hugging Face. The 0.8B one is small enough for a CPU. <code>serve</code> opens an OpenAI-compatible API with a chat page.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>llama cli -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF
+llama serve -hf ggml-org/<i class="t">Qwen3</i>.<i class="n">5</i>-<i class="n">0.</i>8B-GGUF --port <i class="n">8080</i></code></pre></figure></section><section class="lesson"><h2>Estimating memory</h2><p>Memory is roughly parameters times bits divided by 8, plus room for context. So 8 GB of VRAM suits an 8B model at 4 bits, while 284B belongs on a server.</p><figure><figcaption>llama.cpp</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">gigabytes</i>(billions, bits, overhead=<i class="n">1.2</i>):
+    <i class="k">return</i> billions * bits / <i class="n">8</i> * overhead
+<i class="k">for</i> name, billions <i class="k">in</i> [(<i class="s">"8B"</i>, <i class="n">8</i>), (<i class="s">"27B"</i>, <i class="n">27</i>), (<i class="s">"284B"</i>, <i class="n">284</i>)]:
+    <i class="f">print</i>(name, *(f<i class="s">"{bits}-bit: {gigabytes(billions, bits):.0f} GB"</i> <i class="k">for</i> bits <i class="k">in</i> (<i class="n">16</i>, <i class="n">8</i>, <i class="n">4</i>)), sep=<i class="s">"  "</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>8B  16-bit: 19 GB  8-bit: 10 GB  4-bit: 5 GB
+27B  16-bit: 65 GB  8-bit: 32 GB  4-bit: 16 GB
+284B  16-bit: 682 GB  8-bit: 341 GB  4-bit: 170 GB</samp></pre></figure></section><section class="lesson"><h2>Forcing valid JSON</h2><p>Small models often return broken JSON. With a schema, the engine only allows valid tokens, so the result always parses. You still have to check the content.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl http://localhost:<i class="n">8080</i>/v1/chat/completions \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d '{
+    <i class="s">"messages"</i>: [{<i class="s">"role"</i>: <i class="s">"user"</i>, <i class="s">"content"</i>: <i class="s">"Tokyo: country and population?"</i>}],
+    <i class="s">"response_format"</i>: {<i class="s">"type"</i>: <i class="s">"json_schema"</i>, <i class="s">"json_schema"</i>: {<i class="s">"name"</i>: <i class="s">"city"</i>, <i class="s">"schema"</i>: {
+      <i class="s">"type"</i>: <i class="s">"object"</i>,
+      <i class="s">"properties"</i>: {<i class="s">"country"</i>: {<i class="s">"type"</i>: <i class="s">"string"</i>}, <i class="s">"population"</i>: {<i class="s">"type"</i>: <i class="s">"integer"</i>}},
+      <i class="s">"required"</i>: [<i class="s">"country"</i>, <i class="s">"population"</i>]
+    }}}
+  }'</code></pre></figure></section>
+      <nav class="turn"><a href="lmstudio.html">Previous station<b>LM Studio</b></a><a href="vllm.html">Next station<b>vLLM</b></a></nav></div>
+</article>
+</body>
+</html>

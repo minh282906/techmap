@@ -6,9 +6,11 @@
   <title>Electron | Bản đồ công nghệ</title>
   <meta name="description" content="Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/electron.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/electron.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/electron.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Electron">
+  <meta property="og:title" content="Electron | Bản đồ công nghệ">
   <meta property="og:description" content="Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/electron.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Electron</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/electron/electron-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エレクトロン</p>
       <p class="lead">Biến một trang web thành phần mềm máy tính, VS Code làm bằng cách này.</p>
-<p class="open-app"><a href="../#doc-electron">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-electron">Mở ga này trên bản đồ công nghệ</a> <a href="../en/electron.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Main process chạy Node.js, mỗi cửa sổ là renderer Chromium cô lập, giao tiếp qua IPC và preload. Mỗi app đóng gói riêng một Chromium.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Electron</a><p>Main và renderer; IPC qua preload; Đóng gói</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Một main process chạy Node.js quản lý cửa sổ và truy cập hệ thống. Mỗi cửa sổ là một renderer process chạy Chromium. Hai bên liên lạc qua IPC, preload script là nơi mở ra một API nhỏ và an toàn cho giao diện.</p></section>
@@ -50,7 +52,7 @@ contextBridge.<i class="f">exposeInMainWorld</i>(<i class="s">"files"</i>, {
         <td data-l="Chọn Electron khi">Chỉ máy tính, viết web</td><td data-l="Chọn .NET MAUI khi">Cần cả điện thoại, viết C#</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Electron</h2>
-<section class="lesson"><h2>Main và renderer</h2><p>Main process chạy Node.js, tạo cửa sổ và gọi hệ điều hành. Renderer là trang web. Giữ <code>contextIsolation</code> bật và <code>nodeIntegration</code> tắt, đó là mặc định và là hàng rào chính.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="k">const</i> { app, <i class="t">BrowserWindow</i> } = <i class="f">require</i>(<i class="s">"electron"</i>);
+  <section class="lesson"><h2>Main và renderer</h2><p>Main process chạy Node.js, tạo cửa sổ và gọi hệ điều hành. Renderer là trang web. Giữ <code>contextIsolation</code> bật và <code>nodeIntegration</code> tắt, đó là mặc định và là hàng rào chính.</p><figure><figcaption>Electron</figcaption><pre tabindex="0"><code><i class="k">const</i> { app, <i class="t">BrowserWindow</i> } = <i class="f">require</i>(<i class="s">"electron"</i>);
 <i class="k">const</i> path = <i class="f">require</i>(<i class="s">"node:path"</i>);
 app.<i class="f">whenReady</i>().<i class="f">then</i>(() => {
   <i class="k">const</i> win = <i class="k">new</i> <i class="f">BrowserWindow</i>({

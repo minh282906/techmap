@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameMaker | Tech map</title>
+  <meta name="description" content="Make 2D games quickly with little code.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gamemaker.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gamemaker.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gamemaker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GameMaker | Tech map">
+  <meta property="og:description" content="Make 2D games quickly with little code.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gamemaker.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffa500">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-game">Game engines</a><span aria-current="page">GameMaker</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GameMaker</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/gamemaker.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゲームメーカー</p>
+      <p class="lead">Make 2D games quickly with little code.</p>
+<p class="open-app"><a href="../?lang=en#doc-gamemaker">Open this station on the tech map</a> <a href="../ga/gamemaker.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A 2D engine organised around rooms, objects and events. Programmed in GML or GML Visual. Used for Undertale and Hotline Miami.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GameMaker</a><p>Objects and events; Creating and reaching instances; Saving</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each object has events such as Create, Step and Draw run by the game loop. Rooms hold object instances on layers.</p></section>
+      <section><h2>In practice</h2><p>Multiply speeds by delta_time so they don't depend on FPS. Read the licence terms before selling or exporting to consoles.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>2D and pixel art games, and beginners.</dd></div><div><dt>Avoid it when</dt><dd>3D, or an open-source engine: Godot.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast 2D prototyping</li><li>Built-in sprite editor, collision and tilemaps</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Almost entirely 2D</li><li>GML isn't used elsewhere</li><li>Closed source</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>2D game engine</dd></div><div><dt>License</dt><dd>Proprietary (free for non-commercial use)</dd></div><div><dt>Technical keywords</dt><dd>GML, sprite, room, object event, 2D</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://gamemaker.io" target="_blank" rel="noopener">gamemaker.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GameMaker when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="unity.html"><span class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a></th>
+        <td data-l="Pick GameMaker when">You only make 2D games and want quick prototypes</td><td data-l="Pick Unity when">You need 3D or many mobile SDKs</td></tr><tr><th scope="row"><a href="godot.html"><span class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a></th>
+        <td data-l="Pick GameMaker when">You want a complete 2D workflow with a built-in sprite editor</td><td data-l="Pick Godot when">You want open source and a path to 3D</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GameMaker</h2>
+  <section class="lesson"><h2>Objects and events</h2><p>Objects have events: Create runs once, Step runs every frame and Draw renders. An instance is a copy of an object placed in a room.</p><figure><figcaption>GameMaker</figcaption><pre tabindex="0"><code><i class="c">// Create</i>
+spd = <i class="n">4</i>;
+hp = <i class="n">3</i>;
+<i class="c">// Step</i>
+<i class="k">var</i> h = <i class="f">keyboard_check</i>(vk_right) - <i class="f">keyboard_check</i>(vk_left);
+<i class="k">var</i> v = <i class="f">keyboard_check</i>(vk_down) - <i class="f">keyboard_check</i>(vk_up);
+<i class="k">if</i> (!<i class="f">place_meeting</i>(x + h * spd, y, obj_wall)) x += h * spd;
+<i class="k">if</i> (!<i class="f">place_meeting</i>(x, y + v * spd, obj_wall)) y += v * spd;</code></pre></figure></section><section class="lesson"><h2>Creating and reaching instances</h2><p><code>with</code> runs code in the context of every instance of an object. <code>other</code> is the colliding or calling instance.</p><figure><figcaption>GameMaker</figcaption><pre tabindex="0"><code><i class="k">var</i> b = <i class="f">instance_create_layer</i>(x, y, <i class="s">"Instances"</i>, obj_bullet);
+b.direction = <i class="f">point_direction</i>(x, y, mouse_x, mouse_y);
+b.speed = <i class="n">8</i>;
+<i class="k">with</i> (obj_enemy) {
+    <i class="k">if</i> (<i class="f">point_distance</i>(x, y, other.x, other.y) &lt; <i class="n">64</i>) hp -= <i class="n">1</i>;
+}</code></pre></figure></section><section class="lesson"><h2>Saving</h2><p>Collect data in a struct, turn it into JSON and write it to a file.</p><figure><figcaption>GameMaker</figcaption><pre tabindex="0"><code><i class="k">var</i> data = { level: global.level, hp: obj_player.hp };
+<i class="k">var</i> file = <i class="f">file_text_open_write</i>(<i class="s">"save.json"</i>);
+<i class="f">file_text_write_string</i>(file, <i class="f">json_stringify</i>(data));
+<i class="f">file_text_close</i>(file);</code></pre></figure></section>
+      <nav class="turn"><a href="godot.html">Previous station<b>Godot</b></a><a href="roblox.html">Next station<b>Roblox Studio</b></a></nav></div>
+</article>
+</body>
+</html>

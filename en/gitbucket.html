@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitBucket | Tech map</title>
+  <meta name="description" content="A small GitHub for your own network that is very easy to set up.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/gitbucket.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gitbucket.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gitbucket.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GitBucket | Tech map">
+  <meta property="og:description" content="A small GitHub for your own network that is very easy to set up.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/gitbucket.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">GitBucket</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitBucket</h1><img class="logo" src="https://cdn.jsdelivr.net/gh/gitbucket/gitbucket@4.48.0/src/main/webapp/assets/common/images/gitbucket.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ギットバケット</p>
+      <p class="lead">A small GitHub for your own network that is very easy to set up.</p>
+<p class="open-app"><a href="../?lang=en#doc-gitbucket">Open this station on the tech map</a> <a href="../ga/gitbucket.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Open-source Git hosting that runs on the JVM and ships as a single gitbucket.war file. Includes pull requests, issues, wiki, Git LFS, LDAP and a GitHub-compatible API.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GitBucket</a><p>Running the server; API and CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>A Scala web app started with java -jar gitbucket.war, on port 8080 by default. Repositories, settings and the H2 database live in ~/.gitbucket.</p></section>
+      <section><h2>In practice</h2><p>Change the default root/root password at once. Back up ~/.gitbucket before every upgrade, since some releases migrate the database heavily. Current versions need Java 17.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Internal servers that already run Java, and small teams wanting their own Git hosting.</dd></div><div><dt>Avoid it when</dt><dd>You need CI/CD and a registry in the same product: GitLab.</dd></div><div><dt>Note</dt><dd>Bitbucket: a similar name, but an unrelated Atlassian product.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Installs from one WAR file and only needs Java</li><li>GitHub-compatible API</li><li>Extensible through plugins</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No built-in CI/CD, so you connect Jenkins</li><li>Small community and ecosystem</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Self-hosted Git platform in Scala</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>gitbucket.war, JVM, H2, plugin, GitHub API compatibility, Git LFS, LDAP</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/gitbucket/gitbucket" target="_blank" rel="noopener">github.com/gitbucket/gitbucket</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GitBucket when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github.html"><span class="code" aria-hidden="true">C<b>02</b></span><span>GitHub</span></a></th>
+        <td data-l="Pick GitBucket when">Code must stay on an internal server but you still want a GitHub-style API</td><td data-l="Pick GitHub when">You don't want to run a server and need the community and Actions</td></tr><tr><th scope="row"><a href="gitlab.html"><span class="code" aria-hidden="true">C<b>03</b></span><span>GitLab</span></a></th>
+        <td data-l="Pick GitBucket when">You have a small server and only need Git, pull requests and issues</td><td data-l="Pick GitLab when">You need CI/CD, a registry and fine-grained permissions on a capable server</td></tr><tr><th scope="row"><a href="bitbucket.html"><span class="code" aria-hidden="true">C<b>04</b></span><span>Bitbucket</span></a></th>
+        <td data-l="Pick GitBucket when">You want something free, open source and self-hosted</td><td data-l="Pick Bitbucket when">Your team uses Jira and needs commercial support</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GitBucket</h2>
+  <section class="lesson"><h2>Running the server</h2><p>GitBucket is one WAR file and needs only Java. The first account is <code>root</code> with password <code>root</code>: change it right after signing in. Data sits in one folder, so back up that folder.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>java -jar gitbucket.war --port=<i class="n">8080</i> --gitbucket.home=/srv/gitbucket
+docker run -d -p <i class="n">8080</i>:<i class="n">8080</i> -v gitbucket:/gitbucket gitbucket/gitbucket</code></pre></figure></section><section class="lesson"><h2>API and CI</h2><p>The API follows GitHub's at <code>/api/v3</code>, so many tools work with it. There's no built-in CI, so a webhook to Jenkins is the usual setup.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -H <i class="s">"Authorization: token $TOKEN"</i> http://git.internal:<i class="n">8080</i>/api/v3/repos/an/shop
+git clone http://git.internal:<i class="n">8080</i>/git/an/shop.git</code></pre></figure></section>
+      <nav class="turn"><a href="bitbucket.html">Previous station<b>Bitbucket</b></a><a href="docker.html">Next station<b>Docker</b></a></nav></div>
+</article>
+</body>
+</html>

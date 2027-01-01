@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostHog | Tech map</title>
+  <meta name="description" content="Shows what visitors click and where they give up.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/posthog.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/posthog.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/posthog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="PostHog | Tech map">
+  <meta property="og:description" content="Shows what visitors click and where they give up.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/posthog.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">PostHog</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>PostHog</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/posthog.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポストホッグ</p>
+      <p class="lead">Shows what visitors click and where they give up.</p>
+<p class="open-app"><a href="../?lang=en#doc-posthog">Open this station on the tech map</a> <a href="../ga/posthog.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Event counts, funnels, session replay, feature flags and A/B tests in one place. Made for product people and developers.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using PostHog</a><p>Sending events; Turning on a feature for some users; Reading a funnel</p></li></ol></section>
+      <section><h2>How it works</h2><p>A library in your app sends events with a user ID, stored in ClickHouse so counting is very fast. At login, identify joins earlier activity to the account.</p></section>
+      <section><h2>In practice</h2><p>Name events in one consistent style. Mask input fields in session replay. Ask for consent where the law requires it. Clean up old feature flags.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Apps that need to know where users drop off.</dd></div><div><dt>Avoid it when</dt><dd>Only page views: Google Analytics or Plausible.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Many tools in one</li><li>Generous free plan</li><li>Open source, with EU hosting available</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>So many sections that it confuses at first</li><li>Self-hosting suits only small scale</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Product analytics platform</dd></div><div><dt>License</dt><dd>MIT (except the ee folder)</dd></div><div><dt>Technical keywords</dt><dd>event, funnel, retention, session replay, feature flag, experiment, autocapture, cohort, distinct ID</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://posthog.com/docs" target="_blank" rel="noopener">posthog.com/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick PostHog when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="google-analytics.html"><span class="code" aria-hidden="true">M<b>06</b></span><span>Google Analytics</span></a></th>
+        <td data-l="Pick PostHog when">Behaviour inside an app and feature flags</td><td data-l="Pick Google Analytics when">Where visitors come from, and ads</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Pick PostHog when">What users do</td><td data-l="Pick Sentry when">Where code breaks</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using PostHog</h2>
+  <section class="lesson"><h2>Sending events</h2><p>The project key may sit in the browser. Send a user ID, never passwords or card numbers.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> posthog <i class="k">from</i> <i class="s">"posthog-js"</i>;
+posthog.<i class="f">init</i>(<i class="s">"phc_your_project_key"</i>, {
+  api_host: <i class="s">"https://eu.i.posthog.com"</i>,
+  person_profiles: <i class="s">"identified_only"</i>,
+  session_recording: { maskAllInputs: <i class="k">true</i> },
+});
+posthog.<i class="f">identify</i>(<i class="s">"user_42"</i>);
+posthog.<i class="f">capture</i>(<i class="s">"order_completed"</i>, { items: <i class="n">3</i>, payment: <i class="s">"card"</i> });
+<i class="c">// on logout</i>
+posthog.<i class="f">reset</i>();</code></pre></figure></section><section class="lesson"><h2>Turning on a feature for some users</h2><p>Change the share in the dashboard without releasing again.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>posthog.<i class="f">onFeatureFlags</i>(() => {
+  <i class="k">if</i> (posthog.<i class="f">isFeatureEnabled</i>(<i class="s">"new-checkout"</i>)) {
+    <i class="f">showNewCheckout</i>();
+  } <i class="k">else</i> {
+    <i class="f">showOldCheckout</i>();
+  }
+});</code></pre></figure></section><section class="lesson"><h2>Reading a funnel</h2><p>Find the biggest drop, then watch replays of people who left there.</p><figure><figcaption>PostHog</figcaption><pre tabindex="0"><code>view_product      1000   100%
+add_to_cart        300    30%
+start_checkout     240    24%
+order_completed     60     6%   &lt;- 3 in 4 leave here: look at this step</code></pre></figure></section>
+      <nav class="turn"><a href="google-analytics.html">Previous station<b>Google Analytics</b></a><a href="opentelemetry.html">Next station<b>OpenTelemetry</b></a></nav></div>
+</article>
+</body>
+</html>

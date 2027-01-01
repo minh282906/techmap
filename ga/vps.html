@@ -6,9 +6,11 @@
   <title>VPS | Bản đồ công nghệ</title>
   <meta name="description" content="Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vps.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vps.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vps.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="VPS">
+  <meta property="og:title" content="VPS | Bản đồ công nghệ">
   <meta property="og:description" content="Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vps.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>VPS</h1><img class="logo" src="../icons/vps.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ブイピーエス</p>
       <p class="lead">Thuê một máy tính trên mạng chạy suốt ngày đêm, muốn cài gì cũng được.</p>
-<p class="open-app"><a href="../#doc-vps">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-vps">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vps.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Virtual machine trên hypervisor KVM với CPU, RAM, disk, IP công khai riêng. Tự quản lý OS, reverse proxy, TLS, firewall, backup, monitoring.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng VPS</a><p>Việc đầu tiên; Chạy app bằng systemd; Sao lưu và theo dõi</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hypervisor chia một máy vật lý thành nhiều máy ảo, mỗi máy có kernel, RAM và địa chỉ IP riêng. Bạn vào bằng SSH với quyền root. App chạy như một service của systemd, lắng nghe ở localhost và đứng sau Nginx hoặc Caddy.</p></section>
@@ -61,7 +63,7 @@
         <td data-l="Chọn VPS khi">Cần máy ổn định, giá cố định, có hỗ trợ</td><td data-l="Chọn Oracle Cloud khi">Thử nghiệm, học tập với máy miễn phí, chấp nhận có thể bị thu hồi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng VPS</h2>
-<section class="lesson"><h2>Việc đầu tiên</h2><p>Tạo user thường có sudo, đăng nhập bằng khóa, bật tường lửa và tự cập nhật bản vá. Mở cổng SSH trước khi bật tường lửa để không tự khóa mình ở ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adduser deploy &amp;&amp; usermod -aG sudo deploy
+  <section class="lesson"><h2>Việc đầu tiên</h2><p>Tạo user thường có sudo, đăng nhập bằng khóa, bật tường lửa và tự cập nhật bản vá. Mở cổng SSH trước khi bật tường lửa để không tự khóa mình ở ngoài.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>adduser deploy &amp;&amp; usermod -aG sudo deploy
 rsync --archive --chown=deploy:deploy ~/.ssh /home/deploy
 ufw allow <i class="t">OpenSSH</i> &amp;&amp; ufw allow <i class="n">80</i>,<i class="n">443</i>/tcp &amp;&amp; ufw enable
 apt install unattended-upgrades</code></pre></figure></section><section class="lesson"><h2>Chạy app bằng systemd</h2><p>systemd khởi động lại khi app chết và khi máy reboot. App nghe ở <code>127.0.0.1</code>, reverse proxy lo phần HTTPS.</p><figure><figcaption>VPS</figcaption><pre tabindex="0"><code><i class="c"># /etc/systemd/system/shop.service</i>

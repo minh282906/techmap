@@ -6,9 +6,11 @@
   <title>Django | Bản đồ công nghệ</title>
   <meta name="description" content="Làm web bằng Python, có sẵn trang quản trị và đăng nhập.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/django.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/django.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/django.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Django">
+  <meta property="og:title" content="Django | Bản đồ công nghệ">
   <meta property="og:description" content="Làm web bằng Python, có sẵn trang quản trị và đăng nhập.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/django.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Django</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/django/django-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジャンゴ</p>
       <p class="lead">Làm web bằng Python, có sẵn trang quản trị và đăng nhập.</p>
-<p class="open-app"><a href="../#doc-django">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-django">Mở ga này trên bản đồ công nghệ</a> <a href="../en/django.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Kiến trúc MTV, có sẵn ORM, migration, admin, auth, form và bảo vệ CSRF, XSS, SQL injection. Hỗ trợ WSGI và ASGI. API thường dùng cùng DRF.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Django</a><p>Model và migration; Truy vấn và N+1; View, form, admin</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đếm số truy vấn; Đọc rồi ghi lại; Quên kiểm tra chủ sở hữu; Trước khi đưa lên server</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Request đi qua chuỗi middleware, URLconf chọn view, view dùng ORM lấy dữ liệu rồi render template hoặc trả JSON. ORM lazy: truy vấn chỉ chạy khi bạn thật sự dùng kết quả. Migration ghi lại thay đổi schema thành file.</p></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Django khi">Web có tài khoản, dữ liệu, nhiều trang</td><td data-l="Chọn Streamlit khi">Công cụ nội bộ, làm trong một buổi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Django</h2>
-<section class="lesson"><h2>Model và migration</h2><p>Model là bảng, thuộc tính là cột. Sửa model xong thì tạo migration và commit file đó. <code>on_delete</code> bắt buộc với khóa ngoại.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Post</i>(models.<i class="t">Model</i>):
+  <section class="lesson"><h2>Model và migration</h2><p>Model là bảng, thuộc tính là cột. Sửa model xong thì tạo migration và commit file đó. <code>on_delete</code> bắt buộc với khóa ngoại.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="f">Post</i>(models.<i class="t">Model</i>):
     author = models.<i class="f">ForeignKey</i>(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name=<i class="s">"posts"</i>)
     title = models.<i class="f">CharField</i>(max_length=<i class="n">200</i>)
     published_at = models.<i class="f">DateTimeField</i>(null=<i class="k">True</i>, blank=<i class="k">True</i>, db_index=<i class="k">True</i>)
@@ -75,7 +77,7 @@ top = <i class="t">User</i>.objects.<i class="f">annotate</i>(n=<i class="f">Cou
     list_display = [<i class="s">"title"</i>, <i class="s">"author"</i>, <i class="s">"published_at"</i>]
     search_fields = [<i class="s">"title"</i>]</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Đếm số truy vấn</h2><p>Vòng lặp này trông vô hại, nhưng mỗi <code>book.author</code> là một lần hỏi database. 5 sách là 6 truy vấn, 1000 sách là 1001. Khi đọc view, tìm chỗ truy cập quan hệ bên trong vòng lặp hoặc template.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">names</i>(books):
+  <section class="lesson"><h2>Đếm số truy vấn</h2><p>Vòng lặp này trông vô hại, nhưng mỗi <code>book.author</code> là một lần hỏi database. 5 sách là 6 truy vấn, 1000 sách là 1001. Khi đọc view, tìm chỗ truy cập quan hệ bên trong vòng lặp hoặc template.</p><figure><figcaption>Django</figcaption><pre tabindex="0"><code><i class="k">def</i> <i class="f">names</i>(books):
     <i class="k">return</i> [f<i class="s">"{b.title}: {b.author.name}"</i> <i class="k">for</i> b <i class="k">in</i> books]
 <i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">all</i>())))
 <i class="f">print</i>(<i class="f">count</i>(lambda: <i class="f">names</i>(<i class="t">Book</i>.objects.<i class="f">select_related</i>(<i class="s">"author"</i>))))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>6

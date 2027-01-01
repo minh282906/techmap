@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot | Tech map</title>
+  <meta name="description" content="The Java base for large systems at companies and banks.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/spring-boot.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/spring-boot.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/spring-boot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Spring Boot | Tech map">
+  <meta property="og:description" content="The Java base for large systems at companies and banks.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/spring-boot.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Spring Boot</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Spring Boot</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/spring/spring-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スプリングブート</p>
+      <p class="lead">The Java base for large systems at companies and banks.</p>
+<p class="open-app"><a href="../?lang=en#doc-spring-boot">Open this station on the tech map</a> <a href="../ga/spring-boot.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An IoC container with auto-configuration, an embedded server and starter dependencies. Spring Data, Security, Cloud and Actuator cover most enterprise needs.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Spring Boot</a><p>REST and constructor injection; Data and transactions; Configuration and Actuator</p></li></ol></section>
+      <section><h2>How it works</h2><p>Spring creates and wires beans in an IoC container. Spring Boot adds auto-configuration: it sees a library on the classpath and configures it. Features such as @Transactional work through a proxy wrapped around the bean.</p></section>
+      <section><h2>In practice</h2><p>Because of that proxy, calling a @Transactional method from within the same class won't start a transaction. Watch for JPA's N+1 queries. Expose only the Actuator endpoints you need.</p></section>
+      <section><h2>Example</h2><figure><figcaption>UserController.java</figcaption><pre tabindex="0"><code>@<i class="t">RestController</i>
+@<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
+<i class="k">class</i> <i class="t">UserController</i> {
+    <i class="k">private</i> final <i class="t">UserRepository</i> repo;
+    <i class="f">UserController</i>(<i class="t">UserRepository</i> repo) { <i class="k">this</i>.repo = repo; }
+    @<i class="f">GetMapping</i>(<i class="s">"/{id}"</i>)
+    <i class="t">User</i> <i class="f">one</i>(@<i class="t">PathVariable</i> <i class="t">Long</i> id) {
+        <i class="k">return</i> repo.<i class="f">findById</i>(id).<i class="f">orElseThrow</i>();
+    }
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Transactional systems, enterprise microservices and complex integration.</dd></div><div><dt>Avoid it when</dt><dd>Small services that need instant startup.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The most complete enterprise ecosystem on the JVM</li><li>Mature transaction management and security</li><li>Actuator and Micrometer for observability</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slow startup and large footprint without a native image</li><li>Auto-configuration is hard to trace</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Application framework (Java)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>IoC container, dependency injection, auto-configuration, Spring MVC/WebFlux, JPA/Hibernate, Actuator, AOP</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">spring.io/projects/spring-boot</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="java.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a><a href="kotlin.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>43</b></span><span>Kotlin</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Spring Boot to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="tomcat.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>05</b></span><span>Apache Tomcat</span></a></th>
+        <td data-l="Use Spring Boot to">Write the app: routes, data, security</td><td data-l="Use Apache Tomcat to">Accept HTTP requests for the app, usually embedded</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Spring Boot when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ktor.html"><span class="code" aria-hidden="true">B<b>23</b></span><span>Ktor</span></a></th>
+        <td data-l="Pick Spring Boot when">You need security, data and messaging integrations built in</td><td data-l="Pick Ktor when">You write small Kotlin services with coroutines and little hidden configuration</td></tr><tr><th scope="row"><a href="dotnet.html"><span class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Pick Spring Boot when">You write Java or Kotlin for enterprise servers</td><td data-l="Pick .NET when">You write C# for web, desktop and mobile</td></tr><tr><th scope="row"><a href="aspnet.html"><span class="code" aria-hidden="true">B<b>25</b></span><span>ASP.NET Core</span></a></th>
+        <td data-l="Pick Spring Boot when">Your team uses Java or Kotlin on the JVM</td><td data-l="Pick ASP.NET Core when">Your team uses C#, Azure and Entity Framework Core</td></tr><tr><th scope="row"><a href="nestjs.html"><span class="code" aria-hidden="true">B<b>10</b></span><span>NestJS</span></a></th>
+        <td data-l="Pick Spring Boot when">You need the JVM ecosystem, complex transactions and multithreading</td><td data-l="Pick NestJS when">A TypeScript team wants Spring-like architecture</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Spring Boot</h2>
+  <section class="lesson"><h2>REST and constructor injection</h2><p>Take dependencies through the constructor so fields can be <code>final</code> and tests are easy. <code>@Valid</code> checks the body against annotations.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>record <i class="f">NewUser</i>(@<i class="t">Email</i> <i class="t">String</i> email, @<i class="f">Min</i>(<i class="n">13</i>) int age) {}
+@<i class="t">RestController</i>
+@<i class="f">RequestMapping</i>(<i class="s">"/users"</i>)
+<i class="k">class</i> <i class="t">UserController</i> {
+    <i class="k">private</i> final <i class="t">UserService</i> users;
+    <i class="f">UserController</i>(<i class="t">UserService</i> users) { <i class="k">this</i>.users = users; }
+    @<i class="f">GetMapping</i>(<i class="s">"/{id}"</i>)
+    <i class="t">User</i> <i class="f">find</i>(@<i class="t">PathVariable</i> long id) {
+        <i class="k">return</i> users.<i class="f">find</i>(id).<i class="f">orElseThrow</i>(() -> <i class="k">new</i> <i class="f">ResponseStatusException</i>(<i class="t">HttpStatus</i>.NOT_FOUND));
+    }
+    @<i class="t">PostMapping</i>
+    @<i class="f">ResponseStatus</i>(<i class="t">HttpStatus</i>.CREATED)
+    <i class="t">User</i> <i class="f">create</i>(@<i class="t">Valid</i> @<i class="t">RequestBody</i> <i class="t">NewUser</i> body) { <i class="k">return</i> users.<i class="f">create</i>(body); }
+}</code></pre></figure></section><section class="lesson"><h2>Data and transactions</h2><p>Spring Data derives queries from method names. <code>@Transactional</code> works through a proxy, so calling the method from inside the same class starts no transaction.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code><i class="k">interface</i> <i class="t">UserRepository</i> <i class="k">extends</i> <i class="t">JpaRepository</i>&lt;<i class="t">User</i>, <i class="t">Long</i>> {
+    <i class="t">Optional</i>&lt;<i class="t">User</i>> <i class="f">findByEmail</i>(<i class="t">String</i> email);
+    @<i class="f">Query</i>(<i class="s">"select u from User u join fetch u.orders where u.id = :id"</i>)
+    <i class="t">Optional</i>&lt;<i class="t">User</i>> <i class="f">withOrders</i>(long id);
+}
+@<i class="t">Service</i>
+<i class="k">class</i> <i class="t">TransferService</i> {
+    @<i class="t">Transactional</i>
+    <i class="k">public</i> <i class="k">void</i> <i class="f">transfer</i>(long <i class="k">from</i>, long to, <i class="t">BigDecimal</i> amount) { <i class="c">/* both or neither */</i> }
+}</code></pre></figure></section><section class="lesson"><h2>Configuration and Actuator</h2><p>Environment variables override <code>application.yml</code>. Actuator provides health checks and metrics; expose only the endpoints you need.</p><figure><figcaption>Spring Boot</figcaption><pre tabindex="0"><code>spring:
+  datasource:
+    url: ${DATABASE_URL}
+  threads:
+    virtual:
+      enabled: <i class="k">true</i>
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus</code></pre></figure></section>
+      <nav class="turn"><a href="sqlalchemy.html">Previous station<b>SQLAlchemy</b></a><a href="ktor.html">Next station<b>Ktor</b></a></nav></div>
+</article>
+</body>
+</html>

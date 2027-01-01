@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapier | Tech map</title>
+  <meta name="description" content="Set rules such as: when an email arrives, add it to a spreadsheet.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/zapier.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/zapier.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/zapier.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Zapier | Tech map">
+  <meta property="og:description" content="Set rules such as: when an email arrives, add it to a spreadsheet.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/zapier.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Zapier</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Zapier</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/zapier-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ザピアー</p>
+      <p class="lead">Set rules such as: when an email arrives, add it to a spreadsheet.</p>
+<p class="open-app"><a href="../?lang=en#doc-zapier">Open this station on the tech map</a> <a href="../ga/zapier.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A cloud service connecting more than 10,000 apps. A workflow is called a Zap: one event triggers it, then steps run in order. AI agents can use the same apps through MCP.</p>
+      <section><h2>History</h2><p>Founded in the US in 2011 by Wade Foster, Bryan Helmig and Mike Knoop. It was one of the first services to let non-programmers connect web apps.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Zapier</a><p>A first Zap; Estimating tasks; Adding a little code; Sending from your own app</p></li></ol></section>
+      <section><h2>How it works</h2><p>A trigger reports a new event, through a webhook or by checking the app regularly. Each action step that succeeds usually counts as one task. Later steps can use the results of earlier ones.</p></section>
+      <section><h2>In practice</h2><p>Add a Filter right after the trigger to avoid wasted tasks. Test with real data before turning it on. Avoid loops, where Zap A edits a sheet that starts Zap B, which edits the same sheet. Watch the monthly task count.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Zap</figcaption><pre tabindex="0"><code><i class="t">Trigger</i>  <i class="t">Google</i> <i class="t">Forms</i>: <i class="k">new</i> response
+<i class="t">Filter</i>   only <i class="k">if</i> rating <i class="k">is</i> <i class="n">3</i> <i class="k">or</i> lower
+<i class="t">Action</i>   <i class="t">Trello</i>: create a card
+<i class="t">Action</i>   <i class="t">Slack</i>: send a message</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Quickly connecting two or three popular apps without code.</dd></div><div><dt>Avoid it when</dt><dd>High volume and many branches: Make or n8n.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>A first workflow takes a few minutes</li><li>The most apps of the three</li><li>No server to look after</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Billed per task, so heavy use gets expensive</li><li>Less flexible for complex branches and loops</li><li>Cloud only</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Workflow automation platform (SaaS)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Zap, trigger, action, task, filter, path, webhook, MCP, no-code</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://help.zapier.com" target="_blank" rel="noopener">help.zapier.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Zapier when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="n8n.html"><span class="code" aria-hidden="true">B<b>33</b></span><span>n8n</span></a></th>
+        <td data-l="Pick Zapier when">Nobody writes code and you need a few apps connected fast</td><td data-l="Pick n8n when">You have a developer, run a lot and want to control costs</td></tr><tr><th scope="row"><a href="make.html"><span class="code" aria-hidden="true">B<b>34</b></span><span>Make</span></a></th>
+        <td data-l="Pick Zapier when">It is two or three steps in a row, or needs a rare app</td><td data-l="Pick Make when">The workflow branches and loops over lists</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Zapier</h2>
+  <section class="lesson"><h2>A first Zap</h2><p>Say it as one sentence before building: when this happens, do that. The clearer the sentence, the faster the build.</p><figure><figcaption>Zapier</figcaption><pre tabindex="0"><code><i class="t">When</i>   a <i class="k">new</i> response arrives <i class="k">in</i> <i class="t">Google</i> <i class="t">Forms</i>
+<i class="t">Only</i>   <i class="k">if</i> the rating <i class="k">is</i> <i class="n">3</i> <i class="k">or</i> lower
+<i class="t">Do</i>     create a <i class="t">Trello</i> card
+<i class="t">Then</i>   message the support channel <i class="k">in</i> <i class="t">Slack</i></code></pre></figure></section><section class="lesson"><h2>Estimating tasks</h2><p>Each completed action usually counts as one task; triggers and Filters don't. Work it out first to avoid a surprise bill.</p><figure><figcaption>Zapier</figcaption><pre tabindex="0"><code><i class="n">500</i> responses a month
+<i class="n">100</i> <i class="k">pass</i> the filter
+<i class="n">2</i> actions each
+= <i class="n">200</i> tasks a month
+without the filter: <i class="n">1</i>,<i class="n">000</i> tasks</code></pre></figure></section><section class="lesson"><h2>Adding a little code</h2><p>A Code by Zapier step gets its data in <code>inputData</code> and returns it in <code>output</code>. All inputs are text. Longer code belongs in a backend.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="c">// Code by Zapier, JavaScript</i>
+<i class="k">const</i> total = <i class="f">Number</i>(inputData.total);
+output = { label: total > <i class="n">1000000</i> ? <i class="s">"VIP"</i> : <i class="s">"Standard"</i> };</code></pre></figure></section><section class="lesson"><h2>Sending from your own app</h2><p>Webhooks by Zapier gives you an address your app can send data to. Treat it like a password, since anyone who has it can post.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl -X POST <i class="s">"$ZAPIER_HOOK_URL"</i> \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d <i class="s">'{"customer": "An", "total": 1500000}'</i></code></pre></figure></section>
+      <nav class="turn"><a href="make.html">Previous station<b>Make</b></a><a href="keycloak.html">Next station<b>Keycloak</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Vite | Bản đồ công nghệ</title>
   <meta name="description" content="Chạy thử web lúc đang viết, sửa là thấy ngay, rồi đóng gói để đăng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/vite.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vite.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vite.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Vite">
+  <meta property="og:title" content="Vite | Bản đồ công nghệ">
   <meta property="og:description" content="Chạy thử web lúc đang viết, sửa là thấy ngay, rồi đóng gói để đăng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/vite.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Vite</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vitejs/vitejs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ヴィート</p>
       <p class="lead">Chạy thử web lúc đang viết, sửa là thấy ngay, rồi đóng gói để đăng.</p>
-<p class="open-app"><a href="../#doc-vite">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-vite">Mở ga này trên bản đồ công nghệ</a> <a href="../en/vite.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dev server phục vụ native ESM với HMR gần như tức thì, build production bằng bundler Rust Rolldown từ bản 8. Plugin tương thích phần lớn API của Rollup.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Vite</a><p>Dev và build; Cấu hình; Biến môi trường và tài nguyên</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Ở dev, trình duyệt import từng module, Vite chỉ transform file được yêu cầu. Dependency được pre-bundle và cache. Khi sửa file, HMR chỉ thay module liên quan.</p></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn Vite khi">Build ứng dụng web, cần dev server</td><td data-l="Chọn Rollup khi">Build thư viện, muốn kiểm soát kỹ định dạng output</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Vite</h2>
-<section class="lesson"><h2>Dev và build</h2><p>Lúc dev, Vite đưa thẳng ES module cho trình duyệt nên khởi động nhanh. Vite không kiểm tra kiểu TypeScript, phải chạy <code>tsc</code> riêng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create vite@latest shop <i class="c">-- --template react-ts</i>
+  <section class="lesson"><h2>Dev và build</h2><p>Lúc dev, Vite đưa thẳng ES module cho trình duyệt nên khởi động nhanh. Vite không kiểm tra kiểu TypeScript, phải chạy <code>tsc</code> riêng.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create vite@latest shop <i class="c">-- --template react-ts</i>
 npm run dev
 npx tsc --noEmit &amp;&amp; npx vite build
 npx vite preview</code></pre></figure></section><section class="lesson"><h2>Cấu hình</h2><p><code>server.proxy</code> chuyển request API sang backend để khỏi vướng CORS khi dev. <code>base</code> cần đặt khi web nằm trong thư mục con.</p><figure><figcaption>Vite</figcaption><pre tabindex="0"><code><i class="k">import</i> { defineConfig } <i class="k">from</i> <i class="s">"vite"</i>;

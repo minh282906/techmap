@@ -6,9 +6,11 @@
   <title>AI SDK | Bản đồ công nghệ</title>
   <meta name="description" content="Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/ai-sdk.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ai-sdk.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ai-sdk.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="AI SDK">
+  <meta property="og:title" content="AI SDK | Bản đồ công nghệ">
   <meta property="og:description" content="Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/ai-sdk.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>AI SDK</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/vercel.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エーアイ・エスディーケー</p>
       <p class="lead">Bộ code có sẵn để thêm AI như ChatGPT, Claude vào trang web của bạn.</p>
-<p class="open-app"><a href="../#doc-ai-sdk">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-ai-sdk">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ai-sdk.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Một cách viết chung để gọi model của nhiều hãng: sinh chữ, trả JSON đúng schema, gọi tool, chạy agent. Có sẵn phần hiện câu trả lời dần ra màn hình cho React, Vue, Svelte, Angular.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng AI SDK</a><p>Gọi model; Hiện chữ dần; Lấy JSON đúng schema; Agent có giới hạn và bước duyệt</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi hãng có một gói riêng như @ai-sdk/anthropic, đổi lời gọi chung thành đúng API của hãng đó. Khi có tool, thư viện tự lặp: chạy tool, gửi kết quả lại cho model, tới khi trả lời xong hoặc chạm giới hạn số bước.</p></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn AI SDK khi">Muốn đổi qua lại giữa nhiều hãng, có sẵn phần giao diện</td><td data-l="Chọn Claude API khi">Chỉ dùng Claude, cần tính năng mới ngay khi ra</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng AI SDK</h2>
-<section class="lesson"><h2>Gọi model</h2><p>Cài gói <code>ai</code> và gói của hãng. API key đọc từ biến môi trường <code>ANTHROPIC_API_KEY</code>. Muốn đổi hãng thì đổi gói và dòng <code>model</code>, phần còn lại giữ nguyên.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="c">// npm install ai @ai-sdk/anthropic</i>
+  <section class="lesson"><h2>Gọi model</h2><p>Cài gói <code>ai</code> và gói của hãng. API key đọc từ biến môi trường <code>ANTHROPIC_API_KEY</code>. Muốn đổi hãng thì đổi gói và dòng <code>model</code>, phần còn lại giữ nguyên.</p><figure><figcaption>AI SDK</figcaption><pre tabindex="0"><code><i class="c">// npm install ai @ai-sdk/anthropic</i>
 <i class="k">import</i> { generateText } <i class="k">from</i> <i class="s">"ai"</i>;
 <i class="k">import</i> { anthropic } <i class="k">from</i> <i class="s">"@ai-sdk/anthropic"</i>;
 <i class="k">const</i> { text } = <i class="k">await</i> <i class="f">generateText</i>({

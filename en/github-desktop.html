@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Desktop | Tech map</title>
+  <meta name="description" content="Git with buttons.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/github-desktop.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-desktop.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-desktop.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GitHub Desktop | Tech map">
+  <meta property="og:description" content="Git with buttons.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/github-desktop.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">GitHub Desktop</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitHub Desktop</h1></div>
+      <p class="kana" lang="ja">ギットハブデスクトップ</p>
+      <p class="lead">Git with buttons.</p>
+<p class="open-app"><a href="../?lang=en#doc-github-desktop">Open this station on the tech map</a> <a href="../ga/github-desktop.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A free app for Windows and macOS. See which files changed, pick single lines to commit, create branches and push to GitHub with buttons.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GitHub Desktop</a><p>From opening to pushing; When two people edit the same place; Undoing safely</p></li></ol></section>
+      <section><h2>How it works</h2><p>The app ships with Git and runs git commands for you, so you can use the terminal on the same folder too. It is written in TypeScript on Electron.</p></section>
+      <section><h2>In practice</h2><p>Press Fetch before you start. Read the changes and untick stray lines before committing. If you slip, History has Revert, which adds an opposite commit and loses nothing.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning Git, writers and designers.</dd></div><div><dt>Avoid it when</dt><dd>Complex rebases or hunting a bad commit: git in the terminal.</dd></div><div><dt>Note</dt><dd>Similar: GitKraken, Sourcetree, Fork and the Source Control panel in VS Code.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Good for beginners and non-programmers</li><li>Shows changes before you commit</li><li>Opens repos from outside GitHub too</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No official Linux version</li><li>Lacks advanced Git commands</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Git graphical client</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>commit, branch, push, pull, fetch, stash, diff, history, merge conflict, clone, Electron</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.github.com/desktop" target="_blank" rel="noopener">docs.github.com/desktop</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GitHub Desktop when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-cli.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>24</b></span><span>GitHub CLI</span></a></th>
+        <td data-l="Pick GitHub Desktop when">You prefer clicking and seeing changes</td><td data-l="Pick GitHub CLI when">You type commands and write scripts</td></tr><tr><th scope="row"><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></th>
+        <td data-l="Pick GitHub Desktop when">Only version control</td><td data-l="Pick VS Code when">You already code in VS Code and use its Git panel</td></tr><tr><th scope="row"><a href="git.html"><span class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></th>
+        <td data-l="Pick GitHub Desktop when">Learning, and seeing changes</td><td data-l="Pick Git when">Every command, and servers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GitHub Desktop</h2>
+  <section class="lesson"><h2>From opening to pushing</h2><p>The git command is shown in brackets.</p><figure><figcaption>GitHub Desktop</figcaption><pre tabindex="0"><code>1. File > Clone repository          (git clone)
+2. Current branch > New branch      (git switch -c)
+3. Edit files in your editor
+4. Changes tab: tick what belongs   (git add)
+5. Write a summary, press Commit    (git commit)
+6. Publish branch / Push origin     (git push)
+7. Preview Pull Request</code></pre></figure></section><section class="lesson"><h2>When two people edit the same place</h2><p>Open the file, keep the right part and delete the three marker lines.</p><figure><figcaption>GitHub Desktop</figcaption><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+price = 90
+=======
+price = 95
+>>>>>>> new-price</code></pre></figure></section><section class="lesson"><h2>Undoing safely</h2><p>It depends on whether the commit was pushed.</p><figure><figcaption>GitHub Desktop</figcaption><pre tabindex="0"><code>Not committed yet     right-click the file > Discard changes (goes to the trash)
+Committed, not pushed Undo, at the bottom of the Changes tab
+Already pushed        History > right-click > Revert changes in commit</code></pre></figure></section>
+      <nav class="turn"><a href="kubernetes.html">Previous station<b>Kubernetes (K8s)</b></a><a href="github-actions.html">Next station<b>GitHub Actions</b></a></nav></div>
+</article>
+</body>
+</html>

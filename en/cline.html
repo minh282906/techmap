@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cline | Tech map</title>
+  <meta name="description" content="AI that edits code in VS Code and asks before each step.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/cline.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cline.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Cline | Tech map">
+  <meta property="og:description" content="AI that edits code in VS Code and asks before each step.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/cline.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Cline</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Cline</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/cline.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クライン</p>
+      <p class="lead">AI that edits code in VS Code and asks before each step.</p>
+<p class="open-app"><a href="../?lang=en#doc-cline">Open this station on the tech map</a> <a href="../ga/cline.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An extension for VS Code and JetBrains, with a CLI, a desktop app and an SDK too. Plan mode works out the approach and Act mode makes the changes. By default it asks before every edit and command. Choose models from many providers or run local ones.</p>
+      <section><h2>History</h2><p>Released in 2024 as Claude Dev. In December 2026 it announced it was joining Replit, and the open-source tools keep working.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Cline</a><p>Plan first, then act; Conventions in .clinerules; Going back after a mistake; In the terminal</p></li></ol></section>
+      <section><h2>How it works</h2><p>The extension, CLI and desktop app share one agent core. It reads the project structure, proposes each change, waits for approval, then watches linter and compiler errors and keeps fixing. Checkpoints save file state so you can go back.</p></section>
+      <section><h2>In practice</h2><p>Work out the approach in Plan mode first. Put project conventions in .clinerules. Turn on auto-approve only on a clean git branch, and set a spending limit with your model provider.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>cline -p <i class="s">"design the migration plan"</i>
+git diff | cline <i class="s">"review these changes"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>You want an agent inside VS Code without being tied to one model vendor.</dd></div><div><dt>Avoid it when</dt><dd>You mainly want completion as you type: GitHub Copilot, Cursor.</dd></div><div><dt>Note</dt><dd>Cline: an extension for your current editor. Cursor: a separate editor.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Your choice of model provider, local models included</li><li>Approves step by step, with diffs in the editor</li><li>Checkpoints to go back to before a change</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Pay-per-token, so long jobs can get expensive</li><li>Approving each step is slow; auto-approve is risky</li><li>Cline credits and ClinePass end on January 15, 2027, so you must connect another provider</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI coding agent (IDE extension, CLI, SDK)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Plan mode, Act mode, auto-approve, checkpoint, .clinerules, MCP, headless mode</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.cline.bot/" target="_blank" rel="noopener">docs.cline.bot/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Cline when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cursor.html"><span class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></th>
+        <td data-l="Pick Cline when">You keep VS Code or JetBrains and pick the model vendor</td><td data-l="Pick Cursor when">You want completion and an agent in a dedicated editor</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Cline when">You approve each change as a diff in the editor</td><td data-l="Pick OpenCode when">You mostly work in the terminal</td></tr><tr><th scope="row"><a href="copilot.html"><span class="code" aria-hidden="true">V<b>15</b></span><span>GitHub Copilot</span></a></th>
+        <td data-l="Pick Cline when">You want an open-source agent with your own API key or local models</td><td data-l="Pick GitHub Copilot when">You want completion, a monthly plan and pull request integration</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Cline</h2>
+  <section class="lesson"><h2>Plan first, then act</h2><p>In Plan mode Cline reads code and asks questions without editing. Once you agree, switch to Act mode. Each edit appears as a diff for you to approve.</p><figure><figcaption>Cline</figcaption><pre tabindex="0"><code>Plan: Customers want to pay with a gift card.
+      Read the checkout code and list what has to change.
+      Ask me about anything unclear.
+Act:  Go ahead with steps 1 and 2 only.</code></pre></figure></section><section class="lesson"><h2>Conventions in .clinerules</h2><p>The extension and the CLI both read this file. Record only what the code doesn't show.</p><figure><figcaption>Cline</figcaption><pre tabindex="0"><code># Shop
+- Run npm test before saying a task is done.
+- Prices are stored in cents, never as decimals.
+- Do not edit files in migrations/.</code></pre></figure></section><section class="lesson"><h2>Going back after a mistake</h2><p>Checkpoints put files back while keeping the conversation. Still work on a separate git branch: a checkpoint can't undo outside effects such as deleted data.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c gift-card
+git status            <i class="c"># start from a clean tree</i>
+git diff main         <i class="c"># read everything before merging</i></code></pre></figure></section><section class="lesson"><h2>In the terminal</h2><p>The CLI works in scripts. JSON output has many events, and the final answer is in <code>run_result</code>. With auto-approve it edits files and runs commands without asking.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm i -g cline
+cline auth
+git diff | cline <i class="s">"review these changes"</i>
+cline --json <i class="s">"summarize this changelog"</i> | jq -r <i class="s">'select(.type == "run_result") | .text'</i></code></pre></figure></section>
+      <nav class="turn"><a href="devin.html">Previous station<b>Devin Desktop</b></a></nav></div>
+</article>
+</body>
+</html>

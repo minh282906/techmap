@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fish | Tech map</title>
+  <meta name="description" content="A command line that guesses what you are about to type.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/fish.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fish.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fish.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="fish | Tech map">
+  <meta property="og:description" content="A command line that guesses what you are about to type.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/fish.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">fish</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>fish</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/fishshell.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">フィッシュ</p>
+      <p class="lead">A command line that guesses what you are about to type.</p>
+<p class="open-app"><a href="../?lang=en#doc-fish">Open this station on the tech map</a> <a href="../ga/fish.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Suggests commands from your history as you type, colours mistakes and knows each command's options. Useful right after install. Version 4 was rewritten in Rust.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using fish</a><p>Keys worth knowing; Variables, functions, abbreviations; Where it differs from Bash</p></li></ol></section>
+      <section><h2>How it works</h2><p>fish reads the manual pages on your machine to build option suggestions. Variables set with set -U are remembered in every window, even after a restart.</p></section>
+      <section><h2>In practice</h2><p>Keep Bash or Zsh as your login shell and just open fish in the terminal, so system scripts keep working. For a Bash command, use bash -c. Prefer abbr to alias, since it shows the full command.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Everyday typing on your own machine.</dd></div><div><dt>Avoid it when</dt><dd>Scripts for servers and CI: write them in Bash.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Suggestions and colours built in</li><li>Cleaner script syntax than Bash</li><li>Settings through an included web page</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Can't run Bash scripts directly</li><li>Commands copied from the web may need edits</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Interactive Unix shell</dd></div><div><dt>License</dt><dd>GPL-2.0</dd></div><div><dt>Technical keywords</dt><dd>autosuggestion, abbreviation, function, fish_config, config.fish, universal variable, completion, Fisher</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://fishshell.com/docs/current/" target="_blank" rel="noopener">fishshell.com/docs/current/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick fish when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="bash.html"><span class="code" aria-hidden="true">S<b>01</b></span><span>Bash</span></a></th>
+        <td data-l="Pick fish when">Everyday typing</td><td data-l="Pick Bash when">Scripts that run on any machine</td></tr><tr><th scope="row"><a href="zsh.html"><span class="code" aria-hidden="true">S<b>02</b></span><span>Zsh</span></a></th>
+        <td data-l="Pick fish when">You want it ready with no setup</td><td data-l="Pick Zsh when">You want something close to Bash with many plugins</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using fish</h2>
+  <section class="lesson"><h2>Keys worth knowing</h2><p>The faded text is a suggestion from your history.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code>Right arrow     accept the whole suggestion
+Alt + Right     accept one word
+Tab             list options for this command
+Up arrow        search history for what you typed
+Alt + H         open the manual page</code></pre></figure></section><section class="lesson"><h2>Variables, functions, abbreviations</h2><p>Assign with <code>set</code>, not <code>=</code>. Blocks close with <code>end</code>.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code>set -gx EDITOR nvim
+fish_add_path ~/.local/bin
+abbr --add gs git status
+function mkcd
+    mkdir -p $argv[1]; and cd $argv[1]
+end
+funcsave mkcd</code></pre></figure></section><section class="lesson"><h2>Where it differs from Bash</h2><p>The three most common snags when copying commands.</p><figure><figcaption>fish</figcaption><pre tabindex="0"><code># Bash
+export NAME=An
+for f in *.txt; do echo "$f"; done
+# fish
+set -gx NAME An
+for f in *.txt; echo $f; end
+# run a Bash line as it is
+bash -c 'source env.sh &amp;&amp; ./start.sh'</code></pre></figure></section>
+      <nav class="turn"><a href="msys2.html">Previous station<b>MSYS2</b></a><a href="fzf.html">Next station<b>fzf</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>GCC | Bản đồ công nghệ</title>
   <meta name="description" content="Máy dịch code C thành chương trình.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/gcc.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/gcc.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/gcc.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="GCC">
+  <meta property="og:title" content="GCC | Bản đồ công nghệ">
   <meta property="og:description" content="Máy dịch code C thành chương trình.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/gcc.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>GCC</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/gcc/gcc-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジーシーシー</p>
       <p class="lead">Máy dịch code C thành chương trình.</p>
-<p class="open-app"><a href="../#doc-gcc">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-gcc">Mở ga này trên bản đồ công nghệ</a> <a href="../en/gcc.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Dịch code C, C++, Fortran thành chương trình chạy được. Có sẵn hoặc cài một lệnh trên Linux, Windows thì lấy qua MSYS2. Nhân Linux được biên dịch bằng GCC.</p>
       <section><h2>Lịch sử</h2><p>Richard Stallman phát hành năm 1987 với tên GNU C Compiler. Sau thêm nhiều ngôn ngữ nên đổi nghĩa thành GNU Compiler Collection.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng GCC</a><p>Biên dịch và chạy; Xem từng bước; Bắt lỗi bộ nhớ</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn GCC khi">Trình biên dịch</td><td data-l="Chọn MSYS2 khi">Nơi tải trình biên dịch về Windows</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng GCC</h2>
-<section class="lesson"><h2>Biên dịch và chạy</h2><p><code>-o</code> đặt tên file ra. Không có thì tên là <code>a.out</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -<i class="t">Wall</i> -<i class="t">Wextra</i> -g main.c -o main
+  <section class="lesson"><h2>Biên dịch và chạy</h2><p><code>-o</code> đặt tên file ra. Không có thì tên là <code>a.out</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -<i class="t">Wall</i> -<i class="t">Wextra</i> -g main.c -o main
 ./main
 g++ -std=c++<i class="n">20</i> -<i class="t">Wall</i> main.cpp -o main</code></pre></figure></section><section class="lesson"><h2>Xem từng bước</h2><p>Dừng lại ở từng chặng để hiểu chuyện gì xảy ra.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gcc -E main.c -o main.i    <i class="c"># after #include and #define</i>
 gcc -S main.c -o main.s    <i class="c"># assembly</i>

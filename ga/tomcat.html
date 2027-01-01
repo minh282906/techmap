@@ -6,9 +6,11 @@
   <title>Apache Tomcat | Bản đồ công nghệ</title>
   <meta name="description" content="Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/tomcat.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tomcat.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tomcat.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Apache Tomcat">
+  <meta property="og:title" content="Apache Tomcat | Bản đồ công nghệ">
   <meta property="og:description" content="Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/tomcat.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Apache Tomcat</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tomcat/tomcat-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">トムキャット</p>
       <p class="lead">Nơi chạy các trang web viết bằng Java: nhận yêu cầu, chạy code Java, trả kết quả.</p>
-<p class="open-app"><a href="../#doc-tomcat">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-tomcat">Mở ga này trên bản đồ công nghệ</a> <a href="../en/tomcat.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Nhận request HTTP rồi gọi code Java (Servlet, JSP) xử lý và trả kết quả. Triển khai bằng file .war. Spring Boot nhúng sẵn Tomcat, nên nhiều app Java đang dùng nó mà không cần cài riêng.</p>
       <section><h2>Lịch sử</h2><p>James Duncan Davidson viết tại Sun Microsystems từ cuối năm 1998 làm bản mẫu cho chuẩn Servlet. Sun tặng code cho Apache Software Foundation năm 1999, bản Apache Tomcat đầu tiên mang số 3.0. Từ Tomcat 10, tên gói đổi từ javax sang jakarta vì Java EE được chuyển cho Eclipse Foundation và đổi tên thành Jakarta EE.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Tomcat</a><p>Một servlet nhỏ; Triển khai file .war; Đặt sau Apache HTTP Server hoặc Nginx; Tomcat nhúng trong Spring Boot</p></li></ol></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Apache Tomcat khi">App Java</td><td data-l="Chọn Gunicorn khi">App Python</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Tomcat</h2>
-<section class="lesson"><h2>Một servlet nhỏ</h2><p>Servlet là class nhận request và viết phản hồi. Tomcat đọc <code>@WebServlet</code> để biết đường dẫn nào gọi class nào. Tomcat 9 trở về trước dùng <code>javax.servlet</code> thay cho <code>jakarta.servlet</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code><i class="k">import</i> jakarta.servlet.annotation.<i class="t">WebServlet</i>;
+  <section class="lesson"><h2>Một servlet nhỏ</h2><p>Servlet là class nhận request và viết phản hồi. Tomcat đọc <code>@WebServlet</code> để biết đường dẫn nào gọi class nào. Tomcat 9 trở về trước dùng <code>javax.servlet</code> thay cho <code>jakarta.servlet</code>.</p><figure><figcaption>Apache Tomcat</figcaption><pre tabindex="0"><code><i class="k">import</i> jakarta.servlet.annotation.<i class="t">WebServlet</i>;
 <i class="k">import</i> jakarta.servlet.http.*;
 <i class="k">import</i> java.io.IOException;
 @<i class="f">WebServlet</i>(<i class="s">"/hello"</i>)

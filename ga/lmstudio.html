@@ -6,9 +6,11 @@
   <title>LM Studio | Bản đồ công nghệ</title>
   <meta name="description" content="App có giao diện để tải và chat với AI chạy trên máy mình.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/lmstudio.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/lmstudio.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/lmstudio.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="LM Studio">
+  <meta property="og:title" content="LM Studio | Bản đồ công nghệ">
   <meta property="og:description" content="App có giao diện để tải và chat với AI chạy trên máy mình.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/lmstudio.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>LM Studio</h1><img class="logo" src="../icons/lmstudio.png" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エルエムスタジオ</p>
       <p class="lead">App có giao diện để tải và chat với AI chạy trên máy mình.</p>
-<p class="open-app"><a href="../#doc-lmstudio">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-lmstudio">Mở ga này trên bản đồ công nghệ</a> <a href="../en/lmstudio.html" lang="en" hreflang="en">English</a></p>
       <p class="what">App có giao diện để tìm model, xem trước có vừa máy không, chat và chỉnh tham số bằng thanh kéo. Bật được server API tương thích OpenAI, và có lệnh lms cho terminal.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng LM Studio</a><p>Chọn bản nén; Dùng từ terminal; Gọi server</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>App dùng llama.cpp để chạy file GGUF, trên Mac có thêm MLX. Mỗi runtime là một gói cập nhật riêng, nên có thể đổi bản mà không cài lại app.</p></section>
@@ -48,7 +50,7 @@ lms ps</code></pre></figure></section>
         <td data-l="Chọn LM Studio khi">Chỉ cần tải và chạy model ngay trên máy</td><td data-l="Chọn Cherry Studio khi">Cần một giao diện chung cho cả model cloud và local</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng LM Studio</h2>
-<section class="lesson"><h2>Chọn bản nén</h2><p>Tên file cho biết số bit. Q4_K_M là điểm khởi đầu tốt. Còn dư VRAM thì lên Q6 hoặc Q8. Dưới Q4 thì chất lượng giảm rõ.</p><figure><figcaption>LM Studio</figcaption><pre tabindex="0"><code>Q4_K_M   about 0.6 GB per billion parameters
+  <section class="lesson"><h2>Chọn bản nén</h2><p>Tên file cho biết số bit. Q4_K_M là điểm khởi đầu tốt. Còn dư VRAM thì lên Q6 hoặc Q8. Dưới Q4 thì chất lượng giảm rõ.</p><figure><figcaption>LM Studio</figcaption><pre tabindex="0"><code>Q4_K_M   about 0.6 GB per billion parameters
 Q6_K     about 0.8 GB
 Q8_0     about 1.1 GB
 F16      about 2 GB</code></pre></figure></section><section class="lesson"><h2>Dùng từ terminal</h2><p>Mở app ít nhất một lần thì lệnh <code>lms</code> mới dùng được. <code>--gpu</code> là tỉ lệ đưa lên card đồ họa.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>lms get              <i class="c"># search and download</i>

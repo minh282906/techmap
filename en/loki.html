@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafana Loki | Tech map</title>
+  <meta name="description" content="One shared diary for all your servers.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/loki.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/loki.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/loki.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Grafana Loki | Tech map">
+  <meta property="og:description" content="One shared diary for all your servers.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/loki.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">Grafana Loki</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Grafana Loki</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/grafanaloki/grafanaloki-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ロキ</p>
+      <p class="lead">One shared diary for all your servers.</p>
+<p class="open-app"><a href="../?lang=en#doc-loki">Open this station on the tech map</a> <a href="../ga/loki.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Indexes only labels such as app name and environment and compresses the log text, which makes it far cheaper than Elasticsearch. You search it inside Grafana.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Loki</a><p>Trying it; Asking with LogQL; Sending one line</p></li></ol></section>
+      <section><h2>How it works</h2><p>Alloy runs on each machine, reads logs and sends them with labels. Lines sharing the same labels form a stream, which is compressed into cheap storage.</p></section>
+      <section><h2>In practice</h2><p>Use labels with few values, such as app and env. Keep user and request IDs in the log text. Write logs as JSON so they filter easily. Set how long to keep them.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Teams already on Grafana and Prometheus.</dd></div><div><dt>Avoid it when</dt><dd>Powerful full-text search: Elasticsearch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Cheap, so logs can be kept longer</li><li>Shown beside charts in Grafana</li><li>Syntax like Prometheus</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Slower at searching text in huge logs</li><li>Bad labels make it very slow</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Log aggregation system</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>label, stream, LogQL, chunk, Grafana Alloy, retention, cardinality, object storage, structured metadata</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://grafana.com/docs/loki/latest/" target="_blank" rel="noopener">grafana.com/docs/loki/latest/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Grafana Loki when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Pick Grafana Loki when">Stores log lines</td><td data-l="Pick Prometheus when">Stores numbers over time</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+        <td data-l="Pick Grafana Loki when">System logs at low cost</td><td data-l="Pick Elasticsearch when">Full-text search and deep analysis</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Loki</h2>
+  <section class="lesson"><h2>Trying it</h2><p>In Grafana, add a Loki data source at <code>http://loki:3100</code>.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  loki:
+    image: grafana/loki:<i class="n">3.7.11</i>
+    ports: [<i class="s">"127.0.0.1:3100:3100"</i>]
+  grafana:
+    image: grafana/grafana:latest
+    ports: [<i class="s">"127.0.0.1:3000:3000"</i>]</code></pre></figure></section><section class="lesson"><h2>Asking with LogQL</h2><p>Pick labels first, then filter text.</p><figure><figcaption>Grafana Loki</figcaption><pre tabindex="0"><code>{app="shop", env="prod"} |= "error"
+{app="shop"} != "healthz"
+{app="shop"} | json | status >= 500
+# errors per minute, as a chart
+sum(rate({app="shop"} |= "error" [1m]))</code></pre></figure></section><section class="lesson"><h2>Sending one line</h2><p>A quick way to see Loki receiving. Time is in nanoseconds.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> json
+<i class="k">import</i> time
+<i class="k">import</i> urllib.request
+body = {<i class="s">"streams"</i>: [{
+    <i class="s">"stream"</i>: {<i class="s">"app"</i>: <i class="s">"shop"</i>, <i class="s">"env"</i>: <i class="s">"dev"</i>},
+    <i class="s">"values"</i>: [[<i class="f">str</i>(time.<i class="f">time_ns</i>()), <i class="s">"order created"</i>]],
+}]}
+request = urllib.request.<i class="f">Request</i>(
+    <i class="s">"http://localhost:3100/loki/api/v1/push"</i>,
+    data=json.<i class="f">dumps</i>(body).<i class="f">encode</i>(),
+    headers={<i class="s">"Content-Type"</i>: <i class="s">"application/json"</i>},
+)
+<i class="f">print</i>(urllib.request.<i class="f">urlopen</i>(request).status)  <i class="c"># 204</i></code></pre></figure></section>
+      <nav class="turn"><a href="grafana.html">Previous station<b>Grafana</b></a><a href="jaeger.html">Next station<b>Jaeger</b></a></nav></div>
+</article>
+</body>
+</html>

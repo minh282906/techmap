@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome Web Store | Tech map</title>
+  <meta name="description" content="Where people get extensions for Chrome, Edge and Brave.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/chrome-web-store.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/chrome-web-store.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/chrome-web-store.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Chrome Web Store | Tech map">
+  <meta property="og:description" content="Where people get extensions for Chrome, Edge and Brave.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/chrome-web-store.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e86c4c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-phat-hanh">Distribution</a><span aria-current="page">Chrome Web Store</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Chrome Web Store</h1><img class="logo" src="../icons/chrome-web-store.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クロームウェブストア</p>
+      <p class="lead">Where people get extensions for Chrome, Edge and Brave.</p>
+<p class="open-app"><a href="../?lang=en#doc-chrome-web-store">Open this station on the tech map</a> <a href="../ga/chrome-web-store.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">You upload a zip with a Manifest V3 extension, declare its privacy practices and wait for review. Supports deferred publishing, rollback and an API for CI. Edge, Brave and Opera can install from it too.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Publishing on the Chrome Web Store</a><p>Preparing the package; Getting through review; Publishing from CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>You upload a zip to the Developer Dashboard, then add a description, screenshots and a reason for each permission. Once Google approves it, users' browsers fetch updates by themselves. Most reviews finish within days, some take weeks.</p></section>
+      <section><h2>In practice</h2><p>All code must be inside the package; scripts can't be fetched from a server and run. Ask only for permissions you need, since broad ones slow the review and put users off. Raise the version in manifest.json for every upload.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>cd dist &amp;&amp; zip -r ../extension.zip .</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Publishing extensions for Chrome, Edge and Brave.</dd></div><div><dt>Avoid it when</dt><dd>Firefox extensions: publish on addons.mozilla.org.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One listing reaches many Chromium browsers</li><li>Updates users automatically</li><li>An API for publishing from CI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>One-time registration fee and mandatory 2-Step Verification</li><li>Many permissions mean a longer review</li><li>Remotely hosted code is banned</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Browser extension store</dd></div><div><dt>License</dt><dd>Service (one-time fee)</dd></div><div><dt>Technical keywords</dt><dd>Manifest V3, Developer Dashboard, permissions, deferred publishing, rollback, remotely hosted code, extension, add-on</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.chrome.com/docs/webstore" target="_blank" rel="noopener">developer.chrome.com/docs/webstore</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="chrome.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>10</b></span><span>Chromium</span></a></dd></div></dl></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Publishing on the Chrome Web Store</h2>
+  <section class="lesson"><h2>Preparing the package</h2><p>Register as a developer, pay the one-time fee and turn on 2-Step Verification. <code>manifest.json</code> must sit at the root of the zip, with a 128px icon.</p><figure><figcaption>Chrome Web Store</figcaption><pre tabindex="0"><code>{
+  <i class="s">"manifest_version"</i>: <i class="n">3</i>,
+  <i class="s">"name"</i>: <i class="s">"Reading time"</i>,
+  <i class="s">"version"</i>: <i class="s">"1.2.0"</i>,
+  <i class="s">"icons"</i>: { <i class="s">"128"</i>: <i class="s">"icon128.png"</i> },
+  <i class="s">"permissions"</i>: [<i class="s">"activeTab"</i>, <i class="s">"scripting"</i>]
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd dist &amp;&amp; zip -r ../extension.zip .</code></pre></figure></section><section class="lesson"><h2>Getting through review</h2><p>Explain why each permission is needed and what data you collect. Common rejections: extra permissions, remotely hosted code, or a description that doesn't match what it does.</p></section><section class="lesson"><h2>Publishing from CI</h2><p>The API takes a zip and submits it for review, which suits a run after every tag. Keep the token in CI secrets, not in the repo.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>API=https://chromewebstore.googleapis.com
+ITEM=publishers/$PUBLISHER_ID/items/$EXTENSION_ID
+curl -H <i class="s">"Authorization: Bearer $TOKEN"</i> -X POST -T extension.zip <i class="s">"$API/upload/v2/$ITEM:upload"</i>
+curl -H <i class="s">"Authorization: Bearer $TOKEN"</i> -X POST <i class="s">"$API/v2/$ITEM:publish"</i></code></pre></figure></section>
+      <nav class="turn"><a href="microsoft-store.html">Previous station<b>Microsoft Store</b></a><a href="itch.html">Next station<b>itch.io</b></a></nav></div>
+</article>
+</body>
+</html>

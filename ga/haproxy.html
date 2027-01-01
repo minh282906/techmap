@@ -6,9 +6,11 @@
   <title>HAProxy | Bản đồ công nghệ</title>
   <meta name="description" content="Chia khách đều ra nhiều server, rất nhanh và bền.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/haproxy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/haproxy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/haproxy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="HAProxy">
+  <meta property="og:title" content="HAProxy | Bản đồ công nghệ">
   <meta property="og:description" content="Chia khách đều ra nhiều server, rất nhanh và bền.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/haproxy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>HAProxy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/haproxy/haproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エイチエープロキシ</p>
       <p class="lead">Chia khách đều ra nhiều server, rất nhanh và bền.</p>
-<p class="open-app"><a href="../#doc-haproxy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-haproxy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/haproxy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Proxy TCP và HTTP event-driven, đa luồng. Nhiều thuật toán cân bằng tải, active health check, stick table, ACL, connection draining.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng HAProxy</a><p>Frontend và backend; Chia tải TCP; Theo dõi và rút server</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Frontend nhận kết nối, ACL quyết định gửi tới backend nào, backend chia tải theo thuật toán như roundrobin hoặc leastconn. Ở mode tcp, HAProxy chỉ chuyển byte (L4), ở mode http thì hiểu header và đường dẫn (L7). Health check loại server hỏng khỏi vòng.</p></section>
@@ -55,7 +57,7 @@ backend app
         <td data-l="Chọn HAProxy khi">Chỉ làm load balancer, cần health check và thống kê chi tiết</td><td data-l="Chọn Nginx khi">Vừa phục vụ web vừa làm proxy</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng HAProxy</h2>
-<section class="lesson"><h2>Frontend và backend</h2><p>Frontend nhận kết nối, ACL chọn backend, backend chia tải và kiểm tra sức khỏe từng server.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>defaults
+  <section class="lesson"><h2>Frontend và backend</h2><p>Frontend nhận kết nối, ACL chọn backend, backend chia tải và kiểm tra sức khỏe từng server.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>defaults
     mode http
     timeout connect 5s
     timeout client 30s

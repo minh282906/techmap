@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiri | Tech map</title>
+  <meta name="description" content="Runs containers like Docker but lighter. Still a young project.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/kiri.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kiri.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kiri.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Kiri | Tech map">
+  <meta property="og:description" content="Runs containers like Docker but lighter. Still a young project.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/kiri.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Kiri</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kiri</h1><img class="logo" src="../icons/kiri.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キリ</p>
+      <p class="lead">Runs containers like Docker but lighter. Still a young project.</p>
+<p class="open-app"><a href="../?lang=en#doc-kiri">Open this station on the tech map</a> <a href="../ga/kiri.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A standalone engine implementing the Docker Engine API and Kubernetes CRI v1 (Linux), without dockerd, containerd or runc. It has its own VMM on macOS and runs through WSL 2 on Windows.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Kiri</a><p>The first container; Kubernetes and sharing a port; Troubleshooting and going back</p></li></ol></section>
+      <section><h2>How it works</h2><p>Kiri's daemon serves the Docker Engine API, so the Docker CLI and Compose only need to point at the kiri context. Builds use its own engine, Kiri Forge, which calls BuildKit when needed. Linux runs straight on the host kernel, macOS uses one Linux VM and Windows uses WSL 2.</p></section>
+      <section><h2>In practice</h2><p>It's still 0.x, so keep it to dev machines. Leave Docker installed and switch with docker context. Benchmark your own workload, since the faster-than-Docker-Desktop figures come from the project itself.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>kiri run --rm alpine echo hello
+<i class="c"># keep using the Docker CLI</i>
+docker --context kiri ps</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Replacing Docker Desktop on dev machines, and experiments.</dd></div><div><dt>Avoid it when</dt><dd>Production needing stability and commercial support.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Reuses the Docker CLI, Compose and buildx</li><li>Fast container starts and a light daemon</li><li>Built-in Kubernetes and headless mode</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>A 0.x release without broad validation</li><li>Benchmarks are published by the project itself</li><li>GPU passthrough is still beta</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Container runtime (Rust, Docker-compatible)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Docker Engine API, Kubernetes CRI, Kiri Forge, BuildKit, WSL 2, microVM, headless</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://runkiri.com" target="_blank" rel="noopener">runkiri.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Kiri when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Pick Kiri when">You want to try a light Rust engine while keeping the Docker CLI</td><td data-l="Pick Docker when">You need production stability</td></tr><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Pick Kiri when">You want the Docker API on macOS and Windows too and accept a 0.x release</td><td data-l="Pick Podman when">You need proven rootless containers and systemd integration</td></tr><tr><th scope="row"><a href="orbstack.html"><span class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a></th>
+        <td data-l="Pick Kiri when">You need open source across operating systems</td><td data-l="Pick OrbStack when">You need a stable, polished product for macOS</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Kiri</h2>
+  <section class="lesson"><h2>The first container</h2><p>Kiri reuses the Docker CLI through its own context. <code>kiri run</code> and <code>kiri ps</code> always target Kiri, while <code>docker</code> follows the current context.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>brew install --cask libracoder/kiri/kiri      <i class="c"># macOS</i>
+kiri run --rm hello-world
+docker context <i class="k">use</i> kiri
+docker compose up -d</code></pre></figure></section><section class="lesson"><h2>Kubernetes and sharing a port</h2><p><code>kiri k8s start</code> brings up a single-node k3s cluster. <code>kiri share</code> creates a public HTTPS address, so set a password and stop it when you're done.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kiri k8s start
+kubectl --context kiri get nodes
+kiri share <i class="n">3000</i> --auth an:choose-a-password</code></pre></figure></section><section class="lesson"><h2>Troubleshooting and going back</h2><p>Kiri is still at 0.x, so keep a way back. Switching the context is enough; images and volumes are separate on each side.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kiri doctor
+docker context ls
+docker context <i class="k">use</i> desktop-linux</code></pre></figure></section>
+      <nav class="turn"><a href="podman.html">Previous station<b>Podman</b></a><a href="orbstack.html">Next station<b>OrbStack</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>Claude Code | Bản đồ công nghệ</title>
   <meta name="description" content="Nhờ Claude đọc, sửa và chạy thử code trong dự án bằng cách nhắn như chat.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/claude-code.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/claude-code.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/claude-code.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Claude Code">
+  <meta property="og:title" content="Claude Code | Bản đồ công nghệ">
   <meta property="og:description" content="Nhờ Claude đọc, sửa và chạy thử code trong dự án bằng cách nhắn như chat.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/claude-code.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Claude Code</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/claudecode/claudecode-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クロードコード</p>
       <p class="lead">Nhờ Claude đọc, sửa và chạy thử code trong dự án bằng cách nhắn như chat.</p>
-<p class="open-app"><a href="../#doc-claude-code">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-claude-code">Mở ga này trên bản đồ công nghệ</a> <a href="../en/claude-code.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Agent harness chạy vòng lặp gọi tool: đọc, sửa file, chạy lệnh, tìm kiếm. Mở rộng bằng CLAUDE.md, skill, hook, subagent, MCP server. Có CLI, desktop, web, IDE extension và Agent SDK.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Claude Code</a><p>Phiên làm việc đầu tiên; CLAUDE.md; Quyền và hook; Chạy trong script</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Hỏi để hiểu; Giao việc để dễ kiểm tra; Danh sách soát nhanh</p></li><li><a class="" href="#chuong-3">Harness là gì</a><p>Agent = model + harness; Một harness trong 27 dòng; Đo harness thì cẩn thận; Prompt, context, harness</p></li></ol></section>
       <section><h2>Claude Code chạy ở đâu</h2><dl><div><dt>Terminal, VS Code, JetBrains</dt><dd>Trên máy bạn. Thấy thư mục đang mở, kể cả phần chưa commit, và dùng được công cụ đã cài.</dd></div><div><dt>Claude Desktop</dt><dd>Chọn Local thì chạy trên máy bạn, chọn Cloud thì chạy trên máy ảo, hoặc nối máy khác qua SSH.</dd></div><div><dt>Web, claude.ai/code</dt><dd>Trên máy ảo cloud, lấy code từ GitHub. Không thấy file chỉ có trên máy bạn. Tắt máy thì việc vẫn chạy tiếp.</dd></div><div><dt>App điện thoại</dt><dd>Giao và theo dõi phiên cloud, hoặc điều khiển phiên trên máy bạn bằng Remote Control.</dd></div><div><dt>Remote Control</dt><dd>Mở trên web hay điện thoại nhưng code vẫn chạy ở máy bạn, nên máy phải bật.</dd></div><div><dt>Mang việc qua lại</dt><dd>Gõ claude --cloud kèm lời giao việc để mở phiên mới trên cloud. Muốn kéo phiên cloud về terminal thì gõ claude --teleport.</dd></div></dl></section>
@@ -62,7 +64,7 @@ claude -p <i class="s">"summarize the changes in this branch"</i> --output-forma
         <td data-l="Chọn Claude Code khi">Tác vụ dài nhiều file, chạy trong terminal hoặc CI</td><td data-l="Chọn Cursor khi">Muốn vừa gõ code vừa nhận completion và xem diff trong editor</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Claude Code</h2>
-<section class="lesson"><h2>Phiên làm việc đầu tiên</h2><p>Chạy <code>claude</code> trong thư mục dự án. Nói rõ kết quả cần có và cách kiểm tra. Việc lớn thì dùng plan mode để duyệt hướng làm trước khi sửa file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd shop &amp;&amp; claude
+  <section class="lesson"><h2>Phiên làm việc đầu tiên</h2><p>Chạy <code>claude</code> trong thư mục dự án. Nói rõ kết quả cần có và cách kiểm tra. Việc lớn thì dùng plan mode để duyệt hướng làm trước khi sửa file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>cd shop &amp;&amp; claude
 claude --continue
 claude --resume</code></pre></figure><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>> /init
 > The cart total ignores discounts. Write a failing test first, then fix it and run npm test.
@@ -84,7 +86,7 @@ claude --resume</code></pre></figure><figure><figcaption>Claude Code</figcaption
 git diff main | claude -p <i class="s">"Review this diff for bugs"</i> --output-format json
 claude -p <i class="s">"Fix the failing test"</i> --allowedTools <i class="s">"Read,Edit,Bash(npm test:*)"</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Hỏi để hiểu</h2><p>Không cần đọc từng dòng, nhưng cần trả lời được: dữ liệu đi từ đâu tới đâu, ai được làm, và hỏng thì sao. Yêu cầu AI chỉ rõ file và dòng để bạn kiểm chứng, thay vì chỉ nghe tóm tắt.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Trace what happens when a user uploads a file, from the form to the disk.
+  <section class="lesson"><h2>Hỏi để hiểu</h2><p>Không cần đọc từng dòng, nhưng cần trả lời được: dữ liệu đi từ đâu tới đâu, ai được làm, và hỏng thì sao. Yêu cầu AI chỉ rõ file và dòng để bạn kiểm chứng, thay vì chỉ nghe tóm tắt.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Trace what happens when a user uploads a file, from the form to the disk.
 Give file and line for each step. Then list what can fail at each step
 and what the user sees. Do not change anything.</code></pre></figure></section><section class="lesson"><h2>Giao việc để dễ kiểm tra</h2><p>Yêu cầu test thất bại trước rồi mới sửa. Giới hạn phạm vi file. Câu "đã xong" chỉ đáng tin khi có output của lệnh kiểm tra đi kèm.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>Bug: a 100% discount shows a negative total.
 1. Write a test that fails because of this. Show me the failure.
@@ -97,7 +99,7 @@ Access     does every endpoint check who is asking?
 Secrets    any key or password in the code?
 Packages   any new dependency? is it real and needed?</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Harness là gì</h2>
-<section class="lesson"><h2>Agent = model + harness</h2><p>Model chỉ nhận chữ và trả ra chữ. Harness là phần còn lại: đưa gì cho model đọc, model được gọi tool nào, lệnh nào bị chặn, khi nào dừng. Claude Code, Codex, OpenCode đều là harness.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>context      what the model sees: rules, files, shortened history
+  <section class="lesson"><h2>Agent = model + harness</h2><p>Model chỉ nhận chữ và trả ra chữ. Harness là phần còn lại: đưa gì cho model đọc, model được gọi tool nào, lệnh nào bị chặn, khi nào dừng. Claude Code, Codex, OpenCode đều là harness.</p><figure><figcaption>Claude Code</figcaption><pre tabindex="0"><code>context      what the model sees: rules, files, shortened history
 tools        read, edit, run, search
 permissions  allow, ask or deny each action
 sandbox      what a command can reach even when allowed

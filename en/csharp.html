@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C# | Tech map</title>
+  <meta name="description" content="Microsoft's language for Windows software, websites and Unity games.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/csharp.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/csharp.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/csharp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="C# | Tech map">
+  <meta property="og:description" content="Microsoft's language for Windows software, websites and Unity games.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/csharp.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">C#</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>C#</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/csharp/csharp-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">シーシャープ</p>
+      <p class="lead">Microsoft's language for Windows software, websites and Unity games.</p>
+<p class="open-app"><a href="../?lang=en#doc-csharp">Open this station on the tech map</a> <a href="../ga/csharp.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Compiles to IL for the CLR with a JIT, or to Native AOT. Offers LINQ, async/await, structs and Span for allocation control.</p>
+      <section><h2>History</h2><p>Microsoft introduced it in 2000 with .NET, designed by Anders Hejlsberg. It ran only on Windows until .NET Core (2016) made it cross-platform and open source. async/await arrived in C# 5 (2012) and was later adopted by many languages. The Roslyn compiler is written in C#.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>A first program; Value and reference types; Strings; null and nullable types</p></li><li><a class="" href="#chuong-2">Conditions and loops</a><p>if, switch, pattern matching; Loops</p></li><li><a class="" href="#chuong-3">Collections and LINQ</a><p>List, Dictionary, HashSet; LINQ; GroupBy, Join and ordering; LINQ runs only when needed</p></li><li><a class="" href="#chuong-4">Functions and custom types</a><p>Methods and delegates; Classes and properties; Interfaces and inheritance; record, struct, enum; Generics; Tuples and deconstruction; Extension methods; Events</p></li><li><a class="" href="#chuong-5">Errors, resources, async</a><p>Exceptions and using; async and await; Files and JSON; Async traps; Span: slicing without copying</p></li><li><a class="" href="#chuong-6">In real projects</a><p>Projects and NuGet; An API with ASP.NET Core; Scripts in Unity</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Web, API</dt><dd>ASP.NET Core for APIs, Blazor for web interfaces in C#, SignalR for real time.</dd></div><div><dt>Database</dt><dd>Entity Framework Core as an ORM, Dapper when you write the SQL yourself.</dd></div><div><dt>Desktop, mobile</dt><dd>WPF and WinUI for Windows, .NET MAUI and Avalonia across platforms.</dd></div><div><dt>Game</dt><dd>Unity, the .NET build of Godot, and MonoGame.</dd></div><div><dt>Test</dt><dd>xUnit, NUnit, and NSubstitute for fakes.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>C# compiles to IL, and the CLR generates machine code at run time with a JIT, or ahead of time with Native AOT. The compiler turns async/await into a state machine, so the thread returns to the pool while waiting for I/O.</p></section>
+      <section><h2>In practice</h2><p>Don't call .Result or .Wait() on a Task: it can deadlock and starve the thread pool. Unity runs code through Mono or IL2CPP, so not every recent .NET feature is available there.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Users.cs</figcaption><pre tabindex="0"><code><i class="k">var</i> adults = users
+    .<i class="f">Where</i>(u => u.<i class="t">Age</i> >= <i class="n">18</i>)
+    .<i class="f">OrderBy</i>(u => u.<i class="t">Name</i>)
+    .<i class="f">Select</i>(u => u.<i class="t">Email</i>);</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>ASP.NET Core backends, Windows apps and Unity games.</dd></div><div><dt>Avoid it when</dt><dd>Teams outside .NET, or ML workloads.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Deeply integrated async/await and LINQ</li><li>One stack for web, desktop and Unity</li><li>Span and structs cut allocations</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tied to the .NET ecosystem</li><li>Fragmented cross-platform desktop UI</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiled to IL, runs on the CLR</dd></div><div><dt>License</dt><dd>MIT (.NET)</dd></div><div><dt>Technical keywords</dt><dd>.NET, CLR, JIT/AOT, garbage collection, LINQ, async/await, generics, NuGet</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://learn.microsoft.com/dotnet/csharp/" target="_blank" rel="noopener">learn.microsoft.com/dotnet/csharp/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Used in</dt><dd><a href="nuget.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>30</b></span><span>NuGet</span></a><a href="maui.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>11</b></span><span>.NET MAUI</span></a><a href="unity.html"><span style="--c:#ffa500" class="code" aria-hidden="true">G<b>01</b></span><span>Unity</span></a><a href="godot.html"><span style="--c:#ffa500" class="code" aria-hidden="true">G<b>03</b></span><span>Godot</span></a><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a><a href="aspnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>25</b></span><span>ASP.NET Core</span></a><a href="playwright.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>19</b></span><span>Playwright</span></a><a href="selenium.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>21</b></span><span>Selenium</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="visual-studio.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>08</b></span><span>Visual Studio</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use C# to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Use C# to">The language you write</td><td data-l="Use .NET to">What you install to compile and run it</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick C# when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="go.html"><span class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></th>
+        <td data-l="Pick C# when">You build ASP.NET Core backends, Windows apps or Unity games</td><td data-l="Pick Go when">You write infrastructure tools, CLIs and services in small containers</td></tr><tr><th scope="row"><a href="java.html"><span class="code" aria-hidden="true">N<b>23</b></span><span>Java</span></a></th>
+        <td data-l="Pick C# when">You use the Microsoft stack or Unity, and like syntax such as LINQ and async/await</td><td data-l="Pick Java when">You live on the JVM with Kafka and Spark and a large enterprise job market</td></tr><tr><th scope="row"><a href="cpp.html"><span class="code" aria-hidden="true">N<b>30</b></span><span>C++</span></a></th>
+        <td data-l="Pick C# when">You write Unity gameplay or business apps and don't want to manage memory</td><td data-l="Pick C++ when">You need maximum performance, write engines or use Unreal</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>A first program</h2><p>C# compiles to intermediate language (IL), which the .NET runtime turns into machine code. Since C# 9 you can write statements directly in a file without a <code>Program</code> class. Since .NET 10, a single file runs with <code>dotnet run app.cs</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">var</i> name = <i class="s">"C#"</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"Hello {name}"</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello C#</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet <i class="k">new</i> console -o <i class="t">MyApp</i>
+cd <i class="t">MyApp</i>
+dotnet run</code></pre></figure></section><section class="lesson"><h2>Value and reference types</h2><p><code>int</code>, <code>double</code>, <code>bool</code>, <code>struct</code> and <code>enum</code> are value types: assignment copies the data. <code>class</code>, <code>string</code> and arrays are reference types: assignment copies the reference. Use <code>decimal</code> for money, since <code>double</code> has binary rounding errors.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">int</i> a = <i class="n">5</i>; <i class="k">int</i> b = a; b++;
+<i class="k">int</i>[] x = [<i class="n">1</i>, <i class="n">2</i>]; <i class="k">int</i>[] y = x; y[<i class="n">0</i>] = <i class="n">9</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{a} {b} {x[0]}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{7 / 2} {7 / 2.0} {0.1 + 0.2 == 0.3} {0.1m + 0.2m == 0.3m}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">int</i>.<i class="f">TryParse</i>(<i class="s">"4x"</i>, <i class="k">out</i> <i class="k">var</i> n) ? n : -<i class="n">1</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>5 6 9
+3 3.5 False True
+-1</samp></pre></figure></section><section class="lesson"><h2>Strings</h2><p><code>$"..."</code> embeds expressions with formatting. <code>==</code> compares string contents. <code>"""</code> makes multi-line text without escaping. Use <code>StringBuilder</code> for repeated joins.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">string</i> city = <i class="s">"tokyo"</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{city.ToUpper()} {city[..3]} {city[^1]} {city.Contains("</i>ky<i class="s">")}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{1234.5:N2} | {5:D3} | {0.256:P0}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">"-"</i>, <i class="s">"a,b,c"</i>.<i class="f">Split</i>(<i class="s">','</i>)));
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"""
+    {"name": "An"}
+    """</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>TOKYO tok o True
+1,234.50 | 005 | 26 %
+a-b-c
+{"name": "An"}</samp></pre></figure></section><section class="lesson"><h2>null and nullable types</h2><p>With nullable enabled, <code>string</code> means never null and <code>string?</code> may be, and the compiler warns where things could fail. <code>?.</code> stops at null, <code>??</code> gives a fallback and <code>??=</code> assigns if null.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code>#nullable enable
+<i class="k">string</i>? nick = <i class="k">null</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>(nick?.<i class="t">Length</i> ?? <i class="n">0</i>);
+nick ??= <i class="s">"guest"</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>(nick);
+<i class="k">int</i>? age = <i class="k">null</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{age.HasValue} {age.GetValueOrDefault(18)}"</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0
+guest
+False 18</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Conditions and loops</h2>
+  <section class="lesson"><h2>if, switch, pattern matching</h2><p>The <code>switch</code> expression returns a value and matches on types, ranges and properties. <code>_</code> catches the rest. <code>is</code> checks and extracts a variable at once.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">int</i> score = <i class="n">72</i>;
+<i class="k">string</i> grade = score <i class="k">switch</i> { >= <i class="n">80</i> => <i class="s">"A"</i>, >= <i class="n">65</i> => <i class="s">"B"</i>, _ => <i class="s">"C"</i> };
+<i class="t">Console</i>.<i class="f">WriteLine</i>(grade);
+<i class="k">foreach</i> (<i class="k">object</i> o <i class="k">in</i> <i class="k">new</i> <i class="k">object</i>[] { <i class="n">42</i>, <i class="s">"hi"</i>, <i class="k">new</i> <i class="f">Point</i>(<i class="n">0</i>, <i class="n">5</i>), <i class="k">new</i> <i class="k">int</i>[] { <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i> } })
+    <i class="t">Console</i>.<i class="f">WriteLine</i>(o <i class="k">switch</i>
+    {
+        <i class="k">int</i> i <i class="k">when</i> i > <i class="n">40</i> => $<i class="s">"big {i}"</i>,
+        <i class="k">string</i> { <i class="t">Length</i>: <i class="n">2</i> } s => $<i class="s">"short {s}"</i>,
+        <i class="f">Point</i>(<i class="n">0</i>, <i class="k">var</i> y) => $<i class="s">"on axis {y}"</i>,
+        <i class="k">int</i>[] <i class="k">and</i> [<i class="k">var</i> first, ..] => $<i class="s">"starts with {first}"</i>,
+        _ => <i class="s">"other"</i>
+    });
+<i class="k">if</i> (<i class="s">"text"</i> <i class="k">is</i> <i class="k">string</i> t &amp;&amp; t.<i class="t">Length</i> > <i class="n">3</i>) <i class="t">Console</i>.<i class="f">WriteLine</i>(t);
+<i class="k">record</i> <i class="f">Point</i>(<i class="k">int</i> X, <i class="k">int</i> Y);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B
+big 42
+short hi
+on axis 5
+starts with 1
+text</samp></pre></figure></section><section class="lesson"><h2>Loops</h2><p><code>foreach</code> walks anything implementing <code>IEnumerable</code>. Don't modify a list during <code>foreach</code>; use <code>RemoveAll</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) <i class="t">Console</i>.<i class="f">Write</i>($<i class="s">"{i} "</i>);
+<i class="k">foreach</i> (<i class="k">var</i> (item, i) <i class="k">in</i> <i class="k">new</i>[] { <i class="s">"a"</i>, <i class="s">"b"</i> }.<i class="f">Select</i>((v, i) => (v, i))) <i class="t">Console</i>.<i class="f">Write</i>($<i class="s">"{i}{item} "</i>);
+<i class="k">int</i> n = <i class="n">27</i>, steps = <i class="n">0</i>;
+<i class="k">while</i> (n != <i class="n">1</i>) { n = n % <i class="n">2</i> == <i class="n">0</i> ? n / <i class="n">2</i> : <i class="n">3</i> * n + <i class="n">1</i>; steps++; }
+<i class="t">Console</i>.<i class="f">WriteLine</i>(steps);
+<i class="k">for</i> (<i class="k">int</i> i = <i class="n">1</i>; i &lt;= <i class="n">5</i>; i++)
+{
+    <i class="k">if</i> (i % <i class="n">2</i> == <i class="n">0</i>) <i class="k">continue</i>;
+    <i class="k">if</i> (i > <i class="n">4</i>) <i class="k">break</i>;
+    <i class="t">Console</i>.<i class="f">WriteLine</i>(i);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0 1 2 0a 1b 111
+1
+3</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Collections and LINQ</h2>
+  <section class="lesson"><h2>List, Dictionary, HashSet</h2><p><code>List&lt;T></code> is a growing array. <code>Dictionary</code> looks up by key; reading a missing key throws, so use <code>TryGetValue</code>. The <code>[1, 2, ..other]</code> syntax builds many collection types.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="t">List</i>&lt;<i class="k">int</i>> nums = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>];
+nums.<i class="f">Add</i>(<i class="n">5</i>);
+nums.<i class="f">Sort</i>();
+nums.<i class="f">RemoveAll</i>(x => x == <i class="n">1</i>);
+<i class="k">int</i>[] more = [<i class="n">0</i>, .. nums];
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{string.Join("</i>,<i class="s">", more)} {nums.Count}"</i>);
+<i class="k">var</i> count = <i class="k">new</i> <i class="t">Dictionary</i>&lt;<i class="k">string</i>, <i class="k">int</i>>();
+<i class="k">foreach</i> (<i class="k">var</i> w <i class="k">in</i> <i class="s">"to be or not to be"</i>.<i class="f">Split</i>(<i class="s">' '</i>)) count[w] = count.<i class="f">GetValueOrDefault</i>(w) + <i class="n">1</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>(count[<i class="s">"to"</i>] + <i class="s">" "</i> + count.<i class="f">TryGetValue</i>(<i class="s">"xyz"</i>, <i class="k">out</i> _));
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">new</i> <i class="t">HashSet</i>&lt;<i class="k">int</i>> { <i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i> }.<i class="t">Count</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>0,2,3,5 3
+2 False
+2</samp></pre></figure></section><section class="lesson"><h2>LINQ</h2><p>Queries any collection with the same set of methods. A query runs only when enumerated, so call <code>ToList</code> to keep results. Entity Framework translates LINQ into SQL.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="t">Item</i>[] items = [<i class="f">new</i>(<i class="s">"pen"</i>, <i class="s">"office"</i>, <i class="n">2</i>), <i class="f">new</i>(<i class="s">"lamp"</i>, <i class="s">"home"</i>, <i class="n">30</i>), <i class="f">new</i>(<i class="s">"desk"</i>, <i class="s">"office"</i>, <i class="n">90</i>)];
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">", "</i>, items.<i class="f">Where</i>(i => i.<i class="t">Price</i> > <i class="n">10</i>).<i class="f">OrderByDescending</i>(i => i.<i class="t">Price</i>).<i class="f">Select</i>(i => i.<i class="t">Name</i>)));
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{items.Sum(i => i.Price)} {items.Any(i => i.Price > 50)} {items.MaxBy(i => i.Price)!.Name}"</i>);
+<i class="k">foreach</i> (<i class="k">var</i> g <i class="k">in</i> items.<i class="f">GroupBy</i>(i => i.<i class="t">Type</i>))
+    <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{g.Key}: {g.Count()}"</i>);
+<i class="k">record</i> <i class="f">Item</i>(<i class="k">string</i> <i class="t">Name</i>, <i class="k">string</i> <i class="t">Type</i>, <i class="k">decimal</i> <i class="t">Price</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>desk, lamp
+122 True desk
+office: 2
+home: 1</samp></pre></figure></section><section class="lesson"><h2>GroupBy, Join and ordering</h2><p>LINQ does most of what SQL does, right on your lists. <code>ThenBy</code> adds a second rule; calling <code>OrderBy</code> again replaces the first ordering rather than adding to it.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Linq</i>;
+<i class="k">var</i> trips = <i class="k">new</i>[] { (<i class="t">City</i>: <i class="s">"Nara"</i>, <i class="t">Days</i>: <i class="n">1</i>), (<i class="t">City</i>: <i class="s">"Osaka"</i>, <i class="t">Days</i>: <i class="n">3</i>), (<i class="t">City</i>: <i class="s">"Kyoto"</i>, <i class="t">Days</i>: <i class="n">3</i>) };
+<i class="k">var</i> food = <i class="k">new</i>[] { (<i class="t">City</i>: <i class="s">"Osaka"</i>, <i class="t">Dish</i>: <i class="s">"takoyaki"</i>), (<i class="t">City</i>: <i class="s">"Nara"</i>, <i class="t">Dish</i>: <i class="s">"mochi"</i>) };
+<i class="k">foreach</i> (<i class="k">var</i> g <i class="k">in</i> trips.<i class="f">GroupBy</i>(t => t.<i class="t">Days</i>).<i class="f">OrderByDescending</i>(g => g.<i class="t">Key</i>))
+    <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{g.Key}: {string.Join("</i>, <i class="s">", g.Select(t => t.City).Order())}"</i>);
+<i class="k">var</i> menu = trips.<i class="f">Join</i>(food, t => t.<i class="t">City</i>, f => f.<i class="t">City</i>, (t, f) => $<i class="s">"{t.City}={f.Dish}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">"; "</i>, menu));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3: Kyoto, Osaka
+1: Nara
+Nara=mochi; Osaka=takoyaki</samp></pre></figure></section><section class="lesson"><h2>LINQ runs only when needed</h2><p>A query is a recipe, not a result: every loop recomputes it with whatever the data is then. Looping twice over a database query runs it twice. Call <code>ToList</code> to fix the result.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Collections</i>.<i class="t">Generic</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Linq</i>;
+<i class="k">var</i> nums = <i class="k">new</i> <i class="t">List</i>&lt;<i class="k">int</i>> { <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i> };
+<i class="k">var</i> query = nums.<i class="f">Where</i>(n => n > <i class="n">1</i>);
+<i class="k">var</i> fixedList = query.<i class="f">ToList</i>();
+nums.<i class="f">Add</i>(<i class="n">4</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{query.Count()} {fixedList.Count}"</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 2</samp></pre></figure></section>
+      <h2 class="name" id="chuong-4">Chapter 4: Functions and custom types</h2>
+  <section class="lesson"><h2>Methods and delegates</h2><p>Parameters can have defaults and be passed by name. Tuples return several values. <code>Func</code> is a function type with a result and <code>Action</code> one without. Extension methods add methods to existing types.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">static</i> (<i class="k">int</i> <i class="t">Min</i>, <i class="k">int</i> <i class="t">Max</i>) <i class="f">Range</i>(<i class="k">params</i> <i class="k">int</i>[] v) => (v.<i class="f">Min</i>(), v.<i class="f">Max</i>());
+<i class="k">static</i> <i class="k">string</i> <i class="f">Greet</i>(<i class="k">string</i> name, <i class="k">string</i> prefix = <i class="s">"Hi"</i>) => $<i class="s">"{prefix} {name}"</i>;
+<i class="k">var</i> (min, max) = <i class="f">Range</i>(<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{min} {max} {Greet(prefix: "</i><i class="t">Yo</i><i class="s">", name: "</i><i class="t">An</i><i class="s">")}"</i>);
+<i class="t">Func</i>&lt;<i class="k">int</i>, <i class="k">int</i>> twice = x => x * <i class="n">2</i>;
+<i class="t">Action</i>&lt;<i class="k">string</i>> log = m => <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"[{m}]"</i>);
+<i class="f">log</i>(<i class="f">twice</i>(<i class="n">21</i>).<i class="f">ToString</i>());
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"hello world"</i>.<i class="f">WordCount</i>());
+<i class="k">static</i> <i class="k">class</i> <i class="t">Ext</i> { <i class="k">public</i> <i class="k">static</i> <i class="k">int</i> <i class="f">WordCount</i>(<i class="k">this</i> <i class="k">string</i> s) => s.<i class="f">Split</i>(<i class="s">' '</i>).<i class="t">Length</i>; }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3 9 Yo An
+[42]
+2</samp></pre></figure></section><section class="lesson"><h2>Classes and properties</h2><p>A property looks like a field but is backed by <code>get</code> and <code>set</code>. <code>init</code> allows assignment only at creation, and <code>required</code> forces it. A constructor can be declared right after the class name.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">var</i> acc = <i class="k">new</i> <i class="f">Account</i>(<i class="s">"An"</i>) { <i class="t">Currency</i> = <i class="s">"USD"</i> };
+acc.<i class="f">Deposit</i>(<i class="n">50</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{acc.Owner} {acc.Balance} {acc.Currency}"</i>);
+<i class="k">class</i> <i class="f">Account</i>(<i class="k">string</i> owner)
+{
+    <i class="k">public</i> <i class="k">string</i> <i class="t">Owner</i> { get; } = owner;
+    <i class="k">public</i> <i class="k">decimal</i> <i class="t">Balance</i> { get; <i class="k">private</i> set; }
+    <i class="k">public</i> <i class="k">required</i> <i class="k">string</i> <i class="t">Currency</i> { get; <i class="k">init</i>; }
+    <i class="k">public</i> <i class="k">void</i> <i class="f">Deposit</i>(<i class="k">decimal</i> amount)
+    {
+        <i class="k">if</i> (amount &lt;= <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> <i class="f">ArgumentOutOfRangeException</i>(<i class="f">nameof</i>(amount));
+        <i class="t">Balance</i> += amount;
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>An 50 USD</samp></pre></figure></section><section class="lesson"><h2>Interfaces and inheritance</h2><p>Only <code>virtual</code> or <code>abstract</code> methods can be overridden with <code>override</code>. A class extends one class and implements many interfaces. By convention interface names start with <code>I</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="t">List</i>&lt;IShape> shapes = [<i class="k">new</i> <i class="f">Square</i>(<i class="n">2</i>), <i class="k">new</i> <i class="f">Room</i>(<i class="n">3</i>)];
+<i class="k">foreach</i> (<i class="k">var</i> s <i class="k">in</i> shapes) <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{s.Name} {s.Area()}"</i>);
+<i class="k">interface</i> IShape { <i class="k">double</i> <i class="f">Area</i>(); <i class="k">string</i> <i class="t">Name</i> { get; } }
+<i class="k">class</i> <i class="f">Square</i>(<i class="k">double</i> side) : IShape
+{
+    <i class="k">public</i> <i class="k">double</i> <i class="f">Area</i>() => side * side;
+    <i class="k">public</i> <i class="k">virtual</i> <i class="k">string</i> <i class="t">Name</i> => <i class="s">"Square"</i>;
+}
+<i class="k">class</i> <i class="f">Room</i>(<i class="k">double</i> side) : <i class="f">Square</i>(side)
+{
+    <i class="k">public</i> <i class="k">override</i> <i class="k">string</i> <i class="t">Name</i> => <i class="s">"Room, a "</i> + <i class="k">base</i>.<i class="t">Name</i>;
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Square 4
+Room, a Square 9</samp></pre></figure></section><section class="lesson"><h2>record, struct, enum</h2><p>A <code>record</code> compares by value, prints nicely and makes a changed copy using <code>with</code>. A <code>record struct</code> is the value-type version with no heap allocation. An <code>enum</code> names a set of constants.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">var</i> a = <i class="k">new</i> <i class="f">User</i>(<i class="s">"An"</i>, <i class="n">20</i>);
+<i class="k">var</i> b = a <i class="k">with</i> { <i class="t">Age</i> = <i class="n">21</i> };
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{b} {a == new User("</i><i class="t">An</i><i class="s">", 20)}"</i>);
+<i class="k">var</i> p = <i class="k">new</i> <i class="f">Vec</i>(<i class="n">1</i>, <i class="n">2</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{p + new Vec(3, 4)} {Level.High} {(int)Level.High}"</i>);
+<i class="k">record</i> <i class="f">User</i>(<i class="k">string</i> <i class="t">Name</i>, <i class="k">int</i> <i class="t">Age</i>);
+<i class="k">readonly</i> <i class="k">record</i> <i class="k">struct</i> <i class="f">Vec</i>(<i class="k">int</i> X, <i class="k">int</i> Y)
+{
+    <i class="k">public</i> <i class="k">static</i> <i class="t">Vec</i> operator +(<i class="t">Vec</i> l, <i class="t">Vec</i> r) => <i class="f">new</i>(l.X + r.X, l.Y + r.Y);
+}
+<i class="k">enum</i> <i class="t">Level</i> { <i class="t">Low</i> = <i class="n">1</i>, <i class="t">High</i> = <i class="n">5</i> }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>User { Name = An, Age = 21 } True
+Vec { X = 4, Y = 6 } High 5</samp></pre></figure></section><section class="lesson"><h2>Generics</h2><p>Unlike Java, C# keeps generic types at runtime, so <code>List&lt;int></code> doesn't box numbers into objects. <code>where</code> constrains what a type must provide.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">static</i> T <i class="t">Largest</i>&lt;T>(IEnumerable&lt;T> list) where T : IComparable&lt;T>
+{
+    <i class="k">using</i> <i class="k">var</i> e = list.<i class="f">GetEnumerator</i>();
+    e.<i class="f">MoveNext</i>();
+    T best = e.<i class="t">Current</i>;
+    <i class="k">while</i> (e.<i class="f">MoveNext</i>()) <i class="k">if</i> (e.<i class="t">Current</i>.<i class="f">CompareTo</i>(best) > <i class="n">0</i>) best = e.<i class="t">Current</i>;
+    <i class="k">return</i> best;
+}
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{Largest([3, 9, 4])} {Largest(["</i>a<i class="s">", "</i>c<i class="s">", "</i>b<i class="s">"])}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="f">typeof</i>(<i class="t">List</i>&lt;<i class="k">int</i>>).<i class="f">GetGenericArguments</i>()[<i class="n">0</i>]);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>9 c
+System.Int32</samp></pre></figure></section><section class="lesson"><h2>Tuples and deconstruction</h2><p>Return several values without creating a class. Name each part for readability. Swapping two variables is one line. When the set of values travels through many places, turn it into a <code>record</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Linq</i>;
+(<i class="k">int</i> <i class="t">Min</i>, <i class="k">int</i> <i class="t">Max</i>) <i class="f">Range</i>(<i class="k">int</i>[] a) => (a.<i class="f">Min</i>(), a.<i class="f">Max</i>());
+<i class="k">var</i> r = <i class="f">Range</i>(<i class="k">new</i>[] { <i class="n">4</i>, <i class="n">9</i>, <i class="n">2</i> });
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{r.Min}..{r.Max}"</i>);
+<i class="k">var</i> (low, high) = r;
+(low, high) = (high, low);
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{low} {high}"</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>((<i class="s">"a"</i>, <i class="n">1</i>) == (<i class="s">"a"</i>, <i class="n">1</i>));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2..9
+9 2
+True</samp></pre></figure></section><section class="lesson"><h2>Extension methods</h2><p>Add methods to an existing type without changing it: put <code>this</code> before the first parameter of a <code>static</code> method. All of LINQ is written this way.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Collections</i>.<i class="t">Generic</i>;
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"the last train"</i>.<i class="f">CountWords</i>());
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">" "</i>, <i class="k">new</i>[] { <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i> }.<i class="f">EveryOther</i>()));
+<i class="k">static</i> <i class="k">class</i> <i class="t">Extensions</i>
+{
+    <i class="k">public</i> <i class="k">static</i> <i class="k">int</i> <i class="f">CountWords</i>(<i class="k">this</i> <i class="k">string</i> text) =>
+        text.<i class="f">Split</i>(<i class="s">' '</i>, <i class="t">StringSplitOptions</i>.<i class="t">RemoveEmptyEntries</i>).<i class="t">Length</i>;
+    <i class="k">public</i> <i class="k">static</i> IEnumerable&lt;T> <i class="t">EveryOther</i>&lt;T>(<i class="k">this</i> IEnumerable&lt;T> items)
+    {
+        <i class="k">var</i> take = <i class="k">true</i>;
+        <i class="k">foreach</i> (<i class="k">var</i> item <i class="k">in</i> items)
+        {
+            <i class="k">if</i> (take) <i class="k">yield</i> <i class="k">return</i> item;
+            take = !take;
+        }
+    }
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>3
+1 3 5</samp></pre></figure></section><section class="lesson"><h2>Events</h2><p>One object announces and whoever cares subscribes with <code>+=</code>. Windows interfaces and Unity use this a lot. Remember <code>-=</code> when done, or the subscriber stays in memory forever.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">var</i> station = <i class="k">new</i> <i class="f">Station</i>();
+<i class="t">EventHandler</i>&lt;<i class="k">string</i>> show = (_, train) => <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"now arriving: {train}"</i>);
+station.<i class="t">Arrived</i> += show;
+station.<i class="f">Announce</i>(<i class="s">"Hikari"</i>);
+station.<i class="t">Arrived</i> -= show;
+station.<i class="f">Announce</i>(<i class="s">"Kodama"</i>);              <i class="c">// nobody is listening</i>
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"done"</i>);
+<i class="k">class</i> <i class="t">Station</i>
+{
+    <i class="k">public</i> event <i class="t">EventHandler</i>&lt;<i class="k">string</i>>? <i class="t">Arrived</i>;
+    <i class="k">public</i> <i class="k">void</i> <i class="f">Announce</i>(<i class="k">string</i> train) => <i class="t">Arrived</i>?.<i class="f">Invoke</i>(<i class="k">this</i>, train);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>now arriving: Hikari
+done</samp></pre></figure></section>
+      <h2 class="name" id="chuong-5">Chapter 5: Errors, resources, async</h2>
+  <section class="lesson"><h2>Exceptions and using</h2><p>C# has no checked exceptions. <code>using</code> calls <code>Dispose</code> on leaving the scope, for files and connections. Rethrow with <code>throw;</code> to keep the stack trace, not <code>throw e;</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">try</i>
+{
+    <i class="k">using</i> <i class="k">var</i> c = <i class="k">new</i> <i class="f">Conn</i>();
+    c.<i class="f">Send</i>(<i class="s">"a"</i>);
+    c.<i class="f">Send</i>(<i class="s">""</i>);
+}
+<i class="k">catch</i> (<i class="t">InvalidOperationException</i> e) <i class="k">when</i> (e.<i class="t">Message</i> == <i class="s">"empty"</i>)
+{
+    <i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"error: {e.Message}"</i>);
+}
+<i class="k">finally</i> { <i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"done"</i>); }
+<i class="k">class</i> <i class="t">Conn</i> : IDisposable
+{
+    <i class="k">public</i> <i class="k">void</i> <i class="f">Send</i>(<i class="k">string</i> s) => <i class="t">Console</i>.<i class="f">WriteLine</i>(s == <i class="s">""</i> ? <i class="k">throw</i> <i class="k">new</i> <i class="f">InvalidOperationException</i>(<i class="s">"empty"</i>) : $<i class="s">"sent {s}"</i>);
+    <i class="k">public</i> <i class="k">void</i> <i class="f">Dispose</i>() => <i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"closed"</i>);
+}</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>sent a
+closed
+error: empty
+done</samp></pre></figure></section><section class="lesson"><h2>async and await</h2><p>Asynchronous methods return <code>Task</code> or <code>Task&lt;T></code>. <code>await</code> frees the thread while waiting. Run things together with <code>Task.WhenAll</code>. Avoid <code>.Result</code> and <code>.Wait()</code>, which can deadlock, and avoid <code>async void</code> outside event handlers.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="t">Task</i>&lt;<i class="k">string</i>> <i class="f">Load</i>(<i class="k">string</i> name, <i class="k">int</i> ms, <i class="t">CancellationToken</i> ct = <i class="k">default</i>)
+{
+    <i class="k">await</i> <i class="t">Task</i>.<i class="f">Delay</i>(ms, ct);
+    <i class="k">return</i> name;
+}
+<i class="k">var</i> all = <i class="k">await</i> <i class="t">Task</i>.<i class="f">WhenAll</i>(<i class="f">Load</i>(<i class="s">"a"</i>, <i class="n">60</i>), <i class="f">Load</i>(<i class="s">"b"</i>, <i class="n">30</i>));
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">","</i>, all));
+<i class="k">using</i> <i class="k">var</i> cts = <i class="k">new</i> <i class="f">CancellationTokenSource</i>(<i class="n">20</i>);
+<i class="k">try</i> { <i class="k">await</i> <i class="f">Load</i>(<i class="s">"slow"</i>, <i class="n">5000</i>, cts.<i class="t">Token</i>); }
+<i class="k">catch</i> (<i class="t">OperationCanceledException</i>) { <i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"timed out"</i>); }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>a,b
+timed out</samp></pre></figure></section><section class="lesson"><h2>Files and JSON</h2><p><code>File</code> has helpers that read and write whole files, with non-blocking <code>Async</code> versions. <code>System.Text.Json</code> converts between objects and JSON.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>.<i class="t">Text</i>.<i class="t">Json</i>;
+<i class="k">var</i> path = <i class="t">Path</i>.<i class="f">GetTempFileName</i>();
+<i class="k">await</i> <i class="t">File</i>.<i class="f">WriteAllTextAsync</i>(path, <i class="t">JsonSerializer</i>.<i class="f">Serialize</i>(<i class="k">new</i> <i class="f">User</i>(<i class="s">"An"</i>, <i class="n">20</i>)));
+<i class="k">var</i> text = <i class="k">await</i> <i class="t">File</i>.<i class="f">ReadAllTextAsync</i>(path);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(text);
+<i class="k">var</i> user = <i class="t">JsonSerializer</i>.<i class="t">Deserialize</i>&lt;<i class="t">User</i>>(text)!;
+<i class="t">Console</i>.<i class="f">WriteLine</i>(user.<i class="t">Name</i>);
+<i class="t">File</i>.<i class="f">Delete</i>(path);
+<i class="k">record</i> <i class="f">User</i>(<i class="k">string</i> <i class="t">Name</i>, <i class="k">int</i> <i class="t">Age</i>);</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>{"Name":"An","Age":20}
+An</samp></pre></figure></section><section class="lesson"><h2>Async traps</h2><p><code>async void</code> lets errors escape where nobody can catch them and may crash the program; always return <code>Task</code>. Avoid <code>.Result</code> and <code>.Wait()</code>, which easily freeze apps with an interface. Wait for independent jobs together with <code>Task.WhenAll</code>.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Linq</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Threading</i>;
+<i class="k">using</i> <i class="t">System</i>.<i class="t">Threading</i>.<i class="t">Tasks</i>;
+<i class="k">async</i> <i class="t">Task</i>&lt;<i class="k">int</i>> <i class="f">Load</i>(<i class="k">int</i> id, <i class="t">CancellationToken</i> stop = <i class="k">default</i>)
+{
+    <i class="k">await</i> <i class="t">Task</i>.<i class="f">Delay</i>(<i class="n">20</i>, stop);
+    <i class="k">return</i> id * <i class="n">10</i>;
+}
+<i class="k">int</i>[] all = <i class="k">await</i> <i class="t">Task</i>.<i class="f">WhenAll</i>(<i class="k">new</i>[] { <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i> }.<i class="f">Select</i>(id => <i class="f">Load</i>(id)));
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">" "</i>, all));
+<i class="k">using</i> <i class="k">var</i> limit = <i class="k">new</i> <i class="f">CancellationTokenSource</i>(<i class="t">TimeSpan</i>.<i class="f">FromMilliseconds</i>(<i class="n">1</i>));
+<i class="k">try</i> { <i class="k">await</i> <i class="f">Load</i>(<i class="n">4</i>, limit.<i class="t">Token</i>); }
+<i class="k">catch</i> (<i class="t">OperationCanceledException</i>) { <i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="s">"cancelled"</i>); }</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>10 20 30
+cancelled</samp></pre></figure></section><section class="lesson"><h2>Span: slicing without copying</h2><p><code>Span&lt;T></code> is a window onto part of an array or string, so slicing creates no new objects. Use it when handling a lot of data; for everyday code <code>Substring</code> is fine.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">System</i>;
+<i class="t">ReadOnlySpan</i>&lt;char> date = <i class="s">"2026-12-31"</i>;
+<i class="k">int</i> year = <i class="k">int</i>.<i class="f">Parse</i>(date[..<i class="n">4</i>]);
+<i class="k">int</i> month = <i class="k">int</i>.<i class="f">Parse</i>(date.<i class="f">Slice</i>(<i class="n">5</i>, <i class="n">2</i>));
+<i class="t">Console</i>.<i class="f">WriteLine</i>($<i class="s">"{year} {month} {date[^2..].ToString()}"</i>);
+<i class="k">int</i>[] nums = { <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i> };
+<i class="t">Span</i>&lt;<i class="k">int</i>> middle = nums.<i class="f">AsSpan</i>(<i class="n">1</i>, <i class="n">2</i>);
+middle.<i class="f">Fill</i>(<i class="n">0</i>);
+<i class="t">Console</i>.<i class="f">WriteLine</i>(<i class="k">string</i>.<i class="f">Join</i>(<i class="s">" "</i>, nums));</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>2026 12 31
+1 0 0 4</samp></pre></figure></section>
+      <h2 class="name" id="chuong-6">Chapter 6: In real projects</h2>
+  <section class="lesson"><h2>Projects and NuGet</h2><p>The <code>.csproj</code> file declares the .NET version and libraries, which come from NuGet. A <code>.sln</code> groups projects. <code>dotnet publish</code> can bundle the runtime so it runs without .NET installed.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet add <i class="k">package</i> <i class="t">Dapper</i>
+dotnet build
+dotnet test
+dotnet watch run        <i class="c"># reload on save</i>
+dotnet publish -c <i class="t">Release</i> -r linux-x64 --self-contained</code></pre></figure></section><section class="lesson"><h2>An API with ASP.NET Core</h2><p>Minimal APIs declare endpoints right in <code>Program.cs</code>. Services are registered in a container and passed to handlers as parameters.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>(o => o.<i class="f">UseNpgsql</i>(builder.<i class="t">Configuration</i>.<i class="f">GetConnectionString</i>(<i class="s">"Db"</i>)));
+<i class="k">var</i> app = builder.<i class="f">Build</i>();
+app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> (<i class="k">int</i> id, <i class="t">AppDb</i> db) =>
+    <i class="k">await</i> db.<i class="t">Users</i>.<i class="f">FindAsync</i>(id) <i class="k">is</i> { } user ? <i class="t">Results</i>.<i class="f">Ok</i>(user) : <i class="t">Results</i>.<i class="f">NotFound</i>());
+app.<i class="f">MapPost</i>(<i class="s">"/users"</i>, <i class="k">async</i> (<i class="t">NewUser</i> body, <i class="t">AppDb</i> db) =>
+{
+    <i class="k">var</i> user = <i class="k">new</i> <i class="t">User</i> { <i class="t">Name</i> = body.<i class="t">Name</i> };
+    db.<i class="t">Users</i>.<i class="f">Add</i>(user);
+    <i class="k">await</i> db.<i class="f">SaveChangesAsync</i>();
+    <i class="k">return</i> <i class="t">Results</i>.<i class="f">Created</i>($<i class="s">"/users/{user.Id}"</i>, user);
+});
+app.<i class="f">Run</i>();
+<i class="k">record</i> <i class="f">NewUser</i>(<i class="k">string</i> <i class="t">Name</i>);</code></pre></figure></section><section class="lesson"><h2>Scripts in Unity</h2><p>Unity uses C# for game logic. A class extends <code>MonoBehaviour</code> and is attached to an object. <code>Update</code> runs every frame, so multiply by <code>Time.deltaTime</code> to keep speed independent of FPS.</p><figure><figcaption>C#</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">UnityEngine</i>;
+<i class="k">public</i> <i class="k">class</i> <i class="t">Player</i> : <i class="t">MonoBehaviour</i>
+{
+    [<i class="t">SerializeField</i>] float speed = 5f;
+    <i class="t">Rigidbody</i> body;
+    <i class="k">void</i> <i class="f">Awake</i>() => body = <i class="t">GetComponent</i>&lt;<i class="t">Rigidbody</i>>();
+    <i class="k">void</i> <i class="f">Update</i>()
+    {
+        float x = <i class="t">Input</i>.<i class="f">GetAxis</i>(<i class="s">"Horizontal"</i>);
+        transform.<i class="f">Translate</i>(x * speed * <i class="t">Time</i>.deltaTime, <i class="n">0</i>, <i class="n">0</i>);
+    }
+    <i class="k">void</i> <i class="f">OnCollisionEnter</i>(<i class="t">Collision</i> hit)
+    {
+        <i class="k">if</i> (hit.gameObject.<i class="f">CompareTag</i>(<i class="s">"Enemy"</i>)) <i class="f">Destroy</i>(gameObject);
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="haskell.html">Previous station<b>Haskell</b></a><a href="cpp.html">Next station<b>C++</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gRPC | Tech map</title>
+  <meta name="description" content="Lets one server call another's functions as if they were local, with compact, fast data.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/grpc.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/grpc.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/grpc.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="gRPC | Tech map">
+  <meta property="og:description" content="Lets one server call another's functions as if they were local, with compact, fast data.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/grpc.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">gRPC</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>gRPC</h1><img class="logo" src="../icons/grpc.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジーアールピーシー</p>
+      <p class="lead">Lets one server call another's functions as if they were local, with compact, fast data.</p>
+<p class="open-app"><a href="../?lang=en#doc-grpc">Open this station on the tech map</a> <a href="../ga/grpc.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Declare functions and data in a .proto file, then generate code for both sides. Data travels as binary Protocol Buffers over HTTP/2, with streaming in both directions.</p>
+      <section><h2>History</h2><p>For years Google used an internal system named Stubby for services to call each other. In 2015 it open-sourced a rebuilt version on HTTP/2 named gRPC, reaching 1.0 in August 2016. The project now belongs to the CNCF, like Kubernetes.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using gRPC</a><p>Declaring a .proto file; Writing the server; Calling it from a client</p></li></ol></section>
+      <section><h2>Is gRPC faster than REST</h2><dl><div><dt>Size</dt><dd>Usually smaller. A product with id, name and price takes 32 bytes in JSON and 9 in Protocol Buffers.</dd></div><div><dt>Connection</dt><dd>gRPC always uses HTTP/2 and sends many calls over one connection. REST can run on HTTP/2 too.</dd></div><div><dt>When it shows</dt><dd>When services call each other thousands of times a second.</dd></div><div><dt>When it barely matters</dt><dd>When most of the time goes to the database. Caching or an index then helps more than moving to gRPC.</dd></div><div><dt>The price</dt><dd>Browsers can't call it directly, data is hard to read by eye, and code must be generated.</dd></div></dl></section><section><h2>Kinds of API</h2><dl><div><dt>REST</dt><dd>One address per thing, HTTP methods, usually JSON. The most common.</dd></div><div><dt>GraphQL</dt><dd>Clients write a query and get exactly the fields they asked for.</dd></div><div><dt>gRPC</dt><dd>Remote function calls with binary data. Common between services.</dd></div><div><dt>WebSocket</dt><dd>An open connection where both sides send.</dd></div><div><dt>Server-Sent Events</dt><dd>One-way updates from the server over plain HTTP. AI chats often stream text this way.</dd></div><div><dt>Webhook</dt><dd>The other way round: when something happens, a service calls your address, for example to report a payment.</dd></div><div><dt>tRPC</dt><dd>Client and server both in TypeScript, sharing types with no separate schema.</dd></div><div><dt>SOAP</dt><dd>The older generation, with XML and strict standards. Still found in banks, insurers and government.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>The protoc compiler reads the .proto file and generates data classes and stubs. Calling a stub looks like calling a normal function; underneath is an HTTP/2 stream. Fields are written by number instead of name, so data is smaller than JSON.</p></section>
+      <section><h2>In practice</h2><p>Never change or reuse a field number, since old clients rely on it. Set a timeout on every call. The load balancer must understand HTTP/2, or long-lived connections send every request to one server.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Microservices that call each other a lot, need low latency and mix languages.</dd></div><div><dt>Avoid it when</dt><dd>Public APIs called from browsers: REST.</dd></div><div><dt>Note</dt><dd>Calling it from a browser needs gRPC-Web, usually with a proxy such as Envoy.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Compact data, usually faster than REST with JSON</li><li>Strict types and generated code for many languages</li><li>Streaming built in</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Browsers can't call it directly</li><li>Binary data is hard to read by eye</li><li>Adds a code generation step</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>RPC framework</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Protocol Buffers, .proto, protoc, stub, HTTP/2, unary, streaming, deadline, gRPC-Web, microservices</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://grpc.io" target="_blank" rel="noopener">grpc.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick gRPC when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Pick gRPC when">Internal services call each other a lot and need speed and strict types</td><td data-l="Pick REST when">Browsers or outside developers call it</td></tr><tr><th scope="row"><a href="graphql.html"><span class="code" aria-hidden="true">B<b>15</b></span><span>GraphQL</span></a></th>
+        <td data-l="Pick gRPC when">Servers call other servers</td><td data-l="Pick GraphQL when">Web pages and apps fetch data from a server</td></tr><tr><th scope="row"><a href="websocket.html"><span class="code" aria-hidden="true">B<b>17</b></span><span>WebSocket</span></a></th>
+        <td data-l="Pick gRPC when">You stream between services with clear types</td><td data-l="Pick WebSocket when">You send real-time messages to browsers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using gRPC</h2>
+  <section class="lesson"><h2>Declaring a .proto file</h2><p>The number after <code>=</code> identifies the field on the wire; it isn't a value. <code>stream</code> means many replies. The command below generates Python code.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code>syntax = <i class="s">"proto3"</i>;
+<i class="k">package</i> shop;
+service <i class="t">Shop</i> {
+  rpc <i class="t">GetProduct</i> (<i class="t">ProductRequest</i>) returns (<i class="t">Product</i>);
+  rpc <i class="t">WatchPrice</i> (<i class="t">ProductRequest</i>) returns (stream <i class="t">Product</i>);
+}
+message <i class="t">ProductRequest</i> { int32 id = <i class="n">1</i>; }
+message <i class="t">Product</i> {
+  int32 id = <i class="n">1</i>;
+  string name = <i class="n">2</i>;
+  int32 price = <i class="n">3</i>;
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install grpcio grpcio-tools
+python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. shop.proto</code></pre></figure></section><section class="lesson"><h2>Writing the server</h2><p>Extend the generated <code>ShopServicer</code> class and fill in each function. Use <code>yield</code> to send several replies. An <code>insecure</code> port is only for local testing.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code><i class="k">from</i> concurrent <i class="k">import</i> futures
+<i class="k">import</i> grpc
+<i class="k">import</i> shop_pb2
+<i class="k">import</i> shop_pb2_grpc
+<i class="k">class</i> <i class="f">Shop</i>(shop_pb2_grpc.<i class="t">ShopServicer</i>):
+    <i class="k">def</i> <i class="f">GetProduct</i>(<i class="k">self</i>, request, context):
+        <i class="k">if</i> request.id != <i class="n">1</i>:
+            context.<i class="f">abort</i>(grpc.<i class="t">StatusCode</i>.NOT_FOUND, <i class="s">"no such product"</i>)
+        <i class="k">return</i> shop_pb2.<i class="f">Product</i>(id=<i class="n">1</i>, name=<i class="s">"Tea"</i>, price=<i class="n">30</i>)
+    <i class="k">def</i> <i class="f">WatchPrice</i>(<i class="k">self</i>, request, context):
+        <i class="k">for</i> price <i class="k">in</i> [<i class="n">30</i>, <i class="n">28</i>, <i class="n">25</i>]:
+            <i class="k">yield</i> shop_pb2.<i class="f">Product</i>(id=request.id, name=<i class="s">"Tea"</i>, price=price)
+server = grpc.<i class="f">server</i>(futures.<i class="f">ThreadPoolExecutor</i>(max_workers=<i class="n">4</i>))
+shop_pb2_grpc.<i class="f">add_ShopServicer_to_server</i>(<i class="f">Shop</i>(), server)
+server.<i class="f">add_insecure_port</i>(<i class="s">"127.0.0.1:50051"</i>)
+server.<i class="f">start</i>()
+server.<i class="f">wait_for_termination</i>()</code></pre></figure></section><section class="lesson"><h2>Calling it from a client</h2><p>The stub is called like a normal function. Always set <code>timeout</code> so you don't wait forever on a stuck server.</p><figure><figcaption>gRPC</figcaption><pre tabindex="0"><code><i class="k">import</i> grpc
+<i class="k">import</i> shop_pb2
+<i class="k">import</i> shop_pb2_grpc
+<i class="k">with</i> grpc.<i class="f">insecure_channel</i>(<i class="s">"127.0.0.1:50051"</i>) <i class="k">as</i> channel:
+    shop = shop_pb2_grpc.<i class="f">ShopStub</i>(channel)
+    tea = shop.<i class="f">GetProduct</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">1</i>), timeout=<i class="n">2</i>)
+    <i class="f">print</i>(tea.name, tea.price)
+    <i class="k">for</i> update <i class="k">in</i> shop.<i class="f">WatchPrice</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">1</i>)):
+        <i class="f">print</i>(update.price)
+    <i class="k">try</i>:
+        shop.<i class="f">GetProduct</i>(shop_pb2.<i class="f">ProductRequest</i>(id=<i class="n">9</i>), timeout=<i class="n">2</i>)
+    <i class="k">except</i> grpc.<i class="t">RpcError</i> <i class="k">as</i> error:
+        <i class="f">print</i>(error.<i class="f">code</i>().name)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Tea 30
+30
+28
+25
+NOT_FOUND</samp></pre></figure></section>
+      <nav class="turn"><a href="graphql.html">Previous station<b>GraphQL</b></a><a href="websocket.html">Next station<b>WebSocket</b></a></nav></div>
+</article>
+</body>
+</html>

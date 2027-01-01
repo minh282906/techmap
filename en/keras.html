@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keras | Tech map</title>
+  <meta name="description" content="A short, beginner-friendly way to write AI models.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/keras.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/keras.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/keras.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Keras | Tech map">
+  <meta property="og:description" content="A short, beginner-friendly way to write AI models.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/keras.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">Keras</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Keras</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/keras/keras-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ケラス</p>
+      <p class="lead">A short, beginner-friendly way to write AI models.</p>
+<p class="open-app"><a href="../?lang=en#doc-keras">Open this station on the tech map</a> <a href="../ga/keras.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Stack layers into a model and call compile and fit. Keras 3 runs the same code on TensorFlow, JAX or PyTorch.</p>
+      <section><h2>History</h2><p>Released by François Chollet in 2015, first running on Theano. It later became part of TensorFlow. Keras 3 in late 2023 returned to supporting several backends: TensorFlow, JAX and PyTorch.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Building models</a><p>Choosing a backend; Sequential; Functional API</p></li><li><a class="" href="#chuong-2">Training and using</a><p>compile and fit; Callbacks; Transfer learning; Saving</p></li></ol></section>
+      <section><h2>How it works</h2><p>Layers call keras.ops, which dispatches to the chosen backend. fit handles batching, loss, weight updates and callbacks.</p></section>
+      <section><h2>In practice</h2><p>Set KERAS_BACKEND before importing keras. Use the EarlyStopping and ModelCheckpoint callbacks against overfitting and to keep the best model.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Learning deep learning and building standard models fast.</dd></div><div><dt>Avoid it when</dt><dd>New architectures or LLM fine-tuning: PyTorch.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Least code to train a model</li><li>Switch backends without a rewrite</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Harder to customise the training loop deeply</li><li>New papers rarely use Keras</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>High-level deep learning API</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Sequential, Functional API, layer, callback, KerasHub, multi-backend</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://keras.io" target="_blank" rel="noopener">keras.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Based on</dt><dd><a href="pytorch.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a><a href="tensorflow.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>15</b></span><span>TensorFlow</span></a><a href="jax.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Keras when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="pytorch.html"><span class="code" aria-hidden="true">L<b>14</b></span><span>PyTorch</span></a></th>
+        <td data-l="Pick Keras when">You want to train familiar models in a few lines with fit</td><td data-l="Pick PyTorch when">You need control over every training step</td></tr><tr><th scope="row"><a href="tensorflow.html"><span class="code" aria-hidden="true">L<b>15</b></span><span>TensorFlow</span></a></th>
+        <td data-l="Pick Keras when">You want a compact API that can switch between TensorFlow, JAX and PyTorch</td><td data-l="Pick TensorFlow when">You need low-level ops, training loops or deployment pipelines</td></tr><tr><th scope="row"><a href="jax.html"><span class="code" aria-hidden="true">L<b>17</b></span><span>JAX</span></a></th>
+        <td data-l="Pick Keras when">You want ready-made layers, optimisers and callbacks</td><td data-l="Pick JAX when">You write the maths yourself and control compilation</td></tr><tr><th scope="row"><a href="sklearn.html"><span class="code" aria-hidden="true">L<b>10</b></span><span>scikit-learn</span></a></th>
+        <td data-l="Pick Keras when">You need neural networks without writing a training loop</td><td data-l="Pick scikit-learn when">You need regression, random forests or clustering</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Building models</h2>
+  <section class="lesson"><h2>Choosing a backend</h2><p>Keras 3 runs on TensorFlow, JAX or PyTorch with the same code. Set <code>KERAS_BACKEND</code> before <code>import keras</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code><i class="k">import</i> os
+os.environ[<i class="s">"KERAS_BACKEND"</i>] = <i class="s">"torch"</i>     <i class="c"># or "tensorflow", "jax"</i>
+<i class="k">import</i> keras
+<i class="f">print</i>(keras.backend.<i class="f">backend</i>())</code></pre></figure></section><section class="lesson"><h2>Sequential</h2><p>Layers in a straight line, enough for many simple problems. <code>summary</code> shows each layer's output shape and parameter count.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code><i class="k">from</i> keras <i class="k">import</i> layers
+model = keras.<i class="f">Sequential</i>([
+    keras.<i class="f">Input</i>((<i class="n">28</i>, <i class="n">28</i>)),
+    layers.<i class="f">Rescaling</i>(<i class="n">1</i> / <i class="n">255</i>),
+    layers.<i class="f">Flatten</i>(),
+    layers.<i class="f">Dense</i>(<i class="n">128</i>, activation=<i class="s">"relu"</i>),
+    layers.<i class="f">Dropout</i>(<i class="n">0.2</i>),
+    layers.<i class="f">Dense</i>(<i class="n">10</i>, activation=<i class="s">"softmax"</i>),
+])
+model.<i class="f">summary</i>()</code></pre></figure></section><section class="lesson"><h2>Functional API</h2><p>Call layers like functions to connect them freely: several inputs, several outputs, skip connections. For custom runtime logic, subclass <code>keras.Model</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>photo = keras.<i class="f">Input</i>((<i class="n">64</i>, <i class="n">64</i>, <i class="n">3</i>), name=<i class="s">"photo"</i>)
+info = keras.<i class="f">Input</i>((<i class="n">4</i>,), name=<i class="s">"info"</i>)
+x = layers.<i class="f">Conv2D</i>(<i class="n">32</i>, <i class="n">3</i>, activation=<i class="s">"relu"</i>)(photo)
+x = layers.<i class="f">GlobalAveragePooling2D</i>()(x)
+x = layers.<i class="f">concatenate</i>([x, info])
+price = layers.<i class="f">Dense</i>(<i class="n">1</i>, name=<i class="s">"price"</i>)(x)
+model = keras.<i class="f">Model</i>([photo, info], price)</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Training and using</h2>
+  <section class="lesson"><h2>compile and fit</h2><p><code>compile</code> picks the optimiser, loss and metrics. Integer labels use <code>sparse_categorical_crossentropy</code>; one-hot labels drop the <code>sparse</code>.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.<i class="f">load_data</i>()
+model.<i class="f">compile</i>(optimizer=<i class="s">"adam"</i>, loss=<i class="s">"sparse_categorical_crossentropy"</i>, metrics=[<i class="s">"accuracy"</i>])
+history = model.<i class="f">fit</i>(x_train, y_train, epochs=<i class="n">5</i>, batch_size=<i class="n">128</i>, validation_split=<i class="n">0.1</i>)
+<i class="f">print</i>(model.<i class="f">evaluate</i>(x_test, y_test))
+<i class="f">print</i>(model.<i class="f">predict</i>(x_test[:<i class="n">3</i>]).<i class="f">argmax</i>(axis=<i class="n">1</i>))</code></pre></figure></section><section class="lesson"><h2>Callbacks</h2><p>Act during training: stop early when progress ends, save the best version, lower the learning rate.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>callbacks = [
+    keras.callbacks.<i class="f">EarlyStopping</i>(patience=<i class="n">3</i>, restore_best_weights=<i class="k">True</i>),
+    keras.callbacks.<i class="f">ModelCheckpoint</i>(<i class="s">"best.keras"</i>, save_best_only=<i class="k">True</i>),
+    keras.callbacks.<i class="f">ReduceLROnPlateau</i>(factor=<i class="n">0.5</i>, patience=<i class="n">2</i>),
+]
+model.<i class="f">fit</i>(x_train, y_train, epochs=<i class="n">50</i>, validation_split=<i class="n">0.1</i>, callbacks=callbacks)</code></pre></figure></section><section class="lesson"><h2>Transfer learning</h2><p>Reuse a model trained on ImageNet. Train the final layer first, then unfreeze the upper part with a very small learning rate.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>base = keras.applications.<i class="f">EfficientNetV2B0</i>(include_top=<i class="k">False</i>, pooling=<i class="s">"avg"</i>, input_shape=(<i class="n">224</i>, <i class="n">224</i>, <i class="n">3</i>))
+base.trainable = <i class="k">False</i>
+inputs = keras.<i class="f">Input</i>((<i class="n">224</i>, <i class="n">224</i>, <i class="n">3</i>))
+x = layers.<i class="f">RandomFlip</i>(<i class="s">"horizontal"</i>)(inputs)
+x = <i class="f">base</i>(x, training=<i class="k">False</i>)
+model = keras.<i class="f">Model</i>(inputs, layers.<i class="f">Dense</i>(<i class="n">5</i>, activation=<i class="s">"softmax"</i>)(x))</code></pre></figure></section><section class="lesson"><h2>Saving</h2><p>A <code>.keras</code> file holds architecture and weights. Don't turn off <code>safe_mode</code> for files from unknown sources.</p><figure><figcaption>Keras</figcaption><pre tabindex="0"><code>model.<i class="f">save</i>(<i class="s">"digits.keras"</i>)
+same = keras.models.<i class="f">load_model</i>(<i class="s">"digits.keras"</i>)
+model.<i class="f">save_weights</i>(<i class="s">"digits.weights.h5"</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="tensorflow.html">Previous station<b>TensorFlow</b></a><a href="jax.html">Next station<b>JAX</b></a></nav></div>
+</article>
+</body>
+</html>

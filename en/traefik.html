@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traefik | Tech map</title>
+  <meta name="description" content="A doorkeeper for containers that notices new apps and opens the way.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/traefik.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/traefik.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/traefik.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Traefik | Tech map">
+  <meta property="og:description" content="A doorkeeper for containers that notices new apps and opens the way.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/traefik.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Traefik</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Traefik</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/traefikproxy/traefikproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トラフィック</p>
+      <p class="lead">A doorkeeper for containers that notices new apps and opens the way.</p>
+<p class="open-app"><a href="../?lang=en#doc-traefik">Open this station on the tech map</a> <a href="../ga/traefik.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Providers watch Docker, Kubernetes and Consul, generating routers, middlewares and services from labels or CRDs without reloads. Built-in ACME, metrics and tracing.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Traefik</a><p>Discovering containers; Middleware; When a route doesn't work</p></li></ol></section>
+      <section><h2>How it works</h2><p>Providers watch sources such as Docker or Kubernetes. When a container appears, Traefik reads its labels to create routers (matching a domain), middlewares (extra processing) and services (the target), with no restart. Certificates are obtained through ACME.</p></section>
+      <section><h2>In practice</h2><p>Set exposedByDefault=false so containers aren't exposed by accident. Access to the Docker socket is close to root on the host, so consider a socket proxy. Don't publish the dashboard without authentication.</p></section>
+      <section><h2>Example</h2><figure><figcaption>compose.yaml</figcaption><pre tabindex="0"><code>services:
+  app1:
+    image: example/app1
+    labels:
+      - traefik.enable=<i class="k">true</i>
+      - traefik.http.routers.app1.rule=<i class="f">Host</i>(<i class="s">`app1.example.com`</i>)
+      - traefik.http.routers.app1.tls.certresolver=le
+      - traefik.http.services.app1.loadbalancer.server.port=<i class="n">8000</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Docker Compose, Swarm or Kubernetes ingress with changing services.</dd></div><div><dt>Avoid it when</dt><dd>A static server with a few fixed sites.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Automatic service discovery from Docker and Kubernetes</li><li>Built-in ACME</li><li>Middleware declared in labels</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't serve static files</li><li>Needs Docker socket access</li><li>Lower throughput than HAProxy or Nginx</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Cloud-native reverse proxy, ingress controller</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>service discovery, dynamic configuration, router, middleware, provider, Docker labels, ACME, Kubernetes ingress</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://traefik.io" target="_blank" rel="noopener">traefik.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="docker.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Traefik when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="haproxy.html"><span class="code" aria-hidden="true">W<b>08</b></span><span>HAProxy</span></a></th>
+        <td data-l="Pick Traefik when">The container environment changes constantly</td><td data-l="Pick HAProxy when">Backends are fixed and you need high throughput and low latency</td></tr><tr><th scope="row"><a href="kong.html"><span class="code" aria-hidden="true">W<b>10</b></span><span>Kong</span></a></th>
+        <td data-l="Pick Traefik when">Routing containers with automatic certificates</td><td data-l="Pick Kong when">Managing APIs with many plugins</td></tr><tr><th scope="row"><a href="envoy.html"><span class="code" aria-hidden="true">W<b>11</b></span><span>Envoy</span></a></th>
+        <td data-l="Pick Traefik when">You want easy setup, a dashboard and automatic HTTPS</td><td data-l="Pick Envoy when">You run a service mesh or gRPC and need dynamic control through xDS</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick Traefik when">Containers come and go and routes should come from labels</td><td data-l="Pick Nginx when">Configuration is static and you also serve files</td></tr><tr><th scope="row"><a href="caddy.html"><span class="code" aria-hidden="true">W<b>02</b></span><span>Caddy</span></a></th>
+        <td data-l="Pick Traefik when">You run many Docker or Kubernetes services and need service discovery</td><td data-l="Pick Caddy when">You run a few apps on one server with a config file</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Traefik</h2>
+  <section class="lesson"><h2>Discovering containers</h2><p>Traefik reads container labels to create routes, so new services need no proxy changes. Set <code>exposedbydefault=false</code> to be safe.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>services:
+  traefik:
+    image: traefik:v3
+    command:
+      - --providers.docker=<i class="k">true</i>
+      - --providers.docker.exposedbydefault=<i class="k">false</i>
+      - --entrypoints.websecure.address=:<i class="n">443</i>
+      - --certificatesresolvers.le.acme.tlschallenge=<i class="k">true</i>
+      - --certificatesresolvers.le.acme.email=admin@example.com
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+    ports: [<i class="s">"443:443"</i>]
+    volumes: [<i class="s">"/var/run/docker.sock:/var/run/docker.sock:ro"</i>, <i class="s">"acme:/acme"</i>]
+  api:
+    image: ghcr.io/an/shop:<i class="n">1.2.0</i>
+    labels:
+      - traefik.enable=<i class="k">true</i>
+      - traefik.http.routers.api.rule=<i class="f">Host</i>(<i class="s">`shop.example.com`</i>)
+      - traefik.http.routers.api.tls.certresolver=le
+      - traefik.http.services.api.loadbalancer.server.port=<i class="n">3000</i>
+volumes:
+  acme:</code></pre></figure></section><section class="lesson"><h2>Middleware</h2><p>Middleware sits between router and service: prefix stripping, rate limits, authentication. Define it once and attach it to many routers.</p><figure><figcaption>Traefik</figcaption><pre tabindex="0"><code>labels:
+  - traefik.http.middlewares.api-strip.stripprefix.prefixes=/api
+  - traefik.http.middlewares.api-limit.ratelimit.average=<i class="n">50</i>
+  - traefik.http.routers.api.middlewares=api-strip,api-limit</code></pre></figure></section><section class="lesson"><h2>When a route doesn't work</h2><p>Check the dashboard or logs to see whether the router was picked up. Common causes are a different Docker network or a wrong port. Never expose the dashboard or the Docker socket publicly.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker compose logs traefik | grep -i error
+docker network inspect shop_default
+curl -kI --resolve shop.example.com:<i class="n">443</i>:<i class="n">127.0.0.1</i> https://shop.example.com</code></pre></figure></section>
+      <nav class="turn"><a href="gunicorn.html">Previous station<b>Gunicorn</b></a><a href="haproxy.html">Next station<b>HAProxy</b></a></nav></div>
+</article>
+</body>
+</html>

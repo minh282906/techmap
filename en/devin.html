@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devin Desktop | Tech map</title>
+  <meta name="description" content="A code editor whose AI finishes whole tasks. It used to be called Windsurf.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/devin.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/devin.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/devin.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Devin Desktop | Tech map">
+  <meta property="og:description" content="A code editor whose AI finishes whole tasks. It used to be called Windsurf.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/devin.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Devin Desktop</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Devin Desktop</h1><img class="logo" src="../icons/devin.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">デヴィン</p>
+      <p class="lead">A code editor whose AI finishes whole tasks. It used to be called Windsurf.</p>
+<p class="open-app"><a href="../?lang=en#doc-devin">Open this station on the tech map</a> <a href="../ga/devin.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Windsurf was renamed Devin Desktop in June 2026. It pairs a full IDE with an Agent Command Center for local and cloud agents.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Devin Desktop</a><p>Local and cloud agents; Rules; Permissions</p></li></ol></section>
+      <section><h2>How it works</h2><p>Local agents work directly on your repo, while cloud Devin runs in its own virtual machine and opens pull requests. The Command Center gathers agents' status, diffs and context.</p></section>
+      <section><h2>In practice</h2><p>Split work into small tasks with clear acceptance criteria. Give cloud agents minimal repo access and always review their pull requests.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Teams handing whole issues to background agents.</dd></div><div><dt>Avoid it when</dt><dd>You only need completion in VS Code: GitHub Copilot.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Local and cloud agents managed in one place</li><li>Long tasks run in the background on Devin</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Closed source with usage-based cost</li><li>The recent rename makes older docs confusing</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI IDE (formerly Windsurf)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Windsurf, Cognition, Agent Command Center, cloud agent, Devin Local</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://devin.ai" target="_blank" rel="noopener">devin.ai</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="vscode.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>01</b></span><span>VS Code</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Devin Desktop when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cursor.html"><span class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></th>
+        <td data-l="Pick Devin Desktop when">You want to hand whole issues to a background cloud agent</td><td data-l="Pick Cursor when">You want to steer each step and pick the model per task</td></tr><tr><th scope="row"><a href="antigravity.html"><span class="code" aria-hidden="true">V<b>26</b></span><span>Antigravity IDE</span></a></th>
+        <td data-l="Pick Devin Desktop when">You move work between local and cloud agents</td><td data-l="Pick Antigravity IDE when">Your team uses Gemini and Google infrastructure</td></tr><tr><th scope="row"><a href="copilot.html"><span class="code" aria-hidden="true">V<b>15</b></span><span>GitHub Copilot</span></a></th>
+        <td data-l="Pick Devin Desktop when">You delegate long tasks and track many agents in one place</td><td data-l="Pick GitHub Copilot when">You need everyday completion at a more predictable cost</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Devin Desktop</h2>
+  <section class="lesson"><h2>Local and cloud agents</h2><p>Devin Local runs on your machine and Devin Cloud on its own VM. Agent Command Center shows both in one view. Keep work that needs your environment local, and send long independent jobs to the cloud.</p></section><section class="lesson"><h2>Rules</h2><p>The simplest option is <code>AGENTS.md</code>. To split by file type, use <code>.devin/rules</code>. Old <code>.windsurf/rules</code> files are still read.</p><figure><figcaption>Devin Desktop</figcaption><pre tabindex="0"><code>---
+trigger: glob
+globs: <i class="s">"**/*.test.ts"</i>
+---
+<i class="t">Use</i> <i class="s">`describe`</i> <i class="k">and</i> <i class="s">`it`</i> blocks. <i class="t">Mock</i> external API calls.</code></pre></figure></section><section class="lesson"><h2>Permissions</h2><p>There are three levels: Deny blocks, Ask prompts and Allow runs without asking. Deny always wins. Block key files from the start.</p><figure><figcaption>Devin Desktop</figcaption><pre tabindex="0"><code>Deny   Read(**/*.pem)
+Deny   Read(**/.env)</code></pre></figure></section>
+      <nav class="turn"><a href="kiro.html">Previous station<b>Kiro</b></a><a href="cline.html">Next station<b>Cline</b></a></nav></div>
+</article>
+</body>
+</html>

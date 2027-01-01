@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argo CD | Tech map</title>
+  <meta name="description" content="A guard that keeps the system matching what Git says.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/argocd.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/argocd.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/argocd.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Argo CD | Tech map">
+  <meta property="og:description" content="A guard that keeps the system matching what Git says.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/argocd.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Argo CD</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Argo CD</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/argocd/argocd-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アルゴシーディー</p>
+      <p class="lead">A guard that keeps the system matching what Git says.</p>
+<p class="open-app"><a href="../?lang=en#doc-argocd">Open this station on the tech map</a> <a href="../ga/argocd.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Runs inside a Kubernetes cluster and keeps comparing the settings in Git with what is running. If they differ it warns or fixes them. To change something, commit; to go back, revert.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Argo CD</a><p>Installing in a cluster; Declaring an app; Going back after a failure</p></li></ol></section>
+      <section><h2>How it works</h2><p>A controller in the cluster pulls the repo, works out the resources and compares them with reality. Because the cluster pulls, nobody outside needs write access.</p></section>
+      <section><h2>In practice</h2><p>Keep code and configuration in separate repos. Turn on selfHeal once the team has stopped editing by hand with kubectl. Be careful with prune, as it really deletes. For secrets use Sealed Secrets or External Secrets.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Many apps or many Kubernetes clusters.</dd></div><div><dt>Avoid it when</dt><dd>Without Kubernetes: GitHub Actions.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Git is the only source of decisions</li><li>Shows clearly which apps have drifted</li><li>CI never holds keys to the cluster</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Kubernetes only</li><li>Secrets need a separate solution</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>GitOps continuous delivery for Kubernetes</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Application, sync, drift, self-heal, prune, ApplicationSet, Helm, Kustomize, rollback, OutOfSync</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://argo-cd.readthedocs.io" target="_blank" rel="noopener">argo-cd.readthedocs.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="kubernetes.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Argo CD when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="github-actions.html"><span class="code" aria-hidden="true">C<b>13</b></span><span>GitHub Actions</span></a></th>
+        <td data-l="Pick Argo CD when">Keeping a cluster matched to Git</td><td data-l="Pick GitHub Actions when">Building, testing and packing images</td></tr><tr><th scope="row"><a href="jenkins.html"><span class="code" aria-hidden="true">C<b>14</b></span><span>Jenkins</span></a></th>
+        <td data-l="Pick Argo CD when">Only delivery to Kubernetes</td><td data-l="Pick Jenkins when">Any kind of automation</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Argo CD</h2>
+  <section class="lesson"><h2>Installing in a cluster</h2><p>Open <code>https://localhost:8080</code> and sign in as <code>admin</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl create <i class="k">namespace</i> argocd
+kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+argocd admin initial-password -n argocd
+kubectl port-forward svc/argocd-server -n argocd <i class="n">8080</i>:<i class="n">443</i></code></pre></figure></section><section class="lesson"><h2>Declaring an app</h2><p>Tell Argo CD where the settings are and where they go.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>apiVersion: argoproj.io/v1alpha1
+kind: <i class="t">Application</i>
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  project: <i class="k">default</i>
+  source:
+    repoURL: https://github.com/example/shop-config.git
+    targetRevision: main
+    path: overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop
+  syncPolicy:
+    automated:
+      selfHeal: <i class="k">true</i>
+      prune: <i class="k">true</i>
+    syncOptions:
+      - <i class="t">CreateNamespace</i>=<i class="k">true</i></code></pre></figure></section><section class="lesson"><h2>Going back after a failure</h2><p>Reverting in Git is the right way. Rolling back elsewhere leaves Git and the cluster out of step.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>argocd app diff shop
+argocd app history shop
+git revert HEAD
+git push</code></pre></figure></section>
+      <nav class="turn"><a href="jenkins.html">Previous station<b>Jenkins</b></a><a href="terraform.html">Next station<b>Terraform</b></a></nav></div>
+</article>
+</body>
+</html>

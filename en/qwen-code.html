@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen Code | Tech map</title>
+  <meta name="description" content="Alibaba's programming assistant for the terminal.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/qwen-code.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/qwen-code.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/qwen-code.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Qwen Code | Tech map">
+  <meta property="og:description" content="Alibaba's programming assistant for the terminal.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/qwen-code.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Qwen Code</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Qwen Code</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/qwen-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クウェンコード</p>
+      <p class="lead">Alibaba's programming assistant for the terminal.</p>
+<p class="open-app"><a href="../?lang=en#doc-qwen-code">Open this station on the tech map</a> <a href="../ga/qwen-code.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Open source, built from Gemini CLI and tuned for Qwen models. It also connects to other providers through OpenAI, Anthropic or Gemini style APIs, or to local models.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Qwen Code</a><p>Installing and opening; One task, then exit; Project instructions</p></li></ol></section>
+      <section><h2>How it works</h2><p>The agent reads files, runs commands, checks the results and carries on until done, like other terminal agents. Project instructions go in QWEN.md.</p></section>
+      <section><h2>In practice</h2><p>Keep it asking before edits until you know it. Commit before handing over work so you can go back. Check how your model provider handles your data.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Using Qwen models or models on your own machine.</dd></div><div><dt>Avoid it when</dt><dd>The best results on hard work: Claude Code or Codex.</dd></div><div><dt>Note</dt><dd>Qwen: the AI model. Qwen Code: the tool that uses it to edit code.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Open source, with a choice of models</li><li>Works well with low-cost Qwen models</li><li>Commands close to Gemini CLI</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Results depend on the model you connect</li><li>Fewer users than Claude Code or Codex</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Terminal AI coding agent</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>qwen, QWEN.md, settings.json, approval mode, headless, subagent, skill, MCP</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://qwenlm.github.io/qwen-code-docs/" target="_blank" rel="noopener">qwenlm.github.io/qwen-code-docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Based on</dt><dd><a href="gemini-cli.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Qwen Code when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="gemini-cli.html"><span class="code" aria-hidden="true">V<b>04</b></span><span>Gemini CLI</span></a></th>
+        <td data-l="Pick Qwen Code when">Qwen models and your choice of provider</td><td data-l="Pick Gemini CLI when">Gemini models and a Google account</td></tr><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>08</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick Qwen Code when">Mostly Qwen</td><td data-l="Pick OpenCode when">Switching between many providers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Qwen Code</h2>
+  <section class="lesson"><h2>Installing and opening</h2><p>Needs Node.js 22 or newer. Once open, type <code>/auth</code> to sign in or enter an API key.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @qwen-code/qwen-code@latest
+cd my-project
+qwen</code></pre></figure></section><section class="lesson"><h2>One task, then exit</h2><p>Useful in scripts. <code>-p</code> takes the request and prints the answer.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>qwen -p <i class="s">"Explain what src/index.js does in three sentences"</i>
+git diff | qwen -p <i class="s">"Review this change for bugs"</i></code></pre></figure></section><section class="lesson"><h2>Project instructions</h2><p><code>QWEN.md</code> in the project root is read on every start.</p><figure><figcaption>Qwen Code</figcaption><pre tabindex="0"><code># Project notes
+- Run tests with `npm test` before finishing.
+- Use TypeScript; no new dependencies without asking.
+- Never edit files in `dist/`.</code></pre></figure></section>
+      <nav class="turn"><a href="muse.html">Previous station<b>Muse Code</b></a><a href="opencode.html">Next station<b>OpenCode</b></a></nav></div>
+</article>
+</body>
+</html>

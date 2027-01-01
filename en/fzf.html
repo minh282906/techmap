@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fzf | Tech map</title>
+  <meta name="description" content="A search box for the terminal that forgives typos.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/fzf.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/fzf.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/fzf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="fzf | Tech map">
+  <meta property="og:description" content="A search box for the terminal that forgives typos.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/fzf.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">fzf</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>fzf</h1></div>
+      <p class="kana" lang="ja">エフゼットエフ</p>
+      <p class="lead">A search box for the terminal that forgives typos.</p>
+<p class="open-app"><a href="../?lang=en#doc-fzf">Open this station on the tech map</a> <a href="../ga/fzf.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Type a few letters to narrow any list: files, command history, Git branches, processes. It takes input from another command and returns the line you pick.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using fzf</a><p>Turning on shortcuts; Combining with other commands; Picking several lines</p></li></ol></section>
+      <section><h2>How it works</h2><p>fzf scores every line by how well it matches what you type and shows the best ones. It only reads text and prints text, so it joins with any command.</p></section>
+      <section><h2>In practice</h2><p>Turn on the shell shortcuts right after installing; CTRL-R is the best one. Add --preview to look at files. For deletions, add a confirmation step rather than piping straight into rm.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Finding old commands, opening files, switching Git branches.</dd></div><div><dt>Avoid it when</dt><dd>Searching inside files: ripgrep.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No need to type exact text</li><li>Combines with any other command</li><li>Fast even with hundreds of thousands of lines</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You get the most only after wiring it up</li><li>Needs a shell hook for its shortcuts</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Command-line fuzzy finder</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>fuzzy search, CTRL-R, CTRL-T, ALT-C, --preview, --multi, FZF_DEFAULT_COMMAND, pipe</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://junegunn.github.io/fzf/" target="_blank" rel="noopener">junegunn.github.io/fzf/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick fzf when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ripgrep.html"><span class="code" aria-hidden="true">S<b>07</b></span><span>ripgrep (rg)</span></a></th>
+        <td data-l="Pick fzf when">Picking a line from a list</td><td data-l="Pick ripgrep (rg) when">Finding text inside many files</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using fzf</h2>
+  <section class="lesson"><h2>Turning on shortcuts</h2><p>Add one line to your shell's config file.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>eval <i class="s">"$(fzf --bash)"</i>     <i class="c"># ~/.bashrc</i>
+source &lt;(fzf --zsh)      <i class="c"># ~/.zshrc</i>
+fzf --fish | source      <i class="c"># ~/.config/fish/config.fish</i></code></pre></figure><figure><figcaption>fzf</figcaption><pre tabindex="0"><code>CTRL-R   search command history
+CTRL-T   insert a file name
+ALT-C    change directory</code></pre></figure></section><section class="lesson"><h2>Combining with other commands</h2><p>The chosen line goes back to the outer command.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vim <i class="s">"$(fzf)"</i>
+git <i class="k">switch</i> <i class="s">"$(git branch --format='%(refname:short)' | fzf)"</i>
+fzf --preview <i class="s">'head -n 50 {}'</i></code></pre></figure></section><section class="lesson"><h2>Picking several lines</h2><p><code>--multi</code> lets you mark several with Tab.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git status --short | fzf --multi | awk <i class="s">'{print $2}'</i> | xargs git add</code></pre></figure></section>
+      <nav class="turn"><a href="fish.html">Previous station<b>fish</b></a><a href="github-cli.html">Next station<b>GitHub CLI</b></a></nav></div>
+</article>
+</body>
+</html>

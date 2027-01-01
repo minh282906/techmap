@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pingora | Tech map</title>
+  <meta name="description" content="Cloudflare's base for writing your own doorkeeper in Rust.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/pingora.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/pingora.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/pingora.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Pingora | Tech map">
+  <meta property="og:description" content="Cloudflare's base for writing your own doorkeeper in Rust.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/pingora.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">Pingora</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Pingora</h1><img class="logo" src="../icons/pingora.png" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ピンゴラ</p>
+      <p class="lead">Cloudflare's base for writing your own doorkeeper in Rust.</p>
+<p class="open-app"><a href="../?lang=en#doc-pingora">Open this station on the tech map</a> <a href="../ga/pingora.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An async Rust framework Cloudflare wrote to replace Nginx in its own systems, open source since 2024. Proxies HTTP/1, HTTP/2, gRPC and WebSocket. Request logic is Rust code, not a config file.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Pingora</a><p>A minimal proxy; Hooking into requests; Load balancing</p></li></ol></section>
+      <section><h2>How it works</h2><p>You write a struct that implements the ProxyHttp trait. Each request passes through phases, and each phase is a function you can override: request_filter to block or authenticate, upstream_peer to choose the target server, response_filter to edit the response. Only upstream_peer is required. Pingora is multithreaded, so threads share upstream connections, which means fewer TCP and TLS handshakes.</p></section>
+      <section><h2>In practice</h2><p>Pingora doesn't issue HTTPS certificates or serve static files the way Caddy or Nginx do; those are up to you. Read the changelog when upgrading, since the API isn't stable yet.</p></section>
+      <section><h2>Example</h2><figure><figcaption>src/main.rs</figcaption><pre tabindex="0"><code><i class="c">// Cargo.toml: async-trait = "0.1", pingora = { version = "0.9", features = ["proxy"] }</i>
+<i class="k">use</i> async_trait::async_trait;
+<i class="k">use</i> pingora::prelude::*;
+<i class="k">struct</i> <i class="t">Gateway</i>;
+#[async_trait]
+<i class="k">impl</i> <i class="t">ProxyHttp</i> <i class="k">for</i> <i class="t">Gateway</i> {
+    <i class="k">type</i> CTX = ();
+    <i class="k">fn</i> <i class="f">new_ctx</i>(&amp;<i class="k">self</i>) {}
+    <i class="k">async</i> <i class="k">fn</i> <i class="f">upstream_peer</i>(&amp;<i class="k">self</i>, session: &amp;<i class="k">mut</i> <i class="t">Session</i>, _ctx: &amp;<i class="k">mut</i> ()) -> <i class="t">Result</i>&lt;<i class="t">Box</i>&lt;<i class="t">HttpPeer</i>>> {
+        <i class="c">// /api goes to one app, everything else to another</i>
+        <i class="k">let</i> path = session.<i class="f">req_header</i>().uri.<i class="f">path</i>();
+        <i class="k">let</i> addr = <i class="k">if</i> path.<i class="f">starts_with</i>(<i class="s">"/api"</i>) { <i class="s">"127.0.0.1:4000"</i> } <i class="k">else</i> { <i class="s">"127.0.0.1:3000"</i> };
+        <i class="f">Ok</i>(<i class="t">Box</i>::<i class="f">new</i>(<i class="t">HttpPeer</i>::<i class="f">new</i>(addr, <i class="k">false</i>, <i class="t">String</i>::<i class="f">new</i>())))
+    }
+}
+<i class="k">fn</i> <i class="f">main</i>() {
+    <i class="k">let</i> <i class="k">mut</i> server = <i class="t">Server</i>::<i class="f">new</i>(<i class="k">None</i>).<i class="f">unwrap</i>();
+    server.<i class="f">bootstrap</i>();
+    <i class="k">let</i> <i class="k">mut</i> proxy = <i class="f">http_proxy_service</i>(&amp;server.configuration, <i class="t">Gateway</i>);
+    proxy.<i class="f">add_tcp</i>(<i class="s">"0.0.0.0:8080"</i>);
+    server.<i class="f">add_service</i>(proxy);
+    server.<i class="f">run_forever</i>();
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Building your own CDN, API gateway or load balancer with logic Nginx can't express.</dd></div><div><dt>Avoid it when</dt><dd>You just need a reverse proxy for a few apps: Caddy or Nginx.</dd></div><div><dt>Note</dt><dd>Cloudflare: Pingora is an open source library that runs on any server, with no Cloudflare account needed.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Memory safe and fast, with connection pools shared across threads</li><li>Code can hook into every phase of a request</li><li>Graceful reload, customisable load balancing and failover</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not a ready-to-run server: you write and build it yourself</li><li>No 1.0 yet, APIs still change and caching is experimental</li><li>Linux first; Windows support is preliminary</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Rust proxy framework</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>async Rust, Tokio, ProxyHttp trait, upstream_peer, connection pooling, graceful reload, HTTP/2, gRPC, load balancing, failover</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/cloudflare/pingora" target="_blank" rel="noopener">github.com/cloudflare/pingora</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Pingora when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="haproxy.html"><span class="code" aria-hidden="true">W<b>08</b></span><span>HAProxy</span></a></th>
+        <td data-l="Pick Pingora when">You need code at every stage of the request</td><td data-l="Pick HAProxy when">You need a stable load balancer without writing code</td></tr><tr><th scope="row"><a href="envoy.html"><span class="code" aria-hidden="true">W<b>11</b></span><span>Envoy</span></a></th>
+        <td data-l="Pick Pingora when">You want to write your own proxy in Rust</td><td data-l="Pick Envoy when">You need a ready proxy extended through filters</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick Pingora when">Your proxy logic is very specific and you'll write and maintain Rust</td><td data-l="Pick Nginx when">The features you need exist and only need configuring</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Pingora</h2>
+  <section class="lesson"><h2>A minimal proxy</h2><p>You implement the <code>ProxyHttp</code> trait. The required function, <code>upstream_peer</code>, returns the target server per request. The API still changes before 1.0, so pin the version.</p><figure><figcaption>Pingora</figcaption><pre tabindex="0"><code><i class="k">use</i> async_trait::async_trait;
+<i class="k">use</i> pingora::prelude::*;
+<i class="k">struct</i> <i class="t">App</i>;
+#[async_trait]
+<i class="k">impl</i> <i class="t">ProxyHttp</i> <i class="k">for</i> <i class="t">App</i> {
+    <i class="k">type</i> CTX = ();
+    <i class="k">fn</i> <i class="f">new_ctx</i>(&amp;<i class="k">self</i>) {}
+    <i class="k">async</i> <i class="k">fn</i> <i class="f">upstream_peer</i>(&amp;<i class="k">self</i>, _s: &amp;<i class="k">mut</i> <i class="t">Session</i>, _ctx: &amp;<i class="k">mut</i> ()) -> <i class="t">Result</i>&lt;<i class="t">Box</i>&lt;<i class="t">HttpPeer</i>>> {
+        <i class="f">Ok</i>(<i class="t">Box</i>::<i class="f">new</i>(<i class="t">HttpPeer</i>::<i class="f">new</i>((<i class="s">"127.0.0.1"</i>, <i class="n">3000</i>), <i class="k">false</i>, <i class="t">String</i>::<i class="f">new</i>())))
+    }
+}
+<i class="k">fn</i> <i class="f">main</i>() {
+    <i class="k">let</i> <i class="k">mut</i> server = <i class="t">Server</i>::<i class="f">new</i>(<i class="k">None</i>).<i class="f">unwrap</i>();
+    server.<i class="f">bootstrap</i>();
+    <i class="k">let</i> <i class="k">mut</i> proxy = <i class="f">http_proxy_service</i>(&amp;server.configuration, <i class="t">App</i>);
+    proxy.<i class="f">add_tcp</i>(<i class="s">"0.0.0.0:8080"</i>);
+    server.<i class="f">add_service</i>(proxy);
+    server.<i class="f">run_forever</i>();
+}</code></pre></figure></section><section class="lesson"><h2>Hooking into requests</h2><p><code>request_filter</code> runs before proxying, and returning <code>true</code> means the response has been sent. <code>upstream_request_filter</code> edits headers going to the backend.</p><figure><figcaption>Pingora</figcaption><pre tabindex="0"><code><i class="k">async</i> <i class="k">fn</i> <i class="f">request_filter</i>(&amp;<i class="k">self</i>, session: &amp;<i class="k">mut</i> <i class="t">Session</i>, _ctx: &amp;<i class="k">mut</i> ()) -> <i class="t">Result</i>&lt;bool> {
+    <i class="k">if</i> session.<i class="f">req_header</i>().headers.<i class="f">get</i>(<i class="s">"x-api-key"</i>).<i class="f">is_none</i>() {
+        session.<i class="f">respond_error</i>(<i class="n">401</i>).await?;
+        <i class="k">return</i> <i class="f">Ok</i>(<i class="k">true</i>);
+    }
+    <i class="f">Ok</i>(<i class="k">false</i>)
+}
+<i class="k">async</i> <i class="k">fn</i> <i class="f">upstream_request_filter</i>(&amp;<i class="k">self</i>, _s: &amp;<i class="k">mut</i> <i class="t">Session</i>, req: &amp;<i class="k">mut</i> <i class="t">RequestHeader</i>, _ctx: &amp;<i class="k">mut</i> ()) -> <i class="t">Result</i>&lt;()> {
+    req.<i class="f">insert_header</i>(<i class="s">"X-Proxy"</i>, <i class="s">"pingora"</i>)
+}</code></pre></figure></section><section class="lesson"><h2>Load balancing</h2><p>The <code>lb</code> feature adds load balancing and health checks. Put the check in a background service so it runs periodically.</p><figure><figcaption>Pingora</figcaption><pre tabindex="0"><code><i class="k">let</i> <i class="k">mut</i> upstreams = <i class="t">LoadBalancer</i>::&lt;<i class="t">RoundRobin</i>>::<i class="f">try_from_iter</i>([<i class="s">"10.0.0.11:3000"</i>, <i class="s">"10.0.0.12:3000"</i>])?;
+upstreams.<i class="f">set_health_check</i>(<i class="t">TcpHealthCheck</i>::<i class="f">new</i>());
+upstreams.health_check_frequency = <i class="f">Some</i>(std::time::<i class="t">Duration</i>::<i class="f">from_secs</i>(<i class="n">5</i>));
+<i class="k">let</i> background = <i class="f">background_service</i>(<i class="s">"health check"</i>, upstreams);
+<i class="k">let</i> upstreams = background.<i class="f">task</i>();
+<i class="c">// in upstream_peer: upstreams.select(b"", 256)</i></code></pre></figure></section>
+      <nav class="turn"><a href="haproxy.html">Previous station<b>HAProxy</b></a><a href="kong.html">Next station<b>Kong</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -6,9 +6,11 @@
   <title>MQTT | Bản đồ công nghệ</title>
   <meta name="description" content="Cách các thiết bị nhỏ nhắn tin cho nhau.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/mqtt.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/mqtt.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mqtt.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="MQTT">
+  <meta property="og:title" content="MQTT | Bản đồ công nghệ">
   <meta property="og:description" content="Cách các thiết bị nhỏ nhắn tin cho nhau.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/mqtt.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>MQTT</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mqtt.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エムキューティーティー</p>
       <p class="lead">Cách các thiết bị nhỏ nhắn tin cho nhau.</p>
-<p class="open-app"><a href="../#doc-mqtt">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-mqtt">Mở ga này trên bản đồ công nghệ</a> <a href="../en/mqtt.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Thiết bị gửi tin lên một topic, ai đăng ký topic đó thì nhận. Gói tin rất nhỏ, chịu được mạng yếu. Ở giữa là một broker như Mosquitto, EMQX.</p>
       <section><h2>Lịch sử</h2><p>Andy Stanford-Clark ở IBM và Arlen Nipper viết bản đầu năm 1999 để theo dõi đường ống dầu qua vệ tinh. Trở thành chuẩn OASIS năm 2014.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng MQTT</a><p>Thử bằng hai cửa sổ; Nhận tin bằng Python; Biết thiết bị còn sống</p></li></ol></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn MQTT khi">Nhiều thiết bị, theo topic</td><td data-l="Chọn WebSocket khi">Trình duyệt nói chuyện với server</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MQTT</h2>
-<section class="lesson"><h2>Thử bằng hai cửa sổ</h2><p><code>+</code> thay cho một cấp, <code>#</code> thay cho mọi cấp phía sau.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">1883</i>:<i class="n">1883</i> eclipse-mosquitto:<i class="n">2</i> \
+  <section class="lesson"><h2>Thử bằng hai cửa sổ</h2><p><code>+</code> thay cho một cấp, <code>#</code> thay cho mọi cấp phía sau.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run --rm -p <i class="n">127.0.0.1</i>:<i class="n">1883</i>:<i class="n">1883</i> eclipse-mosquitto:<i class="n">2</i> \
   mosquitto -c /mosquitto-no-auth.conf</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>mosquitto_sub -h localhost -t <i class="s">"home/+/temp"</i> -v
 mosquitto_pub -h localhost -t <i class="s">"home/kitchen/temp"</i> -m <i class="s">"27.4"</i></code></pre></figure></section><section class="lesson"><h2>Nhận tin bằng Python</h2><p>Đăng ký trong <code>on_connect</code> để nối lại là tự đăng ký lại.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">import</i> paho.mqtt.client <i class="k">as</i> mqtt
 <i class="k">def</i> <i class="f">on_connect</i>(client, userdata, flags, reason_code, properties):

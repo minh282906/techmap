@@ -6,9 +6,11 @@
   <title>CSS | Bản đồ công nghệ</title>
   <meta name="description" content="Phần hình thức của trang web: màu sắc, cỡ chữ, bố cục.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/css.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/css.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/css.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="CSS">
+  <meta property="og:title" content="CSS | Bản đồ công nghệ">
   <meta property="og:description" content="Phần hình thức của trang web: màu sắc, cỡ chữ, bố cục.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/css.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>CSS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/css3/css3-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">シーエスエス</p>
       <p class="lead">Phần hình thức của trang web: màu sắc, cỡ chữ, bố cục.</p>
-<p class="open-app"><a href="../#doc-css">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-css">Mở ga này trên bản đồ công nghệ</a> <a href="../en/css.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Quy định màu, cỡ chữ, khoảng cách, bố cục và chuyển động cho HTML. Không đứng một mình: phải có HTML thì CSS mới có thứ để trình bày. Flexbox và Grid lo bố cục, biến CSS lo theme, media query và container query lo màn hình lớn nhỏ.</p>
       <section><h2>Lịch sử</h2><p>Håkon Wium Lie đề xuất CSS năm 1994, khi còn làm cùng Tim Berners-Lee ở CERN, để tách hình thức khỏi nội dung. CSS1 thành chuẩn năm 1996. Từ CSS3, chuẩn được chia thành nhiều phần phát triển riêng. Grid có mặt trên các trình duyệt lớn từ năm 2017.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Nền tảng</a><p>Selector; Box model; Cascade và biến CSS</p></li><li><a class="" href="#chuong-2">Bố cục</a><p>Flexbox và Grid; Màn hình lớn nhỏ; Chuyển động</p></li><li><a class="" href="#chuong-3">Đọc code AI viết</a><p>Layout vỡ khi chữ dài; !important chồng nhau</p></li></ol></section>
@@ -53,7 +55,7 @@
         <td data-l="Chọn CSS khi">Trình duyệt đọc trực tiếp, đã có biến và nesting</td><td data-l="Chọn Sass khi">Cần mixin, vòng lặp, chia nhiều file rồi gộp lại</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Nền tảng</h2>
-<section class="lesson"><h2>Selector</h2><p>Selector chọn phần tử, phần trong ngoặc nhọn nói nó trông ra sao. Ưu tiên <code>class</code>: dùng lại được và dễ ghi đè. <code>:hover</code> và <code>:focus-visible</code> là trạng thái khi rê chuột và khi đi bằng bàn phím.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>h1 { font-size: 2rem; }              <i class="c">/* every h1 */</i>
+  <section class="lesson"><h2>Selector</h2><p>Selector chọn phần tử, phần trong ngoặc nhọn nói nó trông ra sao. Ưu tiên <code>class</code>: dùng lại được và dễ ghi đè. <code>:hover</code> và <code>:focus-visible</code> là trạng thái khi rê chuột và khi đi bằng bàn phím.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>h1 { font-size: 2rem; }              <i class="c">/* every h1 */</i>
 .card { padding: 16px; }             <i class="c">/* class="card" */</i>
 .card > a { color: teal; }           <i class="c">/* links directly inside a card */</i>
 button:hover { background: #eee; }
@@ -66,7 +68,7 @@ button:focus-visible { outline: 3px solid teal; }</code></pre></figure></section
 }
 body { background: <i class="f">var</i>(--bg); color: <i class="f">var</i>(--text); }</code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Bố cục</h2>
-<section class="lesson"><h2>Flexbox và Grid</h2><p>Flexbox xếp theo một chiều: thanh menu, hàng nút. Grid xếp theo hai chiều: khung trang, lưới thẻ. <code>auto-fit</code> với <code>minmax</code> cho lưới tự đổi số cột mà không cần media query.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  <section class="lesson"><h2>Flexbox và Grid</h2><p>Flexbox xếp theo một chiều: thanh menu, hàng nút. Grid xếp theo hai chiều: khung trang, lưới thẻ. <code>auto-fit</code> với <code>minmax</code> cho lưới tự đổi số cột mà không cần media query.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .cards {
   display: grid;
   grid-template-columns: <i class="f">repeat</i>(auto-fit, <i class="f">minmax</i>(240px, 1fr));
@@ -84,7 +86,7 @@ body { background: <i class="f">var</i>(--bg); color: <i class="f">var</i>(--tex
   .card { transition: none; }
 }</code></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Đọc code AI viết</h2>
-<section class="lesson"><h2>Layout vỡ khi chữ dài</h2><p>AI thường thử với chữ ngắn. Phần tử con của flex mặc định không co nhỏ hơn nội dung, nên một tên file dài đẩy tràn cả trang. Thử với tên thật dài, danh sách rỗng và màn hình 375px.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>.row { display: flex; gap: 12px; }
+  <section class="lesson"><h2>Layout vỡ khi chữ dài</h2><p>AI thường thử với chữ ngắn. Phần tử con của flex mặc định không co nhỏ hơn nội dung, nên một tên file dài đẩy tràn cả trang. Thử với tên thật dài, danh sách rỗng và màn hình 375px.</p><figure><figcaption>CSS</figcaption><pre tabindex="0"><code>.row { display: flex; gap: 12px; }
 .row .name {
   flex: <i class="n">1</i>;
   min-width: <i class="n">0</i>;                <i class="c">/* the missing line */</i>

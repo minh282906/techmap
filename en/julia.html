@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia | Tech map</title>
+  <meta name="description" content="A language for scientific computing, easy like Python but nearly as fast as C.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/julia.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/julia.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/julia.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Julia | Tech map">
+  <meta property="og:description" content="A language for scientific computing, easy like Python but nearly as fast as C.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/julia.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Julia</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Julia</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/julia/julia-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジュリア</p>
+      <p class="lead">A language for scientific computing, easy like Python but nearly as fast as C.</p>
+<p class="open-app"><a href="../?lang=en#doc-julia">Open this station on the tech map</a> <a href="../ga/julia.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A dynamically typed language, JIT-compiled through LLVM with multiple dispatch. It aims for math-like syntax with near-C speed in numerical computing.</p>
+      <section><h2>History</h2><p>Jeff Bezanson, Stefan Karpinski, Viral Shah and Alan Edelman started it at MIT in 2009, announced it in 2012 and shipped 1.0 in 2018. The goal was to stop prototyping in Python and rewriting in C++ for speed. The "Ju" in Jupyter comes from Julia.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Syntax and types</a><p>Running Julia; Types and strings; if and loops</p></li><li><a class="" href="#chuong-2">Functions and types</a><p>Functions; Multiple dispatch; Errors; Structs and parametric types; Comprehensions, map and do</p></li><li><a class="" href="#chuong-3">Arrays and science</a><p>Arrays and matrices; Dicts, sets, tuples; Statistics and speed; Parallelism; Packages and environments</p></li></ol></section>
+      <section><h2>Ecosystem by task</h2><dl><div><dt>Data, charts</dt><dd>DataFrames, CSV, Plots and Makie.</dd></div><div><dt>Science</dt><dd>DifferentialEquations, and JuMP for optimisation.</dd></div><div><dt>Machine learning</dt><dd>Flux, Lux and MLJ.</dd></div><div><dt>GPU</dt><dd>CUDA.jl runs plain Julia code on the GPU.</dd></div><div><dt>Notebook</dt><dd>Pluto reruns affected cells automatically; also Jupyter.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>On a call, the compiler infers argument types and generates machine code specialised for that combination. Multiple dispatch picks a method from the types of all arguments, not just the first.</p></section>
+      <section><h2>In practice</h2><p>Put code in functions and avoid untyped globals, which break type inference. Check with @code_warntype. Commit Project.toml and Manifest.toml to reproduce the environment.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Simulation, optimisation, differential equations and HPC.</dd></div><div><dt>Avoid it when</dt><dd>Mainstream deep learning or web work: use Python.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Near-C speed without writing extensions</li><li>Multiple dispatch makes libraries compose well</li><li>Strong SciML stack for differential equations</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Compilation latency on first run</li><li>Much smaller ecosystem than Python</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Technical computing language</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>multiple dispatch, LLVM JIT, type inference, SciML, Pkg, GPU</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://julialang.org" target="_blank" rel="noopener">julialang.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>TOML</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="jupyter.html"><span style="--c:#dc208f" class="code" aria-hidden="true">E<b>15</b></span><span>Jupyter</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Julia when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="r.html"><span class="code" aria-hidden="true">N<b>02</b></span><span>R</span></a></th>
+        <td data-l="Pick Julia when">You solve differential equations or optimisation problems and need fast hand-written loops</td><td data-l="Pick R when">You need ready-made statistics packages from CRAN, charts and reports</td></tr><tr><th scope="row"><a href="matlab.html"><span class="code" aria-hidden="true">N<b>20</b></span><span>MATLAB</span></a></th>
+        <td data-l="Pick Julia when">You need fast, open-source code</td><td data-l="Pick MATLAB when">You need ready toolboxes and Simulink</td></tr><tr><th scope="row"><a href="fortran.html"><span class="code" aria-hidden="true">N<b>21</b></span><span>Fortran</span></a></th>
+        <td data-l="Pick Julia when">You start new scientific code</td><td data-l="Pick Fortran when">You maintain existing code on supercomputers</td></tr><tr><th scope="row"><a href="python.html"><span class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></th>
+        <td data-l="Pick Julia when">You write heavy numerical simulations yourself and don't want to rewrite them in C++</td><td data-l="Pick Python when">You want a large ecosystem, easy hiring and few hand-written numeric loops</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Syntax and types</h2>
+  <section class="lesson"><h2>Running Julia</h2><p>Julia targets scientific computing: as concise as Python but compiled to machine code at runtime, with speed near C. The first call to a function is slower because it compiles. Indexes start at 1.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>name = <i class="s">"Julia"</i>
+<i class="f">println</i>(<i class="s">"Hello $name"</i>)
+<i class="f">println</i>(<i class="n">7</i> / <i class="n">2</i>, <i class="s">" "</i>, <i class="n">7</i> ÷ <i class="n">2</i>, <i class="s">" "</i>, <i class="n">7</i> % <i class="n">2</i>, <i class="s">" "</i>, <i class="n">2</i>^<i class="n">10</i>, <i class="s">" "</i>, <i class="n">1</i> // <i class="n">3</i> + <i class="n">1</i> // <i class="n">6</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Hello Julia
+3.5 3 1 1024 1//2</samp></pre></figure></section><section class="lesson"><h2>Types and strings</h2><p>Types are optional and mainly used to choose methods. Fractions, complex numbers and big integers are built in. Strings join with <code>*</code>. You can write <code>2x</code> for <code>2 * x</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>x = <i class="n">3</i>
+<i class="f">println</i>(<i class="f">typeof</i>(x), <i class="s">" "</i>, <i class="f">typeof</i>(<i class="n">2.5</i>), <i class="s">" "</i>, <i class="f">typeof</i>(<i class="s">"a"</i>), <i class="s">" "</i>, <i class="f">typeof</i>(<i class="s">'a'</i>))
+<i class="f">println</i>(2x + <i class="n">1</i>, <i class="s">" "</i>, <i class="f">big</i>(<i class="n">2</i>)^<i class="n">70</i>, <i class="s">" "</i>, (<i class="n">1</i> + 2im) * im)
+<i class="f">println</i>(<i class="s">"to"</i> * <i class="s">"kyo"</i>, <i class="s">" "</i>, <i class="f">uppercase</i>(<i class="s">"tokyo"</i>), <i class="s">" "</i>, <i class="s">"tokyo"</i>[<i class="n">1</i>:<i class="n">3</i>], <i class="s">" "</i>, <i class="f">parse</i>(<i class="t">Int</i>, <i class="s">"42"</i>) + <i class="n">1</i>)
+<i class="f">println</i>(<i class="f">join</i>(<i class="f">split</i>(<i class="s">"a,b,c"</i>, <i class="s">","</i>), <i class="s">"-"</i>), <i class="s">" "</i>, <i class="f">round</i>(<i class="n">3.14159</i>, digits = <i class="n">2</i>))
+<i class="f">println</i>(<i class="f">something</i>(<i class="k">nothing</i>, <i class="s">"default"</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>Int64 Float64 String Char
+7 1180591620717411303424 -2 + 1im
+tokyo TOKYO tok 43
+a-b-c 3.14
+default</samp></pre></figure></section><section class="lesson"><h2>if and loops</h2><p>Blocks finish with <code>end</code>. Loops are as fast as array operations, so there's no need to avoid them as in Python. Conditions must be <code>Bool</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>score = <i class="n">72</i>
+grade = score >= <i class="n">80</i> ? <i class="s">"A"</i> : score >= <i class="n">65</i> ? <i class="s">"B"</i> : <i class="s">"C"</i>
+<i class="f">println</i>(grade)
+<i class="k">for</i> i <i class="k">in</i> <i class="n">1</i>:<i class="n">3</i>, j <i class="k">in</i> <i class="n">1</i>:<i class="n">3</i>
+    i &lt; j &amp;&amp; <i class="f">print</i>((i, j), <i class="s">" "</i>)
+<i class="k">end</i>
+<i class="k">for</i> (i, s) <i class="k">in</i> <i class="f">enumerate</i>([<i class="s">"a"</i>, <i class="s">"b"</i>])
+    <i class="f">print</i>(i, s, <i class="s">" "</i>)
+<i class="k">end</i>
+<i class="k">function</i> <i class="f">collatz</i>(n)
+    steps = <i class="n">0</i>
+    <i class="k">while</i> n != <i class="n">1</i>
+        n = <i class="f">iseven</i>(n) ? n ÷ <i class="n">2</i> : <i class="n">3n</i> + <i class="n">1</i>
+        steps += <i class="n">1</i>
+    <i class="k">end</i>
+    steps
+<i class="k">end</i>
+<i class="f">println</i>(<i class="f">collatz</i>(<i class="n">27</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>B
+(1, 2) (1, 3) (2, 3) 1a 2b 111</samp></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Functions and types</h2>
+  <section class="lesson"><h2>Functions</h2><p>Short functions fit on one line. Parameters after <code>;</code> are named. A dot applies any function element by element. A name ending in <code>!</code> means the function modifies its argument.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="f">square</i>(x) = x^<i class="n">2</i>
+<i class="f">greet</i>(name; prefix = <i class="s">"Hi"</i>) = <i class="s">"$prefix $name"</i>
+<i class="f">println</i>(<i class="f">square</i>(<i class="n">5</i>), <i class="s">" "</i>, square.([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]), <i class="s">" "</i>, <i class="f">greet</i>(<i class="s">"An"</i>, prefix = <i class="s">"Yo"</i>))
+<i class="f">println</i>(<i class="f">map</i>(x -> x + <i class="n">1</i>, [<i class="n">1</i>, <i class="n">2</i>]), <i class="s">" "</i>, <i class="f">filter</i>(isodd, <i class="n">1</i>:<i class="n">6</i>), <i class="s">" "</i>, <i class="f">sum</i>(square, <i class="n">1</i>:<i class="n">3</i>))
+v = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]
+sort!(v)
+lo, hi = <i class="f">extrema</i>(v)
+<i class="f">println</i>(v, <i class="s">" "</i>, lo, <i class="s">" "</i>, hi)
+[<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>] |> sum |> sqrt |> println</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>25 [1, 4, 9] Yo An
+[2, 3] [1, 3, 5] 14
+[1, 2, 3] 1 3
+3.1622776601683795</samp></pre></figure></section><section class="lesson"><h2>Multiple dispatch</h2><p>Julia's central idea: one function has many methods, chosen by the types of all arguments rather than just the first object. This lets independently written libraries work together.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">abstract</i> <i class="k">type</i> <i class="t">Shape</i> <i class="k">end</i>
+<i class="k">struct</i> <i class="t">Circle</i> &lt;: <i class="t">Shape</i>
+    r::<i class="t">Float64</i>
+<i class="k">end</i>
+<i class="k">struct</i> <i class="t">Rect</i> &lt;: <i class="t">Shape</i>
+    w::<i class="t">Float64</i>
+    h::<i class="t">Float64</i>
+<i class="k">end</i>
+<i class="f">area</i>(c::<i class="t">Circle</i>) = <i class="n">3.14</i> * c.r^<i class="n">2</i>
+<i class="f">area</i>(r::<i class="t">Rect</i>) = r.w * r.h
+<i class="f">info</i>(s::<i class="t">Shape</i>) = <i class="s">"$(nameof(typeof(s))) $(area(s))"</i>
+<i class="f">meet</i>(a::<i class="t">Shape</i>, b::<i class="t">Shape</i>) = <i class="s">"generic"</i>
+<i class="f">meet</i>(a::<i class="t">Circle</i>, b::<i class="t">Rect</i>) = <i class="s">"circle and rect"</i>
+<i class="f">println</i>(info.([<i class="f">Circle</i>(<i class="n">1</i>), <i class="f">Rect</i>(<i class="n">2</i>, <i class="n">3</i>)]))
+<i class="f">println</i>(<i class="f">meet</i>(<i class="f">Circle</i>(<i class="n">1</i>), <i class="f">Rect</i>(<i class="n">1</i>, <i class="n">1</i>)), <i class="s">", "</i>, <i class="f">meet</i>(<i class="f">Rect</i>(<i class="n">1</i>, <i class="n">1</i>), <i class="f">Rect</i>(<i class="n">1</i>, <i class="n">1</i>)))
+<i class="t">Base</i>.:+(a::<i class="t">Rect</i>, b::<i class="t">Rect</i>) = <i class="f">Rect</i>(a.w + b.w, a.h + b.h)
+<i class="f">println</i>(<i class="f">Rect</i>(<i class="n">1</i>, <i class="n">2</i>) + <i class="f">Rect</i>(<i class="n">3</i>, <i class="n">4</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>["Circle 3.14", "Rect 6.0"]
+circle and rect, generic
+Rect(4.0, 6.0)</samp></pre></figure></section><section class="lesson"><h2>Errors</h2><p>Use <code>try ... catch ... finally</code> and raise with <code>throw</code> or <code>error</code>. Functions that may find nothing usually return <code>nothing</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">port</i>(text)
+    n = <i class="f">tryparse</i>(<i class="t">Int</i>, text)
+    n === <i class="k">nothing</i> &amp;&amp; <i class="f">error</i>(<i class="s">"not a number: $text"</i>)
+    <i class="n">1</i> &lt;= n &lt;= <i class="n">65535</i> || <i class="f">throw</i>(<i class="f">DomainError</i>(n, <i class="s">"out of range"</i>))
+    n
+<i class="k">end</i>
+<i class="k">for</i> t <i class="k">in</i> [<i class="s">"80"</i>, <i class="s">"x"</i>, <i class="s">"99999"</i>]
+    <i class="k">try</i>
+        <i class="f">println</i>(<i class="f">port</i>(t))
+    <i class="k">catch</i> e
+        <i class="f">println</i>(e <i class="k">isa</i> <i class="t">ErrorException</i> ? e.msg : <i class="s">"bad value $(e.val)"</i>)
+    <i class="k">end</i>
+<i class="k">end</i>
+<i class="f">println</i>(<i class="f">findfirst</i>(==(<i class="n">5</i>), [<i class="n">1</i>, <i class="n">2</i>]) === <i class="k">nothing</i>)</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>80
+not a number: x
+bad value 99999
+true</samp></pre></figure></section><section class="lesson"><h2>Structs and parametric types</h2><p>A <code>struct</code> can't be changed by default and is fast. Give each field a concrete type or a parameter <code>T</code>: untyped or abstract fields are the most common reason for slow code. Add operators by extending functions from <code>Base</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Vec</i>{T&lt;:<i class="t">Real</i>}
+    x::T
+    y::T
+<i class="k">end</i>
+<i class="t">Base</i>.:+(a::<i class="t">Vec</i>, b::<i class="t">Vec</i>) = <i class="f">Vec</i>(a.x + b.x, a.y + b.y)
+<i class="t">Base</i>.<i class="f">show</i>(io::IO, v::<i class="t">Vec</i>) = <i class="f">print</i>(io, <i class="s">"&lt;"</i>, v.x, <i class="s">", "</i>, v.y, <i class="s">">"</i>)
+<i class="f">len</i>(v::<i class="t">Vec</i>) = <i class="f">hypot</i>(v.x, v.y)
+a = <i class="f">Vec</i>(<i class="n">3</i>, <i class="n">4</i>)
+<i class="f">println</i>(a + <i class="f">Vec</i>(<i class="n">1</i>, <i class="n">1</i>), <i class="s">" "</i>, <i class="f">len</i>(a), <i class="s">" "</i>, <i class="f">typeof</i>(a))
+<i class="f">println</i>(<i class="f">isconcretetype</i>(<i class="f">fieldtype</i>(<i class="t">Vec</i>{<i class="t">Int</i>}, :x)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>&lt;4, 5> 5.0 Vec{Int64}
+true</samp></pre></figure></section><section class="lesson"><h2>Comprehensions, map and do</h2><p>A <code>do</code> block writes a multi-line function for the first argument, most often with <code>open</code> and <code>map</code>. A dot applies a function to every item. The <code>|></code> operator passes a result to the next function.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="f">println</i>([x^<i class="n">2</i> <i class="k">for</i> x <i class="k">in</i> <i class="n">1</i>:<i class="n">6</i> <i class="k">if</i> <i class="f">isodd</i>(x)])
+<i class="f">println</i>([10i + j <i class="k">for</i> i <i class="k">in</i> <i class="n">1</i>:<i class="n">2</i>, j <i class="k">in</i> <i class="n">1</i>:<i class="n">3</i>])
+labels = <i class="f">map</i>([<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>]) <i class="k">do</i> city
+    n = <i class="f">length</i>(city)
+    n > <i class="n">4</i> ? <i class="f">uppercase</i>(city) : city
+<i class="k">end</i>
+<i class="f">println</i>(labels, <i class="s">" "</i>, round.([<i class="n">1.26</i>, <i class="n">2.71</i>], digits=<i class="n">1</i>))
+<i class="f">println</i>([<i class="n">4</i>, <i class="n">2</i>, <i class="n">7</i>] |> sort |> reverse)
+<i class="f">println</i>(<i class="f">sum</i>(abs2, [<i class="n">3</i>, <i class="n">4</i>]), <i class="s">" "</i>, <i class="f">count</i>(iseven, <i class="n">1</i>:<i class="n">9</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[1, 9, 25]
+[11 12 13; 21 22 23]
+["KYOTO", "Nara"] [1.3, 2.7]
+[7, 4, 2]
+25 4</samp></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Arrays and science</h2>
+  <section class="lesson"><h2>Arrays and matrices</h2><p>Multidimensional arrays are part of the language. Dotted operators (<code>.*</code>) work element by element and <code>*</code> is matrix multiplication. Slicing copies; use <code>@view</code> to avoid it.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">LinearAlgebra</i>
+A = [<i class="n">2</i> <i class="n">1</i>; <i class="n">1</i> <i class="n">3</i>]
+b = [<i class="n">3</i>, <i class="n">5</i>]
+<i class="f">println</i>(A * A, <i class="s">" "</i>, A .* A)
+<i class="f">println</i>(A \ b, <i class="s">" "</i>, <i class="f">det</i>(A), <i class="s">" "</i>, A')
+<i class="f">println</i>(<i class="f">size</i>(A), <i class="s">" "</i>, A[<i class="n">1</i>, :], <i class="s">" "</i>, A[A .> <i class="n">1</i>])
+v = <i class="f">collect</i>(<i class="n">1</i>:<i class="n">5</i>)
+push!(v, <i class="n">6</i>)
+<i class="f">println</i>(v[<i class="k">end</i>], <i class="s">" "</i>, v[<i class="n">2</i>:<i class="n">3</i>], <i class="s">" "</i>, [x^<i class="n">2</i> <i class="k">for</i> x <i class="k">in</i> v <i class="k">if</i> <i class="f">iseven</i>(x)])
+<i class="f">println</i>(<i class="f">sum</i>(A, dims = <i class="n">1</i>), <i class="s">" "</i>, <i class="f">zeros</i>(<i class="n">2</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>[5 5; 5 10] [4 1; 1 9]
+[0.8, 1.4] 5.0 [2 1; 1 3]
+(2, 2) [2, 1] [2, 3]
+6 [2, 3] [4, 16, 36]
+[3 4] [0.0, 0.0]</samp></pre></figure></section><section class="lesson"><h2>Dicts, sets, tuples</h2><p>A <code>Dict</code> looks up by key and keeps no order. A named tuple is like a tiny struct. Tuples can't be changed.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>count = <i class="t">Dict</i>{<i class="t">String</i>,<i class="t">Int</i>}()
+<i class="k">for</i> w <i class="k">in</i> <i class="f">split</i>(<i class="s">"to be or not to be"</i>)
+    count[w] = <i class="f">get</i>(count, w, <i class="n">0</i>) + <i class="n">1</i>
+<i class="k">end</i>
+<i class="f">println</i>(<i class="f">sort</i>(<i class="f">collect</i>(count)))
+<i class="f">println</i>(<i class="f">haskey</i>(count, <i class="s">"xyz"</i>), <i class="s">" "</i>, <i class="f">length</i>(<i class="f">Set</i>([<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>])))
+user = (name = <i class="s">"An"</i>, age = <i class="n">20</i>)
+<i class="f">println</i>(user.name, <i class="s">" "</i>, <i class="f">merge</i>(user, (age = <i class="n">21</i>,)))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>["be" => 2, "not" => 1, "or" => 1, "to" => 2]
+false 2
+An (name = "An", age = 21)</samp></pre></figure></section><section class="lesson"><h2>Statistics and speed</h2><p>Put code in functions, because globals slow it down. A function should return one type on every branch. Measure with <code>@time</code> or BenchmarkTools and check types with <code>@code_warntype</code>.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">Statistics</i>, <i class="t">Random</i>
+<i class="k">function</i> <i class="f">estimate_pi</i>(n)
+    hits = <i class="n">0</i>
+    <i class="k">for</i> _ <i class="k">in</i> <i class="n">1</i>:n
+        hits += <i class="f">rand</i>()^<i class="n">2</i> + <i class="f">rand</i>()^<i class="n">2</i> &lt;= <i class="n">1</i>
+    <i class="k">end</i>
+    4hits / n
+<i class="k">end</i>
+<i class="t">Random</i>.seed!(<i class="n">1</i>)
+<i class="f">println</i>(<i class="f">abs</i>(<i class="f">estimate_pi</i>(<i class="n">10</i>^<i class="n">7</i>) - pi) &lt; <i class="n">0.01</i>)
+data = [<i class="n">2</i>, <i class="n">4</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">9</i>]
+<i class="f">println</i>(<i class="f">mean</i>(data), <i class="s">" "</i>, <i class="f">median</i>(data), <i class="s">" "</i>, <i class="f">round</i>(<i class="f">std</i>(data), digits = <i class="n">2</i>))
+<i class="f">println</i>(<i class="f">round</i>(<i class="f">cor</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], [<i class="n">2</i>, <i class="n">4</i>, <i class="n">7</i>]), digits = <i class="n">3</i>))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>true
+4.8 4.0 2.59
+0.993</samp></pre></figure></section><section class="lesson"><h2>Parallelism</h2><p><code>Threads.@threads</code> splits a loop across threads; start with <code>julia -t auto</code>. For shared writes use <code>Atomic</code> or a lock. <code>@async</code> suits waiting on I/O.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code>total = <i class="t">Threads</i>.<i class="t">Atomic</i>{<i class="t">Int</i>}(<i class="n">0</i>)
+<i class="t">Threads</i>.@threads <i class="k">for</i> i <i class="k">in</i> <i class="n">1</i>:<i class="n">1000</i>
+    <i class="t">Threads</i>.atomic_add!(total, i)
+<i class="k">end</i>
+<i class="f">println</i>(total[])
+tasks = [@<i class="k">async</i> (<i class="f">sleep</i>(<i class="n">0.02</i>); i^<i class="n">2</i>) <i class="k">for</i> i <i class="k">in</i> <i class="n">1</i>:<i class="n">4</i>]
+<i class="f">println</i>(fetch.(tasks))</code></pre><p class="out">Output</p><pre class="result" tabindex="0"><samp>500500
+[1, 4, 9, 16]</samp></pre></figure></section><section class="lesson"><h2>Packages and environments</h2><p>The package manager is built in, and each project has its own <code>Project.toml</code> and <code>Manifest.toml</code>. Popular packages are DataFrames, Plots, DifferentialEquations, JuMP and Flux.</p><figure><figcaption>Julia</figcaption><pre tabindex="0"><code><i class="k">using</i> <i class="t">Pkg</i>
+<i class="t">Pkg</i>.<i class="f">activate</i>(<i class="s">"."</i>)
+<i class="t">Pkg</i>.<i class="f">add</i>([<i class="s">"DataFrames"</i>, <i class="s">"Plots"</i>])
+<i class="k">using</i> <i class="t">DataFrames</i>, <i class="t">Plots</i>
+df = <i class="f">DataFrame</i>(city = [<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>], sales = [<i class="n">10</i>, <i class="n">25</i>, <i class="n">14</i>])
+<i class="f">combine</i>(<i class="f">groupby</i>(df, :city), :sales => sum => :total)
+x = <i class="f">range</i>(<i class="n">0</i>, 2pi, length = <i class="n">100</i>)
+<i class="f">plot</i>(x, sin.(x), label = <i class="s">"sin"</i>, xlabel = <i class="s">"x"</i>)
+<i class="f">savefig</i>(<i class="s">"sin.png"</i>)</code></pre></figure></section>
+      <nav class="turn"><a href="r.html">Previous station<b>R</b></a><a href="javascript.html">Next station<b>JavaScript</b></a></nav></div>
+</article>
+</body>
+</html>

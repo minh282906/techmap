@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood | Tech map</title>
+  <meta name="description" content="A very new language that runs fast and is easy to test. For now, just for trying out.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/blood.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/blood.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/blood.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Blood | Tech map">
+  <meta property="og:description" content="A very new language that runs fast and is easy to test. For now, just for trying out.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/blood.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#a9cc51">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ngon-ngu">Programming languages & formats</a><span aria-current="page">Blood</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Blood</h1><img class="logo" src="../icons/blood.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ブラッド</p>
+      <p class="lead">A very new language that runs fast and is easy to test. For now, just for trying out.</p>
+<p class="open-app"><a href="../?lang=en#doc-blood">Open this station on the tech map</a> <a href="../ga/blood.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A general-purpose language from Anomaly, the team behind OpenCode. It compiles to native code and WebAssembly and checks ownership at compile time, so it needs no GC. Each function states what it needs, such as files or the clock, so tests can swap in a fake.</p>
+      <section><h2>History</h2><p>Anomaly, the team behind OpenCode, announced it in December 2026. Its compiler and standard library are written in Blood itself. The repository gathered many stars within days, though releases are still numbered 0.0.x.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Getting to know Blood</a><p>A first program; Swapping real files for fake ones in tests</p></li></ol></section>
+      <section><h2>How it works</h2><p><code>needs</code> after a function's name lists what it may use, and <code>provide</code> decides whether that is the real thing or a fake. The compiler keeps earlier results, so <code>blood check</code> and <code>blood test</code> redo only what is affected.</p></section>
+      <section><h2>In practice</h2><p>Pin the exact compiler version, since nothing is promised to stay compatible before 1.0. For cryptography or TLS use the <code>crypto.awslc</code> and <code>tls.awslc</code> packages, not the ones named <code>Unaudited</code>. Windows support is still experimental.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Trying ideas, small tools for yourself, seeing where new languages are heading.</dd></div><div><dt>Avoid it when</dt><dd>Real products or important data: use Rust or Go.</dd></div><div><dt>Note</dt><dd>Pre-alpha: launched in December 2026, for experiments only.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast re-checks after each edit</li><li>Testing, UI, SQL and HTTP in one kit</li><li>Memory managed without a GC or lifetime annotations</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Pre-alpha, with syntax still changing a lot</li><li>The ownership checker has known gaps</li><li>Its own cryptography is unaudited</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Compiled general-purpose language</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>ownership, needs, provide, service, layer, property-based testing, model checking, structured concurrency, WebAssembly, pre-alpha</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://blood-lang.org" target="_blank" rel="noopener">blood-lang.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Blood when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rust.html"><span class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></th>
+        <td data-l="Pick Blood when">You want to try something new with easy testing, and accept many changes</td><td data-l="Pick Rust when">You are building a real product and need stability and many libraries</td></tr><tr><th scope="row"><a href="zig.html"><span class="code" aria-hidden="true">N<b>13</b></span><span>Zig</span></a></th>
+        <td data-l="Pick Blood when">You want the compiler to check ownership for you</td><td data-l="Pick Zig when">You want to manage memory yourself and call C directly</td></tr><tr><th scope="row"><a href="rattle.html"><span class="code" aria-hidden="true">N<b>15</b></span><span>Rattle</span></a></th>
+        <td data-l="Pick Blood when">You want a quick install and small apps</td><td data-l="Pick Rattle when">You want to study software proofs and have a powerful Linux machine</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Getting to know Blood</h2>
+  <section class="lesson"><h2>A first program</h2><p>Blood is pre-alpha; the syntax below follows the 0.0.28 docs and may change. <code>needs</code> says the function may print, <code>fails</code> says which error it can hit, and <code>?</code> passes the error up. Tests live in the same file.</p><figure><figcaption>Blood</figcaption><pre tabindex="0"><code><i class="k">namespace</i> hello
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">greet</i>(name: <i class="k">str</i>) -> <i class="k">str</i> {
+    <i class="s">"hello, $name"</i>
+}
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">main</i>() <i class="k">needs</i> { std.sys.<i class="t">Stdio</i> } <i class="k">fails</i> { std.sys.<i class="t">IoError</i> } {
+    std.sys.<i class="t">Stdio</i>.<i class="f">write_out</i>(<i class="s">"${greet("</i>world<i class="s">")}\n"</i>)?
+}
+<i class="k">test</i> <i class="s">"greets"</i> {
+    <i class="k">assert</i> <i class="f">greet</i>(<i class="s">"blood"</i>) == <i class="s">"hello, blood"</i>
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>blood <i class="k">new</i> hello
+cd hello
+blood test
+blood run</code></pre></figure></section><section class="lesson"><h2>Swapping real files for fake ones in tests</h2><p><code>page_size</code> needs to read a file. In the test, <code>provide</code> supplies a fake disk held in memory, so no real file is touched. <code>??</code> gives the value to use on failure.</p><figure><figcaption>Blood</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">page_size</i>() -> <i class="k">u64</i> <i class="k">needs</i> { std.sys.<i class="t">Fs</i> } {
+    <i class="k">let</i> text = std.sys.<i class="t">Fs</i>.<i class="f">read_text</i>(<i class="s">"page_size.txt"</i>) ?? <i class="s">""</i>
+    std.num.<i class="f">parse_u64</i>(text.<i class="f">trim</i>()) ?? <i class="n">25</i>
+}
+<i class="k">test</i> <i class="s">"read the page size from a file"</i> {
+    <i class="k">provide</i> { std.sys.<i class="t">MemFs</i> } {
+        std.sys.<i class="f">write_text</i>(<i class="s">"page_size.txt"</i>, <i class="s">"50\n"</i>)?
+        <i class="k">assert</i> <i class="f">page_size</i>() == <i class="n">50</i>
+    }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="zig.html">Previous station<b>Zig</b></a><a href="rattle.html">Next station<b>Rattle</b></a></nav></div>
+</article>
+</body>
+</html>

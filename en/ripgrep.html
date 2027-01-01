@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ripgrep (rg) | Tech map</title>
+  <meta name="description" content="Find a word across thousands of code files almost instantly.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ripgrep.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ripgrep.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ripgrep.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ripgrep (rg) | Tech map">
+  <meta property="og:description" content="Find a word across thousands of code files almost instantly.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ripgrep.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">ripgrep (rg)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ripgrep (rg)</h1><img class="logo" src="../icons/ripgrep.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リップグレップ</p>
+      <p class="lead">Find a word across thousands of code files almost instantly.</p>
+<p class="open-app"><a href="../?lang=en#doc-ripgrep">Open this station on the tech map</a> <a href="../ga/ripgrep.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A recursive regex search tool in Rust that walks directories in parallel, using SIMD and finite automata. Respects .gitignore by default.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ripgrep</a><p>Basic searches; Filtering files; Replacing and regex</p></li></ol></section>
+      <section><h2>How it works</h2><p>ripgrep walks directories in parallel and uses an automata-based regex engine, so search time doesn't explode. Binary, hidden and .gitignore files are skipped.</p></section>
+      <section><h2>In practice</h2><p>If you find nothing, try -uuu to disable all filters. Use -F for literal text. Look-around and backreferences need -P.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>rg <i class="s">"createUser"</i> -t ts
+rg -F <i class="s">"price * 1.1"</i> -C <i class="n">2</i>
+rg --files -g <i class="s">"*.sql"</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Codebase search, or the search backend for editors and AI agents.</dd></div><div><dt>Avoid it when</dt><dd>POSIX-portable scripts: use grep.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Much faster than grep -r on large repos</li><li>Skips ignored, binary and hidden files</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not preinstalled on servers</li><li>Look-around and backreferences need PCRE2</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Recursive regex search tool</dd></div><div><dt>License</dt><dd>MIT / Unlicense</dd></div><div><dt>Technical keywords</dt><dd>regex, recursive search, .gitignore, glob, grep alternative, Rust</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://github.com/BurntSushi/ripgrep" target="_blank" rel="noopener">github.com/BurntSushi/ripgrep</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ripgrep (rg) when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="fzf.html"><span class="code" aria-hidden="true">S<b>23</b></span><span>fzf</span></a></th>
+        <td data-l="Pick ripgrep (rg) when">Finding text inside many files</td><td data-l="Pick fzf when">Picking a line from a list</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ripgrep</h2>
+  <section class="lesson"><h2>Basic searches</h2><p>It searches recursively and skips <code>.gitignore</code>d, hidden and binary files. <code>-F</code> treats the pattern as literal text.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"useState"</i> src
+rg -i -w <i class="s">"todo"</i>
+rg -F <i class="s">"price * (1 + tax)"</i>
+rg -n -C <i class="n">3</i> <i class="s">"throw new Error"</i></code></pre></figure></section><section class="lesson"><h2>Filtering files</h2><p><code>-t</code> picks a file type and <code>-g</code> a pattern, with <code>!</code> to exclude. <code>-uuu</code> turns all filtering off when something you know exists isn't found.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"SELECT"</i> -t py -g <i class="s">'!tests/**'</i>
+rg -l <i class="s">"deprecated"</i> | wc -l
+rg --files -g <i class="s">'*.env*'</i> --hidden</code></pre></figure></section><section class="lesson"><h2>Replacing and regex</h2><p><code>-r</code> changes only the output, not the files. Pipe into <code>sed</code> to edit. Lookarounds need <code>-P</code> and multi-line matches need <code>-U</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>rg <i class="s">"getUser\((\w+)\)"</i> -r <i class="s">'fetchUser($1)'</i>
+rg -l <i class="s">"getUser"</i> | xargs sed -i <i class="s">'s/getUser/fetchUser/g'</i>
+rg -U <i class="s">"try \{\s*\}"</i></code></pre></figure></section>
+      <nav class="turn"><a href="ssh.html">Previous station<b>SSH (OpenSSH)</b></a><a href="tmux.html">Next station<b>tmux</b></a></nav></div>
+</article>
+</body>
+</html>

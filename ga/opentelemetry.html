@@ -6,9 +6,11 @@
   <title>OpenTelemetry | Bản đồ công nghệ</title>
   <meta name="description" content="Đi theo một yêu cầu qua từng dịch vụ trong hệ thống để thấy nó chậm ở khúc nào.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/opentelemetry.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opentelemetry.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opentelemetry.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="OpenTelemetry">
+  <meta property="og:title" content="OpenTelemetry | Bản đồ công nghệ">
   <meta property="og:description" content="Đi theo một yêu cầu qua từng dịch vụ trong hệ thống để thấy nó chậm ở khúc nào.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/opentelemetry.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>OpenTelemetry</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opentelemetry/opentelemetry-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オープンテレメトリー</p>
       <p class="lead">Đi theo một yêu cầu qua từng dịch vụ trong hệ thống để thấy nó chậm ở khúc nào.</p>
-<p class="open-app"><a href="../#doc-opentelemetry">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-opentelemetry">Mở ga này trên bản đồ công nghệ</a> <a href="../en/opentelemetry.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Bộ API, SDK và giao thức OTLP để ứng dụng gửi dữ liệu theo dõi theo một chuẩn chung. Collector nhận, lọc rồi chuyển tới Grafana, Jaeger, Datadog hay nơi khác. Bản thân nó không lưu và không vẽ biểu đồ.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng OpenTelemetry</a><p>Không cần sửa code; Tự tạo span</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi việc là một span có thời điểm bắt đầu và kết thúc, các span cùng trace id ghép thành cây. Trace id truyền giữa các service qua header <code>traceparent</code>. SDK gom span thành lô rồi gửi bằng OTLP.</p></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn OpenTelemetry khi">Nhiều service, muốn tự chọn nơi lưu</td><td data-l="Chọn Sentry khi">Muốn cài nhanh, có sẵn trang xem lỗi</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng OpenTelemetry</h2>
-<section class="lesson"><h2>Không cần sửa code</h2><p>Công cụ này tự gắn vào các thư viện đã cài như Flask, Django, requests. In ra màn hình trước để xem dữ liệu có gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install opentelemetry-distro opentelemetry-exporter-otlp
+  <section class="lesson"><h2>Không cần sửa code</h2><p>Công cụ này tự gắn vào các thư viện đã cài như Flask, Django, requests. In ra màn hình trước để xem dữ liệu có gì.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install opentelemetry-distro opentelemetry-exporter-otlp
 opentelemetry-bootstrap -a install
 opentelemetry-instrument \
   --service_name shop \

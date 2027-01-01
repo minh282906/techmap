@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HashiCorp Vault | Tech map</title>
+  <meta name="description" content="A safe with a guard who writes down every withdrawal.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vault.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/vault.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vault.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="HashiCorp Vault | Tech map">
+  <meta property="og:description" content="A safe with a guard who writes down every withdrawal.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vault.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">HashiCorp Vault</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>HashiCorp Vault</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vault/vault-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヴォルト</p>
+      <p class="lead">A safe with a guard who writes down every withdrawal.</p>
+<p class="open-app"><a href="../?lang=en#doc-vault">Open this station on the tech map</a> <a href="../ga/vault.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Apps ask Vault for a secret; it checks permission and records who took it. It can also create temporary database passwords that expire on their own.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Vault</a><p>Trying it; Storing and reading secrets; A policy for an app</p></li></ol></section>
+      <section><h2>How it works</h2><p>Data on disk is always encrypted. At startup Vault is sealed until enough key holders open it, or a cloud key does so automatically.</p></section>
+      <section><h2>In practice</h2><p>Dev mode is only for learning, since everything vanishes when it stops. Give each app a policy with just enough access. Turn on the audit log from day one. Practise restoring a backup before you need it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies with many services and strict security.</dd></div><div><dt>Avoid it when</dt><dd>Small projects: secrets in GitHub Actions or your host.</dd></div><div><dt>Note</dt><dd>Under the BSL licence since 1.15. OpenBao is the open-source fork.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Secrets in one place, with an audit log</li><li>Short-lived passwords limit the damage of leaks</li><li>Encrypts data on behalf of apps</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Hard to run, and if it stops, every app stops</li><li>Far too much for small projects</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Secrets management</dd></div><div><dt>License</dt><dd>BSL 1.1 (source-available)</dd></div><div><dt>Technical keywords</dt><dd>secret engine, KV, dynamic secret, lease, policy, token, AppRole, seal, unseal, transit, audit log</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.hashicorp.com/vault/docs" target="_blank" rel="noopener">developer.hashicorp.com/vault/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick HashiCorp Vault when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="keycloak.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>36</b></span><span>Keycloak</span></a></th>
+        <td data-l="Pick HashiCorp Vault when">Secrets for machines and apps</td><td data-l="Pick Keycloak when">Accounts for people</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Vault</h2>
+  <section class="lesson"><h2>Trying it</h2><p>Dev mode keeps everything in memory. Never use it for real systems.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault server -dev
+<i class="c"># in another terminal (copy the values it printed)</i>
+<i class="k">export</i> VAULT_ADDR=http://<i class="n">127.0.0.1</i>:<i class="n">8200</i>
+vault status</code></pre></figure></section><section class="lesson"><h2>Storing and reading secrets</h2><p><code>-</code> reads from standard input, so the password stays out of your shell history.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault kv put secret/shop/db username=shop password=-
+vault kv get secret/shop/db
+vault kv get -field=username secret/shop/db
+vault kv metadata get secret/shop/db     <i class="c"># older versions</i></code></pre></figure></section><section class="lesson"><h2>A policy for an app</h2><p>The app can read only its own part.</p><figure><figcaption>HashiCorp Vault</figcaption><pre tabindex="0"><code># shop.hcl
+path "secret/data/shop/*" {
+  capabilities = ["read"]
+}</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>vault policy write shop shop.hcl
+vault token create -policy=shop -ttl=1h</code></pre></figure></section>
+      <nav class="turn"><a href="ansible.html">Previous station<b>Ansible</b></a><a href="virtualbox.html">Next station<b>VirtualBox</b></a></nav></div>
+</article>
+</body>
+</html>

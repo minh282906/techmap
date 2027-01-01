@@ -6,9 +6,11 @@
   <title>React Router | Bản đồ công nghệ</title>
   <meta name="description" content="Quyết định địa chỉ nào mở trang nào trong web React, kèm cả phần server nếu cần.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/remix.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/remix.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/remix.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="React Router">
+  <meta property="og:title" content="React Router | Bản đồ công nghệ">
   <meta property="og:description" content="Quyết định địa chỉ nào mở trang nào trong web React, kèm cả phần server nếu cần.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/remix.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>React Router</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/remix/remix-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">リミックス</p>
       <p class="lead">Quyết định địa chỉ nào mở trang nào trong web React, kèm cả phần server nếu cần.</p>
-<p class="open-app"><a href="../#doc-remix">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-remix">Mở ga này trên bản đồ công nghệ</a> <a href="../en/remix.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Phần framework của Remix đã nhập vào React Router v7 (framework mode). Loader lấy dữ liệu, action xử lý form theo từng nested route.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">React Router ở framework mode</a><p>Loader và action; Route lồng nhau</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Khi chuyển trang, router gọi loader của các route thay đổi cùng lúc rồi mới render. Sau mỗi action, các loader đang hiện tự chạy lại nên UI luôn khớp dữ liệu.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn React Router khi">App React nhiều form, nhiều mutation</td><td data-l="Chọn Astro khi">Trang chủ yếu để đọc</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: React Router ở framework mode</h2>
-<section class="lesson"><h2>Loader và action</h2><p><code>loader</code> lấy dữ liệu trước khi render, <code>action</code> xử lý form. Action chạy xong thì mọi loader đang dùng tự chạy lại, nên giao diện luôn khớp với server.</p><figure><figcaption>React Router</figcaption><pre tabindex="0"><code><i class="c">// app/routes/todos.tsx</i>
+  <section class="lesson"><h2>Loader và action</h2><p><code>loader</code> lấy dữ liệu trước khi render, <code>action</code> xử lý form. Action chạy xong thì mọi loader đang dùng tự chạy lại, nên giao diện luôn khớp với server.</p><figure><figcaption>React Router</figcaption><pre tabindex="0"><code><i class="c">// app/routes/todos.tsx</i>
 <i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">loader</i>() { <i class="k">return</i> { todos: <i class="k">await</i> db.<i class="f">todos</i>() }; }
 <i class="k">export</i> <i class="k">async</i> <i class="k">function</i> <i class="f">action</i>({ request }: <i class="t">Route</i>.<i class="t">ActionArgs</i>) {
   <i class="k">const</i> form = <i class="k">await</i> request.<i class="f">formData</i>();

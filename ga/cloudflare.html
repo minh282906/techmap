@@ -6,9 +6,11 @@
   <title>Cloudflare | Bản đồ công nghệ</title>
   <meta name="description" content="Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/cloudflare.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/cloudflare.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/cloudflare.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Cloudflare">
+  <meta property="og:title" content="Cloudflare | Bản đồ công nghệ">
   <meta property="og:description" content="Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/cloudflare.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Cloudflare</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cloudflare/cloudflare-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クラウドフレア</p>
       <p class="lead">Đứng trước web của bạn để web tải nhanh hơn và chặn tấn công.</p>
-<p class="open-app"><a href="../#doc-cloudflare">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-cloudflare">Mở ga này trên bản đồ công nghệ</a> <a href="../en/cloudflare.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Reverse proxy anycast toàn cầu cung cấp DNS, CDN, WAF, chống DDoS. Nền tảng dev gồm Workers (V8 isolate), Pages, R2, D1, KV, Durable Objects.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Cloudflare</a><p>DNS và proxy; Workers; Wrangler và Tunnel</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Khi bật proxy cho DNS record, người dùng kết nối tới data center Cloudflare gần nhất nhờ anycast. Tại đó request qua WAF và cache, rồi mới tới server gốc. Workers chạy JavaScript trong V8 isolate ngay ở edge nên khởi động rất nhanh.</p></section>
@@ -51,7 +53,7 @@
         <td data-l="Chọn Cloudflare khi">Chạy hàm JavaScript nhỏ ở edge</td><td data-l="Chọn Fly.io khi">Chạy container, chương trình bất kỳ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Cloudflare</h2>
-<section class="lesson"><h2>DNS và proxy</h2><p>Đám mây cam nghĩa là traffic đi qua Cloudflare, có CDN và chống DDoS. Chọn SSL ở chế độ Full (strict), vì Flexible để đoạn tới server không mã hóa và hay gây lặp redirect.</p><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code>A      shop      203.0.113.10          proxied
+  <section class="lesson"><h2>DNS và proxy</h2><p>Đám mây cam nghĩa là traffic đi qua Cloudflare, có CDN và chống DDoS. Chọn SSL ở chế độ Full (strict), vì Flexible để đoạn tới server không mã hóa và hay gây lặp redirect.</p><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code>A      shop      203.0.113.10          proxied
 CNAME  www       shop.example.com      proxied
 MX     @         mail.example.com      DNS only</code></pre></figure></section><section class="lesson"><h2>Workers</h2><p>Worker chạy ở nhiều điểm trên thế giới theo từng request, tính theo thời gian CPU. Dữ liệu nối qua binding: KV, D1, R2.</p><figure><figcaption>Cloudflare</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
   <i class="k">async</i> <i class="f">fetch</i>(request, env, ctx) {

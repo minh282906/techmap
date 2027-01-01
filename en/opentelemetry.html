@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTelemetry | Tech map</title>
+  <meta name="description" content="Follows one request through every service to show where it gets slow.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/opentelemetry.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/opentelemetry.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/opentelemetry.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenTelemetry | Tech map">
+  <meta property="og:description" content="Follows one request through every service to show where it gets slow.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/opentelemetry.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e5171f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-theo-doi">Monitoring & Observability</a><span aria-current="page">OpenTelemetry</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenTelemetry</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opentelemetry/opentelemetry-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンテレメトリー</p>
+      <p class="lead">Follows one request through every service to show where it gets slow.</p>
+<p class="open-app"><a href="../?lang=en#doc-opentelemetry">Open this station on the tech map</a> <a href="../ga/opentelemetry.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">APIs, SDKs and the OTLP protocol that let applications send monitoring data in one common standard. The Collector receives, filters and forwards it to Grafana, Jaeger, Datadog and others. It doesn't store data or draw charts itself.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenTelemetry</a><p>Without changing code; Your own spans</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each piece of work is a span with a start and an end, and spans with the same trace id form a tree. The trace id travels between services in the <code>traceparent</code> header. The SDK batches spans and sends them over OTLP.</p></section>
+      <section><h2>In practice</h2><p>Start with auto-instrumentation, then add spans around the parts that matter. Set <code>service.name</code>. Use sampling under heavy traffic. Never put passwords or personal data in attributes.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Many services calling each other, when you need to know where a request is slow.</dd></div><div><dt>Avoid it when</dt><dd>A small site that only needs error reports: Sentry.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Change where you view data without touching the app</li><li>Traces follow a request across services</li><li>Hooks into many popular frameworks for you</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many concepts and a slow first setup</li><li>Still needs somewhere to store and view data</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Observability standard and SDKs</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>trace, span, metric, log, OTLP, Collector, instrumentation, sampling</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://opentelemetry.io" target="_blank" rel="noopener">opentelemetry.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use OpenTelemetry to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="prometheus.html"><span class="code" aria-hidden="true">M<b>01</b></span><span>Prometheus</span></a></th>
+        <td data-l="Use OpenTelemetry to">Collect data from the app, traces above all</td><td data-l="Use Prometheus to">Store metrics and alert on thresholds</td></tr><tr><th scope="row"><a href="grafana.html"><span class="code" aria-hidden="true">M<b>02</b></span><span>Grafana</span></a></th>
+        <td data-l="Use OpenTelemetry to">Emit traces, metrics and logs from your app</td><td data-l="Use Grafana to">View that data on dashboards</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenTelemetry when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jaeger.html"><span class="code" aria-hidden="true">M<b>04</b></span><span>Jaeger</span></a></th>
+        <td data-l="Pick OpenTelemetry when">Creates and sends traces from apps</td><td data-l="Pick Jaeger when">Stores and shows traces</td></tr><tr><th scope="row"><a href="sentry.html"><span class="code" aria-hidden="true">M<b>09</b></span><span>Sentry</span></a></th>
+        <td data-l="Pick OpenTelemetry when">You have many services and want to choose where data goes</td><td data-l="Pick Sentry when">You want quick setup and a ready-made error page</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenTelemetry</h2>
+  <section class="lesson"><h2>Without changing code</h2><p>This tool hooks into installed libraries such as Flask, Django and requests. Print to the screen first to see what the data looks like.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install opentelemetry-distro opentelemetry-exporter-otlp
+opentelemetry-bootstrap -a install
+opentelemetry-instrument \
+  --service_name shop \
+  --traces_exporter console \
+  --metrics_exporter none \
+  python app.py</code></pre></figure></section><section class="lesson"><h2>Your own spans</h2><p>Wrap an important section in a span and attach a few details so you can find it later. Nested spans become parent and child.</p><figure><figcaption>OpenTelemetry</figcaption><pre tabindex="0"><code><i class="k">from</i> opentelemetry <i class="k">import</i> trace
+tracer = trace.<i class="f">get_tracer</i>(<i class="s">"shop.checkout"</i>)
+<i class="k">def</i> <i class="f">checkout</i>(order_id: int, items: list[str]) -> <i class="k">None</i>:
+    <i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"checkout"</i>) <i class="k">as</i> span:
+        span.<i class="f">set_attribute</i>(<i class="s">"order.id"</i>, order_id)
+        span.<i class="f">set_attribute</i>(<i class="s">"order.items"</i>, <i class="f">len</i>(items))
+        <i class="k">with</i> tracer.<i class="f">start_as_current_span</i>(<i class="s">"charge-card"</i>):
+            ...  <i class="c"># call the payment service</i></code></pre></figure></section>
+      <nav class="turn"><a href="posthog.html">Previous station<b>PostHog</b></a><a href="sentry.html">Next station<b>Sentry</b></a></nav></div>
+</article>
+</body>
+</html>

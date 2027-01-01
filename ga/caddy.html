@@ -6,9 +6,11 @@
   <title>Caddy | Bản đồ công nghệ</title>
   <meta name="description" content="Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/caddy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/caddy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/caddy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Caddy">
+  <meta property="og:title" content="Caddy | Bản đồ công nghệ">
   <meta property="og:description" content="Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/caddy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Caddy</h1><img class="logo" src="../icons/caddy.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">キャディ</p>
       <p class="lead">Người gác cổng dễ cài nhất, tự lo ổ khóa HTTPS.</p>
-<p class="open-app"><a href="../#doc-caddy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-caddy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/caddy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Viết bằng Go, tích hợp ACME client để cấp và gia hạn chứng chỉ. Caddyfile chuyển thành JSON config, cập nhật qua admin API không downtime. Có HTTP/3.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Caddy</a><p>Caddyfile; Chia route và header; Chạy và kiểm tra</p></li><li><a class="" href="#chuong-2">Đọc code AI viết</a><p>Đọc từng dòng; Đường dẫn không khớp</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Caddy viết bằng Go, mỗi kết nối do goroutine xử lý. Khi thấy một tên miền trong cấu hình, Caddy dùng giao thức ACME xin chứng chỉ, tự gia hạn và tự chuyển HTTP sang HTTPS. Caddyfile được chuyển thành cấu hình JSON, nạp lại không làm rớt kết nối.</p></section>
@@ -53,7 +55,7 @@ app2.example.com {
         <td data-l="Chọn Caddy khi">Vài app trên một server, cấu hình bằng file</td><td data-l="Chọn Traefik khi">Docker hoặc Kubernetes nhiều service, cần service discovery</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Caddy</h2>
-<section class="lesson"><h2>Caddyfile</h2><p>Ghi tên miền là Caddy tự xin và gia hạn chứng chỉ. DNS phải trỏ đúng, cổng 80 và 443 phải mở.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+  <section class="lesson"><h2>Caddyfile</h2><p>Ghi tên miền là Caddy tự xin và gia hạn chứng chỉ. DNS phải trỏ đúng, cổng 80 và 443 phải mở.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
 	encode zstd gzip
 	reverse_proxy <i class="n">127.0.0.1</i>:<i class="n">3000</i>
 }
@@ -77,7 +79,7 @@ caddy fmt --overwrite /etc/caddy/<i class="t">Caddyfile</i>
 sudo systemctl reload caddy
 caddy reverse-proxy --from localhost:<i class="n">8443</i> --to localhost:<i class="n">3000</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Đọc code AI viết</h2>
-<section class="lesson"><h2>Đọc từng dòng</h2><p>Cấu hình này chặn trang quản trị từ Internet, giới hạn dung lượng tải lên rồi chuyển vào app. Lưu ý: chặn ở Caddy chỉ có tác dụng khi app nghe ở <code>127.0.0.1</code>. Nếu app nghe ở <code>0.0.0.0:8000</code> thì ai cũng vào thẳng được.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
+  <section class="lesson"><h2>Đọc từng dòng</h2><p>Cấu hình này chặn trang quản trị từ Internet, giới hạn dung lượng tải lên rồi chuyển vào app. Lưu ý: chặn ở Caddy chỉ có tác dụng khi app nghe ở <code>127.0.0.1</code>. Nếu app nghe ở <code>0.0.0.0:8000</code> thì ai cũng vào thẳng được.</p><figure><figcaption>Caddy</figcaption><pre tabindex="0"><code>shop.example.com {
 	respond /admin/* <i class="n">404</i>
 	request_body {
 		max_size 20MB

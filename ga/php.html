@@ -6,9 +6,11 @@
   <title>PHP | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ chạy trên server để tạo trang web, WordPress viết bằng nó.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/php.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/php.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/php.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="PHP">
+  <meta property="og:title" content="PHP | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ chạy trên server để tạo trang web, WordPress viết bằng nó.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/php.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>PHP</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/php/php-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ピーエイチピー</p>
       <p class="lead">Ngôn ngữ chạy trên server để tạo trang web, WordPress viết bằng nó.</p>
-<p class="open-app"><a href="../#doc-php">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-php">Mở ga này trên bản đồ công nghệ</a> <a href="../en/php.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ngôn ngữ server-side theo mô hình share-nothing: mỗi request khởi tạo và hủy toàn bộ state. Chạy qua PHP-FPM và OPcache, có gradual typing.</p>
       <section><h2>Lịch sử</h2><p>Rasmus Lerdorf viết một bộ công cụ bằng C năm 1994 để theo dõi lượt xem trang cá nhân, nên tên gốc là Personal Home Page. Zeev Suraski và Andi Gutmans viết lại phần lõi cho PHP 3 (1998). PHP 7 (2015) nhanh gấp đôi bản trước, PHP 8 (2020) thêm JIT.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy PHP; Biến và kiểu; Chuỗi</p></li><li><a class="" href="#chuong-2">Điều kiện và vòng lặp</a><p>if và match; Vòng lặp</p></li><li><a class="" href="#chuong-3">Mảng và hàm</a><p>Mảng; array_map, array_filter; Hàm; Sắp xếp và gom nhóm; Generator</p></li><li><a class="" href="#chuong-4">Hướng đối tượng và lỗi</a><p>Class; Interface, trait, enum; Exception; readonly và tham số có tên</p></li><li><a class="" href="#chuong-5">Web và dự án</a><p>Form và bảo mật; Database với PDO; Composer và Laravel</p></li><li><a class="" href="#chuong-6">Đọc code AI viết</a><p>So sánh lỏng ==</p></li></ol></section>
@@ -51,7 +53,7 @@ $user = $stmt-><i class="f">fetch</i>(PDO::FETCH_ASSOC);</code></pre></figure></
         <td data-l="Chọn PHP khi">Cần hosting rẻ, CMS có sẵn, nhiều người biết để tuyển</td><td data-l="Chọn Ruby khi">Thích làm theo quy ước có sẵn của Rails, đội nhỏ cần ra tính năng nhanh</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy PHP</h2><p>Code PHP nằm sau thẻ <code>&lt;?php</code>, có thể trộn với HTML. Trên server, mỗi request chạy script từ đầu rồi xóa sạch, nên không có trạng thái giữ lại giữa các request. Thử nhanh bằng <code>php -S</code>. Các ví dụ sau bỏ thẻ mở <code>&lt;?php</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$name = <i class="s">"PHP"</i>;
+  <section class="lesson"><h2>Chạy PHP</h2><p>Code PHP nằm sau thẻ <code>&lt;?php</code>, có thể trộn với HTML. Trên server, mỗi request chạy script từ đầu rồi xóa sạch, nên không có trạng thái giữ lại giữa các request. Thử nhanh bằng <code>php -S</code>. Các ví dụ sau bỏ thẻ mở <code>&lt;?php</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$name = <i class="s">"PHP"</i>;
 <i class="k">echo</i> <i class="s">"Hello $name\n"</i>;</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello PHP</samp></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>php app.php
 php -S localhost:<i class="n">8000</i> -t <i class="k">public</i></code></pre></figure></section><section class="lesson"><h2>Biến và kiểu</h2><p>Biến bắt đầu bằng <code>$</code>, kiểu đi theo giá trị. PHP hay tự ép kiểu; đặt <code>declare(strict_types=1)</code> ở đầu file để tham số sai kiểu báo lỗi. Dùng <code>===</code> thay cho <code>==</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$count = <i class="n">3</i>;
 $price = <i class="n">9.5</i>;
@@ -75,7 +77,7 @@ tok yes t0ky0
 a-b-c</samp></pre></figure><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="f">mb_strlen</i>(<i class="s">"Hà"</i>);          <i class="c">// 2, needs the mbstring extension</i>
 <i class="f">mb_strtoupper</i>(<i class="s">"hà nội"</i>);  <i class="c">// HÀ NỘI</i></code></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện và vòng lặp</h2>
-<section class="lesson"><h2>if và match</h2><p>Giá trị coi là sai: <code>false</code>, <code>0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code>, <code>null</code>. <code>match</code> (PHP 8) so sánh bằng <code>===</code>, trả về giá trị và báo lỗi khi không nhánh nào khớp, an toàn hơn <code>switch</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$score = <i class="n">72</i>;
+  <section class="lesson"><h2>if và match</h2><p>Giá trị coi là sai: <code>false</code>, <code>0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code>, <code>null</code>. <code>match</code> (PHP 8) so sánh bằng <code>===</code>, trả về giá trị và báo lỗi khi không nhánh nào khớp, an toàn hơn <code>switch</code>.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$score = <i class="n">72</i>;
 $grade = <i class="k">match</i> (<i class="k">true</i>) {
     $score >= <i class="n">80</i> => <i class="s">"A"</i>,
     $score >= <i class="n">65</i> => <i class="s">"B"</i>,
@@ -106,7 +108,7 @@ $nums = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
 <i class="k">echo</i> <i class="f">implode</i>(<i class="s">","</i>, $nums), <i class="s">"\n"</i>;</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>An=20 Binh=25 012 111
 10,20,30</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Mảng và hàm</h2>
-<section class="lesson"><h2>Mảng</h2><p>Một kiểu <code>array</code> duy nhất vừa là danh sách vừa là map có thứ tự. Gán mảng là chép. Truy cập khóa không có chỉ cảnh báo, dùng <code>??</code> để đặt mặc định.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$list = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>];
+  <section class="lesson"><h2>Mảng</h2><p>Một kiểu <code>array</code> duy nhất vừa là danh sách vừa là map có thứ tự. Gán mảng là chép. Truy cập khóa không có chỉ cảnh báo, dùng <code>??</code> để đặt mặc định.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$list = [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>];
 $list[] = <i class="n">5</i>;
 <i class="f">sort</i>($list);
 <i class="k">echo</i> <i class="f">implode</i>(<i class="s">","</i>, $list), <i class="s">" "</i>, <i class="f">count</i>($list), <i class="s">" "</i>, <i class="f">in_array</i>(<i class="n">5</i>, $list) ? <i class="s">"has 5"</i> : <i class="s">""</i>, <i class="s">"\n"</i>;
@@ -169,7 +171,7 @@ $stock = [<i class="s">'pen'</i> => <i class="n">3</i>, <i class="s">'book'</i> 
 }
 <i class="k">echo</i> <i class="s">"\n"</i>;</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>2 4 6 8 10</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Hướng đối tượng và lỗi</h2>
-<section class="lesson"><h2>Class</h2><p>Khai báo thuộc tính ngay trong constructor cho gọn. <code>readonly</code> chỉ gán được một lần. <code>-></code> cho object, <code>::</code> cho static và hằng số.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i> {
+  <section class="lesson"><h2>Class</h2><p>Khai báo thuộc tính ngay trong constructor cho gọn. <code>readonly</code> chỉ gán được một lần. <code>-></code> cho object, <code>::</code> cho static và hằng số.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i> {
     <i class="k">const</i> CURRENCY = <i class="s">"VND"</i>;
     <i class="k">private</i> <i class="k">int</i> $balance = <i class="n">0</i>;
     <i class="k">public</i> <i class="k">function</i> <i class="f">__construct</i>(<i class="k">public</i> <i class="k">readonly</i> <i class="k">string</i> $owner) {}
@@ -224,7 +226,7 @@ $t = <i class="k">new</i> <i class="f">Trip</i>(city: <i class="s">'Kyoto'</i>, 
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Kyoto 1 true
 Cannot modify readonly property Trip::$days</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Web và dự án</h2>
-<section class="lesson"><h2>Form và bảo mật</h2><p>Dữ liệu gửi lên nằm trong <code>$_GET</code>, <code>$_POST</code>. Luôn escape khi in ra bằng <code>htmlspecialchars</code> để chặn XSS. Mật khẩu phải qua <code>password_hash</code>, không bao giờ lưu thẳng.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$input = <i class="s">'&lt;script>alert(1)&lt;/script>'</i>;
+  <section class="lesson"><h2>Form và bảo mật</h2><p>Dữ liệu gửi lên nằm trong <code>$_GET</code>, <code>$_POST</code>. Luôn escape khi in ra bằng <code>htmlspecialchars</code> để chặn XSS. Mật khẩu phải qua <code>password_hash</code>, không bao giờ lưu thẳng.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>$input = <i class="s">'&lt;script>alert(1)&lt;/script>'</i>;
 <i class="k">echo</i> <i class="f">htmlspecialchars</i>($input), <i class="s">"\n"</i>;
 $hash = <i class="f">password_hash</i>(<i class="s">"secret"</i>, PASSWORD_DEFAULT);
 <i class="f">var_dump</i>(<i class="f">password_verify</i>(<i class="s">"secret"</i>, $hash), <i class="f">password_verify</i>(<i class="s">"wrong"</i>, $hash));
@@ -251,7 +253,7 @@ php artisan migrate</code></pre></figure><figure><figcaption>PHP</figcaption><pr
     <i class="k">return</i> <i class="t">Product</i>::<i class="f">create</i>($data);
 });</code></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Đọc code AI viết</h2>
-<section class="lesson"><h2>So sánh lỏng ==</h2><p><code>==</code> tự đổi kiểu trước khi so nên ra kết quả bất ngờ. Nguy hiểm nhất là <code>strpos</code> trả về <code>0</code> khi tìm thấy ở đầu chuỗi, mà <code>0</code> lại coi như sai. Dùng <code>===</code>, hoặc <code>str_contains</code>. Thêm <code>strict_types</code> để PHP không tự đổi kiểu tham số.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
+  <section class="lesson"><h2>So sánh lỏng ==</h2><p><code>==</code> tự đổi kiểu trước khi so nên ra kết quả bất ngờ. Nguy hiểm nhất là <code>strpos</code> trả về <code>0</code> khi tìm thấy ở đầu chuỗi, mà <code>0</code> lại coi như sai. Dùng <code>===</code>, hoặc <code>str_contains</code>. Thêm <code>strict_types</code> để PHP không tự đổi kiểu tham số.</p><figure><figcaption>PHP</figcaption><pre tabindex="0"><code>&lt;?php
 <i class="f">declare</i>(strict_types=<i class="n">1</i>);
 <i class="f">var_dump</i>(<i class="s">'1e3'</i> == <i class="s">'1000'</i>, <i class="s">'1e3'</i> === <i class="s">'1000'</i>, <i class="k">null</i> == <i class="k">false</i>);
 $found = <i class="f">strpos</i>(<i class="s">'tokyo'</i>, <i class="s">'to'</i>);

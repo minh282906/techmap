@@ -6,9 +6,11 @@
   <title>Envoy | Bản đồ công nghệ</title>
   <meta name="description" content="Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/envoy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/envoy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/envoy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Envoy">
+  <meta property="og:title" content="Envoy | Bản đồ công nghệ">
   <meta property="og:description" content="Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/envoy.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Envoy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/envoy/envoy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エンボイ</p>
       <p class="lead">Người đưa thư giữa hàng chục dịch vụ nhỏ trong một hệ thống lớn.</p>
-<p class="open-app"><a href="../#doc-envoy">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-envoy">Mở ga này trên bản đồ công nghệ</a> <a href="../en/envoy.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Proxy C++ với filter chain, HTTP/2, gRPC native, circuit breaking, retry, outlier detection. Control plane đẩy cấu hình động qua xDS. Data plane của Istio.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Envoy</a><p>Listener, route, cluster; Thử lại và ngắt mạch; Admin và dùng trong mesh</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Listener nhận kết nối, chuỗi filter xử lý, route chọn cluster đích. Trong service mesh, mỗi service có một Envoy đứng cạnh làm sidecar, control plane như Istio đẩy cấu hình xuống qua xDS API. Nhờ vậy retry, mTLS và tracing không cần viết trong app.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn Envoy khi">Cần proxy chạy ngay, mở rộng bằng filter</td><td data-l="Chọn Pingora khi">Muốn tự viết proxy riêng bằng Rust</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Envoy</h2>
-<section class="lesson"><h2>Listener, route, cluster</h2><p>Listener nhận kết nối, filter xử lý, route chọn cluster, cluster là nhóm server phía sau. Cấu hình dài nên thường được control plane sinh ra.</p><figure><figcaption>Envoy</figcaption><pre tabindex="0"><code>static_resources:
+  <section class="lesson"><h2>Listener, route, cluster</h2><p>Listener nhận kết nối, filter xử lý, route chọn cluster, cluster là nhóm server phía sau. Cấu hình dài nên thường được control plane sinh ra.</p><figure><figcaption>Envoy</figcaption><pre tabindex="0"><code>static_resources:
   listeners:
     - address: { socket_address: { address: <i class="n">0.0.0.0</i>, port_value: <i class="n">8080</i> } }
       filter_chains:

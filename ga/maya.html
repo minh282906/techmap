@@ -6,9 +6,11 @@
   <title>Maya | Bản đồ công nghệ</title>
   <meta name="description" content="Dựng nhân vật 3D và cho nhân vật cử động, các hãng phim lớn hay dùng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/maya.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/maya.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/maya.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Maya">
+  <meta property="og:title" content="Maya | Bản đồ công nghệ">
   <meta property="og:description" content="Dựng nhân vật 3D và cho nhân vật cử động, các hãng phim lớn hay dùng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/maya.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Maya</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/maya/maya-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">マヤ</p>
       <p class="lead">Dựng nhân vật 3D và cho nhân vật cử động, các hãng phim lớn hay dùng.</p>
-<p class="open-app"><a href="../#doc-maya">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-maya">Mở ga này trên bản đồ công nghệ</a> <a href="../en/maya.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Phần mềm 3D của Autodesk, quen thuộc ở các studio phim và game lớn nhờ rigging và animation nhân vật. Tự động hóa sâu bằng Python và MEL, kèm renderer Arnold.</p>
       <section><h2>Lịch sử</h2><p>Alias|Wavefront phát hành Maya năm 1998, gộp công nghệ từ nhiều phần mềm 3D trước đó. Autodesk mua lại hãng này năm 2006. Maya từng nhận giải Oscar kỹ thuật vì đóng góp cho ngành phim.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Maya</a><p>Phím và di chuyển; Dựng cảnh bằng Python; Giao model cho game</p></li></ol></section>
@@ -52,7 +54,7 @@
         <td data-l="Chọn Maya khi">Phim hoạt hình, diễn hoạt nhân vật</td><td data-l="Chọn Cinema 4D khi">Hình chuyển động</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Maya</h2>
-<section class="lesson"><h2>Phím và di chuyển</h2><p>Giữ Alt cùng ba nút chuột để xoay, dời, phóng khung nhìn. Giữ Space mở menu nhanh. Phím 1 và 3 chuyển qua lại giữa lưới gốc và bản xem mịn, không làm thay đổi model.</p><figure><figcaption>Maya</figcaption><pre tabindex="0"><code>W E R    move, rotate, scale       Q       select
+  <section class="lesson"><h2>Phím và di chuyển</h2><p>Giữ Alt cùng ba nút chuột để xoay, dời, phóng khung nhìn. Giữ Space mở menu nhanh. Phím 1 và 3 chuyển qua lại giữa lưới gốc và bản xem mịn, không làm thay đổi model.</p><figure><figcaption>Maya</figcaption><pre tabindex="0"><code>W E R    move, rotate, scale       Q       select
 F        frame the selection       G       repeat last command
 1  3     base mesh, smooth view    S       set a keyframe
 F8       object / component mode   Ctrl+D  duplicate</code></pre></figure></section><section class="lesson"><h2>Dựng cảnh bằng Python</h2><p>Mọi thao tác đều có lệnh trong <code>maya.cmds</code>. Bật Script Editor rồi thao tác bằng tay, Maya in ra lệnh MEL tương ứng, đọc theo đó mà viết lại bằng Python.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="k">from</i> maya <i class="k">import</i> cmds

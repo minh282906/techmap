@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React | Tech map</title>
+  <meta name="description" content="Build web interfaces from small pieces that update themselves when data changes.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/react.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/react.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/react.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="React | Tech map">
+  <meta property="og:description" content="Build web interfaces from small pieces that update themselves when data changes.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/react.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">React</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>React</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/react/react-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リアクト</p>
+      <p class="lead">Build web interfaces from small pieces that update themselves when data changes.</p>
+<p class="open-app"><a href="../?lang=en#doc-react">Open this station on the tech map</a> <a href="../ga/react.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">UI as a function of state. The reconciler (Fiber) diffs element trees and commits minimal DOM changes. Supports concurrent rendering and Server Components.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Components and state</a><p>Components, props, lists; useState; useEffect</p></li><li><a class="" href="#chuong-2">Structuring an app</a><p>Custom hooks; Context; Performance</p></li><li><a class="" href="#chuong-3">Reading AI-written code</a><p>Unneeded effects; Stale values in closures; Endless requests</p></li></ol></section>
+      <section><h2>How it works</h2><p>When state changes, React calls the component again to build a new element tree, compares it with the old one (reconciliation) and updates only the differing DOM. The key attribute tells React which list item is which.</p></section>
+      <section><h2>In practice</h2><p>Don't use the index as key if a list can be reordered. Values that can be derived from state should be computed during render, not synced with useEffect. Leave server data to a library such as TanStack Query.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Counter.jsx</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Counter</i>() {
+  <i class="k">const</i> [n, setN] = <i class="f">useState</i>(<i class="n">0</i>);
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">setN</i>((x) => x + <i class="n">1</i>)}>{n}&lt;/button>;
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Complex SPAs, design systems and projects that need many ready-made libraries.</dd></div><div><dt>Avoid it when</dt><dd>Static pages with little interaction: Astro or plain HTML is lighter.</dd></div><div><dt>Note</dt><dd>Next.js: React is a UI library, while Next.js is a meta-framework adding routing, SSR and builds.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Largest ecosystem and hiring market</li><li>Flexible component and hooks model</li><li>Server Components and streaming SSR</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No official routing or data fetching</li><li>Easy to over-render or get useEffect dependencies wrong</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>UI library</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>component, JSX, props, state, hooks, virtual DOM, reconciliation, one-way data flow, CSR/SSR, hydration, Server Components</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://react.dev" target="_blank" rel="noopener">react.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Stations based on React</dt><dd><a href="framer.html"><span style="--c:#00b1dd" class="code" aria-hidden="true">T<b>04</b></span><span>Framer</span></a><a href="mui.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>06</b></span><span>Material UI</span></a><a href="shadcn.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>07</b></span><span>shadcn/ui</span></a><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a><a href="remix.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>18</b></span><span>React Router</span></a><a href="react-native.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>01</b></span><span>React Native</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="redux.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>21</b></span><span>Redux</span></a><a href="zustand.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>22</b></span><span>Zustand</span></a><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick React when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Pick React when">You need the largest ecosystem, React Native and the most jobs</td><td data-l="Pick Vue when">You want HTML-like templates, official router and state, and a gentle start</td></tr><tr><th scope="row"><a href="angular.html"><span class="code" aria-hidden="true">F<b>10</b></span><span>Angular</span></a></th>
+        <td data-l="Pick React when">You want to choose your own router, forms and state</td><td data-l="Pick Angular when">A large team needs one framework with DI, routing and forms included</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Pick React when">You need many component libraries and easy hiring</td><td data-l="Pick Svelte when">You want small bundles, little boilerplate and a compact app</td></tr><tr><th scope="row"><a href="solidjs.html"><span class="code" aria-hidden="true">F<b>12</b></span><span>SolidJS</span></a></th>
+        <td data-l="Pick React when">You need stability and ready-made libraries</td><td data-l="Pick SolidJS when">You like JSX but want precise DOM updates without component re-renders</td></tr><tr><th scope="row"><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>Plain JavaScript</span></a></th>
+        <td data-l="Pick React when">The UI has lots of state and reusable components</td><td data-l="Pick Plain JavaScript when">You can do without React: content pages, little state, no dependencies</td></tr><tr><th scope="row"><a href="htmx.html"><span class="code" aria-hidden="true">F<b>14</b></span><span>htmx</span></a></th>
+        <td data-l="Pick React when">The UI is highly interactive on the client, offline or drag-and-drop</td><td data-l="Pick htmx when">The backend renders HTML and the app is mostly forms and lists</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Components and state</h2>
+  <section class="lesson"><h2>Components, props, lists</h2><p>A component is a function from props to JSX. Lists need stable <code>key</code>s, usually an id. Using the index attaches state to the wrong row when items are added, removed or reordered.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Todo</i>({ title, done }) {
+  <i class="k">return</i> &lt;li className={done ? <i class="s">"done"</i> : <i class="s">""</i>}>{title}&lt;/li>;
+}
+<i class="k">function</i> <i class="f">TodoList</i>({ items }) {
+  <i class="k">if</i> (items.length === <i class="n">0</i>) <i class="k">return</i> &lt;p><i class="t">Nothing</i> to <i class="k">do</i>.&lt;/p>;
+  <i class="k">return</i> &lt;ul>{items.<i class="f">map</i>((t) => &lt;<i class="t">Todo</i> key={t.id} {...t} />)}&lt;/ul>;
+}</code></pre></figure></section><section class="lesson"><h2>useState</h2><p>Never mutate state; create a new value. When the new value depends on the old one, pass a function, because React batches updates.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">const</i> [items, setItems] = <i class="f">useState</i>([]);
+<i class="k">const</i> add = (title) => <i class="f">setItems</i>((old) => [...old, { id: crypto.<i class="f">randomUUID</i>(), title }]);
+<i class="k">const</i> toggle = (id) => <i class="f">setItems</i>((old) => old.<i class="f">map</i>((t) => t.id === id ? { ...t, done: !t.done } : t));
+<i class="k">const</i> left = items.<i class="f">filter</i>((t) => !t.done).length;   <i class="c">// derive it, don't store it</i></code></pre></figure></section><section class="lesson"><h2>useEffect</h2><p>Effects synchronise with things outside React: network, timers, DOM APIs. Return a cleanup function. Values you can compute from props and state belong in render, not an effect.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="f">useEffect</i>(() => {
+  <i class="k">const</i> control = <i class="k">new</i> <i class="f">AbortController</i>();
+  <i class="f">fetch</i>(<i class="s">`/api/users/${id}`</i>, { signal: control.signal })
+    .<i class="f">then</i>((r) => r.<i class="f">json</i>()).<i class="f">then</i>(setUser)
+    .<i class="f">catch</i>((e) => { <i class="k">if</i> (e.name !== <i class="s">"AbortError"</i>) <i class="f">setError</i>(e); });
+  <i class="k">return</i> () => control.<i class="f">abort</i>();
+}, [id]);</code></pre></figure></section>
+      <h2 class="name" id="chuong-2">Chapter 2: Structuring an app</h2>
+  <section class="lesson"><h2>Custom hooks</h2><p>Move reusable logic into functions that start with <code>use</code>. Call hooks only at the top level of a component, never inside an <code>if</code> or a loop.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">useDebounced</i>(value, delay = <i class="n">300</i>) {
+  <i class="k">const</i> [slow, setSlow] = <i class="f">useState</i>(value);
+  <i class="f">useEffect</i>(() => {
+    <i class="k">const</i> id = <i class="f">setTimeout</i>(() => <i class="f">setSlow</i>(value), delay);
+    <i class="k">return</i> () => <i class="f">clearTimeout</i>(id);
+  }, [value, delay]);
+  <i class="k">return</i> slow;
+}</code></pre></figure></section><section class="lesson"><h2>Context</h2><p>Context passes values deep without threading props: theme, language, user. Every reader re-renders when the value changes, so keep fast-changing state out of it.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">Theme</i> = <i class="f">createContext</i>(<i class="s">"dark"</i>);
+<i class="k">function</i> <i class="f">App</i>() {
+  <i class="k">return</i> &lt;<i class="t">Theme</i> value=<i class="s">"light"</i>>&lt;<i class="t">Toolbar</i> />&lt;/<i class="t">Theme</i>>;   <i class="c">// React 19</i>
+}
+<i class="k">function</i> <i class="f">Toolbar</i>() {
+  <i class="k">const</i> theme = <i class="f">useContext</i>(<i class="t">Theme</i>);
+  <i class="k">return</i> &lt;div data-theme={theme}>...&lt;/div>;
+}</code></pre></figure></section><section class="lesson"><h2>Performance</h2><p>Measure with the React DevTools Profiler first. The cheapest fix is moving state closer to where it's used. React Compiler memoises automatically, so projects using it rarely need manual <code>useMemo</code> or <code>memo</code>.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">const</i> <i class="t">Row</i> = <i class="f">memo</i>(<i class="k">function</i> <i class="f">Row</i>({ item, onPick }) {
+  <i class="k">return</i> &lt;li onClick={() => <i class="f">onPick</i>(item.id)}>{item.name}&lt;/li>;
+});
+<i class="k">const</i> sorted = <i class="f">useMemo</i>(() => items.<i class="f">toSorted</i>(byName), [items]);
+<i class="k">const</i> <i class="t">Chart</i> = <i class="f">lazy</i>(() => <i class="f">import</i>(<i class="s">"./Chart"</i>));   <i class="c">// loaded only when rendered</i></code></pre></figure></section>
+      <h2 class="name" id="chuong-3">Chapter 3: Reading AI-written code</h2>
+  <section class="lesson"><h2>Unneeded effects</h2><p>This is the most common flaw in AI-written React: storing a computable value in state and syncing it with an effect. It renders twice and briefly shows the old number. Compute it during render.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="c">// before</i>
+<i class="k">const</i> [total, setTotal] = <i class="f">useState</i>(<i class="n">0</i>);
+<i class="f">useEffect</i>(() => { <i class="f">setTotal</i>(items.<i class="f">reduce</i>((s, i) => s + i.price, <i class="n">0</i>)); }, [items]);
+<i class="c">// after</i>
+<i class="k">const</i> total = items.<i class="f">reduce</i>((s, i) => s + i.price, <i class="n">0</i>);</code></pre></figure></section><section class="lesson"><h2>Stale values in closures</h2><p>The timer keeps <code>count</code> from the first render, so the number stops at 1. An <code>eslint-disable</code> next to a dependency array almost always hides a bug like this.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="f">useEffect</i>(() => {
+  <i class="k">const</i> id = <i class="f">setInterval</i>(() => <i class="f">setCount</i>(count + <i class="n">1</i>), <i class="n">1000</i>);      <i class="c">// always 0 + 1</i>
+  <i class="k">return</i> () => <i class="f">clearInterval</i>(id);
+  <i class="c">// eslint-disable-next-line react-hooks/exhaustive-deps</i>
+}, []);
+<i class="k">const</i> id = <i class="f">setInterval</i>(() => <i class="f">setCount</i>((c) => c + <i class="n">1</i>), <i class="n">1000</i>);     <i class="c">// correct</i></code></pre></figure></section><section class="lesson"><h2>Endless requests</h2><p>An object created in a component is new on every render, so an effect depending on it runs forever. Open the Network tab: the same request repeating nonstop is this bug.</p><figure><figcaption>React</figcaption><pre tabindex="0"><code><i class="k">const</i> filter = { status };                                  <i class="c">// new object each render</i>
+<i class="f">useEffect</i>(() => { <i class="f">load</i>(filter).<i class="f">then</i>(setRows); }, [filter]); <i class="c">// loops</i>
+<i class="f">useEffect</i>(() => { <i class="f">load</i>({ status }).<i class="f">then</i>(setRows); }, [status]);</code></pre></figure></section>
+      <nav class="turn"><a href="shadcn.html">Previous station<b>shadcn/ui</b></a><a href="vue.html">Next station<b>Vue</b></a></nav></div>
+</article>
+</body>
+</html>

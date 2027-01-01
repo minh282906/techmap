@@ -6,9 +6,11 @@
   <title>Astro | Bản đồ công nghệ</title>
   <meta name="description" content="Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/astro.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/astro.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/astro.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Astro">
+  <meta property="og:title" content="Astro | Bản đồ công nghệ">
   <meta property="og:description" content="Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/astro.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Astro</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/astro/astro-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アストロ</p>
       <p class="lead">Làm blog, trang giới thiệu tải rất nhanh vì gửi rất ít JavaScript.</p>
-<p class="open-app"><a href="../#doc-astro">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-astro">Mở ga này trên bản đồ công nghệ</a> <a href="../en/astro.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Render ra HTML lúc build hoặc khi có người vào, mặc định gửi 0 KB JavaScript. Island hydrate độc lập, dùng được React, Vue, Svelte. Content collection có schema.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Astro</a><p>Trang tĩnh; Content collection; Island</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Astro dựng trang thành HTML lúc build và bỏ JavaScript đi. Phần cần tương tác là một island: component React, Vue hay Svelte được hydrate độc lập theo chỉ thị như client:load hoặc client:visible.</p></section>
@@ -54,7 +56,7 @@
         <td data-l="Chọn Astro khi">Dev quản lý nội dung bằng Markdown, cần trang tĩnh nhanh</td><td data-l="Chọn WordPress khi">Người không biết lập trình cần tự viết và đăng bài</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Astro</h2>
-<section class="lesson"><h2>Trang tĩnh</h2><p>Phần giữa hai dấu <code>---</code> chạy lúc build, không gửi xuống trình duyệt. Trang mặc định không có JavaScript.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
+  <section class="lesson"><h2>Trang tĩnh</h2><p>Phần giữa hai dấu <code>---</code> chạy lúc build, không gửi xuống trình duyệt. Trang mặc định không có JavaScript.</p><figure><figcaption>Astro</figcaption><pre tabindex="0"><code>---
 <i class="k">import</i> <i class="t">Layout</i> <i class="k">from</i> <i class="s">"../layouts/Layout.astro"</i>;
 <i class="k">const</i> posts = <i class="k">await</i> <i class="f">fetch</i>(<i class="s">"https://api.example.com/posts"</i>).<i class="f">then</i>((r) => r.<i class="f">json</i>());
 ---

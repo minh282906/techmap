@@ -6,9 +6,11 @@
   <title>R | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ của người làm thống kê: tính toán và vẽ biểu đồ từ số liệu.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/r.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/r.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/r.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="R">
+  <meta property="og:title" content="R | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ của người làm thống kê: tính toán và vẽ biểu đồ từ số liệu.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/r.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>R</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/r/r-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">アール</p>
       <p class="lead">Ngôn ngữ của người làm thống kê: tính toán và vẽ biểu đồ từ số liệu.</p>
-<p class="open-app"><a href="../#doc-r">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-r">Mở ga này trên bản đồ công nghệ</a> <a href="../en/r.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Ngôn ngữ vectorized cho thống kê và trực quan hóa, data frame là kiểu cơ bản. CRAN và Bioconductor có package cho hầu hết phương pháp thống kê.</p>
       <section><h2>Lịch sử</h2><p>Ross Ihaka và Robert Gentleman viết tại đại học Auckland (New Zealand) đầu thập niên 1990, dựa trên ngôn ngữ S của Bell Labs. Tên lấy từ chữ cái đầu tên hai tác giả và cũng chơi chữ với S. Bản 1.0 ra năm 2000. Lõi viết bằng C, Fortran và R.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp và kiểu dữ liệu</a><p>Chạy R; Vector; Kiểu và giá trị thiếu; Chuỗi và factor</p></li><li><a class="" href="#chuong-2">Điều khiển và hàm</a><p>if và vòng lặp; Hàm và apply; List; Xử lý chuỗi với regex; Ngày tháng; Class kiểu S3</p></li><li><a class="" href="#chuong-3">Phân tích dữ liệu</a><p>Data frame; dplyr; Biểu đồ với ggplot2; Thống kê; Gói và báo cáo</p></li><li><a class="" href="#chuong-4">Đọc code AI viết</a><p>Vector tự lặp lại; 1:length(x) khi x rỗng</p></li></ol></section>
@@ -46,7 +48,7 @@
         <td data-l="Chọn R khi">Thống kê chuyên sâu, báo cáo nghiên cứu, biểu đồ với ggplot2</td><td data-l="Chọn Python khi">Đưa model vào sản phẩm, viết cả pipeline lẫn API</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp và kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy R</h2><p>R là ngôn ngữ cho thống kê và vẽ biểu đồ, thường dùng trong RStudio. Gán bằng <code>&lt;-</code>. Chỉ số đếm từ 1. Mọi số đơn thực ra là vector dài 1.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>name &lt;- <i class="s">"R"</i>
+  <section class="lesson"><h2>Chạy R</h2><p>R là ngôn ngữ cho thống kê và vẽ biểu đồ, thường dùng trong RStudio. Gán bằng <code>&lt;-</code>. Chỉ số đếm từ 1. Mọi số đơn thực ra là vector dài 1.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>name &lt;- <i class="s">"R"</i>
 <i class="f">cat</i>(<i class="s">"Hello"</i>, name, <i class="s">"\n"</i>)
 <i class="f">print</i>(<i class="n">7</i> %/% <i class="n">2</i>)
 <i class="f">print</i>(<i class="f">c</i>(<i class="n">7</i> / <i class="n">2</i>, <i class="n">7</i> %% <i class="n">2</i>, <i class="n">2</i>^<i class="n">10</i>, <i class="f">length</i>(name)))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>Hello R 
@@ -93,7 +95,7 @@ size
 S M L 
 2 1 1</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều khiển và hàm</h2>
-<section class="lesson"><h2>if và vòng lặp</h2><p><code>if</code> chỉ nhận một giá trị; với cả vector dùng <code>ifelse</code>. Có <code>for</code>, <code>while</code>, nhưng thường thay bằng phép toán vector vì nhanh và gọn hơn.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>score &lt;- <i class="n">72</i>
+  <section class="lesson"><h2>if và vòng lặp</h2><p><code>if</code> chỉ nhận một giá trị; với cả vector dùng <code>ifelse</code>. Có <code>for</code>, <code>while</code>, nhưng thường thay bằng phép toán vector vì nhanh và gọn hơn.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>score &lt;- <i class="n">72</i>
 grade &lt;- <i class="k">if</i> (score >= <i class="n">80</i>) <i class="s">"A"</i> <i class="k">else</i> <i class="k">if</i> (score >= <i class="n">65</i>) <i class="s">"B"</i> <i class="k">else</i> <i class="s">"C"</i>
 grade
 <i class="f">ifelse</i>(<i class="f">c</i>(<i class="n">80</i>, <i class="n">40</i>, <i class="n">65</i>) >= <i class="n">50</i>, <i class="s">"pass"</i>, <i class="s">"fail"</i>)
@@ -159,7 +161,7 @@ t &lt;- <i class="f">trip</i>(<i class="s">"Kyoto"</i>, <i class="n">3</i>)
 [1] 300
 [1] "don't know the cost"</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Phân tích dữ liệu</h2>
-<section class="lesson"><h2>Data frame</h2><p>Bảng dữ liệu, mỗi cột là một vector cùng độ dài. Truy cập dạng <code>df[hàng, cột]</code>. <code>summary</code> cho cái nhìn đầu tiên. Đọc file bằng <code>read.csv</code>.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>df &lt;- data.<i class="f">frame</i>(
+  <section class="lesson"><h2>Data frame</h2><p>Bảng dữ liệu, mỗi cột là một vector cùng độ dài. Truy cập dạng <code>df[hàng, cột]</code>. <code>summary</code> cho cái nhìn đầu tiên. Đọc file bằng <code>read.csv</code>.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code>df &lt;- data.<i class="f">frame</i>(
   city = <i class="f">c</i>(<i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>, <i class="s">"Hue"</i>, <i class="s">"Hanoi"</i>),
   month = <i class="f">c</i>(<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>, <i class="n">2</i>),
   sales = <i class="f">c</i>(<i class="n">10</i>, <i class="n">25</i>, <i class="n">14</i>, <i class="n">31</i>)
@@ -224,7 +226,7 @@ server &lt;- <i class="f">function</i>(input, output) {
 }
 <i class="f">shinyApp</i>(ui, server)</code></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Đọc code AI viết</h2>
-<section class="lesson"><h2>Vector tự lặp lại</h2><p>Cộng hai vector khác độ dài, R lặp lại vector ngắn mà thường không báo gì. <code>x == c("a", "b")</code> cũng vậy: nó so lần lượt chứ không hỏi "có nằm trong". Muốn lọc theo danh sách thì dùng <code>%in%</code>.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code><i class="f">print</i>(<i class="f">c</i>(<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>) + <i class="f">c</i>(<i class="n">10</i>, <i class="n">20</i>))
+  <section class="lesson"><h2>Vector tự lặp lại</h2><p>Cộng hai vector khác độ dài, R lặp lại vector ngắn mà thường không báo gì. <code>x == c("a", "b")</code> cũng vậy: nó so lần lượt chứ không hỏi "có nằm trong". Muốn lọc theo danh sách thì dùng <code>%in%</code>.</p><figure><figcaption>R</figcaption><pre tabindex="0"><code><i class="f">print</i>(<i class="f">c</i>(<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>) + <i class="f">c</i>(<i class="n">10</i>, <i class="n">20</i>))
 city &lt;- <i class="f">c</i>(<i class="s">"Nara"</i>, <i class="s">"Kyoto"</i>, <i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>)
 <i class="f">print</i>(<i class="f">sum</i>(city == <i class="f">c</i>(<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>)))
 <i class="f">print</i>(<i class="f">sum</i>(city %<i class="k">in</i>% <i class="f">c</i>(<i class="s">"Kyoto"</i>, <i class="s">"Nara"</i>)))</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>[1] 11 22 13 24

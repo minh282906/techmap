@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub CLI | Tech map</title>
+  <meta name="description" content="Control GitHub by typing commands.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/github-cli.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/github-cli.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/github-cli.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="GitHub CLI | Tech map">
+  <meta property="og:description" content="Control GitHub by typing commands.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/github-cli.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">GitHub CLI</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>GitHub CLI</h1></div>
+      <p class="kana" lang="ja">ギットハブシーエルアイ</p>
+      <p class="lead">Control GitHub by typing commands.</p>
+<p class="open-app"><a href="../?lang=en#doc-github-cli">Open this station on the tech map</a> <a href="../ga/github-cli.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The gh command creates and merges pull requests, shows issues, follows GitHub Actions and downloads releases without a browser. AI coding tools use it a lot too.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using GitHub CLI</a><p>Signing in and getting a repo; A pull request from start to finish; Actions and data</p></li></ol></section>
+      <section><h2>How it works</h2><p>gh calls GitHub's API for you. It reads the remote of your current folder to know which repo you mean, so you needn't type it.</p></section>
+      <section><h2>In practice</h2><p>Add --json and --jq to get exact data for scripts. In GitHub Actions, set GH_TOKEN and it works. Give the token only the access it needs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Daily GitHub work and automation.</dd></div><div><dt>Avoid it when</dt><dd>Not used to the terminal: GitHub Desktop.</dd></div><div><dt>Note</dt><dd>gh doesn't replace Git: git handles commits and branches, gh handles pull requests, issues and Actions.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>No switching to the browser</li><li>Works in scripts</li><li>Handles sign-in for Git as well</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>GitHub only</li><li>Large changes are still easier to read on the web</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>GitHub command-line tool</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>gh, pull request, issue, workflow run, release, gh api, alias, extension, auth, codespace</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://cli.github.com/manual/" target="_blank" rel="noopener">cli.github.com/manual/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick GitHub CLI when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="git.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>01</b></span><span>Git</span></a></th>
+        <td data-l="Pick GitHub CLI when">Pull requests, issues, Actions</td><td data-l="Pick Git when">Commits, branches, history</td></tr><tr><th scope="row"><a href="github-desktop.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>12</b></span><span>GitHub Desktop</span></a></th>
+        <td data-l="Pick GitHub CLI when">You type commands and write scripts</td><td data-l="Pick GitHub Desktop when">You prefer clicking and seeing changes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using GitHub CLI</h2>
+  <section class="lesson"><h2>Signing in and getting a repo</h2><p><code>gh auth login</code> confirms in the browser, with no key to create by hand.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gh auth login
+gh repo clone cli/cli
+gh repo create my-app --private --source=. --push</code></pre></figure></section><section class="lesson"><h2>A pull request from start to finish</h2><p><code>--fill</code> takes the title and description from your commits.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c fix-login
+git commit -am <i class="s">"Fix login redirect"</i>
+git push -u origin fix-login
+gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch</code></pre></figure></section><section class="lesson"><h2>Actions and data</h2><p>Shows only the failed part of the log.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>gh run list --limit <i class="n">5</i>
+gh run view --log-failed
+gh issue list --label bug --json number,title \
+  --jq <i class="s">'.[] | "\(.number) \(.title)"'</i></code></pre></figure></section>
+      <nav class="turn"><a href="fzf.html">Previous station<b>fzf</b></a><a href="windows-terminal.html">Next station<b>Windows Terminal</b></a></nav></div>
+</article>
+</body>
+</html>

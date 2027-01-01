@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nano | Tech map</title>
+  <meta name="description" content="Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/nano.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/nano.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/nano.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="nano | Tech map">
+  <meta property="og:description" content="Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/nano.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#dc208f">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-editor">Editors & IDEs</a><span aria-current="page">nano</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>nano</h1><img class="logo" src="../icons/nano.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ナノ</p>
+      <p class="lead">Edits files right in the terminal: just start typing, with the shortcuts shown at the bottom.</p>
+<p class="open-app"><a href="../?lang=en#doc-nano">Open this station on the tech map</a> <a href="../ga/nano.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A GNU editor without Vim-style modes: typing inserts text and commands use Ctrl or Alt. It has syntax colouring, regex search and undo. Many Linux distros ship it.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using nano</a><p>Save, quit, search; The nanorc file; Editing system files</p></li></ol></section>
+      <section><h2>How it works</h2><p>nano loads the whole file into memory and writes to disk only when you save. Colouring uses regexes declared in .nanorc files, not real parsing.</p></section>
+      <section><h2>In practice</h2><p>Open system files with sudoedit instead of sudo nano, so the editor itself does not run as root. Copy a config file before you change it.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Quick config edits on a server, people new to Linux.</dd></div><div><dt>Avoid it when</dt><dd>Coding all day in the terminal: Neovim, Vim or Emacs.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Nothing to learn first, shortcuts stay on screen</li><li>Light and preinstalled on many distros</li><li>Works well over SSH</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Few features, no LSP</li><li>Slower than Vim for heavy editing</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Simple terminal editor</dd></div><div><dt>License</dt><dd>GPL-3.0-or-later</dd></div><div><dt>Technical keywords</dt><dd>GNU, nanorc, cut buffer, sudoedit, $EDITOR, syntax highlighting</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.nano-editor.org" target="_blank" rel="noopener">www.nano-editor.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick nano when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vim.html"><span class="code" aria-hidden="true">E<b>19</b></span><span>Vim</span></a></th>
+        <td data-l="Pick nano when">You change a few config lines now and then and want no learning</td><td data-l="Pick Vim when">You edit in the terminal daily and will learn the keys</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using nano</h2>
+  <section class="lesson"><h2>Save, quit, search</h2><p>The <code>^</code> at the bottom of the screen means <code>Ctrl</code>, and <code>M-</code> means <code>Alt</code>.</p><figure><figcaption>nano</figcaption><pre tabindex="0"><code>Ctrl+O, Enter   save
+Ctrl+X          quit
+Ctrl+W          search
+Ctrl+\          replace
+Ctrl+K          cut the line
+Ctrl+U          paste
+Alt+U           undo
+Alt+E           redo</code></pre></figure></section><section class="lesson"><h2>The nanorc file</h2><p>Put this in <code>~/.nanorc</code>. The <code>include</code> line turns on colouring for bundled languages; the path can differ between distros.</p><figure><figcaption>nano</figcaption><pre tabindex="0"><code>set linenumbers
+set autoindent
+set tabsize 4
+set tabstospaces
+include "/usr/share/nano/*.nanorc"</code></pre></figure></section><section class="lesson"><h2>Editing system files</h2><p><code>+20</code> opens at line 20. <code>sudoedit</code> edits a temporary copy, then writes it back as root.</p><figure><figcaption>Bash</figcaption><pre tabindex="0"><code><i class="k">export</i> EDITOR=nano
+nano -l +<i class="n">20</i> app.conf
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudoedit /etc/ssh/sshd_config
+git config --global core.editor nano</code></pre></figure></section>
+      <nav class="turn"><a href="emacs.html">Previous station<b>Emacs</b></a><a href="helix.html">Next station<b>Helix</b></a></nav></div>
+</article>
+</body>
+</html>

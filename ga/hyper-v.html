@@ -6,9 +6,11 @@
   <title>Hyper-V | Bản đồ công nghệ</title>
   <meta name="description" content="Máy ảo có sẵn trong Windows, bật lên là dùng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/hyper-v.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hyper-v.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hyper-v.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Hyper-V">
+  <meta property="og:title" content="Hyper-V | Bản đồ công nghệ">
   <meta property="og:description" content="Máy ảo có sẵn trong Windows, bật lên là dùng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/hyper-v.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Hyper-V</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/hyperv/hyperv-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ハイパーブイ</p>
       <p class="lead">Máy ảo có sẵn trong Windows, bật lên là dùng.</p>
-<p class="open-app"><a href="../#doc-hyper-v">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-hyper-v">Mở ga này trên bản đồ công nghệ</a> <a href="../en/hyper-v.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Của Microsoft, có trong Windows Pro, Enterprise và Windows Server, chỉ cần bật lên. Nó nằm dưới cả Windows nên chạy nhanh. WSL 2 cũng dùng nền này.</p>
       <section><h2>Lịch sử</h2><p>Ra mắt năm 2008 cùng Windows Server 2008, tới Windows 8 (2012) thì có trên máy cá nhân.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Hyper-V</a><p>Bật lên; Tạo máy ảo bằng PowerShell; Checkpoint</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn Hyper-V khi">Cần cả máy ảo, chọn hệ điều hành tùy ý</td><td data-l="Chọn WSL khi">Chỉ cần Linux để gõ lệnh và code</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Hyper-V</h2>
-<section class="lesson"><h2>Bật lên</h2><p>Mở PowerShell bằng quyền quản trị, chạy xong thì khởi động lại máy.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Enable</i>-<i class="t">WindowsOptionalFeature</i> -<i class="t">Online</i> -<i class="t">FeatureName</i> <i class="t">Microsoft</i>-<i class="t">Hyper</i>-V -<i class="t">All</i></code></pre></figure></section><section class="lesson"><h2>Tạo máy ảo bằng PowerShell</h2><p><code>Default Switch</code> là mạng có sẵn trên Windows 10, 11.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">New</i>-VM -<i class="t">Name</i> dev -<i class="t">Generation</i> <i class="n">2</i> -<i class="t">MemoryStartupBytes</i> 4GB `
+  <section class="lesson"><h2>Bật lên</h2><p>Mở PowerShell bằng quyền quản trị, chạy xong thì khởi động lại máy.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Enable</i>-<i class="t">WindowsOptionalFeature</i> -<i class="t">Online</i> -<i class="t">FeatureName</i> <i class="t">Microsoft</i>-<i class="t">Hyper</i>-V -<i class="t">All</i></code></pre></figure></section><section class="lesson"><h2>Tạo máy ảo bằng PowerShell</h2><p><code>Default Switch</code> là mạng có sẵn trên Windows 10, 11.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">New</i>-VM -<i class="t">Name</i> dev -<i class="t">Generation</i> <i class="n">2</i> -<i class="t">MemoryStartupBytes</i> 4GB `
   -<i class="t">NewVHDPath</i> C:\VMs\dev.vhdx -<i class="t">NewVHDSizeBytes</i> 40GB -<i class="t">SwitchName</i> <i class="s">"Default Switch"</i>
 <i class="t">Add</i>-VMDvdDrive -VMName dev -<i class="t">Path</i> C:\ISO\ubuntu.iso
 <i class="t">Set</i>-VMFirmware -VMName dev -<i class="t">FirstBootDevice</i> (<i class="t">Get</i>-VMDvdDrive -VMName dev)

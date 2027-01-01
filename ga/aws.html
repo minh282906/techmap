@@ -6,9 +6,11 @@
   <title>AWS | Bản đồ công nghệ</title>
   <meta name="description" content="Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/aws.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/aws.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aws.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="AWS">
+  <meta property="og:title" content="AWS | Bản đồ công nghệ">
   <meta property="og:description" content="Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/aws.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>AWS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">エーダブリューエス</p>
       <p class="lead">Kho dịch vụ cloud lớn nhất của Amazon, gần như cần gì cũng có, tính tiền theo mức dùng.</p>
-<p class="open-app"><a href="../#doc-aws">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-aws">Mở ga này trên bản đồ công nghệ</a> <a href="../en/aws.html" lang="en" hreflang="en">English</a></p>
       <p class="what">IaaS, PaaS, serverless trên nhiều region và availability zone: EC2, S3, RDS, Lambda, ECS/EKS, VPC. Phân quyền bằng IAM, khai báo qua CloudFormation, CDK, Terraform.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng AWS</a><p>Tài khoản và IAM; Chọn dịch vụ chạy app; Mạng và chi phí</p></li></ol></section>
       <section><h2>Chọn cloud nào</h2><dl><div><dt>AWS</dt><dd>Nhiều dịch vụ nhất, dễ tìm người biết dùng.</dd></div><div><dt>Microsoft Azure</dt><dd>Công ty đã dùng Microsoft 365, Windows Server, .NET.</dd></div><div><dt>Google Cloud</dt><dd>Phân tích dữ liệu, Kubernetes, AI.</dd></div><div><dt>Alibaba Cloud</dt><dd>Có khách ở Trung Quốc, Đông Nam Á.</dd></div><div><dt>Oracle Cloud</dt><dd>Dùng Oracle Database, hoặc cần máy ảo miễn phí.</dd></div><div><dt>IBM Cloud</dt><dd>Ngân hàng, hệ thống IBM và OpenShift có sẵn.</dd></div><div><dt>Thị phần</dt><dd>Quý 3/2026 theo Synergy Research: AWS 26%, Microsoft 19%, Google 16%, Alibaba và Oracle mỗi hãng khoảng 4%.</dd></div></dl></section><section><h2>Các nhà cung cấp khác</h2><dl><div><dt>Tencent Cloud</dt><dd>Cloud lớn của Trung Quốc, mạnh về game và video.</dd></div><div><dt>DigitalOcean, Hetzner</dt><dd>Máy ảo giá rẻ, dễ dùng, ít dịch vụ hơn. Hợp với ga VPS.</dd></div><div><dt>Cloud Việt Nam</dt><dd>Viettel, VNG, FPT, VNPT. Dữ liệu nằm trong nước, thanh toán và hỗ trợ bằng tiếng Việt.</dd></div></dl></section>
@@ -51,7 +53,7 @@ aws cloudfront create-invalidation --distribution-id ID --paths <i class="s">"/*
         <td data-l="Chọn AWS khi">Cần autoscaling, nhiều vùng, dịch vụ managed</td><td data-l="Chọn VPS khi">Một vài app, muốn giá cố định, dễ hiểu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng AWS</h2>
-<section class="lesson"><h2>Tài khoản và IAM</h2><p>Bật MFA cho tài khoản root rồi không dùng nó nữa. Người dùng đăng nhập qua IAM Identity Center, dịch vụ dùng role. Tránh khóa truy cập dài hạn. Đặt cảnh báo ngân sách ngay ngày đầu.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code>{
+  <section class="lesson"><h2>Tài khoản và IAM</h2><p>Bật MFA cho tài khoản root rồi không dùng nó nữa. Người dùng đăng nhập qua IAM Identity Center, dịch vụ dùng role. Tránh khóa truy cập dài hạn. Đặt cảnh báo ngân sách ngay ngày đầu.</p><figure><figcaption>AWS</figcaption><pre tabindex="0"><code>{
   <i class="s">"Version"</i>: <i class="s">"2012-10-17"</i>,
   <i class="s">"Statement"</i>: [{
     <i class="s">"Effect"</i>: <i class="s">"Allow"</i>,

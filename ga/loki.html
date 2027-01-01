@@ -6,9 +6,11 @@
   <title>Grafana Loki | Bản đồ công nghệ</title>
   <meta name="description" content="Kho nhật ký chung của mọi server.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/loki.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/loki.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/loki.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Grafana Loki">
+  <meta property="og:title" content="Grafana Loki | Bản đồ công nghệ">
   <meta property="og:description" content="Kho nhật ký chung của mọi server.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/loki.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Grafana Loki</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/grafanaloki/grafanaloki-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ロキ</p>
       <p class="lead">Kho nhật ký chung của mọi server.</p>
-<p class="open-app"><a href="../#doc-loki">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-loki">Mở ga này trên bản đồ công nghệ</a> <a href="../en/loki.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Chỉ đánh chỉ mục theo nhãn như tên app, môi trường, còn nội dung log nén lại, nên rẻ hơn Elasticsearch nhiều. Xem và tìm ngay trong Grafana.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Loki</a><p>Chạy thử; Hỏi bằng LogQL; Gửi thử một dòng</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Alloy chạy trên từng máy, đọc log rồi gửi về Loki kèm nhãn. Các dòng cùng bộ nhãn gộp thành một dòng chảy, nén lại và cất vào kho lưu trữ giá rẻ.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn Grafana Loki khi">Log hệ thống, chi phí thấp</td><td data-l="Chọn Elasticsearch khi">Tìm kiếm toàn văn, phân tích sâu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Loki</h2>
-<section class="lesson"><h2>Chạy thử</h2><p>Trong Grafana, thêm Data source loại Loki với địa chỉ <code>http://loki:3100</code>.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  <section class="lesson"><h2>Chạy thử</h2><p>Trong Grafana, thêm Data source loại Loki với địa chỉ <code>http://loki:3100</code>.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
   loki:
     image: grafana/loki:<i class="n">3.7.11</i>
     ports: [<i class="s">"127.0.0.1:3100:3100"</i>]

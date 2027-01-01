@@ -6,9 +6,11 @@
   <title>Postman | Bản đồ công nghệ</title>
   <meta name="description" content="Gửi thử yêu cầu tới API bằng giao diện, khỏi viết code.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/postman.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/postman.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/postman.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Postman">
+  <meta property="og:title" content="Postman | Bản đồ công nghệ">
   <meta property="og:description" content="Gửi thử yêu cầu tới API bằng giao diện, khỏi viết code.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/postman.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Postman</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/postman/postman-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ポストマン</p>
       <p class="lead">Gửi thử yêu cầu tới API bằng giao diện, khỏi viết code.</p>
-<p class="open-app"><a href="../#doc-postman">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-postman">Mở ga này trên bản đồ công nghệ</a> <a href="../en/postman.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Gửi request, lưu thành collection, viết test bằng JavaScript, tạo mock server và tài liệu. Newman chạy collection trong CI.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Postman</a><p>Collection và biến; Script kiểm tra; Chạy trong CI</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Biến được thay theo thứ tự ưu tiên từ local, environment tới collection, global. Script chạy trước request và sau response trong sandbox JavaScript.</p></section>
@@ -48,7 +50,7 @@
         <td data-l="Chọn Postman khi">Thử từng API đúng hay sai</td><td data-l="Chọn k6 khi">Thử lúc đông người</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Postman</h2>
-<section class="lesson"><h2>Collection và biến</h2><p>Gom request vào collection, đặt địa chỉ và token vào biến theo môi trường. Token để ở giá trị cục bộ, đừng chia sẻ lên workspace chung.</p><figure><figcaption>Postman</figcaption><pre tabindex="0"><code>GET {{baseUrl}}/users/{{userId}}
+  <section class="lesson"><h2>Collection và biến</h2><p>Gom request vào collection, đặt địa chỉ và token vào biến theo môi trường. Token để ở giá trị cục bộ, đừng chia sẻ lên workspace chung.</p><figure><figcaption>Postman</figcaption><pre tabindex="0"><code>GET {{baseUrl}}/users/{{userId}}
 <i class="t">Authorization</i>: <i class="t">Bearer</i> {{token}}</code></pre></figure></section><section class="lesson"><h2>Script kiểm tra</h2><p>Script chạy sau phản hồi để kiểm tra và lưu giá trị cho request kế tiếp.</p><figure><figcaption>Postman</figcaption><pre tabindex="0"><code>pm.<i class="f">test</i>(<i class="s">"status is 201"</i>, () => pm.response.to.have.<i class="f">status</i>(<i class="n">201</i>));
 pm.<i class="f">test</i>(<i class="s">"has an id"</i>, () => {
   <i class="k">const</i> body = pm.response.<i class="f">json</i>();

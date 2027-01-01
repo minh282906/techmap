@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux (Ubuntu) | Tech map</title>
+  <meta name="description" content="The free system running most of the world's servers. Ubuntu is an easy way in.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/linux.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/linux.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/linux.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Linux (Ubuntu) | Tech map">
+  <meta property="og:description" content="The free system running most of the world's servers. Ubuntu is an easy way in.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/linux.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">Linux (Ubuntu)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Linux (Ubuntu)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/ubuntu/ubuntu-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リナックス</p>
+      <p class="lead">The free system running most of the world's servers. Ubuntu is an easy way in.</p>
+<p class="open-app"><a href="../?lang=en#doc-linux">Open this station on the tech map</a> <a href="../ga/linux.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A modular monolithic kernel providing namespaces, cgroups, epoll and eBPF, the basis of containers and cloud. Ubuntu LTS uses systemd and APT with five years of standard security support.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Linux</a><p>Files and permissions; Processes and ports; Services and logs; When a server is slow</p></li></ol></section>
+      <section><h2>How it works</h2><p>The kernel manages processes, memory, devices and networking; user-space programs reach it through system calls. Many things look like files, including devices and sockets. On Ubuntu, systemd starts and supervises services and journald collects logs.</p></section>
+      <section><h2>In practice</h2><p>Use an LTS release on servers. Read logs with journalctl before guessing. Don't fix permission errors with chmod 777; check the owner instead. A full disk is a very common cause of outages.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>systemctl status nginx
+journalctl -u nginx -n <i class="n">50</i> --no-pager
+ss -tlnp            <i class="c"># listening ports</i>
+df -h &amp;&amp; free -h    <i class="c"># disk and memory</i></code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Servers, container hosts, CI and backend dev machines.</dd></div><div><dt>Avoid it when</dt><dd>You need Windows-only or macOS-only software.</dd></div><div><dt>Note</dt><dd>Linux is the kernel; Ubuntu and Debian are distributions with the kernel, a userland and a package manager.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The default for servers and containers</li><li>Fully scriptable and customisable from the CLI</li><li>Long-term security patches on Ubuntu LTS</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fragmentation across distributions</li><li>Limited desktop drivers and commercial software</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Unix-like OS (monolithic kernel)</dd></div><div><dt>License</dt><dd>GPLv2 (kernel)</dd></div><div><dt>Technical keywords</dt><dd>kernel space/user space, process, file descriptor, systemd, POSIX, package manager (apt), permissions, namespaces, LTS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ubuntu.com" target="_blank" rel="noopener">ubuntu.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Linux (Ubuntu)</dt><dd><a href="linux-mint.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>02</b></span><span>Linux Mint</span></a><a href="debian.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>03</b></span><span>Debian</span></a><a href="redhat.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>04</b></span><span>Red Hat (RHEL)</span></a><a href="fedora.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>05</b></span><span>Fedora</span></a><a href="arch.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>06</b></span><span>Arch Linux</span></a><a href="nixos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>07</b></span><span>NixOS</span></a><a href="alpine.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>08</b></span><span>Alpine Linux</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="homebrew.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>17</b></span><span>Homebrew</span></a><a href="flatpak.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>20</b></span><span>Flatpak</span></a><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a><a href="flutter.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>03</b></span><span>Flutter</span></a><a href="electron.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a><a href="tauri.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>07</b></span><span>Tauri</span></a><a href="qt.html"><span style="--c:#e25885" class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Linux (Ubuntu) when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="linux-mint.html"><span class="code" aria-hidden="true">O<b>02</b></span><span>Linux Mint</span></a></th>
+        <td data-l="Pick Linux (Ubuntu) when">Servers, or support from a company</td><td data-l="Pick Linux Mint when">A personal computer, coming from Windows</td></tr><tr><th scope="row"><a href="fedora.html"><span class="code" aria-hidden="true">O<b>05</b></span><span>Fedora</span></a></th>
+        <td data-l="Pick Linux (Ubuntu) when">You want years of support and plenty of guides</td><td data-l="Pick Fedora when">You want the newest kernel and tools</td></tr><tr><th scope="row"><a href="wsl.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>27</b></span><span>WSL</span></a></th>
+        <td data-l="Pick Linux (Ubuntu) when">A machine just for development, or a server</td><td data-l="Pick WSL when">You still need Windows every day</td></tr><tr><th scope="row"><a href="windows.html"><span class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a></th>
+        <td data-l="Pick Linux (Ubuntu) when">You run servers, containers and open-source developer tools</td><td data-l="Pick Windows when">You need games, business software or .NET desktop apps, with Linux through WSL</td></tr><tr><th scope="row"><a href="macos.html"><span class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a></th>
+        <td data-l="Pick Linux (Ubuntu) when">You want customisation on any hardware</td><td data-l="Pick macOS when">You want Unix with commercial software, or build iOS apps</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Linux</h2>
+  <section class="lesson"><h2>Files and permissions</h2><p>Each file has read, write and execute permissions for owner, group and others. <code>640</code> means the owner reads and writes and the group reads. Entering a folder needs <code>x</code>. <code>chmod 777</code> is almost always the wrong fix.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ls -l /etc/shop.env
+sudo chown root:deploy /etc/shop.env
+sudo chmod <i class="n">640</i> /etc/shop.env
+namei -l /srv/shop/<i class="k">public</i>/index.html</code></pre></figure></section><section class="lesson"><h2>Processes and ports</h2><p>Send SIGTERM first so the app can clean up, and use <code>-9</code> only as a last resort. <code>ss</code> shows what holds a port.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ps aux --sort=-%mem | head
+sudo ss -tlnp
+kill <i class="n">1234</i>
+lsof -p <i class="n">1234</i>
+nohup ./job.sh > job.log <i class="n">2</i>>&amp;<i class="n">1</i> &amp;</code></pre></figure></section><section class="lesson"><h2>Services and logs</h2><p>systemd manages services and journald keeps logs. Filter by time and priority to get to the point.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>systemctl status nginx
+systemctl list-units --failed
+journalctl -u nginx --since <i class="s">"1 hour ago"</i> -p warning
+systemctl list-timers</code></pre></figure></section><section class="lesson"><h2>When a server is slow</h2><p>Check CPU, memory, disk and network in turn. High load with idle CPU usually means waiting on disk. If a process died unexpectedly, look for the OOM killer in the kernel log.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uptime
+vmstat <i class="n">1</i> <i class="n">5</i>
+free -h
+df -h &amp;&amp; df -i
+sudo dmesg -T | grep -i <i class="s">"out of memory"</i></code></pre></figure></section>
+      <nav class="turn"><a href="linux-mint.html">Next station<b>Linux Mint</b></a></nav></div>
+</article>
+</body>
+</html>

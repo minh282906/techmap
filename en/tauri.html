@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tauri | Tech map</title>
+  <meta name="description" content="Same idea as Electron with a much smaller download, because it borrows the computer's own browser.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/tauri.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/tauri.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/tauri.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Tauri | Tech map">
+  <meta property="og:description" content="Same idea as Electron with a much smaller download, because it borrows the computer's own browser.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/tauri.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#e25885">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-app">Apps</a><span aria-current="page">Tauri</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Tauri</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tauri/tauri-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">タウリ</p>
+      <p class="lead">Same idea as Electron with a much smaller download, because it borrows the computer's own browser.</p>
+<p class="open-app"><a href="../?lang=en#doc-tauri">Open this station on the tech map</a> <a href="../ga/tauri.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The UI runs in the system WebView, with a Rust core exposing commands over IPC. Permissions are declared as capabilities and denied by default. Supports desktop and mobile.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Tauri</a><p>Commands; Permissions; Running and bundling</p></li></ol></section>
+      <section><h2>How it works</h2><p>Tauri uses the operating system's own WebView: WebView2 on Windows, WKWebView on macOS and WebKitGTK on Linux. The UI calls commands written in Rust over IPC, and every system permission must be declared in a capability.</p></section>
+      <section><h2>In practice</h2><p>Test the UI on each operating system, since the engines differ. Building for an OS usually has to happen on that OS, so use CI with several runners.</p></section>
+      <section><h2>Example</h2><figure><figcaption>lib.rs</figcaption><pre tabindex="0"><code>#[tauri::command]
+<i class="k">fn</i> <i class="f">greet</i>(name: &amp;str) -> <i class="t">String</i> {
+    format!(<i class="s">"Xin chào, {name}"</i>)
+}</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Lightweight, security-minded desktop apps.</dd></div><div><dt>Avoid it when</dt><dd>Identical rendering on every OS, or heavy reliance on Node.js.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Binaries of a few MB and low RAM use</li><li>Deny-by-default permission model</li><li>High-performance Rust core</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>WebView engines differ by OS and need separate testing</li><li>Native logic must be written in Rust</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Desktop/mobile runtime (system WebView)</dd></div><div><dt>License</dt><dd>MIT / Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>WebView2, WKWebView, Rust backend, IPC command, capability-based permissions, small bundle</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://tauri.app" target="_blank" rel="noopener">tauri.app</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a><a href="html.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>01</b></span><span>HTML</span></a><a href="css.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>02</b></span><span>CSS</span></a></dd></div><div><dt>Made for</dt><dd><a href="linux.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>01</b></span><span>Linux (Ubuntu)</span></a><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>13</b></span><span>Windows</span></a><a href="macos.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>14</b></span><span>macOS</span></a><a href="android.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Android</span></a><a href="ios.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>16</b></span><span>iOS</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Tauri when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="electron.html"><span class="code" aria-hidden="true">A<b>06</b></span><span>Electron</span></a></th>
+        <td data-l="Pick Tauri when">You want small installers and low memory use, and accept different webviews per OS</td><td data-l="Pick Electron when">You need identical rendering everywhere and many Node.js modules</td></tr><tr><th scope="row"><a href="qt.html"><span class="code" aria-hidden="true">A<b>08</b></span><span>Qt</span></a></th>
+        <td data-l="Pick Tauri when">The UI is web-based with a Rust core</td><td data-l="Pick Qt when">You need mature widgets that also run on embedded devices</td></tr><tr><th scope="row"><a href="capacitor.html"><span class="code" aria-hidden="true">A<b>09</b></span><span>Capacitor</span></a></th>
+        <td data-l="Pick Tauri when">Mainly for desktop</td><td data-l="Pick Capacitor when">Mainly for phones</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Tauri</h2>
+  <section class="lesson"><h2>Commands</h2><p>The core is Rust and the UI is web content in the OS webview. Functions marked <code>#[tauri::command]</code> are callable from JavaScript, and an <code>Err</code> rejects the Promise.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>#[tauri::command]
+<i class="k">fn</i> <i class="f">read_note</i>(name: <i class="t">String</i>) -> <i class="t">Result</i>&lt;<i class="t">String</i>, <i class="t">String</i>> {
+    std::fs::<i class="f">read_to_string</i>(format!(<i class="s">"notes/{name}.md"</i>)).<i class="f">map_err</i>(|e| e.<i class="f">to_string</i>())
+}
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">run</i>() {
+    tauri::<i class="t">Builder</i>::<i class="f">default</i>()
+        .<i class="f">invoke_handler</i>(tauri::generate_handler![read_note])
+        .<i class="f">run</i>(tauri::generate_context!())
+        .<i class="f">expect</i>(<i class="s">"failed to start"</i>);
+}</code></pre></figure><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code><i class="k">import</i> { invoke } <i class="k">from</i> <i class="s">"@tauri-apps/api/core"</i>;
+<i class="k">const</i> text = <i class="k">await</i> <i class="f">invoke</i>(<i class="s">"read_note"</i>, { name: <i class="s">"todo"</i> });</code></pre></figure></section><section class="lesson"><h2>Permissions</h2><p>Since Tauri 2 each window can use only the plugin APIs listed in a capability file. Grant exactly what's needed and scope paths when opening the filesystem.</p><figure><figcaption>Tauri</figcaption><pre tabindex="0"><code>{
+  <i class="s">"identifier"</i>: <i class="s">"main"</i>,
+  <i class="s">"windows"</i>: [<i class="s">"main"</i>],
+  <i class="s">"permissions"</i>: [
+    <i class="s">"core:default"</i>,
+    { <i class="s">"identifier"</i>: <i class="s">"fs:allow-read-text-file"</i>, <i class="s">"allow"</i>: [{ <i class="s">"path"</i>: <i class="s">"$APPDATA/notes/*"</i> }] }
+  ]
+}</code></pre></figure></section><section class="lesson"><h2>Running and bundling</h2><p>Installers are small because no browser is bundled. In return, test on every OS: WebView2 on Windows, WebKit on macOS and Linux.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create tauri-app@latest
+npm run tauri dev
+npm run tauri build</code></pre></figure></section>
+      <nav class="turn"><a href="electron.html">Previous station<b>Electron</b></a><a href="qt.html">Next station<b>Qt</b></a></nav></div>
+</article>
+</body>
+</html>

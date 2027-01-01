@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolidJS | Tech map</title>
+  <meta name="description" content="Written like React, but updates only what changed, so it is very fast.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/solidjs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/solidjs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/solidjs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="SolidJS | Tech map">
+  <meta property="og:description" content="Written like React, but updates only what changed, so it is very fast.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/solidjs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#aa731c">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-giao-dien-web">Frontend</a><span aria-current="page">SolidJS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>SolidJS</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/solidjs/solidjs-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ソリッド</p>
+      <p class="lead">Written like React, but updates only what changed, so it is very fast.</p>
+<p class="open-app"><a href="../?lang=en#doc-solidjs">Open this station on the tech map</a> <a href="../ga/solidjs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Uses JSX, but components run only once. Signals update exactly the DOM nodes that depend on them, so there is no virtual DOM.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using SolidJS</a><p>Signals; Lists and conditions; Stores</p></li></ol></section>
+      <section><h2>How it works</h2><p>The compiler turns JSX into DOM creation plus effects. An effect that reads a signal subscribes to it and reruns when the value changes.</p></section>
+      <section><h2>In practice</h2><p>Read props as props.x rather than destructuring. Use the Show and For components instead of ternaries and map to avoid recreating DOM.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>UIs with dense updates and lightweight widgets.</dd></div><div><dt>Avoid it when</dt><dd>You need abundant components and hiring: React.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Top-tier update performance</li><li>Fine-grained signals without memo</li><li>Small bundle</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Small ecosystem</li><li>Looks like React, but destructuring props breaks reactivity</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>UI library with fine-grained reactivity</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>signal, createEffect, JSX, no virtual DOM, SolidStart</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.solidjs.com" target="_blank" rel="noopener">www.solidjs.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="tanstack-query.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>23</b></span><span>TanStack Query</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick SolidJS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="react.html"><span class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></th>
+        <td data-l="Pick SolidJS when">You like JSX but want precise DOM updates without component re-renders</td><td data-l="Pick React when">You need stability and ready-made libraries</td></tr><tr><th scope="row"><a href="vue.html"><span class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a></th>
+        <td data-l="Pick SolidJS when">You want JSX and signals, with update speed first</td><td data-l="Pick Vue when">You want templates and thorough documentation</td></tr><tr><th scope="row"><a href="svelte.html"><span class="code" aria-hidden="true">F<b>11</b></span><span>Svelte</span></a></th>
+        <td data-l="Pick SolidJS when">You know React and want to keep JSX</td><td data-l="Pick Svelte when">You like writing close to HTML and use SvelteKit</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using SolidJS</h2>
+  <section class="lesson"><h2>Signals</h2><p>A component runs once. Read a signal by calling it, and only the places that call it update. Reads outside JSX or effects aren't tracked.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">Counter</i>() {
+  <i class="k">const</i> [count, setCount] = <i class="f">createSignal</i>(<i class="n">0</i>);
+  <i class="k">const</i> double = () => <i class="f">count</i>() * <i class="n">2</i>;
+  <i class="f">createEffect</i>(() => console.<i class="f">log</i>(<i class="s">"count is"</i>, <i class="f">count</i>()));
+  <i class="k">return</i> &lt;button onClick={() => <i class="f">setCount</i>((c) => c + <i class="n">1</i>)}>{<i class="f">count</i>()} / {<i class="f">double</i>()}&lt;/button>;
+}</code></pre></figure></section><section class="lesson"><h2>Lists and conditions</h2><p>Use <code>For</code> and <code>Show</code> instead of <code>map</code> and <code>&amp;&amp;</code> so DOM nodes are kept. Don't destructure props, or they lose reactivity.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">List</i>(props) {
+  <i class="k">return</i> (
+    &lt;<i class="t">Show</i> when={props.items.length} fallback={&lt;p><i class="t">Empty</i>&lt;/p>}>
+      &lt;ul>&lt;<i class="t">For</i> each={props.items}>{(item) => &lt;li>{item.name}&lt;/li>}&lt;/<i class="t">For</i>>&lt;/ul>
+    &lt;/<i class="t">Show</i>>
+  );
+}</code></pre></figure></section><section class="lesson"><h2>Stores</h2><p>Stores suit nested objects: updating one field doesn't touch the rest of the list.</p><figure><figcaption>SolidJS</figcaption><pre tabindex="0"><code><i class="k">const</i> [state, setState] = <i class="f">createStore</i>({ todos: [{ id: <i class="n">1</i>, done: <i class="k">false</i> }] });
+<i class="f">setState</i>(<i class="s">"todos"</i>, (t) => t.id === <i class="n">1</i>, <i class="s">"done"</i>, <i class="k">true</i>);
+<i class="f">setState</i>(<i class="s">"todos"</i>, state.todos.length, { id: <i class="n">2</i>, done: <i class="k">false</i> });</code></pre></figure></section>
+      <nav class="turn"><a href="svelte.html">Previous station<b>Svelte</b></a><a href="alpinejs.html">Next station<b>Alpine.js</b></a></nav></div>
+</article>
+</body>
+</html>

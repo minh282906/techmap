@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podman | Tech map</title>
+  <meta name="description" content="Does Docker's job without a background program or special rights.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/podman.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/podman.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/podman.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Podman | Tech map">
+  <meta property="og:description" content="Does Docker's job without a background program or special rights.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/podman.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Podman</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Podman</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/podman/podman-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ポッドマン</p>
+      <p class="lead">Does Docker's job without a background program or special rights.</p>
+<p class="open-app"><a href="../?lang=en#doc-podman">Open this station on the tech map</a> <a href="../ga/podman.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An OCI-compatible engine with no central daemon, where each container is a child process. Rootless through user namespaces, with Kubernetes-like pods and systemd integration via Quadlet.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Podman</a><p>In place of Docker; Rootless; Quadlet</p></li></ol></section>
+      <section><h2>How it works</h2><p>The podman command forks conmon and then an OCI runtime (crun), with no daemon in between. Rootless mode maps UID 0 in the container to an ordinary host UID through user namespaces. Quadlet turns .container files into systemd units.</p></section>
+      <section><h2>In practice</h2><p>Rootless containers can't bind ports below 1024 by default. On SELinux, add :Z to volume mounts. Enable podman.socket if other tools need the Docker API.</p></section>
+      <section><h2>Example</h2><figure><figcaption>~/.config/containers/systemd/web.container</figcaption><pre tabindex="0"><code>[<i class="t">Container</i>]
+<i class="t">Image</i>=docker.io/library/nginx:alpine
+<i class="t">PublishPort</i>=<i class="n">8080</i>:<i class="n">80</i>
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=<i class="k">default</i>.target</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>RHEL and Fedora servers, and rootless environments.</dd></div><div><dt>Avoid it when</dt><dd>Teams relying on Docker Desktop or specific Compose plugins.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Daemonless and rootless by default</li><li>CLI largely compatible with Docker</li><li>Pods, and Quadlet for systemd</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Compose and Docker API compatibility isn't complete</li><li>macOS and Windows need podman machine</li><li>Rootless networking is harder to debug</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>OCI container engine (daemonless)</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>OCI, rootless, user namespace, crun, conmon, Quadlet, pod, Buildah, Netavark</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://podman.io" target="_blank" rel="noopener">podman.io</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Podman when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Pick Podman when">You need rootless, daemonless containers on RHEL or Fedora</td><td data-l="Pick Docker when">Your team needs Compose and the largest ecosystem and documentation</td></tr><tr><th scope="row"><a href="kiri.html"><span class="code" aria-hidden="true">C<b>08</b></span><span>Kiri</span></a></th>
+        <td data-l="Pick Podman when">You need proven rootless containers and systemd integration</td><td data-l="Pick Kiri when">You want the Docker API on macOS and Windows too and accept a 0.x release</td></tr><tr><th scope="row"><a href="orbstack.html"><span class="code" aria-hidden="true">C<b>09</b></span><span>OrbStack</span></a></th>
+        <td data-l="Pick Podman when">You need open source and run on Linux</td><td data-l="Pick OrbStack when">You only use a Mac and want speed plus Linux machines</td></tr><tr><th scope="row"><a href="kubernetes.html"><span class="code" aria-hidden="true">C<b>11</b></span><span>Kubernetes (K8s)</span></a></th>
+        <td data-l="Pick Podman when">You run containers on one machine managed by systemd</td><td data-l="Pick Kubernetes (K8s) when">You orchestrate containers across many nodes</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Podman</h2>
+  <section class="lesson"><h2>In place of Docker</h2><p>Commands match Docker's almost exactly, with no daemon and no root. Write the full registry name of images.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>podman run -d --name web -p <i class="n">8080</i>:<i class="n">80</i> docker.io/library/nginx
+podman ps
+podman build -t shop .
+podman machine init &amp;&amp; podman machine start    <i class="c"># macOS, Windows</i></code></pre></figure></section><section class="lesson"><h2>Rootless</h2><p>Root inside the container maps to a normal user on the host. Ports below 1024 need extra permission. On SELinux hosts add <code>:Z</code> to mounts so the container can read them.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>podman run --rm -v ./data:/data:Z alpine ls -l /data
+podman unshare cat /proc/<i class="k">self</i>/uid_map</code></pre></figure></section><section class="lesson"><h2>Quadlet</h2><p>Quadlet turns a <code>.container</code> file into a systemd service, so the container comes back after a reboot.</p><figure><figcaption>Podman</figcaption><pre tabindex="0"><code><i class="c"># ~/.config/containers/systemd/web.container</i>
+[<i class="t">Container</i>]
+<i class="t">Image</i>=docker.io/library/nginx:<i class="n">1.29</i>
+<i class="t">PublishPort</i>=<i class="n">8080</i>:<i class="n">80</i>
+[<i class="t">Service</i>]
+<i class="t">Restart</i>=always
+[<i class="t">Install</i>]
+<i class="t">WantedBy</i>=<i class="k">default</i>.target</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>systemctl --user daemon-reload
+systemctl --user start web
+loginctl enable-linger $USER</code></pre></figure></section>
+      <nav class="turn"><a href="docker.html">Previous station<b>Docker</b></a><a href="kiri.html">Next station<b>Kiri</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghostty | Tech map</title>
+  <meta name="description" content="A fast, good-looking command window for Mac and Linux.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ghostty.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/ghostty.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ghostty.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ghostty | Tech map">
+  <meta property="og:description" content="A fast, good-looking command window for Mac and Linux.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ghostty.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Ghostty</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ghostty</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/ghostty.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ゴースティー</p>
+      <p class="lead">A fast, good-looking command window for Mac and Linux.</p>
+<p class="open-app"><a href="../?lang=en#doc-ghostty">Open this station on the tech map</a> <a href="../ga/ghostty.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Written in Zig by Mitchell Hashimoto, co-founder of HashiCorp. It draws with the GPU, looks native on each system and works well right after install.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ghostty</a><p>Configuration; Listing themes and keys; When SSH doesn't know the terminal</p></li></ol></section>
+      <section><h2>How it works</h2><p>The core that reads characters and controls the screen is a separate library, libghostty, written in Zig. The shell around it is Swift on macOS and GTK on Linux, so it looks native.</p></section>
+      <section><h2>In practice</h2><p>If an old server complains about an unknown terminal over SSH, set TERM=xterm-256color for that connection. The config is plain text, so keep it in Git with your dotfiles.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Developers on macOS and Linux.</dd></div><div><dt>Avoid it when</dt><dd>Windows: Windows Terminal.</dd></div><div><dt>Note</dt><dd>iTerm2: the long-standing macOS terminal. kitty, Alacritty and WezTerm also draw with the GPU.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fast without giving up features</li><li>Needs almost no configuration</li><li>Shows images inside the terminal</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No Windows version yet</li><li>Still young, with fewer extras than iTerm2</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>GPU-accelerated terminal emulator</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>tab, split, config, theme, keybind, shell integration, libghostty, Kitty graphics protocol, Zig</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://ghostty.org/docs" target="_blank" rel="noopener">ghostty.org/docs</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Ghostty when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="windows-terminal.html"><span class="code" aria-hidden="true">S<b>25</b></span><span>Windows Terminal</span></a></th>
+        <td data-l="Pick Ghostty when">You use macOS or Linux</td><td data-l="Pick Windows Terminal when">You use Windows</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ghostty</h2>
+  <section class="lesson"><h2>Configuration</h2><p>One setting per line. Ghostty also runs fine without this file.</p><figure><figcaption>Ghostty</figcaption><pre tabindex="0"><code># ~/.config/ghostty/config
+font-family = JetBrains Mono
+font-size = 14
+window-padding-x = 8
+keybind = ctrl+shift+enter=new_split:right</code></pre></figure></section><section class="lesson"><h2>Listing themes and keys</h2><p>The theme list previews each one in the terminal.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ghostty +list-themes
+ghostty +list-keybinds
+ghostty +show-config</code></pre></figure></section><section class="lesson"><h2>When SSH doesn't know the terminal</h2><p>The server doesn't know <code>xterm-ghostty</code>. Use a familiar name for that connection, or copy the description over.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>TERM=xterm-256color ssh user@example.com
+infocmp -x xterm-ghostty | ssh user@example.com <i class="c">-- tic -x -</i></code></pre></figure></section>
+      <nav class="turn"><a href="windows-terminal.html">Previous station<b>Windows Terminal</b></a><a href="wsl.html">Next station<b>WSL</b></a></nav></div>
+</article>
+</body>
+</html>

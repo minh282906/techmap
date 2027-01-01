@@ -6,9 +6,11 @@
   <title>RabbitMQ | Bản đồ công nghệ</title>
   <meta name="description" content="Hàng đợi việc: chỗ này gửi việc vào, chỗ khác lấy ra làm dần.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/rabbitmq.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/rabbitmq.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rabbitmq.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="RabbitMQ">
+  <meta property="og:title" content="RabbitMQ | Bản đồ công nghệ">
   <meta property="og:description" content="Hàng đợi việc: chỗ này gửi việc vào, chỗ khác lấy ra làm dần.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/rabbitmq.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>RabbitMQ</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/rabbitmq/rabbitmq-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ラビットエムキュー</p>
       <p class="lead">Hàng đợi việc: chỗ này gửi việc vào, chỗ khác lấy ra làm dần.</p>
-<p class="open-app"><a href="../#doc-rabbitmq">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-rabbitmq">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rabbitmq.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Broker viết bằng Erlang, định tuyến message từ exchange tới queue theo binding. Có ack, retry, dead letter, quorum queue cho high availability.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng RabbitMQ</a><p>Exchange và queue; Ack và prefetch; Dead letter</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Producer gửi tới exchange, binding quyết định queue nào nhận. Broker đẩy message tới consumer, giữ ở trạng thái unacked cho tới khi có ack.</p></section>
@@ -43,7 +45,7 @@
         <td data-l="Chọn RabbitMQ khi">Giao việc giữa các service</td><td data-l="Chọn MQTT khi">Thiết bị nhỏ, mạng yếu</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng RabbitMQ</h2>
-<section class="lesson"><h2>Exchange và queue</h2><p>Producer gửi vào exchange, exchange chuyển tới queue theo binding. <code>direct</code> khớp chính xác, <code>topic</code> khớp theo mẫu, <code>fanout</code> gửi tất cả.</p><figure><figcaption>RabbitMQ</figcaption><pre tabindex="0"><code><i class="k">import</i> pika
+  <section class="lesson"><h2>Exchange và queue</h2><p>Producer gửi vào exchange, exchange chuyển tới queue theo binding. <code>direct</code> khớp chính xác, <code>topic</code> khớp theo mẫu, <code>fanout</code> gửi tất cả.</p><figure><figcaption>RabbitMQ</figcaption><pre tabindex="0"><code><i class="k">import</i> pika
 channel = pika.<i class="f">BlockingConnection</i>(pika.<i class="f">ConnectionParameters</i>(<i class="s">"localhost"</i>)).<i class="f">channel</i>()
 channel.<i class="f">exchange_declare</i>(<i class="s">"events"</i>, exchange_type=<i class="s">"topic"</i>, durable=<i class="k">True</i>)
 channel.<i class="f">queue_declare</i>(<i class="s">"emails"</i>, durable=<i class="k">True</i>, arguments={<i class="s">"x-queue-type"</i>: <i class="s">"quorum"</i>})

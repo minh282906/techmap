@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiro | Tech map</title>
+  <meta name="description" content="An editor that makes the AI plan before it builds.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/kiro.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kiro.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kiro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Kiro | Tech map">
+  <meta property="og:description" content="An editor that makes the AI plan before it builds.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/kiro.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">Kiro</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kiro</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kiro-color.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">キロ</p>
+      <p class="lead">An editor that makes the AI plan before it builds.</p>
+<p class="open-app"><a href="../?lang=en#doc-kiro">Open this station on the tech map</a> <a href="../ga/kiro.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">From an idea, Kiro writes requirements, a design and a task list as files before any code. Based on the open-source part of VS Code, with a command-line version called Kiro CLI.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Kiro</a><p>Three files per feature; How requirements are written; A steering file</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each feature gets three files in the .kiro folder: requirements, design and tasks. The agent works through the list and checks against the requirements.</p></section>
+      <section><h2>In practice</h2><p>Read and correct the requirements before moving on, since mistakes there spread. Put team conventions in steering files. Commit the .kiro folder.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large features that need agreed requirements, teams on AWS.</dd></div><div><dt>Avoid it when</dt><dd>Quick edits of a few lines.</dd></div><div><dt>Note</dt><dd>Amazon Q Developer CLI became Kiro CLI.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Clear documents before the code</li><li>Hooks run tasks when files are saved</li><li>Works with most VS Code extensions</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Too many steps for small jobs</li><li>Billed by usage</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI-powered IDE</dd></div><div><dt>License</dt><dd>Commercial</dd></div><div><dt>Technical keywords</dt><dd>spec, requirements.md, design.md, tasks.md, steering, hook, EARS, MCP, Kiro CLI, Code OSS</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://kiro.dev/docs/" target="_blank" rel="noopener">kiro.dev/docs/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Kiro when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="cursor.html"><span class="code" aria-hidden="true">V<b>25</b></span><span>Cursor</span></a></th>
+        <td data-l="Pick Kiro when">You want a written spec first</td><td data-l="Pick Cursor when">You want quick edits and suggestions as you type</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Kiro</h2>
+  <section class="lesson"><h2>Three files per feature</h2><p>Approve each file in turn before any code is written.</p><figure><figcaption>Kiro</figcaption><pre tabindex="0"><code>.kiro/
+  specs/
+    discount-codes/
+      requirements.md   what it must do
+      design.md         how it will work
+      tasks.md          steps, ticked off one by one
+  steering/
+    tech.md             rules for the whole project</code></pre></figure></section><section class="lesson"><h2>How requirements are written</h2><p>Each line follows WHEN ... THE SYSTEM SHALL ..., so it can be checked.</p><figure><figcaption>Kiro</figcaption><pre tabindex="0"><code>WHEN a customer enters a valid code
+THE SYSTEM SHALL reduce the total by the code's percentage
+WHEN a code has expired
+THE SYSTEM SHALL keep the total and show "Code expired"</code></pre></figure></section><section class="lesson"><h2>A steering file</h2><p>Write tools and conventions once so you don't repeat them.</p><figure><figcaption>Kiro</figcaption><pre tabindex="0"><code># Technology
+- Python 3.13, FastAPI, PostgreSQL
+- Tests with pytest; every endpoint needs one
+- No new dependency without asking</code></pre></figure></section>
+      <nav class="turn"><a href="antigravity.html">Previous station<b>Antigravity IDE</b></a><a href="devin.html">Next station<b>Devin Desktop</b></a></nav></div>
+</article>
+</body>
+</html>

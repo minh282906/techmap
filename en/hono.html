@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hono | Tech map</title>
+  <meta name="description" content="A tiny framework that runs wherever JavaScript does.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/hono.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/hono.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/hono.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Hono | Tech map">
+  <meta property="og:description" content="A tiny framework that runs wherever JavaScript does.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/hono.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Hono</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Hono</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/hono.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ホノ</p>
+      <p class="lead">A tiny framework that runs wherever JavaScript does.</p>
+<p class="open-app"><a href="../?lang=en#doc-hono">Open this station on the tech map</a> <a href="../ga/hono.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">The same code runs on Cloudflare Workers, Node.js, Deno, Bun and AWS Lambda. It uses the web's own Request and Response, so it stays very light.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Hono</a><p>A first API; Middleware; Calling the API with types</p></li></ol></section>
+      <section><h2>How it works</h2><p>Routes are merged into one matching expression, so lookups are very fast. Since it uses only standard Request and Response, each runtime needs just a thin adapter.</p></section>
+      <section><h2>In practice</h2><p>Chain routes so TypeScript keeps types for the RPC client. Read settings from c.env rather than process.env on Workers. Since version 5 it ships as ES modules only.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Edge APIs, Cloudflare Workers, small services.</dd></div><div><dt>Avoid it when</dt><dd>Large apps that need an ORM, queues and an admin: NestJS or Django.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Runs at the edge and starts almost instantly</li><li>TypeScript works out route types</li><li>JWT, CORS and caching included</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Fewer add-ons than Express</li><li>Some Node.js packages don't run at the edge</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Multi-runtime web framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Context, middleware, route, RPC client, validator, edge, Cloudflare Workers, JSX, adapter</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://hono.dev/docs/" target="_blank" rel="noopener">hono.dev/docs/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Hono when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="express.html"><span class="code" aria-hidden="true">B<b>04</b></span><span>Express</span></a></th>
+        <td data-l="Pick Hono when">Edge and several runtimes</td><td data-l="Pick Express when">Node.js only, with many middlewares</td></tr><tr><th scope="row"><a href="fastify.html"><span class="code" aria-hidden="true">B<b>05</b></span><span>Fastify</span></a></th>
+        <td data-l="Pick Hono when">Cloudflare Workers, Bun or Deno</td><td data-l="Pick Fastify when">Long-running Node.js servers</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Hono</h2>
+  <section class="lesson"><h2>A first API</h2><p><code>c</code> holds the request and the ways to respond. <code>export default app</code> is enough for Workers, Bun and Deno.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create hono@latest my-api</code></pre></figure><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Hono</i> } <i class="k">from</i> <i class="s">"hono"</i>;
+<i class="k">const</i> app = <i class="k">new</i> <i class="f">Hono</i>();
+app.<i class="f">get</i>(<i class="s">"/"</i>, (c) => c.<i class="f">text</i>(<i class="s">"Hello"</i>));
+app.<i class="f">get</i>(<i class="s">"/users/:id"</i>, (c) => c.<i class="f">json</i>({ id: c.req.<i class="f">param</i>(<i class="s">"id"</i>) }));
+<i class="k">export</i> <i class="k">default</i> app;</code></pre></figure></section><section class="lesson"><h2>Middleware</h2><p>Register it before routes. It applies only to matching paths.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">Hono</i> } <i class="k">from</i> <i class="s">"hono"</i>;
+<i class="k">import</i> { bearerAuth } <i class="k">from</i> <i class="s">"hono/bearer-auth"</i>;
+<i class="k">import</i> { cors } <i class="k">from</i> <i class="s">"hono/cors"</i>;
+<i class="k">import</i> { logger } <i class="k">from</i> <i class="s">"hono/logger"</i>;
+<i class="k">type</i> <i class="t">Bindings</i> = { API_TOKEN: string };
+<i class="k">const</i> app = <i class="k">new</i> <i class="t">Hono</i>&lt;{ <i class="t">Bindings</i>: <i class="t">Bindings</i> }>();
+app.<i class="f">use</i>(<i class="f">logger</i>());
+app.<i class="f">use</i>(<i class="s">"/api/*"</i>, <i class="f">cors</i>({ origin: <i class="s">"https://example.com"</i> }));
+app.<i class="f">use</i>(<i class="s">"/api/admin/*"</i>, (c, next) => <i class="f">bearerAuth</i>({ token: c.env.API_TOKEN })(c, next));</code></pre></figure></section><section class="lesson"><h2>Calling the API with types</h2><p>The front end knows what comes back, and a wrong path is an error at once.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="c">// server.ts</i>
+<i class="k">const</i> routes = app.<i class="f">get</i>(<i class="s">"/products"</i>, (c) => c.<i class="f">json</i>([{ id: <i class="n">1</i>, name: <i class="s">"Pen"</i> }]));
+<i class="k">export</i> <i class="k">type</i> <i class="t">AppType</i> = <i class="k">typeof</i> routes;
+<i class="c">// client.ts</i>
+<i class="k">import</i> { hc } <i class="k">from</i> <i class="s">"hono/client"</i>;
+<i class="k">import</i> <i class="k">type</i> { <i class="t">AppType</i> } <i class="k">from</i> <i class="s">"./server"</i>;
+<i class="k">const</i> api = hc&lt;<i class="t">AppType</i>>(<i class="s">"https://api.example.com"</i>);
+<i class="k">const</i> products = <i class="k">await</i> (<i class="k">await</i> api.products.$<i class="f">get</i>()).<i class="f">json</i>();
+console.<i class="f">log</i>(products[<i class="n">0</i>].name);</code></pre></figure></section>
+      <nav class="turn"><a href="fastify.html">Previous station<b>Fastify</b></a><a href="nodejs.html">Next station<b>Node.js</b></a></nav></div>
+</article>
+</body>
+</html>

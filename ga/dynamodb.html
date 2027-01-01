@@ -6,9 +6,11 @@
   <title>DynamoDB | Bản đồ công nghệ</title>
   <meta name="description" content="Database của Amazon, không phải trông server, đông khách tự co giãn.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/dynamodb.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/dynamodb.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/dynamodb.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="DynamoDB">
+  <meta property="og:title" content="DynamoDB | Bản đồ công nghệ">
   <meta property="og:description" content="Database của Amazon, không phải trông server, đông khách tự co giãn.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/dynamodb.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>DynamoDB</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/dynamodb/dynamodb-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ダイナモディービー</p>
       <p class="lead">Database của Amazon, không phải trông server, đông khách tự co giãn.</p>
-<p class="open-app"><a href="../#doc-dynamodb">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-dynamodb">Mở ga này trên bản đồ công nghệ</a> <a href="../en/dynamodb.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Key-value và document database được quản lý hoàn toàn, latency mili giây ở mọi quy mô. Truy cập theo partition key và sort key, có GSI, TTL, Streams.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng DynamoDB</a><p>Khóa và truy vấn; Ghi có điều kiện; Index phụ và chi phí</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Hash của partition key chọn phân vùng vật lý, item trong đó sắp theo sort key. Tính phí theo đơn vị đọc ghi, dựa trên kích thước item.</p></section>
@@ -44,7 +46,7 @@
         <td data-l="Chọn DynamoDB khi">Muốn dịch vụ managed, trả theo mức dùng</td><td data-l="Chọn Cassandra khi">Tự vận hành, tránh phụ thuộc cloud</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng DynamoDB</h2>
-<section class="lesson"><h2>Khóa và truy vấn</h2><p><code>Query</code> đọc trong một partition key và sắp theo sort key. <code>Scan</code> đọc cả bảng và tính tiền theo lượng đọc, chỉ dùng cho việc hiếm.</p><figure><figcaption>DynamoDB</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">DynamoDBDocumentClient</i>, <i class="t">QueryCommand</i> } <i class="k">from</i> <i class="s">"@aws-sdk/lib-dynamodb"</i>;
+  <section class="lesson"><h2>Khóa và truy vấn</h2><p><code>Query</code> đọc trong một partition key và sắp theo sort key. <code>Scan</code> đọc cả bảng và tính tiền theo lượng đọc, chỉ dùng cho việc hiếm.</p><figure><figcaption>DynamoDB</figcaption><pre tabindex="0"><code><i class="k">import</i> { <i class="t">DynamoDBDocumentClient</i>, <i class="t">QueryCommand</i> } <i class="k">from</i> <i class="s">"@aws-sdk/lib-dynamodb"</i>;
 <i class="k">const</i> { <i class="t">Items</i> } = <i class="k">await</i> client.<i class="f">send</i>(<i class="k">new</i> <i class="f">QueryCommand</i>({
   <i class="t">TableName</i>: <i class="s">"shop"</i>,
   <i class="t">KeyConditionExpression</i>: <i class="s">"pk = :pk AND begins_with(sk, :sk)"</i>,

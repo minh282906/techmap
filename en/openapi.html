@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI (Swagger) | Tech map</title>
+  <meta name="description" content="An API's menu: what you can order, what to provide and what you get back.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/openapi.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openapi.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenAPI (Swagger) | Tech map">
+  <meta property="og:description" content="An API's menu: what you can order, what to provide and what you get back.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/openapi.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">OpenAPI (Swagger)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenAPI (Swagger)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/openapi/openapi-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンエーピーアイ</p>
+      <p class="lead">An API's menu: what you can order, what to provide and what you get back.</p>
+<p class="open-app"><a href="../?lang=en#doc-openapi">Open this station on the tech map</a> <a href="../ga/openapi.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A YAML or JSON file listing an API's addresses, inputs and outputs. From it come documentation pages, client code and validation.</p>
+      <section><h2>History</h2><p>It began as Swagger, made by Tony Tam at Wordnik. In late 2015 SmartBear gave the specification to the OpenAPI Initiative under the Linux Foundation, and it was renamed OpenAPI.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenAPI</a><p>Describing an API; Letting FastAPI generate it; Generating TypeScript types</p></li></ol></section>
+      <section><h2>How it works</h2><p>The file has paths for the addresses and components for shared types, written in JSON Schema. Tools read it: Swagger UI draws the documentation, generators create clients and Postman imports it as a set of requests.</p></section>
+      <section><h2>In practice</h2><p>Let the framework generate the file from code instead of writing it by hand. Choose clear operationId values, since they become function names in clients. Check in CI whether a new version breaks old clients.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>HTTP APIs used by other people or teams.</dd></div><div><dt>Avoid it when</dt><dd>GraphQL and gRPC, which have their own schemas.</dd></div><div><dt>Note</dt><dd>Swagger is the old name of this standard. OpenAPI is now the standard, and Swagger the tools around it, such as Swagger UI and Swagger Editor.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Documentation you can try on the page</li><li>Generates typed clients for many languages</li><li>FastAPI, NestJS and ASP.NET Core can produce the file</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Long to write by hand</li><li>Drifts from the real code unless generated</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>API description standard</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>Swagger UI, Swagger Editor, paths, components, operationId, JSON Schema, code generation, YAML</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.openapis.org" target="_blank" rel="noopener">www.openapis.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="json.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>37</b></span><span>JSON</span></a><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use OpenAPI (Swagger) to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="rest.html"><span class="code" aria-hidden="true">B<b>13</b></span><span>REST</span></a></th>
+        <td data-l="Use OpenAPI (Swagger) to">The file describing that API, for docs and generated code</td><td data-l="Use REST to">The way the API is designed and called</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenAPI</h2>
+  <section class="lesson"><h2>Describing an API</h2><p><code>paths</code> lists addresses and <code>components</code> holds shared types. <code>$ref</code> points to a declared type so you don't repeat it.</p><figure><figcaption>OpenAPI (Swagger)</figcaption><pre tabindex="0"><code>openapi: <i class="n">3.1.0</i>
+info: { title: <i class="t">Shop</i> API, version: <i class="n">1.0.0</i> }
+paths:
+  /products/{id}:
+    get:
+      operationId: getProduct
+      parameters:
+        - { name: id, in: path, required: <i class="k">true</i>, schema: { type: integer } }
+      responses:
+        <i class="s">"200"</i>:
+          description: <i class="t">The</i> product
+          content:
+            application/json:
+              schema: { $ref: <i class="s">"#/components/schemas/Product"</i> }
+        <i class="s">"404"</i>: { description: <i class="t">Not</i> found }
+components:
+  schemas:
+    <i class="t">Product</i>:
+      type: object
+      required: [id, name, price]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        price: { type: integer }</code></pre></figure></section><section class="lesson"><h2>Letting FastAPI generate it</h2><p>Typed functions are enough. Run <code>fastapi dev</code>, open <code>/docs</code> for Swagger UI, and find the description at <code>/openapi.json</code>.</p><figure><figcaption>OpenAPI (Swagger)</figcaption><pre tabindex="0"><code><i class="k">from</i> fastapi <i class="k">import</i> <i class="t">FastAPI</i>
+<i class="k">from</i> pydantic <i class="k">import</i> <i class="t">BaseModel</i>
+app = <i class="f">FastAPI</i>(title=<i class="s">"Shop API"</i>)
+<i class="k">class</i> <i class="f">Product</i>(<i class="t">BaseModel</i>):
+    id: int
+    name: str
+    price: int
+@app.<i class="f">get</i>(<i class="s">"/products/{id}"</i>)
+<i class="k">def</i> <i class="f">get_product</i>(id: int) -> <i class="t">Product</i>:
+    <i class="k">return</i> <i class="f">Product</i>(id=id, name=<i class="s">"Tea"</i>, price=<i class="n">30</i>)</code></pre></figure></section><section class="lesson"><h2>Generating TypeScript types</h2><p>From the description above, one command creates types for the frontend. Run it again when the API changes and mismatches show up as errors.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx openapi-typescript openapi.yaml -o api.d.ts</code></pre></figure></section>
+      <nav class="turn"><a href="rest.html">Previous station<b>REST</b></a><a href="graphql.html">Next station<b>GraphQL</b></a></nav></div>
+</article>
+</body>
+</html>

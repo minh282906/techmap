@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASP.NET Core | Tech map</title>
+  <meta name="description" content="Microsoft's base for websites and APIs in C#.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/aspnet.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/aspnet.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/aspnet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="ASP.NET Core | Tech map">
+  <meta property="og:description" content="Microsoft's base for websites and APIs in C#.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/aspnet.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">ASP.NET Core</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>ASP.NET Core</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/dotnetcore/dotnetcore-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エーエスピードットネット</p>
+      <p class="lead">Microsoft's base for websites and APIs in C#.</p>
+<p class="open-app"><a href="../?lang=en#doc-aspnet">Open this station on the tech map</a> <a href="../ga/aspnet.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A middleware pipeline on Kestrel with built-in dependency injection. Includes Minimal APIs, MVC, SignalR and gRPC, with EF Core as the ORM.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ASP.NET Core</a><p>Minimal APIs; Service lifetimes; EF Core</p></li></ol></section>
+      <section><h2>How it works</h2><p>Kestrel is the built-in web server. Requests flow through a middleware pipeline in the order declared in Program.cs. Dependency injection is built in with three lifetimes: Singleton, Scoped (per request) and Transient.</p></section>
+      <section><h2>In practice</h2><p>UseAuthentication must come before UseAuthorization. Don't inject a Scoped service such as DbContext into a Singleton. In EF Core, use AsNoTracking for read-only queries.</p></section>
+      <section><h2>Example</h2><figure><figcaption>Program.cs</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>();
+<i class="k">var</i> app = builder.<i class="f">Build</i>();
+app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> (int id, <i class="t">AppDb</i> db) =>
+    <i class="k">await</i> db.<i class="t">Users</i>.<i class="f">FindAsync</i>(id) <i class="k">is</i> { } user ? <i class="t">Results</i>.<i class="f">Ok</i>(user) : <i class="t">Results</i>.<i class="f">NotFound</i>());
+app.<i class="f">Run</i>();</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>.NET backends, and systems on Azure or Active Directory.</dd></div><div><dt>Avoid it when</dt><dd>Teams without C# experience.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>High throughput on Kestrel</li><li>Integrated DI, configuration and logging</li><li>Official SignalR and gRPC</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Tied to the .NET ecosystem</li><li>Short-lived STS releases require regular upgrades</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Web framework (.NET)</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Kestrel, middleware pipeline, Minimal API, MVC, Razor, Blazor, SignalR, Entity Framework Core</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://dotnet.microsoft.com/apps/aspnet" target="_blank" rel="noopener">dotnet.microsoft.com/apps/aspnet</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="csharp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>29</b></span><span>C#</span></a></dd></div><div><dt>Based on</dt><dd><a href="dotnet.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use ASP.NET Core to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="dotnet.html"><span class="code" aria-hidden="true">B<b>24</b></span><span>.NET</span></a></th>
+        <td data-l="Use ASP.NET Core to">Websites, APIs and real-time apps</td><td data-l="Use .NET to">Console apps, desktop apps and command-line tools</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick ASP.NET Core when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="spring-boot.html"><span class="code" aria-hidden="true">B<b>22</b></span><span>Spring Boot</span></a></th>
+        <td data-l="Pick ASP.NET Core when">Your team uses C#, Azure and Entity Framework Core</td><td data-l="Pick Spring Boot when">Your team uses Java or Kotlin on the JVM</td></tr><tr><th scope="row"><a href="ktor.html"><span class="code" aria-hidden="true">B<b>23</b></span><span>Ktor</span></a></th>
+        <td data-l="Pick ASP.NET Core when">You need a full framework with first-party auth, ORM and tooling</td><td data-l="Pick Ktor when">You write Kotlin and share code with an Android app</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using ASP.NET Core</h2>
+  <section class="lesson"><h2>Minimal APIs</h2><p>Each endpoint is a function whose parameters bind from the route, query, body or dependency injection. <code>TypedResults</code> keeps return types for OpenAPI.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> builder = <i class="t">WebApplication</i>.<i class="f">CreateBuilder</i>(args);
+builder.<i class="t">Services</i>.<i class="t">AddDbContext</i>&lt;<i class="t">AppDb</i>>(o => o.<i class="f">UseNpgsql</i>(builder.<i class="t">Configuration</i>.<i class="f">GetConnectionString</i>(<i class="s">"Db"</i>)));
+<i class="k">var</i> app = builder.<i class="f">Build</i>();
+app.<i class="f">MapGet</i>(<i class="s">"/users/{id:int}"</i>, <i class="k">async</i> <i class="t">Task</i>&lt;<i class="t">Results</i>&lt;<i class="t">Ok</i>&lt;<i class="t">User</i>>, <i class="t">NotFound</i>>> (int id, <i class="t">AppDb</i> db) =>
+    <i class="k">await</i> db.<i class="t">Users</i>.<i class="f">FindAsync</i>(id) <i class="k">is</i> { } user ? <i class="t">TypedResults</i>.<i class="f">Ok</i>(user) : <i class="t">TypedResults</i>.<i class="f">NotFound</i>());
+app.<i class="f">Run</i>();</code></pre></figure></section><section class="lesson"><h2>Service lifetimes</h2><p>Singletons live for the app, scoped services per request and transient ones per resolve. Never inject a scoped service such as <code>DbContext</code> into a singleton.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code>builder.<i class="t">Services</i>.<i class="t">AddSingleton</i>&lt;IClock, <i class="t">SystemClock</i>>();
+builder.<i class="t">Services</i>.<i class="t">AddScoped</i>&lt;<i class="t">OrderService</i>>();
+builder.<i class="t">Services</i>.<i class="t">AddHttpClient</i>&lt;<i class="t">GitHubClient</i>>(c => c.<i class="t">BaseAddress</i> = <i class="f">new</i>(<i class="s">"https://api.github.com"</i>));</code></pre></figure></section><section class="lesson"><h2>EF Core</h2><p>Add <code>AsNoTracking</code> for read-only queries. Pick columns with <code>Select</code> instead of loading whole entities.</p><figure><figcaption>ASP.NET Core</figcaption><pre tabindex="0"><code><i class="k">var</i> recent = <i class="k">await</i> db.<i class="t">Orders</i>.<i class="f">AsNoTracking</i>()
+    .<i class="f">Where</i>(o => o.<i class="t">CreatedAt</i> > since)
+    .<i class="f">OrderByDescending</i>(o => o.<i class="t">CreatedAt</i>)
+    .<i class="f">Select</i>(o => <i class="k">new</i> { o.<i class="t">Id</i>, <i class="t">Customer</i> = o.<i class="t">Customer</i>.<i class="t">Name</i>, o.<i class="t">Total</i> })
+    .<i class="f">Take</i>(<i class="n">20</i>).<i class="f">ToListAsync</i>();</code></pre></figure><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>dotnet ef migrations add <i class="t">AddOrders</i>
+dotnet ef database update</code></pre></figure></section>
+      <nav class="turn"><a href="dotnet.html">Previous station<b>.NET</b></a><a href="laravel.html">Next station<b>Laravel</b></a></nav></div>
+</article>
+</body>
+</html>

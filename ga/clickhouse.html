@@ -6,9 +6,11 @@
   <title>ClickHouse | Bản đồ công nghệ</title>
   <meta name="description" content="Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/clickhouse.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/clickhouse.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/clickhouse.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="ClickHouse">
+  <meta property="og:title" content="ClickHouse | Bản đồ công nghệ">
   <meta property="og:description" content="Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/clickhouse.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>ClickHouse</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/clickhouse/clickhouse-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">クリックハウス</p>
       <p class="lead">Tính tổng, đếm, thống kê trên hàng tỷ dòng dữ liệu trong chớp mắt.</p>
-<p class="open-app"><a href="../#doc-clickhouse">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-clickhouse">Mở ga này trên bản đồ công nghệ</a> <a href="../en/clickhouse.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Database lưu theo cột cho truy vấn phân tích: nén tốt, đọc đúng cột cần dùng và xử lý theo khối trên nhiều core. Dùng SQL, engine chính là họ MergeTree.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng ClickHouse</a><p>Tạo bảng; Truy vấn phân tích</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi lần insert tạo một part đã sắp theo <code>ORDER BY</code>, các part được gộp dần ở nền. Index thưa chỉ ghi một mốc cho mỗi 8192 dòng, nên bỏ qua được phần lớn dữ liệu khi lọc theo cột đứng đầu khóa sắp xếp.</p></section>
@@ -50,7 +52,7 @@
         <td data-l="Chọn ClickHouse khi">Tổng hợp số liệu, log có cấu trúc, muốn tốn ít ổ đĩa</td><td data-l="Chọn Elasticsearch khi">Tìm theo nội dung chữ, xếp hạng độ liên quan</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng ClickHouse</h2>
-<section class="lesson"><h2>Tạo bảng</h2><p><code>ORDER BY</code> quyết định truy vấn nào nhanh. <code>LowCardinality</code> nén tốt cho cột có ít giá trị khác nhau. <code>TTL</code> tự xóa dữ liệu cũ.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (
+  <section class="lesson"><h2>Tạo bảng</h2><p><code>ORDER BY</code> quyết định truy vấn nào nhanh. <code>LowCardinality</code> nén tốt cho cột có ít giá trị khác nhau. <code>TTL</code> tự xóa dữ liệu cũ.</p><figure><figcaption>ClickHouse</figcaption><pre tabindex="0"><code><i class="k">CREATE</i> <i class="k">TABLE</i> events (
     ts      <i class="t">DateTime</i>,
     site    <i class="f">LowCardinality</i>(<i class="t">String</i>),
     path    <i class="t">String</i>,

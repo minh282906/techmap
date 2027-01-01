@@ -6,9 +6,11 @@
   <title>Oracle Cloud | Bản đồ công nghệ</title>
   <meta name="description" content="Cloud của Oracle, nổi tiếng về database và gói máy ảo miễn phí lâu dài.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/oracle-cloud.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/oracle-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/oracle-cloud.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="Oracle Cloud">
+  <meta property="og:title" content="Oracle Cloud | Bản đồ công nghệ">
   <meta property="og:description" content="Cloud của Oracle, nổi tiếng về database và gói máy ảo miễn phí lâu dài.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/oracle-cloud.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>Oracle Cloud</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">オラクルクラウド</p>
       <p class="lead">Cloud của Oracle, nổi tiếng về database và gói máy ảo miễn phí lâu dài.</p>
-<p class="open-app"><a href="../#doc-oracle-cloud">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-oracle-cloud">Mở ga này trên bản đồ công nghệ</a> <a href="../en/oracle-cloud.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Tên đầy đủ là Oracle Cloud Infrastructure, viết tắt OCI. Có máy ảo, bare metal, OKE cho Kubernetes, Autonomous Database tự vận hành. Gói Always Free cho dùng máy ảo Arm nhỏ lâu dài.</p>
       <section><h2>Lịch sử</h2><p>Ra mắt tháng 10/2016 với tên Oracle Bare Metal Cloud Services, đổi thành Oracle Cloud Infrastructure năm 2018. Oracle vào cuộc muộn hơn AWS mười năm nên cạnh tranh bằng giá, database và máy vật lý. Gần đây họ tăng nhanh nhờ cho thuê GPU để train AI.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Oracle Cloud</a><p>Cài và cấu hình CLI; Máy ảo miễn phí; Mở cổng mà vẫn không vào được</p></li></ol></section>
@@ -45,7 +47,7 @@
         <td data-l="Chọn Oracle Cloud khi">Thử nghiệm, học tập với máy miễn phí, chấp nhận có thể bị thu hồi</td><td data-l="Chọn VPS khi">Cần máy ổn định, giá cố định, có hỗ trợ</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Oracle Cloud</h2>
-<section class="lesson"><h2>Cài và cấu hình CLI</h2><p><code>oci setup config</code> hỏi thông tin tài khoản rồi tạo cặp khóa. Tải khóa công khai lên trang tài khoản thì lệnh mới chạy được. Gần như lệnh nào cũng cần mã compartment.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>oci setup config
+  <section class="lesson"><h2>Cài và cấu hình CLI</h2><p><code>oci setup config</code> hỏi thông tin tài khoản rồi tạo cặp khóa. Tải khóa công khai lên trang tài khoản thì lệnh mới chạy được. Gần như lệnh nào cũng cần mã compartment.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>oci setup config
 oci iam region list --output table
 oci compute instance list --compartment-id <i class="s">"$COMPARTMENT_ID"</i> --output table</code></pre></figure></section><section class="lesson"><h2>Máy ảo miễn phí</h2><p>Tính tới cuối 2026, Always Free cho máy Arm tổng cộng 2 OCPU và 12 GB RAM. Máy ít hoạt động suốt 7 ngày có thể bị thu hồi. Hạn mức từng thay đổi, nên xem trang chính thức trước khi dựa vào.</p><figure><figcaption>Oracle Cloud</figcaption><pre tabindex="0"><code>VM.Standard.A1.Flex       Arm, up to 2 OCPUs and 12 GB in total
 VM.Standard.E2.1.Micro    AMD, up to 2 small machines</code></pre></figure></section><section class="lesson"><h2>Mở cổng mà vẫn không vào được</h2><p>Mở cổng ở security list mới là một nửa. Image Ubuntu của Oracle còn chặn bằng iptables trong máy, phải mở thêm ở đó.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>sudo iptables -I INPUT -p tcp --dport <i class="n">80</i> -j ACCEPT

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenRouter | Tech map</title>
+  <meta name="description" content="One account for adding AI from many companies to your software, without signing up at each one.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/openrouter.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/openrouter.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openrouter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenRouter | Tech map">
+  <meta property="og:description" content="One account for adding AI from many companies to your software, without signing up at each one.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/openrouter.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#5a9934">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai">AI & Machine Learning</a><span aria-current="page">OpenRouter</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenRouter</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openrouter.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンルーター</p>
+      <p class="lead">One account for adding AI from many companies to your software, without signing up at each one.</p>
+<p class="open-app"><a href="../?lang=en#doc-openrouter">Open this station on the tech map</a> <a href="../ga/openrouter.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A service between your app and the AI companies: one API key and one prepaid account reach hundreds of models such as GPT, Claude, Gemini and DeepSeek. The API accepts OpenAI-style calls, and you switch models by changing the model name in the request. When one provider fails, OpenRouter moves to another that runs the same model.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenRouter</a><p>Your first call; Trying it for free; Avoiding providers that may train on your data</p></li></ol></section>
+      <section><h2>How it works</h2><p>Model names look like <code>company/model</code>. Several providers may run the same model, and OpenRouter picks by price, speed and reliability. Model use is billed at the provider's own price; the fee is taken when you add credit.</p></section>
+      <section><h2>In practice</h2><p>Keep the key in an <code>OPENROUTER_API_KEY</code> environment variable on the server, never in browser code or Git. OpenRouter does not store prompt content by default, but the providers behind it have their own policies. For sensitive data set <code>data_collection</code> to <code>deny</code> or turn on <code>zdr</code>.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Comparing many models, or apps that need models from several companies.</dd></div><div><dt>Avoid it when</dt><dd>You only use one company's models: call that company's API directly. Data must stay on your machine: run a model with Ollama.</dd></div><div><dt>Note</dt><dd>OpenRouter: a service in the middle, with an account and billing. AI SDK, LangChain: libraries inside your code.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One API key for models from many companies</li><li>Switch models with almost no code changes</li><li>Moves to another provider when one fails</li><li>Free models to try</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Your data passes through one more company</li><li>A fee when you add credit: 5.5% by card</li><li>Free models have a daily request limit</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>AI model gateway, unified API</dd></div><div><dt>License</dt><dd>Proprietary (prepaid credits, some free models)</dd></div><div><dt>Technical keywords</dt><dd>API key, OpenAI-compatible API, Responses API, provider routing, fallback, BYOK, zero data retention, free models, embeddings</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a></dd></div></dl></section>
+      <section><h2>Related stations</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use OpenRouter to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="ai-sdk.html"><span class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></th>
+        <td data-l="Use OpenRouter to">Have one account that reaches models from many companies</td><td data-l="Use AI SDK to">Write the AI part of a JavaScript or TypeScript app</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenRouter when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="openai-api.html"><span class="code" aria-hidden="true">L<b>48</b></span><span>OpenAI API</span></a></th>
+        <td data-l="Pick OpenRouter when">You want models from many companies with one API key</td><td data-l="Pick OpenAI API when">You only use OpenAI models and want every new feature</td></tr><tr><th scope="row"><a href="gemini-api.html"><span class="code" aria-hidden="true">L<b>49</b></span><span>Gemini API</span></a></th>
+        <td data-l="Pick OpenRouter when">Your app needs models from several companies</td><td data-l="Pick Gemini API when">You only need Gemini, with nobody in between</td></tr><tr><th scope="row"><a href="model-studio.html"><span class="code" aria-hidden="true">L<b>52</b></span><span>Alibaba Cloud Model Studio</span></a></th>
+        <td data-l="Pick OpenRouter when">You want to try many companies quickly without choosing a region</td><td data-l="Pick Alibaba Cloud Model Studio when">You need to fine-tune Qwen and run your own version</td></tr><tr><th scope="row"><a href="claude-api.html"><span class="code" aria-hidden="true">L<b>54</b></span><span>Claude API</span></a></th>
+        <td data-l="Pick OpenRouter when">You want to switch between Claude and other models</td><td data-l="Pick Claude API when">You only use Claude and want to call Anthropic directly</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenRouter</h2>
+  <section class="lesson"><h2>Your first call</h2><p>Use the OpenAI library with a different address, key and model name. A name with <code>~</code> and <code>latest</code> always points to the newest version in that family, so <code>response.model</code> tells you which one answered.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># pip install openai</i>
+<i class="k">import</i> os
+<i class="k">from</i> openai <i class="k">import</i> <i class="t">OpenAI</i>
+client = <i class="f">OpenAI</i>(
+    api_key=os.environ[<i class="s">"OPENROUTER_API_KEY"</i>],
+    base_url=<i class="s">"https://openrouter.ai/api/v1"</i>,
+)
+response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"~openai/gpt-sol-latest"</i>,
+    input=<i class="s">"Explain a database index in one sentence."</i>,
+)
+<i class="f">print</i>(response.model)
+<i class="f">print</i>(response.output_text)</code></pre></figure></section><section class="lesson"><h2>Trying it for free</h2><p>Free models end in <code>:free</code>. The name <code>openrouter/free</code> lets OpenRouter pick a free model for you. The limits below are from December 2026.</p><figure><figcaption>OpenRouter</figcaption><pre tabindex="0"><code>20 requests per minute
+50 requests per day      under 10 credits bought
+1000 requests per day    10 credits or more bought</code></pre></figure></section><section class="lesson"><h2>Avoiding providers that may train on your data</h2><p>Add a <code>provider</code> section to the request. With <code>deny</code>, OpenRouter only uses providers that do not collect data. If a model has no matching provider, the call fails.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code>response = client.responses.<i class="f">create</i>(
+    model=<i class="s">"~openai/gpt-sol-latest"</i>,
+    input=<i class="s">"Summarise this contract."</i>,
+    extra_body={<i class="s">"provider"</i>: {<i class="s">"data_collection"</i>: <i class="s">"deny"</i>}},
+)</code></pre></figure></section>
+      <nav class="turn"><a href="model-studio.html">Previous station<b>Alibaba Cloud Model Studio</b></a><a href="claude-api.html">Next station<b>Claude API</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jest | Tech map</title>
+  <meta name="description" content="Checks automatically that JavaScript code works.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jest.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/jest.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Jest | Tech map">
+  <meta property="og:description" content="Checks automatically that JavaScript code works.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jest.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Jest</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jest</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jest/jest-plain.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジェスト</p>
+      <p class="lead">Checks automatically that JavaScript code works.</p>
+<p class="open-app"><a href="../?lang=en#doc-jest">Open this station on the tech map</a> <a href="../ga/jest.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A complete test runner with assertions, mocks, snapshots and coverage. Runs files in parallel in isolated environments.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Jest</a><p>Tests and matchers; Mocks; Command line</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each test file runs in its own vm context with its own module registry. Babel hoists jest.mock above the imports.</p></section>
+      <section><h2>In practice</h2><p>Keep snapshots small and review them like code. Call restoreAllMocks after each test so tests don't affect each other.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Existing codebases, React Native and Node.js.</dd></div><div><dt>Avoid it when</dt><dd>Vite projects: Vitest.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Complete with almost no configuration</li><li>Large community and React Native's default</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Awkward ESM support</li><li>Slower than Vitest on Vite projects</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript testing framework</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>snapshot, mock, jsdom, coverage, assertion, watch mode</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://jestjs.io" target="_blank" rel="noopener">jestjs.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Jest when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vitest.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Vitest</span></a></th>
+        <td data-l="Pick Jest when">You use React Native or already have Jest tests</td><td data-l="Pick Vitest when">Your project uses Vite, ESM and TypeScript</td></tr><tr><th scope="row"><a href="pytest.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>pytest</span></a></th>
+        <td data-l="Pick Jest when">Your code is JavaScript or TypeScript</td><td data-l="Pick pytest when">Your code is Python</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Jest</h2>
+  <section class="lesson"><h2>Tests and matchers</h2><p><code>toBe</code> compares with <code>Object.is</code> and <code>toEqual</code> by content. <code>await</code> async assertions; forget it and the test always passes.</p><figure><figcaption>Jest</figcaption><pre tabindex="0"><code><i class="f">describe</i>(<i class="s">"cart"</i>, () => {
+  <i class="f">test</i>(<i class="s">"adds up prices"</i>, () => {
+    <i class="f">expect</i>(<i class="f">total</i>([{ price: <i class="n">2</i> }, { price: <i class="n">3</i> }])).<i class="f">toBe</i>(<i class="n">5</i>);
+  });
+  test.<i class="f">each</i>([[<i class="n">0</i>, <i class="s">"0.00"</i>], [<i class="n">1.5</i>, <i class="s">"1.50"</i>]])(<i class="s">"formats %p"</i>, (value, text) => {
+    <i class="f">expect</i>(<i class="f">format</i>(value)).<i class="f">toBe</i>(text);
+  });
+  <i class="f">test</i>(<i class="s">"rejects an unknown id"</i>, <i class="k">async</i> () => {
+    <i class="k">await</i> <i class="f">expect</i>(<i class="f">load</i>(<i class="s">"nope"</i>)).rejects.<i class="f">toThrow</i>(<i class="s">"Not found"</i>);
+  });
+});</code></pre></figure></section><section class="lesson"><h2>Mocks</h2><p><code>jest.fn</code> records calls and <code>jest.mock</code> replaces a module. Fake only the edges, such as network and time; too many mocks make a test meaningless.</p><figure><figcaption>Jest</figcaption><pre tabindex="0"><code>jest.<i class="f">mock</i>(<i class="s">"./mailer"</i>);
+<i class="k">const</i> { send } = <i class="f">require</i>(<i class="s">"./mailer"</i>);
+<i class="f">test</i>(<i class="s">"emails the buyer"</i>, <i class="k">async</i> () => {
+  send.<i class="f">mockResolvedValue</i>({ ok: <i class="k">true</i> });
+  <i class="k">await</i> <i class="f">checkout</i>({ email: <i class="s">"an@example.com"</i> });
+  <i class="f">expect</i>(send).<i class="f">toHaveBeenCalledWith</i>(<i class="s">"an@example.com"</i>, expect.<i class="f">any</i>(<i class="t">String</i>));
+});
+<i class="f">afterEach</i>(() => jest.<i class="f">clearAllMocks</i>());</code></pre></figure></section><section class="lesson"><h2>Command line</h2><p><code>--watch</code> runs only tests related to changed files. Review snapshots before updating them with <code>-u</code>.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx jest --watch
+npx jest cart -t <i class="s">"adds up"</i>
+npx jest --coverage
+npx jest -u</code></pre></figure></section>
+      <nav class="turn"><a href="vitest.html">Previous station<b>Vitest</b></a><a href="pytest.html">Next station<b>pytest</b></a></nav></div>
+</article>
+</body>
+</html>

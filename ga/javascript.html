@@ -6,9 +6,11 @@
   <title>JavaScript | Bản đồ công nghệ</title>
   <meta name="description" content="Ngôn ngữ làm cho trang web biết phản ứng khi bạn bấm.">
   <link rel="canonical" href="https://minh282906.github.io/techmap/ga/javascript.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/javascript.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/javascript.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bản đồ công nghệ">
-  <meta property="og:title" content="JavaScript">
+  <meta property="og:title" content="JavaScript | Bản đồ công nghệ">
   <meta property="og:description" content="Ngôn ngữ làm cho trang web biết phản ứng khi bạn bấm.">
   <meta property="og:url" content="https://minh282906.github.io/techmap/ga/javascript.html">
   <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
@@ -26,7 +28,7 @@
       <div class="name"><h1>JavaScript</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/javascript/javascript-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
       <p class="kana" lang="ja">ジャバスクリプト</p>
       <p class="lead">Ngôn ngữ làm cho trang web biết phản ứng khi bạn bấm.</p>
-<p class="open-app"><a href="../#doc-javascript">Mở ga này trên bản đồ công nghệ</a></p>
+<p class="open-app"><a href="../#doc-javascript">Mở ga này trên bản đồ công nghệ</a> <a href="../en/javascript.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Hiện thực của chuẩn ECMAScript, single-threaded với event loop và non-blocking I/O. Chạy trong trình duyệt và trên runtime server như Node.js, Deno, Bun.</p>
       <section><h2>Lịch sử</h2><p>Brendan Eich viết bản đầu tiên trong khoảng 10 ngày vào tháng 5/1995 tại Netscape. Tên gọi ăn theo Java vì lý do tiếp thị, hai ngôn ngữ gần như không liên quan. Chuẩn hóa thành ECMAScript năm 1997, thay đổi lớn nhất là ES2015. Node.js (2009) đưa JavaScript ra ngoài trình duyệt. Engine phổ biến nhất, V8, viết bằng C++.</p></section>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Cú pháp, biến, kiểu dữ liệu</a><p>Chạy JavaScript ở đâu; let, const và var; Các kiểu dữ liệu; Số; Chuỗi và template literal; So sánh: === và ==; null, undefined, ?. và ??; Symbol và BigInt</p></li><li><a class="" href="#chuong-2">Điều kiện và vòng lặp</a><p>if, else và truthy; switch; for cổ điển; for...of và for...in; while, break, continue</p></li><li><a class="" href="#chuong-3">Mảng và object</a><p>Mảng cơ bản; map, filter, reduce; Bẫy khi sort; Object; Destructuring và spread; Map và Set; Sao chép nông và sâu; Phương thức mới của mảng; Phép toán trên Set; getter, setter, Object.freeze</p></li><li><a class="" href="#chuong-4">Hàm</a><p>Khai báo hàm và arrow function; Tham số mặc định và rest; Closure; this; Hàm nhận và trả về hàm; Generator; debounce và throttle; Nhớ kết quả và currying</p></li><li><a class="" href="#chuong-5">Class và module</a><p>Class; Kế thừa và prototype; Module: import và export; Ngày giờ; Trường private và static; Tự làm object duyệt được; Proxy; Định dạng số, tiền, ngày với Intl</p></li><li><a class="" href="#chuong-6">Bất đồng bộ</a><p>Event loop; Promise; async và await; Chạy song song; fetch; Hủy việc đang chạy; Giới hạn số việc chạy cùng lúc; Luồng dữ liệu với for await</p></li><li><a class="" href="#chuong-7">Lỗi và JSON</a><p>try, catch, finally; JSON</p></li><li><a class="" href="#chuong-8">Trình duyệt và DOM</a><p>Tìm và sửa phần tử; Sự kiện; Lưu dữ liệu phía client; Một listener cho cả danh sách; Biết khi phần tử hiện ra; Tự tạo thẻ HTML; Việc nặng đưa sang Web Worker</p></li><li><a class="" href="#chuong-9">Node.js</a><p>File và đường dẫn; HTTP server; package.json và npm; Test có sẵn</p></li><li><a class="" href="#chuong-10">Từ JavaScript tới framework</a><p>Vì sao cần framework; Một component React; API với Express</p></li><li><a class="" href="#chuong-11">Đọc code AI viết</a><p>forEach không chờ async; Thiếu await trong try; || nuốt mất số 0; innerHTML với dữ liệu; Bấm hai lần; map với parseInt; Kết quả cũ đè kết quả mới</p></li></ol></section>
@@ -58,7 +60,7 @@ console.<i class="f">log</i>(<i class="s">"2"</i>);</code></pre></figure></secti
         <td data-l="Chọn JavaScript khi">Không cần React: trang nội dung, ít state, không muốn có dependency</td><td data-l="Chọn React khi">Giao diện nhiều state, nhiều component dùng lại</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Cú pháp, biến, kiểu dữ liệu</h2>
-<section class="lesson"><h2>Chạy JavaScript ở đâu</h2><p>Trong trình duyệt, code nằm ở thẻ <code>script</code> hoặc file <code>.js</code>; mở DevTools (F12) để gõ thử ở tab Console. Ngoài trình duyệt, Node.js, Bun hoặc Deno chạy file bằng <code>node app.js</code>. Cùng một ngôn ngữ nhưng mỗi nơi cho API khác nhau: trình duyệt có <code>document</code>, Node.js có hệ thống file.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> name = <i class="s">"map"</i>;
+  <section class="lesson"><h2>Chạy JavaScript ở đâu</h2><p>Trong trình duyệt, code nằm ở thẻ <code>script</code> hoặc file <code>.js</code>; mở DevTools (F12) để gõ thử ở tab Console. Ngoài trình duyệt, Node.js, Bun hoặc Deno chạy file bằng <code>node app.js</code>. Cùng một ngôn ngữ nhưng mỗi nơi cho API khác nhau: trình duyệt có <code>document</code>, Node.js có hệ thống file.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> name = <i class="s">"map"</i>;
 console.<i class="f">log</i>(<i class="s">"hello"</i>, name);
 console.<i class="f">log</i>(<i class="k">typeof</i> document, <i class="k">typeof</i> globalThis);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>hello map
 undefined object</samp></pre></figure></section><section class="lesson"><h2>let, const và var</h2><p>Mặc định dùng <code>const</code>, chỉ dùng <code>let</code> khi cần gán lại. <code>const</code> khóa cái tên chứ không khóa nội dung, nên vẫn sửa được object bên trong. Tránh <code>var</code> vì nó có phạm vi cả hàm, không theo khối <code>{}</code>.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> user = { age: <i class="n">20</i> };
@@ -120,7 +122,7 @@ console.<i class="f">log</i>(<i class="t">Object</i>.<i class="f">keys</i>(user)
 TypeError
 [ 'name' ] 42</samp></pre></figure></section>
       <h2 class="name" id="chuong-2">Chương 2: Điều kiện và vòng lặp</h2>
-<section class="lesson"><h2>if, else và truthy</h2><p>Các giá trị được coi là sai: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Mọi thứ khác đều đúng, kể cả mảng rỗng và object rỗng.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> score = <i class="n">72</i>;
+  <section class="lesson"><h2>if, else và truthy</h2><p>Các giá trị được coi là sai: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Mọi thứ khác đều đúng, kể cả mảng rỗng và object rỗng.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> score = <i class="n">72</i>;
 <i class="k">if</i> (score >= <i class="n">80</i>) {
   console.<i class="f">log</i>(<i class="s">"A"</i>);
 } <i class="k">else</i> <i class="k">if</i> (score >= <i class="n">65</i>) {
@@ -173,7 +175,7 @@ console.<i class="f">log</i>(<i class="s">"steps:"</i>, steps);
 1
 3</samp></pre></figure></section>
       <h2 class="name" id="chuong-3">Chương 3: Mảng và object</h2>
-<section class="lesson"><h2>Mảng cơ bản</h2><p><code>push</code> và <code>pop</code> ở cuối mảng thì nhanh, <code>unshift</code> và <code>shift</code> ở đầu mảng phải dời mọi phần tử. <code>slice</code> trả về bản sao, <code>splice</code> sửa ngay mảng gốc, hai tên này rất dễ nhầm.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> a = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
+  <section class="lesson"><h2>Mảng cơ bản</h2><p><code>push</code> và <code>pop</code> ở cuối mảng thì nhanh, <code>unshift</code> và <code>shift</code> ở đầu mảng phải dời mọi phần tử. <code>slice</code> trả về bản sao, <code>splice</code> sửa ngay mảng gốc, hai tên này rất dễ nhầm.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> a = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
 a.<i class="f">push</i>(<i class="n">4</i>);
 a.<i class="f">unshift</i>(<i class="n">0</i>);
 console.<i class="f">log</i>(a, a.length, a.<i class="f">at</i>(-<i class="n">1</i>));
@@ -264,7 +266,7 @@ config.tags.<i class="f">push</i>(<i class="s">"b"</i>);
 }</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>250
 TypeError { port: 80, tags: [ 'a', 'b' ] }</samp></pre></figure></section>
       <h2 class="name" id="chuong-4">Chương 4: Hàm</h2>
-<section class="lesson"><h2>Khai báo hàm và arrow function</h2><p>Hàm khai báo bằng <code>function</code> gọi được trước dòng định nghĩa. Arrow function ngắn gọn, một biểu thức thì tự trả về. Trả về object trong arrow phải bọc ngoặc tròn.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="f">area</i>(<i class="n">2</i>, <i class="n">3</i>));
+  <section class="lesson"><h2>Khai báo hàm và arrow function</h2><p>Hàm khai báo bằng <code>function</code> gọi được trước dòng định nghĩa. Arrow function ngắn gọn, một biểu thức thì tự trả về. Trả về object trong arrow phải bọc ngoặc tròn.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="f">area</i>(<i class="n">2</i>, <i class="n">3</i>));
 <i class="k">function</i> <i class="f">area</i>(w, h) {
   <i class="k">return</i> w * h;
 }
@@ -350,7 +352,7 @@ console.<i class="f">log</i>(<i class="f">square</i>(<i class="n">9</i>), <i cla
 console.<i class="f">log</i>([<i class="n">100</i>, <i class="n">250</i>].<i class="f">map</i>(<i class="f">withTax</i>(<i class="n">0.1</i>)));</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>81 81 runs: 1
 [ 110, 275 ]</samp></pre></figure></section>
       <h2 class="name" id="chuong-5">Chương 5: Class và module</h2>
-<section class="lesson"><h2>Class</h2><p><code>constructor</code> chạy khi gọi <code>new</code>. Trường bắt đầu bằng <code>#</code> là private thật, bên ngoài không đọc được. <code>get</code> cho phép đọc như thuộc tính, <code>static</code> thuộc về class chứ không thuộc từng object.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i> {
+  <section class="lesson"><h2>Class</h2><p><code>constructor</code> chạy khi gọi <code>new</code>. Trường bắt đầu bằng <code>#</code> là private thật, bên ngoài không đọc được. <code>get</code> cho phép đọc như thuộc tính, <code>static</code> thuộc về class chứ không thuộc từng object.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">Account</i> {
   <i class="k">static</i> bank = <i class="s">"JR Bank"</i>;
   #balance = <i class="n">0</i>;
   <i class="f">constructor</i>(owner) {
@@ -450,7 +452,7 @@ console.<i class="f">log</i>(names.<i class="f">toSorted</i>().<i class="f">at</
 yesterday
 Đà Nẵng [ 'An Giang', 'Đà Nẵng', 'Vinh' ]</samp></pre></figure></section>
       <h2 class="name" id="chuong-6">Chương 6: Bất đồng bộ</h2>
-<section class="lesson"><h2>Event loop</h2><p>JavaScript chạy code của bạn trên một thread. Việc chờ (mạng, hẹn giờ) giao cho môi trường, xong thì callback được xếp hàng. Code đồng bộ chạy hết trước, tới microtask (promise), rồi mới tới <code>setTimeout</code>. Vòng lặp nặng sẽ làm đứng cả trang.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="s">"1 sync"</i>);
+  <section class="lesson"><h2>Event loop</h2><p>JavaScript chạy code của bạn trên một thread. Việc chờ (mạng, hẹn giờ) giao cho môi trường, xong thì callback được xếp hàng. Code đồng bộ chạy hết trước, tới microtask (promise), rồi mới tới <code>setTimeout</code>. Vòng lặp nặng sẽ làm đứng cả trang.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code>console.<i class="f">log</i>(<i class="s">"1 sync"</i>);
 <i class="f">setTimeout</i>(() => console.<i class="f">log</i>(<i class="s">"4 timeout"</i>), <i class="n">0</i>);
 <i class="t">Promise</i>.<i class="f">resolve</i>().<i class="f">then</i>(() => console.<i class="f">log</i>(<i class="s">"3 microtask"</i>));
 console.<i class="f">log</i>(<i class="s">"2 sync"</i>);</code></pre><p class="out">Kết quả</p><pre class="result" tabindex="0"><samp>1 sync
@@ -535,7 +537,7 @@ The train
 The train is
 The train is here</samp></pre></figure></section>
       <h2 class="name" id="chuong-7">Chương 7: Lỗi và JSON</h2>
-<section class="lesson"><h2>try, catch, finally</h2><p>Ném <code>Error</code> chứ đừng ném chuỗi, để có stack trace. Gắn lỗi gốc vào <code>cause</code> khi bọc lại. Lỗi trong callback của <code>setTimeout</code> không rơi vào <code>try</code> bên ngoài.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">ConfigError</i> <i class="k">extends</i> <i class="t">Error</i> {
+  <section class="lesson"><h2>try, catch, finally</h2><p>Ném <code>Error</code> chứ đừng ném chuỗi, để có stack trace. Gắn lỗi gốc vào <code>cause</code> khi bọc lại. Lỗi trong callback của <code>setTimeout</code> không rơi vào <code>try</code> bên ngoài.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">class</i> <i class="t">ConfigError</i> <i class="k">extends</i> <i class="t">Error</i> {
   name = <i class="s">"ConfigError"</i>;
 }
 <i class="k">function</i> <i class="f">readPort</i>(text) {
@@ -565,7 +567,7 @@ string
   "a": 1
 }</samp></pre></figure></section>
       <h2 class="name" id="chuong-8">Chương 8: Trình duyệt và DOM</h2>
-<section class="lesson"><h2>Tìm và sửa phần tử</h2><p>DOM là cây object mô tả trang HTML. <code>querySelector</code> nhận CSS selector. Đưa dữ liệu người dùng vào trang bằng <code>textContent</code>; <code>innerHTML</code> chạy được mã độc (XSS) nếu dữ liệu không tin cậy.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> title = document.<i class="f">querySelector</i>(<i class="s">"h1"</i>);
+  <section class="lesson"><h2>Tìm và sửa phần tử</h2><p>DOM là cây object mô tả trang HTML. <code>querySelector</code> nhận CSS selector. Đưa dữ liệu người dùng vào trang bằng <code>textContent</code>; <code>innerHTML</code> chạy được mã độc (XSS) nếu dữ liệu không tin cậy.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> title = document.<i class="f">querySelector</i>(<i class="s">"h1"</i>);
 title.textContent = <i class="s">"New title"</i>;
 title.classList.<i class="f">toggle</i>(<i class="s">"active"</i>);
 title.dataset.id = <i class="s">"42"</i>;
@@ -619,7 +621,7 @@ worker.onmessage = (event) => console.<i class="f">log</i>(<i class="s">"done"</
 worker.onerror = (event) => console.<i class="f">error</i>(event.message);
 worker.<i class="f">postMessage</i>(<i class="n">500_000_000</i>);       <i class="c">// the page stays responsive</i></code></pre></figure></section>
       <h2 class="name" id="chuong-9">Chương 9: Node.js</h2>
-<section class="lesson"><h2>File và đường dẫn</h2><p>Module có sẵn mang tiền tố <code>node:</code>. Dùng bản <code>fs/promises</code> để không chặn event loop. <code>path.join</code> tự chọn dấu phân cách theo hệ điều hành.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { readFile, writeFile, rm } <i class="k">from</i> <i class="s">"node:fs/promises"</i>;
+  <section class="lesson"><h2>File và đường dẫn</h2><p>Module có sẵn mang tiền tố <code>node:</code>. Dùng bản <code>fs/promises</code> để không chặn event loop. <code>path.join</code> tự chọn dấu phân cách theo hệ điều hành.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> { readFile, writeFile, rm } <i class="k">from</i> <i class="s">"node:fs/promises"</i>;
 <i class="k">import</i> path <i class="k">from</i> <i class="s">"node:path"</i>;
 <i class="k">const</i> file = path.<i class="f">join</i>(<i class="k">import</i>.meta.dirname, <i class="s">"notes.txt"</i>);
 <i class="k">await</i> <i class="f">writeFile</i>(file, <i class="s">"line 1\nline 2\n"</i>);
@@ -653,7 +655,7 @@ npx cowsay hi   <i class="c"># run a package without installing it</i></code></p
   <i class="k">assert</i>.<i class="f">equal</i>(<i class="f">slugify</i>(<i class="s">"  Hello  World "</i>), <i class="s">"hello-world"</i>);
 });</code></pre></figure></section>
       <h2 class="name" id="chuong-10">Chương 10: Từ JavaScript tới framework</h2>
-<section class="lesson"><h2>Vì sao cần framework</h2><p>Sửa DOM bằng tay thì phải nhớ cập nhật mọi chỗ khi dữ liệu đổi. Framework đảo lại: bạn mô tả giao diện theo state, còn nó lo cập nhật DOM. Đoạn dưới là ý tưởng đó thu gọn trong vài dòng.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">createStore</i>(state, render) {
+  <section class="lesson"><h2>Vì sao cần framework</h2><p>Sửa DOM bằng tay thì phải nhớ cập nhật mọi chỗ khi dữ liệu đổi. Framework đảo lại: bạn mô tả giao diện theo state, còn nó lo cập nhật DOM. Đoạn dưới là ý tưởng đó thu gọn trong vài dòng.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">createStore</i>(state, render) {
   <i class="f">render</i>(state);
   <i class="k">return</i> (patch) => {
     state = { ...state, ...patch };
@@ -692,7 +694,7 @@ app.<i class="f">post</i>(<i class="s">"/users"</i>, (req, res) => {
 });
 app.<i class="f">listen</i>(<i class="n">3000</i>);</code></pre></figure></section>
       <h2 class="name" id="chuong-11">Chương 11: Đọc code AI viết</h2>
-<section class="lesson"><h2>forEach không chờ async</h2><p><code>forEach</code> bỏ qua Promise mà callback trả về, nên "done" in ra trước khi việc xong. Cần chờ thì dùng <code>for...of</code> để chạy lần lượt, hoặc <code>Promise.all</code> để chạy cùng lúc.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> save = <i class="k">async</i> (n) => { <i class="k">await</i> <i class="k">null</i>; console.<i class="f">log</i>(<i class="s">"saved"</i>, n); };
+  <section class="lesson"><h2>forEach không chờ async</h2><p><code>forEach</code> bỏ qua Promise mà callback trả về, nên "done" in ra trước khi việc xong. Cần chờ thì dùng <code>for...of</code> để chạy lần lượt, hoặc <code>Promise.all</code> để chạy cùng lúc.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> save = <i class="k">async</i> (n) => { <i class="k">await</i> <i class="k">null</i>; console.<i class="f">log</i>(<i class="s">"saved"</i>, n); };
 [<i class="n">1</i>, <i class="n">2</i>].<i class="f">forEach</i>(<i class="k">async</i> (n) => { <i class="k">await</i> <i class="f">save</i>(n); });
 console.<i class="f">log</i>(<i class="s">"done?"</i>);
 <i class="k">await</i> <i class="k">new</i> <i class="f">Promise</i>((r) => <i class="f">setTimeout</i>(r, <i class="n">10</i>));

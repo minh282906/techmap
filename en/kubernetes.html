@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes (K8s) | Tech map</title>
+  <meta name="description" content="Directs hundreds of containers over many machines and restarts any that fail.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/kubernetes.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/kubernetes.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/kubernetes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Kubernetes (K8s) | Tech map">
+  <meta property="og:description" content="Directs hundreds of containers over many machines and restarts any that fail.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/kubernetes.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00ae8e">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-dong-goi">CI/CD & Containers</a><span aria-current="page">Kubernetes (K8s)</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Kubernetes (K8s)</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/kubernetes/kubernetes-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">クバネティス</p>
+      <p class="lead">Directs hundreds of containers over many machines and restarts any that fail.</p>
+<p class="open-app"><a href="../?lang=en#doc-kubernetes">Open this station on the tech map</a> <a href="../ga/kubernetes.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A control plane holds the desired state and controllers reconcile it continuously. Covers scheduling, self-healing, service discovery, rolling updates and autoscaling. Extended with CRDs and operators.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Kubernetes</a><p>Deployments; Services and outside access; Rolling out and back; Debugging</p></li></ol></section>
+      <section><h2>How it works</h2><p>You declare the desired state in YAML, and the control plane keeps comparing it with reality and correcting it (reconciliation). Cluster state lives in etcd. The scheduler picks a node for each pod, and the kubelet there runs the containers. A Service gives pods a stable address.</p></section>
+      <section><h2>In practice</h2><p>Always set requests, limits and a readiness probe, or traffic may reach pods that aren't ready. Secrets are only base64-encoded by default. Small projects should try Docker Compose or k3s first.</p></section>
+      <section><h2>Example</h2><figure><figcaption>deployment.yaml</figcaption><pre tabindex="0"><code>apiVersion: apps/v1
+kind: <i class="t">Deployment</i>
+metadata:
+  name: web
+spec:
+  replicas: <i class="n">3</i>
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: example/web:<i class="n">1.4.0</i>
+          readinessProbe:
+            httpGet: { path: /healthz, port: <i class="n">8000</i> }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Many services across nodes needing high availability and autoscaling.</dd></div><div><dt>Avoid it when</dt><dd>A few containers on one VPS: Docker Compose is enough.</dd></div><div><dt>Note</dt><dd>Docker Compose: it runs several containers on one host, while Kubernetes orchestrates a whole cluster.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Automatic self-healing and rolling updates</li><li>Horizontal autoscaling</li><li>Standard API on every cloud, extended with CRDs</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>High operational complexity</li><li>Control-plane and staffing overhead</li><li>Networking, RBAC and storage are hard to debug</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Container orchestration</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Technical keywords</dt><dd>pod, deployment, service, ingress/Gateway API, control plane, etcd, kubelet, autoscaling (HPA), rolling update, Helm</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://kubernetes.io" target="_blank" rel="noopener">kubernetes.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>38</b></span><span>YAML</span></a></dd></div><div><dt>Stations based on Kubernetes (K8s)</dt><dd><a href="helm.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>10</b></span><span>Helm</span></a><a href="argocd.html"><span style="--c:#00ae8e" class="code" aria-hidden="true">C<b>15</b></span><span>Argo CD</span></a></dd></div><div><dt>Tools and services</dt><dd><a href="traefik.html"><span style="--c:#ffd400" class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Kubernetes (K8s) when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docker.html"><span class="code" aria-hidden="true">C<b>06</b></span><span>Docker</span></a></th>
+        <td data-l="Pick Kubernetes (K8s) when">You have many nodes and need autoscaling, rolling updates and self-healing</td><td data-l="Pick Docker when">One host and a few services run fine with Compose</td></tr><tr><th scope="row"><a href="podman.html"><span class="code" aria-hidden="true">C<b>07</b></span><span>Podman</span></a></th>
+        <td data-l="Pick Kubernetes (K8s) when">You orchestrate containers across many nodes</td><td data-l="Pick Podman when">You run containers on one machine managed by systemd</td></tr><tr><th scope="row"><a href="proxmox.html"><span class="code" aria-hidden="true">C<b>21</b></span><span>Proxmox VE</span></a></th>
+        <td data-l="Pick Kubernetes (K8s) when">Managing containers across machines</td><td data-l="Pick Proxmox VE when">Managing virtual machines</td></tr><tr><th scope="row"><a href="coolify.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>13</b></span><span>Coolify</span></a></th>
+        <td data-l="Pick Kubernetes (K8s) when">Large systems on many machines</td><td data-l="Pick Coolify when">A few servers and a small team</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Kubernetes</h2>
+  <section class="lesson"><h2>Deployments</h2><p>You declare the desired state and Kubernetes moves the cluster there. <code>requests</code> drive scheduling, and exceeding a memory <code>limit</code> kills the container. Readiness decides when a pod gets traffic.</p><figure><figcaption>Kubernetes (K8s)</figcaption><pre tabindex="0"><code>apiVersion: apps/v1
+kind: <i class="t">Deployment</i>
+metadata: { name: api }
+spec:
+  replicas: <i class="n">3</i>
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/an/shop:<i class="n">1.2.0</i>
+          ports: [{ containerPort: <i class="n">3000</i> }]
+          envFrom: [{ secretRef: { name: api-env } }]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          readinessProbe: { httpGet: { path: /health, port: <i class="n">3000</i> } }</code></pre></figure></section><section class="lesson"><h2>Services and outside access</h2><p>Pod IPs keep changing, so a Service gives a stable address by label. Ingress or the Gateway API brings HTTP in from outside, and needs a controller installed.</p><figure><figcaption>Kubernetes (K8s)</figcaption><pre tabindex="0"><code>apiVersion: v1
+kind: <i class="t">Service</i>
+metadata: { name: api }
+spec:
+  selector: { app: api }
+  ports: [{ port: <i class="n">80</i>, targetPort: <i class="n">3000</i> }]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: api }
+spec:
+  parentRefs: [{ name: <i class="k">public</i> }]
+  hostnames: [shop.example.com]
+  rules: [{ backendRefs: [{ name: api, port: <i class="n">80</i> }] }]</code></pre></figure></section><section class="lesson"><h2>Rolling out and back</h2><p>Preview with <code>diff</code> first. A rollout replaces pods gradually, and you can undo it if something breaks.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl diff -f k8s/
+kubectl apply -f k8s/
+kubectl rollout status deployment/api
+kubectl rollout undo deployment/api
+kubectl scale deployment/api --replicas=<i class="n">5</i></code></pre></figure></section><section class="lesson"><h2>Debugging</h2><p>Start with <code>describe</code>: its Events usually give the reason. For <code>CrashLoopBackOff</code> read the previous run's logs. Secrets are only base64-encoded, which isn't encryption.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>kubectl get pods -l app=api
+kubectl describe pod api-7d9f-x2x
+kubectl logs api-7d9f-x2x --previous
+kubectl exec -it deploy/api <i class="c">-- sh</i>
+kubectl port-forward svc/api <i class="n">8080</i>:<i class="n">80</i>
+kubectl get events --sort-by=.lastTimestamp</code></pre></figure></section>
+      <nav class="turn"><a href="helm.html">Previous station<b>Helm</b></a><a href="github-desktop.html">Next station<b>GitHub Desktop</b></a></nav></div>
+</article>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAProxy | Tech map</title>
+  <meta name="description" content="Shares visitors among many servers, very fast and dependable.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/haproxy.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/ga/haproxy.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/haproxy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="HAProxy | Tech map">
+  <meta property="og:description" content="Shares visitors among many servers, very fast and dependable.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/haproxy.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#ffd400">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-cong-vao">Web server & Reverse proxy</a><span aria-current="page">HAProxy</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>HAProxy</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/haproxy/haproxy-original.svg" alt="" height="64" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エイチエープロキシ</p>
+      <p class="lead">Shares visitors among many servers, very fast and dependable.</p>
+<p class="open-app"><a href="../?lang=en#doc-haproxy">Open this station on the tech map</a> <a href="../ga/haproxy.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An event-driven, multithreaded TCP and HTTP proxy with many balancing algorithms, active health checks, stick tables, ACLs and connection draining.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using HAProxy</a><p>Frontends and backends; TCP load balancing; Monitoring and draining</p></li></ol></section>
+      <section><h2>How it works</h2><p>A frontend accepts connections, ACLs choose a backend, and the backend balances load with algorithms such as roundrobin or leastconn. In tcp mode HAProxy only passes bytes (L4); in http mode it understands headers and paths (L7). Health checks remove failed servers from rotation.</p></section>
+      <section><h2>In practice</h2><p>HAProxy itself can be a single point of failure, so important systems run two with Keepalived. Health checks should call a real endpoint such as /healthz, not just test an open port.</p></section>
+      <section><h2>Example</h2><figure><figcaption>haproxy.cfg</figcaption><pre tabindex="0"><code>frontend web
+    mode http
+    bind :<i class="n">80</i>
+    default_backend app
+backend app
+    mode http
+    balance leastconn
+    option httpchk GET /healthz
+    server app1 <i class="n">10.0.0.11</i>:<i class="n">8000</i> check
+    server app2 <i class="n">10.0.0.12</i>:<i class="n">8000</i> check</code></pre></figure></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Load balancing web clusters, databases and TCP services.</dd></div><div><dt>Avoid it when</dt><dd>One app on one server.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very high throughput and low latency</li><li>Detailed health checks and balancing algorithms</li><li>Stats page and Runtime API</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't serve static files</li><li>Its own configuration syntax</li><li>Service discovery needs extra setup</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>L4/L7 load balancer</dd></div><div><dt>License</dt><dd>GPLv2</dd></div><div><dt>Technical keywords</dt><dd>TCP/HTTP mode, frontend/backend, round robin, leastconn, health check, sticky session, TLS termination, high availability</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.haproxy.org" target="_blank" rel="noopener">www.haproxy.org</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick HAProxy when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="traefik.html"><span class="code" aria-hidden="true">W<b>07</b></span><span>Traefik</span></a></th>
+        <td data-l="Pick HAProxy when">Backends are fixed and you need high throughput and low latency</td><td data-l="Pick Traefik when">The container environment changes constantly</td></tr><tr><th scope="row"><a href="pingora.html"><span class="code" aria-hidden="true">W<b>09</b></span><span>Pingora</span></a></th>
+        <td data-l="Pick HAProxy when">You need a stable load balancer without writing code</td><td data-l="Pick Pingora when">You need code at every stage of the request</td></tr><tr><th scope="row"><a href="envoy.html"><span class="code" aria-hidden="true">W<b>11</b></span><span>Envoy</span></a></th>
+        <td data-l="Pick HAProxy when">You need an edge load balancer with compact configuration</td><td data-l="Pick Envoy when">You run a proxy beside each service and need detailed telemetry</td></tr><tr><th scope="row"><a href="nginx.html"><span class="code" aria-hidden="true">W<b>01</b></span><span>Nginx</span></a></th>
+        <td data-l="Pick HAProxy when">You only balance load and need detailed health checks and statistics</td><td data-l="Pick Nginx when">You serve web content and proxy requests</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using HAProxy</h2>
+  <section class="lesson"><h2>Frontends and backends</h2><p>Frontends accept connections, ACLs pick a backend, and backends balance load and health-check servers.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>defaults
+    mode http
+    timeout connect 5s
+    timeout client 30s
+    timeout server 30s
+frontend web
+    bind :<i class="n">443</i> ssl crt /etc/haproxy/certs/ alpn h2,http/<i class="n">1.1</i>
+    acl is_api path_beg /api
+    use_backend api <i class="k">if</i> is_api
+    default_backend site
+backend api
+    balance leastconn
+    option httpchk GET /health
+    server api1 <i class="n">10.0.0.11</i>:<i class="n">3000</i> check
+    server api2 <i class="n">10.0.0.12</i>:<i class="n">3000</i> check</code></pre></figure></section><section class="lesson"><h2>TCP load balancing</h2><p><code>tcp</code> mode serves databases and other non-HTTP protocols. A <code>backup</code> server takes over only when the main ones fail.</p><figure><figcaption>HAProxy</figcaption><pre tabindex="0"><code>listen postgres
+    bind :<i class="n">5432</i>
+    mode tcp
+    option pgsql-check user haproxy
+    server db1 <i class="n">10.0.0.21</i>:<i class="n">5432</i> check
+    server db2 <i class="n">10.0.0.22</i>:<i class="n">5432</i> check backup</code></pre></figure></section><section class="lesson"><h2>Monitoring and draining</h2><p>Set a server to <code>drain</code> before maintenance so existing connections finish. Commands go through the runtime socket with no reload.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>haproxy -c -f /etc/haproxy/haproxy.cfg
+echo <i class="s">"show stat"</i> | sudo socat stdio /run/haproxy/admin.sock | cut -d, -f1,<i class="n">2</i>,<i class="n">18</i>
+echo <i class="s">"set server api/api1 state drain"</i> | sudo socat stdio /run/haproxy/admin.sock</code></pre></figure></section>
+      <nav class="turn"><a href="traefik.html">Previous station<b>Traefik</b></a><a href="pingora.html">Next station<b>Pingora</b></a></nav></div>
+</article>
+</body>
+</html>
