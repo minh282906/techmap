@@ -271,6 +271,18 @@ const NAVIGATOR = ["App có giao diện, không cần gõ lệnh", "Graphical ap
   ["Anaconda Navigator", "Đi kèm Anaconda, với Miniconda thì phải cài thêm. Tạo environment, cài gói và mở các app như JupyterLab, Spyder, PyCharm, RStudio bằng nút bấm. Anaconda đã xếp tài liệu của nó vào mục cũ (legacy), nhưng vẫn ra bản 2.7.4 tháng 10/2026.", "Comes with Anaconda; with Miniconda you install it yourself. Create environments, install packages and open apps such as JupyterLab, Spyder, PyCharm and RStudio with buttons. Anaconda now files its docs under legacy, though version 2.7.4 came out in October 2026."],
   ["Anaconda Desktop", "App mới hơn Navigator, thêm phần tải và chạy LLM trên máy. Tính tới tháng 12/2026, trang tài liệu báo app này đang chuyển sang Kilo Desktop.", "Newer than Navigator, and adds downloading and running LLMs locally. As of December 2026, its docs say it is moving to Kilo Desktop."]
 ]];
+const SHELLS = ["Cửa sổ khác shell thế nào", "The window and the shell", [
+  ["Windows Terminal", "Cửa sổ: vẽ chữ, nhận phím, có tab và chia ô. Tự nó không hiểu lệnh nào.", "The window: it draws text, takes key presses, and has tabs and split panes. It understands no commands itself."],
+  ["cmd", "Tên đầy đủ là Command Prompt. Đây là shell cũ của Windows, chương trình đọc và chạy lệnh như dir, cd. Mở được trong một tab của Windows Terminal.", "Its full name is Command Prompt. This is the old Windows shell, the program that reads and runs commands such as dir and cd. It can run in a Windows Terminal tab."],
+  ["PowerShell", "Shell mới hơn cmd, viết script mạnh hơn. Cũng chạy trong một tab.", "A newer shell than cmd, with much stronger scripting. It also runs in a tab."],
+  ["Cửa sổ đen cũ", "Tên là Windows Console Host (conhost). Trước khi có Windows Terminal, gõ cmd là nó hiện ra, nên nhiều người tưởng cửa sổ đó chính là cmd.", "It's called Windows Console Host (conhost). Before Windows Terminal it appeared whenever you ran cmd, so many people take that window for cmd itself."]
+]];
+const CONDAPROMPT = ["Anaconda có terminal riêng không", "Does Anaconda have its own terminal", [
+  ["Anaconda Prompt", "Vẫn là cmd, chỉ là lối tắt đã bật sẵn conda. Nhờ vậy gõ conda, python là chạy ngay.", "Still cmd, just a shortcut with conda already activated, so conda and python work straight away."],
+  ["Anaconda PowerShell Prompt", "Giống trên, nhưng chạy PowerShell.", "The same, but running PowerShell."],
+  ["Nút Terminal trong Navigator", "Mở shell của máy với environment bạn chọn đã được bật sẵn.", "Opens your computer's own shell with the environment you picked already activated."],
+  ["Muốn dùng trong Windows Terminal", "Mở Anaconda Prompt, gõ conda init powershell một lần, rồi mở tab PowerShell mới.", "Open Anaconda Prompt, run conda init powershell once, then open a new PowerShell tab."]
+]];
 const ENVS = ["Chọn cách nào cho dự án Python", "Which setup for a Python project", [
   ["venv + pip", "Có sẵn trong Python, nhẹ nhất. Đủ cho phần lớn dự án.", "Comes with Python and is the lightest. Enough for most projects."],
   ["uv", "Tải thêm một công cụ nhỏ, được lockfile, cài nhanh và tự lo phiên bản Python.", "One small extra tool gives you a lockfile, fast installs and Python versions."],
@@ -424,6 +436,7 @@ const SAME_JOB = [
   ]]]
 ];
 const TABLES = {
+  "windows-terminal": [SHELLS], pwsh: [SHELLS],
   "arduino": [["Chọn board nào", "Choosing a board", [
     ["Arduino UNO", "Học từ đầu, cắm thử cảm biến, không cần mạng.", "Starting out, trying sensors, no network needed."],
     ["ESP32", "Cần Wi-Fi hoặc Bluetooth, chạy pin.", "Wi-Fi or Bluetooth, running on battery."],
@@ -847,7 +860,7 @@ const TABLES = {
   "alibaba-cloud": CLOUDS,
   "oracle-cloud": CLOUDS,
   "ibm-cloud": CLOUDS,
-  anaconda: [CONDAS, NAVIGATOR, ENVS],
+  anaconda: [CONDAS, NAVIGATOR, CONDAPROMPT, ENVS],
   miniconda: [CONDAS, NAVIGATOR, ENVS],
   venv: [ENVS],
   jupyter: [NOTEBOOKS],
@@ -857,7 +870,7 @@ const TABLES = {
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
   websocket: [APIS],
-  conda: [CONDAS, ENVS],
+  conda: [CONDAS, CONDAPROMPT, ENVS],
   json: FORMATS,
   yaml: FORMATS,
   svg: [["Chọn định dạng ảnh nào","Which image format to choose",[["SVG","Icon, logo, biểu đồ, sơ đồ. Phóng to không vỡ, sửa được bằng code. Không hợp với ảnh chụp.","Icons, logos, charts and diagrams. Never blurs and can be edited as code. Not for photos."],["PNG","Ảnh chụp màn hình, ảnh có chữ hoặc cần nền trong suốt. Nén không mất chi tiết nên ảnh chụp sẽ rất nặng.","Screenshots, images with text or a transparent background. Lossless, so photos get very large."],["JPEG (.jpg, .jpeg)","Ảnh chụp cần mở được ở mọi nơi. Không có nền trong suốt, lưu đi lưu lại nhiều lần thì xấu dần. Hai đuôi file là một định dạng.","Photos that must open everywhere. No transparency, and quality drops each time it is saved again. Both file extensions are the same format."],["WebP","Lựa chọn mặc định hợp lý cho ảnh trên web: thường nhẹ hơn JPEG và PNG, có nền trong suốt và ảnh động.","A sensible default for images on the web: usually smaller than JPEG and PNG, with transparency and animation."],["AVIF","Thường nhẹ hơn WebP ở cùng chất lượng, nhưng nén lâu hơn và ít phần mềm mở được hơn. Nên kèm bản WebP hoặc JPEG dự phòng.","Often smaller than WebP at the same quality, but slower to encode and opened by fewer programs. Provide a WebP or JPEG fallback."],["GIF","Ảnh động ngắn mở được ở mọi nơi. Mỗi khung chỉ có 256 màu và file nặng, nên trên web thường thay bằng WebP động hoặc video MP4.","Short animations that play everywhere. Each frame has only 256 colours and files are large, so on the web animated WebP or MP4 video usually replaces it."]]]],
@@ -921,6 +934,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
   "An toàn thông tin": "Information security", "An ninh mạng": "Cybersecurity", "Mũ trắng": "White hat", "Mũ đen": "Black hat", "Khi chọn": "How to choose",
   "Mới học, máy nào cũng được": "Learning, on any computer", "Windows, cần desktop Linux mượt": "Windows, smooth Linux desktop", "Windows Pro, chạy nền, viết script": "Windows Pro, background or scripted", "Windows, chỉ cần gõ lệnh Linux": "Windows, Linux commands only", "Mac, cần Windows": "Mac, needs Windows", "Một máy để riêng làm server": "A spare machine as a server", "Cả nhóm cần máy ảo giống nhau": "A team needing identical machines",
