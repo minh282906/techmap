@@ -190,6 +190,7 @@ function stationView(s, t) {
     <p class="famous"><span>${ui.famous}</span>${t.pros[0]}</p>
     <p>${t.what}</p>
     <p><a class="read-more" href="#doc-${t.id}">${ui.read} ${t.name}</a></p>
+    ${BRIEF[t.id] ? `<section class="family"><h3>${say(BRIEF[t.id][0], BRIEF[t.id][1])}</h3><dl>${BRIEF[t.id][2].map(([vi, en, v, e]) => row(say(vi, en), say(v, e))).join("")}</dl></section>` : ""}
     ${FAMILY[t.id] ? `<section class="family"><h3>${ui.family}</h3>${family(t)}</section>` : ""}
     <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>
     <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>

@@ -277,6 +277,17 @@ const LOWLEVEL = ["Assembly và WebAssembly khác gì nhau", "Assembly versus We
   ["Quyền", "Assembly làm được mọi thứ hệ điều hành cho phép. WebAssembly bị nhốt trong sandbox, chỉ gọi được hàm bên ngoài đưa vào.", "Assembly can do anything the operating system allows. WebAssembly sits in a sandbox and can only call functions it is given."],
   ["Ai viết", "Assembly vẫn có người viết tay ở kernel, codec, mã hóa. WebAssembly gần như luôn do compiler sinh ra.", "People still write assembly by hand for kernels, codecs and cryptography. WebAssembly is almost always produced by a compiler."]
 ]];
+// Bảng ngắn hiện ngay trên trang ga. Bản đầy đủ nằm ở TABLES, trong trang đọc kỹ.
+const BRIEF = {
+  "claude-code": ["Chạy ở đâu", "Where it runs", [
+    ["Terminal, IDE, desktop", "Terminal, IDE, desktop", "Trên máy bạn, thấy mọi file trong thư mục đang mở.", "On your machine, seeing every file in the open folder."],
+    ["Web, claude.ai/code", "Web, claude.ai/code", "Trên cloud, lấy code từ GitHub. Không thấy file trên máy bạn, nhưng tắt máy vẫn chạy.", "In the cloud, with code from GitHub. It can't see your local files, but keeps going when your computer is off."]
+  ]],
+  codex: ["Chạy ở đâu", "Where it runs", [
+    ["CLI, IDE, app ChatGPT", "CLI, IDE, ChatGPT app", "Trên máy bạn, trong thư mục đang mở.", "On your machine, in the open folder."],
+    ["Codex Cloud", "Codex Cloud", "Trên cloud, lấy code từ GitHub, GitLab. Không thấy file trên máy bạn, nhưng tắt máy vẫn chạy.", "In the cloud, with code from GitHub or GitLab. It can't see your local files, but keeps going when your computer is off."]
+  ]]
+};
 const TABLES = {
   aistudio: [["Các loại model thử được", "Models you can try", [
     ["Gemini", "Hỏi đáp, viết code, đọc ảnh và tài liệu: Carbon, Neon, Helium, Hydrogen.", "Chat, code, reading images and documents: Carbon, Neon, Helium, Hydrogen."],
@@ -292,6 +303,21 @@ const TABLES = {
     ["Claude Console", "Trang của Anthropic: thử prompt, lấy key cho Claude API.", "Anthropic's page: try prompts and get keys for the Claude API."],
     ["OpenAI Platform", "Có Playground để thử model GPT, lấy key cho OpenAI API.", "Has a Playground for GPT models, and keys for the OpenAI API."],
     ["xAI Console", "Lấy key và thử model Grok.", "Keys and a place to try Grok models."]
+  ]]],
+  // Theo code.claude.com/docs và learn.chatgpt.com, tháng 1/2027.
+  "claude-code": [["Claude Code chạy ở đâu", "Where Claude Code runs", [
+    ["Terminal, VS Code, JetBrains", "Trên máy bạn. Thấy thư mục đang mở, kể cả phần chưa commit, và dùng được công cụ đã cài.", "On your machine. It sees the open folder, uncommitted work included, and uses the tools you have installed."],
+    ["Claude Desktop", "Chọn Local thì chạy trên máy bạn, chọn Cloud thì chạy trên máy ảo, hoặc nối máy khác qua SSH.", "Choose Local to run on your machine, Cloud for a virtual machine, or connect to another machine over SSH."],
+    ["Web, claude.ai/code", "Trên máy ảo cloud, lấy code từ GitHub. Không thấy file chỉ có trên máy bạn. Tắt máy thì việc vẫn chạy tiếp.", "On a cloud virtual machine, with code from GitHub. It can't see files that exist only on your machine. Work continues after you shut down."],
+    ["App điện thoại", "Giao và theo dõi phiên cloud, hoặc điều khiển phiên trên máy bạn bằng Remote Control.", "Starts and follows cloud sessions, or steers a session on your machine through Remote Control."],
+    ["Remote Control", "Mở trên web hay điện thoại nhưng code vẫn chạy ở máy bạn, nên máy phải bật.", "Opened from the web or a phone, yet the code still runs on your machine, which must stay on."],
+    ["Mang việc qua lại", "Gõ claude --cloud kèm lời giao việc để mở phiên mới trên cloud. Muốn kéo phiên cloud về terminal thì gõ claude --teleport.", "Type claude --cloud with a task to start a new session in the cloud. To bring a cloud session into your terminal, type claude --teleport."]
+  ]]],
+  codex: [["Codex chạy ở đâu", "Where Codex runs", [
+    ["Codex CLI, extension IDE", "Trên máy bạn, trong thư mục đang mở, có sandbox giới hạn quyền.", "On your machine, in the open folder, with a sandbox limiting what it may touch."],
+    ["App ChatGPT trên máy tính", "Chọn Codex rồi chọn nơi làm việc: thư mục trên máy, hoặc Cloud.", "Choose Codex, then where to work: a folder on your machine, or Cloud."],
+    ["Codex Cloud trên web, điện thoại", "Trong môi trường riêng trên cloud, lấy repo từ GitHub hoặc GitLab. Không thấy file chỉ có trên máy bạn. Máy tắt thì việc vẫn chạy tiếp.", "In its own cloud environment, with repos from GitHub or GitLab. It can't see files that exist only on your machine. Work continues while your computer is off."],
+    ["Nên chọn", "Cần file, database hay app trên máy thì chạy local. Việc dài, chạy nhiều việc một lúc thì đưa lên cloud.", "Run locally when you need files, a database or apps on your machine. Use the cloud for long tasks or several at once."]
   ]]],
   // Giấy phép lấy theo trang model trên Hugging Face, phần còn lại theo trang của hãng, tháng 1/2027.
   comfyui: [["Model tạo ảnh, video tải về chạy trên máy được", "Image and video models you can run yourself", [
@@ -702,6 +728,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "App điện thoại": "Phone app", "Mang việc qua lại": "Moving work across", "Codex CLI, extension IDE": "Codex CLI, IDE extension", "App ChatGPT trên máy tính": "ChatGPT desktop app", "Codex Cloud trên web, điện thoại": "Codex Cloud on web and phone", "Nên chọn": "Which to choose",
   "Kích thước": "Size", "Kết nối": "Connection", "Khi nào thấy rõ": "When it shows", "Khi nào không đáng kể": "When it barely matters", "Cái giá": "The price",
   "Dùng chung với JavaScript": "Shared with JavaScript",
   "Điểm chung": "In common", ".NET 5 trở đi": ".NET 5 and later",
