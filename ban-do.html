@@ -407,6 +407,8 @@ view.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role=
   ${Object.entries(SHUT).map(shutStation).join("")}</svg>`;
 
 const svg = view.firstElementChild;
+// Khung phải ôm trọn mọi thứ đã vẽ: ga mới thêm ra ngoài rìa thì khung tự nới, không bị cắt.
+{ const b = svg.getBBox(), M = 40, x0 = Math.min(HOME[0], b.x - M), y0 = Math.min(HOME[1], b.y - M); HOME.splice(0, 4, x0, y0, Math.max(HOME[0] + HOME[2], b.x + b.width + M) - x0, Math.max(HOME[1] + HOME[3], b.y + b.height + M) - y0); box.splice(0, 4, ...HOME); svg.setAttribute("viewBox", box); }
 let zoom = 1;
 // Phóng to thu nhỏ quanh điểm (x, y) trên màn hình: chỗ đang nằm dưới ngón tay đứng yên. Không cho điểm thì lấy giữa khung.
 const whole = () => Math.min(view.offsetWidth / box[2], (view.offsetHeight - 4) / box[3]);
