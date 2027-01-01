@@ -710,7 +710,7 @@ const VERSUS = {
 };
 
 // Quan hệ một chiều giữa các ga, khai báo một lần ở ga bên trái, hiện ở cả hai ga trong mục "Ga liên quan".
-// lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. tool: phục vụ cho cái gì.
+// lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. cloud: là dịch vụ của cloud nào. tool: phục vụ cho cái gì.
 const LINKS = {
   lang: {
     "cargo": "rust", "composer": "php", "nuget": "csharp dotnet", "bundler": "ruby", "swiftpm": "swift", "vcpkg": "cpp c",
@@ -748,6 +748,7 @@ const LINKS = {
     "github": "git", "gitlab": "git", "bitbucket": "git", "gitbucket": "git", "helm": "kubernetes", "orbstack": "docker", "supabase": "postgresql", "firebase": "gcp", "heroku": "aws",
     "debian": "linux", "redhat": "linux", "arch": "linux", "nixos": "linux", "kali": "debian", "android": "linux"
   },
+  cloud: { "dynamodb": "aws", "bigquery": "gcp" },
   tool: {
     "mcp": "claude-code claude-desktop chatgpt cursor",
     "wsl": "windows linux", "windows-terminal": "windows", "chocolatey": "windows", "flatpak": "linux",
@@ -756,6 +757,32 @@ const LINKS = {
     "swiftui": "ios macos", "jetpack-compose": "android", "flutter": "android ios windows macos linux", "electron": "windows macos linux", "tauri": "windows macos linux android ios", "qt": "windows macos linux", "react-native": "android ios", "expo": "android ios", "google-play": "android", "f-droid": "android", "app-store": "ios macos", "microsoft-store": "windows", "chrome-web-store": "chrome", "apt": "debian", "winget": "windows", "homebrew": "macos linux",
     "github-actions": "github", "github-pages": "github", "copilot": "github", "redux": "react", "zustand": "react", "tanstack-query": "react vue svelte solidjs angular", "prisma": "nodejs", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
   }
+};
+
+// Hãng đang sở hữu hoặc trực tiếp làm ra các ga này, tháng 1/2027. Hiện ở trang "Đọc kỹ".
+// Dự án đã giao cho quỹ độc lập thì không tính: React, PyTorch, Kubernetes, gRPC, MCP.
+const MAKERS = {
+  "Amazon": "aws dynamodb kiro",
+  "Google": "gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
+  "Microsoft": "windows azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli",
+  "Apple": "macos ios swift swiftui swiftpm xcode app-store safari",
+  "Meta": "llama muse-glimmer muse muse-agent",
+  "OpenAI": "chatgpt codex openai-api gpt-oss dots",
+  "Anthropic": "claude-desktop claude-code claude-api claude-duet bun",
+  "xAI": "grok grok-api grok-bot",
+  "Alibaba": "alibaba-cloud model-studio qwen qwen-code",
+  "Adobe": "photoshop illustrator xd",
+  "Autodesk": "maya 3dsmax",
+  "NVIDIA": "cuda cudnn tensorrt",
+  "Oracle": "oracle-cloud oracle-db mysql java virtualbox",
+  "IBM": "ibm-cloud redhat ansible terraform vault",
+  "JetBrains": "jetbrains kotlin ktor kmp",
+  "Vercel": "vercel nextjs turborepo v0 ai-sdk",
+  "Cloudflare": "cloudflare pingora astro",
+  "Grafana Labs": "grafana loki k6",
+  "Anaconda": "anaconda miniconda",
+  "Snowflake": "snowflake streamlit",
+  "Hugging Face": "huggingface gradio"
 };
 
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
