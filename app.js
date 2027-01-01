@@ -253,7 +253,8 @@ function versusTable(s, t, to = "doc-", together = false) {
     </table>` : "";
 }
 // Cùng một việc thì mỗi công cụ gõ lệnh gì. Cột của ga đang mở được tô đậm.
-function sameJob(tools, rows, mine) {
+function sameJob(names, rows, mine) {
+  const tools = names.map((n) => Array.isArray(n) ? say(...n) : n);
   // Mỗi từ trong lệnh nằm trọn một dòng, để cờ như --allow-net không bị ngắt giữa chừng.
   const cell = (x) => md(Array.isArray(x) ? say(...x) : x).replace(/<code>(.*?)<\/code>/g, (_, c) => `<code>${c.split(" ").map((w) => `<span>${w}</span>`).join(" ")}</code>`);
   return `<table class="jobs">

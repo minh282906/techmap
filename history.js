@@ -285,21 +285,6 @@ const FORMATS = [
     ["Protocol Buffers", "Dạng nhị phân có khai báo kiểu trước, nhỏ và nhanh hơn JSON. gRPC dùng cái này.", "A binary format with types declared up front, smaller and faster than JSON. Used by gRPC."]
   ]]
 ];
-const INSTALLERS = ["Ngôn ngữ nào cài thư viện bằng gì", "Which language uses which tool", [
-  ["Python", "pip, uv, conda. Poetry cũng phổ biến, quản lý cả dự án và môi trường ảo.", "pip, uv and conda. Poetry is popular too, managing the project and its virtual environment."],
-  ["JavaScript, TypeScript", "npm, pnpm, Yarn, Bun.", "npm, pnpm, Yarn and Bun."],
-  ["Java, Kotlin, Scala", "Maven, Gradle. Scala còn có sbt.", "Maven and Gradle. Scala also has sbt."],
-  ["Rust", "Cargo, đi kèm Rust.", "Cargo, included with Rust."],
-  ["Go", "go get, go mod, có sẵn trong Go.", "go get and go mod, built into Go."],
-  ["PHP", "Composer.", "Composer."],
-  ["C#, F#", "NuGet, qua lệnh dotnet.", "NuGet, through the dotnet command."],
-  ["Ruby", "Bundler, RubyGems.", "Bundler and RubyGems."],
-  ["Swift", "Swift Package Manager. Dự án cũ dùng CocoaPods.", "Swift Package Manager. Older projects use CocoaPods."],
-  ["Dart, Flutter", "dart pub, flutter pub, có sẵn.", "dart pub and flutter pub, built in."],
-  ["C, C++", "vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.", "vcpkg, Conan or the operating system's packages. There is no official tool."],
-  ["Elixir, Erlang", "Mix và Rebar3, lấy gói từ Hex.", "Mix and Rebar3, with packages from Hex."],
-  ["Perl, Lua, R", "Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.", "Perl uses CPAN, Lua uses LuaRocks, R uses CRAN."]
-]];
 const MACHINES = ["Chọn phần mềm máy ảo nào", "Which virtual machine software", [
   ["Mới học, máy nào cũng được", "VirtualBox. Miễn phí, mã nguồn mở, nhiều bài hướng dẫn.", "VirtualBox. Free, open source and well covered by tutorials."],
   ["Windows, cần desktop Linux mượt", "VMware Workstation.", "VMware Workstation."],
@@ -363,6 +348,22 @@ const SAME_JOB = [
     [["Cập nhật tất cả", "Update everything"], ["`sudo apt update`, rồi `sudo apt upgrade`", "`sudo apt update`, then `sudo apt upgrade`"], "`brew upgrade`", "`winget upgrade --all`", "`choco upgrade all`"],
     [["Gỡ", "Uninstall"], "`sudo apt remove git`", "`brew uninstall git`", "`winget uninstall Git.Git`", "`choco uninstall git`"],
     [["Xem đã cài gì", "List what is installed"], "`apt list --installed`", "`brew list`", "`winget list`", "`choco list`"]
+  ]]],
+  [["cargo", "composer", "nuget", "bundler", "swiftpm", "vcpkg", "npm", "pip", "uv", "conda", "maven", "gradle"], ["Ngôn ngữ nào cài thư viện bằng gì, tải từ đâu", "Which tool each language uses, and where packages come from", [["Công cụ", "Tool"], ["Tải từ", "Downloads from"]], [
+    [["Python", "Python"], "pip, uv, Poetry", "PyPI"],
+    [["Python, khoa học dữ liệu", "Python for data science"], "conda", ["Kho của Anaconda, conda-forge", "Anaconda's own store, conda-forge"]],
+    [["JavaScript, TypeScript", "JavaScript, TypeScript"], "npm, pnpm, Yarn, Bun", "npm registry"],
+    [["Java, Kotlin, Scala", "Java, Kotlin, Scala"], ["Maven, Gradle. Scala còn có sbt", "Maven, Gradle. Scala also has sbt"], ["Maven Central. Thư viện Android ở kho riêng của Google", "Maven Central. Android libraries are in Google's own store"]],
+    [["Rust", "Rust"], ["Cargo, đi kèm Rust", "Cargo, included with Rust"], "crates.io"],
+    [["Go", "Go"], ["`go get`, có sẵn trong Go", "`go get`, built into Go"], ["Thẳng từ repo chứa code, thường qua proxy.golang.org", "Straight from the code's repo, usually through proxy.golang.org"]],
+    [["PHP", "PHP"], "Composer", "Packagist"],
+    [["C#, F#", "C#, F#"], ["NuGet, qua lệnh `dotnet`", "NuGet, through the `dotnet` command"], "nuget.org"],
+    [["Ruby", "Ruby"], ["Bundler, lệnh `gem`", "Bundler, the `gem` command"], "RubyGems.org"],
+    [["Swift", "Swift"], "Swift Package Manager", ["Thẳng từ repo Git của thư viện", "Straight from the library's Git repo"]],
+    [["Dart, Flutter", "Dart, Flutter"], ["`dart pub`, `flutter pub`, có sẵn", "`dart pub`, `flutter pub`, built in"], "pub.dev"],
+    [["C, C++", "C, C++"], ["vcpkg, Conan, hoặc gói của hệ điều hành", "vcpkg, Conan or the operating system's packages"], ["Conan có ConanCenter. vcpkg tải mã nguồn về rồi build", "Conan has ConanCenter. vcpkg downloads source code and builds it"]],
+    [["Elixir, Erlang", "Elixir, Erlang"], "Mix, Rebar3", "Hex"],
+    [["Perl, Lua, R", "Perl, Lua, R"], ["`cpan`, `luarocks`, `install.packages()`", "`cpan`, `luarocks`, `install.packages()`"], ["CPAN, LuaRocks, CRAN", "CPAN, LuaRocks, CRAN"]]
   ]]]
 ];
 const TABLES = {
@@ -750,7 +751,6 @@ const TABLES = {
   jupyter: [NOTEBOOKS],
   colab: [NOTEBOOKS],
   virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
-  cargo: [INSTALLERS], composer: [INSTALLERS], nuget: [INSTALLERS], bundler: [INSTALLERS], swiftpm: [INSTALLERS], vcpkg: [INSTALLERS], npm: [INSTALLERS],
   rest: [APIS, GRPC_REST],
   grpc: [GRPC_REST, APIS],
   graphql: [APIS],
