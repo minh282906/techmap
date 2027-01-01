@@ -109,7 +109,7 @@ const fits = ([, , only], id) => !only || (only[0] === "-" ? !only.slice(1).spli
 const meaning = (word, id) => (MEANING.get(word) || MEANING.get(word.toLowerCase()) || []).find((m) => fits(m, id) && say(m[0], m[1]));
 function explain(root, id) {
   const seen = new Set(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
-  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest("a, button, code, pre, h1, h2, nav, .kana, .stops")) nodes.push(walk.currentNode);
+  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest("a, button, .term, code, pre, h1, h2, nav, .kana, .stops")) nodes.push(walk.currentNode);
   for (const node of nodes) {
     const parts = [];
     let at = 0;
@@ -117,8 +117,9 @@ function explain(root, id) {
       const found = meaning(m[0], id);
       if (!found || seen.has(found)) continue;
       seen.add(found);
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "term"; b.textContent = m[0]; b.meaning = found;
+      // Dùng dfn chứ không dùng button: trình duyệt cho xuống dòng ngay sau button, làm dấu chấm, dấu phẩy rơi xuống dòng riêng.
+      const b = document.createElement("dfn");
+      b.role = "button"; b.tabIndex = 0; b.className = "term"; b.textContent = m[0]; b.meaning = found;
       parts.push(node.data.slice(at, m.index), b);
       at = m.index + m[0].length;
     }
@@ -126,6 +127,7 @@ function explain(root, id) {
   }
 }
 let asked = null;
+document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".term")) { e.preventDefault(); e.target.click(); } });
 const hideTip = () => { if ($("tip").matches(":popover-open")) $("tip").hidePopover(); };
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.(".term"), tip = $("tip");
