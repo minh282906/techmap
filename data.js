@@ -1795,11 +1795,13 @@ const STAGES = [
           ["Chậm khi nhiều host", "Logic phức tạp trong YAML khó đọc"],
           "Cấu hình VPS, triển khai app, vá lỗi hàng loạt.", "Tạo tài nguyên cloud: Terraform.", "https://docs.ansible.com")
       ]],
-      ["Secret, máy ảo", [
+      ["Secret", [
         T("vault", "HashiCorp Vault", "Két giữ mật khẩu, khóa API cho hệ thống", "App hỏi Vault để lấy secret, Vault kiểm tra quyền và ghi lại ai đã lấy. Tạo được mật khẩu database dùng tạm, hết giờ tự hủy.",
           ["Secret nằm một chỗ, có nhật ký", "Mật khẩu tạm, lộ cũng ít hại", "Mã hóa hộ dữ liệu của app"],
           ["Vận hành khó, hỏng là mọi app dừng", "Quá lớn cho dự án nhỏ"],
-          "Công ty nhiều service, yêu cầu bảo mật cao.", "Dự án nhỏ: secret của GitHub Actions, của nơi hosting.", "https://developer.hashicorp.com/vault/docs", "Từ bản 1.15 dùng giấy phép BSL. OpenBao là bản mã nguồn mở tách ra."),
+          "Công ty nhiều service, yêu cầu bảo mật cao.", "Dự án nhỏ: secret của GitHub Actions, của nơi hosting.", "https://developer.hashicorp.com/vault/docs", "Từ bản 1.15 dùng giấy phép BSL. OpenBao là bản mã nguồn mở tách ra.")
+      ]],
+      ["Máy ảo", [
         T("virtualbox", "VirtualBox", "Chạy một hệ điều hành khác trong cửa sổ", "Của Oracle, miễn phí. Cài Linux trong Windows, thử phần mềm lạ, học mạng mà không ảnh hưởng máy thật. Chụp lại trạng thái (snapshot), hỏng thì quay về.",
           ["Miễn phí, chạy trên Windows, Linux, macOS", "Snapshot quay lại trong vài giây", "Dễ dùng cho người mới"],
           ["Đồ họa chậm, không hợp chơi game", "Tốn RAM, ổ cứng"],
@@ -1807,7 +1809,23 @@ const STAGES = [
         T("proxmox", "Proxmox VE", "Biến một máy thành nhiều server ảo", "Hệ điều hành cài thẳng lên server, quản lý máy ảo và container qua trang web. Nhiều máy gộp thành cụm, chuyển máy ảo qua lại khi đang chạy.",
           ["Miễn phí, đủ tính năng", "Quản lý qua trình duyệt", "Sao lưu, snapshot, cụm có sẵn"],
           ["Chiếm cả máy, không cài chung với Windows", "Cần hiểu mạng và ổ đĩa"],
-          "Server ở nhà (homelab), công ty tự giữ máy chủ.", "Chỉ thử một máy ảo trên laptop: VirtualBox.", "https://pve.proxmox.com/pve-docs/", "Nhiều nơi chuyển sang đây sau khi VMware đổi cách tính phí năm 2024.")
+          "Server ở nhà (homelab), công ty tự giữ máy chủ.", "Chỉ thử một máy ảo trên laptop: VirtualBox.", "https://pve.proxmox.com/pve-docs/", "Nhiều nơi chuyển sang đây sau khi VMware đổi cách tính phí năm 2024."),
+        T("vmware", "VMware Workstation", "Máy ảo cho Windows và Linux, bản Mac là Fusion", "Cùng việc với VirtualBox nhưng đồ họa mượt hơn và có nhiều tính năng mạng. Miễn phí cho mọi người từ cuối 2024, kể cả dùng trong công ty. Bản cho máy Mac tên là VMware Fusion.",
+          ["Đồ họa 3D tốt hơn VirtualBox", "Miễn phí cả khi dùng cho công việc", "Snapshot chia nhánh, nhân bản máy ảo"],
+          ["Tải về phải có tài khoản Broadcom", "Mã nguồn đóng, bản miễn phí không có hỗ trợ"],
+          "Cần desktop ảo mượt, lab mạng nhiều máy.", "Muốn mã nguồn mở: VirtualBox, QEMU/KVM. Server chạy cả ngày: Proxmox VE.", "https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors.html", "VMware ESXi, vSphere là dòng khác, cài thẳng lên server và tính phí."),
+        T("hyper-v", "Hyper-V", "Máy ảo có sẵn trong Windows", "Của Microsoft, có trong Windows Pro, Enterprise và Windows Server, chỉ cần bật lên. Nó nằm dưới cả Windows nên chạy nhanh. WSL 2 cũng dùng nền này.",
+          ["Có sẵn, không phải tải", "Tự động hóa tốt bằng PowerShell", "Dùng được cho server thật"],
+          ["Windows Home không cài được", "Kém tiện cho desktop Linux: đồ họa, âm thanh, USB"],
+          "Thử Windows Server, máy ảo chạy nền trên Windows.", "Chỉ cần lệnh Linux: WSL. Cần desktop Linux mượt: VMware Workstation.", "https://learn.microsoft.com/windows-server/virtualization/hyper-v/", "Bật Hyper-V có thể làm VirtualBox, VMware chạy chậm hơn."),
+        T("qemu", "QEMU/KVM", "Máy ảo của Linux, nền của nhiều cloud", "KVM là phần trong nhân Linux giúp máy ảo chạy nhanh, QEMU giả lập phần cứng còn lại. Hai thứ đi với nhau thành nền của Proxmox VE và rất nhiều VPS. QEMU còn giả lập được chip khác loại.",
+          ["Mã nguồn mở, có sẵn trong Linux", "Tốc độ gần máy thật khi có KVM", "Giả lập cả ARM, RISC-V trên máy x86"],
+          ["Gõ lệnh dài, khó cho người mới", "Giả lập chip khác loại thì chậm"],
+          "Máy ảo trên Linux, server, thử phần mềm cho chip khác.", "Mới học trên Windows: VirtualBox.", "https://www.qemu.org/docs/master/", "virt-manager là giao diện cửa sổ trên Linux. UTM là app dựa trên QEMU cho máy Mac."),
+        T("parallels", "Parallels Desktop", "Chạy Windows trên máy Mac", "App trả phí cho macOS. Tự tải và cài Windows 11 bản Arm, rồi mở app Windows ngay cạnh app Mac. Microsoft cho phép chính thức chạy Windows trên Mac chip Apple theo cách này.",
+          ["Cài Windows gần như chỉ cần bấm", "App Windows nằm lẫn với app Mac", "Đồ họa nhanh"],
+          ["Trả phí theo năm, license Windows mua riêng", "Chỉ có trên macOS"],
+          "Dùng Mac mà cần app hoặc thử web trên Windows.", "Chỉ cần Linux trên Mac: UTM miễn phí, hoặc OrbStack.", "https://docs.parallels.com/")
       ]]
     ]
   },

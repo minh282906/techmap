@@ -142,6 +142,10 @@ const HISTORY = {
   bundler: ["Bản 1.0 ra năm 2010. Từ Ruby 2.6 (2018) được cài kèm Ruby. Cuối năm 2025 nhảy từ bản 2.7 lên 4.0 để cùng số với RubyGems.", "Version 1.0 came out in 2010, and it has shipped with Ruby since 2.6 (2018). In late 2025 it jumped from 2.7 to 4.0 to match RubyGems."],
   swiftpm: ["Ra cùng lúc Swift mở mã nguồn cuối năm 2015, có trong Xcode từ bản 11 (2019). CocoaPods ra trước, từ năm 2011, và là cách chính suốt nhiều năm.", "Released when Swift was open-sourced in late 2015 and built into Xcode since version 11 (2019). CocoaPods came earlier, in 2011, and was the main way for many years."],
   vcpkg: ["Microsoft ra mắt năm 2016 cho Windows, năm 2018 thêm Linux và macOS.", "Microsoft launched it for Windows in 2016 and added Linux and macOS in 2018."],
+  vmware: ["Công ty VMware lập năm 1998, ra Workstation năm 1999, một trong những phần mềm đầu tiên chạy được máy ảo mượt trên PC thường. Broadcom mua lại cuối 2023. Tháng 11/2024 Workstation và Fusion thành miễn phí cho tất cả.", "VMware was founded in 1998 and released Workstation in 1999, among the first products to run virtual machines well on ordinary PCs. Broadcom bought the company in late 2023. In November 2024 Workstation and Fusion became free for everyone."],
+  "hyper-v": ["Ra mắt năm 2008 cùng Windows Server 2008, tới Windows 8 (2012) thì có trên máy cá nhân.", "Released in 2008 with Windows Server 2008, and brought to personal computers with Windows 8 in 2012."],
+  qemu: ["Fabrice Bellard, cũng là người tạo FFmpeg, viết QEMU năm 2003. KVM do công ty Qumranet làm, vào nhân Linux đầu năm 2007.", "Fabrice Bellard, who also created FFmpeg, wrote QEMU in 2003. KVM came from the company Qumranet and joined the Linux kernel in early 2007."],
+  parallels: ["Ra mắt năm 2006, ngay khi Apple chuyển Mac sang chip Intel. Bản cho Mac chip Apple ra năm 2021.", "Launched in 2006, just as Apple moved Macs to Intel chips. The version for Apple silicon arrived in 2021."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -291,6 +295,16 @@ const INSTALLERS = ["Ngôn ngữ nào cài thư viện bằng gì", "Which langu
   ["C, C++", "vcpkg, Conan, hoặc gói của hệ điều hành. Không có công cụ chính thức.", "vcpkg, Conan or the operating system's packages. There is no official tool."],
   ["Elixir, Erlang", "Mix và Rebar3, lấy gói từ Hex.", "Mix and Rebar3, with packages from Hex."],
   ["Perl, Lua, R", "Perl dùng CPAN, Lua dùng LuaRocks, R dùng CRAN.", "Perl uses CPAN, Lua uses LuaRocks, R uses CRAN."]
+]];
+const MACHINES = ["Chọn phần mềm máy ảo nào", "Which virtual machine software", [
+  ["Mới học, máy nào cũng được", "VirtualBox. Miễn phí, mã nguồn mở, nhiều bài hướng dẫn.", "VirtualBox. Free, open source and well covered by tutorials."],
+  ["Windows, cần desktop Linux mượt", "VMware Workstation.", "VMware Workstation."],
+  ["Windows Pro, chạy nền, viết script", "Hyper-V, có sẵn.", "Hyper-V, already included."],
+  ["Windows, chỉ cần gõ lệnh Linux", "WSL, nhẹ hơn cả máy ảo đầy đủ.", "WSL, lighter than a full virtual machine."],
+  ["Linux", "QEMU/KVM, mở bằng virt-manager.", "QEMU/KVM, opened with virt-manager."],
+  ["Mac, cần Windows", "Parallels Desktop trả phí. VMware Fusion, UTM miễn phí.", "Parallels Desktop, paid. VMware Fusion and UTM are free."],
+  ["Một máy để riêng làm server", "Proxmox VE.", "Proxmox VE."],
+  ["Cả nhóm cần máy ảo giống nhau", "Vagrant: viết cấu hình vào một file, gõ vagrant up để dựng. Nay nhiều nơi thay bằng Docker.", "Vagrant: put the setup in one file and type vagrant up. Many teams now use Docker instead."]
 ]];
 const LOWLEVEL = ["Assembly và WebAssembly khác gì nhau", "Assembly versus WebAssembly", [
   ["Bản chất", "Assembly là ngôn ngữ dạng chữ, assembler dịch sang mã máy. WebAssembly là định dạng nhị phân, dạng chữ của nó gọi là WAT.", "Assembly is a text language that an assembler turns into machine code. WebAssembly is a binary format; its text form is called WAT."],
@@ -731,6 +745,7 @@ const TABLES = {
   venv: [ENVS],
   jupyter: [NOTEBOOKS],
   colab: [NOTEBOOKS],
+  virtualbox: [MACHINES], proxmox: [MACHINES], vmware: [MACHINES], "hyper-v": [MACHINES], qemu: [MACHINES], parallels: [MACHINES],
   cargo: [INSTALLERS], composer: [INSTALLERS], nuget: [INSTALLERS], bundler: [INSTALLERS], swiftpm: [INSTALLERS], vcpkg: [INSTALLERS], npm: [INSTALLERS],
   rest: [APIS, GRPC_REST],
   grpc: [GRPC_REST, APIS],
@@ -788,6 +803,7 @@ const TABLES = {
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Mới học, máy nào cũng được": "Learning, on any computer", "Windows, cần desktop Linux mượt": "Windows, smooth Linux desktop", "Windows Pro, chạy nền, viết script": "Windows Pro, background or scripted", "Windows, chỉ cần gõ lệnh Linux": "Windows, Linux commands only", "Mac, cần Windows": "Mac, needs Windows", "Một máy để riêng làm server": "A spare machine as a server", "Cả nhóm cần máy ảo giống nhau": "A team needing identical machines",
   "App điện thoại": "Phone app", "Mang việc qua lại": "Moving work across", "Codex CLI, extension IDE": "Codex CLI, IDE extension", "App ChatGPT trên máy tính": "ChatGPT desktop app", "Codex Cloud trên web, điện thoại": "Codex Cloud on web and phone", "Nên chọn": "Which to choose",
   "Kích thước": "Size", "Kết nối": "Connection", "Khi nào thấy rõ": "When it shows", "Khi nào không đáng kể": "When it barely matters", "Cái giá": "The price",
   "Dùng chung với JavaScript": "Shared with JavaScript",

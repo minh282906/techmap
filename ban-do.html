@@ -10,10 +10,10 @@
 <meta property="og:title" content="Bản đồ toàn mạng">
 <meta property="og:description" content="Toàn bộ 19 tuyến trên một bản đồ. Chọn thứ muốn làm để xem cần dùng công nghệ nào, theo thứ tự nào.">
 <meta property="og:url" content="https://minh282906.github.io/techmap/ban-do.html">
-<meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=10">
+<meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bản đồ tàu nền đen: các ga như JavaScript, React, GitHub, Docker nảy khỏi đường ray, góc dưới ghi Tech Map, 300+ technologies, one railway map">
+<meta property="og:image:alt" content="Bản đồ tàu nền đen: các ga như JavaScript, React, GitHub, Docker nảy khỏi đường ray, góc dưới ghi Tech Map, 400+ technologies, one railway map">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -236,9 +236,9 @@ const POS = {
   biome: [40.6, 8, "a"],
   argocd: [24.7, 23.8, "a"],
   opentofu: [22.15, 23.8, "a"],
-  vault: [19.8, 23.8, "a"],
-  virtualbox: [18.4, 23.8, "a"],
-  proxmox: [16.8, 23.8, "a"],
+  vault: [19.85, 23.8, "a"],
+  virtualbox: [18.5, 23.8, "a"],
+  proxmox: [17.05, 23.8, "a"],
   render: [37.7, 19.3, "a"],
   railway: [36.4, 19.3, "a"],
   "fly-io": [35.1, 19.3, "a"],
@@ -262,7 +262,11 @@ const POS = {
   nuget: [22.85, -2, "a"],
   bundler: [24, -2, "a"],
   swiftpm: [25.45, -2, "a"],
-  vcpkg: [26.8, -2, "a"]
+  vcpkg: [26.8, -2, "a"],
+  vmware: [17.3, 24.9, "b"],
+  "hyper-v": [18.45, 24.9, "a"],
+  qemu: [19.75, 24.9, "a"],
+  parallels: [21.75, 24.9, "a"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
@@ -284,7 +288,7 @@ const ROUTES = {
   "database": [["postgresql",-0.238,0],[28.762,13.4],[27.762,12.4],"mysql","mariadb","sql-server","oracle-db","sqlite",[19.6,12.4],[18.3,13.7],"mongodb","redis","valkey","cassandra","dynamodb","influxdb","elasticsearch","qdrant","neo4j",[5.3,13.7],[4.7,14.3],[4.7,14.6],[5.3,15.2],"clickhouse","duckdb","bigquery","snowflake","spark","airflow","dbt"],
   "ai": [["anaconda",-0.238,0],[3.762,11],[2.962,11.8],"miniconda","numpy","pandas","matplotlib","seaborn","scipy","polars","plotly","sklearn","xgboost",[-10.6,11.8],[-10.6,16.4],"opencv","yolo","pytorch","tensorflow","keras","jax","huggingface","mlflow","streamlit","gradio",[2.75,16.4],[2.75,19.2],"cuda","cudnn","tensorrt","rocm","openvino","onnx",[-10.6,19.2],[-10.6,22],"ollama","lmstudio","llamacpp","vllm","comfyui","qwen","gemma","mistral","llama","muse-glimmer","gpt-oss","deepseek","kimi","glm","minimax","hy",[13.2,22],[14.2,23],"langchain","llamaindex","ai-sdk","mcp",[14.2,25.6],[14.6,26],"openai-api","gemini-api","aistudio","grok-api","model-studio","openrouter","claude-api"],
   "kiem-thu": ["k6","postman","selenium","cypress","playwright","junit",[21.4,8],[22.5,6.9],"pytest","jest","vitest","vite","rollup","webpack","turborepo",[37.4,6.9],[38.5,8],"sonarqube","biome","prettier","eslint","gnu-make",[46.6,8],[47.8,9.2],[47.8,10.3],"cmake",[49.4,12.85],[48.4,13.85],"llvm","gcc",[43.9,13.85],[42.8,12.75],"gradle","maven"],
-  "dong-goi": ["git","github","gitlab",[45,21],[44.4,21.6],"bitbucket","gitbucket","docker","podman","kiri","orbstack","helm","kubernetes","github-desktop",[29.3,22.8],[28.3,23.8],"github-actions","jenkins","argocd","terraform","opentofu","ansible","vault","virtualbox","proxmox"],
+  "dong-goi": ["git","github","gitlab",[45,21],[44.4,21.6],"bitbucket","gitbucket","docker","podman","kiri","orbstack","helm","kubernetes","github-desktop",[29.3,22.8],[28.3,23.8],"github-actions","jenkins","argocd","terraform","opentofu","ansible","vault","virtualbox","proxmox",[16.5,23.8],[16.5,24.9],"vmware","hyper-v","qemu","parallels"],
   "ha-tang": ["github-pages","vercel","netlify","cloudflare","render","railway","fly-io","heroku","supabase","firebase","appwrite","digitalocean","coolify",[14.9,19.3],[14.2,18.6],"vps",[12.7,18.6],[11,16.9],"aws","gcp","azure",[6.4,16.9],[6.4,18.5],"alibaba-cloud","oracle-cloud","ibm-cloud"],
   "he-dieu-hanh": ["linux","linux-mint","debian","redhat","fedora","arch","nixos","alpine","kali",[-11.15,5],[-11.15,2.5],"chrome","safari","firefox",[0.6,2.5],[3.1,0],"windows","macos",[13.4,0],[13.5,-0.09],["android",0,-0.09],["ios",0,-0.09]],
   "cong-vao": [["nginx",0.476,0],"caddy",[13.476,20.78],[14.296,21.6],"apache","iis","tomcat","gunicorn","traefik","haproxy","pingora","kong","envoy"],
@@ -317,7 +321,7 @@ function path(points) {
 }
 
 // Tên dài thì xuống dòng.
-const WRAP = { swiftpm: ["Swift Package", "Manager"], vault: ["HashiCorp", "Vault"], kmp: ["Kotlin", "Multiplatform"], yolo: ["YOLO", "(Ultralytics)"], "sql-server": ["Microsoft", "SQL Server"], apache: ["Apache", "HTTP Server"], tomcat: ["Apache", "Tomcat"], "oracle-db": ["Oracle", "Database"], "windows-terminal": ["Windows", "Terminal"], "model-studio": ["Alibaba Cloud", "Model Studio"] };
+const WRAP = { vmware: ["VMware", "Workstation"], swiftpm: ["Swift Package", "Manager"], vault: ["HashiCorp", "Vault"], kmp: ["Kotlin", "Multiplatform"], yolo: ["YOLO", "(Ultralytics)"], "sql-server": ["Microsoft", "SQL Server"], apache: ["Apache", "HTTP Server"], tomcat: ["Apache", "Tomcat"], "oracle-db": ["Oracle", "Database"], "windows-terminal": ["Windows", "Terminal"], "model-studio": ["Alibaba Cloud", "Model Studio"] };
 // Thứ tự ô trong ga chung: tuyến đi về phía nào thì ô nằm phía đó.
 const CELLS = {"vps":["ssh","vps","nginx"],"python":["pip","anaconda","python","django"],"javascript":["javascript","express","npm","html"],"dart":["flutter","dart"],"kotlin":["jetpack-compose","kotlin"],"swift":["swiftui","swift"],"windows":["winget","windows"],"github":["github-pages","github","copilot"],"kubernetes":["envoy","kubernetes","prometheus"]};
 // Tên ga quá chung thì ghi thêm hãng bên dưới.

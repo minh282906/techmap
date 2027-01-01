@@ -177,6 +177,10 @@ const PLAIN = {
   bundler: ["Tải đúng bộ thư viện cho dự án Ruby.", "Fetches the right set of libraries for a Ruby project."],
   swiftpm: ["Tải thư viện về cho app iPhone, Mac.", "Fetches libraries for iPhone and Mac apps."],
   vcpkg: ["Tải và build thư viện cho C, C++.", "Fetches and builds libraries for C and C++."],
+  vmware: ["Mở thêm một chiếc máy tính khác ngay trong cửa sổ.", "Opens another whole computer inside a window."],
+  "hyper-v": ["Máy ảo có sẵn trong Windows, bật lên là dùng.", "Virtual machines built into Windows. Just turn them on."],
+  qemu: ["Chạy máy ảo trên Linux, cũng là nền của nhiều dịch vụ thuê server.", "Runs virtual machines on Linux, and sits under many server rental services."],
+  parallels: ["Mở app Windows ngay trên máy Mac.", "Opens Windows apps right on a Mac."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],
