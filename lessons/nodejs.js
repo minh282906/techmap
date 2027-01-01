@@ -1,4 +1,30 @@
 LESSONS["nodejs"] = [
+    ["Hiểu Node.js từ đầu", "Node.js from the start", [
+      ["JavaScript chạy nhờ đâu", "What runs JavaScript",
+        "Máy tính không tự hiểu JavaScript, phải có một engine đọc và chạy nó. Trình duyệt nào cũng có sẵn engine: Chrome và Edge dùng V8, Firefox dùng SpiderMonkey, Safari dùng JavaScriptCore. Tab Console (F12) chỉ là chỗ gõ lệnh và xem kết quả, không mở nó thì trang web vẫn chạy JavaScript. Thử dán dòng dưới vào đó rồi nhấn Enter.",
+        "A computer doesn't understand JavaScript by itself; an engine has to read and run it. Every browser has one built in: V8 in Chrome and Edge, SpiderMonkey in Firefox, JavaScriptCore in Safari. The Console tab (F12) is only a place to type commands and see results; pages run JavaScript without it open. Paste the line below there and press Enter.",
+        [[`console.log("2 + 3 =", 2 + 3);`, `2 + 3 = 5`]]],
+      ["Node.js thêm gì", "What Node.js adds",
+        "Trong trình duyệt, trang web không được tự ý đọc file trên máy bạn, để bạn an toàn. Node.js lấy V8 ra chạy riêng và cho thêm quyền đọc file, mở cổng mạng, chạy chương trình khác. Đổi lại, nó không có trang web nên không có `document`.",
+        "Inside a browser, a page can't freely read files on your computer, which keeps you safe. Node.js runs V8 on its own and adds reading files, opening network ports and starting other programs. In return there is no web page, so there is no `document`.",
+        [[`import { writeFileSync, readFileSync } from "node:fs";
+
+writeFileSync("note.txt", "Hello from Node.js");
+console.log(readFileSync("note.txt", "utf8"));
+console.log(typeof document);`, `Hello from Node.js
+undefined`]]],
+      ["Tên có .js, lệnh là node", "The name has .js, the command is node",
+        "Chữ .js trong tên chỉ để nói nó dành cho JavaScript. Bản thân Node.js là một chương trình viết bằng C++ và JavaScript. Code bạn viết nằm trong file `.js`, chạy bằng lệnh `node`.",
+        "The .js in the name only says it is for JavaScript. Node.js itself is a program written in C++ and JavaScript. Your code goes in `.js` files, and the `node` command runs them.",
+        [[`node --version
+node hello.js`, "", "sh"]]],
+      ["npm đi kèm để làm gì", "What npm is for",
+        "npm được cài cùng Node.js. Nó tải thư viện người khác viết sẵn vào thư mục `node_modules`, ghi tên vào `package.json`, và chạy các lệnh của dự án. Làm giao diện web cũng cần Node.js vì các công cụ như Vite chạy trên nó.",
+        "npm is installed with Node.js. It downloads libraries others have written into `node_modules`, lists them in `package.json` and runs the project's commands. Front-end work needs Node.js too, because tools such as Vite run on it.",
+        [[`npm init -y
+npm install express
+npm run dev    # needs a "dev" script in package.json`, "", "sh"]]]
+    ]],
     ["Dùng Node.js", "Using Node.js", [
       ["HTTP server và event loop", "HTTP servers and the event loop",
         "Một thread chạy JavaScript, còn I/O do libuv và hệ điều hành lo. Việc nặng CPU trong handler chặn mọi request khác, nên chuyển sang worker thread.",

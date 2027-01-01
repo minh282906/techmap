@@ -282,7 +282,7 @@ const PLAIN = {
   phaser: ["Làm game 2D chơi thẳng trên trình duyệt.", "Make 2D games that play right in the browser."],
   bevy: ["Làm game bằng code Rust, không có cửa sổ kéo thả.", "Make games purely in Rust code, with no drag-and-drop window."],
 
-  nodejs: ["Cho JavaScript chạy ngoài trình duyệt, nhờ vậy viết được cả server.", "Runs JavaScript outside the browser, so you can write servers with it."],
+  nodejs: ["Trước đây JavaScript gần như chỉ chạy trong trình duyệt. Node.js cho nó chạy thẳng trên máy tính, nên viết được cả server và công cụ dòng lệnh.", "JavaScript used to run almost only inside browsers. Node.js runs it straight on a computer, so you can write servers and command-line tools with it."],
   deno: ["Cùng việc với Node.js, nhưng code phải xin phép mới được đọc file hay vào mạng.", "Does Node.js's job, but code must ask before reading files or using the network."],
   bun: ["Cùng việc với Node.js nhưng nhanh hơn, có sẵn công cụ cài thư viện và test.", "Does Node.js's job faster, with library installing and testing built in."],
   express: ["Bộ khung nhỏ nhất để viết server bằng JavaScript.", "The smallest common starting point for a JavaScript server."],

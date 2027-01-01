@@ -40,6 +40,8 @@ const GLOSSARY = {
   // Ngôn ngữ và cách code chạy
   "framework": ["Bộ khung có sẵn cấu trúc và quy tắc, bạn viết code vào những chỗ nó chừa ra. Thư viện thì ngược lại: code của bạn gọi nó.", "A ready structure with rules, where you fill in the parts it leaves open. A library is the opposite: your code calls it."],
   "runtime": ["Phần mềm đứng dưới để code chạy được, như Node.js cho JavaScript. Chữ này cũng chỉ lúc chương trình đang chạy.", "The software that code runs on, such as Node.js for JavaScript. It can also mean the time while a program is running."],
+  "V8": ["Bộ máy đọc và chạy JavaScript do Google làm. Chrome, Edge và Node.js đều dùng nó.", "Google's engine that reads and runs JavaScript. Chrome, Edge and Node.js all use it."],
+  "libuv": ["Thư viện viết bằng C, giúp Node.js đọc file, dùng mạng mà không phải đứng chờ.", "A C library that lets Node.js read files and use the network without standing still to wait."],
   "compiler|compile|compiles": ["Dịch code sang dạng máy chạy được trước khi chạy. Compiler là chương trình làm việc dịch đó.", "Translating code into a form the machine can run, before running it. A compiler is the program that does so."],
   "bytecode": ["Dạng trung gian giữa code bạn viết và lệnh của máy, được một máy ảo đọc và chạy.", "A halfway form between your code and machine instructions, run by a virtual machine."],
   "JIT": ["Just-In-Time: dịch code sang lệnh máy ngay trong lúc chạy, tập trung vào đoạn chạy nhiều.", "Just-in-time: translating code to machine instructions while it runs, focusing on the busiest parts."],

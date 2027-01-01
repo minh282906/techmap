@@ -979,7 +979,7 @@ const EN_TECHS = {
     ["ECS runs systems in parallel automatically", "Open source with no royalties", "Rust's memory safety"], ["Large API changes between 0.x releases", "No complete editor yet", "Long compiles"],
     "Simulations with many entities, and Rust fans.", "You need a visual editor or an early release: Godot or Unity."],
   nodejs: ["A server runtime for JavaScript on V8 and libuv with non-blocking, event-loop I/O. Includes a test runner, fetch and direct TypeScript execution by stripping types.",
-    ["Full npm compatibility with LTS releases", "Strong at I/O-bound work with many connections"], ["CPU-bound work blocks the event loop", "CommonJS and ESM side by side cause confusion"],
+    ["Comes with npm and has LTS releases", "Strong at I/O-bound work with many connections"], ["CPU-bound work blocks the event loop", "CommonJS and ESM side by side cause confusion"],
     "APIs, realtime, web tooling and BFFs.", "Heavy computation: Go, Rust or separate workers."],
   deno: ["A V8 runtime written in Rust that runs TypeScript directly. File, network and env access are denied until granted. Formatter, linter and tests included.",
     ["Permission-based security", "Complete toolchain with TypeScript built in", "Follows web APIs"], ["Smaller ecosystem and hosting than Node.js", "Some native npm packages don't run well"],

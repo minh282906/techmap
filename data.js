@@ -1063,7 +1063,7 @@ const STAGES = [
       ]],
       ["JavaScript runtime", [
         T("nodejs", "Node.js", "JavaScript runtime trên V8", "Runtime server cho JavaScript trên V8 và libuv, I/O non-blocking theo event loop. Có sẵn test runner, fetch và chạy trực tiếp TypeScript bằng cách bỏ kiểu.",
-          ["Tương thích npm đầy đủ, có bản LTS", "Mạnh với I/O-bound nhiều kết nối"],
+          ["Có sẵn npm, có bản LTS", "Mạnh với I/O-bound nhiều kết nối"],
           ["CPU-bound chặn event loop", "CommonJS và ESM song song gây rối"],
           "API, realtime, tooling web, BFF.", "Tính toán nặng: Go, Rust hoặc worker riêng.", "https://nodejs.org"),
         T("deno", "Deno", "Runtime JavaScript, TypeScript có phân quyền", "Runtime trên V8 viết bằng Rust, chạy TypeScript trực tiếp. Mặc định chặn file, mạng, env cho tới khi được cấp quyền. Có sẵn formatter, linter, test.",

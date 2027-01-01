@@ -41,6 +41,8 @@ const TRIPS = [
 
 const $ = (id) => document.getElementById(id);
 const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+// Bỏ dấu chấm, khoảng trắng để gõ "nodejs", "node js" hay "node.js" đều ra một ga.
+const tight = (s) => plain(s).replace(/[\s._-]/g, "");
 const items = (list) => `<ul>${list.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 
 // Ghép nội dung theo ngôn ngữ; thiếu bản dịch thì dùng tiếng Việt.
@@ -66,7 +68,7 @@ function build(lang) {
   });
 }
 
-let lang = "vi", ui = UI.vi, lines = [];
+let lang = "vi", ui = UI.vi, lines = [], board = [];
 
 const code = (s, t) => `<span class="code" aria-hidden="true">${s.letter}<b>${t.no}</b></span>`;
 const shutCode = `<span class="code" lang="ja" aria-hidden="true">廃</span>`;
@@ -93,7 +95,8 @@ function drawMap() {
           <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${s.closed.map((t) => `<a class="stop" href="#${t.id}">${shutCode}<span>${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
         </div>` : ""}
     </section>`).join("");
-  document.querySelectorAll("#lines .line").forEach((el, i) => explain(el, lines[i].id));
+  board = [...document.querySelectorAll("#lines .line")].map((el, i) => ({ el, s: lines[i], stops: [...el.querySelectorAll(".stop")], groups: [...el.querySelectorAll(".group")] }));
+  board.forEach(({ el, s }) => explain(el, s.id));
   filter();
 }
 
@@ -156,18 +159,28 @@ function drawTracks() {
   });
 }
 
-// Ẩn ga không khớp, đánh dấu tuyến cuối còn hiện để đường chấm dừng đúng chỗ, rồi vẽ lại đường tàu.
+// Ẩn ga không khớp, đưa ga khớp tên lên đầu, đánh dấu tuyến cuối còn hiện để đường chấm dừng đúng chỗ, rồi vẽ lại đường tàu.
+// Hạng 0 là trùng tên, 1 là tên bắt đầu bằng từ đang gõ, 2 là tên có chứa, 3 là chỉ khớp từ khóa. Cùng hạng thì giữ thứ tự tuyến.
 function filter() {
-  const q = plain($("search").value.trim());
-  const any = (els) => [...els].some((e) => !e.hidden);
-  const sections = [...document.querySelectorAll(".line")];
-  sections.forEach((el, i) => {
-    const s = lines[i], whole = s.find.includes(q);
-    el.querySelectorAll(".stop").forEach((a, j) => { a.hidden = !(whole || [...s.techs, ...s.closed][j].find.includes(q)); });
-    const groups = el.querySelectorAll(".group");
-    groups.forEach((g) => { g.hidden = !any(g.querySelectorAll(".stop")); });
-    el.hidden = !any(groups);
-  });
+  const q = plain($("search").value.trim()), t = tight(q);
+  const rank = (name) => { const n = tight(name); return !t || n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3; };
+  const best = (els) => Math.min(4, ...els.filter((e) => !e.hidden).map((e) => e.rank));
+  for (const { el, s, stops, groups } of board) {
+    const whole = s.find.includes(q);
+    [...s.techs, ...s.closed].forEach((o, j) => { stops[j].rank = rank(o.name); stops[j].hidden = !(whole || o.find.includes(q) || (t && stops[j].rank < 3)); });
+    for (const g of groups) {
+      const own = stops.filter((a) => g.contains(a));
+      g.rank = best(own);
+      g.hidden = g.rank > 3;
+      g.querySelector(".stops").append(...own.toSorted((a, b) => (a.rank > 0) - (b.rank > 0)));
+    }
+    el.hidden = groups.every((g) => g.hidden);
+    el.rank = Math.min(rank(s.short), best(groups));
+    // Ga đã đóng luôn ở cuối tuyến vì đường ray xám nối tiếp phía dưới.
+    el.append(...groups.toSorted((a, b) => a.classList.contains("shut") - b.classList.contains("shut") || a.rank - b.rank));
+  }
+  const sections = board.map((b) => b.el).sort((a, b) => a.rank - b.rank);
+  $("lines").append(...sections);
   const last = sections.findLast((e) => !e.hidden);
   sections.forEach((e) => e.classList.toggle("last", e === last));
   $("empty").hidden = !!last;
