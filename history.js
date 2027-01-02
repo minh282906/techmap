@@ -245,6 +245,12 @@ const HISTORY = {
   "kilo-code": ["Ra năm 2025, bắt đầu từ mã nguồn của Roo Code, mà Roo Code lại bắt đầu từ Cline. Năm 2026 extension được dựng lại trên nền OpenCode.", "Released in 2025 from the source code of Roo Code, which itself started from Cline. In 2026 the extension was rebuilt on OpenCode."],
   "remote-desktop": ["Có từ năm 1998 trong Windows NT 4.0 Terminal Server Edition, tới Windows XP Professional (2001) thì lên máy cá nhân. Tên lệnh mstsc là viết tắt của Microsoft Terminal Services Client.", "It began in 1998 with Windows NT 4.0 Terminal Server Edition and reached personal computers with Windows XP Professional in 2001. The command name mstsc stands for Microsoft Terminal Services Client."],
   ruff: ["Charlie Marsh bắt đầu năm 2022, rồi lập công ty Astral. Astral cũng làm uv. Tháng 3/2026, Astral công bố về đội Codex của OpenAI và vẫn tiếp tục làm Ruff, uv.", "Started by Charlie Marsh in 2022, who went on to found Astral. Astral also makes uv. In March 2026 it announced it was joining OpenAI's Codex team, and said work on Ruff and uv would continue."],
+  scoop: ["Luke Sampson bắt đầu năm 2013, nay do cộng đồng ScoopInstaller tiếp tục.", "Started by Luke Sampson in 2013 and now continued by the ScoopInstaller community."],
+  texstudio: ["Tách ra từ Texmaker với tên TeXMakerX, bản đầu ra năm 2009. Đổi tên thành TeXstudio năm 2011 để khỏi nhầm với Texmaker.", "Split from Texmaker under the name TeXMakerX, first released in 2009. Renamed TeXstudio in 2011 to avoid confusion with Texmaker."],
+  texmaker: ["Có từ năm 2003. Năm 2009, một nhánh tách ra từ Texmaker, sau này đổi tên thành TeXstudio.", "Around since 2003. In 2009 a version split from it, later renamed TeXstudio."],
+  texworks: ["Jonathan Kew khởi xướng, lấy TeXShop trên máy Mac làm mẫu để người dùng Windows và Linux cũng có một editor đơn giản như vậy.", "Started by Jonathan Kew and modelled on TeXShop for the Mac, to give Windows and Linux users an equally simple editor."],
+  overleaf: ["John Hammersley và John Lees-Miller làm ra từ năm 2011. Năm 2014 về với Digital Science, năm 2017 gộp với ShareLaTeX.", "Created by John Hammersley and John Lees-Miller in 2011. It joined Digital Science in 2014 and merged with ShareLaTeX in 2017."],
+  "typst-app": ["Ra bản beta công khai tháng 3/2023, cùng lúc trình dịch Typst mở mã nguồn.", "The public beta arrived in March 2023, when the Typst compiler became open source."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -372,7 +378,8 @@ const SHELLS = ["Cửa sổ khác shell thế nào", "The window and the shell",
   ["Windows Terminal", "Cửa sổ: vẽ chữ, nhận phím, có tab và chia ô. Tự nó không hiểu lệnh nào.", "The window: it draws text, takes key presses, and has tabs and split panes. It understands no commands itself."],
   ["cmd", "Tên đầy đủ là Command Prompt. Đây là shell cũ của Windows, chương trình đọc và chạy lệnh như dir, cd. Mở được trong một tab của Windows Terminal.", "Its full name is Command Prompt. This is the old Windows shell, the program that reads and runs commands such as dir and cd. It can run in a Windows Terminal tab."],
   ["PowerShell", "Shell mới hơn cmd, viết script mạnh hơn. Cũng chạy trong một tab.", "A newer shell than cmd, with much stronger scripting. It also runs in a tab."],
-  ["Cửa sổ đen cũ", "Tên là Windows Console Host (conhost). Trước khi có Windows Terminal, gõ cmd là nó hiện ra, nên nhiều người tưởng cửa sổ đó chính là cmd.", "It's called Windows Console Host (conhost). Before Windows Terminal it appeared whenever you ran cmd, so many people take that window for cmd itself."]
+  ["Cửa sổ đen cũ", "Tên là Windows Console Host (conhost). Trước khi có Windows Terminal, gõ cmd là nó hiện ra, nên nhiều người tưởng cửa sổ đó chính là cmd.", "It's called Windows Console Host (conhost). Before Windows Terminal it appeared whenever you ran cmd, so many people take that window for cmd itself."],
+  ["Oh My Posh, Oh My Zsh", "Không phải shell. Oh My Posh trang trí dòng nhắc lệnh, dùng được với nhiều shell. Oh My Zsh thêm theme và plugin, chỉ cho Zsh.", "Not shells. Oh My Posh decorates the prompt and works with many shells. Oh My Zsh adds themes and plugins, for Zsh only."]
 ]];
 const CONDAPROMPT = ["Anaconda có terminal riêng không", "Does Anaconda have its own terminal", [
   ["Anaconda Prompt", "Vẫn là cmd, chỉ là lối tắt đã bật sẵn conda. Nhờ vậy gõ conda, python là chạy ngay.", "Still cmd, just a shortcut with conda already activated, so conda and python work straight away."],
@@ -603,6 +610,13 @@ const SAME_JOB = [
     [["Chạy thử công cụ, không cài", "Run a tool without adding it"], "`npx cowsay hi`", "`pnpm dlx cowsay hi`", ["`yarn dlx cowsay hi`, từ Yarn 2", "`yarn dlx cowsay hi`, since Yarn 2"], "`bunx cowsay hi`"],
     [["Cài đúng file khóa, cho CI", "Install exactly the lock file, for CI"], "`npm ci`", "`pnpm install --frozen-lockfile`", ["`yarn install --immutable`, từ Yarn 2", "`yarn install --immutable`, since Yarn 2"], "`bun ci`"],
     [["File khóa phiên bản", "Lock file"], "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock"]
+  ]]],
+  [["texstudio", "texmaker", "texworks", "overleaf", "typst-app"], ["Viết LaTeX, Typst ở đâu", "Where to write LaTeX and Typst", [["Chạy ở đâu", "Runs on"], ["Cần cài thêm", "Also needs"], ["Viết chung", "Writing together"], ["Hợp với", "Good for"]], [
+    [["TeXstudio", "TeXstudio"], ["Máy bạn", "Your computer"], "MiKTeX, TeX Live", ["Không", "No"], ["Luận văn, viết nhiều", "A thesis, frequent writing"]],
+    [["Texmaker", "Texmaker"], ["Máy bạn", "Your computer"], "MiKTeX, TeX Live", ["Không", "No"], ["Muốn giao diện gọn", "A tidier interface"]],
+    [["TeXworks", "TeXworks"], ["Máy bạn", "Your computer"], "MiKTeX, TeX Live", ["Không", "No"], ["Thử LaTeX, bài ngắn", "Trying LaTeX, short files"]],
+    [["Overleaf", "Overleaf"], "Web", ["Không cần", "Nothing"], ["Có", "Yes"], ["Bài báo, báo cáo nhóm", "Papers, group reports"]],
+    [["Typst Web App", "Typst Web App"], "Web", ["Không cần", "Nothing"], ["Có", "Yes"], ["Viết Typst thay LaTeX", "Typst instead of LaTeX"]]
   ]]],
   [["apt", "homebrew", "winget", "chocolatey"], ["APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào", "APT, Homebrew, WinGet, Chocolatey: same job, which command", ["APT", "Homebrew", "WinGet", "Chocolatey"], [
     [["Chạy trên", "Runs on"], "Debian, Ubuntu", "macOS, Linux", "Windows", "Windows"],

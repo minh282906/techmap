@@ -280,6 +280,12 @@ const PLAIN = {
   "kilo-code": ["AI viết code cắm vào editor bạn đang dùng, đổi model tùy ý.", "A coding AI for the editor you already use, with any model you like."],
   "remote-desktop": ["Ngồi ở máy mình mà thấy và dùng cả màn hình của một máy Windows khác.", "See and use the whole screen of another Windows computer from your own."],
   ruff: ["Soát lỗi và dọn code Python cho gọn.", "Checks Python code for mistakes and tidies it."],
+  scoop: ["Gõ một lệnh là cài xong công cụ trên Windows, không hỏi quyền.", "Install Windows tools with one command and no permission prompts."],
+  texstudio: ["Phần mềm gõ LaTeX, có sẵn nút bấm và chỗ xem PDF.", "An app for writing LaTeX, with buttons and a PDF view built in."],
+  texmaker: ["Phần mềm gõ LaTeX đơn giản, xem PDF ngay bên cạnh.", "A simple app for writing LaTeX, with the PDF alongside."],
+  texworks: ["Chỗ gõ LaTeX đơn giản nhất, có khi máy bạn đã có sẵn.", "The simplest place to type LaTeX, possibly already on your computer."],
+  overleaf: ["Viết LaTeX ngay trên trình duyệt, cả nhóm cùng sửa.", "Write LaTeX in the browser, with the whole group editing."],
+  "typst-app": ["Viết Typst ngay trên trình duyệt, cả nhóm cùng sửa.", "Write Typst in the browser, with the whole group editing."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoop | Tech map</title>
+  <meta name="description" content="Install Windows tools with one command and no permission prompts.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/scoop.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/scoop.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/scoop.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Scoop | Tech map">
+  <meta property="og:description" content="Install Windows tools with one command and no permission prompts.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/scoop.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=12">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#f387b7">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-terminal">Terminal & CLI</a><span aria-current="page">Scoop</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Scoop</h1><img class="logo" src="../icons/scoop.png" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スクープ</p>
+      <p class="lead">Install Windows tools with one command and no permission prompts.</p>
+<p class="open-app"><a href="../?lang=en#doc-scoop">Open this station on the tech map</a> <a href="../vi/scoop.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">One command installs, updates or removes software on Windows. Everything stays in your own scoop folder, with no administrator prompt.</p>
+      <section><h2>History</h2><p>Started by Luke Sampson in 2013 and now continued by the ScoopInstaller community.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Scoop</a><p>Installing Scoop; Installing, updating, removing; Adding a bucket</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each program has a JSON file saying where to download it and how to install it. Collections of these files are called buckets. Scoop unpacks the program into your folder and puts a small launcher, called a shim, in the shims folder, the only one PATH needs.</p></section>
+      <section><h2>In practice</h2><p>Install Scoop from a normal PowerShell window, not as administrator. If an app is missing, try adding the extras bucket. Don't install the same tool with Scoop, WinGet and Chocolatey, or it gets hard to tell which copy runs.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Computers without administrator rights, or if you often install command-line tools.</dd></div><div><dt>Avoid it when</dt><dd>Ordinary apps on a personal computer: WinGet is built in.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Never asks for administrator rights</li><li>Removes cleanly and keeps PATH tidy</li><li>Plenty of command-line tools for developers</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Scoop itself must be installed first</li><li>Apps with a window usually sit in a separate bucket you add by hand</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Command-line installer for Windows</dd></div><div><dt>License</dt><dd>Unlicense or MIT</dd></div><div><dt>Technical keywords</dt><dd>scoop install, bucket, main, extras, manifest, shim, aria2, global install, cleanup</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://scoop.sh" target="_blank" rel="noopener">scoop.sh</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="windows.html"><span style="--c:#878ddc" class="code" aria-hidden="true">O<b>15</b></span><span>Windows</span></a></dd></div><div><dt>Written in</dt><dd><a href="pwsh.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>03</b></span><span>PowerShell</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Scoop when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="homebrew.html"><span class="code" aria-hidden="true">S<b>17</b></span><span>Homebrew</span></a></th>
+        <td data-l="Pick Scoop when">A Windows computer</td><td data-l="Pick Homebrew when">macOS or Linux</td></tr><tr><th scope="row"><a href="winget.html"><span class="code" aria-hidden="true">S<b>18</b></span><span>WinGet</span></a></th>
+        <td data-l="Pick Scoop when">Command-line tools without administrator rights</td><td data-l="Pick WinGet when">Ordinary apps, using what Windows already has</td></tr><tr><th scope="row"><a href="chocolatey.html"><span class="code" aria-hidden="true">S<b>19</b></span><span>Chocolatey</span></a></th>
+        <td data-l="Pick Scoop when">Your own computer, installed in your user folder</td><td data-l="Pick Chocolatey when">A company installing on many machines</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Scoop</h2>
+  <section class="lesson"><h2>Installing Scoop</h2><p>Run in a normal PowerShell window. The first line allows downloaded scripts, for your account only.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code><i class="t">Set</i>-<i class="t">ExecutionPolicy</i> -<i class="t">ExecutionPolicy</i> <i class="t">RemoteSigned</i> -<i class="t">Scope</i> <i class="t">CurrentUser</i>
+<i class="t">Invoke</i>-<i class="t">RestMethod</i> -<i class="t">Uri</i> https://get.scoop.sh | <i class="t">Invoke</i>-<i class="t">Expression</i></code></pre></figure></section><section class="lesson"><h2>Installing, updating, removing</h2><p><code>scoop update</code> without a name only updates Scoop and its list of software.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>scoop search ripgrep
+scoop install ripgrep
+scoop list
+scoop update
+scoop update ripgrep
+scoop uninstall ripgrep</code></pre></figure></section><section class="lesson"><h2>Adding a bucket</h2><p><code>extras</code> holds apps outside the main bucket, including many with a window.</p><figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>scoop bucket add extras
+scoop bucket list</code></pre></figure></section>
+      <nav class="turn"><a href="chocolatey.html">Previous station<b>Chocolatey</b></a><a href="flatpak.html">Next station<b>Flatpak</b></a></nav></div>
+</article>
+</body>
+</html>
