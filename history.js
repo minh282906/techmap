@@ -459,6 +459,14 @@ const PY_WINDOWS = ["Cài Python trên Windows", "Installing Python on Windows",
   ["Hai đời lệnh py", "Đời cũ chỉ chọn phiên bản để chạy, đời mới tải và gỡ được. Máy có cả hai thì đời cũ chạy trước, khi đó gõ pymanager thay cho py.", "The older py only chooses a version to run; the newer one also downloads and removes them. With both installed, the older one wins, so type pymanager instead."],
   ["python.exe có sẵn trong Windows", "File nằm trong thư mục WindowsApps chỉ là lối tắt mở Microsoft Store, không phải Python thật.", "The file in the WindowsApps folder is only a shortcut that opens the Microsoft Store, not a real Python."]
 ]];
+const PY_VERSIONS = ["Dùng nhiều phiên bản Python", "Using several Python versions", [
+  ["Cài từng bản", "Cách có từ lâu trên Windows: cài nhiều bản cạnh nhau, rồi chọn bằng py -3.12.", "The long-standing way on Windows: install versions side by side, then choose with py -3.12."],
+  ["pyenv", "Quen thuộc trên macOS và Linux. Tải và đổi phiên bản, mỗi thư mục đặt được một bản riêng. Trên Windows phải dùng bản chuyển thể pyenv-win.", "Common on macOS and Linux. Downloads and switches versions, with a separate one per folder if you like. Windows needs the pyenv-win port."],
+  ["conda", "Mỗi environment có Python và thư viện riêng: conda create -n py312 python=3.12. Vẫn dùng nhiều trong khoa học dữ liệu.", "Each environment has its own Python and packages: conda create -n py312 python=3.12. Still widely used in data science."],
+  ["uv", "Tải Python, tạo môi trường ảo và cài thư viện trong một công cụ, trên cả Windows, macOS và Linux. Ghi phiên bản cho từng dự án.", "Downloads Python, creates the virtual environment and installs packages in one tool, on Windows, macOS and Linux. Records the version for each project."],
+  ["Python install manager", "Công cụ chính thức, chỉ cho Windows. Chỉ lo tải và chọn phiên bản, thư viện của từng dự án vẫn cần venv và pip.", "The official tool, Windows only. It only downloads and chooses versions, so each project still needs venv and pip for its packages."],
+  ["venv", "Không đổi được phiên bản. Nó tách thư viện của từng dự án, và dùng đúng bản Python đã tạo ra nó.", "Can't change the version. It separates each project's packages and uses the Python that created it."]
+]];
 const GCC_NAMES = ["GCC, gcc, g++ và MinGW khác gì nhau", "GCC, gcc, g++ and MinGW", [
   ["GCC", "Cả bộ trình biên dịch: GNU Compiler Collection.", "The whole set of compilers: GNU Compiler Collection."],
   ["gcc, g++", "Hai lệnh trong bộ đó, gõ trong terminal. File C dùng gcc, file C++ dùng g++. Bấm build trong VS Code thì VS Code gõ giúp bạn.", "Two commands from that set, typed in a terminal. Use gcc for C and g++ for C++. Pressing build in VS Code runs them for you."],
@@ -1144,11 +1152,11 @@ for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
-TABLES.python = [PY_COMMANDS, PY_WINDOWS, ...(TABLES.python || [])];
+TABLES.python = [PY_COMMANDS, PY_WINDOWS, PY_VERSIONS, ...(TABLES.python || [])];
 for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
 for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
-  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
+  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cài từng bản": "Separate installs", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",

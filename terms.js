@@ -51,7 +51,7 @@ const TERMS = {
   figma: ["UI design, prototyping tool", "Proprietary (SaaS)", "vector editing, component, variant, auto layout, design token, Dev Mode, prototyping"],
   penpot: ["UI design, prototyping tool", "MPL-2.0", "self-hosted, SVG-native, Flex/Grid layout, component, design token"],
   blender: ["3D content creation suite", "GPL", "mesh modeling, UV unwrapping, rigging, keyframe animation, Cycles (path tracing), glTF/FBX export"],
-  python: ["Interpreted, high-level language", "PSF License", "dynamic typing, strong typing, type hints, GIL, CPython, asyncio, WSGI/ASGI, pip, virtual environment, PyPy, Cython, py, python3, Python install manager, pymanager"],
+  python: ["Interpreted, high-level language", "PSF License", "dynamic typing, strong typing, type hints, GIL, CPython, asyncio, WSGI/ASGI, pip, virtual environment, PyPy, Cython, py, python3, Python install manager, pymanager, pyenv"],
   javascript: ["Dynamic scripting language", "Open standard (ECMA-262)", "event loop, single-threaded, Promise, async/await, closure, prototype, V8, JIT compilation, ES modules, npm, ECMAScript"],
   typescript: ["Typed superset of JavaScript", "Apache-2.0", "static typing, structural typing, type inference, generics, union type, type erasure, tsc, transpile, Zod"],
   php: ["Server-side scripting language", "PHP License", "request-per-process model, PHP-FPM, FastCGI, OPcache, Composer, PSR"],
