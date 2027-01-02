@@ -1035,6 +1035,7 @@ const GLOSSARY = {
   "In-Memory OLTP": ["Tính năng của SQL Server giữ bảng trong RAM để giao dịch chạy rất nhanh.", "A SQL Server feature that keeps tables in RAM for very fast transactions."],
   "cloud storage": ["Dịch vụ lưu file trên cloud, trả tiền theo dung lượng dùng.", "A service for keeping files in the cloud, paid by how much you store."],
   "Docker Hub": ["Kho image của Docker, docker pull mặc định tải từ đây. Có image chính thức của nhiều công nghệ, như PostgreSQL, Node.js.", "Docker's image store, where docker pull downloads from by default. It has official images for many technologies, such as PostgreSQL and Node.js."],
+  "BIOS|UEFI": ["Phần mềm nằm sẵn trên bo mạch chủ, chạy đầu tiên khi bật máy, kiểm tra phần cứng rồi gọi hệ điều hành lên. UEFI là đời mới của BIOS.", "Software on the motherboard that runs first at power-on, checks the hardware and starts the operating system. UEFI is the modern replacement for BIOS."],
   "PATH": ["Danh sách thư mục mà hệ điều hành tìm chương trình khi bạn gõ tên một lệnh.", "The list of folders the system searches when you type a command's name."],
   "Remote Desktop|RDP": ["Cách hiện và điều khiển màn hình của một máy Windows ở xa. RDP là tên giao thức.", "A way to see and control the screen of a distant Windows computer. RDP is the protocol."],
   "NLA|Network Level Authentication": ["Bắt đăng nhập xong mới mở phiên Remote Desktop.", "Requires signing in before a Remote Desktop session opens."],

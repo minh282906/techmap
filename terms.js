@@ -113,7 +113,7 @@ const TERMS = {
   fzf: ["Command-line fuzzy finder", "MIT", "fuzzy search, CTRL-R, CTRL-T, ALT-C, --preview, --multi, FZF_DEFAULT_COMMAND, pipe"],
   "windows-terminal": ["Terminal emulator", "MIT", "cmd, Command Prompt, conhost, profile, tab, pane, color scheme, settings.json, wt.exe, quake mode, command palette, ConPTY"],
   ghostty: ["GPU-accelerated terminal emulator", "MIT", "tab, split, config, theme, keybind, shell integration, libghostty, Kitty graphics protocol, Zig"],
-  wsl: ["Linux compatibility environment for Windows", "MIT", "WSL 2, distro, wsl.exe, .wslconfig, wsl.conf, /mnt/c, WSLg, Hyper-V, VHDX, systemd"],
+  wsl: ["Linux compatibility environment for Windows", "MIT", "WSL 2, distro, wsl.exe, .wslconfig, wsl.conf, /mnt/c, WSLg, Hyper-V, VHDX, systemd, WSL 1, Virtual Machine Platform, BIOS, Ubuntu"],
   polars: ["DataFrame library", "MIT", "DataFrame, LazyFrame, expression, scan_csv, collect, streaming, Apache Arrow, Rust"],
   plotly: ["Interactive charting library", "MIT", "Plotly Express, Figure, trace, layout, hover, Dash, plotly.js, Kaleido, WebGL"],
   xgboost: ["Gradient boosting library", "Apache-2.0", "decision tree, boosting, learning rate, max_depth, early stopping, feature importance, DMatrix, SHAP"],

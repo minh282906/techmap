@@ -618,6 +618,14 @@ const SAME_JOB = [
     [["Overleaf", "Overleaf"], "Web", ["Không cần", "Nothing"], ["Có", "Yes"], ["Bài báo, báo cáo nhóm", "Papers, group reports"]],
     [["Typst Web App", "Typst Web App"], "Web", ["Không cần", "Nothing"], ["Có", "Yes"], ["Viết Typst thay LaTeX", "Typst instead of LaTeX"]]
   ]]],
+  [["wsl"], ["WSL 1 và WSL 2", "WSL 1 and WSL 2", ["WSL 1", "WSL 2"], [
+    [["Cách chạy Linux", "How it runs Linux"], ["Dịch lệnh Linux sang Windows", "Translates Linux calls to Windows"], ["Kernel Linux thật trong máy ảo nhẹ", "A real Linux kernel in a light virtual machine"]],
+    [["Docker, systemd", "Docker, systemd"], ["Không chạy được", "Don't work"], ["Chạy được", "Work"]],
+    [["File trong Linux", "Files inside Linux"], ["Chậm hơn", "Slower"], ["Nhanh", "Fast"]],
+    [["File ở ổ C, ổ D", "Files on drives C and D"], ["Nhanh", "Fast"], ["Chậm", "Slow"]],
+    [["Cần bật trong Windows", "Windows feature to turn on"], "Windows Subsystem for Linux", "Virtual Machine Platform"],
+    [["Nên dùng", "Use it"], ["Khi máy không bật được ảo hóa", "When the computer can't use virtualization"], ["Mặc định, hợp với đa số", "By default, right for most people"]]
+  ]]],
   [["apt", "homebrew", "winget", "chocolatey"], ["APT, Homebrew, WinGet, Chocolatey: cùng việc, lệnh nào", "APT, Homebrew, WinGet, Chocolatey: same job, which command", ["APT", "Homebrew", "WinGet", "Chocolatey"], [
     [["Chạy trên", "Runs on"], "Debian, Ubuntu", "macOS, Linux", "Windows", "Windows"],
     [["Tìm phần mềm", "Search"], "`apt search git`", "`brew search git`", "`winget search git`", "`choco search git`"],
