@@ -257,12 +257,12 @@ const POS = {
   llvm: [47.75, 13.85, "b"],
   gcc: [46.35, 13.85, "b"],
   "gemini-notebook": [62.5, 23.85, "r"],
-  cargo: [20.29, -2, "a"],
-  composer: [21.6, -2, "a"],
-  nuget: [22.92, -2, "a"],
-  bundler: [24.12, -2, "a"],
-  swiftpm: [25.85, -2, "a"],
-  vcpkg: [27.46, -2, "a"],
+  cargo: [21.5, -2, "a"],
+  composer: [22.81, -2, "a"],
+  nuget: [24.13, -2, "a"],
+  bundler: [25.33, -2, "a"],
+  swiftpm: [27.06, -2, "a"],
+  vcpkg: [28.67, -2, "a"],
   vmware: [17.3, 24.9, "b"],
   "hyper-v": [18.24, 24.9, "a"],
   qemu: [19.79, 24.9, "a"],
@@ -364,7 +364,8 @@ const POS = {
   harmonyos: [23.95, 1.2, "a"],
   "mistral-vibe": [41.42, 26, "b"],
   openhands: [57.62, 24.7, "a"],
-  "kilo-code": [53.7, 20, "b"]
+  "kilo-code": [53.7, 20, "b"],
+  "remote-desktop": [20.42, -2, "a"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
@@ -377,7 +378,7 @@ for (const [main, others] of Object.entries(HUBS)) for (const o of others) POS[o
 const s = 0.09;
 const ROUTES = {
   "ngon-ngu": ["python","r","julia","javascript","typescript","php","ruby","lua","perl","go","rust","zig","blood","rattle","pascal","c","assembly","wasm","sql","matlab","fortran","cobol","java","scala","clojure","elixir","erlang","haskell","lean",[47.5,10],[47.6,9.91],["csharp",0,-0.09],["cpp",0,-0.09],["solidity",0,-0.09],[54.2,9.91],[54.8,9.31],"markdown","latex","typst","xml","svg","json","yaml","toml",[54.8,2.51],[54.2,1.91],["csv",0,-0.09],["objective-c",0,-0.09],["swift",0,-0.09],["kotlin",0,-0.09],["dart",0,-0.09]],
-  "terminal": ["bash","zsh","pwsh","curl","jq",[14.4,17.5],[13.3,18.6],["ssh",-0.476,0],[11.024,20.1],"ripgrep",[6.7,20.1],[5.7,19.1],[5.7,17.7],"tmux",[2.5,14.5],[2.5,10.786],["pip",-0.714,0],"pip",[5.5,11.5],"venv","conda","uv",[8.5,11.5],"npm",[10.238,9.762],[10.238,8.6],[8.638,7],"pnpm","yarn",[5.5,7],[4.238,5.74],["apt",0.238,0],"homebrew",[4.238,2.1],[5.238,1.1],[6.662,1.1],["winget",-0.238,0],[7.762,-1.2],[8.562,-2],"chocolatey","flatpak","msys2","fish","fzf","github-cli","windows-terminal","ghostty","wsl","cargo","composer","nuget","bundler","swiftpm","vcpkg"],
+  "terminal": ["bash","zsh","pwsh","curl","jq",[14.4,17.5],[13.3,18.6],["ssh",-0.476,0],[11.024,20.1],"ripgrep",[6.7,20.1],[5.7,19.1],[5.7,17.7],"tmux",[2.5,14.5],[2.5,10.786],["pip",-0.714,0],"pip",[5.5,11.5],"venv","conda","uv",[8.5,11.5],"npm",[10.238,9.762],[10.238,8.6],[8.638,7],"pnpm","yarn",[5.5,7],[4.238,5.74],["apt",0.238,0],"homebrew",[4.238,2.1],[5.238,1.1],[6.662,1.1],["winget",-0.238,0],[7.762,-1.2],[8.562,-2],"chocolatey","flatpak","msys2","fish","fzf","github-cli","windows-terminal","ghostty","wsl","remote-desktop","cargo","composer","nuget","bundler","swiftpm","vcpkg"],
   "giao-dien-web": [["html",0.714,0],"css","tailwind",[10.714,6],[11.314,5.4],"sass","bootstrap","mui","shadcn","react","vue","angular","svelte","solidjs","alpinejs","htmx","jquery","nextjs","nuxt","remix","astro","sveltekit",[46.4,5.4],[46.4,3.6],"redux","zustand","tanstack-query","threejs","webgpu","d3","chartjs","motion","storybook","wordpress","webflow","strapi","shopify"],
   "app": [["react-native",0.238,0],[21.838,2.5],[22.338,2],"expo",[41.8,2],[41.9,2.09],["flutter",0,0.09],["jetpack-compose",0,0.09],["swiftui",0,0.09],[50.8,2.09],[51.4,2.69],"electron","tauri","qt","capacitor","kmp","maui"],
   "game": [["unity", 0, s], ["unreal", 0, s], [52.6, 10 + s], [54.4, 11.6], "godot", "gamemaker", "roblox", "phaser", "bevy", "pygame", "raylib"],
@@ -423,7 +424,7 @@ function path(points) {
 }
 
 // Tên dài thì xuống dòng.
-const WRAP = { "centos-stream": ["CentOS", "Stream"], "google-chrome": ["Google", "Chrome"], edge: ["Microsoft", "Edge"], access: ["Microsoft", "Access"], defender: ["Microsoft", "Defender"], "power-automate": ["Power", "Automate"], onenote: ["Microsoft", "OneNote"], word: ["Microsoft", "Word"], powerpoint: ["Microsoft", "PowerPoint"], cloudlinux: ["CloudLinux", "OS"], sse: ["Server-Sent", "Events"], "home-assistant": ["Home", "Assistant"], "raspberry-pi": ["Raspberry", "Pi"], jetson: ["NVIDIA", "Jetson"], oauth: ["OAuth 2.0,", "OpenID"], letsencrypt: ["Let's", "Encrypt"], "copilot-cli": ["GitHub", "Copilot CLI"], copilot: ["GitHub", "Copilot"], "ms-copilot": ["Microsoft", "Copilot"], "gemini-notebook": ["Gemini", "Notebook"], vmware: ["VMware", "Workstation"], swiftpm: ["Swift Package", "Manager"], vault: ["HashiCorp", "Vault"], kmp: ["Kotlin", "Multiplatform"], yolo: ["YOLO", "(Ultralytics)"], "sql-server": ["Microsoft", "SQL Server"], apache: ["Apache", "HTTP Server"], tomcat: ["Apache", "Tomcat"], "oracle-db": ["Oracle", "Database"], "windows-terminal": ["Windows", "Terminal"], "model-studio": ["Alibaba Cloud", "Model Studio"] };
+const WRAP = { "centos-stream": ["CentOS", "Stream"], "google-chrome": ["Google", "Chrome"], edge: ["Microsoft", "Edge"], access: ["Microsoft", "Access"], defender: ["Microsoft", "Defender"], "power-automate": ["Power", "Automate"], onenote: ["Microsoft", "OneNote"], word: ["Microsoft", "Word"], powerpoint: ["Microsoft", "PowerPoint"], cloudlinux: ["CloudLinux", "OS"], sse: ["Server-Sent", "Events"], "home-assistant": ["Home", "Assistant"], "raspberry-pi": ["Raspberry", "Pi"], jetson: ["NVIDIA", "Jetson"], oauth: ["OAuth 2.0,", "OpenID"], letsencrypt: ["Let's", "Encrypt"], "copilot-cli": ["GitHub", "Copilot CLI"], copilot: ["GitHub", "Copilot"], "ms-copilot": ["Microsoft", "Copilot"], "gemini-notebook": ["Gemini", "Notebook"], vmware: ["VMware", "Workstation"], swiftpm: ["Swift Package", "Manager"], vault: ["HashiCorp", "Vault"], kmp: ["Kotlin", "Multiplatform"], yolo: ["YOLO", "(Ultralytics)"], "sql-server": ["Microsoft", "SQL Server"], apache: ["Apache", "HTTP Server"], tomcat: ["Apache", "Tomcat"], "oracle-db": ["Oracle", "Database"], "remote-desktop": ["Remote", "Desktop"], "windows-terminal": ["Windows", "Terminal"], "model-studio": ["Alibaba Cloud", "Model Studio"] };
 // Thứ tự ô trong ga chung: tuyến đi về phía nào thì ô nằm phía đó.
 const CELLS = {"vps":["ssh","vps","nginx"],"python":["pip","anaconda","python","django"],"javascript":["javascript","express","npm","html"],"dart":["flutter","dart"],"kotlin":["jetpack-compose","kotlin"],"swift":["swiftui","swift"],"windows":["winget","windows"],"github":["github-pages","github"],"kubernetes":["envoy","kubernetes","prometheus"]};
 // Tên ga quá chung thì ghi thêm hãng bên dưới.

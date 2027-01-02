@@ -4,6 +4,7 @@
 const TOGETHER = new Set([
   "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "claude-console/claude-api", "copilot/ms-copilot", "gemini-notebook/gemini", "gemini-notebook/colab", "antigravity-app/gemini", "muse-glimmer/muse", "turbopack/turborepo",
+  "remote-desktop/tailscale", "remote-desktop/vps",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
@@ -475,6 +476,9 @@ const VERSUS = {
   "kilo-code/cline": ["Muốn có sẵn kho model chung một tài khoản","Muốn duyệt kỹ từng bước, có checkpoint","One account for a large model catalogue","Careful step-by-step approval with checkpoints"],
   "kilo-code/opencode": ["Làm trong VS Code hoặc JetBrains","Làm trong terminal","You work in VS Code or JetBrains","You work in the terminal"],
   "kilo-code/copilot": ["Tự chọn model, trả theo lượng dùng","Trả gói tháng, gắn liền với GitHub","Any model, paid by use","A monthly plan tied to GitHub"],
+  "remote-desktop/ssh": ["Máy Windows, cần thấy màn hình","Server Linux, hoặc chỉ cần gõ lệnh","A Windows machine whose screen you need","A Linux server, or when commands are enough"],
+  "remote-desktop/tailscale": ["Hiện và điều khiển màn hình máy Windows","Nối riêng hai máy, khỏi mở cổng 3389 ra Internet","Show and control a Windows screen","Link the two machines privately, with no port 3389 open to the Internet"],
+  "remote-desktop/vps": ["Vào và điều khiển VPS chạy Windows","Có máy chủ riêng chạy cả ngày","Get into and control a Windows VPS","Have your own server running all day"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -955,7 +959,7 @@ const LINKS = {
 const MAKERS = {
   "Amazon": "aws dynamodb kiro freertos",
   "Google": "google-chrome gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-agent gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
-  "Microsoft": "windows edge azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
+  "Microsoft": "windows remote-desktop edge azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
   "Apple": "macos ios swift swiftui swiftpm xcode app-store safari safari-browser",
   "Meta": "llama muse-glimmer muse muse-agent",
   "OpenAI": "chatgpt codex openai-api gpt-oss dots",

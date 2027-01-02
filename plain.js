@@ -278,6 +278,7 @@ const PLAIN = {
   "mistral-vibe": ["Trợ lý viết code trong terminal của hãng Pháp Mistral.", "A terminal coding assistant from the French company Mistral."],
   openhands: ["Nơi giao việc và theo dõi nhiều AI viết code cùng lúc.", "A place to hand out work to several coding AIs and follow them."],
   "kilo-code": ["AI viết code cắm vào editor bạn đang dùng, đổi model tùy ý.", "A coding AI for the editor you already use, with any model you like."],
+  "remote-desktop": ["Ngồi ở máy mình mà thấy và dùng cả màn hình của một máy Windows khác.", "See and use the whole screen of another Windows computer from your own."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

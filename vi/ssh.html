@@ -31,6 +31,7 @@
 <p class="open-app"><a href="../#doc-ssh">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ssh.html" lang="en" hreflang="en">English</a></p>
       <p class="what">Giao thức remote shell có host authentication và public key authentication. Một kết nối multiplex được shell, SFTP, port forwarding và agent forwarding.</p>
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng SSH</a><p>Khóa và cấu hình; Chuyển tiếp cổng; Khóa chặt server</p></li></ol></section>
+      <section><h2>Vào máy khác từ xa bằng gì</h2><dl><div><dt>SSH</dt><dd>Gõ lệnh, chép file. Hợp với server Linux.</dd></div><div><dt>Remote Desktop</dt><dd>Thấy cả màn hình máy Windows. Máy kia phải là bản Pro trở lên hoặc Windows Server.</dd></div><div><dt>Windows App</dt><dd>App mới hơn của Microsoft, cũng vào được máy Windows ở xa. Có bản cho macOS, iPhone, Android.</dd></div><div><dt>TeamViewer, AnyDesk</dt><dd>Giúp người khác sửa máy mà không phải mở cổng. Đừng cài khi người lạ gọi điện yêu cầu, đây là chiêu lừa hay gặp.</dd></div><div><dt>RustDesk</dt><dd>Làm việc giống TeamViewer, mã nguồn mở, tự dựng server được.</dd></div><div><dt>VNC</dt><dd>Chuẩn cũ, hệ điều hành nào cũng có app. Nhiều bản không mã hóa, nên đi qua SSH hoặc VPN.</dd></div></dl></section>
       <section><h2>Cách hoạt động</h2><p>Hai bên trao đổi khóa để tạo kênh mã hóa, client kiểm tra host key của server với known_hosts. Sau đó bạn chứng minh danh tính bằng private key, còn server chỉ giữ public key trong authorized_keys.</p></section>
       <section><h2>Lưu ý khi dùng thật</h2><p>Private key không bao giờ rời máy và nên có passphrase. Khi đổi cấu hình sshd, giữ nguyên phiên cũ và thử đăng nhập bằng cửa sổ mới trước khi đóng. Thấy cảnh báo host key thay đổi thì kiểm tra lý do, đừng bỏ qua.</p></section>
       <section><h2>Ví dụ</h2><figure><figcaption>Terminal</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519
@@ -47,6 +48,12 @@ ssh -L <i class="n">5433</i>:<i class="n">127.0.0.1</i>:<i class="n">5432</i> de
       <thead><tr><td></td><th scope="col">Dùng SSH (OpenSSH) để</th><th scope="col">Dùng ga kia để</th></tr></thead>
       <tbody><tr><th scope="row"><a href="vps.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>15</b></span><span>VPS</span></a></th>
         <td data-l="Dùng SSH (OpenSSH) để">Đăng nhập, gõ lệnh và chép file từ xa</td><td data-l="Dùng VPS để">Có máy chủ riêng để chạy app</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn SSH (OpenSSH) khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="remote-desktop.html"><span class="code" aria-hidden="true">S<b>28</b></span><span>Remote Desktop (RDP)</span></a></th>
+        <td data-l="Chọn SSH (OpenSSH) khi">Server Linux, hoặc chỉ cần gõ lệnh</td><td data-l="Chọn Remote Desktop (RDP) khi">Máy Windows, cần thấy màn hình</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng SSH</h2>
   <section class="lesson"><h2>Khóa và cấu hình</h2><p>Tạo khóa Ed25519 có passphrase, chỉ chép phần <code>.pub</code> lên server. <code>~/.ssh/config</code> đặt tên ngắn cho từng máy.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>ssh-keygen -t ed25519

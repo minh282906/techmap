@@ -317,7 +317,7 @@ const STAGES = [
   {
     id: "terminal", name: "Terminal & CLI", ask: "Gõ lệnh ở đâu, cài công cụ bằng gì?",
     analogy: "Bộ dao thớt của đầu bếp: khách không thấy nhưng ngày nào cũng cầm.",
-    what: "Phần lớn công cụ lập trình được điều khiển bằng dòng lệnh. Bạn gõ lệnh trong shell, và cài thêm công cụ hay thư viện bằng package manager.",
+    what: "Phần lớn công cụ lập trình được điều khiển bằng dòng lệnh. Bạn gõ lệnh trong shell, và cài thêm công cụ hay thư viện bằng package manager. Công cụ gõ lệnh dành cho một việc riêng, như GCC hay Claude Code, thì nằm ở tuyến của việc đó.",
     need: "Luôn cần, dù làm web, app hay game. Càng làm backend và server thì càng dùng nhiều.",
     pick: "Dùng shell có sẵn trên máy, học vài lệnh cơ bản và curl. Python thì dùng uv, JavaScript thì dùng npm.",
     groups: [
@@ -446,6 +446,12 @@ const STAGES = [
           ["Dùng Linux ngay trong Windows, không phải khởi động lại máy", "Cài bằng một lệnh, không phải chia ổ cứng", "Gần như mọi công cụ Linux đều chạy", "VS Code mở thẳng thư mục trong WSL"],
           ["Đọc ghi file nằm trên ổ Windows rất chậm", "Ăn nhiều RAM", "Không thay được server Linux thật"],
           "Lập trình viên dùng Windows mà chạy code trên server Linux.", "Chỉ viết app Windows, hoặc máy ít RAM.", "https://learn.microsoft.com/windows/wsl/")
+      ]],
+      ["Điều khiển màn hình từ xa", [
+        T("remote-desktop", "Remote Desktop (RDP)", "Dùng máy Windows ở xa như đang ngồi trước nó", "Hiện màn hình của một máy Windows khác, dùng chuột và bàn phím của bạn để điều khiển. Có sẵn trong Windows, gõ mstsc để mở. Hay dùng để vào VPS Windows, hoặc vào máy ở công ty từ nhà.",
+          ["Có sẵn trong Windows, không phải cài", "Thấy đủ màn hình, chép được file và chữ giữa hai máy", "Có app cho macOS, iPhone, Android"],
+          ["Windows Home không nhận máy khác vào được", "Mở cổng 3389 ra Internet là bị dò mật khẩu", "Cần mạng ổn định hơn so với gõ lệnh"],
+          "Quản lý VPS Windows, Windows Server, hoặc làm việc trên máy Windows ở xa.", "Server Linux, hoặc chỉ cần gõ lệnh: SSH.", "https://learn.microsoft.com/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access", "RDP là tên giao thức. Remote Desktop Connection là app, mstsc là lệnh mở app đó.")
       ]],
       ["Cài thư viện cho ngôn ngữ khác", [
         T("cargo", "Cargo", "Cài thư viện, build và test cho Rust", "Đi kèm khi cài Rust. Một lệnh cargo lo hết: tạo dự án, tải thư viện (gọi là crate) từ crates.io, build, chạy, test và đăng thư viện của mình.",

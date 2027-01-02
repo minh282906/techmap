@@ -1035,6 +1035,8 @@ const GLOSSARY = {
   "In-Memory OLTP": ["Tính năng của SQL Server giữ bảng trong RAM để giao dịch chạy rất nhanh.", "A SQL Server feature that keeps tables in RAM for very fast transactions."],
   "cloud storage": ["Dịch vụ lưu file trên cloud, trả tiền theo dung lượng dùng.", "A service for keeping files in the cloud, paid by how much you store."],
   "Docker Hub": ["Kho image của Docker, docker pull mặc định tải từ đây. Có image chính thức của nhiều công nghệ, như PostgreSQL, Node.js.", "Docker's image store, where docker pull downloads from by default. It has official images for many technologies, such as PostgreSQL and Node.js."],
+  "Remote Desktop|RDP": ["Cách hiện và điều khiển màn hình của một máy Windows ở xa. RDP là tên giao thức.", "A way to see and control the screen of a distant Windows computer. RDP is the protocol."],
+  "NLA|Network Level Authentication": ["Bắt đăng nhập xong mới mở phiên Remote Desktop.", "Requires signing in before a Remote Desktop session opens."],
   "container registry|container registries": ["Kho chứa image để các máy tải về chạy, như Docker Hub.", "A store of images that machines download to run, such as Docker Hub."],
   "container runtime": ["Phần mềm trực tiếp chạy container trên máy.", "The software that actually runs containers on a machine."],
   "OCI runtime": ["Phần mềm chạy container theo chuẩn chung OCI, như runc.", "Software that runs containers following the shared OCI standard, such as runc."],

@@ -243,6 +243,7 @@ const HISTORY = {
   "mistral-vibe": ["Mistral ra mắt ngày 9/12/2025 cùng model Devstral 2, lúc đầu chỉ có bản terminal.", "Mistral released it on 9 December 2025 together with the Devstral 2 model, at first only for the terminal."],
   openhands: ["Bắt đầu tháng 3/2024 với tên OpenDevin, lấy cảm hứng từ Devin của Cognition, đổi tên thành OpenHands ngay trong năm đó. Agent Canvas ra mắt tháng 6/2026.", "Started in March 2024 as OpenDevin, inspired by Devin from Cognition, and renamed OpenHands later that year. Agent Canvas arrived in June 2026."],
   "kilo-code": ["Ra năm 2025, bắt đầu từ mã nguồn của Roo Code, mà Roo Code lại bắt đầu từ Cline. Năm 2026 extension được dựng lại trên nền OpenCode.", "Released in 2025 from the source code of Roo Code, which itself started from Cline. In 2026 the extension was rebuilt on OpenCode."],
+  "remote-desktop": ["Có từ năm 1998 trong Windows NT 4.0 Terminal Server Edition, tới Windows XP Professional (2001) thì lên máy cá nhân. Tên lệnh mstsc là viết tắt của Microsoft Terminal Services Client.", "It began in 1998 with Windows NT 4.0 Terminal Server Edition and reached personal computers with Windows XP Professional in 2001. The command name mstsc stands for Microsoft Terminal Services Client."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -445,6 +446,21 @@ const PERL_INSTALL = ["Cài Perl trên từng hệ điều hành", "Installing P
   ["macOS, Linux", "Thường có sẵn, gõ perl -v để xem phiên bản. Cần bản mới hơn thì cài riêng bằng perlbrew, đừng thay bản của hệ thống.", "Usually included; type perl -v to see the version. For a newer one, install it separately with perlbrew and leave the system copy alone."],
   ["Chỉ cần để chạy LaTeX", "latexmk viết bằng Perl. Dùng MiKTeX trên Windows thì cài thêm Strawberry Perl, dùng TeX Live thì đã có sẵn.", "latexmk is written in Perl. With MiKTeX on Windows, add Strawberry Perl. TeX Live already includes it."],
   ["Trùng GCC", "Nếu gcc --version ra bản lạ, chạy where.exe gcc để xem bản nào đứng trước trong PATH.", "If gcc --version shows an unexpected version, run where.exe gcc to see which copy comes first in PATH."]
+]];
+const GCC_NAMES = ["GCC, gcc, g++ và MinGW khác gì nhau", "GCC, gcc, g++ and MinGW", [
+  ["GCC", "Cả bộ trình biên dịch: GNU Compiler Collection.", "The whole set of compilers: GNU Compiler Collection."],
+  ["gcc, g++", "Hai lệnh trong bộ đó, gõ trong terminal. File C dùng gcc, file C++ dùng g++. Bấm build trong VS Code thì VS Code gõ giúp bạn.", "Two commands from that set, typed in a terminal. Use gcc for C and g++ for C++. Pressing build in VS Code runs them for you."],
+  ["Lỡ dùng gcc cho C++", "Vẫn dịch được file .cpp, nhưng hay báo lỗi undefined reference, vì gcc không tự nối thư viện chuẩn của C++.", "It still compiles .cpp files, but often ends in undefined reference errors, because gcc doesn't link the C++ standard library for you."],
+  ["MinGW-w64", "Đồ nghề Windows cho GCC: file header như windows.h và thư viện để nối vào lúc ra file .exe. GCC vốn làm cho Linux, Unix nên không có sẵn.", "The Windows parts GCC lacks, since it was made for Unix and Linux: headers such as windows.h and the libraries linked in when building an .exe."],
+  ["MSYS2", "Nơi tải và cập nhật trọn bộ GCC kèm MinGW-w64. Strawberry Perl cũng kèm một bộ như vậy, nên một máy có thể có hai bản gcc.", "Where you download and update GCC with MinGW-w64 as one set. Strawberry Perl includes such a set too, so a computer can have two copies of gcc."]
+]];
+const REMOTE = ["Vào máy khác từ xa bằng gì", "Ways to reach another computer", [
+  ["SSH", "Gõ lệnh, chép file. Hợp với server Linux.", "Commands and file copying. Suits Linux servers."],
+  ["Remote Desktop", "Thấy cả màn hình máy Windows. Máy kia phải là bản Pro trở lên hoặc Windows Server.", "The full screen of a Windows machine, which must run Pro or higher, or Windows Server."],
+  ["Windows App", "App mới hơn của Microsoft, cũng vào được máy Windows ở xa. Có bản cho macOS, iPhone, Android.", "Microsoft's newer app, which also reaches remote Windows PCs. Available for macOS, iPhone and Android."],
+  ["TeamViewer, AnyDesk", "Giúp người khác sửa máy mà không phải mở cổng. Đừng cài khi người lạ gọi điện yêu cầu, đây là chiêu lừa hay gặp.", "Help someone fix their computer without opening ports. Never install them because a stranger calls and asks; it is a common scam."],
+  ["RustDesk", "Làm việc giống TeamViewer, mã nguồn mở, tự dựng server được.", "Does the same job as TeamViewer, is open source and lets you run your own server."],
+  ["VNC", "Chuẩn cũ, hệ điều hành nào cũng có app. Nhiều bản không mã hóa, nên đi qua SSH hoặc VPN.", "An older standard with apps for every system. Many versions are unencrypted, so use it over SSH or a VPN."]
 ]];
 const FIRSTS = ["Agent-first, code-first, spec-first, AI-first nghĩa là gì", "What agent-first, code-first, spec-first and AI-first mean", [
   ["Agent-first", "Mở ra là chỗ giao việc cho agent, bạn xem kế hoạch và duyệt kết quả. Ví dụ: Antigravity App, cửa sổ Agents Window của Grok Build.", "It opens on a place to hand work to agents, and you review plans and results. Examples: Antigravity App and the Agents Window in Grok Build."],
@@ -1116,7 +1132,10 @@ for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
+for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
+for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
+  "Lỡ dùng gcc cho C++": "Using gcc for C++",
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
