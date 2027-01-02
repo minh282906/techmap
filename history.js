@@ -447,20 +447,14 @@ const PERL_INSTALL = ["Cài Perl trên từng hệ điều hành", "Installing P
   ["Chỉ cần để chạy LaTeX", "latexmk viết bằng Perl. Dùng MiKTeX trên Windows thì cài thêm Strawberry Perl, dùng TeX Live thì đã có sẵn.", "latexmk is written in Perl. With MiKTeX on Windows, add Strawberry Perl. TeX Live already includes it."],
   ["Trùng GCC", "Nếu gcc --version ra bản lạ, chạy where.exe gcc để xem bản nào đứng trước trong PATH.", "If gcc --version shows an unexpected version, run where.exe gcc to see which copy comes first in PATH."]
 ]];
-const PY_COMMANDS = ["Gõ python, python3 hay py", "python, python3 or py", [
-  ["python", "Nên dùng trên Windows. Chạy bản Python đứng đầu trong PATH, hoặc bản của môi trường ảo đang bật.", "The one to use on Windows. Runs the first Python in PATH, or the one in the active virtual environment."],
-  ["python3", "Dùng trên Linux, macOS, vì ở đó python từng là Python 2. Trên Windows, lệnh này có thể chỉ mở Microsoft Store.", "For Linux and macOS, where python used to mean Python 2. On Windows it may only open the Microsoft Store."],
-  ["py", "Chỉ có trên Windows, để chọn phiên bản: py -3.13 main.py. Gõ py list để xem máy có những bản nào, bộ cài cũ thì gõ py -0.", "Windows only, for choosing a version: py -3.13 main.py. Type py list to see what is installed, or py -0 with the older installer."]
-]];
-const PY_WINDOWS = ["Cài Python trên Windows", "Installing Python on Windows", [
-  ["Cách mới", "Cài Python install manager một lần, từ Microsoft Store hoặc python.org. Sau đó gõ py install 3.15 để tải, py list để xem, py uninstall 3.15 để gỡ.", "Install the Python install manager once, from the Microsoft Store or python.org. Then type py install 3.15 to download, py list to see what you have, and py uninstall 3.15 to remove."],
-  ["Cách cũ", "Mỗi phiên bản là một file cài riêng. Bị coi là lỗi thời từ Python 3.14, và không còn từ 3.16.", "Each version has its own installer. Deprecated since Python 3.14 and not made for 3.16 and later."],
-  ["Ô Add python.exe to PATH", "Chỉ có ở bộ cài cũ. Nên tick nếu máy chỉ có một bản Python, không thì gõ python sẽ không chạy.", "Only in the older installer. Tick it if this is your only Python, or typing python won't work."],
-  ["Hai đời lệnh py", "Đời cũ chỉ chọn phiên bản để chạy, đời mới tải và gỡ được. Máy có cả hai thì đời cũ chạy trước, khi đó gõ pymanager thay cho py.", "The older py only chooses a version to run; the newer one also downloads and removes them. With both installed, the older one wins, so type pymanager instead."],
-  ["python.exe có sẵn trong Windows", "File nằm trong thư mục WindowsApps chỉ là lối tắt mở Microsoft Store, không phải Python thật.", "The file in the WindowsApps folder is only a shortcut that opens the Microsoft Store, not a real Python."]
+const PY_WINDOWS = ["Cài và gọi Python trên Windows", "Installing and running Python on Windows", [
+  ["python", "Lệnh nên dùng hằng ngày. Chạy bản đứng đầu trong PATH, hoặc bản của môi trường ảo đang bật.", "The everyday command. Runs the first Python in PATH, or the one in the active virtual environment."],
+  ["python3", "Dành cho Linux, macOS, vì ở đó python từng là Python 2. Trên Windows, nó có thể chỉ là lối tắt mở Microsoft Store.", "For Linux and macOS, where python used to mean Python 2. On Windows it may only be a shortcut to the Microsoft Store."],
+  ["py", "Chọn phiên bản để chạy: py -3.12 main.py. Xem các bản đang có bằng py list, hoặc py -0 nếu dùng bộ cài cũ.", "Chooses the version to run: py -3.12 main.py. See what is installed with py list, or py -0 with the older installer."],
+  ["Cách cài mới", "Cài Python install manager một lần, từ Microsoft Store hoặc python.org, rồi gõ py install 3.14. Máy còn py đời cũ thì gõ pymanager thay cho py.", "Install the Python install manager once, from the Microsoft Store or python.org, then type py install 3.14. If the older py is still there, type pymanager instead."],
+  ["Bộ cài cũ", "Mỗi phiên bản một file cài. Nên tick Add python.exe to PATH nếu máy chỉ có một bản Python. Không còn từ Python 3.16.", "One installer per version. Tick Add python.exe to PATH if this is your only Python. Not made for Python 3.16 and later."]
 ]];
 const PY_VERSIONS = ["Dùng nhiều phiên bản Python", "Using several Python versions", [
-  ["Cài từng bản", "Cách có từ lâu trên Windows: cài nhiều bản cạnh nhau, rồi chọn bằng py -3.12.", "The long-standing way on Windows: install versions side by side, then choose with py -3.12."],
   ["pyenv", "Quen thuộc trên macOS và Linux. Tải và đổi phiên bản, mỗi thư mục đặt được một bản riêng. Trên Windows phải dùng bản chuyển thể pyenv-win.", "Common on macOS and Linux. Downloads and switches versions, with a separate one per folder if you like. Windows needs the pyenv-win port."],
   ["conda", "Mỗi environment có Python và thư viện riêng: conda create -n py312 python=3.12. Vẫn dùng nhiều trong khoa học dữ liệu.", "Each environment has its own Python and packages: conda create -n py312 python=3.12. Still widely used in data science."],
   ["uv", "Tải Python, tạo môi trường ảo và cài thư viện trong một công cụ, trên cả Windows, macOS và Linux. Ghi phiên bản cho từng dự án.", "Downloads Python, creates the virtual environment and installs packages in one tool, on Windows, macOS and Linux. Records the version for each project."],
@@ -1161,13 +1155,13 @@ for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
-TABLES.python = [PY_COMMANDS, PY_WINDOWS, PY_VERSIONS, ...(TABLES.python || [])];
+TABLES.python = [PY_WINDOWS, PY_VERSIONS, ...(TABLES.python || [])];
 for (const id of ["uv", "pip"]) TABLES[id] = [...(TABLES[id] || []), UV_PIP];
 for (const id of ["bash", "pwsh"]) TABLES[id] = [...(TABLES[id] || []), PATHS];
 for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
 for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
-  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cài từng bản": "Separate installs", "Dự án dùng uv add": "A project using uv add", "Môi trường do uv venv tạo": "An environment made by uv venv", "Tên file": "A file name", "Tên chương trình": "A program name", "Vừa sửa PATH": "After changing PATH", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
+  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách cài mới": "The new installer", "Bộ cài cũ": "The older installer", "Dự án dùng uv add": "A project using uv add", "Môi trường do uv venv tạo": "An environment made by uv venv", "Tên file": "A file name", "Tên chương trình": "A program name", "Vừa sửa PATH": "After changing PATH", 
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
