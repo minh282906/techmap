@@ -124,7 +124,9 @@ function explain(root, id) {
     let at = 0;
     for (const m of node.data.matchAll(TERM)) {
       const found = meaning(m[0], id);
+      // Tên dịch vụ cloud: chỉ chú thích cả tên, không lấy riêng chữ "Engine" trong Compute Engine.
       if (!found || seen.has(found) || inName(names, m)) continue;
+      if (node.parentElement.closest(".service") && m[0] !== node.data) continue;
       seen.add(found);
       // Dùng dfn chứ không dùng button: trình duyệt cho xuống dòng ngay sau button, làm dấu chấm, dấu phẩy rơi xuống dòng riêng.
       const b = document.createElement("dfn");
@@ -272,9 +274,11 @@ function sameJob(names, rows, mine) {
   const tools = names.map((n) => Array.isArray(n) ? say(...n) : n);
   // Mỗi từ trong lệnh nằm trọn một dòng, để cờ như --allow-net không bị ngắt giữa chừng.
   const cell = (x) => md(Array.isArray(x) ? say(...x) : x).replace(/<code>(.*?)<\/code>/g, (_, c) => `<code>${c.split(" ").map((w) => `<span>${w}</span>`).join(" ")}</code>`);
+  // Bảng ba cloud: mỗi dịch vụ một dòng, có icon đứng trước tên.
+  const services = (x, icons) => x.split(/, | \+ /).map((n) => `<span class="service">${icons[n] ? `<img src="${icons[n]}" alt="" width="24" height="24" loading="lazy" decoding="async">` : ""}<span>${n}</span></span>`).join("");
   return `<table class="jobs">
       <thead><tr><td></td>${tools.map((n) => `<th scope="col"${n === mine ? ' class="mine"' : ""}>${n}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(([job, ...cells]) => `<tr><th scope="row">${say(...job)}</th>${cells.map((x, i) => `<td data-l="${tools[i]}"${tools[i] === mine ? ' class="mine"' : ""}>${cell(x)}</td>`).join("")}</tr>`).join("")}</tbody>
+      <tbody>${rows.map(([job, ...cells]) => `<tr><th scope="row">${say(...job)}</th>${cells.map((x, i) => `<td data-l="${tools[i]}"${tools[i] === mine ? ' class="mine"' : ""}>${CLOUD_ICONS[tools[i]] ? services(x, CLOUD_ICONS[tools[i]]) : cell(x)}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>`;
 }
 // Các ga có quan hệ một chiều với ga đang mở: ngôn ngữ và framework, nền và thứ xây trên nó, công cụ và nơi dùng.

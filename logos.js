@@ -38,6 +38,12 @@ const LOGO_NAMES = {
 // Logo từng sản phẩm trong bảng FAMILY (hiện chỉ có họ JetBrains), lấy từ trang của hãng.
 const familyLogo = (name) => `https://resources.jetbrains.com/storage/products/company/brand/logos/${name.replace(" ", "_")}_icon.svg`;
 
+// Icon dịch vụ trong bảng so sánh ba cloud, lấy từ bộ icon chính thức của từng hãng. Dịch vụ không có icon riêng thì chỉ ghi tên.
+const CLOUD_ICONS = {
+  "AWS": { "EC2": "icons/cloud/aws-ec2.svg", "ECS": "icons/cloud/aws-ecs.svg", "Fargate": "icons/cloud/aws-fargate.svg", "Lambda": "icons/cloud/aws-lambda.svg", "EKS": "icons/cloud/aws-eks.svg", "S3": "icons/cloud/aws-s3.svg", "RDS": "icons/cloud/aws-rds.svg", "Aurora": "icons/cloud/aws-aurora.svg", "DynamoDB": "icons/cloud/aws-dynamodb.svg", "SQS": "icons/cloud/aws-sqs.svg", "SNS": "icons/cloud/aws-sns.svg", "CloudFront": "icons/cloud/aws-cloudfront.svg", "Redshift": "icons/cloud/aws-redshift.svg", "IAM": "icons/cloud/aws-iam.svg" },
+  "Google Cloud": { "Compute Engine": "icons/cloud/gcp-compute-engine.svg", "Cloud Run": "icons/cloud/gcp-cloud-run.svg", "Cloud Run functions": "icons/cloud/gcp-cloud-run-functions.svg", "GKE": "icons/cloud/gcp-gke.svg", "Cloud Storage": "icons/cloud/gcp-cloud-storage.svg", "Cloud SQL": "icons/cloud/gcp-cloud-sql.svg", "AlloyDB": "icons/cloud/gcp-alloydb.svg", "Firestore": "icons/cloud/gcp-firestore.svg", "Bigtable": "icons/cloud/gcp-bigtable.svg", "Pub/Sub": "icons/cloud/gcp-pub-sub.svg", "Cloud CDN": "icons/cloud/gcp-cloud-cdn.svg", "BigQuery": "icons/cloud/gcp-bigquery.svg", "IAM": "icons/cloud/gcp-iam.svg" },
+  "Microsoft Azure": { "Virtual Machines": "icons/cloud/azure-virtual-machines.svg", "Container Apps": "icons/cloud/azure-container-apps.svg", "Azure Functions": "icons/cloud/azure-azure-functions.svg", "AKS": "icons/cloud/azure-aks.svg", "Blob Storage": "icons/cloud/azure-blob-storage.svg", "Azure SQL Database": "icons/cloud/azure-azure-sql-database.svg", "Azure Database for PostgreSQL": "icons/cloud/azure-azure-database-for-postgresql.svg", "Cosmos DB": "icons/cloud/azure-cosmos-db.svg", "Service Bus": "icons/cloud/azure-service-bus.svg", "Front Door": "icons/cloud/azure-front-door.svg", "Synapse Analytics": "icons/cloud/azure-synapse-analytics.svg" }
+};
 function logoUrl(id) {
   const name = id in LOGO_NAMES ? LOGO_NAMES[id] : id;
   if (!name) return "";
