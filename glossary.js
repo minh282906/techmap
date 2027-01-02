@@ -954,7 +954,7 @@ const GLOSSARY = {
   "HCL": ["Ngôn ngữ cấu hình của HashiCorp, dùng trong file .tf của Terraform.", "HashiCorp's configuration language, used in Terraform's .tf files."],
   "AUR": ["Kho công thức đóng gói do cộng đồng Arch Linux đóng góp.", "A collection of package recipes contributed by the Arch Linux community."],
   "CTF": ["Cuộc thi bảo mật: tìm lỗ hổng trong hệ thống dựng sẵn để lấy một đoạn mã gọi là flag.", "A security contest: find holes in prepared systems to capture a piece of text called a flag."],
-  "CDP|Chrome DevTools Protocol": ["Giao thức để chương trình khác điều khiển Chrome, như mở trang hay chụp màn hình.", "The protocol other programs use to control Chrome, such as opening pages or taking screenshots.", "he-dieu-hanh"],
+  "CDP|Chrome DevTools Protocol": ["Giao thức để chương trình khác điều khiển Chrome, như mở trang hay chụp màn hình.", "The protocol other programs use to control Chrome, such as opening pages or taking screenshots.", "trinh-duyet"],
   "ITP": ["Tính năng của Safari chặn các trang theo dõi bạn từ web này sang web khác.", "A Safari feature that stops sites tracking you from one website to another."],
   "MPM": ["Module quyết định Apache chia kết nối cho process và thread ra sao.", "The module deciding how Apache spreads connections over processes and threads."],
   "JSP": ["File HTML có chèn code Java, server chạy rồi trả về HTML.", "An HTML file with Java inside, which the server runs to produce HTML."],

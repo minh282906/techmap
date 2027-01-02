@@ -2019,9 +2019,9 @@ const STAGES = [
   {
     id: "he-dieu-hanh", name: "Hệ điều hành (OS)", ask: "Phần mềm chạy trên nền nào?",
     analogy: "Người quản lý tòa nhà: chia điện, nước, phòng cho từng bên.",
-    what: "Lớp nằm giữa phần cứng (CPU, RAM, ổ cứng) và phần mềm. Mọi app, trình duyệt hay Nginx đều chạy trên một hệ điều hành. Trang web thì chạy thêm một lớp nữa: nhân trình duyệt.",
+    what: "Lớp nằm giữa phần cứng (CPU, RAM, ổ cứng) và phần mềm. Mọi app, trình duyệt hay Nginx đều chạy trên một hệ điều hành.",
     need: "Luôn có. Bạn chỉ thật sự phải chọn khi thuê máy chủ hoặc quyết định app chạy trên máy nào.",
-    pick: "Máy chủ thì dùng Ubuntu Server bản LTS. Máy cá nhân thì dùng thứ bạn đang có. Làm web thì thử trên cả Chromium và WebKit.",
+    pick: "Máy chủ thì dùng Ubuntu Server bản LTS. Máy cá nhân thì dùng thứ bạn đang có.",
     groups: [
       ["Linux", [
         T("linux", "Linux (Ubuntu)", "Kernel monolithic mã nguồn mở, distro Ubuntu", "Kernel monolithic có module, cung cấp namespace, cgroup, epoll, eBPF làm nền cho container và cloud. Ubuntu LTS dùng systemd, APT, hỗ trợ bảo mật 5 năm tiêu chuẩn.",
@@ -2077,20 +2077,6 @@ const STAGES = [
           ["Công cụ bảo mật cài sẵn, cập nhật rolling", "Nhiều dạng image: VM, WSL, live USB"],
           ["Không phù hợp làm máy hằng ngày, server", "Công cụ mạnh dễ gây hại nếu dùng sai"],
           "Pentest có ủy quyền, CTF, học bảo mật.", "Desktop thông thường hoặc server production.", "https://www.kali.org")
-      ]],
-      ["Nhân trình duyệt (Browser engine)", [
-        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
-          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
-          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
-          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
-        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
-          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
-          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
-          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
-        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
-          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
-          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
-          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
       ]],
       ["Máy tính", [
         T("windows", "Windows", "OS desktop và server của Microsoft, kernel NT", "Kernel NT với Win32, .NET, WinUI. WSL2 chạy kernel Linux thật trong VM nhẹ. Quản trị bằng PowerShell, Group Policy, Active Directory.",
@@ -2567,6 +2553,69 @@ const STAGES = [
           ["Mở lên vẽ ngay, không cần tài khoản", "Vẽ chung, mã hóa đầu cuối", "Mã nguồn mở, nhúng vào app được"],
           ["Không hợp sơ đồ lớn, cần chính xác", "Gói nhúng chưa có sẵn vẽ chung"],
           "Phác ý tưởng, giải thích khi họp, hình cho blog.", "Sơ đồ chính thức nhiều hình: draw.io.", "https://excalidraw.com")
+      ]]
+    ]
+  },
+  {
+    id: "trinh-duyet", name: "Trình duyệt", ask: "Người dùng mở trang web bằng gì?",
+    analogy: "Nhân là động cơ, trình duyệt là chiếc xe lắp quanh nó.",
+    what: "Trình duyệt là app bạn cài để mở web. Bên trong mỗi trình duyệt có một nhân (browser engine) lo đọc HTML, CSS, JavaScript rồi vẽ thành trang. Trình duyệt thì rất nhiều, nhưng nhân phổ biến chỉ có ba: Chromium, WebKit và Gecko.",
+    need: "Ai cũng dùng. Người làm web cần thêm một việc: thử trang trên đủ ba nhân, vì cùng một đoạn CSS có thể hiện khác nhau.",
+    pick: "Dùng hằng ngày thì chọn theo thói quen và mức riêng tư bạn muốn. Làm web thì thử trên Chrome, Safari của iPhone và Firefox là đủ ba nhân. Hai trình duyệt cùng nhân thì hiếm khi phải thử cả hai.",
+    groups: [
+      ["Nhân trình duyệt, bộ máy bên trong", [
+        T("chrome", "Chromium", "Nhân của Chrome, Edge, Brave, Opera", "Dự án mã nguồn mở của Google, nền của phần lớn trình duyệt hiện nay. Kiến trúc multi-process, site isolation. Blink dựng trang, V8 chạy JavaScript và WebAssembly. DevTools, Lighthouse và Chrome DevTools Protocol làm nền cho Puppeteer, Playwright.",
+          ["DevTools, Lighthouse, CDP mạnh nhất", "Hỗ trợ web API mới sớm", "Mỗi site chạy trong process riêng"],
+          ["Tốn RAM do multi-process", "API riêng của Chromium không chạy ở engine khác"],
+          "Target chính khi phát triển, profiling, test tự động.", "Làm trình duyệt test duy nhất: phải kiểm tra cả WebKit và Gecko.", "https://www.chromium.org/Home/"),
+        T("safari", "WebKit", "Nhân của Safari và trình duyệt trên iPhone", "Engine mã nguồn mở do Apple dẫn dắt, đi cùng JavaScriptCore, gần như bắt buộc với mọi trình duyệt trên iOS. Intelligent Tracking Prevention giới hạn cookie và storage. Debug bằng Web Inspector trên macOS.",
+          ["Tối ưu pin và hiệu năng trên Apple silicon", "ITP bảo vệ riêng tư mặc định"],
+          ["Một số web API hỗ trợ chậm hơn Chromium", "Phát hành theo bản OS", "Debug cần máy Mac"],
+          "Bắt buộc test khi có người dùng iPhone.", "Target cho API chỉ có trên Chromium.", "https://webkit.org"),
+        T("firefox", "Gecko", "Nhân của Firefox, Tor Browser", "Engine của Mozilla, đi cùng SpiderMonkey, độc lập với Chromium và WebKit, CSS engine Stylo song song viết bằng Rust. Có Enhanced Tracking Protection và container tab.",
+          ["Engine độc lập, kiểm chứng tính tương thích chuẩn", "DevTools cho Grid, Flexbox, font rất tốt", "Mã nguồn mở, MPL-2.0"],
+          ["Thị phần thấp, ít được site ưu tiên test", "Một số web API chưa có"],
+          "Kiểm tra cross-browser, debug layout CSS.", "Tính năng phụ thuộc API riêng của Chromium.", "https://firefox-source-docs.mozilla.org/overview/gecko.html")
+      ]],
+      ["Trình duyệt dùng Chromium", [
+        T("google-chrome", "Google Chrome", "Trình duyệt nhiều người dùng nhất", "Chromium cộng thêm phần riêng của Google: đồng bộ tài khoản, tự cập nhật, dịch trang. Khoảng 70% lượt xem web trên thế giới đến từ nó.",
+          ["Trang web nào cũng được thử trên nó trước", "Công cụ cho lập trình viên đầy đủ nhất", "Kho tiện ích lớn nhất"],
+          ["Ngốn RAM khi mở nhiều tab", "Gắn chặt với tài khoản và quảng cáo của Google", "Không còn chạy uBlock Origin bản đầy đủ"],
+          "Dùng hằng ngày, làm web, kiểm tra trang.", "Muốn chặn theo dõi kỹ mà không phải chỉnh: Brave, Firefox.", "https://www.google.com/chrome/", "Trên iPhone, trình duyệt này chạy bằng WebKit ở hầu hết các nước, không phải Chromium."),
+        T("edge", "Microsoft Edge", "Trình duyệt có sẵn trong Windows", "Của Microsoft, chạy nhân Chromium nên mở trang giống Chrome và cài được tiện ích của Chrome. Có tab dọc và chế độ mở trang cũ của Internet Explorer.",
+          ["Có sẵn trên Windows", "Mở được trang nội bộ cũ bằng IE mode", "Quản lý tập trung cho công ty"],
+          ["Hay mời chào dịch vụ của Microsoft", "Gửi nhiều dữ liệu về cho hãng"],
+          "Máy công ty dùng Windows, Microsoft 365.", "Muốn ít bị theo dõi: Brave, Firefox.", "https://www.microsoft.com/edge", "Trên iPhone, trình duyệt này chạy bằng WebKit ở hầu hết các nước, không phải Chromium."),
+        T("brave", "Brave", "Trình duyệt chặn quảng cáo, theo dõi sẵn", "Chạy nhân Chromium, bật lên là đã chặn quảng cáo, trình theo dõi và nhận dạng máy. Cài được tiện ích của Chrome, có cửa sổ riêng tư đi qua mạng Tor.",
+          ["Chặn sẵn, không phải cài thêm gì", "Mã nguồn mở", "Dùng được tiện ích của Chrome"],
+          ["Lớp chặn đôi khi làm hỏng trang", "Có sẵn phần tiền số nhiều người không cần"],
+          "Muốn riêng tư hơn mà vẫn quen tay như Chrome.", "Cần ẩn danh thật sự: Tor Browser.", "https://brave.com", "Trên iPhone, trình duyệt này chạy bằng WebKit ở hầu hết các nước, không phải Chromium."),
+        T("opera", "Opera", "Trình duyệt nhiều đồ gắn sẵn, có bản cho game thủ", "Chạy nhân Chromium, có VPN, chặn quảng cáo và thanh bên mở app chat. Opera GX là bản cho người chơi game, giới hạn được RAM, CPU mà trình duyệt dùng.",
+          ["Nhiều thứ có sẵn, khỏi cài tiện ích", "Opera GX giới hạn được RAM, CPU", "Giao diện dễ đổi"],
+          ["Mã nguồn đóng", "VPN chỉ che riêng trình duyệt"],
+          "Thích mọi thứ gắn sẵn, vừa lướt web vừa chơi game.", "Muốn mã nguồn mở, ít dịch vụ kèm theo: Firefox, Brave.", "https://www.opera.com", "Trên iPhone, trình duyệt này chạy bằng WebKit ở hầu hết các nước, không phải Chromium."),
+        T("coc-coc", "Cốc Cốc", "Trình duyệt của người Việt", "Chạy nhân Chromium, thêm các thứ hợp người Việt: tự thêm dấu, từ điển Anh Việt, nút tải video và nhạc. Có công cụ tìm kiếm riêng.",
+          ["Tự thêm dấu khi gõ tiếng Việt", "Có sẵn từ điển và nút tải video", "Cài được tiện ích của Chrome"],
+          ["Mã nguồn đóng", "Gần như chỉ dùng ở Việt Nam"],
+          "Người dùng phổ thông ở Việt Nam.", "Muốn trình duyệt gọn, mã nguồn mở: Firefox, Brave.", "https://coccoc.com", "Trên iPhone, trình duyệt này chạy bằng WebKit ở hầu hết các nước, không phải Chromium."),
+        T("comet", "Comet", "Trình duyệt có AI làm việc thay bạn", "Của Perplexity, chạy nhân Chromium. Trợ lý AI ở bên cạnh đọc trang đang mở, tóm tắt, so giá, soạn email và tự bấm qua nhiều trang.",
+          ["Hỏi ngay trên trang đang xem", "Làm hộ việc nhiều bước", "Miễn phí, có cả trên điện thoại"],
+          ["Trang xấu có thể cài lời dụ AI làm sai", "Nội dung trang được gửi đi cho AI", "Không có bản Linux"],
+          "Tra cứu, tóm tắt, so sánh nhiều trang.", "Ngân hàng, mail công ty, việc nhạy cảm: dùng trình duyệt thường.", "https://www.perplexity.ai/comet")
+      ]],
+      ["Trình duyệt dùng WebKit, Gecko", [
+        T("safari-browser", "Safari", "Trình duyệt của Apple, nhân WebKit", "Có sẵn trên iPhone, iPad, Mac. Nhẹ pin, chặn theo dõi giữa các trang, đồng bộ qua iCloud. Là trình duyệt phổ biến thứ hai thế giới nhờ iPhone.",
+          ["Tiết kiệm pin trên máy Apple", "Chặn theo dõi sẵn", "Đồng bộ tab, mật khẩu qua iCloud"],
+          ["Chỉ có trên máy Apple", "Ít tiện ích hơn Chrome", "Cập nhật đi theo hệ điều hành"],
+          "Người dùng iPhone, Mac.", "Dùng cả Windows hay Android: Chrome, Firefox, Edge.", "https://www.apple.com/safari/"),
+        T("firefox-browser", "Firefox", "Trình duyệt mã nguồn mở, nhân Gecko", "Của Mozilla, không dùng nhân của Google hay Apple. Chặn theo dõi sẵn, chỉnh sửa sâu, chạy được uBlock Origin bản đầy đủ.",
+          ["Mã nguồn mở, không thuộc hãng quảng cáo", "Chạy uBlock Origin bản đầy đủ", "Tách tài khoản bằng container tab"],
+          ["Một số trang chỉ thử trên Chrome nên hiện lỗi", "Ít người dùng, vài tính năng web tới chậm"],
+          "Muốn riêng tư, mã nguồn mở, tự chỉnh nhiều.", "Cần Lighthouse hoặc API chỉ có trên Chromium: Chrome.", "https://www.firefox.com", "Trên iPhone, Firefox chạy bằng WebKit ở hầu hết các nước, không phải Gecko."),
+        T("tor-browser", "Tor Browser", "Trình duyệt ẩn danh đi qua mạng Tor", "Firefox chỉnh lại, đưa kết nối qua ba máy trung gian nên trang web không thấy địa chỉ IP thật. Mở được trang .onion. Nhà báo và người sống ở nơi bị kiểm duyệt hay dùng.",
+          ["Giấu địa chỉ IP với trang bạn mở", "Mọi người dùng trông giống nhau", "Miễn phí, do tổ chức phi lợi nhuận làm"],
+          ["Chậm hơn nhiều", "Nhiều trang chặn hoặc bắt giải captcha", "Đăng nhập tên thật là mất ẩn danh"],
+          "Cần ẩn danh, vượt kiểm duyệt, mở trang .onion.", "Lướt hằng ngày, chỉ muốn bớt theo dõi: Firefox, Brave.", "https://www.torproject.org")
       ]]
     ]
   }

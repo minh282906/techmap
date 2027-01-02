@@ -39,7 +39,7 @@ const TRIPS = [
   ["terminal", "editor", "ai-code", "kiem-thu", "dong-goi"],
   ["backend", "kiem-thu", "bao-mat", "ha-tang", "theo-doi"],
   ["ngon-ngu", "nhung", "backend", "database", "theo-doi"],
-  ["tai-lieu", "ngon-ngu", "phat-hanh"]
+  ["tai-lieu", "ngon-ngu", "ha-tang"]
 ];
 
 const $ = (id) => document.getElementById(id);

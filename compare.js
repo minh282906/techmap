@@ -443,6 +443,17 @@ const VERSUS = {
   "wazuh/defender": ["Theo dõi nhiều máy, nhiều hệ điều hành","Bảo vệ từng máy Windows","Watching many machines and systems","Protecting each Windows PC"],
   "n8n/power-automate": ["Tự cài, chèn code, nối model AI","Công ty đã dùng Microsoft 365","Self-hosting, code and AI models","Companies already on Microsoft 365"],
   "zapier/power-automate": ["Nhiều app ngoài hệ Microsoft","Cần thao tác cả app trên máy Windows","Many apps outside Microsoft","Operating Windows desktop apps too"],
+  "google-chrome/edge": ["Dùng tài khoản Google, nhiều loại máy","Máy Windows, công ty dùng Microsoft 365","Google accounts across many devices","Windows PCs and Microsoft 365 companies"],
+  "google-chrome/brave": ["Cần hợp với mọi trang, mọi tiện ích","Muốn chặn quảng cáo sẵn","Working with every site and extension","Ad blocking out of the box"],
+  "google-chrome/firefox-browser": ["Làm web, cần DevTools và Lighthouse","Muốn uBlock Origin bản đầy đủ, không dùng nhân của Google","Web work with DevTools and Lighthouse","The full uBlock Origin and a non-Google engine"],
+  "google-chrome/safari-browser": ["Dùng nhiều hệ điều hành","Chỉ dùng máy Apple, cần pin lâu","Several operating systems","Apple devices only, for longer battery life"],
+  "brave/firefox-browser": ["Muốn chặn sẵn, quen giao diện Chrome","Muốn tự chỉnh, không dùng nhân Chromium","Blocking by default with a Chrome feel","Tuning it yourself on a non-Chromium engine"],
+  "brave/tor-browser": ["Bớt bị theo dõi khi lướt hằng ngày","Cần giấu cả địa chỉ IP","Less tracking in everyday browsing","Hiding your IP address as well"],
+  "opera/brave": ["Thích nhiều tính năng gắn sẵn, chơi game","Thích gọn và chặn theo dõi","Built-in features and gaming","Lean browsing with trackers blocked"],
+  "google-chrome/coc-coc": ["Muốn bản gốc, đồng bộ tài khoản Google","Muốn tự thêm dấu, tải video có sẵn","The original, with Google account sync","Automatic tone marks and video download"],
+  "google-chrome/comet": ["Tự mình lướt, làm việc nhạy cảm","Giao việc tra cứu, tóm tắt cho AI","Browsing yourself and sensitive tasks","Handing research and summaries to AI"],
+  "safari-browser/firefox-browser": ["Chỉ dùng máy Apple","Dùng nhiều loại máy, nhiều tiện ích","Apple devices only","Several kinds of device and more extensions"],
+  "firefox-browser/tor-browser": ["Lướt web hằng ngày","Cần ẩn danh, chấp nhận chậm","Everyday browsing","Anonymity, accepting slower pages"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -838,6 +849,7 @@ const LINKS = {
   },
   // Nơi chạy được.
   run: {
+    "google-chrome": "windows macos linux android ios", "edge": "windows macos linux android ios", "brave": "windows macos linux android ios", "opera": "windows macos linux android ios", "coc-coc": "windows macos android ios", "comet": "windows macos android ios", "safari-browser": "macos ios", "firefox-browser": "windows macos linux android ios", "tor-browser": "windows macos linux android",
     "access": "windows", "defender": "windows",
     "obsidian": "windows macos linux android ios", "onenote": "windows macos android ios", "word": "windows macos android ios", "powerpoint": "windows macos android ios",
     "excel": "windows macos android ios",
@@ -854,6 +866,7 @@ const LINKS = {
     "devcpp": "gcc", "android-studio": "gradle"
   },
   base: {
+    "google-chrome": "chrome", "edge": "chrome", "brave": "chrome", "opera": "chrome", "coc-coc": "chrome", "comet": "chrome", "safari-browser": "safari", "firefox-browser": "firefox", "tor-browser": "firefox",
     "slidev": "vite vue", "vitepress": "vite vue", "docusaurus": "react",
     "miniconda": "conda",
     "anaconda": "conda",
@@ -919,9 +932,9 @@ const LINKS = {
 // Dự án đã giao cho quỹ độc lập thì không tính: React, PyTorch, Kubernetes, gRPC, MCP.
 const MAKERS = {
   "Amazon": "aws dynamodb kiro freertos",
-  "Google": "gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-agent gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
-  "Microsoft": "windows azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
-  "Apple": "macos ios swift swiftui swiftpm xcode app-store safari",
+  "Google": "google-chrome gcp firebase bigquery google-analytics go dart angular flutter jetpack-compose android android-studio google-play chrome chrome-web-store colab tensorflow jax gemini gemini-agent gemini-notebook gemini-cli agy antigravity antigravity-app gemini-api aistudio gemma",
+  "Microsoft": "windows edge azure hyper-v iis microsoft-store wsl windows-terminal pwsh winget vscode visual-studio dotnet csharp aspnet maui nuget vcpkg typescript npm playwright sql-server ms-copilot github github-desktop github-cli github-actions github-pages copilot copilot-cli codeql",
+  "Apple": "macos ios swift swiftui swiftpm xcode app-store safari safari-browser",
   "Meta": "llama muse-glimmer muse muse-agent",
   "OpenAI": "chatgpt codex openai-api gpt-oss dots",
   "Anthropic": "claude-console claude-desktop claude-code claude-api claude-duet bun",

@@ -108,8 +108,7 @@ const JOURNEYS = {
     ["typescript", 0, "Khi code dài, bắt lỗi trước khi chạy.", "For longer code, catches mistakes before running."],
     ["vite", 0, "Gộp nhiều file thành một bản để đăng.", "Bundles many files into one build to publish.", ["rollup"]],
     ["playwright", 0, "Mở trang thật và thử tiện ích tự động.", "Opens real pages and tries the extension automatically."],
-    ["chrome-web-store", 1, "Nơi người dùng Chrome, Edge, Brave tìm và cài.", "Where Chrome, Edge and Brave users find and install it."],
-    ["firefox", 0, "Đăng thêm cho người dùng Firefox.", "Also publish for Firefox users."]
+    ["chrome-web-store", 1, "Nơi người dùng Chrome, Edge, Brave tìm và cài. Firefox có kho riêng ở addons.mozilla.org.", "Where Chrome, Edge and Brave users find and install it. Firefox has its own store at addons.mozilla.org."]
   ]],
   game: ["Game 2D đầu tay", "A first 2D game", "Một màn chơi hoàn chỉnh, đăng cho mọi người thử.", "One finished level, published for people to try.", [
     ["git", 1, "Tạo repo trước khi làm, để thử ý tưởng mà không sợ hỏng.", "Create the repo first, so you can try ideas without fear."],
