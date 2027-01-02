@@ -459,6 +459,20 @@ const BRIEF = {
 // Đặt lệnh của các công cụ làm cùng một việc cạnh nhau, hiện trong trang đọc kỹ. Theo tài liệu chính thức tháng 1/2027: Node.js 26, Deno 2.9, Bun 1.5.
 // Mỗi dòng: [tên việc vi, en], rồi một ô cho mỗi công cụ. Ô có hai tiếng thì viết [vi, en].
 const SAME_JOB = [
+  // Tên tương đương theo bảng so sánh của Google Cloud: docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison
+  [["aws", "gcp", "azure"], ["Dịch vụ hay gặp, mỗi cloud gọi một tên", "Common services and their name on each cloud", ["AWS", "Google Cloud", "Microsoft Azure"], [
+    [["Máy ảo, tự cài mọi thứ", "Virtual machines you set up yourself"], "EC2", "Compute Engine", "Virtual Machines"],
+    [["Chạy container, không phải lo máy", "Containers with no machines to run"], "ECS + Fargate", "Cloud Run", "Container Apps"],
+    [["Chạy một hàm khi có việc", "A function that runs on demand"], "Lambda", "Cloud Run functions", "Azure Functions"],
+    [["Kubernetes có quản lý", "Managed Kubernetes"], "EKS", "GKE", "AKS"],
+    [["Lưu file: ảnh, video, bản sao lưu", "File storage: images, video, backups"], "S3", "Cloud Storage", "Blob Storage"],
+    [["Database SQL", "SQL database"], "RDS, Aurora", "Cloud SQL, AlloyDB", "Azure SQL Database, Azure Database for PostgreSQL"],
+    [["Database NoSQL", "NoSQL database"], "DynamoDB", "Firestore, Bigtable", "Cosmos DB"],
+    [["Hàng đợi, gửi việc giữa các app", "Queues between apps"], "SQS, SNS", "Pub/Sub", "Service Bus"],
+    [["CDN", "CDN"], "CloudFront", "Cloud CDN", "Front Door"],
+    [["Kho dữ liệu để phân tích", "Data warehouse"], "Redshift", "BigQuery", "Synapse Analytics"],
+    [["Ai được làm gì", "Who may do what"], "IAM", "IAM", "Microsoft Entra ID"]
+  ]]],
   [["pip", "uv", "conda"], ["pip, uv, conda: khác nhau ở đâu", "How pip, uv and conda differ", ["pip", "uv", "conda"], [
     [["Tải gói từ", "Downloads from"], "PyPI", "PyPI", ["Kho của Anaconda hoặc conda-forge", "Anaconda's own store or conda-forge"]],
     [["Cài thư viện", "Install a library"], "`pip install requests`", ["`uv add requests`, hoặc `uv pip install requests`", "`uv add requests`, or `uv pip install requests`"], "`conda install requests`"],
