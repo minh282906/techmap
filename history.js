@@ -467,6 +467,15 @@ const PY_VERSIONS = ["Dùng nhiều phiên bản Python", "Using several Python 
   ["Python install manager", "Công cụ chính thức, chỉ cho Windows. Chỉ lo tải và chọn phiên bản, thư viện của từng dự án vẫn cần venv và pip.", "The official tool, Windows only. It only downloads and chooses versions, so each project still needs venv and pip for its packages."],
   ["venv", "Không đổi được phiên bản. Nó tách thư viện của từng dự án, và dùng đúng bản Python đã tạo ra nó.", "Can't change the version. It separates each project's packages and uses the Python that created it."]
 ]];
+const UV_PIP = ["Trộn uv với pip", "Mixing uv and pip", [
+  ["Dự án dùng uv add", "Đừng cài thêm bằng pip. Thư viện đó không có trong uv.lock, nên uv sync sẽ gỡ đi.", "Don't add packages with pip. They aren't in uv.lock, so uv sync removes them."],
+  ["Môi trường do uv venv tạo", "Không có sẵn pip. Gõ pip install dễ cài nhầm vào Python ở ngoài, nên dùng uv pip install.", "It has no pip of its own. Typing pip install can reach the Python outside it, so use uv pip install."]
+]];
+const PATHS = ["Terminal tìm file và chương trình ở đâu", "Where the terminal looks for files and programs", [
+  ["Tên file", "Tìm trong thư mục đang đứng, không tự tìm trong thư mục con. python main.py chỉ chạy khi main.py nằm ngay ở đó.", "Looked up in the current folder, not in its subfolders. python main.py only works when main.py is right there."],
+  ["Tên chương trình", "Tìm lần lượt trong các thư mục ghi ở biến PATH, gặp bản nào trước thì chạy bản đó.", "Looked up in the folders listed in PATH, in order. The first match runs."],
+  ["Vừa sửa PATH", "Mở lại terminal và editor, vì chương trình đang chạy vẫn giữ PATH cũ.", "Reopen the terminal and the editor, because running programs keep the old PATH."]
+]];
 const GCC_NAMES = ["GCC, gcc, g++ và MinGW khác gì nhau", "GCC, gcc, g++ and MinGW", [
   ["GCC", "Cả bộ trình biên dịch: GNU Compiler Collection.", "The whole set of compilers: GNU Compiler Collection."],
   ["gcc, g++", "Hai lệnh trong bộ đó, gõ trong terminal. File C dùng gcc, file C++ dùng g++. Bấm build trong VS Code thì VS Code gõ giúp bạn.", "Two commands from that set, typed in a terminal. Use gcc for C and g++ for C++. Pressing build in VS Code runs them for you."],
@@ -1153,10 +1162,12 @@ for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
 TABLES.python = [PY_COMMANDS, PY_WINDOWS, PY_VERSIONS, ...(TABLES.python || [])];
+for (const id of ["uv", "pip"]) TABLES[id] = [...(TABLES[id] || []), UV_PIP];
+for (const id of ["bash", "pwsh"]) TABLES[id] = [...(TABLES[id] || []), PATHS];
 for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
 for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
-  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cài từng bản": "Separate installs", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
+  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cài từng bản": "Separate installs", "Dự án dùng uv add": "A project using uv add", "Môi trường do uv venv tạo": "An environment made by uv venv", "Tên file": "A file name", "Tên chương trình": "A program name", "Vừa sửa PATH": "After changing PATH", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
