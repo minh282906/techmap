@@ -41,8 +41,11 @@
       <section><h2>Or another station?</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Pick webpack when</th><th scope="col">Pick the other when</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>Rollup</span></a></th>
-        <td data-l="Pick webpack when">The app has many asset types and complex code splitting</td><td data-l="Pick Rollup when">An npm library needs compact output and good tree shaking</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></th>
+      <tbody><tr><th scope="row"><a href="turbopack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>Turbopack</span></a></th>
+        <td data-l="Pick webpack when">You need webpack plugins, or do not use Next.js</td><td data-l="Pick Turbopack when">You use Next.js and want no setup</td></tr><tr><th scope="row"><a href="rspack.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Rspack</span></a></th>
+        <td data-l="Pick webpack when">You depend on plugins that only run on webpack</td><td data-l="Pick Rspack when">You want to keep a webpack config and build faster</td></tr><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Rollup</span></a></th>
+        <td data-l="Pick webpack when">The app has many asset types and complex code splitting</td><td data-l="Pick Rollup when">An npm library needs compact output and good tree shaking</td></tr><tr><th scope="row"><a href="esbuild.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>esbuild</span></a></th>
+        <td data-l="Pick webpack when">A large app with loaders and complex splitting</td><td data-l="Pick esbuild when">Small jobs done in one command</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
         <td data-l="Pick webpack when">A large project already has webpack config, custom loaders or Module Federation</td><td data-l="Pick Vite when">You start a new project and want a fast dev server and HMR</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chapter 1: Using webpack</h2>
@@ -63,7 +66,7 @@ module.exports = {
 optimization: { splitChunks: { chunks: <i class="s">"all"</i> }, runtimeChunk: <i class="s">"single"</i> }</code></pre></figure></section><section class="lesson"><h2>Slow or heavy builds</h2><p>Enable the disk cache for quick rebuilds. Look at what's in the bundle before optimising.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx webpack --mode production --json > stats.json
 npx webpack-bundle-analyzer stats.json
 npx webpack serve --mode development</code></pre></figure><figure><figcaption>webpack</figcaption><pre tabindex="0"><code>module.exports = { cache: { type: <i class="s">"filesystem"</i> }, devtool: <i class="s">"source-map"</i> };</code></pre></figure></section>
-      <nav class="turn"><a href="turborepo.html">Previous station<b>Turborepo</b></a><a href="rollup.html">Next station<b>Rollup</b></a></nav></div>
+      <nav class="turn"><a href="turbopack.html">Previous station<b>Turbopack</b></a><a href="rspack.html">Next station<b>Rspack</b></a></nav></div>
 </article>
 </body>
 </html>

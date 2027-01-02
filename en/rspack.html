@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rspack | Tech map</title>
+  <meta name="description" content="Does the job of webpack faster and understands most of the old setup.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/rspack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/rspack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rspack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Rspack | Tech map">
+  <meta property="og:description" content="Does the job of webpack faster and understands most of the old setup.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/rspack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Rspack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rspack</h1><img class="logo" src="../icons/rspack.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アールエスパック</p>
+      <p class="lead">Does the job of webpack faster and understands most of the old setup.</p>
+<p class="open-app"><a href="../?lang=en#doc-rspack">Open this station on the tech map</a> <a href="../vi/rspack.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A bundler written in Rust by the web team at ByteDance. It keeps most of webpack's configuration, loaders and plugin names, so an old project can move over with little rewriting.</p>
+      <section><h2>History</h2><p>Released in March 2023. Version 1.0 came out on 28 August 2024 and 2.0 on 22 April 2026.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Rspack</a><p>Starting a project; Moving from webpack; Handling TypeScript and JSX</p></li></ol></section>
+      <section><h2>How it works</h2><p>Rspack follows the webpack model: a dependency graph from entries, loaders for each file, plugins on the lifecycle. The heavy parts run in Rust across CPU cores, while JavaScript loaders still run in Node.js.</p></section>
+      <section><h2>In practice</h2><p>Swap babel-loader for <code>builtin:swc-loader</code> to see the real gain, since JavaScript loaders are often the slowest part. Rspack does not check types, so run <code>tsc --noEmit</code> separately in CI.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large webpack projects with slow builds, or ones that need Module Federation.</dd></div><div><dt>Avoid it when</dt><dd>A new project with no webpack past: Vite.</dd></div><div><dt>Note</dt><dd>Rsbuild: a tool built on Rspack with settings ready for web apps. Newcomers should start with Rsbuild.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Faster than webpack with few config changes</li><li>Runs most webpack loaders</li><li>Built-in Rust handling for TypeScript and JSX</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Some webpack plugins do not work yet</li><li>Config is as long as webpack's unless you use Rsbuild</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript module bundler</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>webpack compatible, Rust, builtin:swc-loader, Rsbuild, Rslib, Module Federation, HMR, rspack.config.js, rspack dev, rspack build</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://rspack.rs" target="_blank" rel="noopener">rspack.rs</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Written in</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Rspack when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="turbopack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>Turbopack</span></a></th>
+        <td data-l="Pick Rspack when">You run webpack outside Next.js and want more speed</td><td data-l="Pick Turbopack when">You already chose Next.js</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Pick Rspack when">You want to keep a webpack config and build faster</td><td data-l="Pick webpack when">You depend on plugins that only run on webpack</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
+        <td data-l="Pick Rspack when">You have a webpack project or need Module Federation</td><td data-l="Pick Vite when">You start fresh and want little setup</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Rspack</h2>
+  <section class="lesson"><h2>Starting a project</h2><p>For a web app, Rsbuild keeps things short. To control every setting, create a plain Rspack project.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create rsbuild@latest
+<i class="c"># plain Rspack</i>
+npm create rspack@latest</code></pre></figure></section><section class="lesson"><h2>Moving from webpack</h2><p>Install the packages, rename the config file, then change the scripts in package.json.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm remove webpack webpack-cli webpack-dev-server
+npm add -D @rspack/core @rspack/cli @rspack/dev-server
+mv webpack.config.js rspack.config.js
+npx rspack dev
+npx rspack build</code></pre></figure></section><section class="lesson"><h2>Handling TypeScript and JSX</h2><p>This built-in loader replaces babel-loader and ts-loader.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
+  entry: <i class="s">"./src/index.tsx"</i>,
+  resolve: { extensions: [<i class="s">"..."</i>, <i class="s">".ts"</i>, <i class="s">".tsx"</i>] },
+  module: {
+    rules: [{
+      test: /\.(?:js|jsx|ts|tsx)$/,
+      exclude: /node_modules/,
+      loader: <i class="s">"builtin:swc-loader"</i>,
+      options: { detectSyntax: <i class="s">"auto"</i> },
+      type: <i class="s">"javascript/auto"</i>
+    }]
+  }
+};</code></pre></figure></section>
+      <nav class="turn"><a href="webpack.html">Previous station<b>webpack</b></a><a href="rollup.html">Next station<b>Rollup</b></a></nav></div>
+</article>
+</body>
+</html>

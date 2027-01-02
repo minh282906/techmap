@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>esbuild | Tech map</title>
+  <meta name="description" content="Joins and shrinks JavaScript and TypeScript very quickly with one command.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/esbuild.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/esbuild.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/esbuild.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="esbuild | Tech map">
+  <meta property="og:description" content="Joins and shrinks JavaScript and TypeScript very quickly with one command.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/esbuild.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">esbuild</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>esbuild</h1><img class="logo" src="../icons/esbuild.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">イーエスビルド</p>
+      <p class="lead">Joins and shrinks JavaScript and TypeScript very quickly with one command.</p>
+<p class="open-app"><a href="../?lang=en#doc-esbuild">Open this station on the tech map</a> <a href="../vi/esbuild.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Bundles, minifies and turns TypeScript and JSX into JavaScript with one command, often with no config file. Many other tools use it inside.</p>
+      <section><h2>History</h2><p>Evan Wallace, a co-founder of Figma, made it in 2020 to show that web build tools could be far faster.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using esbuild</a><p>Your first bundle; Packaging Node.js code; Rebuilding as you edit</p></li></ol></section>
+      <section><h2>How it works</h2><p>esbuild ships as a native program, reads and processes files in parallel on every CPU core, and walks the syntax tree only a few times. That makes it fast without a cache.</p></section>
+      <section><h2>In practice</h2><p>esbuild strips TypeScript types without checking them, so run <code>tsc --noEmit</code> separately. Pin one version with <code>--save-exact</code>, because before 1.0 a minor release can change behaviour.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Packaging server code, CLIs, serverless functions, extensions and small libraries.</dd></div><div><dt>Avoid it when</dt><dd>Web apps that need HMR and many plugins: Vite.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast builds without a cache</li><li>One command, almost no setup</li><li>Works from the command line, JavaScript or Go</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No HMR for JavaScript</li><li>Limited code splitting, and not yet at version 1.0</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>JavaScript bundler and minifier</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Go, minify, sourcemap, loader, platform, external, tree shaking, watch, serve, transform, target</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://esbuild.github.io" target="_blank" rel="noopener">esbuild.github.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Written in</dt><dd><a href="go.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>10</b></span><span>Go</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick esbuild when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Pick esbuild when">Small jobs done in one command</td><td data-l="Pick webpack when">A large app with loaders and complex splitting</td></tr><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Rollup</span></a></th>
+        <td data-l="Pick esbuild when">You want speed and little setup</td><td data-l="Pick Rollup when">Your library needs clean output and many plugins</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
+        <td data-l="Pick esbuild when">You package server code, a CLI or scripts</td><td data-l="Pick Vite when">You build a web app and need a dev server with HMR</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using esbuild</h2>
+  <section class="lesson"><h2>Your first bundle</h2><p><code>--bundle</code> pulls everything you import into one file. Add <code>--minify</code> for production.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install --save-exact --save-dev esbuild
+npx esbuild src/app.tsx --bundle --outfile=dist/app.js
+npx esbuild src/app.tsx --bundle --minify --sourcemap --outfile=dist/app.js</code></pre></figure></section><section class="lesson"><h2>Packaging Node.js code</h2><p><code>--platform=node</code> leaves built-in Node.js modules alone. <code>--packages=external</code> keeps libraries from node_modules out of the bundle.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx esbuild src/server.ts --bundle --platform=node --packages=external --outfile=dist/server.js
+node dist/server.js</code></pre></figure></section><section class="lesson"><h2>Rebuilding as you edit</h2><p>Call it from JavaScript once the command gets long. <code>serve</code> is for development only.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">import</i> * <i class="k">as</i> esbuild <i class="k">from</i> <i class="s">"esbuild"</i>;
+<i class="k">const</i> ctx = <i class="k">await</i> esbuild.<i class="f">context</i>({
+  entryPoints: [<i class="s">"src/app.tsx"</i>],
+  bundle: <i class="k">true</i>,
+  outdir: <i class="s">"www/js"</i>
+});
+<i class="k">await</i> ctx.<i class="f">watch</i>();
+<i class="k">const</i> { port } = <i class="k">await</i> ctx.<i class="f">serve</i>({ servedir: <i class="s">"www"</i> });
+console.<i class="f">log</i>(<i class="s">`http://localhost:${port}`</i>);</code></pre></figure></section>
+      <nav class="turn"><a href="rollup.html">Previous station<b>Rollup</b></a><a href="vite.html">Next station<b>Vite</b></a></nav></div>
+</article>
+</body>
+</html>

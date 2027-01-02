@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbopack | Bản đồ công nghệ</title>
+  <meta name="description" content="Phần gộp file chạy ngầm bên trong Next.js, giúp sửa code thấy kết quả nhanh.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/turbopack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/turbopack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/turbopack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Turbopack | Bản đồ công nghệ">
+  <meta property="og:description" content="Phần gộp file chạy ngầm bên trong Next.js, giúp sửa code thấy kết quả nhanh.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/turbopack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Kiểm thử</a><span aria-current="page">Turbopack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Turbopack</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/turbopack.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ターボパック</p>
+      <p class="lead">Phần gộp file chạy ngầm bên trong Next.js, giúp sửa code thấy kết quả nhanh.</p>
+<p class="open-app"><a href="../#doc-turbopack">Mở ga này trên bản đồ công nghệ</a> <a href="../en/turbopack.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Bundler của Vercel, viết bằng Rust và nằm sẵn trong Next.js, nên không phải cài riêng. Chỉ tính lại phần vừa đổi và lưu kết quả lên đĩa. Từ Next.js 16 là mặc định cho cả dev lẫn build.</p>
+      <section><h2>Lịch sử</h2><p>Vercel công bố ngày 25/10/2022 cùng Next.js 13, do Tobias Koppers, người tạo ra webpack, dẫn dắt. Ổn định cho dev từ Next.js 15, rồi thành mặc định cho cả dev lẫn build từ Next.js 16.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Turbopack</a><p>Chạy với Next.js; Dùng loader của webpack; Đặt tên tắt cho thư mục, thư viện</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Turbopack chia việc build thành nhiều hàm nhỏ và nhớ kết quả từng hàm. Sửa một file thì chỉ các hàm liên quan chạy lại. Lúc dev, nó chỉ gộp phần mà trang đang mở cần tới.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Turbopack không kiểm tra kiểu TypeScript. Cấu hình nằm ở khóa <code>turbopack</code> trong next.config. Thư viện nào cần plugin webpack thì tìm bản thay thế trước, chưa có thì tạm chạy với <code>--webpack</code>.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Next.js, nhất là app có nhiều trang.</dd></div><div><dt>Không nên dùng khi</dt><dd>Không dùng Next.js: Vite, Rspack. Dự án Next.js phụ thuộc plugin webpack: chạy kèm --webpack.</dd></div><div><dt>Lưu ý</dt><dd>Turborepo: cũng của Vercel, chạy và cache lệnh trong monorepo, không gộp file.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dự án Next.js mới có sẵn, không cần cấu hình</li><li>Cập nhật nhanh khi sửa code, kể cả app lớn</li><li>Dùng được nhiều loader của webpack</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Chưa dùng riêng được ngoài Next.js</li><li>Không chạy plugin của webpack</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bundler Rust có sẵn trong Next.js</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>Next.js, Rust, SWC, incremental computation, file system cache, turbopack.rules, loader, HMR, next dev, next build</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://nextjs.org/docs/app/api-reference/turbopack" target="_blank" rel="noopener">nextjs.org/docs/app/api-reference/turbopack</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Nằm trong</dt><dd><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></dd></div><div><dt>Dành cho</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div><div><dt>Cùng hãng Vercel</dt><dd><a href="vercel.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a><a href="turborepo.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a><a href="v0.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>22</b></span><span>v0</span></a><a href="ai-sdk.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Turbopack khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="turborepo.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a></th>
+        <td data-l="Chọn Turbopack khi">Gộp code của một app Next.js</td><td data-l="Chọn Turborepo khi">Chạy lệnh cho nhiều package trong một repo</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Chọn Turbopack khi">Dự án Next.js, muốn khỏi cấu hình</td><td data-l="Chọn webpack khi">Cần plugin webpack, hoặc không dùng Next.js</td></tr><tr><th scope="row"><a href="rspack.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Rspack</span></a></th>
+        <td data-l="Chọn Turbopack khi">Đã chọn Next.js</td><td data-l="Chọn Rspack khi">Đang dùng webpack ngoài Next.js, muốn nhanh hơn</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
+        <td data-l="Chọn Turbopack khi">Làm với Next.js</td><td data-l="Chọn Vite khi">React không kèm Next.js, Vue, Svelte, thư viện</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Turbopack</h2>
+  <section class="lesson"><h2>Chạy với Next.js</h2><p>Từ Next.js 16, hai lệnh quen thuộc đã dùng Turbopack. Muốn quay về webpack thì thêm cờ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx next dev
+npx next build
+<i class="c"># go back to webpack</i>
+npx next dev --webpack
+npx next build --webpack</code></pre></figure></section><section class="lesson"><h2>Dùng loader của webpack</h2><p>Khai báo loader theo đuôi file trong <code>turbopack.rules</code>. Chỉ loader dùng được, plugin thì không.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">type</i> { <i class="t">NextConfig</i> } <i class="k">from</i> <i class="s">"next"</i>;
+<i class="k">const</i> nextConfig: <i class="t">NextConfig</i> = {
+  turbopack: {
+    rules: {
+      <i class="s">"*.svg"</i>: { loaders: [<i class="s">"@svgr/webpack"</i>], as: <i class="s">"*.js"</i> }
+    }
+  }
+};
+<i class="k">export</i> <i class="k">default</i> nextConfig;</code></pre></figure></section><section class="lesson"><h2>Đặt tên tắt cho thư mục, thư viện</h2><p><code>resolveAlias</code> thay chỗ cho <code>resolve.alias</code> của webpack.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> nextConfig = {
+  turbopack: {
+    resolveAlias: {
+      underscore: <i class="s">"lodash"</i>
+    }
+  }
+};
+<i class="k">export</i> <i class="k">default</i> nextConfig;</code></pre></figure></section>
+      <nav class="turn"><a href="turborepo.html">Ga trước<b>Turborepo</b></a><a href="webpack.html">Ga sau<b>webpack</b></a></nav></div>
+</article>
+</body>
+</html>

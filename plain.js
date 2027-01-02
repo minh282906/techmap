@@ -235,6 +235,9 @@ const PLAIN = {
   cloudlinux: ["Bản Linux cho công ty cho thuê hosting, chia ngăn để khách không làm phiền nhau.", "A Linux for hosting companies that keeps customers out of each other’s way."],
   opensuse: ["Bản Linux của cộng đồng SUSE, có loại chạy chắc và loại luôn mới.", "The Linux of the SUSE community, in a steady kind and an always-new kind."],
   "claude-console": ["Bảng điều khiển để lấy chìa khóa gọi Claude và xem đã tốn bao nhiêu.", "The control panel where you get the key to call Claude and see what it costs."],
+  turbopack: ["Phần gộp file chạy ngầm bên trong Next.js, giúp sửa code thấy kết quả nhanh.", "The part inside Next.js that joins your files and shows changes quickly."],
+  rspack: ["Làm việc của webpack nhưng nhanh hơn, và đọc được gần hết cấu hình cũ.", "Does the job of webpack faster and understands most of the old setup."],
+  esbuild: ["Gộp và nén code JavaScript, TypeScript cực nhanh chỉ bằng một lệnh.", "Joins and shrinks JavaScript and TypeScript very quickly with one command."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rspack | Bản đồ công nghệ</title>
+  <meta name="description" content="Làm việc của webpack nhưng nhanh hơn, và đọc được gần hết cấu hình cũ.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/rspack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/rspack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/rspack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Rspack | Bản đồ công nghệ">
+  <meta property="og:description" content="Làm việc của webpack nhưng nhanh hơn, và đọc được gần hết cấu hình cũ.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/rspack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Kiểm thử</a><span aria-current="page">Rspack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Rspack</h1><img class="logo" src="../icons/rspack.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">アールエスパック</p>
+      <p class="lead">Làm việc của webpack nhưng nhanh hơn, và đọc được gần hết cấu hình cũ.</p>
+<p class="open-app"><a href="../#doc-rspack">Mở ga này trên bản đồ công nghệ</a> <a href="../en/rspack.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Bundler viết bằng Rust, do nhóm web của ByteDance làm. Giữ phần lớn cấu hình, loader và tên plugin của webpack, nên dự án cũ chuyển sang mà ít phải viết lại.</p>
+      <section><h2>Lịch sử</h2><p>Ra mắt tháng 3/2023. Bản 1.0 phát hành ngày 28/8/2024, bản 2.0 ngày 22/4/2026.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Rspack</a><p>Tạo dự án mới; Chuyển từ webpack sang; Xử lý TypeScript và JSX</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Rspack đi theo mô hình của webpack: dựng dependency graph từ entry, loader xử lý từng file, plugin móc vào vòng đời. Phần nặng chạy bằng Rust trên nhiều nhân CPU, còn loader viết bằng JavaScript vẫn chạy trong Node.js.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Thay babel-loader bằng <code>builtin:swc-loader</code> thì mới nhanh rõ, vì loader JavaScript thường là chỗ chậm nhất. Rspack không kiểm tra kiểu, nên chạy <code>tsc --noEmit</code> riêng trong CI.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án webpack lớn build chậm, cần Module Federation.</dd></div><div><dt>Không nên dùng khi</dt><dd>Dự án mới, không vướng webpack: Vite.</dd></div><div><dt>Lưu ý</dt><dd>Rsbuild: công cụ dựng trên Rspack, có sẵn cấu hình cho app web. Người mới nên bắt đầu từ Rsbuild.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Nhanh hơn webpack, ít phải sửa cấu hình</li><li>Chạy được hầu hết loader của webpack</li><li>Có sẵn bộ xử lý TypeScript, JSX bằng Rust</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Một số plugin webpack chưa chạy được</li><li>Cấu hình vẫn dài như webpack nếu không dùng Rsbuild</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Bundler Rust dùng lại được cấu hình webpack</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>webpack compatible, Rust, builtin:swc-loader, Rsbuild, Rslib, Module Federation, HMR, rspack.config.js, rspack dev, rspack build</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://rspack.rs" target="_blank" rel="noopener">rspack.rs</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Dành cho</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Rspack khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="turbopack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>Turbopack</span></a></th>
+        <td data-l="Chọn Rspack khi">Đang dùng webpack ngoài Next.js, muốn nhanh hơn</td><td data-l="Chọn Turbopack khi">Đã chọn Next.js</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Chọn Rspack khi">Muốn giữ cấu hình webpack mà build nhanh hơn</td><td data-l="Chọn webpack khi">Phụ thuộc plugin chỉ chạy trên webpack</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
+        <td data-l="Chọn Rspack khi">Dự án webpack có sẵn, cần Module Federation</td><td data-l="Chọn Vite khi">Dự án mới, muốn ít cấu hình</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Rspack</h2>
+  <section class="lesson"><h2>Tạo dự án mới</h2><p>App web thì dùng Rsbuild cho gọn. Muốn tự cấu hình từng phần thì tạo thẳng bằng Rspack.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create rsbuild@latest
+<i class="c"># plain Rspack</i>
+npm create rspack@latest</code></pre></figure></section><section class="lesson"><h2>Chuyển từ webpack sang</h2><p>Cài gói mới, đổi tên file cấu hình, rồi đổi lệnh trong package.json.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm remove webpack webpack-cli webpack-dev-server
+npm add -D @rspack/core @rspack/cli @rspack/dev-server
+mv webpack.config.js rspack.config.js
+npx rspack dev
+npx rspack build</code></pre></figure></section><section class="lesson"><h2>Xử lý TypeScript và JSX</h2><p>Loader có sẵn này thay cho babel-loader và ts-loader.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
+  entry: <i class="s">"./src/index.tsx"</i>,
+  resolve: { extensions: [<i class="s">"..."</i>, <i class="s">".ts"</i>, <i class="s">".tsx"</i>] },
+  module: {
+    rules: [{
+      test: /\.(?:js|jsx|ts|tsx)$/,
+      exclude: /node_modules/,
+      loader: <i class="s">"builtin:swc-loader"</i>,
+      options: { detectSyntax: <i class="s">"auto"</i> },
+      type: <i class="s">"javascript/auto"</i>
+    }]
+  }
+};</code></pre></figure></section>
+      <nav class="turn"><a href="webpack.html">Ga trước<b>webpack</b></a><a href="rollup.html">Ga sau<b>Rollup</b></a></nav></div>
+</article>
+</body>
+</html>

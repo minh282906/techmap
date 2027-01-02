@@ -37,14 +37,17 @@
         <div class="two"><section><h3>Strengths</h3><ul><li>Very fast startup and HMR</li><li>Little configuration, and the base of many frameworks</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Dev and production can differ</li><li>Very large module graphs load slowly at first in dev</li></ul></section></div></section>
       <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Frontend dev server and build tool</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>HMR, ESM, Rolldown, plugin, dev server, library mode</dd></div>
         <div><dt>Official site</dt><dd><a href="https://vite.dev" target="_blank" rel="noopener">vite.dev</a></dd></div></dl></section>
-      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Vite</dt><dd><a href="sveltekit.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a><a href="vitest.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>15</b></span><span>Vitest</span></a></dd></div><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Stations based on Vite</dt><dd><a href="sveltekit.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>20</b></span><span>SvelteKit</span></a><a href="vitest.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>18</b></span><span>Vitest</span></a></dd></div><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
       <section><h2>Or another station?</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Pick Vite when</th><th scope="col">Pick the other when</th></tr></thead>
       <tbody><tr><th scope="row"><a href="turborepo.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a></th>
-        <td data-l="Pick Vite when">Building one app</td><td data-l="Pick Turborepo when">Coordinating many packages in a repo</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>webpack</span></a></th>
-        <td data-l="Pick Vite when">You start a new project and want a fast dev server and HMR</td><td data-l="Pick webpack when">A large project already has webpack config, custom loaders or Module Federation</td></tr><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>Rollup</span></a></th>
-        <td data-l="Pick Vite when">You build a web app and need a dev server</td><td data-l="Pick Rollup when">You build a library and want fine control over output formats</td></tr></tbody>
+        <td data-l="Pick Vite when">Building one app</td><td data-l="Pick Turborepo when">Coordinating many packages in a repo</td></tr><tr><th scope="row"><a href="turbopack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>Turbopack</span></a></th>
+        <td data-l="Pick Vite when">React without Next.js, Vue, Svelte or a library</td><td data-l="Pick Turbopack when">You build with Next.js</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Pick Vite when">You start a new project and want a fast dev server and HMR</td><td data-l="Pick webpack when">A large project already has webpack config, custom loaders or Module Federation</td></tr><tr><th scope="row"><a href="rspack.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Rspack</span></a></th>
+        <td data-l="Pick Vite when">You start fresh and want little setup</td><td data-l="Pick Rspack when">You have a webpack project or need Module Federation</td></tr><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Rollup</span></a></th>
+        <td data-l="Pick Vite when">You build a web app and need a dev server</td><td data-l="Pick Rollup when">You build a library and want fine control over output formats</td></tr><tr><th scope="row"><a href="esbuild.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>esbuild</span></a></th>
+        <td data-l="Pick Vite when">You build a web app and need a dev server with HMR</td><td data-l="Pick esbuild when">You package server code, a CLI or scripts</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chapter 1: Using Vite</h2>
   <section class="lesson"><h2>Dev and build</h2><p>In development Vite serves ES modules straight to the browser, so it starts fast. Vite doesn't type-check TypeScript; run <code>tsc</code> separately.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm create vite@latest shop <i class="c">-- --template react-ts</i>
@@ -61,7 +64,7 @@ npx vite preview</code></pre></figure></section><section class="lesson"><h2>Conf
 <i class="k">import</i> logo <i class="k">from</i> <i class="s">"./logo.svg"</i>;                       <i class="c">// hashed URL</i>
 <i class="k">const</i> pages = <i class="k">import</i>.meta.<i class="f">glob</i>(<i class="s">"./pages/*.tsx"</i>);     <i class="c">// lazy imports</i>
 <i class="k">if</i> (<i class="k">import</i>.meta.env.DEV) console.<i class="f">log</i>(<i class="s">"dev only"</i>);</code></pre></figure></section>
-      <nav class="turn"><a href="rollup.html">Previous station<b>Rollup</b></a><a href="vitest.html">Next station<b>Vitest</b></a></nav></div>
+      <nav class="turn"><a href="esbuild.html">Previous station<b>esbuild</b></a><a href="vitest.html">Next station<b>Vitest</b></a></nav></div>
 </article>
 </body>
 </html>

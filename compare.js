@@ -399,6 +399,15 @@ const VERSUS = {
   "opensuse/arch": ["Tumbleweed: cuốn chiếu nhưng được thử tự động trước","Tự dựng hệ thống từng phần","Tumbleweed: rolling, but machine-tested first","You build the system piece by piece"],
   "claude-console/claude-api": ["Lấy key, xem chi phí, mời người","Gọi model từ code","Get keys, watch cost, invite people","Call the model from code"],
   "claude-console/aistudio": ["Làm việc với model Claude","Làm việc với model Google, có mức miễn phí","You work with Claude models","You work with Google models and want a free tier"],
+  "turbopack/webpack": ["Dự án Next.js, muốn khỏi cấu hình","Cần plugin webpack, hoặc không dùng Next.js","You use Next.js and want no setup","You need webpack plugins, or do not use Next.js"],
+  "turbopack/vite": ["Làm với Next.js","React không kèm Next.js, Vue, Svelte, thư viện","You build with Next.js","React without Next.js, Vue, Svelte or a library"],
+  "turbopack/rspack": ["Đã chọn Next.js","Đang dùng webpack ngoài Next.js, muốn nhanh hơn","You already chose Next.js","You run webpack outside Next.js and want more speed"],
+  "turbopack/turborepo": ["Gộp code của một app Next.js","Chạy lệnh cho nhiều package trong một repo","Bundling the code of one Next.js app","Running commands across many packages in a repo"],
+  "webpack/rspack": ["Phụ thuộc plugin chỉ chạy trên webpack","Muốn giữ cấu hình webpack mà build nhanh hơn","You depend on plugins that only run on webpack","You want to keep a webpack config and build faster"],
+  "vite/rspack": ["Dự án mới, muốn ít cấu hình","Dự án webpack có sẵn, cần Module Federation","You start fresh and want little setup","You have a webpack project or need Module Federation"],
+  "vite/esbuild": ["Làm app web, cần dev server và HMR","Đóng gói code server, CLI, script","You build a web app and need a dev server with HMR","You package server code, a CLI or scripts"],
+  "rollup/esbuild": ["Thư viện cần output gọn, nhiều plugin","Cần nhanh và ít cấu hình","Your library needs clean output and many plugins","You want speed and little setup"],
+  "esbuild/webpack": ["Việc gọn, chạy một lệnh là xong","App lớn cần loader, chia bundle phức tạp","Small jobs done in one command","A large app with loaders and complex splitting"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -795,6 +804,7 @@ const LINKS = {
   },
   // Tính năng nằm trong một app lớn hơn.
   inside: {
+    "turbopack": "nextjs",
     "gemini-agent": "gemini", "dots": "chatgpt"
   },
   // Có sẵn công cụ khác đi kèm.
@@ -833,6 +843,7 @@ const LINKS = {
   },
   cloud: { "model-studio": "alibaba-cloud", "dynamodb": "aws", "bigquery": "gcp" },
   tool: {
+    "esbuild": "javascript typescript", "rspack": "javascript typescript", "turbopack": "javascript typescript",
     "capacitor": "react vue svelte",
     "esp-idf": "esp32 c", "esphome": "esp32 home-assistant", "micropython": "esp32 python", "platformio": "arduino esp32 stm32 vscode", "gazebo": "ros", "jetson": "cuda tensorrt", "freertos": "c", "zephyr": "c", "ros": "python cpp", "arduino": "cpp", "raspberry-pi": "linux python", "stm32": "c",
     "nmap": "kali", "metasploit": "kali", "burpsuite": "kali", "sqlmap": "kali", "wireshark": "kali", "hashcat": "kali", "ghidra": "kali", "codeql": "github", "trivy": "docker kubernetes", "gitleaks": "git", "fail2ban": "linux", "wireguard": "linux", "letsencrypt": "nginx apache",
@@ -845,6 +856,7 @@ const LINKS = {
   },
   // Phần mềm được viết bằng ngôn ngữ nào. Khác với lang ở trên: lang là ngôn ngữ bạn gõ khi dùng ga đó.
   made: {
+    "esbuild": "go", "rspack": "rust", "turbopack": "rust",
     "figma": "cpp", "python": "c", "typescript": "go", "ruby": "c", "lua": "c", "linux": "c", "sqlite": "c", "java": "cpp", "swift": "cpp", "ripgrep": "rust",
     "uv": "rust", "fish": "rust", "rscode": "rust", "zed": "rust", "codex": "rust", "grok": "rust", "goose": "rust", "deno": "rust", "bun": "rust", "influxdb": "rust",
     "qdrant": "rust", "polars": "rust", "biome": "rust", "kiri": "rust", "turborepo": "rust", "ghostty": "zig swift", "sublime": "cpp", "emacs": "c", "pygame": "c", "numpy": "c",
@@ -876,7 +888,7 @@ const MAKERS = {
   "Oracle": "oracle-cloud oracle-db mysql java virtualbox",
   "IBM": "ibm-cloud redhat ansible terraform vault",
   "JetBrains": "jetbrains kotlin ktor kmp",
-  "Vercel": "vercel nextjs turborepo v0 ai-sdk",
+  "Vercel": "vercel nextjs turborepo turbopack v0 ai-sdk",
   "Cloudflare": "cloudflare pingora astro",
   "Grafana Labs": "grafana loki k6",
   "Anaconda": "anaconda miniconda",

@@ -41,8 +41,11 @@
       <section><h2>Phân vân với ga khác</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Chọn webpack khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>Rollup</span></a></th>
-        <td data-l="Chọn webpack khi">Ứng dụng nhiều loại asset, code splitting phức tạp</td><td data-l="Chọn Rollup khi">Thư viện npm cần output gọn, tree shaking tốt</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Vite</span></a></th>
+      <tbody><tr><th scope="row"><a href="turbopack.html"><span class="code" aria-hidden="true">Q<b>12</b></span><span>Turbopack</span></a></th>
+        <td data-l="Chọn webpack khi">Cần plugin webpack, hoặc không dùng Next.js</td><td data-l="Chọn Turbopack khi">Dự án Next.js, muốn khỏi cấu hình</td></tr><tr><th scope="row"><a href="rspack.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Rspack</span></a></th>
+        <td data-l="Chọn webpack khi">Phụ thuộc plugin chỉ chạy trên webpack</td><td data-l="Chọn Rspack khi">Muốn giữ cấu hình webpack mà build nhanh hơn</td></tr><tr><th scope="row"><a href="rollup.html"><span class="code" aria-hidden="true">Q<b>15</b></span><span>Rollup</span></a></th>
+        <td data-l="Chọn webpack khi">Ứng dụng nhiều loại asset, code splitting phức tạp</td><td data-l="Chọn Rollup khi">Thư viện npm cần output gọn, tree shaking tốt</td></tr><tr><th scope="row"><a href="esbuild.html"><span class="code" aria-hidden="true">Q<b>16</b></span><span>esbuild</span></a></th>
+        <td data-l="Chọn webpack khi">App lớn cần loader, chia bundle phức tạp</td><td data-l="Chọn esbuild khi">Việc gọn, chạy một lệnh là xong</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
         <td data-l="Chọn webpack khi">Dự án lớn đã có cấu hình Webpack, loader riêng, Module Federation</td><td data-l="Chọn Vite khi">Dự án mới, muốn dev server khởi động và HMR nhanh</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng webpack</h2>
@@ -63,7 +66,7 @@ module.exports = {
 optimization: { splitChunks: { chunks: <i class="s">"all"</i> }, runtimeChunk: <i class="s">"single"</i> }</code></pre></figure></section><section class="lesson"><h2>Build chậm hoặc nặng</h2><p>Bật cache trên đĩa để build lại nhanh. Xem bundle có gì trước khi tối ưu.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx webpack --mode production --json > stats.json
 npx webpack-bundle-analyzer stats.json
 npx webpack serve --mode development</code></pre></figure><figure><figcaption>webpack</figcaption><pre tabindex="0"><code>module.exports = { cache: { type: <i class="s">"filesystem"</i> }, devtool: <i class="s">"source-map"</i> };</code></pre></figure></section>
-      <nav class="turn"><a href="turborepo.html">Ga trước<b>Turborepo</b></a><a href="rollup.html">Ga sau<b>Rollup</b></a></nav></div>
+      <nav class="turn"><a href="turbopack.html">Ga trước<b>Turbopack</b></a><a href="rspack.html">Ga sau<b>Rspack</b></a></nav></div>
 </article>
 </body>
 </html>

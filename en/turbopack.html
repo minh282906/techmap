@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbopack | Tech map</title>
+  <meta name="description" content="The part inside Next.js that joins your files and shows changes quickly.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/turbopack.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/turbopack.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/turbopack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Turbopack | Tech map">
+  <meta property="og:description" content="The part inside Next.js that joins your files and shows changes quickly.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/turbopack.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Turbopack</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Turbopack</h1><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/turbopack.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ターボパック</p>
+      <p class="lead">The part inside Next.js that joins your files and shows changes quickly.</p>
+<p class="open-app"><a href="../?lang=en#doc-turbopack">Open this station on the tech map</a> <a href="../vi/turbopack.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A bundler from Vercel, written in Rust and built into Next.js, so there is nothing to install. It recomputes only what changed and keeps results on disk. Since Next.js 16 it is the default for both dev and build.</p>
+      <section><h2>History</h2><p>Vercel announced it on 25 October 2022 with Next.js 13, led by Tobias Koppers, who created webpack. It became stable for dev in Next.js 15 and the default for dev and build in Next.js 16.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Turbopack</a><p>Running it with Next.js; Using a webpack loader; Aliases</p></li></ol></section>
+      <section><h2>How it works</h2><p>Turbopack splits a build into many small functions and remembers each result. Editing a file reruns only the functions involved. In dev it bundles only what the open page needs.</p></section>
+      <section><h2>In practice</h2><p>Turbopack does not check TypeScript types. Settings live under the <code>turbopack</code> key in next.config. If a library needs a webpack plugin, look for an alternative first, and use <code>--webpack</code> until there is one.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Next.js projects, especially apps with many pages.</dd></div><div><dt>Avoid it when</dt><dd>Not on Next.js: Vite or Rspack. A Next.js project that relies on webpack plugins: run with --webpack.</dd></div><div><dt>Note</dt><dd>Turborepo: also from Vercel, it runs and caches monorepo commands and does not bundle files.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Comes with new Next.js projects, no setup</li><li>Quick updates as you edit, even in large apps</li><li>Runs many webpack loaders</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Not usable on its own outside Next.js yet</li><li>Does not run webpack plugins</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Incremental bundler built into Next.js</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Next.js, Rust, SWC, incremental computation, file system cache, turbopack.rules, loader, HMR, next dev, next build</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://nextjs.org/docs/app/api-reference/turbopack" target="_blank" rel="noopener">nextjs.org/docs/app/api-reference/turbopack</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Part of</dt><dd><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a></dd></div><div><dt>Made for</dt><dd><a href="javascript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>04</b></span><span>JavaScript</span></a><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div><div><dt>Written in</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div><div><dt>Also from Vercel</dt><dd><a href="vercel.html"><span style="--c:#b5b5ac" class="code" aria-hidden="true">H<b>02</b></span><span>Vercel</span></a><a href="nextjs.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>16</b></span><span>Next.js</span></a><a href="turborepo.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a><a href="v0.html"><span style="--c:#3366ff" class="code" aria-hidden="true">V<b>22</b></span><span>v0</span></a><a href="ai-sdk.html"><span style="--c:#5a9934" class="code" aria-hidden="true">L<b>46</b></span><span>AI SDK</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Turbopack when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="turborepo.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>Turborepo</span></a></th>
+        <td data-l="Pick Turbopack when">Bundling the code of one Next.js app</td><td data-l="Pick Turborepo when">Running commands across many packages in a repo</td></tr><tr><th scope="row"><a href="webpack.html"><span class="code" aria-hidden="true">Q<b>13</b></span><span>webpack</span></a></th>
+        <td data-l="Pick Turbopack when">You use Next.js and want no setup</td><td data-l="Pick webpack when">You need webpack plugins, or do not use Next.js</td></tr><tr><th scope="row"><a href="rspack.html"><span class="code" aria-hidden="true">Q<b>14</b></span><span>Rspack</span></a></th>
+        <td data-l="Pick Turbopack when">You already chose Next.js</td><td data-l="Pick Rspack when">You run webpack outside Next.js and want more speed</td></tr><tr><th scope="row"><a href="vite.html"><span class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></th>
+        <td data-l="Pick Turbopack when">You build with Next.js</td><td data-l="Pick Vite when">React without Next.js, Vue, Svelte or a library</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Turbopack</h2>
+  <section class="lesson"><h2>Running it with Next.js</h2><p>From Next.js 16 the usual two commands already use Turbopack. Add a flag to go back to webpack.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx next dev
+npx next build
+<i class="c"># go back to webpack</i>
+npx next dev --webpack
+npx next build --webpack</code></pre></figure></section><section class="lesson"><h2>Using a webpack loader</h2><p>Map file patterns to loaders under <code>turbopack.rules</code>. Loaders work, plugins do not.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code><i class="k">import</i> <i class="k">type</i> { <i class="t">NextConfig</i> } <i class="k">from</i> <i class="s">"next"</i>;
+<i class="k">const</i> nextConfig: <i class="t">NextConfig</i> = {
+  turbopack: {
+    rules: {
+      <i class="s">"*.svg"</i>: { loaders: [<i class="s">"@svgr/webpack"</i>], as: <i class="s">"*.js"</i> }
+    }
+  }
+};
+<i class="k">export</i> <i class="k">default</i> nextConfig;</code></pre></figure></section><section class="lesson"><h2>Aliases</h2><p><code>resolveAlias</code> takes the place of <code>resolve.alias</code> in webpack.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">const</i> nextConfig = {
+  turbopack: {
+    resolveAlias: {
+      underscore: <i class="s">"lodash"</i>
+    }
+  }
+};
+<i class="k">export</i> <i class="k">default</i> nextConfig;</code></pre></figure></section>
+      <nav class="turn"><a href="turborepo.html">Previous station<b>Turborepo</b></a><a href="webpack.html">Next station<b>webpack</b></a></nav></div>
+</article>
+</body>
+</html>
