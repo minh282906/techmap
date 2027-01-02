@@ -399,7 +399,7 @@ function readerView(s, t, n) {
       ${past ? part(ui.history, `<p>${escape(past[lang === "en" ? 1 : 0])}</p>`) : ""}
       ${book ? part(ui.lessons, `<ol class="chapters">${chapters("").map((a, i) => `<li>${a}<p>${book[i][2].map((l) => escape(say(l[0], l[1]))).join("; ")}</p></li>`).join("")}</ol>`) : part(ui.lessons, `<p>${ui.noLessons} <button type="button" class="retry">${ui.retry}</button></p>`)}
       ${SAME_JOB.filter(([ids]) => ids.includes(t.id)).map(([, grid]) => part(say(grid[0], grid[1]), sameJob(grid[2], grid[3], t.name))).join("")}
-      ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e]) => row(say(name, TABLE_EN[name] || name), escape(say(v, e)))).join("")}</dl>`)).join("")}
+      ${(TABLES[t.id] || []).map(([vi, en, rows]) => part(say(vi, en), `<dl>${rows.map(([name, v, e, item]) => row(say(name, TABLE_EN[name] || name), (item ? `<span class="service"><img src="${item[1]}" alt="" width="24" height="24" loading="lazy" decoding="async"><span>${item[0]}</span></span>` : "") + escape(say(v, e)))).join("")}</dl>`)).join("")}
       ${FAMILY[t.id] ? part(ui.family, family(t)) : ""}
       ${how ? part(ui.how, `<p>${md(how)}</p>`) : ""}
       ${practice ? part(ui.practice, `<p>${md(practice)}</p>`) : ""}

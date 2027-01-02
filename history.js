@@ -439,6 +439,13 @@ const JETBRAINS_AI = ["AI trong JetBrains", "AI in JetBrains", [
   ["Junie", "Coding agent của JetBrains, chọn được model nhiều hãng. Có bản CLI. Plugin Junie cũ đã ngừng, chuyển vào Air.", "JetBrains' coding agent, which works with many models. It has a CLI. The old Junie plugin has been retired and moved into Air."],
   ["Air", "Chỗ giao việc và duyệt kết quả ngay trong IDE từ bản 2026.3. Chạy được Junie, Codex, Claude Agent, GitHub Copilot.", "A place inside the IDE, since version 2026.3, to hand out work and review it. Runs Junie, Codex, Claude Agent and GitHub Copilot."]
 ]];
+// Dòng có phần tử thứ tư [tên, logo] thì logo và tên đứng đầu ô.
+const PERL_INSTALL = ["Cài Perl trên từng hệ điều hành", "Installing Perl on each system", [
+  ["Windows", "Không có sẵn Perl nên phải cài. Bản này kèm GCC để build các thư viện CPAN có code C.", "Windows has no Perl, so install this. It includes GCC for building CPAN libraries that contain C code.", ["Strawberry Perl", "icons/strawberry-perl.png"]],
+  ["macOS, Linux", "Thường có sẵn, gõ perl -v để xem phiên bản. Cần bản mới hơn thì cài riêng bằng perlbrew, đừng thay bản của hệ thống.", "Usually included; type perl -v to see the version. For a newer one, install it separately with perlbrew and leave the system copy alone."],
+  ["Chỉ cần để chạy LaTeX", "latexmk viết bằng Perl. Dùng MiKTeX trên Windows thì cài thêm Strawberry Perl, dùng TeX Live thì đã có sẵn.", "latexmk is written in Perl. With MiKTeX on Windows, add Strawberry Perl. TeX Live already includes it."],
+  ["Trùng GCC", "Nếu gcc --version ra bản lạ, chạy where.exe gcc để xem bản nào đứng trước trong PATH.", "If gcc --version shows an unexpected version, run where.exe gcc to see which copy comes first in PATH."]
+]];
 const FIRSTS = ["Agent-first, code-first, spec-first, AI-first nghĩa là gì", "What agent-first, code-first, spec-first and AI-first mean", [
   ["Agent-first", "Mở ra là chỗ giao việc cho agent, bạn xem kế hoạch và duyệt kết quả. Ví dụ: Antigravity App, cửa sổ Agents Window của Grok Build.", "It opens on a place to hand work to agents, and you review plans and results. Examples: Antigravity App and the Agents Window in Grok Build."],
   ["Code-first, hay editor-first", "Mở ra là chỗ gõ code, AI đứng bên cạnh gợi ý hoặc làm giúp. Ví dụ: VS Code, JetBrains, Antigravity IDE.", "It opens on code, with AI beside it to suggest or help. Examples: VS Code, JetBrains and Antigravity IDE."],
@@ -1108,7 +1115,9 @@ for (const id of ["antigravity", "antigravity-app", "cursor", "kiro"]) TABLES[id
 for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot-cli", "pi", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [HARNESS, ...(id.startsWith("copilot") ? [COPILOT_HOW] : []), ...(TABLES[id] || [])];
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
+TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
 const TABLE_EN = {
+  "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
   "Mục tiêu": "Goal", "Thứ tự chạy": "What runs first", "Thời gian thực có phải là nhanh": "Does real-time mean fast", "Máy chạy": "Hardware", "Cài app": "Installing apps", "Ví dụ dùng": "Typical uses", "Linux làm được không": "Can Linux do it",
