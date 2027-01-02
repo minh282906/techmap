@@ -94,11 +94,10 @@ const count = () => lines.reduce((n, s) => n + s.techs.length, 0);
 const intro = () => say(`Tra cứu ${count()} công nghệ làm phần mềm trên ${lines.length} tuyến. Mỗi tên dưới đây dẫn tới trang chữ của ga đó, có ưu nhược điểm, so sánh và bài học.`,
   `Look up ${count()} software technologies on ${lines.length} lines. Each name below leads to a text page for that station, with strengths, weaknesses, comparisons and lessons.`);
 const list = (to) => lines.map((s) => `<h2>${s.name}</h2><p>${s.what}</p>
-${s.groups.map(([title, techs]) => `<h3>${title}</h3><ul>
-${techs.map((t) => `<li><a href="${to}${t.id}.html">${t.name}</a>: ${say(...PLAIN[t.id])}</li>`).join("\n")}
-</ul>`).join("\n")}${s.closed.length ? `<h3>${ui.shut}</h3><ul>
-${s.closed.map((t) => `<li><a href="${to}${t.id}.html">${t.name}</a>: ${t.kind}, ${t.from} ${say("đến", "to")} ${t.to}</li>`).join("\n")}
-</ul>` : ""}`).join("\n");
+${s.groups.map(([title, techs, closed]) => `<h3>${title}</h3><ul>
+${techs.map((t) => `<li><a href="${to}${t.id}.html">${t.name}</a>: ${say(...PLAIN[t.id])}</li>`).join("\n")}${closed.map((t) => `
+<li><a href="${to}${t.id}.html">${t.name}</a> (${ui.shutOn} ${t.to}): ${t.kind}</li>`).join("")}
+</ul>`).join("\n")}`).join("\n");
 
 use("vi");
 const ids = stations();

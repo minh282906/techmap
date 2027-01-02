@@ -68,6 +68,7 @@ function build(lang) {
       const [kind, what, why, legacy] = lang === "en" ? en : vi;
       return { id, name, kana, from, to, kind, what, why, legacy, next, url, shut: true, find: plain([name, vi[0], en[0]].join(" ")) };
     });
+    groups.forEach((g) => { g[2] = closed.filter((c) => g[1].some((t) => t.id === CLOSED_IN[c.id])); });
     return { closed, id: s.id, name, ask, analogy, what, need, pick, letter, color, jp, rail, groups,
       short: name.replace(/ \(.*/, ""), find: plain(s.name + " " + name), techs: groups.flatMap((g) => g[1]) };
   });
@@ -91,14 +92,11 @@ function drawMap() {
       <svg class="track" aria-hidden="true"><path class="bed"/><path class="old"/><path class="on"/></svg>
       ${badge(s)}
       <div class="head"><h2><a href="#khau-${s.id}">${s.name}</a></h2><p>${s.ask}</p></div>
-      ${s.groups.map(([title, techs]) => `
+      ${s.groups.map(([title, techs, closed]) => `
         <div class="group">
           ${s.groups.length > 1 ? `<h3>${title}</h3>` : ""}
-          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span data-name="${t.name}">${t.name}</span></a>`).join("")}</div>
+          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length + g[2].length))}">${techs.map((t) => `<a class="stop" href="#${t.id}">${code(s, t)}<span data-name="${t.name}">${t.name}</span></a>`).join("")}${closed.map((t) => `<a class="stop shut" href="#${t.id}" title="${ui.shut}">${shutCode}<span data-name="${t.name}">${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
         </div>`).join("")}
-      ${s.closed.length ? `<div class="group shut"><h3>${ui.shut} <span lang="ja">廃駅</span></h3>
-          <div class="stops" style="--n:${Math.max(5, ...s.groups.map((g) => g[1].length))}">${s.closed.map((t) => `<a class="stop" href="#${t.id}">${shutCode}<span data-name="${t.name}">${t.name}<small>${t.from}–${t.to.slice(-4)}</small></span></a>`).join("")}</div>
-        </div>` : ""}
     </section>`).join("");
   board = [...document.querySelectorAll("#lines .line")].map((el, i) => ({ el, s: lines[i], stops: [...el.querySelectorAll(".stop")], groups: [...el.querySelectorAll(".group")] }));
   board.forEach(({ el, s }) => explain(el, s.id));
@@ -161,14 +159,21 @@ function drawTracks() {
     const box = el.getBoundingClientRect();
     const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; };
     const [x, y] = mid(el.querySelector(".code.big")), curve = 26;
-    // Ga đang chạy là nét liền màu tuyến, ga đã đóng là nét đứt màu xám nối tiếp phía dưới.
-    let from = y;
-    for (const [path, group] of [[".on", ".group:not(.shut)"], [".old, .bed", ".shut"]]) {
-      const rows = new Map(), start = from;
-      el.querySelectorAll(`${group} .stop:not([hidden]) .code`).forEach((c) => { const [cx, cy] = mid(c); rows.set(Math.round(cy), [cx, cy]); });
-      const d = [...rows.values()].map(([cx, cy]) => { from = small.matches ? cy : cy - curve; return small.matches ? `M${x} ${start}V${cy}` : `M${x} ${start}V${cy - curve}Q${x} ${cy} ${x + curve} ${cy}H${cx}`; });
-      el.querySelector(".track").querySelectorAll(path).forEach((p) => p.setAttribute("d", d.join("")));
+    // Ga đang chạy là nét liền màu tuyến, ga đã đóng nối tiếp ở cuối hàng bằng nét đứt màu xám.
+    const rows = new Map();
+    el.querySelectorAll(".stop:not([hidden])").forEach((a) => {
+      const [cx, cy] = mid(a.querySelector(".code")), row = rows.get(Math.round(cy)) || { cy };
+      row[a.classList.contains("shut") ? "old" : "on"] = cx;
+      rows.set(Math.round(cy), row);
+    });
+    const turn = (start, cx, cy) => small.matches ? `M${x} ${start}V${cy}` : `M${x} ${start}V${cy - curve}Q${x} ${cy} ${x + curve} ${cy}H${cx}`;
+    const on = [], old = [];
+    let last = y;
+    for (const r of rows.values()) {
+      if (r.on !== undefined) { on.push(turn(y, r.on, r.cy)); last = small.matches ? r.cy : r.cy - curve; }
+      if (r.old !== undefined) old.push(r.on !== undefined ? `M${r.on} ${r.cy}H${r.old}` : turn(last, r.old, r.cy));
     }
+    for (const [path, d] of [[".on", on], [".old, .bed", old]]) el.querySelectorAll(path.replace(/\./g, ".track .")).forEach((p) => p.setAttribute("d", d.join("")));
   });
 }
 
@@ -181,17 +186,17 @@ function filter() {
   const best = (els) => Math.min(4, ...els.filter((e) => !e.hidden).map((e) => e.rank));
   for (const { el, s, stops, groups } of board) {
     const whole = s.find.includes(q);
-    [...s.techs, ...s.closed].forEach((o, j) => { stops[j].rank = Math.min(rank(o.name), FORMER[o.id] ? rank(FORMER[o.id]) : 4); stops[j].hidden = !(whole || o.find.includes(q) || (t && stops[j].rank < 3)); });
+    s.groups.flatMap((g) => [...g[1], ...g[2]]).forEach((o, j) => { stops[j].rank = Math.min(rank(o.name), FORMER[o.id] ? rank(FORMER[o.id]) : 4); stops[j].hidden = !(whole || o.find.includes(q) || (t && stops[j].rank < 3)); });
     for (const g of groups) {
       const own = stops.filter((a) => g.contains(a));
       g.rank = best(own);
       g.hidden = g.rank > 3;
-      g.querySelector(".stops").append(...own.toSorted((a, b) => (a.rank > 0) - (b.rank > 0)));
+      // Ga đã đóng luôn ở cuối hàng vì đường ray xám nối tiếp ga cuối đang chạy.
+      g.querySelector(".stops").append(...own.toSorted((a, b) => a.classList.contains("shut") - b.classList.contains("shut") || (a.rank > 0) - (b.rank > 0)));
     }
     el.hidden = groups.every((g) => g.hidden);
     el.rank = Math.min(rank(s.short), best(groups));
-    // Ga đã đóng luôn ở cuối tuyến vì đường ray xám nối tiếp phía dưới.
-    el.append(...groups.toSorted((a, b) => a.classList.contains("shut") - b.classList.contains("shut") || a.rank - b.rank));
+    el.append(...groups.toSorted((a, b) => a.rank - b.rank));
   }
   const sections = board.map((b) => b.el).sort((a, b) => a.rank - b.rank);
   $("lines").append(...sections);

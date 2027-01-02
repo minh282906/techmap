@@ -137,7 +137,7 @@ const GLOSSARY = {
   "vi điều khiển|microcontroller|microcontrollers|MCU": ["Con chip gộp CPU, bộ nhớ và chân nối, chạy đúng một chương trình để điều khiển đồ vật.", "A chip with CPU, memory and pins that runs one program to control a device."],
   "firmware": ["Phần mềm nằm sẵn trong thiết bị, chạy ngay khi có điện.", "Software stored inside a device that runs as soon as it has power."],
   "GPIO": ["Chân cắm trên chip mà code bật tắt hoặc đọc được.", "Pins on a chip that code can switch on, switch off or read."],
-  "RTOS": ["Hệ điều hành nhỏ đảm bảo việc gấp được làm đúng hạn.", "A small operating system that gets urgent work done on time."],
+  "RTOS|hệ điều hành thời gian thực|real-time operating systems|real-time operating system": ["Hệ điều hành nhỏ đảm bảo việc gấp được làm đúng hạn.", "A small operating system that gets urgent work done on time."],
   "PCB": ["Bo mạch in: tấm nhựa có sẵn đường đồng nối các linh kiện.", "Printed circuit board: a sheet with copper traces joining the parts."],
   "lidar": ["Cảm biến đo khoảng cách bằng tia laser.", "A sensor that measures distance with laser light."],
   "deep sleep": ["Chế độ gần như tắt hẳn của chip để pin dùng được nhiều tháng.", "A mode where a chip is almost off so a battery lasts for months.", "nhung"],

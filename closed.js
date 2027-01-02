@@ -1,5 +1,11 @@
 // Ga đã đóng (廃駅): công nghệ từng nổi tiếng nay đã ngừng. Không đánh số, không tính vào số ga đang chạy.
 // mã: [mã khâu, tên, katakana, mở, đóng, [loại, là gì, vì sao đóng, để lại gì] vi, [...] en, [ga nên đi thay], nguồn]
+// Ga đã đóng nằm cuối nhánh nào: mã ga đã đóng -> một ga đang chạy của nhánh đó.
+const CLOSED_IN = {
+  flash: "jquery", silverlight: "jquery", angularjs: "react", atom: "vscode", centos: "redhat", xamarin: "maui",
+  "windows-phone": "ios", symbian: "ios", "blackberry-os": "ios",
+  "internet-explorer": "firefox-browser", "chatgpt-atlas": "google-chrome", arc: "google-chrome"
+};
 const CLOSED = {
   flash: ["giao-dien-web", "Flash Player", "フラッシュ", "1996", "31/12/2020",
     ["Plugin chạy hoạt hình, game và video trong trình duyệt", "Một thời, game web, quảng cáo động và cả YouTube đều chạy bằng Flash.", "Flash hay có lỗ hổng bảo mật, tốn pin, và iPhone chưa bao giờ hỗ trợ. HTML5 làm được phần lớn việc đó mà không cần plugin.", "Cả một thời game web. Dự án Ruffle giúp chạy lại nhiều file Flash cũ ngay trong trình duyệt."],
@@ -16,7 +22,7 @@ const CLOSED = {
   centos: ["he-dieu-hanh", "CentOS Linux", "セントオーエス", "2004", "30/06/2024",
     ["Bản miễn phí dựng lại từ Red Hat Enterprise Linux", "Nhiều năm liền là lựa chọn quen thuộc cho server: giống Red Hat mà không mất tiền.", "Red Hat dừng CentOS Linux để dồn sức cho CentOS Stream. Bản 8 dừng cuối năm 2021, bản 7 là bản cuối cùng, dừng tháng 6/2024.", "Một người sáng lập CentOS lập ra Rocky Linux để thay thế. AlmaLinux cũng ra đời vì lý do này."],
     ["A free rebuild of Red Hat Enterprise Linux", "For years a default choice for servers: like Red Hat, at no cost.", "Red Hat ended CentOS Linux to focus on CentOS Stream. Version 8 stopped at the end of 2021, and version 7, the last one, in June 2024.", "A CentOS co-founder started Rocky Linux to replace it. AlmaLinux was born for the same reason."],
-    ["redhat", "debian", "linux"], "https://www.centos.org/centos-linux-eol/"],
+    ["rocky", "almalinux", "centos-stream"], "https://www.centos.org/centos-linux-eol/"],
   "internet-explorer": ["trinh-duyet", "Internet Explorer", "インターネットエクスプローラー", "1995", "15/06/2022",
     ["Trình duyệt cài sẵn trong Windows", "Khoảng năm 2003 có tới 95% người lướt web dùng nó.", "Nhiều năm chậm theo chuẩn web, người dùng chuyển dần sang Firefox rồi Chrome. Microsoft làm Edge thay thế và ngừng hỗ trợ bản 11 trên phần lớn Windows 10. Vài bản Windows dài hạn vẫn còn.", "Code cũ vẫn còn đoạn viết riêng cho IE. Trang nội bộ nào chỉ chạy được trên IE thì mở bằng IE mode trong Edge, Microsoft hỗ trợ ít nhất tới năm 2029."],
     ["The browser that came with Windows", "Around 2003 as many as 95% of web users were on it.", "It lagged behind web standards for years and people moved to Firefox, then Chrome. Microsoft built Edge to replace it and ended support for version 11 on most of Windows 10. A few long-term Windows editions still have it.", "Old code still carries special cases for IE. Internal sites that only work in IE can open in Edge's IE mode, which Microsoft supports until at least 2029."],
@@ -36,5 +42,17 @@ const CLOSED = {
   xamarin: ["app", "Xamarin", "ザマリン", "2011", "01/05/2024",
     ["Làm app Android và iOS bằng C#", "Một trong những cách đầu tiên viết app di động bằng C# mà vẫn ra app native. Microsoft mua lại năm 2016.", "Không hẳn biến mất: Microsoft gộp nó vào .NET. Xamarin.Forms thành .NET MAUI, còn Xamarin.Android và Xamarin.iOS thành .NET for Android và .NET for iOS.", "App Xamarin cũ nên nâng cấp lên .NET MAUI để còn được vá lỗi. Microsoft có hướng dẫn chuyển từng bước."],
     ["Android and iOS apps in C#", "One of the first ways to write mobile apps in C# and still get native ones. Microsoft bought it in 2016.", "It was absorbed rather than lost. Xamarin.Forms became .NET MAUI, while Xamarin.Android and Xamarin.iOS became .NET for Android and .NET for iOS.", "Old Xamarin apps should move to .NET MAUI to keep getting fixes. Microsoft has a step-by-step guide."],
-    ["maui", "flutter", "react-native"], "https://dotnet.microsoft.com/en-us/platform/support/policy/xamarin"]
+    ["maui", "flutter", "react-native"], "https://dotnet.microsoft.com/en-us/platform/support/policy/xamarin"],
+  "windows-phone": ["he-dieu-hanh", "Windows Phone", "ウィンドウズ・フォン", "2010", "11/07/2017",
+    ["Hệ điều hành điện thoại của Microsoft", "Giao diện ô vuông (Live Tiles) khác hẳn iPhone và Android, gắn với dòng Nokia Lumia.", "Ít người dùng nên ít app, ít app nên càng ít người dùng. Bản 8.1 hết hỗ trợ tháng 7/2017, bản nối tiếp Windows 10 Mobile dừng tháng 1/2020.", "Microsoft chuyển sang làm app như Word, Outlook cho iPhone và Android."],
+    ["Microsoft's phone operating system", "Its Live Tiles looked nothing like iPhone or Android, and it is remembered for the Nokia Lumia phones.", "Few users meant few apps, and few apps meant even fewer users. Support for 8.1 ended in July 2017, and its follow-up Windows 10 Mobile ended in January 2020.", "Microsoft turned to making apps such as Word and Outlook for iPhone and Android."],
+    ["android", "ios"], "https://learn.microsoft.com/en-us/lifecycle/announcements/windows-phone-8-1-end-of-support"],
+  symbian: ["he-dieu-hanh", "Symbian", "シンビアン", "1997", "01/01/2014",
+    ["Hệ điều hành của điện thoại Nokia trước thời Android", "Phổ biến nhất trên smartphone toàn cầu cho tới cuối năm 2010.", "Không theo kịp iPhone và Android. Tháng 2/2011 Nokia chọn Windows Phone làm hệ chính, từ 1/1/2014 thì không nhận app mới nữa.", "Cho thấy smartphone cài được app từ trước khi có App Store."],
+    ["The system on Nokia phones before Android", "The world's most used smartphone system until the end of 2010.", "It couldn't keep up with iPhone and Android. Nokia made Windows Phone its main system in February 2011, and took no new apps from 1 January 2014.", "It showed that smartphones could run installable apps before the App Store existed."],
+    ["android", "ios"], "https://en.wikipedia.org/wiki/Symbian"],
+  "blackberry-os": ["he-dieu-hanh", "BlackBerry OS", "ブラックベリー", "1999", "04/01/2022",
+    ["Hệ điều hành của điện thoại có bàn phím cứng BlackBerry", "Dân văn phòng chuộng vì gõ email nhanh và nhắn tin BBM.", "Màn hình cảm ứng và kho app của iPhone, Android kéo người dùng đi. BlackBerry thôi làm điện thoại, tắt dịch vụ của các máy đời cũ ngày 4/1/2022.", "Công ty BlackBerry nay làm phần mềm bảo mật và QNX cho xe hơi."],
+    ["The system on BlackBerry keyboard phones", "Office workers loved it for fast email typing and BBM messaging.", "Touchscreens and the app stores of iPhone and Android drew people away. BlackBerry stopped making phones and shut down services for its older devices on 4 January 2022.", "BlackBerry the company now makes security software and QNX for cars."],
+    ["android", "ios"], "https://www.blackberry.com/en/secure-communications/support/end-of-life"]
 };

@@ -284,6 +284,8 @@ const TERMS = {
   "safari-browser": ["Web browser (WebKit)", "Proprietary, included with Apple devices", "WebKit, JavaScriptCore, Intelligent Tracking Prevention, Web Inspector, iCloud Tabs, Reader, Technology Preview"],
   "firefox-browser": ["Web browser (Gecko)", "MPL-2.0", "Gecko, SpiderMonkey, about:config, Multi-Account Containers, Total Cookie Protection, ESR, Developer Edition, web-ext"],
   "tor-browser": ["Anonymity browser (Gecko)", "Open source, free", "onion routing, relay, exit node, .onion, circuit, fingerprinting, Firefox ESR, security level"],
+  "centos-stream": ["Linux distribution (RHEL upstream)", "GPL and others (free)", "CentOS, dnf, rpm, SELinux, SIG, midstream, EPEL, CRB, Hyperscale SIG"],
+  harmonyos: ["Mobile and multi-device OS (HongMeng kernel)", "Proprietary", "Huawei, Hongmeng, HarmonyOS NEXT, OpenHarmony, ArkTS, ArkUI, DevEco Studio, HAP, hdc, AppGallery, Cangjie"],
   latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, TeX Live, MiKTeX, MacTeX, latexmk, LaTeX Workshop, VimTeX, Overleaf, BibTeX, biber, .aux, .bib, TikZ, Beamer, KaTeX"],
   neo4j: ["Graph database", "GPL-3.0 (Community)", "node, relationship, property, label, Cypher, traversal, GraphRAG"],
   clickhouse: ["Column-oriented OLAP database", "Apache-2.0", "OLAP, MergeTree, columnar storage, materialized view, partition, sorting key"],

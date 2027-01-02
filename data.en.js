@@ -105,7 +105,7 @@ const EN_STAGES = {
     "A browser is the app you install to open websites. Inside each one is a browser engine that reads HTML, CSS and JavaScript and draws the page. There are many browsers but only three common engines: Chromium, WebKit and Gecko.",
     "Everyone uses one. Web developers have an extra job: testing on all three engines, because the same CSS can look different.",
     "For everyday use, go by habit and how much privacy you want. For web work, Chrome, Safari on an iPhone and Firefox cover all three engines. Two browsers on the same engine rarely both need testing.",
-    ["Browser engines, the machinery inside", "Browsers built on Chromium", "Browsers built on WebKit and Gecko"]]
+    ["Browser engines, the machinery inside", "Browsers built on Chromium", "Browsers on other engines"]]
 };
 
 // mã công nghệ: [là gì, [ưu], [nhược], nên dùng khi, không nên khi, hay bị nhầm (có thể bỏ)]
@@ -924,6 +924,12 @@ const EN_TECHS = {
   "tor-browser": ["A modified Firefox that routes connections through three relays, so sites don't see your real IP address. It opens .onion sites. Journalists and people under censorship often use it.",
     ["Hides your IP address from the sites you visit", "Makes all its users look alike", "Free, from a non-profit"], ["Much slower", "Many sites block it or demand captchas", "Signing in with your real name ends the anonymity"],
     "Anonymity, getting around censorship and .onion sites.", "Everyday browsing with less tracking: Firefox or Brave."],
+  "centos-stream": ["Updates headed for RHEL land here first, each one as soon as it is ready. Free, developed by the CentOS Project together with Red Hat.",
+    ["Shows the next RHEL release early", "Free, with the same tools as RHEL", "Fixes you send can go straight into a future RHEL"], ["No fixed minor releases like RHEL 10.1 or 10.2", "About 5 years of updates, shorter than RHEL", "Easily confused with the closed CentOS Linux"],
+    "Testing software before the next RHEL arrives, and contributing to RHEL.", "Servers that must match RHEL with long support: Rocky Linux or AlmaLinux.", "CentOS Linux was a rebuild made after each RHEL release, and has ended. CentOS Stream runs ahead of RHEL."],
+  harmonyos: ["Runs on Huawei phones, tablets, watches, TVs and computers. Since version 5 it has dropped all Android code, so it only runs apps written for it.",
+    ["One system across Huawei phones, watches, TVs and computers", "Huawei's own kernel, with no Android code left", "Its own app tools and language, with live preview"], ["Since version 5 it can't run Android APK files", "Users are mostly in China", "Limited English docs and community"],
+    "Apps for people with Huawei devices in China.", "Apps for Vietnam or a global audience: build for Android and iOS first.", "On phones, HarmonyOS 2 to 4 still ran Android apps. HarmonyOS 5 (once called HarmonyOS NEXT) and later don't."],
   neo4j: ["Stores data as nodes and relationships, both of which can carry properties. Relationships are stored directly, so moving from node to node needs no join. Queried with Cypher, with indexes, constraints and ACID transactions.",
     ["Fast, short queries across many levels of relationships", "Cypher patterns look like diagrams and read easily", "Has a vector index, often used for GraphRAG"], ["Poor fit for reports that scan all the data", "Clustering and many operations features are paid"],
     "Social networks, recommendations, fraud detection, permissions, knowledge graphs.", "Tabular data with shallow relationships: PostgreSQL."],

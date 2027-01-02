@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HarmonyOS | Tech map</title>
+  <meta name="description" content="The system on newer Huawei phones.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/harmonyos.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/harmonyos.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/harmonyos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="HarmonyOS | Tech map">
+  <meta property="og:description" content="The system on newer Huawei phones.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/harmonyos.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#878ddc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-he-dieu-hanh">Operating systems</a><span aria-current="page">HarmonyOS</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>HarmonyOS</h1><img class="logo" src="../icons/harmonyos.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ハーモニーオーエス</p>
+      <p class="lead">The system on newer Huawei phones.</p>
+<p class="open-app"><a href="../?lang=en#doc-harmonyos">Open this station on the tech map</a> <a href="../vi/harmonyos.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Runs on Huawei phones, tablets, watches, TVs and computers. Since version 5 it has dropped all Android code, so it only runs apps written for it.</p>
+      <section><h2>History</h2><p>Huawei launched it on 9 August 2019, first on TVs. The version without Android code arrived on 22 October 2024 and is now called HarmonyOS 5.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">A first HarmonyOS app</a><p>A first page in ArkTS; Installing on a device with hdc</p></li></ol></section>
+      <section><h2>How it works</h2><p>Apps are written in ArkTS, a language based on TypeScript, with a declarative interface in ArkUI much like SwiftUI or Jetpack Compose. DevEco Studio packages them as HAP files, and people install them from AppGallery.</p></section>
+      <section><h2>In practice</h2><p>Bringing over an Android app means rewriting the interface, so first check how many of your customers use newer Huawei devices. OpenHarmony is the open source part, not all of HarmonyOS.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Apps for people with Huawei devices in China.</dd></div><div><dt>Avoid it when</dt><dd>Apps for Vietnam or a global audience: build for Android and iOS first.</dd></div><div><dt>Note</dt><dd>On phones, HarmonyOS 2 to 4 still ran Android apps. HarmonyOS 5 (once called HarmonyOS NEXT) and later don't.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One system across Huawei phones, watches, TVs and computers</li><li>Huawei's own kernel, with no Android code left</li><li>Its own app tools and language, with live preview</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Since version 5 it can't run Android APK files</li><li>Users are mostly in China</li><li>Limited English docs and community</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Mobile and multi-device OS (HongMeng kernel)</dd></div><div><dt>License</dt><dd>Proprietary</dd></div><div><dt>Technical keywords</dt><dd>Huawei, Hongmeng, HarmonyOS NEXT, OpenHarmony, ArkTS, ArkUI, DevEco Studio, HAP, hdc, AppGallery, Cangjie</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://developer.huawei.com/consumer/en/" target="_blank" rel="noopener">developer.huawei.com/consumer/en/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick HarmonyOS when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="android.html"><span class="code" aria-hidden="true">O<b>17</b></span><span>Android</span></a></th>
+        <td data-l="Pick HarmonyOS when">Huawei users in China</td><td data-l="Pick Android when">Users in most countries</td></tr><tr><th scope="row"><a href="ios.html"><span class="code" aria-hidden="true">O<b>18</b></span><span>iOS</span></a></th>
+        <td data-l="Pick HarmonyOS when">Huawei users in China</td><td data-l="Pick iOS when">iPhone users, who pay more readily</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: A first HarmonyOS app</h2>
+  <section class="lesson"><h2>A first page in ArkTS</h2><p>Create an Empty Ability project in DevEco Studio and edit Index.ets. Previewer shows the result without a real device.</p><figure><figcaption>TypeScript</figcaption><pre tabindex="0"><code>@<i class="t">Entry</i>
+@<i class="t">Component</i>
+<i class="k">struct</i> <i class="t">Index</i> {
+  @<i class="t">State</i> count: number = <i class="n">0</i>;
+  <i class="f">build</i>() {
+    <i class="f">Column</i>() {
+      <i class="f">Text</i>(<i class="s">`Count: ${this.count}`</i>).<i class="f">fontSize</i>(<i class="n">40</i>)
+      <i class="f">Button</i>(<i class="s">'Add'</i>).<i class="f">onClick</i>(() => { <i class="k">this</i>.count++; })
+    }
+    .<i class="f">width</i>(<i class="s">'100%'</i>)
+    .<i class="f">height</i>(<i class="s">'100%'</i>)
+  }
+}</code></pre></figure></section><section class="lesson"><h2>Installing on a device with hdc</h2><p>hdc is like Android's adb. Turn on Developer options on the device first, and the HAP file must be signed.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>hdc list targets
+hdc install example.hap
+hdc shell</code></pre></figure></section>
+      <nav class="turn"><a href="ios.html">Previous station<b>iOS</b></a></nav></div>
+</article>
+</body>
+</html>

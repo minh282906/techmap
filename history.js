@@ -238,6 +238,8 @@ const HISTORY = {
   "safari-browser": ["Apple giới thiệu ngày 7/1/2003. Từng có bản Windows từ năm 2007, bỏ năm 2012.", "Apple introduced it on 7 January 2003. A Windows version existed from 2007 and was dropped in 2012."],
   "firefox-browser": ["Bản 1.0 ra ngày 9/11/2004, kế thừa từ Netscape qua dự án Mozilla.", "Version 1.0 came out on 9 November 2004, descended from Netscape through the Mozilla project."],
   "tor-browser": ["Mạng Tor có bản thử đầu tiên ngày 20/9/2002, nay do tổ chức phi lợi nhuận The Tor Project phát triển.", "The Tor network's first alpha dates from 20 September 2002. The non-profit Tor Project develops it today."],
+  "centos-stream": ["Công bố ngày 24/9/2019 cùng lúc với CentOS Linux 8. Tháng 12/2020, CentOS Project thông báo dồn sức cho Stream và dừng CentOS Linux.", "Announced on 24 September 2019 alongside CentOS Linux 8. In December 2020 the CentOS Project said it would focus on Stream and end CentOS Linux."],
+  harmonyos: ["Huawei ra mắt ngày 9/8/2019, đầu tiên trên TV. Bản bỏ hết code Android ra mắt ngày 22/10/2024, nay gọi là HarmonyOS 5.", "Huawei launched it on 9 August 2019, first on TVs. The version without Android code arrived on 22 October 2024 and is now called HarmonyOS 5."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -402,6 +404,15 @@ const CHIPS = ["Chip hãng nào, dùng phần mềm nào", "Which software for w
   ["Chip Intel", "OpenVINO để chạy model trên CPU, GPU, NPU. oneAPI để viết code tính toán.", "OpenVINO to run models on CPU, GPU and NPU. oneAPI to write compute code."],
   ["Máy Mac chip Apple", "Metal để viết code GPU, MLX và Core ML cho AI.", "Metal for GPU code, MLX and Core ML for AI."],
   ["Nhiều hãng cùng lúc", "ONNX Runtime chạy một file trên nhiều chip. Vulkan và WebGPU cho đồ họa và tính toán chung.", "ONNX Runtime runs one file on many chips. Vulkan and WebGPU cover graphics and general compute."]
+]];
+const OS_RTOS = ["Hệ điều hành thời gian thực khác OS thường thế nào", "How a real-time OS differs from an ordinary one", [
+  ["Mục tiêu", "OS thường (Windows, Linux, Android) chia máy cho nhiều chương trình sao cho mượt. RTOS (FreeRTOS, Zephyr) lo việc gấp được làm trước thời hạn.", "An ordinary OS (Windows, Linux, Android) shares the machine so everything feels smooth. An RTOS (FreeRTOS, Zephyr) makes sure urgent work meets its deadline."],
+  ["Thứ tự chạy", "OS thường chia lượt để chương trình nào cũng được chạy. RTOS luôn chạy task ưu tiên cao nhất đang sẵn sàng.", "An ordinary OS takes turns so every program runs. An RTOS always runs the highest-priority task that is ready."],
+  ["Thời gian thực có phải là nhanh", "Không hẳn. Quan trọng là biết trước chậm nhất bao lâu thì xong.", "Not quite. What counts is knowing the longest it can take."],
+  ["Máy chạy", "OS thường cần bộ nhớ lớn. RTOS nằm vừa trong vi điều khiển chỉ có vài chục tới vài trăm KB RAM.", "An ordinary OS needs plenty of memory. An RTOS fits on a microcontroller with tens to hundreds of KB of RAM."],
+  ["Cài app", "OS thường cho cài thêm chương trình lúc nào cũng được. RTOS thường được build chung với code của bạn thành một firmware.", "An ordinary OS lets you install programs any time. An RTOS is usually built together with your code into one firmware."],
+  ["Ví dụ dùng", "Điều khiển motor, máy bay không người lái, thiết bị đeo, cảm biến.", "Motor control, drones, wearables and sensors."],
+  ["Linux làm được không", "Được, khi bật PREEMPT_RT trong kernel. Nhưng vẫn cần máy đủ mạnh để chạy Linux.", "Yes, with PREEMPT_RT enabled in the kernel, though the device must still be powerful enough for Linux."]
 ]];
 const APACHES = ["Apache HTTP Server và Tomcat khác gì nhau", "Apache HTTP Server versus Tomcat", [
   ["Là gì", "HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói \"Apache\", họ thường nói về HTTP Server.", "HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say \"Apache\", they usually mean HTTP Server."],
@@ -1059,6 +1070,7 @@ for (const [id, table] of [["javascript", JS_FILES], ["typescript", JS_FILES], [
 for (const id of ["claude-code","codex","agy","cursor","grok","muse","qwen-code","opencode","pi","cline","copilot","copilot-cli","ai-sdk","langchain"]) TABLES[id] = [...(TABLES[id] || []), AGENT_SDK, AGENT_SDKS];
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
+for (const id of ["freertos", "zephyr", "linux"]) TABLES[id] = [OS_RTOS, ...(TABLES[id] || [])];
 const TABLE_EN = {
   "Vì sao nhiều vậy": "Why so many",
   "CLI chạy headless": "A headless CLI", "API của model": "The model API", "Hai loại": "Two kinds", "SDK của OpenCode, Pi, Cline": "OpenCode, Pi and Cline SDKs",

@@ -2047,6 +2047,10 @@ const STAGES = [
           ["Hỗ trợ dài hạn, chứng nhận compliance", "SELinux enforcing mặc định"],
           ["Phải trả phí định kỳ", "Package cũ, ít hơn repo Debian"],
           "Ngân hàng, chính phủ, phần mềm đòi chứng nhận RHEL.", "Dự án nhỏ: Debian, Ubuntu miễn phí.", "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"),
+        T("centos-stream", "CentOS Stream", "Bản đi ngay trước Red Hat (RHEL)", "Cập nhật nào sắp có trong RHEL thì ra ở đây trước, sẵn sàng lúc nào đưa lên lúc đó. Miễn phí, do CentOS Project phát triển cùng Red Hat.",
+          ["Thấy trước bản RHEL sắp ra", "Miễn phí, dùng chung công cụ với RHEL", "Gửi được bản sửa vào thẳng RHEL tương lai"],
+          ["Không có bản phụ cố định như RHEL 10.1, 10.2", "Vòng đời khoảng 5 năm, ngắn hơn RHEL", "Hay bị nhầm với CentOS Linux đã đóng"],
+          "Thử phần mềm trước khi RHEL có bản mới, đóng góp cho RHEL.", "Server cần giống hệt RHEL và hỗ trợ lâu: Rocky Linux, AlmaLinux.", "https://www.centos.org/centos-stream/", "CentOS Linux là bản chép lại RHEL sau khi RHEL ra, đã ngừng. CentOS Stream đi trước RHEL."),
         T("almalinux", "AlmaLinux", "Bản Linux miễn phí tương thích với RHEL", "Làm ra để thay CentOS Linux. Chương trình viết cho Red Hat Enterprise Linux chạy được trên nó, mỗi bản lớn được cập nhật 10 năm. Một tổ chức phi lợi nhuận do thành viên bầu ban điều hành đứng sau.",
           ["Không tốn phí giấy phép", "Dùng được tài liệu và gói phần mềm của RHEL", "Có công cụ chuyển server CentOS sang tại chỗ"],
           ["Không có hỗ trợ chính thức từ Red Hat", "Gói phần mềm cũ hơn Ubuntu, Fedora"],
@@ -2100,7 +2104,11 @@ const STAGES = [
         T("ios", "iOS", "OS mobile của Apple, sandbox và code signing", "App chạy trong sandbox, bắt buộc code signing và provisioning profile. Quyền khai báo qua entitlement và Info.plist. Background execution giới hạn chặt.",
           ["Ít phân mảnh phiên bản và thiết bị", "Bảo mật phần cứng: Keychain, Secure Enclave", "Doanh thu trên người dùng cao"],
           ["Cần macOS, Xcode và tài khoản developer trả phí năm", "App Review và chính sách chặt"],
-          "App tiêu dùng, subscription, thị trường thu nhập cao.", "Prototype nội bộ cần phân phối tự do: cân nhắc PWA.", "https://www.apple.com/ios")
+          "App tiêu dùng, subscription, thị trường thu nhập cao.", "Prototype nội bộ cần phân phối tự do: cân nhắc PWA.", "https://www.apple.com/ios"),
+        T("harmonyos", "HarmonyOS", "Hệ điều hành của Huawei", "Chạy trên điện thoại, máy tính bảng, đồng hồ, TV và máy tính của Huawei. Từ bản 5, hệ này bỏ hết code Android nên chỉ chạy app viết riêng cho nó.",
+          ["Một hệ cho điện thoại, đồng hồ, TV, máy tính Huawei", "Nhân riêng của Huawei, không còn code Android", "Công cụ làm app và ngôn ngữ riêng, có bản xem trước"],
+          ["Từ bản 5 không chạy file APK của Android", "Người dùng chủ yếu ở Trung Quốc", "Tài liệu và cộng đồng tiếng Anh còn ít"],
+          "App cho người dùng máy Huawei ở Trung Quốc.", "App cho người dùng Việt Nam hoặc toàn cầu: làm Android, iOS trước.", "https://developer.huawei.com/consumer/en/", "HarmonyOS 2 đến 4 trên điện thoại còn chạy app Android. Từ HarmonyOS 5 (từng gọi là HarmonyOS NEXT) thì không.")
       ]]
     ]
   },
@@ -2607,7 +2615,7 @@ const STAGES = [
           ["Trang xấu có thể cài lời dụ AI làm sai", "Nội dung trang được gửi đi cho AI", "Không có bản Linux"],
           "Tra cứu, tóm tắt, so sánh nhiều trang.", "Ngân hàng, mail công ty, việc nhạy cảm: dùng trình duyệt thường.", "https://www.perplexity.ai/comet")
       ]],
-      ["Trình duyệt dùng WebKit, Gecko", [
+      ["Trình duyệt dùng nhân khác", [
         T("safari-browser", "Safari", "Trình duyệt của Apple, nhân WebKit", "Có sẵn trên iPhone, iPad, Mac. Nhẹ pin, chặn theo dõi giữa các trang, đồng bộ qua iCloud. Là trình duyệt phổ biến thứ hai thế giới nhờ iPhone.",
           ["Tiết kiệm pin trên máy Apple", "Chặn theo dõi sẵn", "Đồng bộ tab, mật khẩu qua iCloud"],
           ["Chỉ có trên máy Apple", "Ít tiện ích hơn Chrome", "Cập nhật đi theo hệ điều hành"],
