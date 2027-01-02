@@ -15,6 +15,13 @@ See also [[Docker networks]].
 > Name your volumes so you can find them later.
 
 ==Remember this==  %%hidden comment%%`, "", "markdown"]]],
+      ["Xem mạng lưới bằng Graph View", "Seeing the network in Graph View",
+        "Bấm Ctrl+G để mở (Mac là Cmd+G). Chấm càng to thì càng nhiều ghi chú nối tới. Gõ các dòng dưới vào ô lọc để bớt rối.",
+        "Press Ctrl+G to open it (Cmd+G on a Mac). A bigger dot has more notes linking to it. Type any of these in the filter box to cut the clutter.",
+        [[`path:projects
+tag:#docker
+-path:daily
+tag:#docker -path:archive`, "", "text"]]],
       ["Lưu bằng Git", "Keeping notes in Git",
         "File workspace đổi liên tục theo cửa sổ đang mở, nên bỏ qua nó.",
         "The workspace file changes with every open pane, so ignore it.",

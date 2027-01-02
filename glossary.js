@@ -216,6 +216,8 @@ const GLOSSARY = {
   "Lambda": ["Dịch vụ của AWS chạy một hàm khi có việc rồi tắt, trả tiền theo lần chạy.", "An AWS service that runs a function when needed, then stops. You pay per run.", "ha-tang"],
   "ECS|Elastic Container Service": ["Elastic Container Service: dịch vụ chạy container của AWS. Ở Alibaba Cloud, ECS lại là máy ảo.", "Elastic Container Service, which runs containers on AWS. On Alibaba Cloud, ECS means virtual machines instead.", "ha-tang"],
   "Fargate": ["Cách chạy container trên AWS mà không phải thuê và lo máy chủ.", "A way to run containers on AWS without renting or managing servers."],
+  "backlink|backlinks": ["Mối nối ngược: ở trang này biết được những trang nào đang nhắc tới nó.", "A link seen from the other side: a page knows which pages mention it.", "tai-lieu"],
+  "Graph View|local graph": ["Sơ đồ mạng lưới ghi chú trong Obsidian: mỗi chấm là một ghi chú, mỗi đường là một mối nối. Bản cục bộ chỉ vẽ quanh ghi chú đang mở.", "Obsidian's network of notes: each dot is a note, each line a link. The local version only shows what surrounds the open note.", "tai-lieu"],
   "VPC": ["Mạng riêng của bạn bên trong nhà cung cấp cloud.", "Your own private network inside a cloud provider."],
   "IAM": ["Phần quản lý ai được làm gì trong tài khoản cloud.", "The part of a cloud account that controls who may do what."],
   "deploy|deployment": ["Đưa bản code mới lên nơi người dùng truy cập được.", "Putting a new version where users can reach it."],

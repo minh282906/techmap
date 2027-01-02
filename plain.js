@@ -243,7 +243,7 @@ const PLAIN = {
   metabase: ["Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.", "Plug it into a database and the whole team can look up numbers by clicking."],
   superset: ["Viết SQL trên web rồi biến kết quả thành biểu đồ, dashboard cho cả đội.", "Write SQL in the browser and turn the results into charts and dashboards for the team."],
   excel: ["Bảng tính: gõ số vào ô, nó tự tính, tự vẽ biểu đồ.", "A spreadsheet: type numbers into cells and it calculates and draws charts for you."],
-  obsidian: ["Cuốn sổ tay nằm trên máy bạn, các trang nối được với nhau.", "A notebook on your own machine whose pages link to each other."],
+  obsidian: ["Cuốn sổ tay tự vẽ bản đồ các ý của bạn nối với nhau ra sao.", "A notebook that draws a map of how your ideas connect."],
   notion: ["Trang trắng lắp ghép: kéo chữ, bảng, việc cần làm vào là thành wiki của đội.", "A blank page you assemble: drop in text, tables and tasks to make a team wiki."],
   onenote: ["Cuốn vở điện tử: viết, vẽ, dán ảnh ở bất cứ chỗ nào trên trang.", "A digital exercise book: write, draw and paste anywhere on the page."],
   confluence: ["Thư viện nội bộ của công ty, ai cũng viết thêm được.", "A company's internal library that everyone can add to."],

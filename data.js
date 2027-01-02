@@ -2475,8 +2475,8 @@ const STAGES = [
     pick: "Ghi chú riêng thì dùng Obsidian. Cả đội dùng chung thì Notion. Tài liệu cho lập trình viên nên để bằng Markdown ngay trong repo, dựng thành trang bằng VitePress hoặc Docusaurus. Gửi cho khách hàng thì Word và PowerPoint vẫn là thứ ai cũng mở được.",
     groups: [
       ["Ghi chú, wiki", [
-        T("obsidian", "Obsidian", "App ghi chú lưu thành file Markdown trên máy", "Mỗi ghi chú là một file Markdown trong một thư mục của bạn. Gõ [[tên ghi chú]] để nối chúng lại, rồi xem các mối nối thành sơ đồ.",
-          ["File nằm trên máy, mở bằng app nào cũng được", "Miễn phí, kể cả khi dùng cho công việc", "Không cần mạng, có rất nhiều plugin"],
+        T("obsidian", "Obsidian", "App ghi chú nối các ý thành mạng lưới, lưu file trên máy", "Gõ [[tên ghi chú]] để nối ghi chú này với ghi chú kia. Graph View vẽ tất cả thành một mạng lưới, mỗi chấm là một ghi chú, mỗi đường là một mối nối. Mỗi ghi chú là một file Markdown trong thư mục của bạn.",
+          ["Nối ghi chú với nhau, xem cả mạng lưới bằng Graph View", "File Markdown nằm trên máy, mở bằng app nào cũng được", "Chạy nhanh, không cần mạng", "Hàng nghìn plugin để thêm tính năng", "Miễn phí, kể cả khi dùng cho công việc"],
           ["Không có bản web", "Nhiều người viết chung không tiện bằng Notion"],
           "Ghi chú cá nhân, học tập, lưu kiến thức lâu dài.", "Cả đội cùng sửa một trang: Notion, Google Docs.", "https://obsidian.md"),
         T("notion", "Notion", "Ghi chú, wiki và bảng dữ liệu cho cả đội", "Mỗi trang ghép từ các khối: chữ, ảnh, bảng, danh sách việc. Bảng dữ liệu xem được theo nhiều kiểu như lịch hay bảng kéo thả. Chạy trên web, máy tính và điện thoại.",
