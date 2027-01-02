@@ -15,7 +15,7 @@ const EN_STAGES = {
     "Always needed, whether you build web, apps or games. The more backend and server work, the more you use it.", "Use the shell your machine has, and learn a few basic commands plus curl. For Python use uv; for JavaScript use npm.",
     ["Shell", "Command-line utilities", "Packages, environments: Python, JavaScript", "Package managers: operating system", "Other shells and tools", "Terminal apps, Linux inside Windows", "Libraries for other languages"]],
   "editor": ["Editors & IDEs", "What do you write and edit code with?", "The main stove, where the cook stands.",
-    "An editor is a light code editor extended with plugins. An IDE bundles a debugger, refactoring and builds for one language family. On this line you write the code and AI, if any, is an add-on. IDEs built around AI are on the AI Coding line.",
+    "An editor is a light code editor extended with plugins. An IDE bundles a debugger, refactoring and builds for one language family. Almost all of them have AI now, built in or added as an extension. The split here: if you would still pick it with the AI removed, it is on this line, like Android Studio for Android apps. If it exists because of AI, it is on the AI Coding line, like Kiro.",
     "You always need an editor or IDE, even when AI writes most of the code, because you still have to read and fix it.", "If unsure, use VS Code. For Java, Kotlin or C#, consider JetBrains. Apple apps require Xcode. Learning C/C++? Dev-C++ will do. For data work, add Jupyter.",
     ["Code editors", "Full IDEs for large projects", "Small IDEs for learning and data, notebooks", "Terminal editors"]],
   "ai-code": ["AI Coding", "What do you hand coding work to AI with?", "The assistant who can cook from your instructions.",

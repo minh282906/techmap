@@ -478,7 +478,7 @@ const STAGES = [
   {
     id: "editor", name: "Editor & IDE", ask: "Tự viết và sửa code bằng gì?",
     analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
-    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ. Ở tuyến này bạn là người gõ code, AI nếu có chỉ là phần thêm. IDE lấy AI làm chính nằm ở tuyến AI viết code.",
+    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ. Giờ gần như cái nào cũng có AI, có sẵn hoặc thêm bằng extension. Cách chia ở đây: bỏ AI đi mà vẫn có lý do chọn nó thì nằm ở tuyến này, như Android Studio để làm app Android. Sinh ra vì AI thì nằm ở tuyến AI viết code, như Kiro.",
     need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
     pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode. Mới học C/C++ có thể dùng Dev-C++, làm dữ liệu thì thêm Jupyter.",
     groups: [
