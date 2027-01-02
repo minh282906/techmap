@@ -317,7 +317,7 @@ const STAGES = [
   {
     id: "terminal", name: "Terminal & CLI", ask: "Gõ lệnh ở đâu, cài công cụ bằng gì?",
     analogy: "Bộ dao thớt của đầu bếp: khách không thấy nhưng ngày nào cũng cầm.",
-    what: "Phần lớn công cụ lập trình được điều khiển bằng dòng lệnh. Bạn gõ lệnh trong shell, và cài thêm công cụ hay thư viện bằng package manager. Những ga khác cũng chạy bằng lệnh thì nằm ở khắp các tuyến còn lại, có khi bạn đang dùng mà không hề để ý.",
+    what: "Phần lớn công cụ lập trình được điều khiển bằng dòng lệnh. Bạn gõ lệnh trong shell, và cài thêm công cụ hay thư viện bằng package manager. Những ga khác cũng chạy bằng lệnh thì nằm ở nhiều tuyến khác, có khi bạn đang dùng mà không hề để ý.",
     need: "Luôn cần, dù làm web, app hay game. Càng làm backend và server thì càng dùng nhiều.",
     pick: "Dùng shell có sẵn trên máy, học vài lệnh cơ bản và curl. Python thì dùng uv, JavaScript thì dùng npm.",
     groups: [
