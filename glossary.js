@@ -964,6 +964,7 @@ const GLOSSARY = {
   "ONNX Runtime": ["Phần mềm chạy model ở định dạng ONNX, dùng được trên nhiều loại máy và ngôn ngữ.", "Software that runs ONNX models on many kinds of machines and from many languages."],
   "SQL Server|Microsoft SQL Server": ["Database quan hệ của Microsoft.", "Microsoft's relational database."],
   "HTTP server|HTTP servers": ["Chương trình nhận request từ trình duyệt hoặc app rồi gửi trả trang, file, dữ liệu.", "A program that takes requests from browsers or apps and sends back pages, files or data."],
+  "Dev Containers": ["Extension của VS Code: mở dự án ngay trong một container đã cài sẵn công cụ, nên ai cũng có môi trường giống nhau.", "A VS Code extension that opens a project inside a container with the tools ready, so everyone gets the same setup."],
   "HTTP client": ["Phần code hoặc công cụ dùng để gửi request tới server.", "Code or a tool used to send requests to a server."],
   "managed service|managed services": ["Dịch vụ mà hãng lo cài đặt, cập nhật, sao lưu; bạn chỉ dùng.", "A service where the vendor handles setup, updates and backups, and you just use it."],
   "merge request|merge requests": ["Tên GitLab gọi pull request: đề nghị gộp nhánh của bạn, để người khác xem trước.", "GitLab's name for a pull request: a proposal to merge your branch that others review first."],

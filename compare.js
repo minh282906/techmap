@@ -760,6 +760,11 @@ const LINKS = {
     "bolt": "nodejs react vue svelte astro expo supabase", "replit": "python nodejs go"
   },
   lang: {
+    "influxdb": "sql",
+    "snowflake": "sql",
+    "clickhouse": "sql",
+    "sql-server": "sql",
+    "plotly": "python r javascript",
     "openmausbot": "typescript",
     "nod": "typescript",
     "cargo": "rust", "composer": "php", "nuget": "csharp dotnet", "bundler": "ruby", "swiftpm": "swift", "vcpkg": "cpp c",
@@ -777,12 +782,35 @@ const LINKS = {
   },
   // Định dạng của file cấu hình hay file dự án.
   format: {
+    "mcp": "json",
     "maven": "xml", "tomcat": "xml", "android-studio": "xml",
     "rust": "toml", "julia": "toml", "uv": "toml", "pip": "toml", "codex": "toml", "netlify": "toml",
     "github-actions": "yaml", "gitlab": "yaml", "docker": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "prometheus": "yaml",
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
+  // Nơi chạy được.
+  run: {
+    "hono": "nodejs deno bun cloudflare aws", "snowflake": "aws azure gcp", "sql-server": "windows linux", "ros": "linux", "codeblocks": "windows linux", "vcpkg": "windows linux macos", "ghostty": "macos linux", "rive": "ios android flutter unity", "capacitor": "ios android"
+  },
+  // Tính năng nằm trong một app lớn hơn.
+  inside: {
+    "gemini-agent": "gemini", "dots": "chatgpt"
+  },
+  // Có sẵn công cụ khác đi kèm.
+  bundle: {
+    "devcpp": "gcc", "android-studio": "gradle"
+  },
   base: {
+    "miniconda": "conda",
+    "anaconda": "conda",
+    "strapi": "nodejs",
+    "elixir": "erlang",
+    "mariadb": "mysql",
+    "neovim": "vim",
+    "github-desktop": "electron",
+    "vscode": "electron",
+    "kiro": "vscode",
+    "rscode": "vscode", "figma": "wasm",
     "almalinux": "linux", "rocky": "linux", "cloudlinux": "linux", "opensuse": "linux",
     "openmausbot": "claude-code codex",
     "nod": "pi",
@@ -796,14 +824,15 @@ const LINKS = {
     "valkey": "redis", "linux-mint": "linux", "fedora": "linux", "alpine": "linux",
     "svg": "xml",
     "framer": "react",
-    "nextjs": "react", "remix": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "aspnet": "dotnet", "pwsh": "dotnet", "nestjs": "nodejs express", "vitest": "vite",
-    "seaborn": "matplotlib", "matplotlib": "numpy", "sklearn": "numpy scipy", "keras": "tensorflow pytorch jax", "cudnn": "cuda", "tensorrt": "cuda", "vllm": "pytorch", "ollama": "llamacpp", "lmstudio": "llamacpp", "colab": "jupyter",
+    "nextjs": "react", "remix": "react", "mui": "react", "shadcn": "react tailwind", "react-native": "react", "expo": "react-native", "nuxt": "vue", "electron": "nodejs", "express": "nodejs", "aspnet": "dotnet", "pwsh": "dotnet", "nestjs": "fastify nodejs express", "vitest": "vite",
+    "seaborn": "pandas matplotlib", "matplotlib": "numpy", "sklearn": "numpy scipy", "keras": "tensorflow pytorch jax", "cudnn": "cuda", "tensorrt": "cuda", "vllm": "pytorch", "ollama": "llamacpp", "lmstudio": "llamacpp", "colab": "jupyter",
     "vscodium": "vscode", "cursor": "vscode", "antigravity": "vscode", "devin": "vscode", "lazyvim": "neovim", "android-studio": "jetbrains",
     "github": "git", "gitlab": "git", "bitbucket": "git", "gitbucket": "git", "helm": "kubernetes", "orbstack": "docker", "supabase": "postgresql", "firebase": "gcp", "heroku": "aws",
     "debian": "linux", "redhat": "linux", "arch": "linux", "nixos": "linux", "kali": "debian", "android": "linux"
   },
-  cloud: { "dynamodb": "aws", "bigquery": "gcp" },
+  cloud: { "model-studio": "alibaba-cloud", "dynamodb": "aws", "bigquery": "gcp" },
   tool: {
+    "capacitor": "react vue svelte",
     "esp-idf": "esp32 c", "esphome": "esp32 home-assistant", "micropython": "esp32 python", "platformio": "arduino esp32 stm32 vscode", "gazebo": "ros", "jetson": "cuda tensorrt", "freertos": "c", "zephyr": "c", "ros": "python cpp", "arduino": "cpp", "raspberry-pi": "linux python", "stm32": "c",
     "nmap": "kali", "metasploit": "kali", "burpsuite": "kali", "sqlmap": "kali", "wireshark": "kali", "hashcat": "kali", "ghidra": "kali", "codeql": "github", "trivy": "docker kubernetes", "gitleaks": "git", "fail2ban": "linux", "wireguard": "linux", "letsencrypt": "nginx apache",
     "mcp": "claude-code claude-desktop chatgpt cursor",
@@ -812,6 +841,19 @@ const LINKS = {
     "rstudio": "r python", "visual-studio": "csharp cpp", "eclipse": "java", "devcpp": "c cpp", "codeblocks": "c cpp", "xcode": "swift ios macos", "android-studio": "kotlin java android",
     "swiftui": "ios macos", "jetpack-compose": "android", "flutter": "android ios windows macos linux", "electron": "windows macos linux", "tauri": "windows macos linux android ios", "qt": "windows macos linux", "react-native": "android ios", "expo": "android ios", "google-play": "android", "f-droid": "android", "app-store": "ios macos", "microsoft-store": "windows", "chrome-web-store": "chrome", "apt": "debian", "winget": "windows", "homebrew": "macos linux",
     "github-actions": "github", "github-pages": "github", "copilot": "github", "redux": "react", "zustand": "react", "tanstack-query": "react vue svelte solidjs angular", "prisma": "nodejs", "terraform": "aws gcp azure", "traefik": "docker kubernetes", "pwsh": "windows"
+  },
+  // Phần mềm được viết bằng ngôn ngữ nào. Khác với lang ở trên: lang là ngôn ngữ bạn gõ khi dùng ga đó.
+  made: {
+    "figma": "cpp", "python": "c", "typescript": "go", "ruby": "c", "lua": "c", "linux": "c", "sqlite": "c", "java": "cpp", "swift": "cpp", "ripgrep": "rust",
+    "uv": "rust", "fish": "rust", "rscode": "rust", "zed": "rust", "codex": "rust", "grok": "rust", "goose": "rust", "deno": "rust", "bun": "rust", "influxdb": "rust",
+    "qdrant": "rust", "polars": "rust", "biome": "rust", "kiri": "rust", "turborepo": "rust", "ghostty": "zig swift", "sublime": "cpp", "emacs": "c", "pygame": "c", "numpy": "c",
+    "scipy": "c cpp fortran", "llamacpp": "c cpp", "rabbitmq": "erlang", "gitbucket": "scala", "github-desktop": "typescript", "vscode": "typescript", "bootstrap": "sass", "k6": "go", "kong": "lua", "caddy": "go", "docker": "go",
+    "kubernetes": "go", "podman": "go", "helm": "go", "terraform": "go", "opentofu": "go", "vault": "go", "prometheus": "go", "loki": "go", "jaeger": "go", "traefik": "go",
+    "argocd": "go", "github-cli": "go", "fzf": "go", "ollama": "go", "gitleaks": "go", "trivy": "go", "git": "c", "nginx": "c", "apache": "c", "redis": "c",
+    "valkey": "c", "postgresql": "c", "tmux": "c", "vim": "c", "neovim": "c", "zsh": "c", "bash": "c", "nano": "c", "wireshark": "c", "qemu": "c",
+    "haproxy": "c", "mysql": "cpp", "mongodb": "cpp", "clickhouse": "cpp", "duckdb": "cpp", "godot": "cpp", "notepadpp": "cpp", "pytorch": "cpp", "tensorflow": "cpp", "envoy": "cpp",
+    "nodejs": "cpp", "kafka": "java scala", "elasticsearch": "java", "cassandra": "java", "neo4j": "java", "jenkins": "java", "ghidra": "java", "ansible": "python", "sqlmap": "python", "metasploit": "ruby",
+    "gitlab": "ruby go", "homebrew": "ruby"
   }
 };
 
@@ -838,7 +880,9 @@ const MAKERS = {
   "Grafana Labs": "grafana loki k6",
   "Anaconda": "anaconda miniconda",
   "Snowflake": "snowflake streamlit",
-  "Hugging Face": "huggingface gradio"
+  "Hugging Face": "huggingface gradio",
+  "n8n": "n8n nod",
+  "Earendil": "pi pi-roam"
 };
 
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.
