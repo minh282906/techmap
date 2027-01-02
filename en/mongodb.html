@@ -46,17 +46,17 @@ db.orders.<i class="f">aggregate</i>([
       <section><h2>Related stations</h2><dl class="near"><div><dt>Written in</dt><dd><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>31</b></span><span>C++</span></a></dd></div></dl>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Use MongoDB to</th><th scope="col">Use the other to</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
-        <td data-l="Use MongoDB to">Store long-lived data larger than RAM</td><td data-l="Use Redis to">Keep cache, sessions and queues in RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>09</b></span><span>Redis</span></a></th>
+        <td data-l="Use MongoDB to">Store long-lived data larger than RAM</td><td data-l="Use Redis to">Keep cache, sessions and queues in RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Elasticsearch</span></a></th>
         <td data-l="Use MongoDB to">Store the app's main data</td><td data-l="Use Elasticsearch to">Search text, rank results and analyse logs</td></tr></tbody>
     </table></section>
       <section><h2>Or another station?</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Pick MongoDB when</th><th scope="col">Pick the other when</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>10</b></span><span>Cassandra</span></a></th>
-        <td data-l="Pick MongoDB when">You need varied queries and aggregation with a small team</td><td data-l="Pick Cassandra when">You write constantly at large scale across datacenters with no single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>Cassandra</span></a></th>
+        <td data-l="Pick MongoDB when">You need varied queries and aggregation with a small team</td><td data-l="Pick Cassandra when">You write constantly at large scale across datacenters with no single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>12</b></span><span>DynamoDB</span></a></th>
         <td data-l="Pick MongoDB when">You need flexible queries and freedom to run anywhere</td><td data-l="Pick DynamoDB when">You're on AWS, know your access patterns and don't want to manage servers</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
-        <td data-l="Pick MongoDB when">Documents are nested, schemas change often and you want built-in sharding</td><td data-l="Pick PostgreSQL when">Data is relational and needs joins and strict constraints</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Pick MongoDB when">Documents are nested, schemas change often and you want built-in sharding</td><td data-l="Pick PostgreSQL when">Data is relational and needs joins and strict constraints</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>Neo4j</span></a></th>
         <td data-l="Pick MongoDB when">Each document mostly stands alone</td><td data-l="Pick Neo4j when">The links between things matter more than the things</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chapter 1: Using MongoDB</h2>
@@ -76,7 +76,7 @@ db.users.<i class="f">createIndex</i>({ email: <i class="n">1</i> }, { unique: <
   { $limit: <i class="n">5</i> }
 ]);
 db.orders.<i class="f">find</i>({ status: <i class="s">"paid"</i> }).<i class="f">explain</i>(<i class="s">"executionStats"</i>);</code></pre></figure></section>
-      <nav class="turn"><a href="sqlite.html">Previous station<b>SQLite</b></a><a href="redis.html">Next station<b>Redis</b></a></nav></div>
+      <nav class="turn"><a href="access.html">Previous station<b>Microsoft Access</b></a><a href="redis.html">Next station<b>Redis</b></a></nav></div>
 </article>
 </body>
 </html>

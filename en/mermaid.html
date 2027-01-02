@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mermaid | Tech map</title>
+  <meta name="description" content="Write a few lines and the machine draws the diagram.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mermaid.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/mermaid.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mermaid.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Mermaid | Tech map">
+  <meta property="og:description" content="Write a few lines and the machine draws the diagram.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mermaid.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Mermaid</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Mermaid</h1><img class="logo" src="../icons/mermaid.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">マーメイド</p>
+      <p class="lead">Write a few lines and the machine draws the diagram.</p>
+<p class="open-app"><a href="../?lang=en#doc-mermaid">Open this station on the tech map</a> <a href="../vi/mermaid.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">A few lines of text become flowcharts, sequence diagrams or database diagrams. GitHub shows them right inside Markdown files.</p>
+      <section><h2>History</h2><p>Created by Knut Sveidqvist.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Mermaid</a><p>A flowchart in a README; A sequence diagram</p></li></ol></section>
+      <section><h2>How it works</h2><p>A JavaScript library reads the text, works out positions and draws SVG. You describe relations, not coordinates.</p></section>
+      <section><h2>In practice</h2><p>Keep a diagram under about 15 boxes and split anything larger. Don't render Mermaid typed by strangers on your site without its security settings.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Diagrams in READMEs and technical docs.</dd></div><div><dt>Avoid it when</dt><dd>Dragging and exact placement: draw.io.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Edit diagrams like text and compare them in Git</li><li>GitHub renders it, nothing to install</li><li>AI writes it very well</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>You cannot place each box yourself</li><li>Large diagrams get tangled</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Diagrams as text</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>flowchart, sequenceDiagram, erDiagram, gantt, Markdown code block, SVG, JavaScript</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://mermaid.js.org" target="_blank" rel="noopener">mermaid.js.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Written in</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Mermaid when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="drawio.html"><span class="code" aria-hidden="true">J<b>17</b></span><span>draw.io</span></a></th>
+        <td data-l="Pick Mermaid when">Diagrams in Markdown that change often</td><td data-l="Pick draw.io when">Large diagrams with exact placement</td></tr><tr><th scope="row"><a href="excalidraw.html"><span class="code" aria-hidden="true">J<b>18</b></span><span>Excalidraw</span></a></th>
+        <td data-l="Pick Mermaid when">Neat diagrams kept as text</td><td data-l="Pick Excalidraw when">Sketching ideas during a discussion</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Mermaid</h2>
+  <section class="lesson"><h2>A flowchart in a README</h2><p>Paste it into a Markdown file on GitHub and it renders.</p><figure><figcaption>Mermaid</figcaption><pre tabindex="0"><code><i class="s">``</i><i class="s">`mermaid
+flowchart LR
+  A[Browser] --> B[API]
+  B --> C[(Database)]
+  B --> D{Paid?}
+  D -->|Yes| E[Ship]
+  D -->|No| F[Remind]
+`</i><i class="s">``</i></code></pre></figure></section><section class="lesson"><h2>A sequence diagram</h2><p>Good for showing who calls whom, in what order.</p><figure><figcaption>Mermaid</figcaption><pre tabindex="0"><code>sequenceDiagram
+  <i class="t">Browser</i>->>API: POST /orders
+  API->><i class="t">Database</i>: <i class="k">INSERT</i>
+  <i class="t">Database</i>-->>API: id <i class="n">1042</i>
+  API-->><i class="t">Browser</i>: <i class="n">201</i> <i class="t">Created</i></code></pre></figure></section>
+      <nav class="turn"><a href="sphinx.html">Previous station<b>Sphinx</b></a><a href="drawio.html">Next station<b>draw.io</b></a></nav></div>
+</article>
+</body>
+</html>

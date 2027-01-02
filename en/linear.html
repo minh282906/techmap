@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear | Tech map</title>
+  <meta name="description" content="A task board for software people, quick to open and free of clutter.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/linear.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/linear.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/linear.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Linear | Tech map">
+  <meta property="og:description" content="A task board for software people, quick to open and free of clutter.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/linear.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Linear</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Linear</h1><img class="logo" src="../icons/linear.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">リニア</p>
+      <p class="lead">A task board for software people, quick to open and free of clutter.</p>
+<p class="open-app"><a href="../?lang=en#doc-linear">Open this station on the tech map</a> <a href="../vi/linear.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Almost everything works from the keyboard, and every screen opens fast. It links to GitHub so tasks change state with pull requests.</p>
+      <section><h2>History</h2><p>Founded in 2019 by Karri Saarinen, Jori Lallo and Tuomas Artman.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Linear</a><p>Closing issues from a pull request; Reading issues by API and MCP</p></li></ol></section>
+      <section><h2>How it works</h2><p>Issues belong to teams and are grouped by project and cycle. Push a commit with a magic word and the issue key and Linear moves it to In Progress, then to Done when it reaches the main branch.</p></section>
+      <section><h2>In practice</h2><p>Have one person a week clear the triage inbox so the list does not swell. When letting AI read issues through MCP, start with the read-only endpoint.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Startups and product teams building software.</dd></div><div><dt>Avoid it when</dt><dd>Companies with complex processes of their own: Jira.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast, with many shortcuts</li><li>GitHub integration, and MCP for AI</li><li>Little to set up</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>The free plan is limited to 250 issues</li><li>Less workflow customisation than Jira</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Issue tracking for product teams</dd></div><div><dt>License</dt><dd>Proprietary, free plan</dd></div><div><dt>Technical keywords</dt><dd>issue, cycle, project, triage, GraphQL API, webhook, MCP, magic words</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://linear.app" target="_blank" rel="noopener">linear.app</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Linear when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jira.html"><span class="code" aria-hidden="true">J<b>05</b></span><span>Jira</span></a></th>
+        <td data-l="Pick Linear when">Product teams that want speed and few settings</td><td data-l="Pick Jira when">Many teams with their own processes</td></tr><tr><th scope="row"><a href="trello.html"><span class="code" aria-hidden="true">J<b>07</b></span><span>Trello</span></a></th>
+        <td data-l="Pick Linear when">Software teams that link to GitHub</td><td data-l="Pick Trello when">Anyone, for any kind of task</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Linear</h2>
+  <section class="lesson"><h2>Closing issues from a pull request</h2><p>Put a magic word before the key in the pull request title or description. <code>Refs</code> links without closing.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git commit -m <i class="s">"Fixes ENG-123: round the cart total"</i>
+git commit -m <i class="s">"Refs ENG-130: add a failing test"</i></code></pre></figure></section><section class="lesson"><h2>Reading issues by API and MCP</h2><p>A personal API key is sent as is, without Bearer. Claude Code connects through MCP.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl https://api.linear.app/graphql \
+  -H <i class="s">"Authorization: $LINEAR_API_KEY"</i> \
+  -H <i class="s">"Content-Type: application/json"</i> \
+  -d <i class="s">'{"query": "{ issues { nodes { id title } } }"}'</i>
+claude mcp add --transport http linear-server https://mcp.linear.app/mcp</code></pre></figure></section>
+      <nav class="turn"><a href="jira.html">Previous station<b>Jira</b></a><a href="trello.html">Next station<b>Trello</b></a></nav></div>
+</article>
+</body>
+</html>

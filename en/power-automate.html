@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft Power Automate | Tech map</title>
+  <meta name="description" content="A helper that repeats your Excel, Outlook and desktop chores.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/power-automate.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/power-automate.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/power-automate.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Microsoft Power Automate | Tech map">
+  <meta property="og:description" content="A helper that repeats your Excel, Outlook and desktop chores.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/power-automate.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#0077cc">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-backend">Backend</a><span aria-current="page">Microsoft Power Automate</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Microsoft Power Automate</h1><img class="logo" src="../icons/power-automate.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">パワーオートメイト</p>
+      <p class="lead">A helper that repeats your Excel, Outlook and desktop chores.</p>
+<p class="open-app"><a href="../?lang=en#doc-power-automate">Open this station on the tech map</a> <a href="../vi/power-automate.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Links Outlook, Excel, SharePoint, Teams and other apps into flows that run by themselves. The desktop version also clicks and types for you on Windows.</p>
+      <section><h2>History</h2><p>It launched on 1 November 2016 as Microsoft Flow and was renamed in November 2019.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Power Automate</a><p>An approval flow; Useful expressions</p></li></ol></section>
+      <section><h2>How it works</h2><p>Cloud flows run on Microsoft's servers on an event, a button or a schedule. Desktop flows run on your PC and drive windows like a real user.</p></section>
+      <section><h2>In practice</h2><p>Create important flows with a team account: a flow belongs to its maker and can break when they leave. Prefer connectors or APIs, and automate clicks only as a last resort, because a changed screen breaks them.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Approvals, file moves and reports in companies on Microsoft 365.</dd></div><div><dt>Avoid it when</dt><dd>Self-hosting and adding code: n8n. Quickly linking a few popular apps: Zapier.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Fits companies on Microsoft 365</li><li>Can operate old apps that have no API</li><li>Approval steps built in</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many licence types, hard to follow</li><li>Less flexible than n8n outside Microsoft</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Workflow automation and RPA</dd></div><div><dt>License</dt><dd>Proprietary, paid per user or bot</dd></div><div><dt>Technical keywords</dt><dd>cloud flow, desktop flow, trigger, connector, RPA, approval, expression, Power Platform</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.microsoft.com/power-platform/products/power-automate" target="_blank" rel="noopener">www.microsoft.com/power-platform/products/power-automate</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Microsoft Power Automate when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="n8n.html"><span class="code" aria-hidden="true">B<b>35</b></span><span>n8n</span></a></th>
+        <td data-l="Pick Microsoft Power Automate when">Companies already on Microsoft 365</td><td data-l="Pick n8n when">Self-hosting, code and AI models</td></tr><tr><th scope="row"><a href="zapier.html"><span class="code" aria-hidden="true">B<b>37</b></span><span>Zapier</span></a></th>
+        <td data-l="Pick Microsoft Power Automate when">Operating Windows desktop apps too</td><td data-l="Pick Zapier when">Many apps outside Microsoft</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Power Automate</h2>
+  <section class="lesson"><h2>An approval flow</h2><p>Built by picking steps, with no code.</p><figure><figcaption>Microsoft Power Automate</figcaption><pre tabindex="0"><code>Trigger     Microsoft Forms: when a new response is submitted
+Action      Get response details
+Action      Start and wait for an approval (manager)
+Condition   Outcome is equal to Approve
+  Yes       Add a row into an Excel table
+  No        Send an email to the requester</code></pre></figure></section><section class="lesson"><h2>Useful expressions</h2><p>Type these on the Expression tab when filling in a field. Power Automate and Azure Logic Apps share the functions.</p><figure><figcaption>Microsoft Power Automate</figcaption><pre tabindex="0"><code>formatDateTime(utcNow(), 'yyyy-MM-dd')
+concat('Invoice-', triggerBody()?['number'])
+if(empty(triggerBody()?['email']), 'none', triggerBody()?['email'])</code></pre></figure></section>
+      <nav class="turn"><a href="zapier.html">Previous station<b>Zapier</b></a><a href="keycloak.html">Next station<b>Keycloak</b></a></nav></div>
+</article>
+</body>
+</html>

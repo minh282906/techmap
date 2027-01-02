@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Docs | Tech map</title>
+  <meta name="description" content="A sheet of paper online that the whole group writes on at once.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/google-docs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/google-docs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/google-docs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Google Docs | Tech map">
+  <meta property="og:description" content="A sheet of paper online that the whole group writes on at once.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/google-docs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Google Docs</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Google Docs</h1><img class="logo" src="../icons/google-docs.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">グーグル・ドキュメント</p>
+      <p class="lead">A sheet of paper online that the whole group writes on at once.</p>
+<p class="open-app"><a href="../?lang=en#doc-google-docs">Open this station on the tech map</a> <a href="../vi/google-docs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Open a browser and write, with everyone's cursor visible. It saves by itself, keeps history, and has comments and suggested edits.</p>
+      <section><h2>History</h2><p>It began as Writely, a web word processor launched in 2005. Google bought its maker in March 2006.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Google Docs</a><p>Pasting and exporting Markdown; Creating documents with Apps Script</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each keystroke goes to the server as a small change and is merged with everyone else's, so copies never overwrite each other.</p></section>
+      <section><h2>In practice</h2><p>Check sharing before sending a link: "anyone with the link" means a leaked link leaks the document. Use suggesting mode on other people's text.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Writing together, feedback and meeting notes.</dd></div><div><dt>Avoid it when</dt><dd>Documents needing exact layout: Word. Docs that follow code: Markdown in the repo.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>The best of this group for writing together</li><li>Free for individuals, nothing to install</li><li>Imports and exports Markdown and .docx</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Weaker than Word at complex layout</li><li>Complicated .docx files may shift</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Web word processor</dd></div><div><dt>License</dt><dd>Proprietary, free for individuals</dd></div><div><dt>Technical keywords</dt><dd>real-time collaboration, suggesting mode, version history, Google Drive, Google Workspace, Apps Script, Markdown</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.google.com" target="_blank" rel="noopener">docs.google.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Google Docs when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="word.html"><span class="code" aria-hidden="true">J<b>08</b></span><span>Microsoft Word</span></a></th>
+        <td data-l="Pick Google Docs when">Many people writing at once</td><td data-l="Pick Microsoft Word when">Complex layout and offline work</td></tr><tr><th scope="row"><a href="notion.html"><span class="code" aria-hidden="true">J<b>02</b></span><span>Notion</span></a></th>
+        <td data-l="Pick Google Docs when">One long document with line-by-line comments</td><td data-l="Pick Notion when">Many linked pages forming a wiki</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Google Docs</h2>
+  <section class="lesson"><h2>Pasting and exporting Markdown</h2><p>Turn it on in Tools > Preferences > Enable Markdown. Handy for moving AI-written text into a document.</p><figure><figcaption>Google Docs</figcaption><pre tabindex="0"><code>Right-click > Paste from Markdown
+Right-click > Copy as Markdown
+File > Download > Markdown (.md)</code></pre></figure></section><section class="lesson"><h2>Creating documents with Apps Script</h2><p>Open script.google.com, paste this and run it. Google asks for permission the first time.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">function</i> <i class="f">createReport</i>() {
+  <i class="k">const</i> doc = <i class="t">DocumentApp</i>.<i class="f">create</i>(<i class="s">'Weekly report'</i>);
+  <i class="k">const</i> body = doc.<i class="f">getBody</i>();
+  body.<i class="f">appendParagraph</i>(<i class="s">'Weekly report'</i>).<i class="f">setHeading</i>(<i class="t">DocumentApp</i>.<i class="t">ParagraphHeading</i>.HEADING1);
+  body.<i class="f">appendParagraph</i>(<i class="s">'Orders this week: 128'</i>);
+  <i class="t">Logger</i>.<i class="f">log</i>(doc.<i class="f">getUrl</i>());
+}</code></pre></figure></section>
+      <nav class="turn"><a href="word.html">Previous station<b>Microsoft Word</b></a><a href="powerpoint.html">Next station<b>Microsoft PowerPoint</b></a></nav></div>
+</article>
+</body>
+</html>

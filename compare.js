@@ -418,6 +418,31 @@ const VERSUS = {
   "excel/powerbi": ["Tính nhanh, bảng nhỏ, tự do sửa từng ô","Báo cáo làm mới theo lịch, nhiều người xem","Quick sums and small tables, free editing","Reports refreshed on a schedule for many viewers"],
   "excel/pandas": ["Xem và sửa bằng tay, không viết code","File lớn, việc lặp lại mỗi ngày","Looking and editing by hand, no code","Large files and work repeated every day"],
   "excel/postgresql": ["Một người, một file","Nhiều người hoặc app cùng ghi","One person, one file","Many people or an app writing at once"],
+  "obsidian/notion": ["Ghi chú riêng, muốn giữ file trên máy","Cả đội dùng chung, cần bảng dữ liệu","Private notes kept as files on your machine","A shared team space with databases"],
+  "obsidian/onenote": ["Gõ chữ, thích Markdown và nối ghi chú","Viết tay bằng bút, chèn đâu cũng được","Typing, Markdown and linked notes","Handwriting and placing things anywhere"],
+  "notion/confluence": ["Đội nhỏ, thích linh hoạt","Công ty lớn đang dùng Jira","Small teams that like flexibility","Larger companies already on Jira"],
+  "notion/trello": ["Việc và tài liệu ở cùng một nơi","Chỉ cần bảng việc thật đơn giản","Tasks and docs in one place","Just a very simple task board"],
+  "onenote/notion": ["Viết tay, ghi bài cho riêng mình","Wiki và bảng việc cho cả đội","Handwriting and personal class notes","A wiki and task boards for a team"],
+  "jira/linear": ["Nhiều đội, quy trình riêng từng nơi","Đội sản phẩm muốn nhanh, ít thiết lập","Many teams with their own processes","Product teams that want speed and few settings"],
+  "jira/trello": ["Làm phần mềm: sprint, lỗi, phiên bản","Việc đơn giản, người không làm kỹ thuật","Software work: sprints, bugs and releases","Simple tasks and non-technical people"],
+  "linear/trello": ["Đội làm phần mềm, nối với GitHub","Ai cũng dùng được, việc gì cũng được","Software teams that link to GitHub","Anyone, for any kind of task"],
+  "word/latex": ["Văn bản thường, nhiều người sửa tay","Bài báo khoa học, nhiều công thức","Everyday documents edited by many hands","Scientific papers with many formulas"],
+  "word/typst": ["Gửi qua lại để góp ý","Muốn viết mã, xuất PDF đẹp, đưa lên Git","Passing around for comments","Writing markup, clean PDFs and Git"],
+  "word/google-docs": ["Bố cục phức tạp, làm không cần mạng","Nhiều người viết cùng lúc","Complex layout and offline work","Many people writing at once"],
+  "google-docs/notion": ["Một văn bản dài, góp ý từng câu","Nhiều trang nối nhau thành wiki","One long document with line-by-line comments","Many linked pages forming a wiki"],
+  "powerpoint/slidev": ["Gửi cho người khác sửa, trình bày kinh doanh","Nói chuyện kỹ thuật, nhiều code","Sharing for others to edit, business talks","Technical talks with lots of code"],
+  "docusaurus/vitepress": ["Nhiều phiên bản, quen React","Nhẹ, nhanh, quen Vue","Several versions, and you know React","Light and fast, and you know Vue"],
+  "docusaurus/mkdocs": ["Dự án JavaScript, cần tùy biến","Dự án Python, muốn cấu hình ngắn","JavaScript projects that need customising","Python projects wanting short config"],
+  "mkdocs/sphinx": ["Viết Markdown, hướng dẫn sử dụng","Tự sinh tài liệu từ code Python","Guides written in Markdown","Reference docs generated from Python code"],
+  "mermaid/drawio": ["Sơ đồ nằm trong Markdown, hay thay đổi","Sơ đồ lớn, cần đặt từng ô","Diagrams in Markdown that change often","Large diagrams with exact placement"],
+  "mermaid/excalidraw": ["Cần sơ đồ gọn gàng, lưu dạng chữ","Phác ý tưởng khi đang bàn","Neat diagrams kept as text","Sketching ideas during a discussion"],
+  "drawio/excalidraw": ["Sơ đồ chính thức, nhiều bộ hình","Nét vẽ tay, phác nhanh cùng nhau","Formal diagrams with many shape sets","Hand-drawn style, quick sketches together"],
+  "sqlite/access": ["Nhúng database vào app bạn viết","Cần form và báo cáo sẵn cho văn phòng","Embedding a database in an app you write","Ready-made forms and reports for an office"],
+  "access/sql-server": ["Vài người dùng trong văn phòng","Nhiều người dùng, dữ liệu lớn","A few users in one office","Many users and large data"],
+  "access/excel": ["Nhiều bảng có quan hệ, nhập bằng form","Tính toán, phân tích trên một bảng","Several related tables entered by form","Calculating and analysing one table"],
+  "wazuh/defender": ["Theo dõi nhiều máy, nhiều hệ điều hành","Bảo vệ từng máy Windows","Watching many machines and systems","Protecting each Windows PC"],
+  "n8n/power-automate": ["Tự cài, chèn code, nối model AI","Công ty đã dùng Microsoft 365","Self-hosting, code and AI models","Companies already on Microsoft 365"],
+  "zapier/power-automate": ["Nhiều app ngoài hệ Microsoft","Cần thao tác cả app trên máy Windows","Many apps outside Microsoft","Operating Windows desktop apps too"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -779,6 +804,7 @@ const LINKS = {
     "bolt": "nodejs react vue svelte astro expo supabase", "replit": "python nodejs go"
   },
   lang: {
+    "access": "sql",
     "metabase": "sql", "superset": "sql",
     "postgresql": "sql", "mysql": "sql", "mariadb": "sql", "sqlite": "sql", "oracle-db": "sql", "duckdb": "sql", "bigquery": "sql", "supabase": "sql",
     "influxdb": "sql",
@@ -803,6 +829,7 @@ const LINKS = {
   },
   // Định dạng của file cấu hình hay file dự án.
   format: {
+    "obsidian": "markdown", "slidev": "markdown", "docusaurus": "markdown", "vitepress": "markdown", "mkdocs": "markdown yaml",
     "mcp": "json",
     "maven": "xml", "tomcat": "xml", "android-studio": "xml",
     "rust": "toml", "julia": "toml", "uv": "toml", "pip": "toml", "codex": "toml", "netlify": "toml",
@@ -811,6 +838,8 @@ const LINKS = {
   },
   // Nơi chạy được.
   run: {
+    "access": "windows", "defender": "windows",
+    "obsidian": "windows macos linux android ios", "onenote": "windows macos android ios", "word": "windows macos android ios", "powerpoint": "windows macos android ios",
     "excel": "windows macos android ios",
     "powerbi": "windows", "tableau": "windows macos",
     "hono": "nodejs deno bun cloudflare aws", "snowflake": "aws azure gcp", "sql-server": "windows linux", "ros": "linux", "codeblocks": "windows linux", "vcpkg": "windows linux macos", "ghostty": "macos linux", "rive": "ios android flutter unity", "capacitor": "ios android"
@@ -825,6 +854,7 @@ const LINKS = {
     "devcpp": "gcc", "android-studio": "gradle"
   },
   base: {
+    "slidev": "vite vue", "vitepress": "vite vue", "docusaurus": "react",
     "miniconda": "conda",
     "anaconda": "conda",
     "strapi": "nodejs",
@@ -869,6 +899,7 @@ const LINKS = {
   },
   // Phần mềm được viết bằng ngôn ngữ nào. Khác với lang ở trên: lang là ngôn ngữ bạn gõ khi dùng ga đó.
   made: {
+    "sphinx": "python", "mkdocs": "python", "mermaid": "typescript", "excalidraw": "typescript", "docusaurus": "typescript",
     "metabase": "clojure", "superset": "python typescript",
     "esbuild": "go", "rspack": "rust", "turbopack": "rust",
     "figma": "cpp", "python": "c", "typescript": "go", "ruby": "c", "lua": "c", "linux": "c", "sqlite": "c", "java": "cpp", "swift": "cpp", "ripgrep": "rust",

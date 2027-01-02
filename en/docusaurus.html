@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docusaurus | Tech map</title>
+  <meta name="description" content="Drop in Markdown files and get a complete docs site.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/docusaurus.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/docusaurus.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/docusaurus.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Docusaurus | Tech map">
+  <meta property="og:description" content="Drop in Markdown files and get a complete docs site.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/docusaurus.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Docusaurus</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Docusaurus</h1><img class="logo" src="../icons/docusaurus.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ドキュサウルス</p>
+      <p class="lead">Drop in Markdown files and get a complete docs site.</p>
+<p class="open-app"><a href="../?lang=en#doc-docusaurus">Open this station on the tech map</a> <a href="../vi/docusaurus.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write Markdown and it becomes a site with a sidebar, versions, translations and a blog. Made by Meta.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Docusaurus</a><p>Your first site; A docs page</p></li></ol></section>
+      <section><h2>How it works</h2><p>At build time each Markdown file becomes a static HTML page. In the browser React takes over, so moving between pages needs no reload.</p></section>
+      <section><h2>In practice</h2><p>Create doc versions only when people still use the old release: each one copies the whole docs folder and slows the build.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Large product docs with several versions.</dd></div><div><dt>Avoid it when</dt><dd>Small sites that should be quick and light: VitePress.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Versioned docs, translations and blog built in</li><li>React components inside pages</li><li>Many plugins</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Heavier than VitePress</li><li>Deep changes need React</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Documentation site generator</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Markdown, MDX, React, sidebar, versioning, i18n, static site, Algolia DocSearch</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docusaurus.io" target="_blank" rel="noopener">docusaurus.io</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="markdown.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>33</b></span><span>Markdown</span></a></dd></div><div><dt>Based on</dt><dd><a href="react.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>08</b></span><span>React</span></a></dd></div><div><dt>Written in</dt><dd><a href="typescript.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>05</b></span><span>TypeScript</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Docusaurus when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="vitepress.html"><span class="code" aria-hidden="true">J<b>13</b></span><span>VitePress</span></a></th>
+        <td data-l="Pick Docusaurus when">Several versions, and you know React</td><td data-l="Pick VitePress when">Light and fast, and you know Vue</td></tr><tr><th scope="row"><a href="mkdocs.html"><span class="code" aria-hidden="true">J<b>14</b></span><span>MkDocs</span></a></th>
+        <td data-l="Pick Docusaurus when">JavaScript projects that need customising</td><td data-l="Pick MkDocs when">Python projects wanting short config</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Docusaurus</h2>
+  <section class="lesson"><h2>Your first site</h2><p>Needs Node.js 20 or later. The site runs at http://localhost:3000.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npx create-docusaurus@latest my-docs classic --typescript
+cd my-docs
+npm run start
+npm run build</code></pre></figure></section><section class="lesson"><h2>A docs page</h2><p>Save it as <code>docs/install.md</code>. A <code>:::</code> block becomes a callout.</p><figure><figcaption>Docusaurus</figcaption><pre tabindex="0"><code>---
+sidebar_position: <i class="n">2</i>
+title: <i class="t">Install</i>
+---
+<i class="t">Run</i> the installer:
+<i class="s">``</i><i class="s">`bash
+npm install my-lib
+`</i><i class="s">``</i>
+:::tip
+<i class="t">Use</i> <i class="t">Node</i>.js <i class="n">20</i> <i class="k">or</i> later.
+:::</code></pre></figure></section>
+      <nav class="turn"><a href="slidev.html">Previous station<b>Slidev</b></a><a href="vitepress.html">Next station<b>VitePress</b></a></nav></div>
+</article>
+</body>
+</html>

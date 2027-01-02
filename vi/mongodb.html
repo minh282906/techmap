@@ -46,17 +46,17 @@ db.orders.<i class="f">aggregate</i>([
       <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Viết bằng</dt><dd><a href="cpp.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>31</b></span><span>C++</span></a></dd></div></dl>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Dùng MongoDB để</th><th scope="col">Dùng ga kia để</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>Redis</span></a></th>
-        <td data-l="Dùng MongoDB để">Lưu dữ liệu lâu dài, lớn hơn RAM</td><td data-l="Dùng Redis để">Giữ cache, session, hàng đợi trong RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>13</b></span><span>Elasticsearch</span></a></th>
+      <tbody><tr><th scope="row"><a href="redis.html"><span class="code" aria-hidden="true">D<b>09</b></span><span>Redis</span></a></th>
+        <td data-l="Dùng MongoDB để">Lưu dữ liệu lâu dài, lớn hơn RAM</td><td data-l="Dùng Redis để">Giữ cache, session, hàng đợi trong RAM</td></tr><tr><th scope="row"><a href="elasticsearch.html"><span class="code" aria-hidden="true">D<b>14</b></span><span>Elasticsearch</span></a></th>
         <td data-l="Dùng MongoDB để">Lưu dữ liệu chính của app</td><td data-l="Dùng Elasticsearch để">Tìm theo nội dung chữ, xếp hạng kết quả, phân tích log</td></tr></tbody>
     </table></section>
       <section><h2>Phân vân với ga khác</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Chọn MongoDB khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>10</b></span><span>Cassandra</span></a></th>
-        <td data-l="Chọn MongoDB khi">Truy vấn đa dạng, aggregation, đội nhỏ</td><td data-l="Chọn Cassandra khi">Ghi liên tục rất nhiều, nhiều datacenter, không có single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+      <tbody><tr><th scope="row"><a href="cassandra.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>Cassandra</span></a></th>
+        <td data-l="Chọn MongoDB khi">Truy vấn đa dạng, aggregation, đội nhỏ</td><td data-l="Chọn Cassandra khi">Ghi liên tục rất nhiều, nhiều datacenter, không có single point of failure</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>12</b></span><span>DynamoDB</span></a></th>
         <td data-l="Chọn MongoDB khi">Cần truy vấn linh hoạt, chạy ở đâu cũng được</td><td data-l="Chọn DynamoDB khi">Dùng AWS, biết trước access pattern, không muốn quản lý server</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
-        <td data-l="Chọn MongoDB khi">Document lồng nhau, schema đổi thường xuyên, cần sharding sẵn</td><td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, cần JOIN và ràng buộc chặt</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>15</b></span><span>Neo4j</span></a></th>
+        <td data-l="Chọn MongoDB khi">Document lồng nhau, schema đổi thường xuyên, cần sharding sẵn</td><td data-l="Chọn PostgreSQL khi">Dữ liệu có quan hệ, cần JOIN và ràng buộc chặt</td></tr><tr><th scope="row"><a href="neo4j.html"><span class="code" aria-hidden="true">D<b>16</b></span><span>Neo4j</span></a></th>
         <td data-l="Chọn MongoDB khi">Mỗi document gần như độc lập, ít nối với nhau</td><td data-l="Chọn Neo4j khi">Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng MongoDB</h2>
@@ -76,7 +76,7 @@ db.users.<i class="f">createIndex</i>({ email: <i class="n">1</i> }, { unique: <
   { $limit: <i class="n">5</i> }
 ]);
 db.orders.<i class="f">find</i>({ status: <i class="s">"paid"</i> }).<i class="f">explain</i>(<i class="s">"executionStats"</i>);</code></pre></figure></section>
-      <nav class="turn"><a href="sqlite.html">Ga trước<b>SQLite</b></a><a href="redis.html">Ga sau<b>Redis</b></a></nav></div>
+      <nav class="turn"><a href="access.html">Ga trước<b>Microsoft Access</b></a><a href="redis.html">Ga sau<b>Redis</b></a></nav></div>
 </article>
 </body>
 </html>

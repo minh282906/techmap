@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VitePress | Tech map</title>
+  <meta name="description" content="The quickest way to turn a Markdown folder into a website.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/vitepress.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/vitepress.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/vitepress.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="VitePress | Tech map">
+  <meta property="og:description" content="The quickest way to turn a Markdown folder into a website.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/vitepress.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">VitePress</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>VitePress</h1><img class="logo" src="../icons/vitepress.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ヴィートプレス</p>
+      <p class="lead">The quickest way to turn a Markdown folder into a website.</p>
+<p class="open-app"><a href="../?lang=en#doc-vitepress">Open this station on the tech map</a> <a href="../vi/vitepress.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Turns Markdown into a docs site very quickly, with a neat default theme. The Vue, Vite and Vitest docs use it.</p>
+      <section><h2>History</h2><p>Made by Evan You, the author of Vue and Vite, as the successor to VuePress.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using VitePress</a><p>Setting up; Menu and sidebar</p></li></ol></section>
+      <section><h2>How it works</h2><p>Pages are prebuilt as static HTML. Moving between pages loads only the new content, which is why it feels fast.</p></section>
+      <section><h2>In practice</h2><p>VitePress is ES modules only: set <code>"type": "module"</code> in package.json, or name the config <code>.mjs</code> or <code>.mts</code>.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Library docs and internal guides.</dd></div><div><dt>Avoid it when</dt><dd>Several doc versions: Docusaurus.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Starts fast and shows edits at once</li><li>Good default theme with search</li><li>Vue components inside Markdown</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No built-in doc versions</li><li>Version 2 is still an alpha</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Documentation site generator</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Markdown, Vue, Vite, default theme, static site, frontmatter, local search, VuePress</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://vitepress.dev" target="_blank" rel="noopener">vitepress.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="markdown.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>33</b></span><span>Markdown</span></a></dd></div><div><dt>Based on</dt><dd><a href="vue.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a><a href="vite.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick VitePress when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docusaurus.html"><span class="code" aria-hidden="true">J<b>12</b></span><span>Docusaurus</span></a></th>
+        <td data-l="Pick VitePress when">Light and fast, and you know Vue</td><td data-l="Pick Docusaurus when">Several versions, and you know React</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using VitePress</h2>
+  <section class="lesson"><h2>Setting up</h2><p>The wizard asks a few questions and creates the files. <code>@next</code> is the version 2 alpha; drop it for stable version 1.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm add -D vitepress@next
+npx vitepress init
+npm run docs:dev</code></pre></figure></section><section class="lesson"><h2>Menu and sidebar</h2><p>Edit <code>docs/.vitepress/config.mjs</code>.</p><figure><figcaption>JavaScript</figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">default</i> {
+  title: <i class="s">'My Lib'</i>,
+  description: <i class="s">'Docs for My Lib'</i>,
+  themeConfig: {
+    search: { provider: <i class="s">'local'</i> },
+    nav: [{ text: <i class="s">'Guide'</i>, link: <i class="s">'/guide/'</i> }],
+    sidebar: [
+      { text: <i class="s">'Start'</i>, items: [
+        { text: <i class="s">'Install'</i>, link: <i class="s">'/guide/install'</i> },
+        { text: <i class="s">'First steps'</i>, link: <i class="s">'/guide/first-steps'</i> }
+      ] }
+    ]
+  }
+}</code></pre></figure></section>
+      <nav class="turn"><a href="docusaurus.html">Previous station<b>Docusaurus</b></a><a href="mkdocs.html">Next station<b>MkDocs</b></a></nav></div>
+</article>
+</body>
+</html>

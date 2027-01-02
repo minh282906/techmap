@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sphinx | Tech map</title>
+  <meta name="description" content="Reads the comments in your code and writes a reference book.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/sphinx.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/sphinx.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/sphinx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Sphinx | Tech map">
+  <meta property="og:description" content="Reads the comments in your code and writes a reference book.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/sphinx.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Sphinx</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Sphinx</h1><img class="logo" src="../icons/sphinx.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スフィンクス</p>
+      <p class="lead">Reads the comments in your code and writes a reference book.</p>
+<p class="open-app"><a href="../?lang=en#doc-sphinx">Open this station on the tech map</a> <a href="../vi/sphinx.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Pulls comments out of Python code into a reference. Python's own docs are written with it. Exports HTML, PDF and ePub.</p>
+      <section><h2>History</h2><p>Georg Brandl wrote it for the Python documentation and released it on 21 March 2008.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Sphinx</a><p>Setting up; Docs from code</p></li></ol></section>
+      <section><h2>How it works</h2><p>The autodoc extension imports your module and reads its docstrings, so the code must be importable where the docs are built.</p></section>
+      <section><h2>In practice</h2><p>Add MyST Parser to write in Markdown. Build in CI with <code>-W</code> so broken links become errors instead of going unnoticed.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Python libraries that need an API reference.</dd></div><div><dt>Avoid it when</dt><dd>Only guides in Markdown: VitePress or Docusaurus.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Takes docs straight from docstrings</li><li>Cross-references between pages and projects</li><li>Many output formats</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>reStructuredText is harder than Markdown</li><li>Initial setup is a little confusing</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Documentation generator (Python)</dd></div><div><dt>License</dt><dd>BSD-2-Clause</dd></div><div><dt>Technical keywords</dt><dd>reStructuredText, autodoc, docstring, MyST, intersphinx, conf.py, Read the Docs, toctree</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.sphinx-doc.org" target="_blank" rel="noopener">www.sphinx-doc.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Written in</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Sphinx when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="mkdocs.html"><span class="code" aria-hidden="true">J<b>14</b></span><span>MkDocs</span></a></th>
+        <td data-l="Pick Sphinx when">Reference docs generated from Python code</td><td data-l="Pick MkDocs when">Guides written in Markdown</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Sphinx</h2>
+  <section class="lesson"><h2>Setting up</h2><p>Choose separate source and build folders when asked.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install -U sphinx
+sphinx-quickstart docs
+sphinx-build -M html docs/source docs/build</code></pre></figure></section><section class="lesson"><h2>Docs from code</h2><p>Turn on autodoc in <code>conf.py</code>, then name the module in an <code>.rst</code> file.</p><figure><figcaption>Python</figcaption><pre tabindex="0"><code><i class="c"># docs/source/conf.py</i>
+project = <i class="s">'My Lib'</i>
+extensions = [<i class="s">'sphinx.ext.autodoc'</i>, <i class="s">'sphinx.ext.napoleon'</i>]</code></pre></figure><figure><figcaption>Sphinx</figcaption><pre tabindex="0"><code>API
+===
+.. automodule:: mylib.cart
+   :members:</code></pre></figure></section>
+      <nav class="turn"><a href="mkdocs.html">Previous station<b>MkDocs</b></a><a href="mermaid.html">Next station<b>Mermaid</b></a></nav></div>
+</article>
+</body>
+</html>

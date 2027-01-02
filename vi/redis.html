@@ -41,18 +41,18 @@ EXPIRE rate:<i class="n">203.0.113.7</i> <i class="n">60</i> NX</code></pre></fi
         <div class="two"><section><h3>Ưu điểm</h3><ul><li>Latency dưới mili giây</li><li>Cấu trúc dữ liệu phong phú, lệnh atomic</li><li>TTL, pub/sub, stream có sẵn</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Dung lượng giới hạn bởi RAM</li><li>Lệnh O(N) chặn toàn bộ client</li><li>Có thể mất write gần nhất khi crash</li></ul></section></div></section>
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Kho dữ liệu trong RAM, nhiều kiểu cấu trúc</dd></div><div><dt>License</dt><dd>RSALv2 / SSPLv1 / AGPLv3 (Redis 8+)</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>cache-aside, TTL, eviction policy (LRU/LFU), RDB/AOF persistence, pub/sub, streams, sorted set, Redis Cluster</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://redis.io" target="_blank" rel="noopener">redis.io</a></dd></div></dl></section>
-      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Redis</dt><dd><a href="valkey.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div></dl>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Các ga dựa trên Redis</dt><dd><a href="valkey.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>10</b></span><span>Valkey</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="c.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>16</b></span><span>C</span></a></dd></div></dl>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Dùng Redis để</th><th scope="col">Dùng ga kia để</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>07</b></span><span>MongoDB</span></a></th>
+      <tbody><tr><th scope="row"><a href="mongodb.html"><span class="code" aria-hidden="true">D<b>08</b></span><span>MongoDB</span></a></th>
         <td data-l="Dùng Redis để">Giữ cache, session, hàng đợi trong RAM</td><td data-l="Dùng MongoDB để">Lưu dữ liệu lâu dài, lớn hơn RAM</td></tr><tr><th scope="row"><a href="postgresql.html"><span class="code" aria-hidden="true">D<b>01</b></span><span>PostgreSQL</span></a></th>
         <td data-l="Dùng Redis để">Lưu tạm dữ liệu hay đọc cho nhanh</td><td data-l="Dùng PostgreSQL để">Lưu dữ liệu chính, bền lâu</td></tr></tbody>
     </table></section>
       <section><h2>Phân vân với ga khác</h2>
     <table class="versus">
       <thead><tr><td></td><th scope="col">Chọn Redis khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="valkey.html"><span class="code" aria-hidden="true">D<b>09</b></span><span>Valkey</span></a></th>
-        <td data-l="Chọn Redis khi">Cần tính năng mới nhất và hỗ trợ từ hãng Redis</td><td data-l="Chọn Valkey khi">Cần giấy phép BSD, dùng dịch vụ của AWS, Google Cloud</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>11</b></span><span>DynamoDB</span></a></th>
+      <tbody><tr><th scope="row"><a href="valkey.html"><span class="code" aria-hidden="true">D<b>10</b></span><span>Valkey</span></a></th>
+        <td data-l="Chọn Redis khi">Cần tính năng mới nhất và hỗ trợ từ hãng Redis</td><td data-l="Chọn Valkey khi">Cần giấy phép BSD, dùng dịch vụ của AWS, Google Cloud</td></tr><tr><th scope="row"><a href="dynamodb.html"><span class="code" aria-hidden="true">D<b>12</b></span><span>DynamoDB</span></a></th>
         <td data-l="Chọn Redis khi">Dữ liệu tạm trong RAM, cấu trúc như sorted set, stream</td><td data-l="Chọn DynamoDB khi">Cần lưu bền, tự mở rộng trên AWS</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Redis</h2>

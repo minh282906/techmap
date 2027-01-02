@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slidev | Tech map</title>
+  <meta name="description" content="Write slides like notes and let the machine lay them out.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/slidev.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/slidev.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/slidev.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Slidev | Tech map">
+  <meta property="og:description" content="Write slides like notes and let the machine lay them out.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/slidev.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Slidev</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Slidev</h1><img class="logo" src="../icons/slidev.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">スライデブ</p>
+      <p class="lead">Write slides like notes and let the machine lay them out.</p>
+<p class="open-app"><a href="../?lang=en#doc-slidev">Open this station on the tech map</a> <a href="../vi/slidev.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Write a deck in one Markdown file, separating slides with ---. Code is highlighted, Vue components work, and it exports to PDF or a website.</p>
+      <section><h2>History</h2><p>Written by Anthony Fu and released as open source in 2021.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Slidev</a><p>Starting a deck; Writing slides; Exporting a PDF</p></li></ol></section>
+      <section><h2>How it works</h2><p>Slidev is a Vue app on Vite: each slide becomes a component. The YAML at the top of a slide picks its layout, background and transitions.</p></section>
+      <section><h2>In practice</h2><p>PDF export needs Playwright's Chromium. Try exporting before the day, since animations and video do not survive in a PDF.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Technical talks and teaching programming.</dd></div><div><dt>Avoid it when</dt><dd>Decks that clients or managers will edit: PowerPoint.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Code looks good, highlighted line by line</li><li>Plain text, so it fits in Git</li><li>Mermaid diagrams and LaTeX formulas</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs Node.js and the command line</li><li>Hard to edit for non-technical people</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Slides from Markdown</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>Markdown, frontmatter, layout, theme, Vue, Vite, Shiki, Mermaid, presenter mode, Playwright</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://sli.dev" target="_blank" rel="noopener">sli.dev</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="markdown.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>33</b></span><span>Markdown</span></a></dd></div><div><dt>Based on</dt><dd><a href="vue.html"><span style="--c:#aa731c" class="code" aria-hidden="true">F<b>09</b></span><span>Vue</span></a><a href="vite.html"><span style="--c:#63d2d3" class="code" aria-hidden="true">Q<b>17</b></span><span>Vite</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Slidev when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="powerpoint.html"><span class="code" aria-hidden="true">J<b>10</b></span><span>Microsoft PowerPoint</span></a></th>
+        <td data-l="Pick Slidev when">Technical talks with lots of code</td><td data-l="Pick Microsoft PowerPoint when">Sharing for others to edit, business talks</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Slidev</h2>
+  <section class="lesson"><h2>Starting a deck</h2><p>Needs Node.js 22.22 or later.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pnpm create slidev my-talk
+cd my-talk
+pnpm dev</code></pre></figure></section><section class="lesson"><h2>Writing slides</h2><p>Numbers in braces highlight code lines click by click. The comment at the end of a slide is your speaker notes.</p><figure><figcaption>Slidev</figcaption><pre tabindex="0"><code>---
+theme: seriph
+title: <i class="t">Faster</i> queries
+---
+<i class="c"># Faster queries</i>
+---
+layout: center
+---
+## <i class="t">Add</i> an index
+<i class="s">``</i><i class="s">`sql {1|2}
+CREATE INDEX ON orders (user_id);
+SELECT * FROM orders WHERE user_id = 42;
+`</i><i class="s">``</i>
+<i class="c">&lt;!-- Mention the 3 s to 20 ms drop --></i></code></pre></figure></section><section class="lesson"><h2>Exporting a PDF</h2><p>The export package is separate, so install it first.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pnpm add -D @slidev/<i class="k">export</i> playwright-chromium
+pnpm slidev <i class="k">export</i>
+pnpm slidev <i class="k">export</i> --format pptx</code></pre></figure></section>
+      <nav class="turn"><a href="powerpoint.html">Previous station<b>Microsoft PowerPoint</b></a><a href="docusaurus.html">Next station<b>Docusaurus</b></a></nav></div>
+</article>
+</body>
+</html>

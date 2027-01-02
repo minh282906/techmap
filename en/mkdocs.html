@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MkDocs | Tech map</title>
+  <meta name="description" content="A folder of Markdown and one config file make a docs site.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/mkdocs.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/mkdocs.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/mkdocs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="MkDocs | Tech map">
+  <meta property="og:description" content="A folder of Markdown and one config file make a docs site.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/mkdocs.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">MkDocs</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>MkDocs</h1><img class="logo" src="../icons/mkdocs.png" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">エムケードックス</p>
+      <p class="lead">A folder of Markdown and one config file make a docs site.</p>
+<p class="open-app"><a href="../?lang=en#doc-mkdocs">Open this station on the tech map</a> <a href="../vi/mkdocs.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Markdown plus one mkdocs.yml file gives you a docs site. Often paired with the Material for MkDocs theme.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using MkDocs</a><p>Setting up; The config file</p></li></ol></section>
+      <section><h2>How it works</h2><p>Python reads the Markdown, applies the theme and writes static HTML into <code>site</code>. Host that anywhere, GitHub Pages included.</p></section>
+      <section><h2>In practice</h2><p>The Material team has moved on to Zensical, written in Rust and Python, which reads <code>mkdocs.yml</code> directly. It supports only some plugins so far, so try it on a branch first.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Python projects already on MkDocs.</dd></div><div><dt>Avoid it when</dt><dd>New projects: Zensical, from the Material team, or VitePress.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very short configuration</li><li>Familiar to Python people</li><li>Widely used, so examples are easy to find</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>No new MkDocs release for a long time</li><li>Material for MkDocs ends on 5 May 2027</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Documentation site generator (Python)</dd></div><div><dt>License</dt><dd>BSD-2-Clause</dd></div><div><dt>Technical keywords</dt><dd>mkdocs.yml, Markdown, Material for MkDocs, Zensical, nav, theme, plugin, GitHub Pages</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.mkdocs.org" target="_blank" rel="noopener">www.mkdocs.org</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>File format</dt><dd><a href="markdown.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>33</b></span><span>Markdown</span></a><a href="yaml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>39</b></span><span>YAML</span></a></dd></div><div><dt>Written in</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick MkDocs when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="docusaurus.html"><span class="code" aria-hidden="true">J<b>12</b></span><span>Docusaurus</span></a></th>
+        <td data-l="Pick MkDocs when">Python projects wanting short config</td><td data-l="Pick Docusaurus when">JavaScript projects that need customising</td></tr><tr><th scope="row"><a href="sphinx.html"><span class="code" aria-hidden="true">J<b>15</b></span><span>Sphinx</span></a></th>
+        <td data-l="Pick MkDocs when">Guides written in Markdown</td><td data-l="Pick Sphinx when">Reference docs generated from Python code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using MkDocs</h2>
+  <section class="lesson"><h2>Setting up</h2><p>Preview at http://127.0.0.1:8000.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>pip install mkdocs
+mkdocs <i class="k">new</i> my-docs
+cd my-docs
+mkdocs serve
+mkdocs build</code></pre></figure></section><section class="lesson"><h2>The config file</h2><p>Only <code>site_name</code> is required.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>site_name: <i class="t">My</i> <i class="t">Lib</i>
+theme: readthedocs
+nav:
+  - <i class="t">Home</i>: index.md
+  - <i class="t">Install</i>: install.md</code></pre></figure></section>
+      <nav class="turn"><a href="vitepress.html">Previous station<b>VitePress</b></a><a href="sphinx.html">Next station<b>Sphinx</b></a></nav></div>
+</article>
+</body>
+</html>

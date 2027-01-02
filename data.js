@@ -1238,7 +1238,11 @@ const STAGES = [
         T("zapier", "Zapier", "Tự động hóa quy trình đơn giản, nhiều app nhất", "Dịch vụ cloud nối hơn 10.000 app. Một quy trình gọi là Zap: một sự kiện kích hoạt, rồi các bước chạy lần lượt. AI agent cũng dùng được các app này qua MCP.",
           ["Dựng xong quy trình đầu tiên trong vài phút", "Nhiều app nhất trong ba công cụ", "Không phải lo server"],
           ["Trả theo task nên chạy nhiều thì đắt", "Rẽ nhánh, lặp phức tạp kém linh hoạt hơn", "Chỉ có bản cloud"],
-          "Nối nhanh hai ba app phổ biến, người không viết code.", "Khối lượng lớn, nhiều nhánh: Make hoặc n8n.", "https://help.zapier.com")
+          "Nối nhanh hai ba app phổ biến, người không viết code.", "Khối lượng lớn, nhiều nhánh: Make hoặc n8n.", "https://help.zapier.com"),
+        T("power-automate", "Microsoft Power Automate", "Tự động hóa trong hệ Microsoft", "Nối Outlook, Excel, SharePoint, Teams và app khác thành quy trình tự chạy. Bản desktop còn bấm chuột, gõ phím thay bạn trên máy Windows.",
+          ["Hợp với công ty dùng Microsoft 365", "Tự thao tác được cả app cũ không có API", "Có bước chờ duyệt"],
+          ["Giấy phép nhiều loại, khó hiểu", "Ngoài hệ Microsoft thì kém linh hoạt hơn n8n"],
+          "Duyệt đơn, chuyển file, báo cáo trong công ty dùng Microsoft 365.", "Tự cài trên server, chèn code: n8n. Nối nhanh vài app phổ biến: Zapier.", "https://www.microsoft.com/power-platform/products/power-automate")
       ]],
       ["Đăng nhập, thanh toán", [
         T("keycloak", "Keycloak", "Hệ thống đăng nhập tự dựng, mã nguồn mở", "Lo đăng ký, đăng nhập, quên mật khẩu, xác thực hai lớp, đăng nhập bằng Google cho mọi app của bạn. Một lần đăng nhập dùng cho nhiều app (SSO). Theo chuẩn OpenID Connect, SAML.",
@@ -1289,7 +1293,11 @@ const STAGES = [
         T("sqlite", "SQLite", "RDBMS nhúng, serverless, một file", "Thư viện C nhúng trong process, lưu toàn bộ database trong một file B-tree. ACID, chế độ WAL cho nhiều reader song song với một writer.",
           ["Zero configuration, không có network round-trip", "Một file, dễ backup và phân phối", "ACID, test coverage rất cao"],
           ["Chỉ một writer tại một thời điểm", "Không có user, network access", "Kiểu dữ liệu lỏng nếu không dùng STRICT"],
-          "App mobile, desktop, edge, test, web app một node.", "Nhiều app server cùng ghi: dùng PostgreSQL.", "https://www.sqlite.org")
+          "App mobile, desktop, edge, test, web app một node.", "Nhiều app server cùng ghi: dùng PostgreSQL.", "https://www.sqlite.org"),
+        T("access", "Microsoft Access", "Database kèm form và báo cáo trên Windows", "Một file chứa cả bảng dữ liệu, form nhập và báo cáo in ra. Người không chuyên vẫn tự dựng được app quản lý nhỏ bằng kéo thả.",
+          ["Làm form, báo cáo không cần viết web", "Có SQL và sơ đồ quan hệ", "Nối được tới SQL Server khi lớn lên"],
+          ["Form và báo cáo chỉ chạy trên Windows", "Một file tối đa 2 GB", "Nhiều người ghi cùng lúc dễ nghẽn"],
+          "Quản lý kho, khách hàng của văn phòng nhỏ dùng Windows.", "Web, app nhiều người dùng: PostgreSQL, MySQL. Cần database nhúng: SQLite.", "https://www.microsoft.com/microsoft-365/access")
       ]],
       ["NoSQL, tìm kiếm", [
         T("mongodb", "MongoDB", "Document database phân tán", "Lưu document BSON, schema linh hoạt, secondary index và aggregation pipeline. Replica set giữ hệ thống luôn sẵn sàng, sharding để scale ngang. Transaction nhiều document.",
@@ -2340,7 +2348,11 @@ const STAGES = [
         T("fail2ban", "Fail2ban", "Tự chặn IP dò mật khẩu", "Đọc log của SSH, Nginx và dịch vụ khác. IP nào đăng nhập sai quá nhiều lần thì bị tường lửa chặn một thời gian.",
           ["Nhẹ, cài vài phút", "Có sẵn luật cho nhiều dịch vụ"],
           ["Không cứu được mật khẩu yếu", "Kẻ tấn công đổi IP liên tục thì ít tác dụng"],
-          "VPS mở SSH hoặc trang đăng nhập ra Internet.", "Coi nó thay cho khóa SSH và mật khẩu mạnh.", "https://github.com/fail2ban/fail2ban")
+          "VPS mở SSH hoặc trang đăng nhập ra Internet.", "Coi nó thay cho khóa SSH và mật khẩu mạnh.", "https://github.com/fail2ban/fail2ban"),
+        T("defender", "Microsoft Defender Antivirus", "Chống virus có sẵn trong Windows", "Quét file, chặn phần mềm độc hại ngay khi mở, tự cập nhật. Có sẵn trong Windows 10, 11 nên không phải cài gì.",
+          ["Có sẵn, miễn phí, tự cập nhật", "Điều khiển được bằng PowerShell", "Nối được vào hệ thống quản lý của công ty"],
+          ["Có lúc chặn nhầm công cụ của lập trình viên", "Quét thư mục nhiều file nhỏ làm build chậm"],
+          "Máy Windows cá nhân và máy làm việc.", "Giám sát cả đội máy và server ở một chỗ: Wazuh hoặc Defender for Endpoint.", "https://learn.microsoft.com/defender-endpoint/microsoft-defender-antivirus-windows", "Defender còn là tên chung cho nhiều sản phẩm. App Microsoft Defender trong gói Microsoft 365 và Defender for Endpoint cho công ty là thứ khác, tính tiền riêng.")
       ]],
       ["Mã hóa, đường truyền riêng", [
         T("letsencrypt", "Let's Encrypt", "Nơi cấp chứng chỉ HTTPS miễn phí", "Tổ chức phi lợi nhuận cấp chứng chỉ TLS tự động. Nhờ nó trang cá nhân cũng có ổ khóa HTTPS mà không mất tiền.",
@@ -2462,6 +2474,99 @@ const STAGES = [
           ["Miễn phí, không giới hạn kích thước mạch", "Xem mạch 3D trước khi đặt làm", "Chạy trên Windows, macOS, Linux"],
           ["Cần học cách đi dây đúng", "Làm việc nhóm trực tuyến kém bản trả phí"],
           "Chuyển mạch cắm thử thành bo mạch thật.", "Mới lắp vài linh kiện: bảng cắm thử là đủ.", "https://docs.kicad.org")
+      ]]
+    ]
+  },
+  {
+    id: "tai-lieu", name: "Tài liệu & công việc", ask: "Ghi chú, viết tài liệu và chia việc bằng gì?",
+    analogy: "Sổ tay, bảng việc và tủ hồ sơ của cả đội.",
+    what: "Tuyến này là công cụ đi kèm khi làm sản phẩm: ghi chú, giao việc, soạn văn bản, làm slide, dựng trang tài liệu và vẽ sơ đồ. Không có chúng code vẫn chạy, nhưng làm nhóm sẽ dễ rối.",
+    need: "Làm một mình thì một app ghi chú là đủ. Từ hai người trở lên nên có chỗ ghi việc và chỗ viết lại các quyết định.",
+    pick: "Ghi chú riêng thì dùng Obsidian. Cả đội dùng chung thì Notion. Tài liệu cho lập trình viên nên để bằng Markdown ngay trong repo, dựng thành trang bằng VitePress hoặc Docusaurus. Gửi cho khách hàng thì Word và PowerPoint vẫn là thứ ai cũng mở được.",
+    groups: [
+      ["Ghi chú, wiki", [
+        T("obsidian", "Obsidian", "App ghi chú lưu thành file Markdown trên máy", "Mỗi ghi chú là một file Markdown trong một thư mục của bạn. Gõ [[tên ghi chú]] để nối chúng lại, rồi xem các mối nối thành sơ đồ.",
+          ["File nằm trên máy, mở bằng app nào cũng được", "Miễn phí, kể cả khi dùng cho công việc", "Không cần mạng, có rất nhiều plugin"],
+          ["Không có bản web", "Nhiều người viết chung không tiện bằng Notion"],
+          "Ghi chú cá nhân, học tập, lưu kiến thức lâu dài.", "Cả đội cùng sửa một trang: Notion, Google Docs.", "https://obsidian.md"),
+        T("notion", "Notion", "Ghi chú, wiki và bảng dữ liệu cho cả đội", "Mỗi trang ghép từ các khối: chữ, ảnh, bảng, danh sách việc. Bảng dữ liệu xem được theo nhiều kiểu như lịch hay bảng kéo thả. Chạy trên web, máy tính và điện thoại.",
+          ["Một chỗ cho ghi chú, wiki, việc cần làm", "Cả đội sửa chung được", "Có API để app khác đọc ghi"],
+          ["Dữ liệu nằm trên server của Notion", "Bản miễn phí giới hạn file tải lên 5 MB", "Dễ bày biện quá đà rồi khó tìm"],
+          "Wiki và kế hoạch của đội nhỏ.", "Muốn giữ file trên máy: Obsidian. Tài liệu kỹ thuật đi cùng code: VitePress, Docusaurus.", "https://www.notion.com"),
+        T("onenote", "Microsoft OneNote", "Sổ ghi chú tự do của Microsoft", "Trang giấy trắng: bấm vào đâu viết vào đó, chèn ảnh, ghi âm, viết tay bằng bút. Chia thành sổ, mục, trang và đồng bộ qua OneDrive.",
+          ["Miễn phí trên mọi nền tảng", "Viết tay, vẽ bằng bút rất tốt", "Gần với cách dùng sổ giấy"],
+          ["Bản miễn phí chỉ lưu trên OneDrive", "Khó chuyển ghi chú sang app khác", "Không hợp để ghi code"],
+          "Ghi bài giảng, họp hành, dùng máy tính bảng có bút.", "Ghi chú kỹ thuật có code, muốn file chữ thuần: Obsidian.", "https://www.onenote.com"),
+        T("confluence", "Confluence", "Wiki công ty của Atlassian", "Nơi các đội viết và lưu tài liệu nội bộ: quy trình, quyết định, hướng dẫn. Nối chặt với Jira nên việc và tài liệu trỏ qua lại được.",
+          ["Đi liền với Jira", "Chia không gian riêng cho từng đội", "Miễn phí tới 10 người dùng"],
+          ["Nặng nề với đội nhỏ", "Bản miễn phí không chỉnh được quyền từng trang", "Dễ thành kho trang cũ không ai dọn"],
+          "Công ty đang dùng Jira, nhiều phòng ban.", "Đội nhỏ muốn gọn nhẹ: Notion.", "https://www.atlassian.com/software/confluence")
+      ]],
+      ["Quản lý công việc", [
+        T("jira", "Jira", "Theo dõi việc và lỗi cho đội phần mềm", "Mỗi việc là một thẻ có mã như SHOP-42, đi qua các trạng thái do đội đặt ra. Có bảng Scrum, Kanban, báo cáo và nối với GitHub, GitLab.",
+          ["Quy trình tùy chỉnh được rất sâu", "Báo cáo sprint, tiến độ có sẵn", "Miễn phí tới 10 người dùng"],
+          ["Nhiều thiết lập, người mới dễ ngợp", "Dễ bị cấu hình quá phức tạp"],
+          "Công ty có nhiều đội, cần quy trình và báo cáo rõ ràng.", "Đội nhỏ muốn nhanh gọn: Linear, Trello, GitHub Issues.", "https://www.atlassian.com/software/jira"),
+        T("linear", "Linear", "Theo dõi việc nhanh, gọn cho đội sản phẩm", "Làm gần như mọi thứ bằng bàn phím, mở tới đâu nhanh tới đó. Nối với GitHub để việc tự đổi trạng thái khi có pull request.",
+          ["Rất nhanh, nhiều phím tắt", "Nối GitHub, có MCP cho AI", "Ít phải thiết lập"],
+          ["Bản miễn phí giới hạn 250 việc", "Tùy chỉnh quy trình ít hơn Jira"],
+          "Startup, đội sản phẩm làm phần mềm.", "Công ty cần quy trình riêng phức tạp: Jira.", "https://linear.app"),
+        T("trello", "Trello", "Bảng kéo thả việc đơn giản nhất", "Mỗi việc là một thẻ, kéo từ cột này sang cột kia. Thẻ có danh sách việc nhỏ, hạn, file đính kèm. Ai cũng hiểu ngay khi nhìn.",
+          ["Học trong vài phút", "Dùng cho việc gì cũng được", "Có tự động hóa sẵn"],
+          ["Nhiều thẻ thì rối, khó báo cáo", "Bản miễn phí tối đa 10 người, 10 bảng mỗi workspace"],
+          "Việc cá nhân, nhóm nhỏ, sự kiện, lịch đăng bài.", "Làm phần mềm có sprint, theo dõi lỗi: Jira, Linear.", "https://trello.com")
+      ]],
+      ["Soạn văn bản", [
+        T("word", "Microsoft Word", "Soạn văn bản, thấy sao in vậy", "Gõ và chỉnh chữ ngay trên trang giấy hiển thị sẵn. File .docx gần như nơi nào cũng nhận: hợp đồng, đơn từ, báo cáo.",
+          ["Ai cũng mở và sửa được", "Theo dõi thay đổi, ghi nhận xét tốt", "Mẫu có sẵn nhiều"],
+          ["File dài, nhiều hình hay bị xô bố cục", "File không phải dạng chữ nên Git không so sánh được"],
+          "Hợp đồng, báo cáo, văn bản gửi qua lại để góp ý.", "Tài liệu nhiều công thức, cần bố cục ổn định: LaTeX, Typst.", "https://www.microsoft.com/microsoft-365/word", "Word và LaTeX, Typst là hai trường phái. Word cho chỉnh tay và thấy ngay kết quả. LaTeX, Typst thì viết mã, máy lo bố cục."),
+        T("google-docs", "Google Docs", "Soạn văn bản trên web, nhiều người viết cùng lúc", "Mở trình duyệt là viết, thấy con trỏ của từng người. Tự lưu, có lịch sử để quay lại bản cũ, nhận xét và gợi ý sửa.",
+          ["Viết chung tốt nhất nhóm này", "Miễn phí cho cá nhân, không cài gì", "Nhập, xuất được Markdown và .docx"],
+          ["Bố cục phức tạp kém Word", "File .docx rắc rối mở ra dễ lệch"],
+          "Viết chung, góp ý, ghi chép họp.", "Văn bản cần bố cục chính xác: Word. Tài liệu đi cùng code: Markdown trong repo.", "https://docs.google.com")
+      ]],
+      ["Trình chiếu", [
+        T("powerpoint", "Microsoft PowerPoint", "Làm slide trình chiếu", "Kéo thả chữ, hình, biểu đồ lên từng trang rồi trình chiếu. Hầu hết công ty, trường học đều dùng nên file mở ở đâu cũng được.",
+          ["Ai cũng mở được", "Nhiều mẫu, hiệu ứng, biểu đồ", "Dán biểu đồ từ Excel rất tiện"],
+          ["Dễ nhồi chữ và hiệu ứng", "Trình bày code khá bất tiện"],
+          "Thuyết trình cho khách hàng, họp công ty, báo cáo.", "Slide kỹ thuật nhiều code: Slidev.", "https://www.microsoft.com/microsoft-365/powerpoint"),
+        T("slidev", "Slidev", "Làm slide bằng Markdown cho lập trình viên", "Viết bài trình chiếu trong một file Markdown, ngăn mỗi slide bằng dấu ---. Code được tô màu, chèn được component Vue, xuất ra PDF hay trang web.",
+          ["Code hiện đẹp, tô từng dòng", "File chữ nên đưa lên Git được", "Vẽ được sơ đồ Mermaid, công thức LaTeX"],
+          ["Cần Node.js và quen dòng lệnh", "Người không làm kỹ thuật khó sửa"],
+          "Nói chuyện kỹ thuật, dạy lập trình.", "Slide gửi cho khách hàng hay sếp sửa: PowerPoint.", "https://sli.dev")
+      ]],
+      ["Dựng trang tài liệu", [
+        T("docusaurus", "Docusaurus", "Trang tài liệu viết bằng Markdown và React", "Viết file Markdown, nó dựng thành trang có thanh bên, nhiều phiên bản, nhiều ngôn ngữ và blog. Do Meta làm.",
+          ["Có sẵn phiên bản tài liệu, đa ngôn ngữ, blog", "Chèn component React vào bài", "Nhiều plugin"],
+          ["Nặng hơn VitePress", "Tùy biến sâu cần biết React"],
+          "Tài liệu sản phẩm lớn, nhiều phiên bản.", "Trang nhỏ, muốn nhanh nhẹ: VitePress.", "https://docusaurus.io"),
+        T("vitepress", "VitePress", "Trang tài liệu nhẹ, chạy trên Vite và Vue", "Markdown thành trang tài liệu rất nhanh, giao diện gọn có sẵn. Tài liệu của Vue, Vite, Vitest đều dùng nó.",
+          ["Khởi động và sửa thấy ngay", "Giao diện mặc định đẹp, có tìm kiếm", "Chèn component Vue vào Markdown"],
+          ["Chưa có sẵn phiên bản tài liệu", "Bản 2 vẫn đang là alpha"],
+          "Tài liệu thư viện, hướng dẫn nội bộ.", "Cần nhiều phiên bản tài liệu: Docusaurus.", "https://vitepress.dev"),
+        T("mkdocs", "MkDocs", "Trang tài liệu bằng Python, cấu hình một file", "Markdown cộng một file mkdocs.yml là ra trang tài liệu. Hay đi cùng giao diện Material for MkDocs.",
+          ["Cấu hình rất ngắn", "Quen tay với dân Python", "Nhiều dự án đang dùng, dễ tìm ví dụ"],
+          ["MkDocs lâu không ra bản mới", "Material for MkDocs dừng hẳn ngày 5/5/2027"],
+          "Dự án Python đang dùng sẵn MkDocs.", "Dự án mới: Zensical của nhóm làm Material, hoặc VitePress.", "https://www.mkdocs.org"),
+        T("sphinx", "Sphinx", "Tài liệu kỹ thuật cho Python, sinh từ code", "Lấy chú thích trong code Python ra thành trang tra cứu hàm. Tài liệu của chính Python viết bằng nó. Xuất được HTML, PDF, ePub.",
+          ["Tự lấy tài liệu từ docstring", "Trỏ qua lại giữa các trang, các dự án", "Xuất nhiều định dạng"],
+          ["Cú pháp reStructuredText khó hơn Markdown", "Cấu hình ban đầu hơi rối"],
+          "Thư viện Python cần trang tra cứu API.", "Chỉ viết hướng dẫn bằng Markdown: VitePress, Docusaurus.", "https://www.sphinx-doc.org")
+      ]],
+      ["Vẽ sơ đồ", [
+        T("mermaid", "Mermaid", "Vẽ sơ đồ bằng chữ", "Gõ vài dòng mô tả là ra sơ đồ luồng, sơ đồ trình tự, sơ đồ bảng dữ liệu. GitHub hiện được ngay trong file Markdown.",
+          ["Sửa sơ đồ như sửa chữ, Git so sánh được", "GitHub hiện sẵn, không cài gì", "AI viết rất tốt"],
+          ["Không tự đặt vị trí từng ô được", "Sơ đồ lớn dễ rối"],
+          "Sơ đồ trong README, tài liệu kỹ thuật.", "Muốn kéo thả, đặt vị trí chính xác: draw.io.", "https://mermaid.js.org"),
+        T("drawio", "draw.io", "Vẽ sơ đồ kéo thả miễn phí", "Kéo hình vào khung rồi nối lại: kiến trúc hệ thống, sơ đồ mạng, quy trình. Dùng trên web không cần tài khoản, có app máy tính. Còn có tên diagrams.net.",
+          ["Miễn phí, không cần đăng ký", "Có sẵn bộ hình AWS, Azure, mạng, UML", "File lưu ở đâu do bạn chọn"],
+          ["Giao diện hơi cũ", "Nhiều hình thì căn chỉnh mất công"],
+          "Sơ đồ hệ thống lớn, tài liệu chính thức.", "Phác nhanh khi họp: Excalidraw. Sơ đồ trong Markdown: Mermaid.", "https://www.drawio.com"),
+        T("excalidraw", "Excalidraw", "Bảng trắng nét vẽ tay", "Mở web là vẽ, nét nguệch ngoạc như vẽ bảng. Gửi link để nhiều người vẽ cùng. Nhúng được vào app React.",
+          ["Mở lên vẽ ngay, không cần tài khoản", "Vẽ chung, mã hóa đầu cuối", "Mã nguồn mở, nhúng vào app được"],
+          ["Không hợp sơ đồ lớn, cần chính xác", "Gói nhúng chưa có sẵn vẽ chung"],
+          "Phác ý tưởng, giải thích khi họp, hình cho blog.", "Sơ đồ chính thức nhiều hình: draw.io.", "https://excalidraw.com")
       ]]
     ]
   }

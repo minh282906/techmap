@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira | Tech map</title>
+  <meta name="description" content="The team's task board: who does what, how far along, which bugs remain.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/jira.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/jira.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/jira.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Jira | Tech map">
+  <meta property="og:description" content="The team's task board: who does what, how far along, which bugs remain.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/jira.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Jira</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Jira</h1><img class="logo" src="../icons/jira.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ジラ</p>
+      <p class="lead">The team's task board: who does what, how far along, which bugs remain.</p>
+<p class="open-app"><a href="../?lang=en#doc-jira">Open this station on the tech map</a> <a href="../vi/jira.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Each task is a card with a key such as SHOP-42 that moves through the states your team defines. Has Scrum and Kanban boards, reports, and links to GitHub and GitLab.</p>
+      <section><h2>History</h2><p>Atlassian launched it in 2002. The name comes from Gojira, Japanese for Godzilla, a play on the bug tracker Bugzilla.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Jira</a><p>Filtering with JQL; Updating tasks from a commit</p></li></ol></section>
+      <section><h2>How it works</h2><p>Each project has a workflow: states and the paths between them. JQL is the filter language behind boards, reports and alerts. Newer docs call an issue a work item.</p></section>
+      <section><h2>In practice</h2><p>Start with To do, In progress and Done. Add a state only when someone really waits there. Put the key in branch names and commits so Jira links them.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Companies with several teams that need clear processes and reports.</dd></div><div><dt>Avoid it when</dt><dd>Small teams that want speed: Linear, Trello or GitHub Issues.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Workflows can be customised deeply</li><li>Sprint and progress reports built in</li><li>Free for up to 10 users</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Many settings that overwhelm newcomers</li><li>Easily configured into something too complex</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Issue and project tracking</dd></div><div><dt>License</dt><dd>Proprietary, free plan</dd></div><div><dt>Technical keywords</dt><dd>work item (issue), epic, sprint, backlog, Scrum, Kanban, workflow, JQL, smart commit, Atlassian</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener">www.atlassian.com/software/jira</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Jira when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="linear.html"><span class="code" aria-hidden="true">J<b>06</b></span><span>Linear</span></a></th>
+        <td data-l="Pick Jira when">Many teams with their own processes</td><td data-l="Pick Linear when">Product teams that want speed and few settings</td></tr><tr><th scope="row"><a href="trello.html"><span class="code" aria-hidden="true">J<b>07</b></span><span>Trello</span></a></th>
+        <td data-l="Pick Jira when">Software work: sprints, bugs and releases</td><td data-l="Pick Trello when">Simple tasks and non-technical people</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Jira</h2>
+  <section class="lesson"><h2>Filtering with JQL</h2><p>Save filters you use often to build boards and alerts.</p><figure><figcaption>Jira</figcaption><pre tabindex="0"><code>project = SHOP AND assignee = currentUser() AND statusCategory != Done ORDER BY priority DESC
+project = SHOP AND type = Bug AND created >= -7d</code></pre></figure></section><section class="lesson"><h2>Updating tasks from a commit</h2><p>Connect the repo to Jira first. Your Git email must match your Jira account.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>git <i class="k">switch</i> -c SHOP-<i class="n">42</i>-fix-cart-total
+git commit -m <i class="s">"SHOP-42 #comment Round after adding tax #time 1h 30m"</i></code></pre></figure></section>
+      <nav class="turn"><a href="confluence.html">Previous station<b>Confluence</b></a><a href="linear.html">Next station<b>Linear</b></a></nav></div>
+</article>
+</body>
+</html>

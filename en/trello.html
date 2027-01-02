@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trello | Tech map</title>
+  <meta name="description" content="A board of sticky notes, only online.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/trello.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/trello.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/trello.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Trello | Tech map">
+  <meta property="og:description" content="A board of sticky notes, only online.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/trello.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#00b261">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-tai-lieu">Docs & Work</a><span aria-current="page">Trello</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Trello</h1><img class="logo" src="../icons/trello.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">トレロ</p>
+      <p class="lead">A board of sticky notes, only online.</p>
+<p class="open-app"><a href="../?lang=en#doc-trello">Open this station on the tech map</a> <a href="../vi/trello.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Every task is a card you drag from one column to the next. Cards hold checklists, due dates and files. Anyone understands it at a glance.</p>
+      <section><h2>History</h2><p>Fog Creek Software released it on 13 September 2011. Atlassian announced the acquisition in January 2017.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Trello</a><p>A board that works; Reading a board by API</p></li></ol></section>
+      <section><h2>How it works</h2><p>Trello follows Kanban: columns are stages and cards are tasks. Automation rules can move cards, add labels or remind you when a condition is met.</p></section>
+      <section><h2>In practice</h2><p>Limit the cards in the doing column, say to three, so things get finished instead of started. Check that the board is not public before writing internal details.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Personal tasks, small groups, events and posting schedules.</dd></div><div><dt>Avoid it when</dt><dd>Software with sprints and bug tracking: Jira or Linear.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Learned in minutes</li><li>Works for any kind of task</li><li>Automation built in</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Messy with many cards and weak at reports</li><li>Free plan: up to 10 people and 10 boards per workspace</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Kanban board</dd></div><div><dt>License</dt><dd>Proprietary, free plan</dd></div><div><dt>Technical keywords</dt><dd>board, list, card, checklist, label, Power-Up, Butler, Kanban, Atlassian</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://trello.com" target="_blank" rel="noopener">trello.com</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Trello when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="jira.html"><span class="code" aria-hidden="true">J<b>05</b></span><span>Jira</span></a></th>
+        <td data-l="Pick Trello when">Simple tasks and non-technical people</td><td data-l="Pick Jira when">Software work: sprints, bugs and releases</td></tr><tr><th scope="row"><a href="linear.html"><span class="code" aria-hidden="true">J<b>06</b></span><span>Linear</span></a></th>
+        <td data-l="Pick Trello when">Anyone, for any kind of task</td><td data-l="Pick Linear when">Software teams that link to GitHub</td></tr><tr><th scope="row"><a href="notion.html"><span class="code" aria-hidden="true">J<b>02</b></span><span>Notion</span></a></th>
+        <td data-l="Pick Trello when">Just a very simple task board</td><td data-l="Pick Notion when">Tasks and docs in one place</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Trello</h2>
+  <section class="lesson"><h2>A board that works</h2><p>Four columns suit most work. Start every card with a verb.</p><figure><figcaption>Trello</figcaption><pre tabindex="0"><code>Ideas        anything, no promise
+This week    chosen on Monday
+Doing        three cards at most
+Done         archive at the end of the month
+Card: "Write the refund page"
+  Checklist: text, review, publish
+  Due: Friday</code></pre></figure></section><section class="lesson"><h2>Reading a board by API</h2><p>Create a Power-Up to get a key, then a token. The token opens your whole account, so keep it secret.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>curl <i class="s">"https://api.trello.com/1/members/me/boards?fields=name,url&amp;key=$TRELLO_KEY&amp;token=$TRELLO_TOKEN"</i></code></pre></figure></section>
+      <nav class="turn"><a href="linear.html">Previous station<b>Linear</b></a><a href="word.html">Next station<b>Microsoft Word</b></a></nav></div>
+</article>
+</body>
+</html>
