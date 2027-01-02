@@ -414,6 +414,14 @@ const OS_RTOS = ["Hệ điều hành thời gian thực khác OS thường thế
   ["Ví dụ dùng", "Điều khiển motor, máy bay không người lái, thiết bị đeo, cảm biến.", "Motor control, drones, wearables and sensors."],
   ["Linux làm được không", "Được, khi bật PREEMPT_RT trong kernel. Nhưng vẫn cần máy đủ mạnh để chạy Linux.", "Yes, with PREEMPT_RT enabled in the kernel, though the device must still be powerful enough for Linux."]
 ]];
+const FIRSTS = ["Agent-first, code-first, spec-first, AI-first nghĩa là gì", "What agent-first, code-first, spec-first and AI-first mean", [
+  ["Agent-first", "Mở ra là chỗ giao việc cho agent, bạn xem kế hoạch và duyệt kết quả. Ví dụ: Antigravity App, cửa sổ Agents Window của Grok Build.", "It opens on a place to hand work to agents, and you review plans and results. Examples: Antigravity App and the Agents Window in Grok Build."],
+  ["Code-first, hay editor-first", "Mở ra là chỗ gõ code, AI đứng bên cạnh gợi ý hoặc làm giúp. Ví dụ: VS Code, JetBrains, Antigravity IDE.", "It opens on code, with AI beside it to suggest or help. Examples: VS Code, JetBrains and Antigravity IDE."],
+  ["Spec-first", "AI viết bản yêu cầu, thiết kế và danh sách việc cho bạn duyệt trước, rồi mới viết code. Ví dụ: Kiro.", "AI writes requirements, a design and a task list for you to approve, and only then the code. Example: Kiro."],
+  ["AI-first, AI-native", "Làm ra với AI là phần chính ngay từ đầu, không phải gắn thêm sau. Nghĩa rộng hơn agent-first, hay dùng cho cả công ty.", "Built with AI at the centre from the start, not added later. Broader than agent-first, and often said of whole companies."],
+  ["Có phải tên loại chính thức không", "Không. Đây là cách các hãng và người viết tả sản phẩm, mỗi nơi hiểu hơi khác nhau. Một app cũng có thể có cả hai kiểu.", "No. They describe how a product is meant to be used, and usage varies. One app can offer both."],
+  ["Code-first còn nghĩa khác", "Khi làm API hay database: viết code trước, tài liệu API hoặc bảng dữ liệu sinh ra từ code. Ngược lại là design-first, database-first.", "With APIs and databases, it means writing code first and generating the API docs or tables from it. The opposites are design-first and database-first."]
+]];
 const APACHES = ["Apache HTTP Server và Tomcat khác gì nhau", "Apache HTTP Server versus Tomcat", [
   ["Là gì", "HTTP Server (httpd) là web server đa năng. Tomcat là nơi chạy ứng dụng Java. Khi ai đó chỉ nói \"Apache\", họ thường nói về HTTP Server.", "HTTP Server (httpd) is a general web server. Tomcat runs Java applications. When people just say \"Apache\", they usually mean HTTP Server."],
   ["Viết bằng", "HTTP Server viết bằng C. Tomcat viết bằng Java, cần cài Java mới chạy.", "HTTP Server is written in C. Tomcat is written in Java and needs Java installed."],
@@ -1071,6 +1079,7 @@ for (const id of ["claude-code","codex","agy","cursor","grok","muse","qwen-code"
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 for (const id of ["freertos", "zephyr", "linux"]) TABLES[id] = [OS_RTOS, ...(TABLES[id] || [])];
+for (const id of ["antigravity", "antigravity-app", "cursor", "kiro"]) TABLES[id] = [...(TABLES[id] || []), FIRSTS];
 const TABLE_EN = {
   "Vì sao nhiều vậy": "Why so many",
   "CLI chạy headless": "A headless CLI", "API của model": "The model API", "Hai loại": "Two kinds", "SDK của OpenCode, Pi, Cline": "OpenCode, Pi and Cline SDKs",
