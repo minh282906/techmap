@@ -599,7 +599,7 @@ const STAGES = [
   {
     id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
     analogy: "Người phụ bếp biết tự làm theo lời dặn.",
-    what: "Bạn nói việc cần làm, AI coding agent đọc repo, sửa file và chạy lệnh. Các nhóm khác nhau ở chỗ bạn ngồi làm: gõ trong terminal, giao việc trong app desktop, hỏi đáp trong app chat, tả ý tưởng trên web, hoặc viết code trong IDE có AI kề bên. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
+    what: "Bạn nói việc cần làm, AI coding agent đọc repo, sửa file và chạy lệnh. Mỗi agent gồm model là bộ não và harness là tay chân. Có hãng làm cả hai, có bên làm harness rồi cho bạn chọn model. Các nhóm dưới đây chia theo chỗ bạn ngồi làm.",
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [

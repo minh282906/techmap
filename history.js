@@ -414,6 +414,17 @@ const OS_RTOS = ["Hệ điều hành thời gian thực khác OS thường thế
   ["Ví dụ dùng", "Điều khiển motor, máy bay không người lái, thiết bị đeo, cảm biến.", "Motor control, drones, wearables and sensors."],
   ["Linux làm được không", "Được, khi bật PREEMPT_RT trong kernel. Nhưng vẫn cần máy đủ mạnh để chạy Linux.", "Yes, with PREEMPT_RT enabled in the kernel, though the device must still be powerful enough for Linux."]
 ]];
+const HARNESS = ["Model, harness và agent khác nhau thế nào", "Model, harness and agent: what is the difference", [
+  ["Model", "Bộ não: đọc yêu cầu, nghĩ, chọn bước tiếp theo. Ví dụ: Claude, GPT, Gemini.", "The brain: reads the request, thinks, picks the next step. Examples: Claude, GPT, Gemini."],
+  ["Harness", "Tay chân: đọc file, sửa code, chạy lệnh, hỏi ý bạn. Ví dụ: OpenCode, Pi, Cline.", "The hands: reads files, edits code, runs commands, asks for your approval. Examples: OpenCode, Pi, Cline."],
+  ["Agent", "Model + harness, tự làm nhiều bước tới khi xong việc.", "Model + harness, working step by step until the job is done."],
+  ["Ai làm phần nào", "Anthropic, OpenAI, Google làm cả hai. GitHub Copilot, OpenCode, Pi, Cline cho bạn chọn model của nhiều hãng.", "Anthropic, OpenAI and Google make both. GitHub Copilot, OpenCode, Pi and Cline let you choose models from many companies."],
+  ["Phần nào quan trọng hơn", "Cần cả hai. Model yếu, hoặc harness đưa thiếu code, thì kết quả đều kém.", "You need both. A weak model, or a harness that leaves out code, gives poor results."]
+]];
+const COPILOT_HOW = ["Vì sao Copilot mạnh dù dùng model hãng khác", "Why Copilot is strong with other companies' models", [
+  ["Model", "Chọn được model của OpenAI, Anthropic, Google và nhiều hãng khác, thêm MAI Code của Microsoft, công ty mẹ của GitHub.", "Choose from OpenAI, Anthropic, Google and others, plus MAI Code from Microsoft, GitHub's parent company."],
+  ["Harness", "GitHub tự làm, nối sẵn với VS Code, repo, issue và pull request.", "Built by GitHub and already connected to VS Code, repos, issues and pull requests."]
+]];
 const FIRSTS = ["Agent-first, code-first, spec-first, AI-first nghĩa là gì", "What agent-first, code-first, spec-first and AI-first mean", [
   ["Agent-first", "Mở ra là chỗ giao việc cho agent, bạn xem kế hoạch và duyệt kết quả. Ví dụ: Antigravity App, cửa sổ Agents Window của Grok Build.", "It opens on a place to hand work to agents, and you review plans and results. Examples: Antigravity App and the Agents Window in Grok Build."],
   ["Code-first, hay editor-first", "Mở ra là chỗ gõ code, AI đứng bên cạnh gợi ý hoặc làm giúp. Ví dụ: VS Code, JetBrains, Antigravity IDE.", "It opens on code, with AI beside it to suggest or help. Examples: VS Code, JetBrains and Antigravity IDE."],
@@ -1080,7 +1091,11 @@ for (const id of ["claude-code","codex","agy","cursor","grok","muse","qwen-code"
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 for (const id of ["freertos", "zephyr", "linux"]) TABLES[id] = [OS_RTOS, ...(TABLES[id] || [])];
 for (const id of ["antigravity", "antigravity-app", "cursor", "kiro"]) TABLES[id] = [...(TABLES[id] || []), FIRSTS];
+for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot-cli", "pi", "cline"]) TABLES[id] = [HARNESS, ...(id.startsWith("copilot") ? [COPILOT_HOW] : []), ...(TABLES[id] || [])];
 const TABLE_EN = {
+  "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
+  "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
+  "Mục tiêu": "Goal", "Thứ tự chạy": "What runs first", "Thời gian thực có phải là nhanh": "Does real-time mean fast", "Máy chạy": "Hardware", "Cài app": "Installing apps", "Ví dụ dùng": "Typical uses", "Linux làm được không": "Can Linux do it",
   "Vì sao nhiều vậy": "Why so many",
   "CLI chạy headless": "A headless CLI", "API của model": "The model API", "Hai loại": "Two kinds", "SDK của OpenCode, Pi, Cline": "OpenCode, Pi and Cline SDKs",
   "Agent viết code": "Coding agent", "Công cụ tự động hóa": "Automation tool", "Agent cá nhân": "Personal agent", "Một trợ lý hay cả nhóm": "One assistant or a team", "Có chủ động nhắn trước không": "Does it message you first", "Giao được việc viết code không": "Can it hand off coding", "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
