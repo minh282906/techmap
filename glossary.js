@@ -85,7 +85,8 @@ const GLOSSARY = {
   "isolate": ["Luồng chạy riêng của Dart, có bộ nhớ riêng. Các isolate chỉ gửi tin nhắn cho nhau nên không sửa nhầm dữ liệu của nhau.", "Dart's separate thread of work with its own memory. Isolates only send each other messages, so they can't corrupt each other's data.", "ngon-ngu app"],
   "ABI": ["Application Binary Interface: quy ước để các file đã biên dịch gọi được nhau. ABI đổi thì phải biên dịch lại.", "Application binary interface: the rules that let compiled files call each other. If it changes, you recompile."],
   "interop": ["Khả năng gọi qua lại với code viết bằng ngôn ngữ khác.", "Being able to call code written in another language, and be called by it."],
-  "SDK": ["Software Development Kit: bộ công cụ và thư viện để viết phần mềm cho một nền tảng.", "Software development kit: the tools and libraries for building software on a platform."],
+  "Agent SDK|Agent SDKs": ["Thư viện để code của bạn chạy một AI agent ngay trong phần mềm mình làm, thay vì mở app hay terminal ra dùng.", "A library that lets your code run an AI agent inside your own software, instead of opening an app or a terminal."],
+  "SDK|SDKs": ["Software Development Kit: bộ thư viện và công cụ để viết phần mềm cho một nền tảng. Ví dụ Android SDK để làm app Android, Steamworks SDK để đưa game lên Steam.", "Software development kit: libraries and tools for building on a platform. The Android SDK is for Android apps, the Steamworks SDK for games on Steam."],
   "toolchain": ["Cả bộ công cụ để biến code thành sản phẩm: trình biên dịch, trình gộp, công cụ test.", "The full set of tools that turn code into a product: compiler, bundler, test tools."],
   "strict mode": ["Chế độ kiểm tra gắt hơn, báo lỗi cả những chỗ bình thường được bỏ qua.", "A tougher checking mode that reports things normally let through."],
   "LTS": ["Long-Term Support: bản được vá lỗi trong nhiều năm, hợp để chạy thật.", "Long-term support: a version that gets fixes for years, good for real use."],
@@ -1034,7 +1035,7 @@ const GLOSSARY = {
 };
 
 // Tên riêng có chứa một từ ở trên: "Store" trong App Store là một phần của tên, không chú thích. Tên các ga thì tự tính, không cần ghi ở đây.
-const NAMES = ["App Store", "Play Store", "Asset Store", "Query Store", "Epic Online Services", "Agent SDK", "Model Studio", "Module Federation", "App Service", "Layout Inspector",
+const NAMES = ["App Store", "Play Store", "Asset Store", "Query Store", "Epic Online Services", "Agent Framework", "Agent Development Kit", "Strands Agents", "Agents SDK", "Model Studio", "Module Federation", "App Service", "Layout Inspector",
   "Enterprise Linux", "SUSE Linux Enterprise", "Ubuntu Server", "Manifest V3", "Gameplay Framework", "Entity Framework", "Web Forms", "Solid Queue", "Managed Agents", "Durable Objects", "Edge Functions",
   "Autonomous Database", "Internet Information Services", "Dependency Graph", "NAT Gateway", "Gateway API", "Play App Signing", "Developer Dashboard", "Sublime Merge", "Sealed Secrets", "External Secrets",
   "Vault Secrets User", "GPT Index", "Devin Local", "Local History", "Testing Library", "Time Profiler", "Web Animations API", "Extension Pack", "Extension Bisect", "Workspace Trust", "Variable Explorer",

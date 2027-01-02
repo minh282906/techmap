@@ -267,6 +267,29 @@ const AGENT_RULES = ["Thế nào thì tính là agent cá nhân", "What counts a
   ["Một trợ lý hay cả nhóm", "Đều tính. Nod, Dots, Claude Duet, Gemini Agent là một trợ lý. Grok Bot, OpenMausBot là nhóm bot bạn tự lập và chia vai.", "Both count. Nod, Dots, Claude Duet and Gemini Agent are one assistant. Grok Bot and OpenMausBot are teams of bots you set up with roles."],
   ["Có chủ động nhắn trước không", "Điểm hay gặp ở agent cá nhân nhưng không bắt buộc, mỗi ga một mức.", "Common in personal agents but not required, and it varies by station."]
 ]];
+// Theo docs của từng hãng, tháng 1/2027.
+const AGENT_SDK = ["Khi nào cần Agent SDK", "When you need an Agent SDK", [
+  ["App, CLI, IDE","Bạn tự ngồi giao việc cho agent: viết tính năng, sửa bug, đọc code. Đa số dev chỉ cần tới đây.","You sit and give the agent work yourself: features, bugs, reading code. Most developers need nothing more."],
+  ["CLI chạy headless","Một việc lặp lại trong script hoặc CI, như xem qua mỗi pull request. Ví dụ claude -p, codex exec, agy -p.","A repeated job in a script or CI, such as looking over each pull request. Examples: claude -p, codex exec, agy -p."],
+  ["Agent SDK","Phần mềm bạn làm cho người khác dùng có agent bên trong. Code của bạn mở phiên, thêm tool, duyệt từng bước.","Software you build for others has an agent inside. Your code opens sessions, adds tools and approves steps."],
+  ["API của model","App chỉ cần hỏi model rồi nhận câu trả lời. Agent SDK làm thêm phần đọc file, chạy lệnh, lặp tới khi xong.","The app only asks a model and gets an answer. An Agent SDK adds reading files, running commands and looping until done."]
+]];
+const AGENT_SDKS = ["Agent SDK của các hãng", "Agent SDKs by vendor", [
+  ["Hai loại","Loại đầu cho code của bạn điều khiển một agent viết code có sẵn. Loại sau là framework để bạn tự dựng agent: tự định nghĩa tool và các bước.","The first kind lets your code drive an existing coding agent. The second is a framework for building your own agent, with your own tools and steps."],
+  ["Claude Agent SDK","Agent có sẵn: Claude Code. Python, TypeScript.","Existing agent: Claude Code. Python, TypeScript."],
+  ["Codex SDK","Agent có sẵn: Codex. TypeScript, Python.","Existing agent: Codex. TypeScript, Python."],
+  ["Antigravity SDK","Agent có sẵn: cùng bộ máy với Antigravity App và CLI. Python, còn ở bản alpha. Chạy model Gemini hoặc model trên máy.","Existing agent: the same engine as the Antigravity App and CLI. Python, still in alpha. Runs Gemini or local models."],
+  ["GitHub Copilot SDK","Agent có sẵn: Copilot CLI. TypeScript, Python, Go, .NET, Java, Rust. Đang đổi tên thành Microsoft Copilot SDK.","Existing agent: Copilot CLI. TypeScript, Python, Go, .NET, Java, Rust. Being renamed Microsoft Copilot SDK."],
+  ["Grok Build SDK","Agent có sẵn: Grok Build. TypeScript. Tên gói vẫn là @cursor/sdk từ thời Cursor.","Existing agent: Grok Build. TypeScript. The package is still called @cursor/sdk from the Cursor days."],
+  ["Muse Code SDK","Agent có sẵn: Muse Code của Meta. TypeScript, bản xem trước.","Existing agent: Muse Code from Meta. TypeScript, in preview."],
+  ["Qwen Code SDK, Kimi Agent SDK","Agent có sẵn: Qwen Code (TypeScript, Python, Java) và Kimi CLI (Node.js, Python, Go).","Existing agents: Qwen Code (TypeScript, Python, Java) and Kimi CLI (Node.js, Python, Go)."],
+  ["SDK của OpenCode, Pi, Cline","Agent có sẵn, mã nguồn mở, không thuộc hãng làm model nào. TypeScript.","Existing open-source agents that belong to no model maker. TypeScript."],
+  ["OpenAI Agents SDK","Framework tự dựng agent, khác với Codex SDK. Python, TypeScript.","A framework for building agents, separate from the Codex SDK. Python, TypeScript."],
+  ["Google ADK","Framework tự dựng agent, tên đủ là Agent Development Kit. Python, TypeScript, Go, Java, Kotlin.","A framework for building agents, in full the Agent Development Kit. Python, TypeScript, Go, Java, Kotlin."],
+  ["Microsoft Agent Framework","Framework tự dựng agent, thay cho Semantic Kernel và AutoGen. .NET, Python, bản Go đang xem trước.","A framework for building agents that succeeds Semantic Kernel and AutoGen. .NET, Python, with Go in preview."],
+  ["Strands Agents","Framework tự dựng agent, bắt đầu từ AWS. Python, TypeScript, Rust.","A framework for building agents that began at AWS. Python, TypeScript, Rust."],
+  ["Cloudflare Agents SDK, smolagents","Framework tự dựng agent: một cái để chạy trên Cloudflare (TypeScript), một cái của Hugging Face (Python).","Frameworks for building agents: one runs on Cloudflare (TypeScript), the other is from Hugging Face (Python)."]
+]];
 const AGENTS = ["Agent cá nhân: tự làm chủ hay mở lên là dùng", "Personal agents: run your own or just open one", [
   ["OpenClaw, Hermes Agent, Nod, OpenMausBot", "Chạy trên máy hoặc VPS của bạn, tự chọn model. Phần mềm miễn phí, bạn trả tiền model và tiền thuê VPS nếu có.", "Run on your computer or VPS with a model you choose. The software is free; you pay for the model, and for a VPS if you rent one."],
   ["Dots", "Chạy trên máy tính cloud của OpenAI. Có trong gói ChatGPT Plus, Pro và Business.", "Runs on a cloud computer from OpenAI. Included in ChatGPT Plus, Pro and Business."],
@@ -468,6 +491,23 @@ const SAME_JOB = [
     [["Perl, Lua, R", "Perl, Lua, R"], ["`cpan`, `luarocks`, `install.packages()`", "`cpan`, `luarocks`, `install.packages()`"], ["CPAN, LuaRocks, CRAN", "CPAN, LuaRocks, CRAN"]]
   ]]]
 ];
+const JS_FILES = ["Các đuôi file của JavaScript, TypeScript", "JavaScript and TypeScript file extensions", [
+  [".js","File JavaScript thường. Trong Node.js, package.json có \"type\": \"module\" thì file được đọc theo ES module.","An ordinary JavaScript file. In Node.js, \"type\": \"module\" in package.json makes it an ES module."],
+  [".mjs","Luôn là ES module, kiểu dùng import và export.","Always an ES module, the kind that uses import and export."],
+  [".cjs","Luôn là CommonJS, kiểu cũ của Node.js, dùng require và module.exports.","Always CommonJS, the older Node.js style with require and module.exports."],
+  [".jsx","JavaScript có cú pháp giao diện JSX, hay gặp trong React. Phải build mới chạy được.","JavaScript with JSX markup, common in React. It needs a build step to run."],
+  [".ts, .tsx, .mts, .cts","Bản TypeScript của .js, .jsx, .mjs, .cjs.","The TypeScript versions of .js, .jsx, .mjs and .cjs."],
+  [".d.ts","Chỉ chứa khai báo kiểu, không có code chạy.","Type declarations only, with no code to run."],
+  [".test.js, .config.js, .user.js","Vẫn là file .js. Phần giữa là tên đặt theo quy ước để công cụ nhận ra: file test, file cấu hình, script cho Tampermonkey.","Still .js files. The middle part is a naming convention that tools look for: tests, settings, Tampermonkey scripts."],
+  ["Vì sao nhiều vậy","JavaScript ra đời không có cách chia file thành module. Node.js dùng CommonJS trước, năm 2015 chuẩn ES module mới có, nên cần đuôi để phân biệt. JSX và TypeScript là cú pháp thêm vào sau.","JavaScript began with no way to split code into modules. Node.js adopted CommonJS first and the ES module standard came in 2015, so extensions tell them apart. JSX and TypeScript are syntax added later."]
+]];
+const PY_FILES = ["Các đuôi file của Python", "Python file extensions", [
+  [".py","Gần như mọi file Python. Cách import có sẵn từ đầu nên không cần đuôi riêng cho module.","Nearly every Python file. Imports were there from the start, so modules need no extension of their own."],
+  [".pyw","Chạy trên Windows mà không hiện cửa sổ dòng lệnh, dùng cho app có giao diện.","Runs on Windows without a console window, for apps with an interface."],
+  [".pyi","Chỉ chứa khai báo kiểu, giống .d.ts của TypeScript.","Type declarations only, like .d.ts in TypeScript."],
+  [".pyc","Bytecode Python tự tạo trong thư mục __pycache__ để lần sau import nhanh hơn. Không cần sửa, không đưa lên Git.","Bytecode Python writes to __pycache__ so later imports are faster. Leave it alone and keep it out of Git."],
+  [".ipynb","Notebook của Jupyter: code, kết quả và ghi chú trong một file.","A Jupyter notebook: code, results and notes in one file."]
+]];
 const TABLES = {
   "windows-terminal": [SHELLS], pwsh: [SHELLS],
   "arduino": [["Chọn board nào", "Choosing a board", [
@@ -965,9 +1005,13 @@ const TABLES = {
     ]]
   ]
 };
+for (const [id, table] of [["javascript", JS_FILES], ["typescript", JS_FILES], ["nodejs", JS_FILES], ["python", PY_FILES]]) TABLES[id] = [...(TABLES[id] || []), table];
+for (const id of ["claude-code","codex","agy","cursor","grok","muse","qwen-code","opencode","pi","cline","copilot","copilot-cli","ai-sdk","langchain"]) TABLES[id] = [...(TABLES[id] || []), AGENT_SDK, AGENT_SDKS];
 
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 const TABLE_EN = {
+  "Vì sao nhiều vậy": "Why so many",
+  "CLI chạy headless": "A headless CLI", "API của model": "The model API", "Hai loại": "Two kinds", "SDK của OpenCode, Pi, Cline": "OpenCode, Pi and Cline SDKs",
   "Agent viết code": "Coding agent", "Công cụ tự động hóa": "Automation tool", "Agent cá nhân": "Personal agent", "Một trợ lý hay cả nhóm": "One assistant or a team", "Có chủ động nhắn trước không": "Does it message you first", "Giao được việc viết code không": "Can it hand off coding", "Chủ động đến đâu": "How proactive they are", "Mở ở đâu trên máy tính": "Where to open it on a computer",
   "Cửa sổ đen cũ": "The old black window", "Nút Terminal trong Navigator": "Terminal button in Navigator", "Muốn dùng trong Windows Terminal": "Using it in Windows Terminal",
   "Vi điều khiển": "Microcontroller", "Máy tính nhỏ": "Small computer",
