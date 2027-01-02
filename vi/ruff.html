@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruff | Bản đồ công nghệ</title>
+  <meta name="description" content="Soát lỗi và dọn code Python cho gọn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/ruff.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ruff.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ruff.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Ruff | Bản đồ công nghệ">
+  <meta property="og:description" content="Soát lỗi và dọn code Python cho gọn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/ruff.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=12">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-kiem-thu">Build & Kiểm thử</a><span aria-current="page">Ruff</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ruff</h1><img class="logo" src="../icons/ruff.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラフ</p>
+      <p class="lead">Soát lỗi và dọn code Python cho gọn.</p>
+<p class="open-app"><a href="../#doc-ruff">Mở ga này trên bản đồ công nghệ</a> <a href="../en/ruff.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Đọc code Python để chỉ ra lỗi và chỗ viết sai quy ước, rồi tự dọn cho code thống nhất. Viết bằng Rust, làm phần việc của Flake8, isort và Black trong một công cụ.</p>
+      <section><h2>Lịch sử</h2><p>Charlie Marsh bắt đầu năm 2022, rồi lập công ty Astral. Astral cũng làm uv. Tháng 3/2026, Astral công bố về đội Codex của OpenAI và vẫn tiếp tục làm Ruff, uv.</p></section>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Ruff</a><p>Chạy lần đầu; Cấu hình; Chạy trong CI</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Ruff đọc code thành cây cú pháp rồi đối chiếu với từng quy tắc, không chạy chương trình. Kết quả được lưu lại, nên lần sau chỉ soát những file đã đổi. ruff check tìm lỗi, ruff format lo cách trình bày, hai lệnh tách riêng.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Ruff không thay được công cụ kiểm tra kiểu, nên dự án lớn dùng kèm mypy, Pyright hoặc ty. ruff format không sắp xếp import, muốn vậy thì bật nhóm quy tắc I. Muốn bỏ qua một dòng thì thêm noqa kèm mã lỗi, đừng tắt cả quy tắc.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Dự án Python, từ bài tập tới repo lớn.</dd></div><div><dt>Không nên dùng khi</dt><dd>Code JavaScript, TypeScript: ESLint hoặc Biome.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Rất nhanh, repo lớn cũng chạy xong trong chốc lát</li><li>Hơn 900 quy tắc có sẵn, không phải cài plugin</li><li>Tự sửa được nhiều lỗi, như import thừa</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Không kiểm tra kiểu dữ liệu</li><li>Không tự viết thêm quy tắc được</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Linter và công cụ định dạng cho Python</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>ruff check, ruff format, --fix, pyproject.toml, ruff.toml, rule code, F401, noqa, Flake8, Black, isort, Pylint, pyupgrade, pre-commit, ty</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener">docs.astral.sh/ruff/</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>Định dạng file</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>40</b></span><span>TOML</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div><div><dt>Cùng hãng Astral</dt><dd><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Dùng Ruff để</th><th scope="col">Dùng ga kia để</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Dùng Ruff để">Soát lỗi và dọn code Python</td><td data-l="Dùng uv để">Cài thư viện, quản lý phiên bản Python</td></tr><tr><th scope="row"><a href="pytest.html"><span class="code" aria-hidden="true">Q<b>21</b></span><span>pytest</span></a></th>
+        <td data-l="Dùng Ruff để">Tìm lỗi khi chưa chạy code</td><td data-l="Dùng pytest để">Chạy code để xem kết quả có đúng không</td></tr></tbody>
+    </table></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Ruff khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="eslint.html"><span class="code" aria-hidden="true">Q<b>07</b></span><span>ESLint</span></a></th>
+        <td data-l="Chọn Ruff khi">Code Python</td><td data-l="Chọn ESLint khi">Code JavaScript, TypeScript</td></tr><tr><th scope="row"><a href="biome.html"><span class="code" aria-hidden="true">Q<b>09</b></span><span>Biome</span></a></th>
+        <td data-l="Chọn Ruff khi">Code Python</td><td data-l="Chọn Biome khi">Code web: JavaScript, TypeScript, CSS</td></tr><tr><th scope="row"><a href="sonarqube.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>SonarQube</span></a></th>
+        <td data-l="Chọn Ruff khi">Soát nhanh ngay trên máy, cho code Python</td><td data-l="Chọn SonarQube khi">Chấm điểm nhiều dự án, nhiều ngôn ngữ ở một chỗ</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Ruff</h2>
+  <section class="lesson"><h2>Chạy lần đầu</h2><p><code>F401</code> là mã của lỗi import thừa. <code>--fix</code> sửa luôn những chỗ an toàn.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv add --dev ruff          <i class="c"># or: pip install ruff</i>
+uv run ruff check          <i class="c"># list problems</i>
+uv run ruff check --fix    <i class="c"># fix what it can</i>
+uv run ruff format         <i class="c"># tidy the layout</i></code></pre></figure></section><section class="lesson"><h2>Cấu hình</h2><p>Ghi trong <code>pyproject.toml</code>. <code>I</code> sắp xếp import, <code>B</code> bắt các chỗ dễ gây bug, <code>UP</code> gợi ý cú pháp mới hơn.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>[tool.ruff]
+line-length = <i class="n">100</i>
+[tool.ruff.lint]
+extend-select = [<i class="s">"I"</i>, <i class="s">"B"</i>, <i class="s">"UP"</i>]
+[tool.ruff.lint.per-file-ignores]
+<i class="s">"__init__.py"</i> = [<i class="s">"F401"</i>]</code></pre></figure></section><section class="lesson"><h2>Chạy trong CI</h2><p>Chỉ báo lỗi, không sửa file. Có lỗi thì bước này đỏ.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv run ruff check --output-format=github
+uv run ruff format --check</code></pre></figure></section>
+      <nav class="turn"><a href="biome.html">Ga trước<b>Biome</b></a><a href="sonarqube.html">Ga sau<b>SonarQube</b></a></nav></div>
+</article>
+</body>
+</html>

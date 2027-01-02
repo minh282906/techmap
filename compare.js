@@ -4,7 +4,7 @@
 const TOGETHER = new Set([
   "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
   "claude-console/claude-api", "copilot/ms-copilot", "gemini-notebook/gemini", "gemini-notebook/colab", "antigravity-app/gemini", "muse-glimmer/muse", "turbopack/turborepo",
-  "remote-desktop/tailscale", "remote-desktop/vps",
+  "remote-desktop/tailscale", "remote-desktop/vps", "ruff/uv", "ruff/pytest",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
   "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
@@ -479,6 +479,11 @@ const VERSUS = {
   "remote-desktop/ssh": ["Máy Windows, cần thấy màn hình","Server Linux, hoặc chỉ cần gõ lệnh","A Windows machine whose screen you need","A Linux server, or when commands are enough"],
   "remote-desktop/tailscale": ["Hiện và điều khiển màn hình máy Windows","Nối riêng hai máy, khỏi mở cổng 3389 ra Internet","Show and control a Windows screen","Link the two machines privately, with no port 3389 open to the Internet"],
   "remote-desktop/vps": ["Vào và điều khiển VPS chạy Windows","Có máy chủ riêng chạy cả ngày","Get into and control a Windows VPS","Have your own server running all day"],
+  "ruff/eslint": ["Code Python","Code JavaScript, TypeScript","Your code is Python","Your code is JavaScript or TypeScript"],
+  "ruff/biome": ["Code Python","Code web: JavaScript, TypeScript, CSS","Your code is Python","Web code: JavaScript, TypeScript, CSS"],
+  "ruff/sonarqube": ["Soát nhanh ngay trên máy, cho code Python","Chấm điểm nhiều dự án, nhiều ngôn ngữ ở một chỗ","Quick checks on your own computer, for Python","Scores for many projects and languages in one place"],
+  "ruff/uv": ["Soát lỗi và dọn code Python","Cài thư viện, quản lý phiên bản Python","Check and tidy Python code","Install packages and manage Python versions"],
+  "ruff/pytest": ["Tìm lỗi khi chưa chạy code","Chạy code để xem kết quả có đúng không","Find mistakes without running the code","Run the code to see whether results are right"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -860,7 +865,7 @@ const LINKS = {
     "unity": "csharp", "unreal": "cpp", "godot": "csharp", "roblox": "lua", "phaser": "javascript typescript", "bevy": "rust",
     "nodejs": "javascript typescript", "deno": "javascript typescript", "bun": "javascript typescript", "express": "javascript typescript", "nestjs": "javascript typescript", "django": "python", "fastapi": "python", "flask": "python", "spring-boot": "java kotlin", "ktor": "kotlin", "aspnet": "csharp", "dotnet": "csharp", "laravel": "php", "symfony": "php", "rails": "ruby", "gin": "go", "actix": "rust", "prisma": "javascript typescript", "hibernate": "java", "tomcat": "java", "pingora": "rust",
     "numpy": "python", "pandas": "python", "matplotlib": "python", "seaborn": "python", "scipy": "python", "pytorch": "python", "tensorflow": "python", "keras": "python", "jax": "python", "huggingface": "python", "sklearn": "python", "opencv": "python cpp", "cuda": "c cpp", "rocm": "cpp", "openvino": "python cpp", "onnx": "python", "langchain": "python javascript typescript", "ai-sdk": "javascript typescript", "llamaindex": "python",
-    "pytest": "python", "jest": "javascript typescript", "vitest": "javascript typescript", "cypress": "javascript typescript", "playwright": "javascript typescript python java csharp", "selenium": "python java csharp javascript ruby",
+    "pytest": "python", "ruff": "python", "jest": "javascript typescript", "vitest": "javascript typescript", "cypress": "javascript typescript", "playwright": "javascript typescript python java csharp", "selenium": "python java csharp javascript ruby",
     "openclaw": "typescript", "hermes": "python", "n8n": "javascript python", "neovim": "lua", "lazyvim": "lua"
   },
   // Định dạng của file cấu hình hay file dự án.
@@ -868,7 +873,7 @@ const LINKS = {
     "obsidian": "markdown", "slidev": "markdown", "docusaurus": "markdown", "vitepress": "markdown", "mkdocs": "markdown yaml",
     "mcp": "json",
     "maven": "xml", "tomcat": "xml", "android-studio": "xml",
-    "rust": "toml", "julia": "toml", "uv": "toml", "pip": "toml", "codex": "toml", "netlify": "toml",
+    "rust": "toml", "julia": "toml", "uv": "toml", "ruff": "toml", "pip": "toml", "codex": "toml", "netlify": "toml",
     "github-actions": "yaml", "gitlab": "yaml", "docker": "yaml", "kubernetes": "yaml", "helm": "yaml", "ansible": "yaml", "prometheus": "yaml",
     "npm": "json", "vscode": "json", "openapi": "yaml json"
   },
@@ -942,7 +947,7 @@ const LINKS = {
     "metabase": "clojure", "superset": "python typescript",
     "esbuild": "go", "rspack": "rust", "turbopack": "rust",
     "figma": "cpp", "python": "c", "typescript": "go", "ruby": "c", "lua": "c", "linux": "c", "sqlite": "c", "java": "cpp", "swift": "cpp", "ripgrep": "rust",
-    "uv": "rust", "fish": "rust", "rscode": "rust", "zed": "rust", "codex": "rust", "grok": "rust", "goose": "rust", "deno": "rust", "bun": "rust", "influxdb": "rust",
+    "uv": "rust", "ruff": "rust", "fish": "rust", "rscode": "rust", "zed": "rust", "codex": "rust", "grok": "rust", "goose": "rust", "deno": "rust", "bun": "rust", "influxdb": "rust",
     "qdrant": "rust", "polars": "rust", "biome": "rust", "kiri": "rust", "turborepo": "rust", "ghostty": "zig swift", "sublime": "cpp", "emacs": "c", "pygame": "c", "numpy": "c",
     "scipy": "c cpp fortran", "llamacpp": "c cpp", "rabbitmq": "erlang", "gitbucket": "scala", "github-desktop": "typescript", "vscode": "typescript", "bootstrap": "sass", "k6": "go", "kong": "lua", "caddy": "go", "docker": "go",
     "kubernetes": "go", "podman": "go", "helm": "go", "terraform": "go", "opentofu": "go", "vault": "go", "prometheus": "go", "loki": "go", "jaeger": "go", "traefik": "go",
@@ -980,7 +985,8 @@ const MAKERS = {
   "Hugging Face": "huggingface gradio",
   "n8n": "n8n nod",
   "Mistral AI": "mistral mistral-vibe",
-  "Earendil": "pi pi-roam"
+  "Earendil": "pi pi-roam",
+  "Astral": "ruff uv"
 };
 
 // Các ga so với nhau trong bảng so sánh, khi nhóm trên trang chủ xếp theo thứ tự ga chứ không theo loại.

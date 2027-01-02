@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruff | Tech map</title>
+  <meta name="description" content="Checks Python code for mistakes and tidies it.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/ruff.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/ruff.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/ruff.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Ruff | Tech map">
+  <meta property="og:description" content="Checks Python code for mistakes and tidies it.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/ruff.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=12">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#63d2d3">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-kiem-thu">Build & Test</a><span aria-current="page">Ruff</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Ruff</h1><img class="logo" src="../icons/ruff.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">ラフ</p>
+      <p class="lead">Checks Python code for mistakes and tidies it.</p>
+<p class="open-app"><a href="../?lang=en#doc-ruff">Open this station on the tech map</a> <a href="../vi/ruff.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Reads Python code, points out mistakes and broken conventions, then tidies it into one style. Written in Rust, it does the work of Flake8, isort and Black in one tool.</p>
+      <section><h2>History</h2><p>Started by Charlie Marsh in 2022, who went on to found Astral. Astral also makes uv. In March 2026 it announced it was joining OpenAI's Codex team, and said work on Ruff and uv would continue.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Ruff</a><p>A first run; Configuration; Running in CI</p></li></ol></section>
+      <section><h2>How it works</h2><p>Ruff parses code into a syntax tree and compares it with each rule, without running the program. Results are cached, so the next run only checks files that changed. ruff check finds mistakes and ruff format handles layout; they are separate commands.</p></section>
+      <section><h2>In practice</h2><p>Ruff doesn't replace a type checker, so larger projects pair it with mypy, Pyright or ty. ruff format doesn't sort imports; turn on the I rules for that. To skip one line, add noqa with the rule code instead of turning the whole rule off.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Python projects, from homework to large repositories.</dd></div><div><dt>Avoid it when</dt><dd>JavaScript or TypeScript code: ESLint or Biome.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Very fast, even on large repositories</li><li>Over 900 built-in rules, no plugins to install</li><li>Fixes many problems itself, such as unused imports</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Doesn't check types</li><li>You can't add your own rules</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Python linter and formatter</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>ruff check, ruff format, --fix, pyproject.toml, ruff.toml, rule code, F401, noqa, Flake8, Black, isort, Pylint, pyupgrade, pre-commit, ty</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener">docs.astral.sh/ruff/</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="python.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>01</b></span><span>Python</span></a></dd></div><div><dt>File format</dt><dd><a href="toml.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>40</b></span><span>TOML</span></a></dd></div><div><dt>Written in</dt><dd><a href="rust.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>11</b></span><span>Rust</span></a></dd></div><div><dt>Also from Astral</dt><dd><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></dd></div></dl>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Use Ruff to</th><th scope="col">Use the other to</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="uv.html"><span style="--c:#f387b7" class="code" aria-hidden="true">S<b>12</b></span><span>uv</span></a></th>
+        <td data-l="Use Ruff to">Check and tidy Python code</td><td data-l="Use uv to">Install packages and manage Python versions</td></tr><tr><th scope="row"><a href="pytest.html"><span class="code" aria-hidden="true">Q<b>21</b></span><span>pytest</span></a></th>
+        <td data-l="Use Ruff to">Find mistakes without running the code</td><td data-l="Use pytest to">Run the code to see whether results are right</td></tr></tbody>
+    </table></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Ruff when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="eslint.html"><span class="code" aria-hidden="true">Q<b>07</b></span><span>ESLint</span></a></th>
+        <td data-l="Pick Ruff when">Your code is Python</td><td data-l="Pick ESLint when">Your code is JavaScript or TypeScript</td></tr><tr><th scope="row"><a href="biome.html"><span class="code" aria-hidden="true">Q<b>09</b></span><span>Biome</span></a></th>
+        <td data-l="Pick Ruff when">Your code is Python</td><td data-l="Pick Biome when">Web code: JavaScript, TypeScript, CSS</td></tr><tr><th scope="row"><a href="sonarqube.html"><span class="code" aria-hidden="true">Q<b>11</b></span><span>SonarQube</span></a></th>
+        <td data-l="Pick Ruff when">Quick checks on your own computer, for Python</td><td data-l="Pick SonarQube when">Scores for many projects and languages in one place</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Ruff</h2>
+  <section class="lesson"><h2>A first run</h2><p><code>F401</code> is the code for an unused import. <code>--fix</code> applies the safe fixes.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv add --dev ruff          <i class="c"># or: pip install ruff</i>
+uv run ruff check          <i class="c"># list problems</i>
+uv run ruff check --fix    <i class="c"># fix what it can</i>
+uv run ruff format         <i class="c"># tidy the layout</i></code></pre></figure></section><section class="lesson"><h2>Configuration</h2><p>Goes in <code>pyproject.toml</code>. <code>I</code> sorts imports, <code>B</code> catches likely bugs and <code>UP</code> suggests newer syntax.</p><figure><figcaption>TOML</figcaption><pre tabindex="0"><code>[tool.ruff]
+line-length = <i class="n">100</i>
+[tool.ruff.lint]
+extend-select = [<i class="s">"I"</i>, <i class="s">"B"</i>, <i class="s">"UP"</i>]
+[tool.ruff.lint.per-file-ignores]
+<i class="s">"__init__.py"</i> = [<i class="s">"F401"</i>]</code></pre></figure></section><section class="lesson"><h2>Running in CI</h2><p>Reports only and never edits files. Any problem fails the step.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>uv run ruff check --output-format=github
+uv run ruff format --check</code></pre></figure></section>
+      <nav class="turn"><a href="biome.html">Previous station<b>Biome</b></a><a href="sonarqube.html">Next station<b>SonarQube</b></a></nav></div>
+</article>
+</body>
+</html>

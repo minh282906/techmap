@@ -290,6 +290,7 @@ const TERMS = {
   openhands: ["Self-hosted agent platform", "MIT", "OpenDevin, Agent Canvas, agent server, ACP, sandbox, automation, webhook, LLM profile, self-host, cloud agent"],
   "kilo-code": ["AI coding agent (IDE extension, CLI, cloud)", "MIT", "kilo, Kilo CLI, Roo Code, BYOK, Kilo Gateway, Plan, Ask, Debug, auto mode, AGENTS.md, MCP, skill, cloud agent"],
   "remote-desktop": ["Remote desktop protocol and client", "Proprietary", "RDP, mstsc, mstsc.exe, Remote Desktop Connection, 3389, NLA, Windows App, RDS, TeamViewer, AnyDesk, RustDesk, VNC, Chrome Remote Desktop"],
+  ruff: ["Python linter and formatter", "MIT", "ruff check, ruff format, --fix, pyproject.toml, ruff.toml, rule code, F401, noqa, Flake8, Black, isort, Pylint, pyupgrade, pre-commit, ty"],
   latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, TeX Live, MiKTeX, MacTeX, latexmk, LaTeX Workshop, VimTeX, Overleaf, BibTeX, biber, .aux, .bib, TikZ, Beamer, KaTeX, Strawberry Perl"],
   neo4j: ["Graph database", "GPL-3.0 (Community)", "node, relationship, property, label, Cypher, traversal, GraphRAG"],
   clickhouse: ["Column-oriented OLAP database", "Apache-2.0", "OLAP, MergeTree, columnar storage, materialized view, partition, sorting key"],
