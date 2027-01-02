@@ -512,6 +512,9 @@ const VERSUS = {
   "claude-code/cursor": ["Tác vụ dài nhiều file, chạy trong terminal hoặc CI","Muốn vừa gõ code vừa nhận completion và xem diff trong editor","You run long multi-file tasks in the terminal or CI","You want completion as you type and diffs inside the editor"],
   "claude-code/claude-desktop": ["Làm việc trong terminal, script, CI","Muốn xem diff và quản lý nhiều session bằng giao diện","You work in the terminal, scripts or CI","You want to see diffs and manage sessions in a graphical app"],
   "codex/chatgpt": ["Chạy agent trong terminal, CI, cấu hình sandbox riêng","Muốn chat và Codex chung một app desktop","You run the agent in the terminal or CI with your own sandbox settings","You want chat and Codex in one desktop app"],
+  "cursor/antigravity-app": ["Muốn giao việc và editor chung một app, chọn model nhiều hãng","Dùng gói Google, chỉ cần chỗ giao việc và duyệt kết quả","You want delegation and an editor in one app, with models from several vendors","You have a Google plan and only need a place to hand out work and review it"],
+  "cursor/claude-desktop": ["Muốn có editor ngay trong app, chọn model nhiều hãng","Dùng gói Claude, cần cả chat và làm việc với file ngoài code","You want an editor inside the app and models from several vendors","You have a Claude plan and also want chat and help with files beyond code"],
+  "cursor/chatgpt": ["Muốn có editor ngay trong app, chọn model nhiều hãng","Dùng gói ChatGPT, muốn chat và Codex trong một app","You want an editor inside the app and models from several vendors","You have a ChatGPT plan and want chat and Codex in one app"],
   "cursor/antigravity": ["Muốn chọn model từ nhiều nhà cung cấp","Dùng gói Google, muốn chung agent với Antigravity App và CLI","You want models from several providers","You have a Google plan and want the same agent as the Antigravity App and CLI"],
   "cursor/devin": ["Muốn tự lái từng bước, chọn model cho mỗi tác vụ","Muốn giao cả issue cho agent chạy nền trên cloud","You want to steer each step and pick the model per task","You want to hand whole issues to a background cloud agent"],
   "cursor/copilot": ["Sẵn sàng đổi hẳn sang editor tập trung vào AI","Muốn giữ IDE đang dùng, cần quản trị policy qua GitHub","You're willing to move to an AI-centred editor","You want to keep your IDE and manage policy through GitHub"],
@@ -751,6 +754,11 @@ const VERSUS = {
 // Quan hệ một chiều giữa các ga, khai báo một lần ở ga bên trái, hiện ở cả hai ga trong mục "Ga liên quan".
 // lang: viết code bằng ngôn ngữ nào. base: xây trên cái gì. cloud: là dịch vụ của cloud nào. tool: phục vụ cho cái gì.
 const LINKS = {
+  // Thứ mà công cụ dựng app dùng để viết ra app cho bạn.
+  makes: {
+    "v0": "nextjs react tailwind shadcn", "lovable": "react supabase",
+    "bolt": "nodejs react vue svelte astro expo supabase", "replit": "python nodejs go"
+  },
   lang: {
     "openmausbot": "typescript",
     "nod": "typescript",

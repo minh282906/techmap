@@ -478,7 +478,7 @@ const STAGES = [
   {
     id: "editor", name: "Editor & IDE", ask: "Tự viết và sửa code bằng gì?",
     analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
-    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ.",
+    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ. Ở tuyến này bạn là người gõ code, AI nếu có chỉ là phần thêm. IDE lấy AI làm chính nằm ở tuyến AI viết code.",
     need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
     pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode. Mới học C/C++ có thể dùng Dev-C++, làm dữ liệu thì thêm Jupyter.",
     groups: [
@@ -510,7 +510,7 @@ const STAGES = [
           "Xem log, sửa file cấu hình, chỉnh nhanh vài dòng code trên Windows.", "Dự án nhiều file cần debugger và refactor: VS Code hoặc IDE.", "https://notepad-plus-plus.org",
           "Notepad: trình ghi chú có sẵn của Windows, không phải cùng một phần mềm.")
       ]],
-      ["IDE", [
+      ["IDE đầy đủ cho dự án lớn", [
         T("jetbrains", "JetBrains IDEs", "Họ IDE chuyên theo ngôn ngữ", "Họ IDE dựng trên cùng IntelliJ Platform, mỗi IDE đóng gói sẵn plugin và toolchain cho một hệ ngôn ngữ. Index toàn dự án thành PSI để refactor, inspection, navigation theo ngữ nghĩa.",
           ["Refactor và inspection theo ngữ nghĩa sâu nhất", "Debugger, profiler, database tool tích hợp", "Trải nghiệm đồng nhất giữa các ngôn ngữ"],
           ["Tốn RAM, indexing lâu ở repo lớn", "Nhiều tính năng phải trả phí theo tháng hoặc năm", "Mỗi ngôn ngữ thường một IDE riêng"],
@@ -533,7 +533,7 @@ const STAGES = [
           ["Giao diện cũ, cấu hình workspace rối", "Refactor, gợi ý kém IntelliJ"],
           "Dự án Java lâu năm, IDE embedded dựa trên Eclipse.", "Dự án Java mới: IntelliJ IDEA hoặc VS Code.", "https://eclipseide.org")
       ]],
-      ["IDE để học, notebook", [
+      ["IDE nhỏ để học, làm dữ liệu, notebook", [
         T("devcpp", "Dev-C++", "IDE nhẹ cho C/C++ trên Windows", "IDE nhỏ viết bằng Delphi, gói sẵn compiler GCC (TDM-GCC) và debugger GDB. Bấm F11 là biên dịch rồi chạy. Bản hiện tại do Embarcadero giữ, dựa trên bản gốc của Bloodshed và bản nối tiếp của Orwell.",
           ["Cài một lần có luôn compiler, không phải cấu hình", "Rất nhẹ, máy cũ vẫn chạy", "Chạy được từng file .cpp lẻ, không cần tạo project"],
           ["Bản mới nhất 6.3 ra từ đầu năm 2021, GCC đi kèm đã cũ", "Gợi ý code và debugger yếu", "Chỉ có trên Windows"],
@@ -599,7 +599,7 @@ const STAGES = [
   {
     id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
     analogy: "Người phụ bếp biết tự làm theo lời dặn.",
-    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE và loại là app riêng. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
+    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE, loại là app riêng, và loại dựng cả app trên web từ lời bạn tả. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [
@@ -670,6 +670,10 @@ const STAGES = [
           ["Mã nguồn đóng, cần tài khoản Google", "Gói miễn phí bị giới hạn theo tuần, ít model hơn", "Sản phẩm mới, thay đổi nhanh"],
           "Giao việc lớn cho nhiều agent rồi duyệt plan và diff bằng giao diện.", "Tự gõ code là chính: Antigravity IDE. Chạy trong script hoặc CI: Antigravity CLI.", "https://antigravity.google/product/antigravity-2/",
           "Antigravity IDE: editor để tự viết code. Gemini: trợ lý chat, không sửa code trong repo."),
+        T("cursor", "Grok Build", "App giao việc cho agent của xAI, trước là Cursor", "Cursor đổi tên thành Grok Build từ 30/11/2026. Mở app là vào Agents Window để giao việc cho nhiều agent, chạy trên máy hoặc cloud. Editor kiểu VS Code của Cursor vẫn nằm trong app, chuyển qua lại được. Chọn được model của nhiều hãng.",
+          ["Giao việc cho agent và tự sửa code trong một app", "Chọn model từ nhiều nhà cung cấp", "Editor giữ thao tác quen của VS Code, có Tab completion"],
+          ["Mã nguồn đóng", "Model hãng khác cần gói Premium trở lên và trả thêm theo mức dùng", "Extension Microsoft độc quyền không dùng được"],
+          "Muốn giao việc cho nhiều agent, lúc cần vẫn mở editor ra tự sửa.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://docs.grok.com/build", "Grok Build CLI: bản chạy trong terminal, gõ lệnh grok. Google tách hai phần này thành hai app: Antigravity App và Antigravity IDE."),
         T("copilot", "GitHub Copilot", "App của GitHub để giao việc viết code cho nhiều agent", "App desktop cho Windows, macOS, Linux. Mỗi phiên làm trên một nhánh Git riêng: mở issue, giao agent sửa, duyệt diff rồi gộp pull request ngay trong app. Cùng tài khoản đó dùng được cả trong IDE, terminal và trên GitHub.com.",
           ["Gắn sẵn với issue, pull request, CI của GitHub", "Chọn model của nhiều hãng, hoặc nối API key riêng", "Một gói dùng ở app, IDE, terminal và web"],
           ["Mã nguồn đóng phía dịch vụ", "Dùng nhiều thì chạm giới hạn của gói", "Tính năng khác nhau giữa app và từng IDE"],
@@ -697,7 +701,7 @@ const STAGES = [
           ["Phần chạy code mở cho gói trả phí trước", "Không tự viết từng ô code như Jupyter, Colab", "Tài liệu phải đưa lên Google"],
           "Đọc tài liệu kỹ thuật, bài báo, đặc tả dài; hỏi nhanh trên file dữ liệu.", "Cần tự viết code và chạy lại được: Google Colab, Jupyter. Đưa hỏi đáp tài liệu vào app của mình: Gemini API, LlamaIndex.", "https://support.google.com/gemininotebook", "Chữ \"Notebook\" ở đây là sổ tài liệu. Notebook của Jupyter, Colab là file .ipynb gồm các ô code.")
       ]],
-      ["Dựng app bằng cách mô tả", [
+      ["Tả ý tưởng, AI dựng app ngay trên web", [
         T("v0", "v0", "Tả giao diện, nhận code React của Vercel", "Gõ mô tả hoặc đưa ảnh, v0 dựng trang bằng Next.js, Tailwind CSS, shadcn/ui, cho xem ngay và đăng lên Vercel. Code lấy về dự án của bạn được.",
           ["Giao diện đẹp, code gọn", "Đăng lên Vercel một chạm", "Đồng bộ với GitHub"],
           ["Xoay quanh Next.js và Vercel", "Sửa nhiều lần tốn credit"],
@@ -706,20 +710,16 @@ const STAGES = [
           ["Có sẵn đăng nhập, database, hosting", "Không cần biết lập trình để bắt đầu", "Lấy được code qua GitHub"],
           ["Lỗi khó thì AI sửa lòng vòng, tốn credit", "Dễ bỏ sót phân quyền dữ liệu"],
           "Thử ý tưởng, công cụ nội bộ, bản đầu tiên của sản phẩm.", "Hệ thống lớn, yêu cầu bảo mật cao mà không có lập trình viên.", "https://docs.lovable.dev"),
-        T("bolt", "Bolt", "Dựng app bằng chat, code chạy ngay trong trình duyệt", "Của StackBlitz. AI viết code rồi chạy Node.js thật ngay trong tab, không cần máy chủ. Bạn mở file ra sửa tay được, dùng React, Vue, Svelte, Astro, cả app di động với Expo.",
+        T("bolt", "Bolt", "Dựng app bằng chat, code chạy ngay trong trình duyệt", "Của StackBlitz. AI viết code rồi chạy Node.js thật ngay trong tab, không cần máy chủ. Bạn mở file ra sửa tay được, dùng framework JavaScript nào cũng được, như React, Vue, Svelte, Astro, cả app di động với Expo.",
           ["Thấy và sửa được mọi file", "Nhiều framework", "Không cài gì"],
           ["Dự án lớn tốn nhiều token", "Chỉ chạy tốt với công cụ JavaScript"],
           "Bản mẫu web, thử framework mới.", "Backend Python, Java, dự án lâu dài nhiều người.", "https://support.bolt.new"),
-        T("replit", "Replit", "Viết, chạy, đăng app ngay trên web", "IDE trên trình duyệt với máy Linux riêng cho mỗi dự án, chạy được hàng chục ngôn ngữ. Replit Agent dựng app từ mô tả, có sẵn database và chỗ đăng.",
+        T("replit", "Replit", "Tả app cho Agent dựng, chạy và đăng ngay trên web", "Bạn tả app cần làm, Replit Agent lên kế hoạch, viết code, chạy thử rồi đăng lên mạng, có sẵn database. Trước đây Replit là IDE trên trình duyệt, phần đó vẫn còn: mở file ra tự sửa được, mỗi dự án có máy Linux riêng chạy hàng chục ngôn ngữ.",
           ["Không phải cài gì, mở link là làm", "Chạy được Python, Node.js, Go và nhiều thứ khác", "Nhiều người sửa cùng lúc"],
           ["Dùng nhiều thì tốn tiền", "Gói miễn phí giới hạn", "Phụ thuộc mạng và một hãng"],
           "Học lập trình, làm bản mẫu, công cụ nhỏ.", "Dự án lớn, dữ liệu nhạy cảm.", "https://docs.replit.com")
       ]],
-      ["IDE có AI, extension", [
-        T("cursor", "Grok Build", "Tên mới của Cursor, AI code editor fork từ VS Code", "App desktop trước đây tên Cursor, nay thuộc xAI. Có editor với completion nhiều dòng, và Agents Window để giao việc cho nhiều agent, chạy trên máy hoặc cloud. Rule khai báo theo dự án, chọn được nhiều model.",
-          ["Tab completion và agent ngay trong editor", "Chọn model từ nhiều nhà cung cấp", "Giữ thao tác quen của VS Code"],
-          ["Mã nguồn đóng", "Model hãng khác cần gói Premium trở lên và trả thêm theo mức dùng", "Extension Microsoft độc quyền không dùng được"],
-          "Muốn AI gắn chặt trong editor, review diff trực quan.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://docs.grok.com/build", "Grok Build CLI: bản chạy trong terminal, gõ lệnh grok."),
+      ["IDE lấy AI làm chính, extension", [
         T("antigravity", "Antigravity IDE", "AI IDE độc lập của Google", "Editor riêng có completion nhiều dòng, bảng agent bên cạnh và duyệt diff ngay trong file. Ra mắt tháng 11/2025, dùng chung agent với Antigravity App và CLI. Không muốn đổi editor thì cài extension cho VS Code, JetBrains, Xcode hay Zed.",
           ["Agent và completion nằm sẵn trong editor", "Dùng chung agent với Antigravity App, CLI", "Tích hợp model Gemini"],
           ["Sản phẩm mới, thay đổi nhanh", "Mã nguồn đóng, phụ thuộc hạ tầng Google", "Hạn mức sử dụng theo gói"],

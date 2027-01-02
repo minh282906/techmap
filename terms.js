@@ -315,7 +315,7 @@ const TERMS = {
   deepseek: ["Open-weight LLM family","MIT (weights)","MoE, reasoning, distillation, V4 Pro, V4.1 Flash, open weights, API, DeepSeek-R1"],
   qwen: ["Open-weight LLM family","Apache-2.0 or Qwen licence, by model","MoE, A3B, multilingual, vision, tool calling, coder, GGUF"],
   gemma: ["Open-weight LLM family","Apache-2.0 (Gemma 4)","E2B, E4B, QAT, multimodal, on-device, quantization, tool calling"],
-  cursor: ["AI code editor (VS Code fork)", "Proprietary", "Cursor, Cursor IDE, Anysphere, Agents Window, Grok Build desktop, xAI, SpaceXSI, Cloud Agents, Instant Grep, Tab completion, agent mode, rules, MCP, background agent"],
+  cursor: ["Agent desktop app with a built-in editor (VS Code fork)", "Proprietary", "Cursor, Cursor IDE, Anysphere, Agents Window, Grok Build desktop, xAI, SpaceXSI, Cloud Agents, Instant Grep, Tab completion, agent mode, rules, MCP, background agent"],
   antigravity: ["Standalone AI IDE", "Proprietary", "Supercomplete, Tab-to-Jump, agent panel, inline diff, rule, Gemini, IDE extension, ACP"],
   "antigravity-app": ["AI agent desktop app", "Proprietary", "Antigravity 2.0, project, multi-agent, subagent, worktree, artifact, Gemini, browser, schedule, sidecar, remote control"],
   devin: ["AI IDE (formerly Windsurf)", "Proprietary", "Windsurf, Cognition, Agent Command Center, cloud agent, Devin Local"],
