@@ -2023,7 +2023,7 @@ const STAGES = [
     need: "Luôn có. Bạn chỉ thật sự phải chọn khi thuê máy chủ hoặc quyết định app chạy trên máy nào.",
     pick: "Máy chủ thì dùng Ubuntu Server bản LTS. Máy cá nhân thì dùng thứ bạn đang có.",
     groups: [
-      ["Linux", [
+      ["Linux họ Debian", [
         T("linux", "Linux (Ubuntu)", "Kernel monolithic mã nguồn mở, distro Ubuntu", "Kernel monolithic có module, cung cấp namespace, cgroup, epoll, eBPF làm nền cho container và cloud. Ubuntu LTS dùng systemd, APT, hỗ trợ bảo mật 5 năm tiêu chuẩn.",
           ["Mặc định của server và container", "Tùy biến, automation hoàn toàn qua CLI", "Ubuntu LTS vá bảo mật dài hạn"],
           ["Phân mảnh giữa các distro", "Driver desktop, phần mềm thương mại hạn chế"],
@@ -2037,6 +2037,12 @@ const STAGES = [
           ["Rất ổn định, hỗ trợ nhiều kiến trúc", "Thuần cộng đồng, không phụ thuộc công ty"],
           ["Package trong stable cũ", "Không có hỗ trợ thương mại chính thức"],
           "Server chạy lâu, base image container.", "Cần phần cứng rất mới hoặc package mới nhất.", "https://www.debian.org"),
+        T("kali", "Kali Linux", "Distro Linux cho kiểm thử bảo mật", "Distro trên nền Debian testing, đóng gói sẵn hàng trăm công cụ pentest và forensics. Có image cho VM, container, WSL, ARM.",
+          ["Công cụ bảo mật cài sẵn, cập nhật rolling", "Nhiều dạng image: VM, WSL, live USB"],
+          ["Không phù hợp làm máy hằng ngày, server", "Công cụ mạnh dễ gây hại nếu dùng sai"],
+          "Pentest có ủy quyền, CTF, học bảo mật.", "Desktop thông thường hoặc server production.", "https://www.kali.org")
+      ]],
+      ["Linux họ Red Hat", [
         T("redhat", "Red Hat (RHEL)", "Linux thương mại cho doanh nghiệp", "Distro trả phí với vòng đời 10 năm, chứng nhận phần cứng và phần mềm, SELinux bật sẵn. Rocky Linux, AlmaLinux là bản tương thích miễn phí.",
           ["Hỗ trợ dài hạn, chứng nhận compliance", "SELinux enforcing mặc định"],
           ["Phải trả phí định kỳ", "Package cũ, ít hơn repo Debian"],
@@ -2056,7 +2062,9 @@ const STAGES = [
         T("fedora", "Fedora", "Linux luôn có công nghệ mới, được Red Hat tài trợ", "Cứ khoảng 6 tháng có một bản mới, đem theo kernel, compiler, GNOME mới. Là nơi thử trước những thứ sau này vào RHEL. Có bản cho máy cá nhân, server và bản không sửa được hệ thống.",
           ["Phần mềm và phần cứng mới đều được hỗ trợ sớm", "Gần với RHEL, học được luôn cho công việc", "Podman, SELinux có sẵn"],
           ["Mỗi bản chỉ hỗ trợ khoảng 13 tháng", "Codec và driver NVIDIA phải cài thêm"],
-          "Máy của lập trình viên, muốn công cụ mới.", "Server chạy lâu không đụng tới: RHEL, Rocky Linux, Debian.", "https://docs.fedoraproject.org"),
+          "Máy của lập trình viên, muốn công cụ mới.", "Server chạy lâu không đụng tới: RHEL, Rocky Linux, Debian.", "https://docs.fedoraproject.org")
+      ]],
+      ["Linux họ khác", [
         T("opensuse", "openSUSE", "Linux cộng đồng gắn với SUSE, có hai nhánh", "Leap ra theo đợt, dùng chung nguồn với SUSE Linux Enterprise. Tumbleweed cập nhật liên tục. Cài phần mềm bằng zypper.",
           ["Chọn được ổn định (Leap) hoặc mới nhất (Tumbleweed)", "Leap gần với SUSE bản doanh nghiệp", "Có bản hệ thống chỉ đọc, cập nhật nguyên khối"],
           ["Ít hướng dẫn trên mạng hơn Ubuntu", "Leap 16 đã bỏ công cụ quản trị YaST quen thuộc"],
@@ -2072,13 +2080,9 @@ const STAGES = [
         T("alpine", "Alpine Linux", "Linux siêu nhỏ, hay dùng trong container", "Image container chỉ vài MB vì dùng musl và BusyBox thay cho bộ thư viện, công cụ quen thuộc. Mặc định ít thứ nên ít lỗ hổng phải vá.",
           ["Image rất nhỏ, tải nhanh", "Cài ít thứ nên bớt bề mặt bị tấn công", "Chạy được trên router, thiết bị yếu"],
           ["Dùng musl nên một số chương trình không chạy", "Gói Python có phần C có khi phải tự build"],
-          "Container cho Go, Rust, Nginx, thiết bị nhúng.", "Python nhiều thư viện C: image debian-slim ít rắc rối hơn.", "https://docs.alpinelinux.org", "Alpine.js: thư viện JavaScript, không liên quan."),
-        T("kali", "Kali Linux", "Distro Linux cho kiểm thử bảo mật", "Distro trên nền Debian testing, đóng gói sẵn hàng trăm công cụ pentest và forensics. Có image cho VM, container, WSL, ARM.",
-          ["Công cụ bảo mật cài sẵn, cập nhật rolling", "Nhiều dạng image: VM, WSL, live USB"],
-          ["Không phù hợp làm máy hằng ngày, server", "Công cụ mạnh dễ gây hại nếu dùng sai"],
-          "Pentest có ủy quyền, CTF, học bảo mật.", "Desktop thông thường hoặc server production.", "https://www.kali.org")
+          "Container cho Go, Rust, Nginx, thiết bị nhúng.", "Python nhiều thư viện C: image debian-slim ít rắc rối hơn.", "https://docs.alpinelinux.org", "Alpine.js: thư viện JavaScript, không liên quan.")
       ]],
-      ["Máy tính", [
+      ["Máy tính của Microsoft, Apple", [
         T("windows", "Windows", "OS desktop và server của Microsoft, kernel NT", "Kernel NT với Win32, .NET, WinUI. WSL2 chạy kernel Linux thật trong VM nhẹ. Quản trị bằng PowerShell, Group Policy, Active Directory.",
           ["Thị phần desktop lớn nhất, nền tảng game chính", "WSL2 cho toolchain Linux", "Active Directory, Group Policy cho doanh nghiệp"],
           ["I/O qua ranh giới WSL2 và NTFS chậm", "License server trả phí", "CRLF, path khác chuẩn POSIX"],

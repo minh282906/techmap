@@ -65,7 +65,7 @@ const EN_STAGES = {
   "he-dieu-hanh": ["Operating systems (OS)", "What does the software run on?", "The building manager who shares out power, water and rooms.",
     "The layer between hardware (CPU, RAM, storage) and software. Every app, browser or Nginx server runs on an operating system.",
     "Always there. You only really choose when renting a server or deciding which devices your app supports.", "For servers, use an Ubuntu Server LTS release. For your own computer, use what you have.",
-    ["Linux", "Desktop", "Mobile"]],
+    ["Debian family Linux", "Red Hat family Linux", "Other Linux", "Computers by Microsoft and Apple", "Mobile"]],
   "cong-vao": ["Web server & Reverse proxy", "Who greets visitors and sends them to the right app?", "The receptionist: hands over what's ready, sends cooked orders to the kitchen.",
     "A web server returns files (HTML, images) itself. A reverse proxy passes requests to an app behind it. Nginx and Caddy do both jobs, which is why the two ideas get mixed up. Tomcat is different: it runs Java code to produce the page it returns.",
     "Needed when you run websites on your own VPS. GitHub Pages and Vercel handle it for you.", "One VPS and you want it quick: Caddy. Want to learn what you'll meet most at work: Nginx.",
