@@ -10,7 +10,7 @@ const UI = {
     license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Ga liên quan", links: { makes: ["Dựng app bằng", "AI dựng app có dùng"], lang: ["Ngôn ngữ", "Dùng trong"], format: ["Định dạng file", "Dùng trong"], base: ["Dựa trên", (name) => `Các ga dựa trên ${name}`], cloud: ["Dịch vụ của", "Dịch vụ có ga riêng"], tool: ["Dành cho", "Công cụ, dịch vụ"], run: ["Chạy trên", "Ga chạy được ở đây"], inside: ["Nằm trong", "Có sẵn bên trong"], bundle: ["Đi kèm sẵn", "Có sẵn trong"], made: ["Viết bằng", (name) => `Các ga viết bằng ${name}`] }, maker: (name) => `Cùng hãng ${name}`, useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi", bare: (name) => `${name} thuần`,
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
-    plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byLine: "Hoặc xem theo tuyến",
+    plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm hoặc nghề muốn học", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm hoặc nghề muốn học, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byGoal: "Theo thứ muốn làm", byJob: "Theo nghề", byLine: "Hoặc xem theo tuyến",
     where: "Bạn muốn đi đâu?", whereNote: "Không cần vội. Cứ đi từng ga một, tới ga nào chắc ga đó.",
     trips: ["Làm web", "Làm app điện thoại", "Làm app máy tính", "Làm game", "Làm sản phẩm có AI", "Đưa lên server và vận hành", "Bộ đồ nghề hằng ngày", "Giữ sản phẩm an toàn", "Làm thiết bị IoT"]
   },
@@ -24,7 +24,7 @@ const UI = {
     license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Related stations", links: { makes: ["Builds apps with", "AI app builders that use it"], lang: ["Language", "Used in"], format: ["File format", "Used in"], base: ["Based on", (name) => `Stations based on ${name}`], cloud: ["A service of", "Services with their own station"], tool: ["Made for", "Tools and services"], run: ["Runs on", "Stations that run here"], inside: ["Part of", "Built into it"], bundle: ["Comes with", "Included in"], made: ["Written in", (name) => `Stations written in ${name}`] }, maker: (name) => `Also from ${name}`, useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when", bare: (name) => `Plain ${name}`,
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
-    plan: "Not sure where to start? Pick what to make", routes: "Station by station", routesNote: "Pick what you want to make and the map shows which stations to stop at, in order.", byLine: "Or browse by line",
+    plan: "Not sure where to start? Pick what to make or a job to learn", routes: "Station by station", routesNote: "Pick what you want to make or the job you want to learn, and the map shows which stations to stop at, in order.", byGoal: "By what to make", byJob: "By job", byLine: "Or browse by line",
     where: "Where are you going?", whereNote: "No need to rush. Take it one station at a time, and get to know each stop before the next.",
     trips: ["Build a website", "Build a mobile app", "Build a desktop app", "Build a game", "Build an AI product", "Deploy and operate", "Everyday toolkit", "Keep a product secure", "Build an IoT device"]
   }
@@ -412,7 +412,7 @@ function lineView(s) {
 function homeView() {
   return sign(`<h2>${ui.where}</h2><p>${ui.whereNote}</p>`) + `
     <section class="routes"><h3>${ui.routes}</h3><p>${ui.routesNote}</p>
-      <ul>${Object.entries(JOURNEYS).map(([k, j]) => `<li><a href="ban-do.html#lo-trinh-${k}">${say(j[0], j[1])}</a></li>`).join("")}</ul></section>
+      ${[ui.byGoal, ui.byJob].map((name, job) => `<h4>${name}</h4><ul>${Object.entries(JOURNEYS).filter(([, j]) => !!j[5] === !!job).map(([k, j]) => `<li><a href="ban-do.html#lo-trinh-${k}">${say(j[0], j[1])}</a></li>`).join("")}</ul>`).join("")}</section>
     <h3 class="by-line">${ui.byLine}</h3>` + TRIPS.map((ids, i) => `
     <section class="trip"><h3>${ui.trips[i]}</h3><ol>${ids.map((id) => {
       const s = lines.find((l) => l.id === id);

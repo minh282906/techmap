@@ -325,10 +325,11 @@ const POS = {
   esbuild: [27.5, 6.9, "b"],
   rspack: [29.95, 6.9, "b"],
   turbopack: [34.5, 6.9, "b"],
-  powerbi: [17.95, 16.35, "a"],
-  tableau: [19.25, 16.35, "a"],
-  metabase: [20.6, 16.35, "a"],
-  superset: [22.6, 16.35, "a"]
+  powerbi: [19.85, 16.35, "a"],
+  tableau: [21.15, 16.35, "a"],
+  metabase: [22.5, 16.35, "a"],
+  superset: [24.5, 16.35, "a"],
+  excel: [18.1, 16.35, "a"]
 };
 // Ga chung: ga chính nhận thêm mã của các ga đi cặp với nó.
 const HUBS = {
@@ -347,7 +348,7 @@ const ROUTES = {
   "game": [["unity", 0, s], ["unreal", 0, s], [52.6, 10 + s], [54.4, 11.6], "godot", "gamemaker", "roblox", "phaser", "bevy", "pygame", "raylib"],
   "backend": [["django",0.714,0],[6.214,8.5],"fastapi","flask",[8.5,8.5],"express",[11.5,11.5],"fastify","hono","nodejs","deno","bun",[19.5,11.5],"nestjs",[22.4,8.6],"gin","actix","rest","openapi","graphql","grpc","websocket","sse","webhook","prisma","hibernate","drizzle","sqlalchemy",[39.9,8.6],"spring-boot",[42.8,11.5],"ktor","dotnet",[46.9,11.5],"aspnet",[49.9,11.5],"laravel","symfony","rails","phoenix","kafka",[49.9,17.4],[49.6,17.7],"rabbitmq","mqtt","n8n","make","zapier",[43.6,17.7],[43.3,17.4],[43.3,16.8],[42.8,16.3],"keycloak","auth0","stripe"],
   "thiet-ke": ["figma","penpot","sketch","framer","xd",[57,0],[57.9,0.9],"photoshop","illustrator","gimp","photopea","inkscape","krita","canva",[57.9,10.7],[56.9,11.7],"blender","maya","3dsmax","cinema4d","aseprite","rive"],
-  "database": [["postgresql",-0.238,0],[28.762,13.4],[27.762,12.4],"mysql","mariadb","sql-server","oracle-db","sqlite",[19.6,12.4],[18.3,13.7],"mongodb","redis","valkey","cassandra","dynamodb","influxdb","elasticsearch","qdrant","neo4j",[5.3,13.7],[4.7,14.3],[4.7,14.6],[5.3,15.2],"clickhouse","duckdb","bigquery","snowflake","spark","airflow","dbt",[15.95,15.2],[17.1,16.35],"powerbi","tableau","metabase","superset"],
+  "database": [["postgresql",-0.238,0],[28.762,13.4],[27.762,12.4],"mysql","mariadb","sql-server","oracle-db","sqlite",[19.6,12.4],[18.3,13.7],"mongodb","redis","valkey","cassandra","dynamodb","influxdb","elasticsearch","qdrant","neo4j",[5.3,13.7],[4.7,14.3],[4.7,14.6],[5.3,15.2],"clickhouse","duckdb","bigquery","snowflake","spark","airflow","dbt",[15.95,15.2],[17.1,16.35],"excel","powerbi","tableau","metabase","superset"],
   "ai": [["anaconda",-0.238,0],[3.762,11],[2.962,11.8],"miniconda","numpy","pandas","matplotlib","seaborn","scipy","polars","plotly","sklearn","xgboost",[-10.6,11.8],[-10.6,16.4],"opencv","yolo","pytorch","tensorflow","keras","jax","huggingface","mlflow","streamlit","gradio",[2.75,16.4],[2.75,19.2],"cuda","cudnn","tensorrt","rocm","openvino","onnx",[-10.6,19.2],[-10.6,22],"ollama","lmstudio","llamacpp","vllm","comfyui","qwen","gemma","mistral","llama","muse-glimmer","gpt-oss","deepseek","kimi","glm","minimax","hy",[13.2,22],[14.2,23],"langchain","llamaindex","ai-sdk","mcp",[14.2,25.6],[14.6,26],"openai-api","gemini-api","aistudio","grok-api","model-studio","openrouter","claude-console","claude-api"],
   "kiem-thu": ["k6","postman","selenium","cypress","playwright","junit",[21.4,8],[22.5,6.9],"pytest","jest","vitest","vite","esbuild","rollup","rspack","webpack","turbopack","turborepo",[39.8,6.9],[40.9,8],"sonarqube","biome","prettier","eslint","gnu-make",[49,8],[50.2,9.2],[50.2,10.3],"cmake",[51.8,12.85],[50.8,13.85],"llvm","gcc",[45.7,13.85],[44.6,12.75],"gradle","maven"],
   "dong-goi": ["git","github","gitlab",[47.4,21],[46.8,21.6],"bitbucket","gitbucket","docker","podman","kiri","orbstack","helm","kubernetes","github-desktop",[29.3,22.8],[28.3,23.8],"github-actions","jenkins","argocd","terraform","opentofu","ansible","vault","virtualbox","proxmox",[16.5,23.8],[16.5,24.9],"vmware","hyper-v","qemu","parallels"],
@@ -503,9 +504,9 @@ let picked = null;
 document.getElementById("lines").innerHTML = STAGES.map((q) => `<button type="button" data-k="${q.id}" aria-pressed="false" style="--c:${LINES[q.id][1]}"><b>${LINES[q.id][0]}</b><span></span></button>`).join("");
 
 const TEXT = {
-  vi: { walk: "Lối đi bộ", leg: "Tàu trên bản đồ chạy đúng thứ tự các ga. Bấm › để xem lần lượt từng chặng.", whole: "Cả lộ trình", same: "cùng một ga", prev: "Chặng trước", next: "Chặng sau", go: "Lộ trình", ask: "Bạn muốn làm gì?", express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
+  vi: { walk: "Lối đi bộ", leg: "Tàu trên bản đồ chạy đúng thứ tự các ga. Bấm › để xem lần lượt từng chặng.", whole: "Cả lộ trình", same: "cùng một ga", prev: "Chặng trước", next: "Chặng sau", go: "Lộ trình", ask: "Bạn muốn làm gì hoặc học nghề gì?", kinds: ["Theo thứ muốn làm", "Theo nghề"], express: "Tàu tốc hành", local: "Tàu thường", few: (n) => `Chỉ dừng ở ${n} ga cần có.`, all: (n) => `Dừng đủ ${n} ga, kể cả ga để làm tốt hơn.`, swap: "Có thể thay bằng", or: " hoặc ",
     title: "Bản đồ toàn mạng", back: "Về trang đầu", hint: "Hộp nhiều mã là ga chung, hộp 廃 là ga đã đóng. Bấm một mã để mở ga đó, bấm đường tàu hoặc tên tuyến để làm nổi tuyến. Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to.", fit: "Vừa khung", in: "Phóng to", out: "Thu nhỏ", legend: "Chú giải các tuyến", other: "EN", switchTo: "Switch to English" },
-  en: { walk: "Walkway", leg: "The train on the map visits the stops in order. Press › to go leg by leg.", whole: "Whole route", same: "same station", prev: "Previous leg", next: "Next leg", go: "Routes", ask: "What do you want to make?", express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
+  en: { walk: "Walkway", leg: "The train on the map visits the stops in order. Press › to go leg by leg.", whole: "Whole route", same: "same station", prev: "Previous leg", next: "Next leg", go: "Routes", ask: "What do you want to make or become?", kinds: ["By what to make", "By job"], express: "Express", local: "Local", few: (n) => `Stops only at the ${n} stations you need.`, all: (n) => `All ${n} stops, including the ones that make it better.`, swap: "You could use", or: " or ",
     title: "Network map", back: "Home", hint: "A box with several codes is an interchange; 廃 marks a closed station. Pick a code to open that station; pick a track or a line name to highlight the line. Pinch or Ctrl + scroll to zoom.", fit: "Fit", in: "Zoom in", out: "Zoom out", legend: "Line legend", other: "VN", switchTo: "Chuyển sang tiếng Việt" }
 };
 let lang = "vi";
@@ -769,7 +770,7 @@ function setLang(next) {
   document.querySelectorAll("#lines button").forEach((b, i) => { b.lastElementChild.textContent = short(lang === "en" ? EN_STAGES[b.dataset.k][0] : STAGES[i].name); });
   $("go").textContent = t.go; document.querySelector("label").textContent = t.ask;
   $("express").textContent = t.express; $("local").textContent = t.local;
-  $("goal").innerHTML = Object.entries(JOURNEYS).map(([k, j]) => `<option value="${k}">${say(j[0], j[1])}</option>`).join("");
+  $("goal").innerHTML = t.kinds.map((name, job) => `<optgroup label="${name}">${Object.entries(JOURNEYS).filter(([, j]) => !!j[5] === !!job).map(([k, j]) => `<option value="${k}">${say(j[0], j[1])}</option>`).join("")}</optgroup>`).join("");
   if (goal) draw();
   try { localStorage.setItem("lang", lang); } catch { /* không nhớ được lựa chọn, vẫn dùng bình thường */ }
 }

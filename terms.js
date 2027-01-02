@@ -253,6 +253,7 @@ const TERMS = {
   tableau: ["Business intelligence platform", "Proprietary (paid; free Tableau Public)", "BI, Tableau Desktop, Tableau Cloud, Tableau Server, Tableau Public, Tableau Prep, LOD expression, extract, calculated field, dashboard, Salesforce"],
   metabase: ["Open-source business intelligence tool", "AGPL-3.0 (open-source edition), commercial editions", "BI, question, dashboard, query builder, native query, field filter, SQL parameter, embedding, Docker, H2"],
   superset: ["Open-source business intelligence tool", "Apache-2.0", "BI, SQL Lab, dataset, chart, dashboard, SQLAlchemy, Jinja, virtual dataset, Docker Compose, Preset, Airbnb"],
+  excel: ["Spreadsheet", "Proprietary (Microsoft 365, one-time purchase)", "spreadsheet, formula, PivotTable, Power Query, XLOOKUP, SUMIFS, dynamic array, table, VBA, Office Scripts, .xlsx, CSV"],
   latex: ["Document typesetting system", "LPPL-1.3c", "TeX, pdfLaTeX, LuaLaTeX, TeX Live, MiKTeX, MacTeX, latexmk, LaTeX Workshop, VimTeX, Overleaf, BibTeX, biber, .aux, .bib, TikZ, Beamer, KaTeX"],
   neo4j: ["Graph database", "GPL-3.0 (Community)", "node, relationship, property, label, Cypher, traversal, GraphRAG"],
   clickhouse: ["Column-oriented OLAP database", "Apache-2.0", "OLAP, MergeTree, columnar storage, materialized view, partition, sorting key"],

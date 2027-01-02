@@ -1363,6 +1363,10 @@ const STAGES = [
           "Đội phân tích có kho dữ liệu, nhiều bảng báo cáo.", "Một hai bảng báo cáo: view trong database là đủ.", "https://docs.getdbt.com")
       ]],
       ["Báo cáo, dashboard từ dữ liệu (BI)", [
+        T("excel", "Microsoft Excel", "Bảng tính để nhập, tính và phân tích dữ liệu", "Gõ số vào ô, viết công thức là có kết quả ngay. PivotTable gộp hàng nghìn dòng chỉ bằng kéo thả, Power Query làm sạch dữ liệu rồi lặp lại được khi có file mới.",
+          ["Gần như ai đi làm cũng mở được", "Làm phân tích nhỏ nhanh, không cần viết code", "PivotTable và Power Query rất mạnh"],
+          ["Mỗi sheet tối đa 1.048.576 dòng", "Nhiều người sửa dễ lệch bản, khó biết ai đổi gì", "Công thức sai khó phát hiện"],
+          "Phân tích nhanh, bảng nhỏ, file trao đổi với người không rành kỹ thuật.", "Nhiều người ghi cùng lúc, dữ liệu lớn hoặc app cần đọc ghi: dùng database như PostgreSQL.", "https://www.microsoft.com/microsoft-365/excel", "CSV: chỉ là file chữ ngăn bằng dấu phẩy, mở được bằng Excel nhưng không giữ công thức hay định dạng."),
         T("powerbi", "Power BI", "Công cụ BI của Microsoft", "Lấy dữ liệu từ Excel, database, dịch vụ cloud, làm sạch bằng Power Query, tính chỉ số bằng DAX rồi dựng báo cáo kéo thả. Làm báo cáo trong app Desktop trên Windows, chia sẻ qua bản web.",
           ["App Desktop miễn phí", "Hợp với công ty đã dùng Excel, Microsoft 365", "Nối được rất nhiều nguồn dữ liệu"],
           ["App Desktop chỉ có trên Windows", "Chia sẻ cho người khác thường phải mua gói", "DAX khó dần khi công thức phức tạp"],

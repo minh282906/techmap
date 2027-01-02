@@ -415,6 +415,9 @@ const VERSUS = {
   "metabase/superset": ["Muốn dễ dùng, người không biết SQL tự xem","Cần nhiều loại biểu đồ, đội biết SQL","You want ease of use for people without SQL","You need many chart types and the team knows SQL"],
   "metabase/grafana": ["Hỏi dữ liệu kinh doanh trong database","Theo dõi metric theo thời gian và cảnh báo","Questions about business data in a database","Metrics over time and alerts"],
   "superset/grafana": ["Phân tích dữ liệu bằng SQL","Xem metric, log của hệ thống","Analysing data with SQL","Viewing system metrics and logs"],
+  "excel/powerbi": ["Tính nhanh, bảng nhỏ, tự do sửa từng ô","Báo cáo làm mới theo lịch, nhiều người xem","Quick sums and small tables, free editing","Reports refreshed on a schedule for many viewers"],
+  "excel/pandas": ["Xem và sửa bằng tay, không viết code","File lớn, việc lặp lại mỗi ngày","Looking and editing by hand, no code","Large files and work repeated every day"],
+  "excel/postgresql": ["Một người, một file","Nhiều người hoặc app cùng ghi","One person, one file","Many people or an app writing at once"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -808,6 +811,7 @@ const LINKS = {
   },
   // Nơi chạy được.
   run: {
+    "excel": "windows macos android ios",
     "powerbi": "windows", "tableau": "windows macos",
     "hono": "nodejs deno bun cloudflare aws", "snowflake": "aws azure gcp", "sql-server": "windows linux", "ros": "linux", "codeblocks": "windows linux", "vcpkg": "windows linux macos", "ghostty": "macos linux", "rive": "ios android flutter unity", "capacitor": "ios android"
   },

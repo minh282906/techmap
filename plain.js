@@ -242,6 +242,7 @@ const PLAIN = {
   tableau: ["Kéo thả số liệu thành biểu đồ đẹp để tìm ra điều đáng chú ý.", "Drag numbers into good-looking charts to spot what matters."],
   metabase: ["Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.", "Plug it into a database and the whole team can look up numbers by clicking."],
   superset: ["Viết SQL trên web rồi biến kết quả thành biểu đồ, dashboard cho cả đội.", "Write SQL in the browser and turn the results into charts and dashboards for the team."],
+  excel: ["Bảng tính: gõ số vào ô, nó tự tính, tự vẽ biểu đồ.", "A spreadsheet: type numbers into cells and it calculates and draws charts for you."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

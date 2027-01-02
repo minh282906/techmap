@@ -30,6 +30,7 @@
       <p class="lead">Microsoft's base for websites and APIs in C#.</p>
 <p class="open-app"><a href="../?lang=en#doc-aspnet">Open this station on the tech map</a> <a href="../vi/aspnet.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
       <p class="what">A middleware pipeline on Kestrel with built-in dependency injection. Includes Minimal APIs, MVC, SignalR and gRPC, with EF Core as the ORM.</p>
+      <section><h2>History</h2><p>It began as ASP (Active Server Pages), now often called Classic ASP: released in December 1996, with .asp files running on IIS, usually written in VBScript. ASP.NET replaced it in January 2002, using C# on the .NET Framework. ASP.NET Core followed in 2016, rebuilt to run on Linux and macOS too. Classic ASP still runs on IIS but survives only in old systems, and Microsoft is phasing VBScript out.</p></section>
       <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using ASP.NET Core</a><p>Minimal APIs; Service lifetimes; EF Core</p></li></ol></section>
       <section><h2>How it works</h2><p>Kestrel is the built-in web server. Requests flow through a middleware pipeline in the order declared in Program.cs. Dependency injection is built in with three lifetimes: Singleton, Scoped (per request) and Transient.</p></section>
       <section><h2>In practice</h2><p>UseAuthentication must come before UseAuthorization. Don't inject a Scoped service such as DbContext into a Singleton. In EF Core, use AsNoTracking for read-only queries.</p></section>

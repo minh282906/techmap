@@ -1,4 +1,5 @@
 // Lộ trình theo thứ muốn làm: tên, mô tả, rồi các ga theo thứ tự nên đi.
+// Số 1 ở cuối một lộ trình: lộ trình theo nghề, không phải theo thứ muốn làm.
 // Mỗi ga: mã ga, 1 nếu tàu tốc hành cũng dừng, lý do tiếng Việt, lý do tiếng Anh, các ga thay thế được.
 const JOURNEYS = {
   cv: ["Web giới thiệu cá nhân", "A personal website", "Vài trang tĩnh về bạn và dự án đã làm, không tốn tiền server.", "A few static pages about you and your projects, with no server to pay for.", [
@@ -125,5 +126,100 @@ const JOURNEYS = {
     ["visual-studio", 0, "Đặt breakpoint, debug thẳng vào game đang chạy.", "Set breakpoints and debug the running game.", ["jetbrains", "vscode"]],
     ["itch", 1, "Đăng miễn phí để mọi người tải về thử.", "Publish for free so people can download and try it."],
     ["steam", 0, "Khi game đủ lớn để bán.", "When the game is big enough to sell.", ["epic"]]
-  ]]
+  ]],
+  frontend: ["Frontend Developer", "Frontend developer", "Làm phần người dùng nhìn thấy và bấm vào.", "Builds the part people see and click.", [
+    ["html", 1, "Học trước nhất: thẻ, biểu mẫu, cấu trúc trang.", "Learn this first: tags, forms and page structure."],
+    ["css", 1, "Bố cục, màu, chữ và cách vừa với mọi cỡ màn hình.", "Layout, colour, type and fitting every screen size."],
+    ["javascript", 1, "Nền của cả nghề. Nắm chắc rồi hãy học framework.", "The base of the whole job. Get solid here before any framework."],
+    ["git", 1, "Dùng mỗi ngày: nhánh, commit, gộp code.", "Used every day: branches, commits and merges."],
+    ["github", 1, "Nơi để code, nhận góp ý và cho nhà tuyển dụng xem.", "Hosts your code, collects reviews and shows recruiters your work.", ["gitlab"]],
+    ["typescript", 1, "Đa số dự án mới ở công ty dùng nó.", "Most new company projects use it."],
+    ["react", 1, "Nhiều tin tuyển dụng nhất. Học kỹ một cái rồi cái khác sẽ nhanh.", "Asked for in the most job ads. Learn one well and the others come quickly.", ["vue", "angular", "svelte"]],
+    ["tailwind", 0, "Viết giao diện nhanh, nhiều đội đang dùng.", "Quick styling that many teams use.", ["sass"]],
+    ["figma", 0, "Đọc bản thiết kế, lấy màu, cỡ chữ, khoảng cách.", "Read designs and pick up colours, sizes and spacing."],
+    ["vite", 0, "Chạy và đóng gói dự án, biết để sửa khi build lỗi.", "Runs and bundles the project. Know it for when a build breaks."],
+    ["nextjs", 0, "Khi cần trang tải nhanh, lên Google tốt.", "For pages that load fast and do well on Google.", ["nuxt", "sveltekit"]],
+    ["playwright", 0, "Tự bấm thử các luồng chính trước khi đăng.", "Clicks through the main flows before release.", ["cypress"]]
+  ], 1],
+  backend: ["Backend Developer", "Backend developer", "Làm phần xử lý phía sau: API, dữ liệu, đăng nhập.", "Builds what runs behind the scenes: APIs, data and sign-in.", [
+    ["python", 1, "Chọn một ngôn ngữ và học sâu. Python dễ bắt đầu nhất.", "Pick one language and go deep. Python is the easiest start.", ["java", "csharp", "go", "nodejs"]],
+    ["git", 1, "Dùng mỗi ngày: nhánh, commit, gộp code.", "Used every day: branches, commits and merges."],
+    ["linux", 1, "Server gần như đều chạy Linux. Cần quen lệnh, quyền file, xem log.", "Nearly all servers run Linux. Know commands, file permissions and logs."],
+    ["sql", 1, "Học kỹ JOIN, index, transaction. Dùng suốt đời nghề.", "Learn joins, indexes and transactions well. You will use them for your whole career."],
+    ["postgresql", 1, "Thực hành SQL trên một database thật.", "Practise SQL on a real database.", ["mysql", "sql-server"]],
+    ["rest", 1, "Cách đặt đường dẫn, mã lỗi, phân trang cho API.", "How to name paths, return errors and page results in an API.", ["graphql", "grpc"]],
+    ["fastapi", 1, "Framework để viết API. Chọn theo ngôn ngữ đã học.", "A framework for writing APIs. Choose by your language.", ["django", "spring-boot", "aspnet", "nestjs"]],
+    ["keycloak", 0, "Hiểu đăng nhập, phân quyền (OAuth, JWT) qua một công cụ có sẵn trước khi tự làm.", "Understand sign-in and permissions (OAuth, JWT) through a ready tool before building your own.", ["auth0"]],
+    ["redis", 0, "Cache, hàng đợi, giới hạn số lần gọi.", "Caching, queues and rate limits."],
+    ["docker", 1, "Đóng gói app để máy nào cũng chạy giống nhau.", "Packages the app so it runs the same everywhere."],
+    ["pytest", 0, "Viết test cho phần tính tiền, phân quyền trước.", "Test money and permissions first.", ["junit"]],
+    ["kafka", 0, "Khi nhiều service trao đổi dữ liệu. Học sau cùng.", "For many services exchanging data. Leave it for last.", ["rabbitmq"]]
+  ], 1],
+  fullstack: ["FullStack Developer", "Full-stack developer", "Làm được cả giao diện lẫn server. Thêm kỹ năng làm sát khách hàng thì gần với FDE (Forward Deployed Engineer).", "Covers both interface and server. Add working closely with customers and you are near an FDE (forward deployed engineer).", [
+    ["html", 1, "Dựng nội dung trang.", "Builds the page content."],
+    ["css", 1, "Bố cục, màu và vừa với điện thoại.", "Layout, colour and fitting phones."],
+    ["javascript", 1, "Một ngôn ngữ dùng cho cả hai phía.", "One language for both sides."],
+    ["git", 1, "Dùng mỗi ngày: nhánh, commit, gộp code.", "Used every day: branches, commits and merges."],
+    ["typescript", 1, "Dùng chung kiểu dữ liệu giữa giao diện và server.", "Shares data types between interface and server."],
+    ["react", 1, "Làm giao diện.", "Builds the interface.", ["vue", "svelte"]],
+    ["nextjs", 1, "Giao diện và server trong cùng một dự án.", "Interface and server in one project.", ["nuxt", "remix"]],
+    ["postgresql", 1, "Lưu dữ liệu của app. Học SQL ngay trên đó, đừng chỉ dựa vào ORM.", "Stores the app data. Learn SQL on it rather than leaning only on an ORM.", ["mysql"]],
+    ["prisma", 0, "Đọc ghi database bằng TypeScript.", "Reads and writes the database from TypeScript.", ["drizzle"]],
+    ["playwright", 0, "Thử cả luồng từ giao diện tới database.", "Tests the whole flow from interface to database.", ["cypress"]],
+    ["docker", 0, "Máy bạn và server chạy giống nhau.", "Your machine and the server behave the same."],
+    ["vercel", 1, "Đưa app lên mạng cho người khác dùng.", "Puts the app online for others.", ["render", "vps"]]
+  ], 1],
+  devops: ["DevOps Engineer", "DevOps engineer", "Lo cho code được build, đưa lên và chạy ổn định.", "Makes sure code is built, released and kept running.", [
+    ["linux", 1, "Nền của nghề: tiến trình, quyền, mạng, systemd.", "The base of the job: processes, permissions, networking and systemd."],
+    ["bash", 1, "Viết script cho việc lặp lại.", "Scripts for repeated work."],
+    ["git", 1, "Mọi cấu hình đều để trong Git.", "All configuration lives in Git."],
+    ["nginx", 1, "Hiểu tên miền, HTTPS, chuyển request tới app.", "Understand domains, HTTPS and passing requests to apps.", ["caddy", "traefik"]],
+    ["docker", 1, "Đóng gói app thành image.", "Packages apps into images.", ["podman"]],
+    ["github-actions", 1, "Tự test và triển khai mỗi lần đẩy code.", "Tests and deploys on every push.", ["gitlab", "jenkins"]],
+    ["aws", 1, "Học kỹ một cloud: máy ảo, mạng, lưu trữ, phân quyền.", "Learn one cloud well: machines, network, storage and permissions.", ["azure", "gcp"]],
+    ["terraform", 1, "Dựng hạ tầng bằng file, làm lại được y hệt.", "Builds infrastructure from files you can rerun.", ["opentofu"]],
+    ["ansible", 0, "Cài đặt nhiều server cùng lúc.", "Sets up many servers at once."],
+    ["kubernetes", 0, "Khi có nhiều container, nhiều máy. Học sau Docker.", "For many containers on many machines. Learn it after Docker."],
+    ["prometheus", 1, "Thu số liệu và cảnh báo khi có sự cố.", "Collects metrics and alerts on trouble.", ["datadog"]],
+    ["grafana", 0, "Xem số liệu thành biểu đồ.", "Shows the metrics as charts."],
+    ["vault", 0, "Cất mật khẩu, khóa ở một chỗ an toàn.", "Keeps passwords and keys in one safe place."]
+  ], 1],
+  analyst: ["Data Analyst", "Data analyst", "Tìm câu trả lời trong số liệu và trình bày cho người ra quyết định.", "Finds answers in data and presents them to decision makers.", [
+    ["excel", 1, "Bắt đầu ở đây: công thức, PivotTable, làm sạch dữ liệu.", "Start here: formulas, PivotTables and cleaning data."],
+    ["sql", 1, "Kỹ năng được hỏi nhiều nhất: lọc, gộp, nối bảng, window function.", "The most requested skill: filters, grouping, joins and window functions."],
+    ["postgresql", 1, "Thực hành SQL trên một database thật.", "Practise SQL on a real database.", ["mysql", "sql-server"]],
+    ["powerbi", 1, "Dựng báo cáo cho người khác xem. Chọn theo công ty bạn nhắm tới.", "Builds reports for others. Choose by the companies you aim for.", ["tableau", "metabase"]],
+    ["python", 0, "Khi Excel không kham nổi hoặc việc lặp lại mỗi tuần.", "When Excel cannot cope or the work repeats weekly.", ["r"]],
+    ["jupyter", 0, "Viết code, xem bảng và ghi chú trong cùng một trang.", "Code, tables and notes on one page.", ["colab"]],
+    ["pandas", 0, "Làm sạch và gộp dữ liệu bằng code.", "Cleans and joins data in code.", ["polars"]],
+    ["matplotlib", 0, "Vẽ biểu đồ từ dữ liệu đã xử lý.", "Draws charts from the processed data.", ["seaborn", "plotly"]],
+    ["bigquery", 0, "Nhiều công ty để dữ liệu trong kho trên cloud.", "Many companies keep data in a cloud warehouse.", ["snowflake"]]
+  ], 1],
+  dataeng: ["Data Engineer", "Data engineer", "Dựng đường ống đưa dữ liệu từ nhiều nơi về một kho sạch.", "Builds the pipelines that bring data into one clean warehouse.", [
+    ["sql", 1, "Công cụ chính mỗi ngày.", "The main daily tool."],
+    ["python", 1, "Viết bước lấy và xử lý dữ liệu.", "Writes the steps that fetch and process data."],
+    ["git", 1, "Đường ống dữ liệu cũng là code.", "Data pipelines are code too."],
+    ["linux", 0, "Nơi các đường ống chạy.", "Where the pipelines run."],
+    ["postgresql", 1, "Nguồn dữ liệu hay gặp nhất, học cách thiết kế bảng.", "A very common source, and a place to learn table design.", ["mysql"]],
+    ["docker", 0, "Chạy giống nhau ở máy bạn và server.", "Runs the same on your machine and the server."],
+    ["spark", 0, "Khi dữ liệu quá lớn cho một máy.", "When data is too big for one machine."],
+    ["airflow", 1, "Lên lịch, chạy lại khi lỗi, biết bước nào hỏng.", "Schedules jobs, retries failures and shows which step broke."],
+    ["bigquery", 1, "Kho chứa dữ liệu để phân tích.", "The warehouse for analysis.", ["snowflake", "clickhouse"]],
+    ["dbt", 1, "Biến dữ liệu thô thành bảng dùng được, có kiểm tra.", "Turns raw data into tested, usable tables."],
+    ["kafka", 0, "Khi cần dữ liệu chảy liên tục thay vì theo giờ.", "When data must flow constantly, not hourly."],
+    ["terraform", 0, "Dựng kho và quyền truy cập bằng file.", "Creates warehouses and access rights from files.", ["opentofu"]]
+  ], 1],
+  aieng: ["AI Engineer", "AI engineer", "Đưa model AI có sẵn vào sản phẩm thật. Nhiều vị trí FDE ở hãng AI cần đúng bộ này, cộng với làm sát khách hàng.", "Puts existing AI models into real products. Many FDE roles at AI companies need this set, plus working closely with customers.", [
+    ["python", 1, "Ngôn ngữ chung của ngành AI.", "The common language of AI.", ["typescript"]],
+    ["git", 1, "Lưu cả code lẫn prompt.", "Keeps both code and prompts."],
+    ["claude-api", 1, "Gọi model, hiểu token, chi phí, lỗi. Hãng nào cũng học được. Nắm chắc rồi mới cần tới LangChain.", "Call a model and learn tokens, cost and errors. Any vendor will do. Get this down before reaching for LangChain.", ["openai-api", "gemini-api"]],
+    ["fastapi", 1, "Server giữ API key và kiểm tra quyền.", "The server that holds the API key and checks permissions."],
+    ["postgresql", 1, "Lưu dữ liệu, thêm pgvector để tìm theo nghĩa cho RAG.", "Stores data. Add pgvector to search by meaning for RAG.", ["qdrant"]],
+    ["mcp", 1, "Cho model dùng dữ liệu và công cụ bên ngoài.", "Lets models use outside data and tools."],
+    ["pytest", 1, "Chạy bộ câu hỏi mẫu mỗi lần đổi prompt hoặc model.", "Runs sample questions whenever the prompt or model changes."],
+    ["huggingface", 0, "Tìm model mở và bộ dữ liệu.", "Finds open models and datasets."],
+    ["ollama", 0, "Chạy model trên máy khi dữ liệu không được gửi ra ngoài.", "Runs models locally when data may not leave.", ["vllm", "lmstudio"]],
+    ["docker", 0, "Đóng gói app để triển khai.", "Packages the app for deployment."],
+    ["pytorch", 0, "Khi cần hiểu sâu hoặc tinh chỉnh model.", "For deeper understanding or fine-tuning."]
+  ], 1]
 };
