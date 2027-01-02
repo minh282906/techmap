@@ -39,7 +39,7 @@ ssh deploy@server.example.com
 <i class="c"># reach a remote database through a tunnel</i>
 ssh -L <i class="n">5433</i>:<i class="n">127.0.0.1</i>:<i class="n">5432</i> deploy@server.example.com</code></pre></figure></section>
       <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quản trị server, tunnel vào database nội bộ, Git qua SSH.</dd></div><div><dt>Không nên dùng khi</dt><dd>Deploy thủ công lặp lại: chuyển sang CI/CD hoặc IaC.</dd></div></dl>
-        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Xác thực bằng public key, mã hóa đầu cuối</li><li>Tạo tunnel bằng port forwarding: local, remote, dynamic</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Quản lý và thu hồi key khó khi nhiều máy</li><li>Cổng 22 public bị brute-force liên tục</li></ul></section></div></section>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Điều khiển máy chủ ở xa qua đường truyền mã hóa</li><li>Xác thực bằng public key, mã hóa đầu cuối</li><li>Tạo tunnel bằng port forwarding: local, remote, dynamic</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Quản lý và thu hồi key khó khi nhiều máy</li><li>Cổng 22 public bị brute-force liên tục</li></ul></section></div></section>
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Giao thức remote access mã hóa</dd></div><div><dt>License</dt><dd>BSD-style</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>public key authentication, Ed25519, port forwarding, known_hosts, scp/sftp, ssh-agent, sshd</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://www.openssh.com" target="_blank" rel="noopener">www.openssh.com</a></dd></div></dl></section>
       <section><h2>Ga liên quan</h2>
