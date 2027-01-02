@@ -11,7 +11,7 @@ const EN_STAGES = {
     "Always needed. One product may use two or three languages for different parts.", "For the web, learn JavaScript and then TypeScript. For data, AI or automation, learn Python.",
     ["Data, automation", "Web, scripting", "Compiled to native code", "Low-level code", "Querying, computing, long-lived systems", "Backend, functional", "Desktop, games", "Blockchain", "Markup, data formats", "Mobile"]],
   "terminal": ["Terminal & CLI", "Where do you type commands, and how do you install tools?", "The chef's knives and boards: guests never see them, but they're used every day.",
-    "Most developer tools are driven from the command line. You type commands in a shell and add tools or libraries with a package manager. Command-line tools for one kind of work, such as GCC or Claude Code, sit on the line for that work.",
+    "Most developer tools are driven from the command line. You type commands in a shell and add tools or libraries with a package manager. This line holds only the tools every stage shares. A command-line tool that belongs to one stage sits on that stage's line.",
     "Always needed, whether you build web, apps or games. The more backend and server work, the more you use it.", "Use the shell your machine has, and learn a few basic commands plus curl. For Python use uv; for JavaScript use npm.",
     ["Shell", "Command-line utilities", "Packages, environments: Python, JavaScript", "Package managers: operating system", "Other shells and tools", "Terminal apps, Linux inside Windows", "Remote screens", "Libraries for other languages"]],
   "editor": ["Editors & IDEs", "What do you write and edit code with?", "The main stove, where the cook stands.",

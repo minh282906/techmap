@@ -48,7 +48,7 @@ const page = (title, intro, [vi, en], color, body) => `<!DOCTYPE html>
   <meta property="og:title" content="${attr(title)}">
   <meta property="og:description" content="${attr(intro)}">
   <meta property="og:url" content="${SITE}${say(vi, en)}">
-  <meta property="og:image" content="${SITE}social-preview.png?v=11">
+  <meta property="og:image" content="${SITE}social-preview.png?v=12">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0a0a0b">
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
