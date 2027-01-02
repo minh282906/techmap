@@ -447,6 +447,12 @@ const PERL_INSTALL = ["Cài Perl trên từng hệ điều hành", "Installing P
   ["Chỉ cần để chạy LaTeX", "latexmk viết bằng Perl. Dùng MiKTeX trên Windows thì cài thêm Strawberry Perl, dùng TeX Live thì đã có sẵn.", "latexmk is written in Perl. With MiKTeX on Windows, add Strawberry Perl. TeX Live already includes it."],
   ["Trùng GCC", "Nếu gcc --version ra bản lạ, chạy where.exe gcc để xem bản nào đứng trước trong PATH.", "If gcc --version shows an unexpected version, run where.exe gcc to see which copy comes first in PATH."]
 ]];
+const PY_COMMANDS = ["Gõ python, python3 hay py", "python, python3 or py", [
+  ["python", "Nên dùng trên Windows. Chạy bản Python đứng đầu trong PATH, hoặc bản của môi trường ảo đang bật.", "The one to use on Windows. Runs the first Python in PATH, or the one in the active virtual environment."],
+  ["python3", "Dùng trên Linux, macOS, vì ở đó python từng là Python 2. Trên Windows, lệnh này có thể chỉ mở Microsoft Store.", "For Linux and macOS, where python used to mean Python 2. On Windows it may only open the Microsoft Store."],
+  ["py", "Chỉ có trên Windows, để chọn phiên bản: py -3.13 main.py. Gõ py list để xem máy có những bản nào, bộ cài cũ thì gõ py -0.", "Windows only, for choosing a version: py -3.13 main.py. Type py list to see what is installed, or py -0 with the older installer."],
+  ["Cài trên Windows", "Python install manager là cách cài mới, tải và đổi phiên bản bằng lệnh py. Bộ cài cũ có ô Add python.exe to PATH sẽ không còn từ Python 3.16.", "The Python install manager is the new way: py downloads and switches versions. The older installer, with the Add python.exe to PATH box, won't be made for Python 3.16 and later."]
+]];
 const GCC_NAMES = ["GCC, gcc, g++ và MinGW khác gì nhau", "GCC, gcc, g++ and MinGW", [
   ["GCC", "Cả bộ trình biên dịch: GNU Compiler Collection.", "The whole set of compilers: GNU Compiler Collection."],
   ["gcc, g++", "Hai lệnh trong bộ đó, gõ trong terminal. File C dùng gcc, file C++ dùng g++. Bấm build trong VS Code thì VS Code gõ giúp bạn.", "Two commands from that set, typed in a terminal. Use gcc for C and g++ for C++. Pressing build in VS Code runs them for you."],
@@ -1132,10 +1138,11 @@ for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
+TABLES.python = [PY_COMMANDS, ...(TABLES.python || [])];
 for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
 for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
-  "Lỡ dùng gcc cho C++": "Using gcc for C++",
+  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cài trên Windows": "Installing on Windows",
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
