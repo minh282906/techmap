@@ -3,12 +3,20 @@
 // Các cặp mỗi bên lo một việc, thường dùng chung: hiện ở bảng "Ga liên quan" thay vì bảng chọn một trong hai. Câu viết theo kiểu "Dùng a để ...".
 const TOGETHER = new Set([
   "html/css", "html/svg", "inkscape/svg", "csv/pandas", "javascript/wasm", "rust/wasm", "cpp/wasm", "markdown/yaml", "apache/tomcat", "nginx/tomcat", "spring-boot/tomcat", "eslint/prettier", "opentelemetry/prometheus", "terraform/ansible",
+  "claude-console/claude-api", "copilot/ms-copilot", "gemini-notebook/gemini", "gemini-notebook/colab", "antigravity-app/gemini", "muse-glimmer/muse", "turbopack/turborepo",
   "helm/terraform", "numpy/pandas", "sentry/uptime-kuma", "sentry/prometheus",
   "grafana/google-analytics", "mongodb/elasticsearch", "postgresql/elasticsearch", "redis/mongodb",
-  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "pi/pi-roam", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
+  "clickhouse/postgresql", "playwright/postman", "jupyter/pandas", "gemini-api/aistudio", "claude-api/claude-code", "claude-api/claude-desktop", "openai-api/chatgpt", "gemini-api/gemini", "aistudio/gemini", "grok-api/grok", "csharp/dotnet", "dotnet/aspnet", "ai-sdk/openrouter", "qwen/model-studio", "alibaba-cloud/model-studio", "llama/llamacpp", "pip/venv", "rest/openapi", "conda/miniconda", "conda/anaconda", "numpy/scipy", "pandas/matplotlib", "pandas/seaborn",
   "prometheus/grafana", "opentelemetry/grafana", "curl/jq", "ssh/vps", "nginx/nodejs", "docker/github-actions", "html/javascript", "pytorch/cuda", "pytorch/huggingface", "postgresql/redis", "blender/unity", "blender/unreal", "blender/godot", "wordpress/mysql", "wordpress/mariadb", "ai-sdk/nextjs", "redux/tanstack-query", "zustand/tanstack-query",
   "figma/blender", "figma/framer", "figma/illustrator", "photoshop/illustrator", "gimp/inkscape", "blender/photoshop", "blender/krita", "maya/unreal", "maya/unity", "3dsmax/unreal", "3dsmax/unity"
 ]);
+// Cùng một hệ: chung hãng, chung tài khoản hoặc chung agent, dùng song song được. Câu viết theo kiểu "Dùng a khi ...".
+const SAME = new Set([
+  "antigravity/agy", "antigravity-app/agy", "antigravity/antigravity-app", "claude-code/claude-desktop", "claude-desktop/claude-duet", "codex/chatgpt", "copilot-cli/copilot", "grok/cursor",
+  "pi/pi-roam", "gemini/gemini-agent", "github-cli/github-desktop"
+]);
+// Cùng hãng, cái sau thay cái trước.
+const NEWER = new Set(["agy/gemini-cli", "objective-c/swift", "muse-glimmer/llama"]);
 const VERSUS = {
   "photoshop/photopea": ["Làm hằng ngày, file nặng, cần AI tạo sinh và plugin","Chỉ thỉnh thoảng mở PSD hay sửa nhanh, không muốn cài và trả phí","You edit daily, with heavy files, generative AI and plug-ins","You only open a PSD or make quick edits now and then, with nothing to install or pay"],
   "gimp/photopea": ["Cần mã nguồn mở, làm ngoại tuyến lâu dài, viết plugin Python","Quen tay với Photoshop, cần mở PSD ngay trên trình duyệt","You want open source, long-term offline work and Python plug-ins","You are used to Photoshop and need to open PSDs right in the browser"],
@@ -57,7 +65,7 @@ const VERSUS = {
   "blender/godot": ["Dựng model 3D và animation","Ghép chúng thành game chạy được","Make 3D models and animations","Turn them into a playable game"],
   "muse-glimmer/llama": ["Bắt đầu dự án mới, có card 24 GB","Máy yếu cần bản 1B, 3B, hoặc theo tài liệu cũ","You are starting something new with a 24 GB card","You need 1B or 3B for a weak machine, or follow older guides"],
   "muse-glimmer/qwen": ["Agent viết code, cần đọc cả video","Cần nhiều cỡ, mạnh tiếng Việt, Nhật, Trung","Coding agents that also read video","You want many sizes and strong Vietnamese, Japanese and Chinese"],
-  "muse-glimmer/muse": ["Tải model về tự chạy","Cần agent có sẵn trong terminal","You want a model to download and run","You want a ready-made agent in the terminal"],
+  "muse-glimmer/muse": ["Tải model về tự chạy","Nhờ agent viết code trong terminal","Download a model and run it yourself","Have an agent write code in the terminal"],
   "gpt-oss/gemma": ["Suy luận nhiều bước, chỉ cần chữ","Cần đọc ảnh, hoặc máy yếu hơn 16 GB","Multi-step reasoning with text only","You need image input, or have under 16 GB"],
   "gpt-oss/qwen": ["Muốn model của OpenAI, mức suy nghĩ dễ chỉnh","Cần bản mới hơn, nhiều cỡ hơn","You want an OpenAI model with simple effort levels","You want newer versions and more sizes"],
   "gpt-oss/openai-api": ["Dữ liệu phải ở lại máy, không trả theo token","Cần model GPT mới và mạnh nhất","Data must stay local with no per-token bill","You need the newest and strongest GPT models"],
@@ -337,8 +345,8 @@ const VERSUS = {
   "gcc/cmake": ["Dịch code ra chương trình","Điều khiển trình biên dịch cho dự án nhiều file","Compiles the code","Steers the compiler for larger projects"],
   "gcc/msys2": ["Trình biên dịch","Nơi tải trình biên dịch về Windows","The compiler itself","Where Windows users get it"],
   "llvm/gcc": ["macOS, lỗi dễ đọc, công cụ kèm theo","Linux, nhúng, nhiều loại chip","macOS, clear errors, extra tools","Linux, embedded, many chips"],
-  "gemini-notebook/gemini": ["Hỏi trên một bộ tài liệu cố định, cần dẫn nguồn","Hỏi đáp chung, không cần chuẩn bị tài liệu","Questions about a fixed set of documents, with citations","General questions with nothing to prepare"],
-  "gemini-notebook/colab": ["Đọc hiểu tài liệu, để AI tự chạy code","Tự viết, tự chạy và chia sẻ code Python","Understanding documents while AI runs the code","Writing, running and sharing your own Python"],
+  "gemini-notebook/gemini": ["Hỏi trên một bộ tài liệu cố định, cần dẫn nguồn","Hỏi đáp chung, không cần chuẩn bị tài liệu","Ask about a fixed set of documents, with citations","Ask general questions with nothing to prepare"],
+  "gemini-notebook/colab": ["Đọc hiểu tài liệu, để AI tự chạy code","Tự viết, tự chạy và chia sẻ code Python","Understand documents while AI runs the code","Write, run and share your own Python"],
   "gemini-notebook/jupyter": ["Hỏi bằng lời","Kiểm soát từng dòng code, dữ liệu ở máy mình","Asking in plain words","Control of every line, with data on your machine"],
   "cargo/npm": ["Dự án Rust, có sẵn cả build và test","Dự án JavaScript, TypeScript","Rust projects, with build and test built in","JavaScript and TypeScript projects"],
   "cargo/cmake": ["Code Rust, tải thư viện tự động","Code C, C++","Rust code, with libraries fetched for you","C and C++ code"],
@@ -358,7 +366,7 @@ const VERSUS = {
   "copilot-cli/opencode": ["Có gói Copilot, làm nhiều với issue và pull request","Cần mã nguồn mở, tự nối model","You have a Copilot plan and live in issues and pull requests","You need open source and your own model connection"],
   "claude-code/copilot-cli": ["Dùng gói Claude, chỉ cần model Claude","Muốn đổi model giữa nhiều hãng trong một gói","You have a Claude plan and only need Claude models","You want to switch between companies' models in one plan"],
   "gemini/ms-copilot": ["Dùng Gmail, Drive, Google Docs","Dùng Windows, Outlook, Word, Excel","You use Gmail, Drive and Google Docs","You use Windows, Outlook, Word and Excel"],
-  "copilot/ms-copilot": ["Viết code trong repo, mở pull request","Hỏi đáp, soạn thảo, làm việc văn phòng","Writing code in a repo and opening pull requests","Questions, writing and office work"],
+  "copilot/ms-copilot": ["Viết code trong repo, mở pull request","Hỏi đáp, soạn thảo, làm việc văn phòng","Write code in a repo and open pull requests","Ask questions, write and do office work"],
   "chatgpt/ms-copilot": ["Muốn chat và Codex trong một app","Muốn trợ lý có sẵn trong Windows, nối với Microsoft 365","You want chat and Codex in one app","You want the assistant built into Windows, connected to Microsoft 365"],
   "haskell/lean": ["Viết phần mềm thật bằng ngôn ngữ hàm, cần nhiều thư viện","Cần chứng minh chương trình hay định lý là đúng","You write real software in a functional language and need libraries","You need to prove a program or theorem correct"],
   "rust/lean": ["Cần nhanh, an toàn bộ nhớ, hệ sinh thái lớn","Cần chứng minh cả logic, không chỉ an toàn bộ nhớ","You need speed, memory safety and a large ecosystem","You need the logic itself proved, not just memory safety"],
@@ -402,7 +410,7 @@ const VERSUS = {
   "turbopack/webpack": ["Dự án Next.js, muốn khỏi cấu hình","Cần plugin webpack, hoặc không dùng Next.js","You use Next.js and want no setup","You need webpack plugins, or do not use Next.js"],
   "turbopack/vite": ["Làm với Next.js","React không kèm Next.js, Vue, Svelte, thư viện","You build with Next.js","React without Next.js, Vue, Svelte or a library"],
   "turbopack/rspack": ["Đã chọn Next.js","Đang dùng webpack ngoài Next.js, muốn nhanh hơn","You already chose Next.js","You run webpack outside Next.js and want more speed"],
-  "turbopack/turborepo": ["Gộp code của một app Next.js","Chạy lệnh cho nhiều package trong một repo","Bundling the code of one Next.js app","Running commands across many packages in a repo"],
+  "turbopack/turborepo": ["Gộp code của một app Next.js","Chạy lệnh cho nhiều package trong một repo","Bundle the code of one Next.js app","Run commands across many packages in a repo"],
   "webpack/rspack": ["Phụ thuộc plugin chỉ chạy trên webpack","Muốn giữ cấu hình webpack mà build nhanh hơn","You depend on plugins that only run on webpack","You want to keep a webpack config and build faster"],
   "vite/rspack": ["Dự án mới, muốn ít cấu hình","Dự án webpack có sẵn, cần Module Federation","You start fresh and want little setup","You have a webpack project or need Module Federation"],
   "vite/esbuild": ["Làm app web, cần dev server và HMR","Đóng gói code server, CLI, script","You build a web app and need a dev server with HMR","You package server code, a CLI or scripts"],
@@ -459,6 +467,14 @@ const VERSUS = {
   "centos-stream/fedora": ["Ổn định hơn, gần với RHEL","Đồ mới nhất, hợp máy cá nhân","Steadier and close to RHEL","The newest software, good on a personal machine"],
   "android/harmonyos": ["Người dùng ở hầu hết các nước","Người dùng máy Huawei ở Trung Quốc","Users in most countries","Huawei users in China"],
   "ios/harmonyos": ["Người dùng iPhone, trả tiền nhiều","Người dùng máy Huawei ở Trung Quốc","iPhone users, who pay more readily","Huawei users in China"],
+  "mistral-vibe/qwen-code": ["Dùng model Mistral, hãng ở châu Âu","Dùng model Qwen của Alibaba","Mistral models from a European company","Qwen models from Alibaba"],
+  "mistral-vibe/opencode": ["Chủ yếu dùng Mistral hoặc model trên máy","Đổi qua lại nhiều hãng","Mostly Mistral or local models","Switching between many providers"],
+  "openhands/devin": ["Mã nguồn mở, tự chạy trên máy mình","Dịch vụ trọn gói, có IDE đi kèm","Open source and self-hosted","A complete service with its own IDE"],
+  "openhands/opencode": ["Nhiều agent, việc tự chạy theo lịch","Một agent, làm ngay trong terminal","Many agents and scheduled work","One agent, right in the terminal"],
+  "openhands/n8n": ["Việc cần đọc và sửa code","Nối các app với nhau, ít đụng tới code","Work that reads and changes code","Connecting apps with little code"],
+  "kilo-code/cline": ["Muốn có sẵn kho model chung một tài khoản","Muốn duyệt kỹ từng bước, có checkpoint","One account for a large model catalogue","Careful step-by-step approval with checkpoints"],
+  "kilo-code/opencode": ["Làm trong VS Code hoặc JetBrains","Làm trong terminal","You work in VS Code or JetBrains","You work in the terminal"],
+  "kilo-code/copilot": ["Tự chọn model, trả theo lượng dùng","Trả gói tháng, gắn liền với GitHub","Any model, paid by use","A monthly plan tied to GitHub"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -552,7 +568,7 @@ const VERSUS = {
   "codex/grok": ["Muốn sandbox và chặn mạng bật sẵn","Dùng model Grok, tự bật sandbox khi cần","You want the sandbox and network block on by default","You use Grok models and will turn the sandbox on yourself"],
   "opencode/grok": ["Muốn đổi nhiều hãng model, đóng góp được vào dự án","Chủ yếu dùng model Grok","You want many model vendors and a project that takes contributions","You mainly use Grok models"],
   "agy/grok": ["Dùng gói Google và model Gemini","Dùng gói hoặc API của Grok","You have a Google plan and use Gemini models","You use a Grok plan or API"],
-  "agy/gemini-cli": ["Tài khoản Google cá nhân, hoặc dùng Gemini 4 trở lên","Công ty có license Gemini Code Assist, cần công cụ mã nguồn mở","You have a personal Google account, or use Gemini 4 and later","Your company has a Gemini Code Assist license and needs an open-source tool"],
+  "agy/gemini-cli": ["Dùng tài khoản Google cá nhân, kể cả gói AI Pro, Ultra","Công ty có license Gemini Code Assist, hoặc có API key trả phí. Tài khoản cá nhân không đăng nhập được nữa","You have a personal Google account, including AI Pro and Ultra","Your company has a Gemini Code Assist license, or you have a paid API key. Personal accounts can no longer sign in"],
   "claude-code/gemini-cli": ["Dùng model Claude, tài khoản cá nhân hay công ty đều được","Công ty đã có license Gemini Code Assist","You use Claude models, with a personal or company account","Your company already has a Gemini Code Assist license"],
   "codex/gemini-cli": ["Dùng gói ChatGPT, muốn sandbox bật sẵn","Công ty đã có license Gemini Code Assist","You have a ChatGPT plan and want the sandbox on by default","Your company already has a Gemini Code Assist license"],
   "claude-code/muse": ["Dùng model Claude, hệ plugin và tài liệu phong phú","Dùng model Muse, muốn sandbox bật sẵn","You use Claude models and want its plugins and extensive docs","You use Muse models and want the sandbox on from the start"],
@@ -585,7 +601,7 @@ const VERSUS = {
   "antigravity/devin": ["Đội dùng Gemini và hạ tầng Google","Cần chuyển việc qua lại giữa agent local và agent trên cloud","Your team uses Gemini and Google infrastructure","You move work between local and cloud agents"],
   "antigravity/copilot": ["Muốn một editor riêng gắn sẵn agent của Google","Muốn completion ổn định trong IDE có sẵn và tích hợp pull request","You want a separate editor with Google's agent built in","You want steady completion in your current IDE plus pull request integration"],
   "antigravity/antigravity-app": ["Tự gõ code, muốn completion và agent trong một editor","Giao việc cho nhiều agent song song rồi duyệt plan, diff","You type the code and want completion and an agent in one editor","You hand work to parallel agents, then review plans and diffs"],
-  "antigravity-app/gemini": ["Để agent đọc và sửa code trong repo","Hỏi nhanh, tra cứu, làm việc với Google Workspace","You want an agent to read and change code in a repo","You ask quick questions or work in Google Workspace"],
+  "antigravity-app/gemini": ["Nhờ agent đọc và sửa code trong repo","Hỏi nhanh, tra cứu, làm việc với Google Workspace","Have an agent read and change code in a repo","Ask quick questions and work in Google Workspace"],
   "claude-desktop/antigravity-app": ["Dùng gói Claude, muốn Claude Code có giao diện","Dùng gói Google, muốn thử miễn phí với model Gemini","You have a Claude plan and want Claude Code with an interface","You have a Google plan or want to start free with Gemini models"],
   "chatgpt/antigravity-app": ["Dùng gói ChatGPT, muốn chat và Codex trong một app","Dùng gói Google, muốn duyệt cả trang web chạy thử trong app","You have a ChatGPT plan and want chat and Codex in one app","You have a Google plan and want to review running web pages inside the app"],
   "devin/copilot": ["Giao việc dài, theo dõi nhiều agent một chỗ","Cần completion hằng ngày, chi phí dễ dự đoán hơn","You delegate long tasks and track many agents in one place","You need everyday completion at a more predictable cost"],
@@ -678,7 +694,7 @@ const VERSUS = {
   "muse-agent/dots": ["Đặt chỗ, mua sắm, việc gia đình","Dự án có tài liệu và code, làm trong Slack, Teams","Booking, shopping and family tasks","Projects with documents and code, in Slack or Teams"],
   "claude-duet/dots": ["Đang có skill, connector trong Claude, nhiều email và lịch","Đang dùng ChatGPT, muốn giao cả phần code cho Codex","You have skills and connectors in Claude, and lots of email and meetings","You use ChatGPT and want to pass code work to Codex"],
   "muse-agent/claude-duet": ["Việc cá nhân, muốn dùng miễn phí","Việc văn phòng, đang có gói Claude trả phí","Personal tasks, free to use","Office work, and you have a paid Claude plan"],
-  "claude-desktop/claude-duet": ["Ngồi làm cùng AI, sửa file trên máy","Để AI tự theo dõi email, lịch khi bạn không mở máy","You work alongside the AI on local files","You want AI to watch email and calendars while you're away"],
+  "claude-desktop/claude-duet": ["Ngồi làm cùng AI, sửa file trên máy","Muốn AI tự theo dõi email, lịch cả khi bạn tắt máy","You work alongside the AI on local files","You want AI to watch email and calendars while you're away"],
   "n8n/make": ["Cần tự cài trên server, chèn code, giữ dữ liệu ở chỗ mình","Không muốn lo server, thích dựng bằng sơ đồ","You need self-hosting, custom code and data kept in-house","You don't want to run a server and like building with diagrams"],
   "n8n/zapier": ["Có người viết code, chạy nhiều, muốn kiểm soát chi phí","Không ai viết code, cần nối nhanh vài app","You have a developer, run a lot and want to control costs","Nobody writes code and you need a few apps connected fast"],
   "make/zapier": ["Quy trình có rẽ nhánh, lặp danh sách","Quy trình thẳng hai ba bước, cần app hiếm gặp","The workflow branches and loops over lists","It is two or three steps in a row, or needs a rare app"],
@@ -959,6 +975,7 @@ const MAKERS = {
   "Snowflake": "snowflake streamlit",
   "Hugging Face": "huggingface gradio",
   "n8n": "n8n nod",
+  "Mistral AI": "mistral mistral-vibe",
   "Earendil": "pi pi-roam"
 };
 

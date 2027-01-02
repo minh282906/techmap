@@ -636,7 +636,11 @@ const STAGES = [
         T("qwen-code", "Qwen Code", "AI coding agent của Alibaba trong terminal", "Mã nguồn mở, phát triển từ Gemini CLI và chỉnh cho model Qwen. Nối được model của hãng khác qua API kiểu OpenAI, Anthropic, Gemini, hoặc model chạy trên máy.",
           ["Mã nguồn mở, chọn được model", "Hợp với model Qwen giá rẻ", "Lệnh giống Gemini CLI, dễ quen"],
           ["Kết quả phụ thuộc model bạn nối", "Ít người dùng hơn Claude Code, Codex"],
-          "Muốn dùng model Qwen hoặc model chạy trên máy.", "Cần kết quả tốt nhất cho việc khó: Claude Code, Codex.", "https://qwenlm.github.io/qwen-code-docs/", "Qwen: model AI. Qwen Code: công cụ dùng model đó để sửa code.")
+          "Muốn dùng model Qwen hoặc model chạy trên máy.", "Cần kết quả tốt nhất cho việc khó: Claude Code, Codex.", "https://qwenlm.github.io/qwen-code-docs/", "Qwen: model AI. Qwen Code: công cụ dùng model đó để sửa code."),
+        T("mistral-vibe", "Mistral Vibe", "Coding agent mã nguồn mở của Mistral AI", "Gõ lệnh vibe trong thư mục dự án để giao việc. Còn có extension VS Code, app desktop, và bản web chạy trên cloud với repo GitHub.",
+          ["Dùng được model trên máy, kể cả khi không có mạng", "Mã nguồn mở, giấy phép Apache-2.0", "Chọn được mức hỏi duyệt"],
+          ["Mặc định sửa file không hỏi trước", "Cần Python, nên cài qua uv", "Mới ra cuối năm 2025, ít bài hướng dẫn"],
+          "Muốn dùng model của hãng châu Âu, hoặc agent chạy hẳn trên máy mình.", "Hay đổi qua lại nhiều hãng model: OpenCode, Kilo Code.", "https://docs.mistral.ai/vibe/code/overview", "Mistral: dòng model. Mistral Vibe: công cụ dùng các model đó để làm việc.")
       ]],
       ["Agent trong terminal (CLI), tự chọn model", [
         T("opencode", "OpenCode", "AI coding agent mã nguồn mở, đa provider", "Đây là harness chạy trong terminal, không tự làm ra model: bạn nối model của nhiều hãng hoặc model local. Giấy phép MIT, tách client và server, tích hợp LSP và MCP.",
@@ -682,6 +686,10 @@ const STAGES = [
           ["Nhiều người cùng xem và làm trong một phiên", "Hội thoại, tài liệu, mật khẩu nằm trên máy của bạn", "Mã nguồn mở, agent tự viết được plugin cho nó"],
           ["Chưa có sandbox, agent có toàn quyền trên máy nó chạy", "Bản alpha, còn thiếu và hay thay đổi", "Windows mới thử nghiệm, Linux chưa có app desktop"],
           "Nhóm nhỏ muốn cùng làm với agent, dữ liệu để trên máy mình.", "Máy có dữ liệu quan trọng, hoặc chỉ cần làm một mình trong terminal: dùng Pi.", "https://docs.earendil.com/pi/latest/roam", "Pi: agent trong terminal cho một người. Pi Roam: sản phẩm khác cùng hãng, cho nhiều người, không thay thế Pi."),
+        T("openhands", "OpenHands", "Trung tâm chạy nhiều coding agent trên máy của bạn", "Giao diện mở trong trình duyệt để giao việc và theo dõi nhiều agent. Có sẵn agent riêng, và chạy được cả Claude Code, Codex, OpenCode, Pi.",
+          ["Một chỗ cho nhiều loại agent", "Chạy trên máy, trong Docker, VPS hoặc cloud", "Đặt lịch, nối Slack và GitHub để việc tự chạy"],
+          ["Cài thẳng trên máy thì agent đụng được mọi file", "Nhiều phần phải dựng hơn một CLI", "Chạy agent liên tục thì tốn tiền model"],
+          "Muốn agent tự nhận việc từ GitHub, Slack và làm cả khi tắt laptop.", "Chỉ cần một agent sửa code ngay trên máy: OpenCode, Claude Code.", "https://docs.openhands.dev/", "Agent Canvas là tên phần giao diện của OpenHands hiện nay. OpenDevin là tên cũ của cả dự án."),
         T("cherry-studio", "Cherry Studio", "App gom nhiều model AI vào một chỗ, mã nguồn mở", "App cho Windows, macOS, Linux. Nối model cloud bằng API key của bạn, hoặc model trên máy qua Ollama, LM Studio. Hỏi nhiều model cùng một câu để so. Có agent làm việc với file, chạy lệnh, MCP và kho tài liệu riêng.",
           ["So câu trả lời của nhiều model cạnh nhau", "Dùng được cả model cloud lẫn model trên máy", "Lịch sử chat và kho tài liệu lưu trên máy"],
           ["Model cloud thì phải tự có API key và tự trả tiền", "AGPL-3.0: sửa rồi phát hành phải mở mã nguồn", "Nhiều tính năng nên lúc đầu dễ rối"],
@@ -736,7 +744,11 @@ const STAGES = [
         T("cline", "Cline", "Coding agent mã nguồn mở, bắt đầu từ VS Code", "Extension cho VS Code và JetBrains, có thêm CLI, app desktop và SDK. Plan mode để bàn cách làm, Act mode để sửa. Mặc định mỗi lần sửa file hay chạy lệnh đều hỏi bạn. Chọn model của nhiều hãng hoặc model trên máy.",
           ["Tự chọn hãng model, kể cả model local", "Hỏi duyệt từng bước, xem diff trong editor", "Có checkpoint để quay lại trước khi sửa"],
           ["Trả tiền theo token nên việc dài dễ tốn", "Duyệt từng bước thì chậm, tự duyệt thì rủi ro", "Credit và gói ClinePass dừng ngày 15/1/2027, phải nối hãng model khác"],
-          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Grok Build.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Grok Build (trước là Cursor): một editor riêng.")
+          "Muốn agent ngay trong VS Code mà không bị buộc vào một hãng model.", "Cần completion khi đang gõ là chính: GitHub Copilot, Grok Build.", "https://docs.cline.bot/", "Cline: extension cài vào editor có sẵn. Grok Build (trước là Cursor): một editor riêng."),
+        T("kilo-code", "Kilo Code", "Coding agent mã nguồn mở cho VS Code, JetBrains và terminal", "Cùng một agent dùng ở editor, terminal hoặc trên web. Có sẵn agent Code, Plan, Ask, Debug cho từng kiểu việc. Tạo tài khoản là dùng được, hoặc nối API key của mình.",
+          ["Hơn 500 model, đổi được giữa chừng", "Trả đúng giá của hãng model, không cộng thêm", "Mã nguồn mở, giấy phép MIT"],
+          ["Việc dài tốn nhiều token", "Nhiều model nên lúc đầu khó chọn", "Thay đổi nhanh, hướng dẫn cũ dễ sai"],
+          "Giữ editor đang dùng mà vẫn đổi model thoải mái.", "Muốn trả gói tháng cố định: GitHub Copilot, Claude Code.", "https://kilo.ai/docs", "Roo Code: đã ngừng, Kilo Code bắt đầu từ mã nguồn của nó.")
       ]]
     ]
   },

@@ -561,6 +561,8 @@ const GLOSSARY = {
   "language server": ["Chương trình chạy nền hiểu một ngôn ngữ, giúp editor gợi ý và báo lỗi.", "A background program that understands a language and gives an editor suggestions and errors."],
   "DAP": ["Debug Adapter Protocol: chuẩn chung để editor nối với công cụ dò lỗi.", "Debug Adapter Protocol: a common way for editors to connect to debuggers."],
   "CRDT": ["Cách lưu dữ liệu để nhiều người cùng sửa một lúc mà tự gộp lại được, không đè nhau.", "A way to store data so several people's simultaneous edits merge without overwriting."],
+  "Agent Canvas": ["Giao diện của OpenHands để giao việc và theo dõi nhiều agent, mở trong trình duyệt.", "The OpenHands interface, opened in the browser, for handing out work and following several agents."],
+  "BYOK": ["Bring Your Own Key: dùng API key của chính bạn, trả tiền thẳng cho hãng model.", "Bring Your Own Key: you use your own API key and pay the model provider directly."],
   "ACP|Agent Client Protocol": ["Chuẩn chung để một AI agent chạy được trong nhiều editor khác nhau.", "A shared standard that lets an AI agent run inside different editors."],
   "inspection|inspections": ["Tính năng dò code để báo chỗ đáng ngờ và gợi ý cách sửa.", "Checks that point out suspicious code and suggest fixes.", "editor"],
   "emulator|simulator": ["Điện thoại giả lập chạy trên máy tính để thử app.", "A pretend phone on your computer for trying apps.", "app editor he-dieu-hanh kiem-thu ngon-ngu"],

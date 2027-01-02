@@ -240,6 +240,9 @@ const HISTORY = {
   "tor-browser": ["Mạng Tor có bản thử đầu tiên ngày 20/9/2002, nay do tổ chức phi lợi nhuận The Tor Project phát triển.", "The Tor network's first alpha dates from 20 September 2002. The non-profit Tor Project develops it today."],
   "centos-stream": ["Công bố ngày 24/9/2019 cùng lúc với CentOS Linux 8. Tháng 12/2020, CentOS Project thông báo dồn sức cho Stream và dừng CentOS Linux.", "Announced on 24 September 2019 alongside CentOS Linux 8. In December 2020 the CentOS Project said it would focus on Stream and end CentOS Linux."],
   harmonyos: ["Huawei ra mắt ngày 9/8/2019, đầu tiên trên TV. Bản bỏ hết code Android ra mắt ngày 22/10/2024, nay gọi là HarmonyOS 5.", "Huawei launched it on 9 August 2019, first on TVs. The version without Android code arrived on 22 October 2024 and is now called HarmonyOS 5."],
+  "mistral-vibe": ["Mistral ra mắt ngày 9/12/2025 cùng model Devstral 2, lúc đầu chỉ có bản terminal.", "Mistral released it on 9 December 2025 together with the Devstral 2 model, at first only for the terminal."],
+  openhands: ["Bắt đầu tháng 3/2024 với tên OpenDevin, lấy cảm hứng từ Devin của Cognition, đổi tên thành OpenHands ngay trong năm đó. Agent Canvas ra mắt tháng 6/2026.", "Started in March 2024 as OpenDevin, inspired by Devin from Cognition, and renamed OpenHands later that year. Agent Canvas arrived in June 2026."],
+  "kilo-code": ["Ra năm 2025, bắt đầu từ mã nguồn của Roo Code, mà Roo Code lại bắt đầu từ Cline. Năm 2026 extension được dựng lại trên nền OpenCode.", "Released in 2025 from the source code of Roo Code, which itself started from Cline. In 2026 the extension was rebuilt on OpenCode."],
   solidity: ["Gavin Wood đề xuất năm 2014, sau đó Christian Reitwiessner và nhóm Ethereum phát triển, kịp dùng khi mạng Ethereum chạy năm 2015. Cú pháp mượn từ JavaScript và C++. Vụ tấn công The DAO năm 2016 khiến reentrancy thành bài học đầu tiên của mọi người viết smart contract.",
     "Gavin Wood proposed it in 2014, and Christian Reitwiessner and the Ethereum team developed it in time for Ethereum's launch in 2015. Its syntax borrows from JavaScript and C++. The DAO attack of 2016 made reentrancy the first lesson for smart contract developers."],
   numpy: ["Travis Oliphant gộp hai thư viện cũ là Numeric và Numarray thành NumPy năm 2006, chấm dứt cảnh cộng đồng Python khoa học dùng hai loại mảng khác nhau. Bản 2.0 ra năm 2024 là lần thay đổi lớn đầu tiên về API sau 18 năm.", "Travis Oliphant merged the older Numeric and Numarray libraries into NumPy in 2006, ending a split between two array types in scientific Python. Version 2.0 in 2024 was the first major API change in 18 years."],
@@ -424,6 +427,17 @@ const HARNESS = ["Model, harness và agent khác nhau thế nào", "Model, harne
 const COPILOT_HOW = ["Vì sao Copilot mạnh dù dùng model hãng khác", "Why Copilot is strong with other companies' models", [
   ["Model", "Chọn được model của OpenAI, Anthropic, Google và nhiều hãng khác, thêm MAI Code của Microsoft, công ty mẹ của GitHub.", "Choose from OpenAI, Anthropic, Google and others, plus MAI Code from Microsoft, GitHub's parent company."],
   ["Harness", "GitHub tự làm, nối sẵn với VS Code, repo, issue và pull request.", "Built by GitHub and already connected to VS Code, repos, issues and pull requests."]
+]];
+const OTHER_AGENTS = ["Tên khác hay gặp trong nhóm này", "Other names you may meet", [
+  ["Aider", "CLI có từ năm 2023, nổi tiếng nhờ tự tạo commit Git sau mỗi lần sửa. Bản phát hành gần nhất là tháng 8/2025.", "A CLI from 2023, known for making a Git commit after each edit. Its latest release dates from August 2025."],
+  ["Amp", "Chạy trên web, app và terminal, mỗi việc có một máy riêng trên cloud. Tự chọn model hợp với từng việc.", "Runs on the web, in apps and in the terminal, with a cloud machine for each task. It picks a suitable model for each job."],
+  ["Crush", "CLI của Charm, chọn được model nhiều hãng. Xem được mã nguồn, nhưng giấy phép FSL không cho làm sản phẩm cạnh tranh.", "A CLI from Charm that works with many providers. The source is public, but its FSL license forbids competing products."],
+  ["Factory", "Agent tên Droid, dùng trong app, terminal, web và điện thoại, hướng tới công ty.", "Its agent is called Droid, for apps, terminal, web and phone, aimed at companies."],
+  ["Roo Code", "Extension VS Code, đã ngừng. Repo đóng ngày 15/5/2026.", "A VS Code extension, now shut down. Its repo was archived on 15 May 2026."]
+]];
+const JETBRAINS_AI = ["AI trong JetBrains", "AI in JetBrains", [
+  ["Junie", "Coding agent của JetBrains, chọn được model nhiều hãng. Có bản CLI. Plugin Junie cũ đã ngừng, chuyển vào Air.", "JetBrains' coding agent, which works with many models. It has a CLI. The old Junie plugin has been retired and moved into Air."],
+  ["Air", "Chỗ giao việc và duyệt kết quả ngay trong IDE từ bản 2026.3. Chạy được Junie, Codex, Claude Agent, GitHub Copilot.", "A place inside the IDE, since version 2026.3, to hand out work and review it. Runs Junie, Codex, Claude Agent and GitHub Copilot."]
 ]];
 const FIRSTS = ["Agent-first, code-first, spec-first, AI-first nghĩa là gì", "What agent-first, code-first, spec-first and AI-first mean", [
   ["Agent-first", "Mở ra là chỗ giao việc cho agent, bạn xem kế hoạch và duyệt kết quả. Ví dụ: Antigravity App, cửa sổ Agents Window của Grok Build.", "It opens on a place to hand work to agents, and you review plans and results. Examples: Antigravity App and the Agents Window in Grok Build."],
@@ -1091,7 +1105,9 @@ for (const id of ["claude-code","codex","agy","cursor","grok","muse","qwen-code"
 // Tên mục trong các bảng trên bằng tiếng Anh. Tên riêng như V8 thì để nguyên.
 for (const id of ["freertos", "zephyr", "linux"]) TABLES[id] = [OS_RTOS, ...(TABLES[id] || [])];
 for (const id of ["antigravity", "antigravity-app", "cursor", "kiro"]) TABLES[id] = [...(TABLES[id] || []), FIRSTS];
-for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot-cli", "pi", "cline"]) TABLES[id] = [HARNESS, ...(id.startsWith("copilot") ? [COPILOT_HOW] : []), ...(TABLES[id] || [])];
+for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot-cli", "pi", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [HARNESS, ...(id.startsWith("copilot") ? [COPILOT_HOW] : []), ...(TABLES[id] || [])];
+for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
+TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 const TABLE_EN = {
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",

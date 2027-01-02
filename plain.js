@@ -275,6 +275,9 @@ const PLAIN = {
   "tor-browser": ["Trình duyệt đi đường vòng qua ba chặng để không ai biết bạn là ai.", "A browser that takes a three-stop detour so nobody knows who you are."],
   "centos-stream": ["Nơi xem trước bản Red Hat sắp ra.", "An early look at the next Red Hat."],
   harmonyos: ["Hệ điều hành trên điện thoại Huawei đời mới.", "The system on newer Huawei phones."],
+  "mistral-vibe": ["Trợ lý viết code trong terminal của hãng Pháp Mistral.", "A terminal coding assistant from the French company Mistral."],
+  openhands: ["Nơi giao việc và theo dõi nhiều AI viết code cùng lúc.", "A place to hand out work to several coding AIs and follow them."],
+  "kilo-code": ["AI viết code cắm vào editor bạn đang dùng, đổi model tùy ý.", "A coding AI for the editor you already use, with any model you like."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

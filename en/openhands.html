@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenHands | Tech map</title>
+  <meta name="description" content="A place to hand out work to several coding AIs and follow them.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/openhands.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/openhands.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/openhands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="OpenHands | Tech map">
+  <meta property="og:description" content="A place to hand out work to several coding AIs and follow them.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/openhands.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#3366ff">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-ai-code">AI Coding</a><span aria-current="page">OpenHands</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>OpenHands</h1><img class="logo" src="../icons/openhands.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">オープンハンズ</p>
+      <p class="lead">A place to hand out work to several coding AIs and follow them.</p>
+<p class="open-app"><a href="../?lang=en#doc-openhands">Open this station on the tech map</a> <a href="../vi/openhands.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">An interface in the browser for handing out work and following several agents. It includes its own agent and can also run Claude Code, Codex, OpenCode and Pi.</p>
+      <section><h2>History</h2><p>Started in March 2024 as OpenDevin, inspired by Devin from Cognition, and renamed OpenHands later that year. Agent Canvas arrived in June 2026.</p></section>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using OpenHands</a><p>Running in Docker; Installing directly</p></li></ol></section>
+      <section><h2>Model, harness and agent: what is the difference</h2><dl><div><dt>Model</dt><dd>The brain: reads the request, thinks, picks the next step. Examples: Claude, GPT, Gemini.</dd></div><div><dt>Harness</dt><dd>The hands: reads files, edits code, runs commands, asks for your approval. Examples: OpenCode, Pi, Cline.</dd></div><div><dt>Agent</dt><dd>Model + harness, working step by step until the job is done.</dd></div><div><dt>Who makes what</dt><dd>Anthropic, OpenAI and Google make both. GitHub Copilot, OpenCode, Pi and Cline let you choose models from many companies.</dd></div><div><dt>Which part matters more</dt><dd>You need both. A weak model, or a harness that leaves out code, gives poor results.</dd></div></dl></section><section><h2>Other names you may meet</h2><dl><div><dt>Aider</dt><dd>A CLI from 2023, known for making a Git commit after each edit. Its latest release dates from August 2025.</dd></div><div><dt>Amp</dt><dd>Runs on the web, in apps and in the terminal, with a cloud machine for each task. It picks a suitable model for each job.</dd></div><div><dt>Crush</dt><dd>A CLI from Charm that works with many providers. The source is public, but its FSL license forbids competing products.</dd></div><div><dt>Factory</dt><dd>Its agent is called Droid, for apps, terminal, web and phone, aimed at companies.</dd></div><div><dt>Roo Code</dt><dd>A VS Code extension, now shut down. Its repo was archived on 15 May 2026.</dd></div></dl></section>
+      <section><h2>How it works</h2><p>It has two parts: the Agent Canvas interface and the agent server, where the agent actually reads files and runs commands. One interface can connect to several servers, such as one on your laptop and a shared one on a VPS. Other companies' agents connect through the ACP standard.</p></section>
+      <section><h2>In practice</h2><p>Installed with npm, the agent runs directly on your machine with no sandbox. Use the Docker version so it sees only the folder you mount. On a server, read the security part of the self-hosting guide before exposing it to the internet.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Agents that pick up work from GitHub or Slack and keep going with your laptop off.</dd></div><div><dt>Avoid it when</dt><dd>One agent editing code on your machine: OpenCode or Claude Code.</dd></div><div><dt>Note</dt><dd>Agent Canvas is the name of today's OpenHands interface. OpenDevin was the project's old name.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>One place for many kinds of agents</li><li>Runs on your machine, in Docker, on a VPS or in the cloud</li><li>Schedules plus Slack and GitHub hooks start work automatically</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Installed directly, the agent can reach every file</li><li>More to set up than a CLI</li><li>Agents running all day add up in model costs</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Self-hosted agent platform</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Technical keywords</dt><dd>OpenDevin, Agent Canvas, agent server, ACP, sandbox, automation, webhook, LLM profile, self-host, cloud agent</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://docs.openhands.dev/" target="_blank" rel="noopener">docs.openhands.dev/</a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick OpenHands when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="opencode.html"><span class="code" aria-hidden="true">V<b>09</b></span><span>OpenCode</span></a></th>
+        <td data-l="Pick OpenHands when">Many agents and scheduled work</td><td data-l="Pick OpenCode when">One agent, right in the terminal</td></tr><tr><th scope="row"><a href="devin.html"><span class="code" aria-hidden="true">V<b>30</b></span><span>Devin Desktop</span></a></th>
+        <td data-l="Pick OpenHands when">Open source and self-hosted</td><td data-l="Pick Devin Desktop when">A complete service with its own IDE</td></tr><tr><th scope="row"><a href="n8n.html"><span style="--c:#0077cc" class="code" aria-hidden="true">B<b>35</b></span><span>n8n</span></a></th>
+        <td data-l="Pick OpenHands when">Work that reads and changes code</td><td data-l="Pick n8n when">Connecting apps with little code</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using OpenHands</h2>
+  <section class="lesson"><h2>Running in Docker</h2><p>The agent sees only the projects folder. Then open http://localhost:8000/canvas. On Linux, user 10001 in the container must be able to read and write that folder.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -it --rm \
+  -p <i class="n">127.0.0.1</i>:<i class="n">8000</i>:<i class="n">8000</i> \
+  -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=<i class="k">true</i> \
+  -v openhands-state:/home/openhands/.openhands \
+  -v <i class="s">"$HOME/projects:/projects"</i> \
+  ghcr.io/openhands/agent-canvas:<i class="n">1.60.1</i></code></pre></figure></section><section class="lesson"><h2>Installing directly</h2><p>Needs Node.js 24 or newer and uv. There is no sandbox this way: the agent can reach all your files.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>npm install -g @openhands/agent-canvas
+agent-canvas</code></pre></figure></section>
+      <nav class="turn"><a href="pi-roam.html">Previous station<b>Pi Roam</b></a><a href="cherry-studio.html">Next station<b>Cherry Studio</b></a></nav></div>
+</article>
+</body>
+</html>

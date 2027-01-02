@@ -7,7 +7,7 @@ const UI = {
     famous: "Ga này nổi tiếng nhờ", pros: "Ưu điểm", cons: "Nhược điểm", use: "Nên dùng khi", avoid: "Không nên dùng khi", confuse: "Lưu ý",
     official: "Trang chính thức", line: "Tuyến", stations: "ga", like: "Hình dung như", need: "Khi nào cần đi", pick: "Chưa biết xuống đâu",
     shut: "Ga đã đóng", shutOn: "Đóng cửa", why: "Vì sao đóng", legacy: "Để lại gì", instead: "Nên xuống ga nào thay", source: "Nguồn",
-    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Ga liên quan", links: { makes: ["Dựng app bằng", "AI dựng app có dùng"], lang: ["Ngôn ngữ", "Dùng trong"], format: ["Định dạng file", "Dùng trong"], base: ["Dựa trên", (name) => `Các ga dựa trên ${name}`], cloud: ["Dịch vụ của", "Dịch vụ có ga riêng"], tool: ["Dành cho", "Công cụ, dịch vụ"], run: ["Chạy trên", "Ga chạy được ở đây"], inside: ["Nằm trong", "Có sẵn bên trong"], bundle: ["Đi kèm sẵn", "Có sẵn trong"], made: ["Viết bằng", (name) => `Các ga viết bằng ${name}`] }, maker: (name) => `Cùng hãng ${name}`, useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi", bare: (name) => `${name} thuần`,
+    license: "License", terms: "Từ khóa kỹ thuật", read: "Đọc kỹ về", history: "Lịch sử", lessons: "Bài học", chapter: "Chương", overview: "Tổng quan", output: "Kết quả", failed: "Compiler báo lỗi", noLessons: "Chưa tải được bài học, có thể do mất mạng.", retry: "Thử lại", how: "Cách hoạt động", practice: "Lưu ý khi dùng thật", sample: "Ví dụ", copy: "Chép", copied: "Đã chép", copyFail: "Không chép được", family: "Chọn IDE theo ngôn ngữ", facts: "Thông số", kind: "Phân loại", when: "Khi nào dùng", together: "Ga liên quan", links: { makes: ["Dựng app bằng", "AI dựng app có dùng"], lang: ["Ngôn ngữ", "Dùng trong"], format: ["Định dạng file", "Dùng trong"], base: ["Dựa trên", (name) => `Các ga dựa trên ${name}`], cloud: ["Dịch vụ của", "Dịch vụ có ga riêng"], tool: ["Dành cho", "Công cụ, dịch vụ"], run: ["Chạy trên", "Ga chạy được ở đây"], inside: ["Nằm trong", "Có sẵn bên trong"], bundle: ["Đi kèm sẵn", "Có sẵn trong"], made: ["Viết bằng", (name) => `Các ga viết bằng ${name}`] }, maker: (name) => `Cùng hãng ${name}`, useFor: (name) => `Dùng ${name} để`, useOther: "Dùng ga kia để", sameFamily: "Cùng hệ, dùng song song được", newer: "Đời trước, đời sau", useWhen: (name) => `Dùng ${name} khi`, useOtherWhen: "Dùng ga kia khi", compare: "Phân vân với ga khác", pickWhen: (name) => `Chọn ${name} khi`, pickOther: "Chọn ga kia khi", bare: (name) => `${name} thuần`,
     other: "EN", switchTo: "Switch to English",
     best: "Mạnh nhất", cost: "Đổi lại", color: "Màu mượn từ tuyến", prev: "Ga trước", next: "Ga sau",
     plan: "Chưa biết bắt đầu từ đâu? Chọn thứ muốn làm hoặc nghề muốn học", routes: "Lộ trình từng ga", routesNote: "Chọn thứ muốn làm hoặc nghề muốn học, bản đồ chỉ ra cần xuống ga nào, theo thứ tự nào.", byGoal: "Theo thứ muốn làm", byJob: "Theo nghề", byLine: "Hoặc xem theo tuyến",
@@ -21,7 +21,7 @@ const UI = {
     famous: "This station is famous for", pros: "Strengths", cons: "Weaknesses", use: "Use it when", avoid: "Avoid it when", confuse: "Note",
     official: "Official site", line: "Line", stations: "stations", like: "Think of it as", need: "When to ride", pick: "Not sure where to get off",
     shut: "Closed stations", shutOn: "Closed", why: "Why it closed", legacy: "What it left behind", instead: "Get off here instead", source: "Source",
-    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Related stations", links: { makes: ["Builds apps with", "AI app builders that use it"], lang: ["Language", "Used in"], format: ["File format", "Used in"], base: ["Based on", (name) => `Stations based on ${name}`], cloud: ["A service of", "Services with their own station"], tool: ["Made for", "Tools and services"], run: ["Runs on", "Stations that run here"], inside: ["Part of", "Built into it"], bundle: ["Comes with", "Included in"], made: ["Written in", (name) => `Stations written in ${name}`] }, maker: (name) => `Also from ${name}`, useFor: (name) => `Use ${name} to`, useOther: "Use the other to", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when", bare: (name) => `Plain ${name}`,
+    license: "License", terms: "Technical keywords", read: "Read more about", history: "History", lessons: "Lessons", chapter: "Chapter", overview: "Overview", output: "Output", failed: "Compiler error", noLessons: "Couldn't load the lessons. You may be offline.", retry: "Try again", how: "How it works", practice: "In practice", sample: "Example", copy: "Copy", copied: "Copied", copyFail: "Couldn't copy", family: "Pick an IDE by language", facts: "Facts", kind: "Category", when: "When to use it", together: "Related stations", links: { makes: ["Builds apps with", "AI app builders that use it"], lang: ["Language", "Used in"], format: ["File format", "Used in"], base: ["Based on", (name) => `Stations based on ${name}`], cloud: ["A service of", "Services with their own station"], tool: ["Made for", "Tools and services"], run: ["Runs on", "Stations that run here"], inside: ["Part of", "Built into it"], bundle: ["Comes with", "Included in"], made: ["Written in", (name) => `Stations written in ${name}`] }, maker: (name) => `Also from ${name}`, useFor: (name) => `Use ${name} to`, useOther: "Use the other to", sameFamily: "Same family, works side by side", newer: "Older and newer", useWhen: (name) => `Use ${name} when`, useOtherWhen: "Use the other when", compare: "Or another station?", pickWhen: (name) => `Pick ${name} when`, pickOther: "Pick the other when", bare: (name) => `Plain ${name}`,
     other: "VN", switchTo: "Chuyển sang tiếng Việt",
     best: "Best at", cost: "In exchange", color: "Colour borrowed from", prev: "Previous station", next: "Next station",
     plan: "Not sure where to start? Pick what to make or a job to learn", routes: "Station by station", routesNote: "Pick what you want to make or the job you want to learn, and the map shows which stations to stop at, in order.", byGoal: "By what to make", byJob: "By job", byLine: "Or browse by line",
@@ -215,7 +215,7 @@ const langButton = () => `<button type="button" class="lang" title="${ui.switchT
 const row = (label, text) => `<div><dt>${label}</dt><dd>${text}</dd></div>`;
 
 function stationView(s, t) {
-  const i = s.techs.indexOf(t), versus = versusTable(s, t, ""), pairs = linkRows(t, "") + versusTable(s, t, "", true);
+  const i = s.techs.indexOf(t), pairs = linkRows(t, "") + versusTable(s, t, "", "together");
   const arrow = (d) => `<svg viewBox="0 0 10 16" aria-hidden="true"><path d="${d}"/></svg>`;
   const side = (o, label, before, after) => o ? `<a href="#${o.id}" aria-label="${label}: ${o.name}">${before}<span>${o.name}<small>${s.letter}-${o.no}</small></span>${after}</a>` : "<span></span>";
   return sign(`${code(s, t)}${logo(t)}<h2>${t.name}</h2><p class="kana" lang="ja">${t.kana}</p><p>${t.kind}</p>`,
@@ -229,7 +229,7 @@ function stationView(s, t) {
     <div class="two"><section><h3>${ui.pros}</h3>${items(t.pros)}</section><section class="cons"><h3>${ui.cons}</h3>${items(t.cons)}</section></div>
     <dl>${row(ui.use, t.use)}${row(ui.avoid, t.avoid)}${t.confuse ? row(ui.confuse, t.confuse) : ""}</dl>
     ${pairs ? `<section class="against"><h3>${ui.together}</h3>${pairs}</section>` : ""}
-    ${versus ? `<section class="against"><h3>${ui.compare}</h3>${versus}</section>` : ""}
+    ${pairTables(s, t, "", (title, table) => `<section class="against"><h3>${title}</h3>${table}</section>`)}
     <p class="links"><a href="#khau-${s.id}">${ui.line} ${s.letter}: ${s.short}</a><a href="${t.url}" target="_blank" rel="noopener">${ui.official} <span aria-hidden="true">↗</span></a></p>`;
 }
 
@@ -252,16 +252,19 @@ const compareTable = (s) => `
         <td data-l="${ui.best}">${t.pros[0]}</td><td data-l="${ui.cost}">${t.cons[0]}</td></tr>`).join("")}</tbody>
     </table>`;
 // Bảng của một ga: so ga đang mở với từng ga thay thế được cho nó, ga cùng nhóm đứng trước.
-function versusTable(s, t, to = "doc-", together = false) {
+// Mỗi cặp thuộc một loại, mỗi loại một bảng: "together" mỗi bên lo một việc, "same" cùng hệ, "newer" đời trước đời sau, còn lại là phân vân.
+const pairKind = (key) => TOGETHER.has(key) ? "together" : SAME.has(key) ? "same" : NEWER.has(key) ? "newer" : "versus";
+const pairTables = (s, t, to, wrap) => [["same", ui.sameFamily], ["newer", ui.newer], ["versus", ui.compare]].map(([kind, title]) => { const table = versusTable(s, t, to, kind); return table ? wrap(title, table) : ""; }).join("");
+function versusTable(s, t, to, kind) {
   const at = lang === "en" ? 2 : 0, peers = PEERS.find((p) => p.includes(t.id)), group = peers ? peers.map((id) => s.techs.find((x) => x.id === id)) : s.groups.find((g) => g[1].includes(t))[1], rows = [];
   for (const line of lines) for (const o of line.techs) {
     const straight = VERSUS[`${t.id}/${o.id}`], pair = straight || VERSUS[`${o.id}/${t.id}`];
-    if (pair && together === TOGETHER.has(`${straight ? t.id : o.id}/${straight ? o.id : t.id}`)) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);
+    if (pair && kind === pairKind(`${straight ? t.id : o.id}/${straight ? o.id : t.id}`)) rows.push([line, o, pair[at + (straight ? 0 : 1)], pair[at + (straight ? 1 : 0)]]);
   }
   rows.sort((a, b) => group.includes(b[1]) - group.includes(a[1]));
-  const [mineIs, otherIs, theirsIs] = together ? [ui.useFor(t.name), ui.useOther, ui.useFor] : [ui.pickWhen(t.name), ui.pickOther, ui.pickWhen];
+  const [mineIs, otherIs, theirsIs] = kind === "together" ? [ui.useFor(t.name), ui.useOther, ui.useFor] : kind !== "versus" ? [ui.useWhen(t.name), ui.useOtherWhen, ui.useWhen] : [ui.pickWhen(t.name), ui.pickOther, ui.pickWhen];
   // So framework với chính ngôn ngữ của nó là so với việc viết ngôn ngữ đó mà không dùng framework.
-  const label = (o) => !together && (LINKS.lang[t.id] || "").split(" ").includes(o.id) ? ui.bare(o.name) : o.name;
+  const label = (o) => kind === "versus" && (LINKS.lang[t.id] || "").split(" ").includes(o.id) ? ui.bare(o.name) : o.name;
   return rows.length ? `
     <table class="versus">
       <thead><tr><td></td><th scope="col">${mineIs}</th><th scope="col">${otherIs}</th></tr></thead>
@@ -381,7 +384,7 @@ function chapterView(t, n) {
 
 function readerView(s, t, n) {
   const deep = DEEP[t.id], part = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
-  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], versus = n ? "" : versusTable(s, t), pairs = n ? "" : linkRows(t, "doc-") + versusTable(s, t, "doc-", true);
+  const [how, practice] = deep ? deep[lang] : [], book = LESSONS[t.id], past = HISTORY[t.id], pairs = n ? "" : linkRows(t, "doc-") + versusTable(s, t, "doc-", "together");
   const chapters = (cls) => book.map(([vi, en], i) => `<a class="${cls}" href="#doc-${t.id}~${i + 1}"${i + 1 === n ? ' aria-current="page"' : ""}>${say(vi, en)}</a>`);
   return `
     ${crumbs([["#", ui.back], [`#khau-${s.id}`, s.short], [n && `#doc-${t.id}`, t.name]])}
@@ -406,7 +409,7 @@ function readerView(s, t, n) {
       ${part(ui.facts, `<dl>${row(ui.kind, t.kind)}${t.license ? row(ui.license, t.license) : ""}${t.words ? row(ui.terms, t.words) : ""}
         ${row(ui.official, `<a href="${t.url}" target="_blank" rel="noopener">${t.url.replace("https://", "")}</a>`)}</dl>`)}
       ${pairs ? part(ui.together, pairs) : ""}
-      ${versus ? part(ui.compare, versus) : ""}`}
+      ${n ? "" : pairTables(s, t, "doc-", part)}`}
     </div>`;
 }
 
