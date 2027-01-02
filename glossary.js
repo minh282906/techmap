@@ -1034,6 +1034,7 @@ const GLOSSARY = {
   "document model": ["Cách lưu mỗi bản ghi thành một khối giống JSON, thay vì chia ra nhiều bảng.", "Storing each record as one JSON-like block instead of splitting it over tables.", "database"],
   "In-Memory OLTP": ["Tính năng của SQL Server giữ bảng trong RAM để giao dịch chạy rất nhanh.", "A SQL Server feature that keeps tables in RAM for very fast transactions."],
   "cloud storage": ["Dịch vụ lưu file trên cloud, trả tiền theo dung lượng dùng.", "A service for keeping files in the cloud, paid by how much you store."],
+  "Docker Hub": ["Kho image của Docker, docker pull mặc định tải từ đây. Có image chính thức của nhiều công nghệ, như PostgreSQL, Node.js.", "Docker's image store, where docker pull downloads from by default. It has official images for many technologies, such as PostgreSQL and Node.js."],
   "container registry|container registries": ["Kho chứa image để các máy tải về chạy, như Docker Hub.", "A store of images that machines download to run, such as Docker Hub."],
   "container runtime": ["Phần mềm trực tiếp chạy container trên máy.", "The software that actually runs containers on a machine."],
   "OCI runtime": ["Phần mềm chạy container theo chuẩn chung OCI, như runc.", "Software that runs containers following the shared OCI standard, such as runc."],

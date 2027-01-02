@@ -470,7 +470,7 @@ const TERMS = {
   gitlab: ["DevSecOps platform, Git hosting", "MIT (CE), Proprietary (EE)", "merge request, GitLab CI/CD, GitLab Runner, .gitlab-ci.yml, pipeline, container registry, self-managed"],
   bitbucket: ["Git hosting by Atlassian", "Proprietary", "pull request, Pipelines, Jira integration, workspace, Data Center"],
   gitbucket: ["Self-hosted Git platform in Scala", "Apache-2.0", "gitbucket.war, JVM, H2, plugin, GitHub API compatibility, Git LFS, LDAP"],
-  docker: ["Container platform", "Apache-2.0 (Engine)", "image, container, layer, Dockerfile, multi-stage build, registry, volume, bridge network, Compose, OCI, namespaces/cgroups"],
+  docker: ["Container platform", "Apache-2.0 (Engine)", "image, container, layer, Dockerfile, multi-stage build, registry, Docker Hub, volume, bridge network, Compose, OCI, namespaces/cgroups"],
   podman: ["OCI container engine (daemonless)", "Apache-2.0", "OCI, rootless, user namespace, crun, conmon, Quadlet, pod, Buildah, Netavark"],
   kiri: ["Container runtime (Rust, Docker-compatible)", "Apache-2.0", "Docker Engine API, Kubernetes CRI, Kiri Forge, BuildKit, WSL 2, microVM, headless"],
   orbstack: ["Docker and Linux VM environment for macOS", "Proprietary (free for personal use)", "Docker engine, Linux machine, VirtioFS, Rosetta, Kubernetes, .orb.local"],
