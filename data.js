@@ -478,7 +478,7 @@ const STAGES = [
   {
     id: "editor", name: "Editor & IDE", ask: "Tự viết và sửa code bằng gì?",
     analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
-    what: "Editor là trình soạn code nhẹ, mở rộng bằng plugin. IDE gộp sẵn debugger, refactor và build cho một hệ ngôn ngữ. Giờ gần như cái nào cũng có AI, có sẵn hoặc thêm bằng extension. Cách chia ở đây: bỏ AI đi mà vẫn có lý do chọn nó thì nằm ở tuyến này, như Android Studio để làm app Android. Sinh ra vì AI thì nằm ở tuyến AI viết code, như Kiro.",
+    what: "Chỗ bạn ngồi viết code. Editor thì nhẹ, mở nhanh, cần gì thêm nấy bằng extension. IDE nặng hơn, đổi lại có sẵn đồ nghề cho một hệ ngôn ngữ: chạy, tìm lỗi, refactor, build. Giờ gần như cái nào cũng có AI, nên tuyến này giữ những thứ bỏ AI đi vẫn đáng dùng, như Android Studio để làm app Android. Thứ sinh ra vì AI, như Kiro, nằm ở tuyến AI viết code.",
     need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
     pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode. Mới học C/C++ có thể dùng Dev-C++, làm dữ liệu thì thêm Jupyter.",
     groups: [
@@ -599,7 +599,7 @@ const STAGES = [
   {
     id: "ai-code", name: "AI viết code", ask: "Giao việc viết code cho AI bằng gì?",
     analogy: "Người phụ bếp biết tự làm theo lời dặn.",
-    what: "AI coding agent đọc repo, sửa file và chạy lệnh theo yêu cầu của bạn. Có loại chạy trong terminal, loại nằm sẵn trong IDE, loại là app riêng, và loại dựng cả app trên web từ lời bạn tả. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
+    what: "Bạn nói việc cần làm, AI coding agent đọc repo, sửa file và chạy lệnh. Các nhóm khác nhau ở chỗ bạn ngồi làm: gõ trong terminal, giao việc trong app desktop, hỏi đáp trong app chat, tả ý tưởng trên web, hoặc viết code trong IDE có AI kề bên. Phần lớn ga ở đây là harness: Claude Code, Codex đi kèm model của chính hãng, còn OpenCode, Pi, Cline để bạn tự chọn model. Trợ lý lo email, lịch nằm ở tuyến AI Agent cá nhân.",
     need: "Tùy chọn, dùng kèm với editor nào cũng được. Code AI viết vẫn cần bạn đọc lại và chạy thử.",
     pick: "Đang dùng VS Code thì thử GitHub Copilot trước. Muốn giao việc dài, sửa nhiều file thì dùng Claude Code hoặc Codex.",
     groups: [
