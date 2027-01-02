@@ -284,7 +284,7 @@ const PLAIN = {
   "claude-duet": ["Trợ lý AI của Anthropic, đọc email và lịch rồi làm trước giúp bạn.", "Anthropic's AI assistant that reads your email and calendar and gets a head start."],
   "dots": ["Trợ lý AI trong ChatGPT, nhận mục tiêu rồi tự làm tiếp khi bạn đi vắng.", "An AI assistant inside ChatGPT that keeps working on your goal while you're away."],
   muse: ["Trợ lý viết code của Meta, hỏi ý bạn trước khi chạy lệnh.", "Meta's coding helper, which asks you before running commands."],
-  cursor: ["Cursor đổi tên: app để giao việc viết code cho AI, bên trong vẫn có editor.", "Cursor, renamed: an app for handing coding work to AI, with an editor still inside."],
+  cursor: ["Cursor đổi tên: giao việc cho AI ở một cửa sổ, tự sửa code ở cửa sổ kia.", "Cursor, renamed: hand work to AI in one window, edit code yourself in the other."],
   antigravity: ["Phần mềm viết code của Google, có trợ lý AI ngay bên cạnh.", "Google's code editor with an AI helper at your side."],
   "antigravity-app": ["App của Google để giao việc cho nhiều trợ lý AI làm cùng lúc.", "Google's app for giving work to several AI helpers at once."],
   devin: ["Phần mềm viết code có AI làm trọn từng việc, trước đây tên là Windsurf.", "A code editor whose AI finishes whole tasks. It used to be called Windsurf."],

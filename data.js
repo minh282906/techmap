@@ -670,7 +670,7 @@ const STAGES = [
           ["Mã nguồn đóng, cần tài khoản Google", "Gói miễn phí bị giới hạn theo tuần, ít model hơn", "Sản phẩm mới, thay đổi nhanh"],
           "Giao việc lớn cho nhiều agent rồi duyệt plan và diff bằng giao diện.", "Tự gõ code là chính: Antigravity IDE. Chạy trong script hoặc CI: Antigravity CLI.", "https://antigravity.google/product/antigravity-2/",
           "Antigravity IDE: editor để tự viết code. Gemini: trợ lý chat, không sửa code trong repo."),
-        T("cursor", "Grok Build", "App giao việc cho agent của xAI, trước là Cursor", "Cursor đổi tên thành Grok Build từ 30/11/2026. Mở app là vào Agents Window để giao việc cho nhiều agent, chạy trên máy hoặc cloud. Editor kiểu VS Code của Cursor vẫn nằm trong app, chuyển qua lại được. Chọn được model của nhiều hãng.",
+        T("cursor", "Grok Build", "App giao việc cho agent của xAI, trước là Cursor", "Cursor đổi tên thành Grok Build từ 30/11/2026. Một app, hai cửa sổ: Agents Window hiện ra đầu tiên, để giao việc cho nhiều agent trên máy hoặc cloud; IDE quen thuộc của Cursor vẫn còn, chọn Open IDE khi muốn tự sửa code. Chọn được model của nhiều hãng.",
           ["Giao việc cho agent và tự sửa code trong một app", "Chọn model từ nhiều nhà cung cấp", "Editor giữ thao tác quen của VS Code, có Tab completion"],
           ["Mã nguồn đóng", "Model hãng khác cần gói Premium trở lên và trả thêm theo mức dùng", "Extension Microsoft độc quyền không dùng được"],
           "Muốn giao việc cho nhiều agent, lúc cần vẫn mở editor ra tự sửa.", "Làm việc thuần terminal hoặc chính sách cấm gửi code ra ngoài.", "https://docs.grok.com/build", "Grok Build CLI: bản chạy trong terminal, gõ lệnh grok. Google tách hai phần này thành hai app: Antigravity App và Antigravity IDE."),
