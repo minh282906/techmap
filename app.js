@@ -111,15 +111,21 @@ for (const [keys, value] of Object.entries(GLOSSARY)) for (const k of keys.split
 const TERM = new RegExp(`(?<![\\p{L}\\p{N}_./@#$-])(${[...MEANING.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[+.]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_/+#-]|\\.\\p{L})`, "giu");
 const fits = ([, , only], id) => !only || (only[0] === "-" ? !only.slice(1).split(" ").includes(id) : only.split(" ").includes(id));
 const meaning = (word, id) => (MEANING.get(word) || MEANING.get(word.toLowerCase()) || []).find((m) => fits(m, id) && say(m[0], m[1]));
+// Từ nằm trong một tên riêng (Build trong Grok Build) thì bỏ qua. Chữ viết tắt đứng cuối tên như API trong Claude API vẫn đúng nghĩa nên vẫn chú thích.
+const NAMED = new RegExp(`(?<![\\p{L}\\p{N}])(${[...NAMES, ...STAGES.flatMap((s) => s.groups.flatMap((g) => g[1].map((t) => t.name)))].filter((n) => /[ -]/.test(n)).sort((a, b) => b.length - a.length).map((n) => n.replace(/[+.()|*?]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
+const inName = (names, m) => names.some((n) => {
+  const end = n.index + n[0].length, stop = m.index + m[0].length;
+  return n.index <= m.index && end >= stop && n[0].length > m[0].length && !(end === stop && /\p{Lu}\S*\p{Lu}/u.test(m[0]));
+});
 function explain(root, id) {
   const seen = new Set(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
   while (walk.nextNode()) if (!walk.currentNode.parentElement.closest("a, button, .term, code, pre, h1, h2, nav, .kana, .stops")) nodes.push(walk.currentNode);
   for (const node of nodes) {
-    const parts = [];
+    const parts = [], names = [...node.data.matchAll(NAMED)];
     let at = 0;
     for (const m of node.data.matchAll(TERM)) {
       const found = meaning(m[0], id);
-      if (!found || seen.has(found)) continue;
+      if (!found || seen.has(found) || inName(names, m)) continue;
       seen.add(found);
       // Dùng dfn chứ không dùng button: trình duyệt cho xuống dòng ngay sau button, làm dấu chấm, dấu phẩy rơi xuống dòng riêng.
       const b = document.createElement("dfn");
