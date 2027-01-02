@@ -478,7 +478,7 @@ const STAGES = [
   {
     id: "editor", name: "Editor & IDE", ask: "Tự viết và sửa code bằng gì?",
     analogy: "Mặt bếp chính, nơi đầu bếp đứng nấu.",
-    what: "Chỗ bạn ngồi viết code. Editor nhẹ, mở nhanh. IDE nặng hơn, đổi lại có sẵn đồ nghề cho một hệ ngôn ngữ: chạy, tìm lỗi, refactor, build. Cả hai đều thêm được tính năng bằng extension hay plugin. Giờ gần như cái nào cũng có AI, nhưng tuyến này chỉ gồm những cái vốn làm ra để bạn tự viết code.",
+    what: "Chỗ bạn ngồi viết code. Editor nhẹ, mở nhanh. IDE nặng hơn, đổi lại có sẵn đồ nghề cho một hệ ngôn ngữ: chạy, tìm lỗi, refactor, build. Cả hai đều thêm được tính năng bằng extension hay plugin. Giờ gần như cái nào cũng có AI, nhưng tuyến này chỉ gồm những ga vốn làm ra để bạn tự viết code.",
     need: "Luôn cần một editor hoặc IDE, kể cả khi AI viết phần lớn code, vì bạn vẫn phải đọc và sửa.",
     pick: "Chưa biết chọn gì thì dùng VS Code. Java, Kotlin hoặc C# thì cân nhắc JetBrains. App Apple bắt buộc có Xcode. Mới học C/C++ có thể dùng Dev-C++, làm dữ liệu thì thêm Jupyter.",
     groups: [
