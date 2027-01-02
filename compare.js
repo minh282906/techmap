@@ -408,6 +408,13 @@ const VERSUS = {
   "vite/esbuild": ["Làm app web, cần dev server và HMR","Đóng gói code server, CLI, script","You build a web app and need a dev server with HMR","You package server code, a CLI or scripts"],
   "rollup/esbuild": ["Thư viện cần output gọn, nhiều plugin","Cần nhanh và ít cấu hình","Your library needs clean output and many plugins","You want speed and little setup"],
   "esbuild/webpack": ["Việc gọn, chạy một lệnh là xong","App lớn cần loader, chia bundle phức tạp","Small jobs done in one command","A large app with loaders and complex splitting"],
+  "powerbi/tableau": ["Đã dùng đồ Microsoft, làm trên Windows","Cần khám phá dữ liệu sâu bằng biểu đồ, có bản cho Mac","You are on Microsoft tools and Windows","You explore data deeply through charts, or need a Mac app"],
+  "powerbi/metabase": ["Báo cáo nhiều công thức, nguồn dữ liệu đa dạng","Chỉ cần hỏi nhanh database, tự host","Reports with many formulas and varied sources","Quick questions to a database, self-hosted"],
+  "powerbi/grafana": ["Báo cáo kinh doanh: doanh thu, khách hàng","Theo dõi server, app đang chạy","Business reports: revenue and customers","Watching running servers and apps"],
+  "tableau/superset": ["Người làm báo cáo không viết SQL","Đội có kỹ sư, muốn mã nguồn mở","Report authors who do not write SQL","A team with engineers that wants open source"],
+  "metabase/superset": ["Muốn dễ dùng, người không biết SQL tự xem","Cần nhiều loại biểu đồ, đội biết SQL","You want ease of use for people without SQL","You need many chart types and the team knows SQL"],
+  "metabase/grafana": ["Hỏi dữ liệu kinh doanh trong database","Theo dõi metric theo thời gian và cảnh báo","Questions about business data in a database","Metrics over time and alerts"],
+  "superset/grafana": ["Phân tích dữ liệu bằng SQL","Xem metric, log của hệ thống","Analysing data with SQL","Viewing system metrics and logs"],
   "markdown/latex": ["Viết README, tài liệu dự án, ghi chú, đọc trên web","Viết bài báo, luận văn nhiều công thức, xuất PDF để in hoặc nộp","You write READMEs, project docs or notes read on the web","You write papers or theses with many formulas, delivered as PDF"],
   "neo4j/postgresql": ["Câu hỏi chính là quan hệ nhiều tầng: bạn của bạn, đường đi, vòng gian lận", "Dữ liệu dạng bảng, quan hệ một hai tầng, cần báo cáo", "Your main questions follow many levels of relationships, such as friends of friends or fraud rings", "Data is tabular, relationships are one or two levels deep, and you need reports"],
   "neo4j/mongodb": ["Mối quan hệ giữa các đối tượng quan trọng hơn bản thân đối tượng", "Mỗi document gần như độc lập, ít nối với nhau", "The links between things matter more than the things", "Each document mostly stands alone"],
@@ -769,6 +776,7 @@ const LINKS = {
     "bolt": "nodejs react vue svelte astro expo supabase", "replit": "python nodejs go"
   },
   lang: {
+    "metabase": "sql", "superset": "sql",
     "postgresql": "sql", "mysql": "sql", "mariadb": "sql", "sqlite": "sql", "oracle-db": "sql", "duckdb": "sql", "bigquery": "sql", "supabase": "sql",
     "influxdb": "sql",
     "snowflake": "sql",
@@ -800,6 +808,7 @@ const LINKS = {
   },
   // Nơi chạy được.
   run: {
+    "powerbi": "windows", "tableau": "windows macos",
     "hono": "nodejs deno bun cloudflare aws", "snowflake": "aws azure gcp", "sql-server": "windows linux", "ros": "linux", "codeblocks": "windows linux", "vcpkg": "windows linux macos", "ghostty": "macos linux", "rive": "ios android flutter unity", "capacitor": "ios android"
   },
   // Tính năng nằm trong một app lớn hơn.
@@ -856,6 +865,7 @@ const LINKS = {
   },
   // Phần mềm được viết bằng ngôn ngữ nào. Khác với lang ở trên: lang là ngôn ngữ bạn gõ khi dùng ga đó.
   made: {
+    "metabase": "clojure", "superset": "python typescript",
     "esbuild": "go", "rspack": "rust", "turbopack": "rust",
     "figma": "cpp", "python": "c", "typescript": "go", "ruby": "c", "lua": "c", "linux": "c", "sqlite": "c", "java": "cpp", "swift": "cpp", "ripgrep": "rust",
     "uv": "rust", "fish": "rust", "rscode": "rust", "zed": "rust", "codex": "rust", "grok": "rust", "goose": "rust", "deno": "rust", "bun": "rust", "influxdb": "rust",

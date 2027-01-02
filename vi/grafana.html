@@ -33,7 +33,7 @@
       <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Grafana</a><p>Data source và dashboard; Biến; Cấu hình bằng file</p></li></ol></section>
       <section><h2>Cách hoạt động</h2><p>Mỗi panel gửi truy vấn qua backend tới data source rồi biến đổi và vẽ kết quả. Dashboard là JSON, nên đưa vào Git và nạp tự động bằng provisioning.</p></section>
       <section><h2>Lưu ý khi dùng thật</h2><p>Đổi mật khẩu admin mặc định trước khi mở ra ngoài. Quản lý dashboard bằng file thay vì sửa tay trên UI.</p></section>
-      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quan sát hệ thống, dashboard chung cho đội vận hành.</dd></div><div><dt>Không nên dùng khi</dt><dd>Phân tích kinh doanh, báo cáo: Metabase, Superset.</dd></div></dl>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Quan sát hệ thống, dashboard chung cho đội vận hành.</dd></div><div><dt>Không nên dùng khi</dt><dd>Phân tích kinh doanh, báo cáo: Metabase, Apache Superset.</dd></div></dl>
         <div class="two"><section><h3>Ưu điểm</h3><ul><li>Gộp nhiều data source vào một dashboard</li><li>Dashboard cộng đồng dùng lại được</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Cần nguồn dữ liệu riêng phía sau</li><li>Dashboard dễ phình, khó bảo trì khi sửa tay</li></ul></section></div></section>
       <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>Dashboard xem metrics, log, trace</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>dashboard, data source, panel, alerting, Loki, Tempo, provisioning</dd></div>
         <div><dt>Trang chính thức</dt><dd><a href="https://grafana.com/oss/grafana/" target="_blank" rel="noopener">grafana.com/oss/grafana/</a></dd></div></dl></section>
@@ -49,7 +49,10 @@
     <table class="versus">
       <thead><tr><td></td><th scope="col">Chọn Grafana khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
       <tbody><tr><th scope="row"><a href="datadog.html"><span class="code" aria-hidden="true">M<b>05</b></span><span>Datadog</span></a></th>
-        <td data-l="Chọn Grafana khi">Tự dựng, chi phí thấp</td><td data-l="Chọn Datadog khi">Trả tiền, có người lo hộ</td></tr></tbody>
+        <td data-l="Chọn Grafana khi">Tự dựng, chi phí thấp</td><td data-l="Chọn Datadog khi">Trả tiền, có người lo hộ</td></tr><tr><th scope="row"><a href="powerbi.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>23</b></span><span>Power BI</span></a></th>
+        <td data-l="Chọn Grafana khi">Theo dõi server, app đang chạy</td><td data-l="Chọn Power BI khi">Báo cáo kinh doanh: doanh thu, khách hàng</td></tr><tr><th scope="row"><a href="metabase.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>25</b></span><span>Metabase</span></a></th>
+        <td data-l="Chọn Grafana khi">Theo dõi metric theo thời gian và cảnh báo</td><td data-l="Chọn Metabase khi">Hỏi dữ liệu kinh doanh trong database</td></tr><tr><th scope="row"><a href="superset.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>26</b></span><span>Apache Superset</span></a></th>
+        <td data-l="Chọn Grafana khi">Xem metric, log của hệ thống</td><td data-l="Chọn Apache Superset khi">Phân tích dữ liệu bằng SQL</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chương 1: Dùng Grafana</h2>
   <section class="lesson"><h2>Data source và dashboard</h2><p>Grafana không lưu số liệu, nó truy vấn Prometheus, Loki, PostgreSQL và nhiều nguồn khác. Mỗi dashboard nên trả lời một câu hỏi, chỉ số quan trọng nằm trên cùng.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code>Row 1   requests per second, error rate, p95 latency

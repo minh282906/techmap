@@ -238,6 +238,10 @@ const PLAIN = {
   turbopack: ["Phần gộp file chạy ngầm bên trong Next.js, giúp sửa code thấy kết quả nhanh.", "The part inside Next.js that joins your files and shows changes quickly."],
   rspack: ["Làm việc của webpack nhưng nhanh hơn, và đọc được gần hết cấu hình cũ.", "Does the job of webpack faster and understands most of the old setup."],
   esbuild: ["Gộp và nén code JavaScript, TypeScript cực nhanh chỉ bằng một lệnh.", "Joins and shrinks JavaScript and TypeScript very quickly with one command."],
+  powerbi: ["Biến bảng số liệu thành báo cáo có biểu đồ, bấm vào là lọc được.", "Turns tables of numbers into reports with charts you can click to filter."],
+  tableau: ["Kéo thả số liệu thành biểu đồ đẹp để tìm ra điều đáng chú ý.", "Drag numbers into good-looking charts to spot what matters."],
+  metabase: ["Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.", "Plug it into a database and the whole team can look up numbers by clicking."],
+  superset: ["Viết SQL trên web rồi biến kết quả thành biểu đồ, dashboard cho cả đội.", "Write SQL in the browser and turn the results into charts and dashboards for the team."],
   latex: ["Gõ lệnh để ra file PDF dàn trang đẹp, mạnh nhất ở công thức toán, hay dùng cho luận văn.", "Type commands to get a well-laid-out PDF. Best for maths, and common for theses."],
 
   bash: ["Nơi gõ lệnh trên Linux, và cũng để ghép nhiều lệnh thành một file chạy tự động.", "Where you type commands on Linux, and a way to join them into a file that runs by itself."],

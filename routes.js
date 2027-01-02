@@ -40,7 +40,7 @@ const JOURNEYS = {
     ["html", 1, "Dựng bảng, bộ lọc và biểu mẫu.", "Builds the tables, filters and forms."],
     ["css", 1, "Cho bảng nhiều cột vẫn dễ đọc.", "Keeps wide tables easy to read."],
     ["htmx", 0, "Lọc, phân trang không tải lại trang mà vẫn ít JavaScript.", "Filters and pages without reloading, with little JavaScript.", ["alpinejs"]],
-    ["chartjs", 0, "Vẽ biểu đồ từ số liệu đã lọc.", "Draws charts from the filtered numbers.", ["d3"]],
+    ["chartjs", 0, "Vẽ biểu đồ từ số liệu đã lọc.", "Draws charts from the filtered numbers.", ["d3", "metabase"]],
     ["playwright", 0, "Thử đăng nhập và phân quyền sau mỗi lần sửa.", "Checks sign-in and permissions after each change."],
     ["vps", 1, "Nơi web chạy thật, dữ liệu nằm trên server của mình.", "Where the site runs, with the data on your own server."],
     ["caddy", 1, "Nhận tên miền và tự lo HTTPS.", "Answers on your domain and handles HTTPS by itself.", ["nginx"]],

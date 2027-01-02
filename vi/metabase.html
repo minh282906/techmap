@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metabase | Bản đồ công nghệ</title>
+  <meta name="description" content="Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/vi/metabase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/metabase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/metabase.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bản đồ công nghệ">
+  <meta property="og:title" content="Metabase | Bản đồ công nghệ">
+  <meta property="og:description" content="Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/vi/metabase.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Đường dẫn"><a href="../">Trang đầu</a><a href="../#khau-database">Cơ sở dữ liệu</a><span aria-current="page">Metabase</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Metabase</h1><img class="logo" src="../icons/metabase.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メタベース</p>
+      <p class="lead">Cắm vào database là cả đội tự xem số liệu bằng cách bấm chọn.</p>
+<p class="open-app"><a href="../#doc-metabase">Mở ga này trên bản đồ công nghệ</a> <a href="../en/metabase.html" lang="en" hreflang="en">English</a></p>
+      <p class="what">Nối vào database rồi bấm chọn để hỏi: lọc gì, gộp theo gì. Người biết SQL thì viết thẳng câu truy vấn. Tự host bằng một lệnh Docker, hoặc thuê bản cloud của hãng.</p>
+      <section><h2>Bài học</h2><ol class="chapters"><li><a class="" href="#chuong-1">Dùng Metabase</a><p>Chạy thử trên máy; Chạy cho cả đội dùng; Câu SQL có ô lọc</p></li></ol></section>
+      <section><h2>Cách hoạt động</h2><p>Metabase không chép dữ liệu của bạn. Mỗi lựa chọn trên màn hình được dịch thành câu truy vấn gửi tới database. Câu hỏi, dashboard và tài khoản lưu ở một database riêng của Metabase.</p></section>
+      <section><h2>Lưu ý khi dùng thật</h2><p>Database riêng đó mặc định là H2, docs khuyên không dùng cho production: hãy trỏ sang PostgreSQL hoặc MySQL ngay từ đầu. Cho Metabase nối bằng tài khoản chỉ đọc, và nối vào bản replica khi dữ liệu lớn.</p></section>
+      <section><h2>Khi nào dùng</h2><dl><div><dt>Nên dùng khi</dt><dd>Startup, đội nhỏ cần dashboard nội bộ từ database đang có.</dd></div><div><dt>Không nên dùng khi</dt><dd>Nhiều loại biểu đồ, người dùng đều biết SQL: Apache Superset.</dd></div></dl>
+        <div class="two"><section><h3>Ưu điểm</h3><ul><li>Dựng xong trong vài phút</li><li>Người không biết SQL vẫn tự xem số liệu</li><li>Bản mã nguồn mở miễn phí</li></ul></section><section class="cons"><h3>Nhược điểm</h3><ul><li>Biểu đồ ít tùy chỉnh hơn Tableau, Apache Superset</li><li>Phân quyền chi tiết nằm ở bản trả phí</li></ul></section></div></section>
+      <section><h2>Thông số</h2><dl><div><dt>Phân loại</dt><dd>BI mã nguồn mở, dễ dùng cho người không biết SQL</dd></div><div><dt>License</dt><dd>AGPL-3.0 (open-source edition), commercial editions</dd></div><div><dt>Từ khóa kỹ thuật</dt><dd>BI, question, dashboard, query builder, native query, field filter, SQL parameter, embedding, Docker, H2</dd></div>
+        <div><dt>Trang chính thức</dt><dd><a href="https://www.metabase.com" target="_blank" rel="noopener">www.metabase.com</a></dd></div></dl></section>
+      <section><h2>Ga liên quan</h2><dl class="near"><div><dt>Ngôn ngữ</dt><dd><a href="sql.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>19</b></span><span>SQL</span></a></dd></div><div><dt>Viết bằng</dt><dd><a href="clojure.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>25</b></span><span>Clojure</span></a></dd></div></dl></section>
+      <section><h2>Phân vân với ga khác</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Chọn Metabase khi</th><th scope="col">Chọn ga kia khi</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="powerbi.html"><span class="code" aria-hidden="true">D<b>23</b></span><span>Power BI</span></a></th>
+        <td data-l="Chọn Metabase khi">Chỉ cần hỏi nhanh database, tự host</td><td data-l="Chọn Power BI khi">Báo cáo nhiều công thức, nguồn dữ liệu đa dạng</td></tr><tr><th scope="row"><a href="superset.html"><span class="code" aria-hidden="true">D<b>26</b></span><span>Apache Superset</span></a></th>
+        <td data-l="Chọn Metabase khi">Muốn dễ dùng, người không biết SQL tự xem</td><td data-l="Chọn Apache Superset khi">Cần nhiều loại biểu đồ, đội biết SQL</td></tr><tr><th scope="row"><a href="grafana.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>02</b></span><span>Grafana</span></a></th>
+        <td data-l="Chọn Metabase khi">Hỏi dữ liệu kinh doanh trong database</td><td data-l="Chọn Grafana khi">Theo dõi metric theo thời gian và cảnh báo</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chương 1: Dùng Metabase</h2>
+  <section class="lesson"><h2>Chạy thử trên máy</h2><p>Ghi rõ số phiên bản thay vì <code>latest</code>. Mở http://localhost:3000 rồi làm theo các bước cài đặt.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d -p <i class="n">3000</i>:<i class="n">3000</i> --name metabase metabase/metabase:v0.<i class="n">65.13</i>
+docker logs -f metabase</code></pre></figure></section><section class="lesson"><h2>Chạy cho cả đội dùng</h2><p>Lưu dữ liệu của Metabase vào PostgreSQL, để cập nhật hay xóa container không mất dashboard.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  metabase:
+    image: metabase/metabase:v0.<i class="n">65.13</i>
+    ports: [<i class="s">"3000:3000"</i>]
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: db
+      MB_DB_PORT: <i class="n">5432</i>
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: metabase
+      MB_DB_PASS: ${MB_DB_PASS}
+    depends_on: [db]
+  db:
+    image: postgres:<i class="n">17</i>
+    environment:
+      POSTGRES_DB: metabase
+      POSTGRES_USER: metabase
+      POSTGRES_PASSWORD: ${MB_DB_PASS}
+    volumes: [<i class="s">"pg:/var/lib/postgresql/data"</i>]
+volumes:
+  pg:</code></pre></figure></section><section class="lesson"><h2>Câu SQL có ô lọc</h2><p><code>{{status}}</code> biến thành ô nhập trên dashboard. Muốn có lịch chọn ngày thì đổi biến sang kiểu Field Filter và không viết dấu bằng.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="f">date_trunc</i>(<i class="s">'month'</i>, created_at) AS month,
+       <i class="f">sum</i>(total) AS revenue
+<i class="k">FROM</i> orders
+<i class="k">WHERE</i> status = {{status}}
+  <i class="k">AND</i> {{created_at}}
+<i class="k">GROUP</i> <i class="k">BY</i> <i class="n">1</i>
+<i class="k">ORDER</i> <i class="k">BY</i> <i class="n">1</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="tableau.html">Ga trước<b>Tableau</b></a><a href="superset.html">Ga sau<b>Apache Superset</b></a></nav></div>
+</article>
+</body>
+</html>

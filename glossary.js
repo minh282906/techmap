@@ -647,6 +647,11 @@ const GLOSSARY = {
   "SQL injection": ["Kiểu tấn công chèn lệnh SQL vào ô nhập để đọc hoặc phá dữ liệu.", "An attack that puts SQL into an input box to read or damage data."],
   "SQL": ["Ngôn ngữ để hỏi và sửa dữ liệu trong database dạng bảng.", "The language for asking about and changing data stored in tables."],
   "raw SQL": ["Tự viết câu SQL thay vì để ORM tạo giúp.", "Writing SQL yourself instead of letting an ORM do it."],
+  "BI|Business Intelligence": ["Business Intelligence: gom số liệu của công ty thành báo cáo và biểu đồ để ra quyết định.", "Business intelligence: turning company numbers into reports and charts that guide decisions."],
+  "DAX": ["Ngôn ngữ công thức của Power BI, trông giống công thức Excel nhưng tính trên cả bảng.", "The formula language of Power BI. It looks like Excel formulas but works on whole tables."],
+  "Power Query": ["Công cụ làm sạch dữ liệu trong Power BI và Excel: bỏ dòng trống, tách cột, đổi kiểu dữ liệu.", "The data-cleaning tool in Power BI and Excel: dropping empty rows, splitting columns, fixing types."],
+  "semantic model|semantic models": ["Lớp đặt giữa dữ liệu thô và báo cáo: ghi các bảng nối với nhau ra sao, mỗi chỉ số tính thế nào.", "The layer between raw data and reports: how tables relate and how each figure is calculated."],
+  "data warehouse|data warehouses|kho dữ liệu": ["Database lớn gom dữ liệu từ nhiều nơi về để phân tích, tách khỏi database mà app đang dùng.", "A large database that gathers data from many places for analysis, apart from the one the app uses."],
   "CommonJS": ["Kiểu chia code JavaScript thành nhiều file có từ thời đầu của Node.js, dùng require và module.exports. Code mới thường dùng ES module.", "The original Node.js way to split JavaScript into files, with require and module.exports. New code usually uses ES modules."],
   "ESM|ES module|ES modules": ["Cách chuẩn để chia code JavaScript thành nhiều file, dùng import và export. Chạy được cả trong trình duyệt lẫn Node.js.", "The standard way to split JavaScript into files, with import and export. Works in browsers and in Node.js."],
   "package.json": ["File ở thư mục gốc của project JavaScript: ghi tên, các thư viện cần cài và các lệnh như npm run dev.", "The file at the root of a JavaScript project listing its name, the libraries it needs and commands such as npm run dev."],
@@ -1037,7 +1042,7 @@ const GLOSSARY = {
 };
 
 // Tên riêng có chứa một từ ở trên: "Store" trong App Store là một phần của tên, không chú thích. Tên các ga thì tự tính, không cần ghi ở đây.
-const NAMES = ["App Store", "Play Store", "Asset Store", "Query Store", "Epic Online Services", "Agent Framework", "Agent Development Kit", "Strands Agents", "Agents SDK", "Model Studio", "Module Federation", "App Service", "Layout Inspector",
+const NAMES = ["Power Platform", "Tableau Cloud", "Tableau Server", "Tableau Public", "Tableau Desktop", "Tableau Prep", "Microsoft Fabric", "App Store", "Play Store", "Asset Store", "Query Store", "Epic Online Services", "Agent Framework", "Agent Development Kit", "Strands Agents", "Agents SDK", "Model Studio", "Module Federation", "App Service", "Layout Inspector",
   "Enterprise Linux", "SUSE Linux Enterprise", "Ubuntu Server", "Manifest V3", "Gameplay Framework", "Entity Framework", "Web Forms", "Solid Queue", "Managed Agents", "Durable Objects", "Edge Functions",
   "Autonomous Database", "Internet Information Services", "Dependency Graph", "NAT Gateway", "Gateway API", "Play App Signing", "Developer Dashboard", "Sublime Merge", "Sealed Secrets", "External Secrets",
   "Vault Secrets User", "GPT Index", "Devin Local", "Local History", "Testing Library", "Time Profiler", "Web Animations API", "Extension Pack", "Extension Bisect", "Workspace Trust", "Variable Explorer",

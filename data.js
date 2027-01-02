@@ -1361,6 +1361,24 @@ const STAGES = [
           ["Chỉ cần biết SQL", "Có test và tài liệu đi kèm mỗi bảng", "Thấy bảng nào lấy từ bảng nào"],
           ["Chỉ làm bước biến đổi, không lo lấy dữ liệu về", "Jinja trộn với SQL dễ rối"],
           "Đội phân tích có kho dữ liệu, nhiều bảng báo cáo.", "Một hai bảng báo cáo: view trong database là đủ.", "https://docs.getdbt.com")
+      ]],
+      ["Báo cáo, dashboard từ dữ liệu (BI)", [
+        T("powerbi", "Power BI", "Công cụ BI của Microsoft", "Lấy dữ liệu từ Excel, database, dịch vụ cloud, làm sạch bằng Power Query, tính chỉ số bằng DAX rồi dựng báo cáo kéo thả. Làm báo cáo trong app Desktop trên Windows, chia sẻ qua bản web.",
+          ["App Desktop miễn phí", "Hợp với công ty đã dùng Excel, Microsoft 365", "Nối được rất nhiều nguồn dữ liệu"],
+          ["App Desktop chỉ có trên Windows", "Chia sẻ cho người khác thường phải mua gói", "DAX khó dần khi công thức phức tạp"],
+          "Công ty dùng đồ Microsoft, báo cáo cho quản lý xem hằng ngày.", "Dùng Mac, hoặc muốn tự host miễn phí: Metabase, Apache Superset.", "https://www.microsoft.com/power-platform/products/power-bi", "Excel: bảng tính để nhập và tính tay. Grafana: xem số liệu hệ thống đang chạy, không phải báo cáo kinh doanh."),
+        T("tableau", "Tableau", "Công cụ BI mạnh về khám phá dữ liệu bằng biểu đồ", "Kéo cột dữ liệu vào khung là ra biểu đồ, đổi góc nhìn rất nhanh. App Desktop chạy trên Windows và macOS, chia sẻ qua Tableau Cloud hoặc Tableau Server. Thuộc Salesforce.",
+          ["Biểu đồ đẹp, tùy chỉnh được sâu", "Khám phá dữ liệu lạ rất nhanh", "Có Tableau Public miễn phí để học và làm portfolio"],
+          ["Gói trả phí đắt, tính theo người", "Bài đăng lên Tableau Public thì ai cũng xem được"],
+          "Người phân tích dữ liệu, báo cáo cần biểu đồ tinh tế.", "Ngân sách nhỏ: Metabase, Apache Superset. Công ty dùng đồ Microsoft: Power BI.", "https://www.tableau.com"),
+        T("metabase", "Metabase", "BI mã nguồn mở, dễ dùng cho người không biết SQL", "Nối vào database rồi bấm chọn để hỏi: lọc gì, gộp theo gì. Người biết SQL thì viết thẳng câu truy vấn. Tự host bằng một lệnh Docker, hoặc thuê bản cloud của hãng.",
+          ["Dựng xong trong vài phút", "Người không biết SQL vẫn tự xem số liệu", "Bản mã nguồn mở miễn phí"],
+          ["Biểu đồ ít tùy chỉnh hơn Tableau, Apache Superset", "Phân quyền chi tiết nằm ở bản trả phí"],
+          "Startup, đội nhỏ cần dashboard nội bộ từ database đang có.", "Nhiều loại biểu đồ, người dùng đều biết SQL: Apache Superset.", "https://www.metabase.com"),
+        T("superset", "Apache Superset", "BI mã nguồn mở cho đội biết SQL", "Trình soạn SQL chạy trên web, nhiều loại biểu đồ và dashboard trong một chỗ. Nối được mọi nguồn có driver Python và dialect SQLAlchemy. Tự host, miễn phí hoàn toàn.",
+          ["Nhiều loại biểu đồ có sẵn", "Mã nguồn mở, không có bản trả phí riêng", "Hợp với kho dữ liệu lớn"],
+          ["Cài và vận hành phức tạp hơn Metabase", "Không hỗ trợ chính thức trên Windows"],
+          "Đội dữ liệu biết SQL, cần nhiều dashboard mà không trả phí theo người.", "Muốn dựng nhanh cho người không biết SQL: Metabase.", "https://superset.apache.org", "TypeScript được gọi là superset của JavaScript: chỉ là cùng chữ, không liên quan.")
       ]]
     ]
   },
@@ -2207,7 +2225,7 @@ const STAGES = [
         T("grafana", "Grafana", "Dashboard xem metrics, log, trace", "Truy vấn và hiển thị dữ liệu từ nhiều nguồn: Prometheus, Loki, PostgreSQL, CloudWatch. Không tự lưu metrics, chỉ đọc từ data source.",
           ["Gộp nhiều data source vào một dashboard", "Dashboard cộng đồng dùng lại được"],
           ["Cần nguồn dữ liệu riêng phía sau", "Dashboard dễ phình, khó bảo trì khi sửa tay"],
-          "Quan sát hệ thống, dashboard chung cho đội vận hành.", "Phân tích kinh doanh, báo cáo: Metabase, Superset.", "https://grafana.com/oss/grafana/"),
+          "Quan sát hệ thống, dashboard chung cho đội vận hành.", "Phân tích kinh doanh, báo cáo: Metabase, Apache Superset.", "https://grafana.com/oss/grafana/"),
         T("loki", "Grafana Loki", "Gom log của mọi server về một chỗ", "Chỉ đánh chỉ mục theo nhãn như tên app, môi trường, còn nội dung log nén lại, nên rẻ hơn Elasticsearch nhiều. Xem và tìm ngay trong Grafana.",
           ["Rẻ, lưu được lâu", "Xem chung với biểu đồ trong Grafana", "Cú pháp giống Prometheus"],
           ["Tìm chữ trong lượng log lớn chậm hơn", "Đặt nhãn sai là chậm hẳn"],

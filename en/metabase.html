@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metabase | Tech map</title>
+  <meta name="description" content="Plug it into a database and the whole team can look up numbers by clicking.">
+  <link rel="canonical" href="https://minh282906.github.io/techmap/en/metabase.html">
+  <link rel="alternate" hreflang="vi" href="https://minh282906.github.io/techmap/vi/metabase.html">
+  <link rel="alternate" hreflang="en" href="https://minh282906.github.io/techmap/en/metabase.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech map">
+  <meta property="og:title" content="Metabase | Tech map">
+  <meta property="og:description" content="Plug it into a database and the whole team can look up numbers by clicking.">
+  <meta property="og:url" content="https://minh282906.github.io/techmap/en/metabase.html">
+  <meta property="og:image" content="https://minh282906.github.io/techmap/social-preview.png?v=11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="reading">
+<article id="reader" class="plain-page" style="--c:#c1a470">
+
+    <div class="crumbs"><nav aria-label="Breadcrumb"><a href="./">Home</a><a href="../?lang=en#khau-database">Database</a><span aria-current="page">Metabase</span></nav></div>
+    <div class="text">
+      <div class="name"><h1>Metabase</h1><img class="logo" src="../icons/metabase.svg" alt="" height="64" decoding="sync" referrerpolicy="no-referrer"></div>
+      <p class="kana" lang="ja">メタベース</p>
+      <p class="lead">Plug it into a database and the whole team can look up numbers by clicking.</p>
+<p class="open-app"><a href="../?lang=en#doc-metabase">Open this station on the tech map</a> <a href="../vi/metabase.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <p class="what">Connect a database, then click to ask: what to filter and what to group by. People who know SQL can write queries directly. Self-host it with one Docker command or rent the cloud version.</p>
+      <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Metabase</a><p>Trying it locally; Running it for a team; SQL with a filter box</p></li></ol></section>
+      <section><h2>How it works</h2><p>Metabase does not copy your data. Each choice on screen becomes a query sent to your database. Questions, dashboards and accounts live in a separate database of its own.</p></section>
+      <section><h2>In practice</h2><p>That separate database defaults to H2, which the docs say to avoid in production: point it to PostgreSQL or MySQL from day one. Connect Metabase with a read-only account, and to a replica when data is large.</p></section>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>Startups and small teams that need internal dashboards from an existing database.</dd></div><div><dt>Avoid it when</dt><dd>Many chart types and users who all know SQL: Apache Superset.</dd></div></dl>
+        <div class="two"><section><h3>Strengths</h3><ul><li>Up and running in minutes</li><li>People without SQL can look up numbers themselves</li><li>The open-source edition is free</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Less chart control than Tableau or Apache Superset</li><li>Fine-grained permissions are in the paid edition</li></ul></section></div></section>
+      <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Open-source business intelligence tool</dd></div><div><dt>License</dt><dd>AGPL-3.0 (open-source edition), commercial editions</dd></div><div><dt>Technical keywords</dt><dd>BI, question, dashboard, query builder, native query, field filter, SQL parameter, embedding, Docker, H2</dd></div>
+        <div><dt>Official site</dt><dd><a href="https://www.metabase.com" target="_blank" rel="noopener">www.metabase.com</a></dd></div></dl></section>
+      <section><h2>Related stations</h2><dl class="near"><div><dt>Language</dt><dd><a href="sql.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>19</b></span><span>SQL</span></a></dd></div><div><dt>Written in</dt><dd><a href="clojure.html"><span style="--c:#a9cc51" class="code" aria-hidden="true">N<b>25</b></span><span>Clojure</span></a></dd></div></dl></section>
+      <section><h2>Or another station?</h2>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Pick Metabase when</th><th scope="col">Pick the other when</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="powerbi.html"><span class="code" aria-hidden="true">D<b>23</b></span><span>Power BI</span></a></th>
+        <td data-l="Pick Metabase when">Quick questions to a database, self-hosted</td><td data-l="Pick Power BI when">Reports with many formulas and varied sources</td></tr><tr><th scope="row"><a href="superset.html"><span class="code" aria-hidden="true">D<b>26</b></span><span>Apache Superset</span></a></th>
+        <td data-l="Pick Metabase when">You want ease of use for people without SQL</td><td data-l="Pick Apache Superset when">You need many chart types and the team knows SQL</td></tr><tr><th scope="row"><a href="grafana.html"><span style="--c:#e5171f" class="code" aria-hidden="true">M<b>02</b></span><span>Grafana</span></a></th>
+        <td data-l="Pick Metabase when">Questions about business data in a database</td><td data-l="Pick Grafana when">Metrics over time and alerts</td></tr></tbody>
+    </table></section>
+    <h2 class="name" id="chuong-1">Chapter 1: Using Metabase</h2>
+  <section class="lesson"><h2>Trying it locally</h2><p>Name a version instead of <code>latest</code>. Open http://localhost:3000 and follow the setup.</p><figure><figcaption>Shell</figcaption><pre tabindex="0"><code>docker run -d -p <i class="n">3000</i>:<i class="n">3000</i> --name metabase metabase/metabase:v0.<i class="n">65.13</i>
+docker logs -f metabase</code></pre></figure></section><section class="lesson"><h2>Running it for a team</h2><p>Keep Metabase data in PostgreSQL so updating or removing the container loses nothing.</p><figure><figcaption>YAML</figcaption><pre tabindex="0"><code>services:
+  metabase:
+    image: metabase/metabase:v0.<i class="n">65.13</i>
+    ports: [<i class="s">"3000:3000"</i>]
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: db
+      MB_DB_PORT: <i class="n">5432</i>
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: metabase
+      MB_DB_PASS: ${MB_DB_PASS}
+    depends_on: [db]
+  db:
+    image: postgres:<i class="n">17</i>
+    environment:
+      POSTGRES_DB: metabase
+      POSTGRES_USER: metabase
+      POSTGRES_PASSWORD: ${MB_DB_PASS}
+    volumes: [<i class="s">"pg:/var/lib/postgresql/data"</i>]
+volumes:
+  pg:</code></pre></figure></section><section class="lesson"><h2>SQL with a filter box</h2><p><code>{{status}}</code> becomes an input on the dashboard. For a date picker, switch the variable to a Field Filter and leave out the equals sign.</p><figure><figcaption>SQL</figcaption><pre tabindex="0"><code><i class="k">SELECT</i> <i class="f">date_trunc</i>(<i class="s">'month'</i>, created_at) AS month,
+       <i class="f">sum</i>(total) AS revenue
+<i class="k">FROM</i> orders
+<i class="k">WHERE</i> status = {{status}}
+  <i class="k">AND</i> {{created_at}}
+<i class="k">GROUP</i> <i class="k">BY</i> <i class="n">1</i>
+<i class="k">ORDER</i> <i class="k">BY</i> <i class="n">1</i>;</code></pre></figure></section>
+      <nav class="turn"><a href="tableau.html">Previous station<b>Tableau</b></a><a href="superset.html">Next station<b>Apache Superset</b></a></nav></div>
+</article>
+</body>
+</html>

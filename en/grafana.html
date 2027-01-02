@@ -33,7 +33,7 @@
       <section><h2>Lessons</h2><ol class="chapters"><li><a class="" href="#chuong-1">Using Grafana</a><p>Data sources and dashboards; Variables; Configuration as files</p></li></ol></section>
       <section><h2>How it works</h2><p>Each panel sends queries through the backend to a data source, then transforms and draws the result. Dashboards are JSON, so keep them in Git and load them with provisioning.</p></section>
       <section><h2>In practice</h2><p>Change the default admin password before exposing it. Manage dashboards as files instead of editing in the UI.</p></section>
-      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>System observability and shared operations dashboards.</dd></div><div><dt>Avoid it when</dt><dd>Business analytics and reports: Metabase or Superset.</dd></div></dl>
+      <section><h2>When to use it</h2><dl><div><dt>Use it when</dt><dd>System observability and shared operations dashboards.</dd></div><div><dt>Avoid it when</dt><dd>Business analytics and reports: Metabase or Apache Superset.</dd></div></dl>
         <div class="two"><section><h3>Strengths</h3><ul><li>Combines many data sources in one dashboard</li><li>Reusable community dashboards</li></ul></section><section class="cons"><h3>Weaknesses</h3><ul><li>Needs separate data stores behind it</li><li>Hand-edited dashboards sprawl and get hard to maintain</li></ul></section></div></section>
       <section><h2>Facts</h2><dl><div><dt>Category</dt><dd>Observability dashboards</dd></div><div><dt>License</dt><dd>AGPL-3.0</dd></div><div><dt>Technical keywords</dt><dd>dashboard, data source, panel, alerting, Loki, Tempo, provisioning</dd></div>
         <div><dt>Official site</dt><dd><a href="https://grafana.com/oss/grafana/" target="_blank" rel="noopener">grafana.com/oss/grafana/</a></dd></div></dl></section>
@@ -49,7 +49,10 @@
     <table class="versus">
       <thead><tr><td></td><th scope="col">Pick Grafana when</th><th scope="col">Pick the other when</th></tr></thead>
       <tbody><tr><th scope="row"><a href="datadog.html"><span class="code" aria-hidden="true">M<b>05</b></span><span>Datadog</span></a></th>
-        <td data-l="Pick Grafana when">Self-hosted at low cost</td><td data-l="Pick Datadog when">Paid and managed for you</td></tr></tbody>
+        <td data-l="Pick Grafana when">Self-hosted at low cost</td><td data-l="Pick Datadog when">Paid and managed for you</td></tr><tr><th scope="row"><a href="powerbi.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>23</b></span><span>Power BI</span></a></th>
+        <td data-l="Pick Grafana when">Watching running servers and apps</td><td data-l="Pick Power BI when">Business reports: revenue and customers</td></tr><tr><th scope="row"><a href="metabase.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>25</b></span><span>Metabase</span></a></th>
+        <td data-l="Pick Grafana when">Metrics over time and alerts</td><td data-l="Pick Metabase when">Questions about business data in a database</td></tr><tr><th scope="row"><a href="superset.html"><span style="--c:#c1a470" class="code" aria-hidden="true">D<b>26</b></span><span>Apache Superset</span></a></th>
+        <td data-l="Pick Grafana when">Viewing system metrics and logs</td><td data-l="Pick Apache Superset when">Analysing data with SQL</td></tr></tbody>
     </table></section>
     <h2 class="name" id="chuong-1">Chapter 1: Using Grafana</h2>
   <section class="lesson"><h2>Data sources and dashboards</h2><p>Grafana doesn't store metrics: it queries Prometheus, Loki, PostgreSQL and more. Each dashboard should answer one question, with key numbers at the top.</p><figure><figcaption>Grafana</figcaption><pre tabindex="0"><code>Row 1   requests per second, error rate, p95 latency
