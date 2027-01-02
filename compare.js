@@ -760,6 +760,7 @@ const LINKS = {
     "bolt": "nodejs react vue svelte astro expo supabase", "replit": "python nodejs go"
   },
   lang: {
+    "postgresql": "sql", "mysql": "sql", "mariadb": "sql", "sqlite": "sql", "oracle-db": "sql", "duckdb": "sql", "bigquery": "sql", "supabase": "sql",
     "influxdb": "sql",
     "snowflake": "sql",
     "clickhouse": "sql",
