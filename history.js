@@ -450,8 +450,14 @@ const PERL_INSTALL = ["Cài Perl trên từng hệ điều hành", "Installing P
 const PY_COMMANDS = ["Gõ python, python3 hay py", "python, python3 or py", [
   ["python", "Nên dùng trên Windows. Chạy bản Python đứng đầu trong PATH, hoặc bản của môi trường ảo đang bật.", "The one to use on Windows. Runs the first Python in PATH, or the one in the active virtual environment."],
   ["python3", "Dùng trên Linux, macOS, vì ở đó python từng là Python 2. Trên Windows, lệnh này có thể chỉ mở Microsoft Store.", "For Linux and macOS, where python used to mean Python 2. On Windows it may only open the Microsoft Store."],
-  ["py", "Chỉ có trên Windows, để chọn phiên bản: py -3.13 main.py. Gõ py list để xem máy có những bản nào, bộ cài cũ thì gõ py -0.", "Windows only, for choosing a version: py -3.13 main.py. Type py list to see what is installed, or py -0 with the older installer."],
-  ["Cài trên Windows", "Python install manager là cách cài mới, tải và đổi phiên bản bằng lệnh py. Bộ cài cũ có ô Add python.exe to PATH sẽ không còn từ Python 3.16.", "The Python install manager is the new way: py downloads and switches versions. The older installer, with the Add python.exe to PATH box, won't be made for Python 3.16 and later."]
+  ["py", "Chỉ có trên Windows, để chọn phiên bản: py -3.13 main.py. Gõ py list để xem máy có những bản nào, bộ cài cũ thì gõ py -0.", "Windows only, for choosing a version: py -3.13 main.py. Type py list to see what is installed, or py -0 with the older installer."]
+]];
+const PY_WINDOWS = ["Cài Python trên Windows", "Installing Python on Windows", [
+  ["Cách mới", "Cài Python install manager một lần, từ Microsoft Store hoặc python.org. Sau đó gõ py install 3.15 để tải, py list để xem, py uninstall 3.15 để gỡ.", "Install the Python install manager once, from the Microsoft Store or python.org. Then type py install 3.15 to download, py list to see what you have, and py uninstall 3.15 to remove."],
+  ["Cách cũ", "Mỗi phiên bản là một file cài riêng. Bị coi là lỗi thời từ Python 3.14, và không còn từ 3.16.", "Each version has its own installer. Deprecated since Python 3.14 and not made for 3.16 and later."],
+  ["Ô Add python.exe to PATH", "Chỉ có ở bộ cài cũ. Nên tick nếu máy chỉ có một bản Python, không thì gõ python sẽ không chạy.", "Only in the older installer. Tick it if this is your only Python, or typing python won't work."],
+  ["Hai đời lệnh py", "Đời cũ chỉ chọn phiên bản để chạy, đời mới tải và gỡ được. Máy có cả hai thì đời cũ chạy trước, khi đó gõ pymanager thay cho py.", "The older py only chooses a version to run; the newer one also downloads and removes them. With both installed, the older one wins, so type pymanager instead."],
+  ["python.exe có sẵn trong Windows", "File nằm trong thư mục WindowsApps chỉ là lối tắt mở Microsoft Store, không phải Python thật.", "The file in the WindowsApps folder is only a shortcut that opens the Microsoft Store, not a real Python."]
 ]];
 const GCC_NAMES = ["GCC, gcc, g++ và MinGW khác gì nhau", "GCC, gcc, g++ and MinGW", [
   ["GCC", "Cả bộ trình biên dịch: GNU Compiler Collection.", "The whole set of compilers: GNU Compiler Collection."],
@@ -1138,11 +1144,11 @@ for (const id of ["claude-code", "codex", "agy", "opencode", "copilot", "copilot
 for (const id of ["opencode", "cline", "mistral-vibe", "openhands", "kilo-code"]) TABLES[id] = [...(TABLES[id] || []), OTHER_AGENTS];
 TABLES.jetbrains = [...(TABLES.jetbrains || []), JETBRAINS_AI];
 TABLES.perl = [PERL_INSTALL, ...(TABLES.perl || [])];
-TABLES.python = [PY_COMMANDS, ...(TABLES.python || [])];
+TABLES.python = [PY_COMMANDS, PY_WINDOWS, ...(TABLES.python || [])];
 for (const id of ["gcc", "msys2"]) TABLES[id] = [GCC_NAMES, ...(TABLES[id] || [])];
 for (const id of ["remote-desktop", "ssh"]) TABLES[id] = [...(TABLES[id] || []), REMOTE];
 const TABLE_EN = {
-  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cài trên Windows": "Installing on Windows",
+  "Lỡ dùng gcc cho C++": "Using gcc for C++", "Cách mới": "The new way", "Cách cũ": "The old way", "Ô Add python.exe to PATH": "The Add python.exe to PATH box", "Hai đời lệnh py": "Two versions of py", "python.exe có sẵn trong Windows": "The python.exe already in Windows",
   "Chỉ cần để chạy LaTeX": "Only for LaTeX", "Trùng GCC": "Two copies of GCC",
   "Ai làm phần nào": "Who makes what", "Phần nào quan trọng hơn": "Which part matters more",
   "Code-first, hay editor-first": "Code-first, or editor-first", "Có phải tên loại chính thức không": "Are these official categories", "Code-first còn nghĩa khác": "Another meaning of code-first",
